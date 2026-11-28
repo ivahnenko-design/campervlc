@@ -59,6 +59,9 @@ interface Detail {
   verification: null | { at: number; name: string; data: Record<string, string> };
   guestSignature: null | { at: number };
   staffDraft: Record<string, string> | null;
+  docsPurgedAt?: number | null;
+  docsHold?: boolean;
+  docsPurgeAt?: number | null;
   audit: { t: number; ev: string; ip?: string; by?: string }[];
 }
 interface Acta {
@@ -145,6 +148,8 @@ const ts = (t: number) =>
     hour: "2-digit",
     minute: "2-digit",
   });
+const date = (t: number) =>
+  new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
 const wall = (v: string | null) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})$/.exec(v || "");
   return m ? `${m[3]}.${m[2]} ${m[4]}` : "";
@@ -470,6 +475,33 @@ export function OrderView({
                   ))}
                 </div>
               )}
+              {detail.docsPurgedAt ? (
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Фото документов удалены {date(detail.docsPurgedAt)} (срок хранения 12 месяцев).
+                  Копия в подписанном договоре сохранена.
+                </p>
+              ) : Object.keys(photos).length > 0 && detail.docsPurgeAt ? (
+                <label className="mt-2 flex items-start gap-2 text-xs text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5"
+                    checked={!!detail.docsHold}
+                    onChange={async (e) => {
+                      const hold = e.target.checked;
+                      const r = await api("", {
+                        method: "POST",
+                        body: JSON.stringify({ action: "docs_hold", id, hold }),
+                      });
+                      if (r.ok) setDetail({ ...detail, docsHold: hold });
+                    }}
+                  />
+                  <span>
+                    {detail.docsHold
+                      ? "Фото документов не удаляются автоматически (штраф, авария или претензия). Снимите галочку, когда вопрос закрыт."
+                      : `Фото документов удалятся автоматически ${date(detail.docsPurgeAt)}. Отметьте, если есть штраф, авария или претензия.`}
+                  </span>
+                </label>
+              ) : null}
             </>
           )}
         </section>

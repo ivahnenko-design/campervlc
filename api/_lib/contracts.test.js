@@ -22,6 +22,8 @@ import {
   tokenId,
   requireConsents,
   validateInvite,
+  runDocsPurge,
+  DOCS_KEEP_MS,
 } from "./contracts.js";
 import { VEHICLES } from "../../shared/vehicles.js";
 import { createContractHandlers } from "./contract-handlers.js";
@@ -461,6 +463,31 @@ test("delete: only a cancelled or TEST contract, with its files", async () => {
   const del2 = res();
   await h.admin({ method: "POST", headers: admin, body: { action: "delete", id: real.body.id } }, del2);
   assert.equal(del2.code, 200, "a cancelled one can go");
+});
+
+test("document photos: deleted 12 months after the return unless kept", async () => {
+  const { h, store } = await setup();
+  const admin = { "x-admin-token": "admin-secret" };
+  const a = res();
+  await h.admin({ method: "POST", headers: admin, body: INVITE }, a);
+  const b = res();
+  await h.admin({ method: "POST", headers: admin, body: { ...INVITE, guestName: "Bea Ruiz" } }, b);
+  for (const id of [a.body.id, b.body.id]) await store.putDoc(id, "idFront", Buffer.from("x"));
+  const end = Date.parse(`${INVITE.endDate}T23:59:59Z`);
+  const early = await runDocsPurge({ store, nowMs: end + DOCS_KEEP_MS - 1000 });
+  assert.deepEqual(early.purged, [], "not before 12 months");
+  const hold = res();
+  await h.admin({ method: "POST", headers: admin, body: { action: "docs_hold", id: b.body.id, hold: true } }, hold);
+  assert.equal(hold.code, 200);
+  const late = await runDocsPurge({ store, nowMs: end + DOCS_KEEP_MS + 1000 });
+  assert.deepEqual(late.purged, [a.body.id]);
+  assert.equal(await store.getDoc(a.body.id, "idFront"), null);
+  assert.ok(await store.getDoc(b.body.id, "idFront"), "kept: open fine or claim");
+  const d = res();
+  await h.admin({ method: "GET", headers: admin, query: { id: a.body.id, detail: "1" } }, d);
+  assert.ok(d.body.contract.docsPurgedAt);
+  const again = await runDocsPurge({ store, nowMs: end + DOCS_KEEP_MS + 5000 });
+  assert.deepEqual(again.purged, [], "once only");
 });
 
 test("providers: own sends the invite, external is a documented stub", async () => {

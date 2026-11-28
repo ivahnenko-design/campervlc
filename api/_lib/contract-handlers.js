@@ -29,6 +29,7 @@ import {
   sha256,
   tokenId,
   validateSignData,
+  docsPurgeAt,
 } from "./contracts.js";
 import { buildSignedPdf } from "./contract-pdf.js";
 import { signActa } from "./acta-handlers.js";
@@ -116,6 +117,9 @@ function adminDetail(c) {
       : null,
     guestSignature: c.guestSignature ? { at: c.guestSignature.at, ip: c.guestSignature.ip, staff: c.guestSignature.staff } : null,
     staffDraft: c.staffDraft?.data || null,
+    docsPurgedAt: c.docsPurgedAt || null,
+    docsHold: !!c.docsHold,
+    docsPurgeAt: docsPurgeAt(c),
     audit: (c.audit || []).map(({ t, ev, ip, by }) => ({ t, ev, ...(ip ? { ip } : {}), ...(by ? { by } : {}) })),
   };
 }
@@ -336,6 +340,19 @@ export function createContractHandlers({
         await store.remove(c.id);
         console.log("contract deleted:", c.id, c.number, staff.email || "owner");
         return reply(res, 200, { ok: true });
+      }
+      // Keep the document photos past the 12 months (open fine, accident, claim).
+      if (action === "docs_hold") {
+        const found = await store.get(String(body.id || ""));
+        if (!found) return reply(res, 404, { error: "Not found", code: "not_found" });
+        if (!canSee(staff, vehicleOf(found.contract))) return forbidden(res);
+        const hold = !!body.hold;
+        const t = now();
+        await store.save(
+          { ...found.contract, docsHold: hold, audit: [...(found.contract.audit || []), { t, ev: hold ? "docs_hold" : "docs_release", by: staff.email || "owner" }] },
+          { etag: found.etag },
+        );
+        return reply(res, 200, { ok: true, docsHold: hold });
       }
       if (action === "resend" || action === "cancel") {
         const found = await store.get(String(body.id || ""));

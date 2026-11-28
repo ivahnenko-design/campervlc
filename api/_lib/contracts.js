@@ -540,6 +540,41 @@ export function markSigned(contract, { pdfHash, basePdfHash, owner, now = Date.n
   };
 }
 
+// ── document photo retention ────────────────────────────────────────────────
+// The privacy policy promises: the loose photos of the ID and the driving
+// licence are deleted 12 months after the return (the time traffic fines can
+// take to arrive), unless staff keep them for an open fine, accident or claim.
+// The copy in the annex of a signed PDF stays with the contract.
+
+export const DOCS_KEEP_MS = 365 * 24 * 3600 * 1000;
+
+/** When the loose document photos of this contract go; null: never (no end date). */
+export function docsPurgeAt(contract) {
+  const end = Date.parse(`${contract.endDate}T23:59:59Z`);
+  return Number.isFinite(end) ? end + DOCS_KEEP_MS : null;
+}
+
+export function docsDue(contract, now = Date.now()) {
+  if (contract.docsPurgedAt || contract.docsHold) return false;
+  const at = docsPurgeAt(contract);
+  return at != null && at <= now;
+}
+
+/** Daily: deletes the loose document photos that are due. */
+export async function runDocsPurge({ store, nowMs = Date.now() }) {
+  const purged = [];
+  for (const c of await store.list()) {
+    if (!docsDue(c, nowMs)) continue;
+    await store.removeDocs(c.id);
+    const found = await store.get(c.id);
+    if (!found) continue;
+    const next = { ...found.contract, docsPurgedAt: nowMs, audit: audit(found.contract, "docs_purged", { t: nowMs }) };
+    await store.save(next, { etag: found.etag });
+    purged.push(c.id);
+  }
+  return { purged };
+}
+
 // ── storage ─────────────────────────────────────────────────────────────────
 
 export function createContractStore({ prefix = CONTRACT_PREFIX } = {}) {
@@ -551,6 +586,10 @@ export function createContractStore({ prefix = CONTRACT_PREFIX } = {}) {
     },
     async save(contract, { etag } = {}) {
       await blobStore.put(jsonPath(contract.id), contract, etag ? { ifMatch: etag } : {});
+    },
+    /** Only the loose document photos (the copy inside a signed PDF stays). */
+    removeDocs(id) {
+      return removeByPrefix([`${prefix}docs/${id}-`]);
     },
     /** The record with its PDFs, signatures and document photos. Irreversible. */
     remove(id) {
@@ -620,6 +659,9 @@ export function createMemoryContractStore(initial = []) {
     },
     async get(id) {
       return rows.has(id) ? { contract: JSON.parse(rows.get(id)), etag: "e" } : null;
+    },
+    async removeDocs(id) {
+      for (const k of [...docs.keys()]) if (k.startsWith(`${id}-`)) docs.delete(k);
     },
     async remove(id) {
       rows.delete(id);

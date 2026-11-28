@@ -4,7 +4,7 @@
 import { createBlobStore } from "./_lib/store.js";
 import { postToResend } from "./_lib/email.js";
 import { runReviewRequests } from "./_lib/review.js";
-import { createContractStore } from "./_lib/contracts.js";
+import { createContractStore, runDocsPurge } from "./_lib/contracts.js";
 import { getSigningProvider } from "./_lib/signing-provider.js";
 import { runContractReminders } from "./_lib/contract-auto.js";
 import { sendUnsignedSoonEmail } from "./_lib/contract-email.js";
@@ -37,7 +37,15 @@ export default async function handler(req, res) {
     } catch (err) {
       console.error("contract-reminders failed:", err.message);
     }
-    return res.status(200).json({ ...result, contracts });
+    // Same daily run: delete document photos past their retention (privacy policy).
+    let docs = null;
+    try {
+      docs = await runDocsPurge({ store: createContractStore(), nowMs: Date.now() });
+      console.log("docs-purge:", JSON.stringify(docs));
+    } catch (err) {
+      console.error("docs-purge failed:", err.message);
+    }
+    return res.status(200).json({ ...result, contracts, docs });
   } catch (err) {
     console.error("review-requests failed:", err.message);
     return res.status(500).json({ error: "failed" });
