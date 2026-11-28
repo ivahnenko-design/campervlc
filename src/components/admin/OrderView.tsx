@@ -571,7 +571,13 @@ export function OrderView({
         )}
 
         {row && status !== "cancelled" && detail && (
-          <MirSummary row={row} data={data} guestName={name} />
+          <MirSummary
+            row={row}
+            data={data}
+            guestName={name}
+            kmPickup={actas?.checkin?.odometerKm ?? null}
+            kmReturn={actas?.checkout?.odometerKm ?? null}
+          />
         )}
 
         {/* ── handover reports ── */}

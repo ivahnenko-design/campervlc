@@ -1,0 +1,142 @@
+<ns2:peticion xmlns:ns2="http://www.neg.hospedajes.mir.es/altaAlquilerVehiculo">
+  <solicitud>
+    <comunicacion>
+      <contrato>
+        <referencia>texto</referencia>
+        <fechaContrato>2026-11-04+01:00</fechaContrato>
+        <fechaRecogida>2026-11-04T14:28:05.252+01:00</fechaRecogida>
+        <!--Ha de indicar la dirección de recogida o bien el código de establecimiento de recogida-->
+        <direccionRecogida>
+          <direccion>texto</direccion>
+          <direccionComplementaria>texto</direccionComplementaria>
+          <!--Código de Municipio de 5 dígitos: [07065, 07901,...]-->
+          <!--Si el país es España (ESP), el código de municipio ha de ir informado, no así el nombre del municipio-->
+          <codigoMunicipio>00000</codigoMunicipio>
+          <!--Si el país es distinto de España (ESP), ha de informar el nombre del municipio, no así el código de municipio-->
+          <nombreMunicipio>texto</nombreMunicipio>
+          <codigoPostal>00000</codigoPostal>
+          <!--País código ISO alfa-3: [ESP, ARG, ...]-->
+          <pais>ESP</pais>
+        </direccionRecogida>
+        <codigoEstablecimientoRecogida>0000000000</codigoEstablecimientoRecogida>
+        <!--Ha de indicar la dirección de devolución o bien el código de establecimiento de devolución-->
+        <direccionDevolucion>
+          <direccion>texto</direccion>
+          <direccionComplementaria>texto</direccionComplementaria>
+          <!--Código de Municipio de 5 dígitos: [07065, 07901,...]-->
+          <!--Si el país es España (ESP), el código de municipio ha de ir informado, no así el nombre del municipio-->
+          <codigoMunicipio>00000</codigoMunicipio>
+          <!--Si el país es distinto de España (ESP), ha de informar el nombre del municipio, no así el código de municipio-->
+          <nombreMunicipio>texto</nombreMunicipio>
+          <codigoPostal>00000</codigoPostal>
+          <!--País código ISO alfa-3: [ESP, ARG, ...]-->
+          <pais>ESP</pais>
+        </direccionDevolucion>
+        <codigoEstablecimientoDevolucion>0000000000</codigoEstablecimientoDevolucion>
+        <fechaDevolucion>2026-11-04T14:28:05.252+01:00</fechaDevolucion>
+        <pago>
+          <!--Tipos de pago: [DESTI, EFECT, TARJT, PLATF, TRANS, MOVIL, TREG, OTRO]-->
+          <tipoPago>EFECT</tipoPago>
+          <fechaPago>2026-11-04+01:00</fechaPago>
+          <medioPago>texto</medioPago>
+          <titular>texto</titular>
+          <!--Formato mm/aaaa siendo mm un mes entre 01 y 12 y aaaa un año del 2023 en adelante-->
+          <caducidadTarjeta>12/2027</caducidadTarjeta>
+        </pago>
+      </contrato>
+      <vehiculo>
+        <categoria>texto</categoria>
+        <!--Tipos de vehículos: [FURGONETA, CAMION, AUTOBUS, TURISMO, MOTO, TRACTOR, REMOLQUE, CAMPER, CARAVANA, OTRO]-->
+        <tipo>TURISMO</tipo>
+        <!--Marcas de vehículos: [OPEL, BMW, DACIA, NISSAN, ...]-->
+        <marca>BMW</marca>
+        <modelo>texto</modelo>
+        <matricula>texto</matricula>
+        <numeroBastidor>texto</numeroBastidor>
+        <!--Colores de vehículos: [BLANCO, GRIS, NEGRO,...]-->
+        <color>BLANCO</color>
+        <kmRecogida>1</kmRecogida>
+        <kmDevolucion>1</kmDevolucion>
+        <datosGps>texto</datosGps>
+      </vehiculo>
+      <persona>
+        <datosPersona>
+          <!--Roles: TI, CP, CS. Debe haber una persona con el rol Titular (TI) y conductor principal (CP) obligatoriamente. Puede haber una persona con el rol de conductor secundario (CS) de manera opcional.-->
+          <rol>TI</rol>
+          <nombre>texto</nombre>
+          <apellido1>texto</apellido1>
+          <apellido2>texto</apellido2>
+          <!--Tipos documentos: [NIF, NIE, PAS, OTRO]-->
+          <tipoDocumento>NIF</tipoDocumento>
+          <numeroDocumento>00000000T</numeroDocumento>
+          <fechaNacimiento>2026-11-04+01:00</fechaNacimiento>
+          <!--País código ISO alfa-3: [ESP, ARG, ...]-->
+          <nacionalidad>ESP</nacionalidad>
+          <!--Sexo: [H, M, O]-->
+          <sexo>H</sexo>
+          <direccion>
+            <direccion>texto</direccion>
+            <direccionComplementaria>texto</direccionComplementaria>
+            <!--Código de Municipio de 5 dígitos: [07065, 07901,...]-->
+            <!--Si el país es España (ESP), el código de municipio ha de ir informado, no así el nombre del municipio-->
+            <codigoMunicipio>00000</codigoMunicipio>
+            <!--Si el país es distinto de España (ESP), ha de informar el nombre del municipio, no así el código de municipio-->
+            <nombreMunicipio>texto</nombreMunicipio>
+            <codigoPostal>00000</codigoPostal>
+            <!--País código ISO alfa-3: [ESP, ARG, ...]-->
+            <pais>ESP</pais>
+          </direccion>
+          <telefono>999999999</telefono>
+          <telefono2>999999999</telefono2>
+          <correo>correo@correo.es</correo>
+        </datosPersona>
+        <permisoConducir>
+          <!--Tipos de permisos de conducir: [AM, AML, A1, A2, A, B, BE, C1, C1E, C, CE, D1, D1E, D, DE, LCM, LVA, ADR, PI, OT]-->
+          <tipo>A1</tipo>
+          <validez>2026-11-04+01:00</validez>
+          <numero>texto</numero>
+          <soporte>texto</soporte>
+        </permisoConducir>
+      </persona>
+      <persona>
+        <datosPersona>
+          <!--Roles: TI, CP, CS. Debe haber una persona con el rol Titular (TI) y conductor principal (CP) obligatoriamente. Puede haber una persona con el rol de conductor secundario (CS) de manera opcional.-->
+          <rol>CP</rol>
+          <nombre>texto</nombre>
+          <apellido1>texto</apellido1>
+          <apellido2>texto</apellido2>
+          <!--Tipos documentos: [NIF, NIE, PAS, OTRO]-->
+          <tipoDocumento>NIF</tipoDocumento>
+          <numeroDocumento>00000000T</numeroDocumento>
+          <fechaNacimiento>2026-11-04+01:00</fechaNacimiento>
+          <!--País código ISO alfa-3: [ESP, ARG, ...]-->
+          <nacionalidad>ESP</nacionalidad>
+          <!--Sexo: [H, M, O]-->
+          <sexo>H</sexo>
+          <direccion>
+            <direccion>texto</direccion>
+            <direccionComplementaria>texto</direccionComplementaria>
+            <!--Código de Municipio de 5 dígitos: [07065, 07901,...]-->
+            <!--Si el país es España (ESP), el código de municipio ha de ir informado, no así el nombre del municipio-->
+            <codigoMunicipio>00000</codigoMunicipio>
+            <!--Si el país es distinto de España (ESP), ha de informar el nombre del municipio, no así el código de municipio-->
+            <nombreMunicipio>texto</nombreMunicipio>
+            <codigoPostal>00000</codigoPostal>
+            <!--País código ISO alfa-3: [ESP, ARG, ...]-->
+            <pais>ESP</pais>
+          </direccion>
+          <telefono>999999999</telefono>
+          <telefono2>999999999</telefono2>
+          <correo>correo@correo.es</correo>
+        </datosPersona>
+        <permisoConducir>
+          <!--Tipos de permisos de conducir: [AM, AML, A1, A2, A, B, BE, C1, C1E, C, CE, D1, D1E, D, DE, LCM, LVA, ADR, PI, OT]-->
+          <tipo>A1</tipo>
+          <validez>2026-11-04+01:00</validez>
+          <numero>texto</numero>
+          <soporte>texto</soporte>
+        </permisoConducir>
+      </persona>
+    </comunicacion>
+  </solicitud>
+</ns2:peticion>

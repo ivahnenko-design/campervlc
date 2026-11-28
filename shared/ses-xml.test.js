@@ -1,0 +1,59 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { buildSesRentalXml, splitName } from "./ses-xml.js";
+import { toIso3 } from "./iso3.js";
+import { getVehicle } from "./vehicles.js";
+
+const contract = {
+  id: "abc", number: "20261127_JARA-SANCHEZ", startDate: "2026-11-27", endDate: "2026-11-30",
+  pickupTime: "10:00", returnTime: "9:30", email: "saul@example.com", phone: "+34 600 11 22 33",
+  source: "yescapa", guestSignedAt: Date.parse("2026-11-27T09:40:00Z"),
+};
+const data = {
+  fullName: "Saul Jara Sánchez", surname: "JARA SÁNCHEZ", sex: "M", docType: "dni", docNumber: "12345678z",
+  birthDate: "1990-05-01", nationality: "España", street: "Calle Mayor 1", city: "Madrid", postalCode: "28013",
+  country: "España", phone: "+34 600 11 22 33", licenseNumber: "12345678Z", licenseExpiry: "2030-01-01",
+};
+
+test("countries to ISO alpha-3", () => {
+  assert.equal(toIso3("España"), "ESP");
+  assert.equal(toIso3("Україна"), "UKR");
+  assert.equal(toIso3("D"), "DEU");
+  assert.equal(toIso3("Narnia"), "");
+});
+
+test("name split by the surname read off the document", () => {
+  assert.deepEqual(splitName("Saul Jara Sánchez", "JARA SÁNCHEZ"), { given: "Saul", first: "JARA", second: "SÁNCHEZ", guessed: false });
+  assert.equal(splitName("Anna Maria Smith").guessed, true);
+});
+
+test("rental XML in the ministry's template order", () => {
+  const { xml, problems } = buildSesRentalXml({ contract, data, vehicle: getVehicle("vlc-yearling"), kmPickup: 96885, guestIne: "28079" });
+  assert.deepEqual(problems, []);
+  assert.match(xml, /<ns2:peticion xmlns:ns2="http:\/\/www.neg.hospedajes.mir.es\/altaAlquilerVehiculo">/);
+  assert.match(xml, /<fechaContrato>2026-11-27<\/fechaContrato>/);
+  assert.match(xml, /<fechaRecogida>2026-11-27T10:00:00<\/fechaRecogida>/);
+  assert.match(xml, /<fechaDevolucion>2026-11-30T09:30:00<\/fechaDevolucion>/);
+  assert.match(xml, /<codigoMunicipio>46250<\/codigoMunicipio>/);
+  assert.match(xml, /<tipoPago>PLATF<\/tipoPago>/);
+  assert.match(xml, /<marca>MCLOUIS<\/marca>/);
+  assert.match(xml, /<matricula>1022MPG<\/matricula>/);
+  assert.match(xml, /<color>BLANCO<\/color>/);
+  assert.match(xml, /<kmRecogida>96885<\/kmRecogida>/);
+  assert.match(xml, /<apellido2>SANCHEZ<\/apellido2>/);
+  assert.match(xml, /<tipoDocumento>NIF<\/tipoDocumento>/);
+  assert.match(xml, /<numeroDocumento>12345678Z<\/numeroDocumento>/);
+  assert.match(xml, /<sexo>H<\/sexo>/);
+  assert.equal((xml.match(/<rol>/g) || []).length, 2);
+  // contrato children in the XSD order
+  const order = ["referencia", "fechaContrato", "fechaRecogida", "direccionRecogida", "direccionDevolucion", "fechaDevolucion", "pago"];
+  const pos = order.map((t) => xml.indexOf(`<${t}>`));
+  assert.deepEqual([...pos].sort((a, b) => a - b), pos);
+});
+
+test("what is missing is reported, not invented", () => {
+  const { problems } = buildSesRentalXml({ contract, data: { ...data, licenseNumber: "", country: "Narnia" }, vehicle: getVehicle("vlc-yearling"), kmPickup: null });
+  assert.ok(problems.some((p) => p.includes("водительского")));
+  assert.ok(problems.some((p) => p.includes("Narnia")));
+  assert.ok(problems.some((p) => p.includes("пробег")));
+});

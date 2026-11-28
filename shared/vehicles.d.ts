@@ -20,6 +20,10 @@ export interface Vehicle {
   vin: string;
   /** Colour as on the technical sheet, in Spanish; "" while unknown. */
   color: string;
+  /** Brand code of the Interior Ministry table (SES.HOSPEDAJES). */
+  sesBrand: string;
+  /** Pickup/return address for the ministry, with the INE town code; null while unknown. */
+  sesPickup: { direccion: string; codigoMunicipio: string; codigoPostal: string } | null;
   name: string;
   capacity: number;
   ownerKey: "owner" | "partner" | string;

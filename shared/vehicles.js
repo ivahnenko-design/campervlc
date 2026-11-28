@@ -35,6 +35,10 @@ export const VEHICLES = [
     // From the technical sheet (ficha técnica); the Interior Ministry asks for them.
     vin: "VF1VC000171608514",
     color: "Blanco",
+    // Interior Ministry codes (SES.HOSPEDAJES): brand table and the pickup
+    // address with the INE code of the town (Valencia = 46250).
+    sesBrand: "MCLOUIS",
+    sesPickup: { direccion: "Carrer de Nino Bravo, 3", codigoMunicipio: "46250", codigoPostal: "46013" },
     name: "McLouis Yearling 89G",
     capacity: 5,
     // Who gets this camper's bookings, cancellations and signed contracts.
@@ -69,6 +73,8 @@ export const VEHICLES = [
     plateDisplay: "",
     vin: "",
     color: "",
+    sesBrand: "KNAUS",
+    sesPickup: null,
     brand: "Knaus",
     model: "Boxlife 600 DQ Platinum Selection",
     name: "Knaus Boxlife 600 DQ",

@@ -5,6 +5,8 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { getVehicle } from "../../../shared/vehicles.js";
+import { buildSesRentalXml, splitName } from "../../../shared/ses-xml.js";
+import { toIso3 } from "../../../shared/iso3.js";
 
 const LESSOR: [string, string][] = [
   ["NIF/CIF", "B56742075"],
@@ -45,28 +47,6 @@ const esTime = (t: number | null | undefined) =>
       })
     : "";
 
-/** Name and the two surnames, from the full name and the surname read off the document. */
-export function splitName(fullName: string, surname?: string) {
-  const full = (fullName || "").trim().replace(/\s+/g, " ");
-  const sur = (surname || "").trim().replace(/\s+/g, " ");
-  let given = "";
-  let surnames: string[] = [];
-  if (sur && full.toUpperCase().endsWith(sur.toUpperCase())) {
-    given = full.slice(0, full.length - sur.length).trim();
-    surnames = sur.split(" ");
-  } else {
-    const w = full.split(" ");
-    given = w[0] || "";
-    surnames = w.slice(1);
-  }
-  return {
-    given,
-    first: surnames[0] || "",
-    second: surnames.slice(1).join(" "),
-    guessed: !sur,
-  };
-}
-
 interface Row {
   number?: string;
   id: string;
@@ -88,12 +68,17 @@ export function MirSummary({
   row,
   data,
   guestName,
+  kmPickup,
+  kmReturn,
 }: {
   row: Row;
   data: Record<string, string> | null;
   guestName: string;
+  kmPickup: number | null;
+  kmReturn: number | null;
 }) {
   const [copied, setCopied] = useState<string | null>(null);
+  const [ine, setIne] = useState("");
   const d = data || {};
   const v = getVehicle(row.vehicleId || "") || getVehicle("vlc-yearling");
   const n = splitName(d.fullName || guestName, d.surname);
@@ -175,6 +160,27 @@ export function MirSummary({
     );
   const extra = (d.extraDriverName || "").trim();
 
+  const livesInSpain = toIso3(d.country) === "ESP";
+  const ses = buildSesRentalXml({
+    contract: row,
+    data: d,
+    vehicle: v,
+    kmPickup,
+    kmReturn,
+    guestIne: ine.trim(),
+  });
+  const download = () => {
+    const blob = new Blob([ses.xml], { type: "application/xml" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mir-alquiler-${row.number || row.id}.xml`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   const copy = async (key: string, value: string) => {
     try {
       await navigator.clipboard.writeText(value);
@@ -208,6 +214,43 @@ export function MirSummary({
       {missing.length > 0 && (
         <p className="mt-2 text-xs text-destructive">Не хватает: {missing.join(", ")}.</p>
       )}
+      <div className="mt-3 rounded-xl border border-border p-3">
+        <p className="text-sm font-semibold">Файл для загрузки в МВД</p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          hospedajes.ses.mir.es → Alta masiva → «Alquiler de vehículo» → Seleccionar archivo →
+          Enviar.
+        </p>
+        {livesInSpain && (
+          <label className="mt-2 block text-xs">
+            <span className="text-muted-foreground">
+              Клиент живёт в Испании: код муниципалитета INE для «{d.city}» (5 цифр, например Madrid
+              = 28079)
+            </span>
+            <input
+              className="mt-1 w-28 rounded-lg border border-border bg-background px-2 py-1 text-sm"
+              inputMode="numeric"
+              maxLength={5}
+              value={ine}
+              onChange={(e) => setIne(e.target.value.replace(/\D/g, ""))}
+            />
+          </label>
+        )}
+        {ses.problems.length > 0 ? (
+          <p className="mt-2 text-xs text-destructive">
+            МВД не примет файл, пока не хватает: {ses.problems.join("; ")}.
+          </p>
+        ) : (
+          <p className="mt-2 text-xs text-emerald-500">Все обязательные поля на месте.</p>
+        )}
+        <button
+          type="button"
+          disabled={ses.problems.length > 0}
+          onClick={download}
+          className="mt-2 w-full rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40"
+        >
+          Скачать XML для МВД
+        </button>
+      </div>
       {groups.map(([title, fields]) => (
         <div key={title} className="mt-4">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
