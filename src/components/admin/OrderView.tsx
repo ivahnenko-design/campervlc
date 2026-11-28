@@ -251,6 +251,7 @@ export function OrderView({
   onPdf,
   onReissue,
   onCancel,
+  onDelete,
   onCreateContract,
 }: {
   api: Api;
@@ -265,6 +266,8 @@ export function OrderView({
   onPdf: () => void;
   onReissue: () => void;
   onCancel: () => void;
+  /** Owner only; absent: no delete button. */
+  onDelete?: () => void;
   onCreateContract: () => void;
 }) {
   const [detail, setDetail] = useState<Detail | null>(null);
@@ -647,6 +650,14 @@ export function OrderView({
             onClick={onCancel}
           >
             Отменить договор
+          </button>
+        )}
+        {row && onDelete && (status === "cancelled" || /\bTEST\b/.test(row.guestName)) && (
+          <button
+            className="w-full py-2 text-center text-sm text-destructive underline"
+            onClick={onDelete}
+          >
+            Удалить договор навсегда
           </button>
         )}
       </div>

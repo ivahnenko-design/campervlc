@@ -717,6 +717,29 @@ function Admin() {
     await load();
   }
 
+  async function remove(r: Row) {
+    if (
+      !window.confirm(
+        `Удалить договор ${r.guestName} навсегда? Вместе с ним удалятся PDF, подписи, фото документов и акты. Вернуть будет нельзя.`,
+      )
+    )
+      return false;
+    const res = await api("", {
+      method: "POST",
+      body: JSON.stringify({ action: "delete", id: r.id }),
+    });
+    if (!res.ok) {
+      setNotice({
+        kind: "err",
+        text: "Не удалось удалить. Удалить можно только отменённый или тестовый (TEST) договор.",
+      });
+      return false;
+    }
+    setNotice({ kind: "ok", text: "Договор удалён." });
+    await load();
+    return true;
+  }
+
   async function toggleDetail(id: string) {
     if (open[id]) {
       setOpen(({ [id]: _, ...rest }) => rest);
@@ -1089,6 +1112,14 @@ function Admin() {
           if (!r) return;
           void cancel(r).then(() => setOrder(null));
         }}
+        onDelete={
+          me?.role === "owner"
+            ? () => {
+                if (!r) return;
+                void remove(r).then((ok) => ok && setOrder(null));
+              }
+            : undefined
+        }
         onCreateContract={() => {
           if (!openOrder.booking) return;
           setOrder(null);
