@@ -17,7 +17,7 @@ Dit zijn de voorwaarden van het contract dat je ondertekent wanneer je de camper
 ## Voertuig, ophalen en bestuurders
 
 - McLouis Yearling 89 op Renault Master (2024), 5 zitplaatsen om te reizen en 5 slaapplaatsen, diesel, hoogte 3,30 m.
-- Ophalen en terugbrengen: Carrer de Nino Bravo, 3, 46013 Valencia.
+- Ophalen en terugbrengen: Camí del Ribàs, 23, 46026 Valencia.
 - Bestuurders: minimaal 25 jaar en rijbewijs B dat meer dan 2 jaar geleden is afgegeven. Buiten de EU daarnaast een internationaal rijbewijs.
 - Maximale belading (passagiers en bagage): 500 kg. Het water in de tank is mogelijk niet drinkbaar.
 

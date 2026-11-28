@@ -17,7 +17,7 @@ Queste sono le condizioni del contratto che firmerai al ritiro del camper. Le pu
 ## Veicolo, ritiro e conducenti
 
 - McLouis Yearling 89 su Renault Master (2024), 5 posti viaggio e 5 posti letto, diesel, altezza 3,30 m.
-- Ritiro e restituzione: Carrer de Nino Bravo, 3, 46013 Valencia.
+- Ritiro e restituzione: Camí del Ribàs, 23, 46026 Valencia.
 - Conducenti: età minima 25 anni e patente B conseguita da più di 2 anni. Fuori dall'UE è richiesta inoltre la patente internazionale.
 - Carico massimo (passeggeri e bagagli): 500 kg. L'acqua del serbatoio potrebbe non essere potabile.
 

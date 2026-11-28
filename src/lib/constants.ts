@@ -8,9 +8,9 @@ export function buildWhatsAppLink(message: string): string {
 }
 
 // Pickup and return point (same as the rental conditions); coordinates from Google Maps.
-export const PICKUP_ADDRESS = "Carrer de Nino Bravo, 3, 46013 València";
-export const PICKUP_LAT = 39.4570837;
-export const PICKUP_LNG = -0.3583681;
+export const PICKUP_ADDRESS = "Camí del Ribàs, 23, 46026 València";
+export const PICKUP_LAT = 39.4324;
+export const PICKUP_LNG = -0.35992;
 export const MAPS_OPEN_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PICKUP_ADDRESS)}`;
 export const MAPS_ROUTE_URL = `https://www.google.com/maps/dir/?api=1&destination=${PICKUP_LAT},${PICKUP_LNG}`;
 

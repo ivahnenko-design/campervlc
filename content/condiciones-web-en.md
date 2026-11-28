@@ -17,7 +17,7 @@ These are the terms of the contract you will sign when you collect the motorhome
 ## Vehicle, collection and drivers
 
 - McLouis Yearling 89 on a Renault Master base (2024), 5 travel seats and 5 berths, diesel, height 3.30 m.
-- Collection and return: Carrer de Nino Bravo, 3, 46013 Valencia.
+- Collection and return: Camí del Ribàs, 23, 46026 Valencia.
 - Drivers: minimum age 25 and a category B licence held for more than 2 years. Drivers from outside the EU also need an international driving permit.
 - Maximum load (passengers and luggage): 500 kg. The water in the tank may not be drinkable.
 

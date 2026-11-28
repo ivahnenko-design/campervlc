@@ -17,7 +17,7 @@ Dies sind die Vertragsbedingungen, die Sie bei der Abholung des Wohnmobils unter
 ## Fahrzeug, Abholung und Fahrer
 
 - McLouis Yearling 89 auf Renault Master (2024), 5 Sitzplätze für die Fahrt und 5 Schlafplätze, Diesel, Höhe 3,30 m.
-- Abholung und Rückgabe: Carrer de Nino Bravo, 3, 46013 Valencia.
+- Abholung und Rückgabe: Camí del Ribàs, 23, 46026 Valencia.
 - Fahrer: mindestens 25 Jahre alt und seit mehr als 2 Jahren im Besitz eines Führerscheins der Klasse B. Außerhalb der EU zusätzlich ein internationaler Führerschein.
 - Maximale Zuladung (Personen und Gepäck): 500 kg. Das Wasser im Tank ist möglicherweise kein Trinkwasser.
 

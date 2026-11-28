@@ -90,7 +90,7 @@ export function MirSummary({
   const xn = splitName(x?.fullName || "", "");
   const docSupportNeeded = d.docType === "dni" || d.docType === "nie";
 
-  // "Carrer de Nino Bravo, 3, 46013 Valencia" -> street, postal code, town.
+  // "Camí del Ribàs, 23, 46026 Valencia" -> street, postal code, town.
   // The pickup place registered at the ministry (shared/vehicles.js sesPickup).
   const sp = v?.sesPickup || null;
   const place: [string, string][] = [

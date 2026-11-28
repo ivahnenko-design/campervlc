@@ -15,7 +15,7 @@ Estas son las condiciones del contrato que firmarás al recoger la autocaravana.
 ## Vehículo, recogida y conductores
 
 - McLouis Yearling 89 sobre Renault Master (2024), 5 plazas para viajar y 5 para dormir, diésel, altura 3,30 m.
-- Recogida y devolución: Carrer de Nino Bravo, 3, 46013 Valencia.
+- Recogida y devolución: Camí del Ribàs, 23, 46026 Valencia.
 - Conductores: mínimo 25 años y permiso B con más de 2 años de antigüedad. Fuera de la UE, además, permiso internacional.
 - Carga máxima (pasajeros y equipaje): 500 kg. El agua del depósito puede no ser potable.
 
