@@ -217,6 +217,19 @@ const FIELD_LABEL: Record<string, string> = {
   extraDriverName: "Доп. водитель",
   extraDriverDoc: "Документ доп. водителя",
   extraDriverLicense: "Права доп. водителя",
+  extraDriverSex: "Пол доп. водителя",
+  extraDriverDocType: "Тип документа доп. водителя",
+  extraDriverDocExpiry: "Документ доп. водителя до",
+  extraDriverBirthDate: "Дата рождения доп. водителя",
+  extraDriverNationality: "Гражданство доп. водителя",
+  extraDriverStreet: "Адрес доп. водителя",
+  extraDriverCity: "Город доп. водителя",
+  extraDriverPostalCode: "Индекс доп. водителя",
+  extraDriverCountry: "Страна доп. водителя",
+  extraDriverPhone: "Телефон доп. водителя",
+  extraDriverLicCountry: "Права доп. водителя: страна",
+  extraDriverBSince: "Доп. водитель: категория B с",
+  extraDriverLicExpiry: "Права доп. водителя до",
 };
 
 const inputCls =

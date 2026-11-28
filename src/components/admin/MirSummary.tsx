@@ -7,6 +7,7 @@ import { Check, Copy } from "lucide-react";
 import { getVehicle } from "../../../shared/vehicles.js";
 import { buildSesRentalXml, splitName } from "../../../shared/ses-xml.js";
 import { toIso3 } from "../../../shared/iso3.js";
+import { extraAsMain, hasExtraDriver } from "../../../shared/extra-driver.js";
 
 const LESSOR: [string, string][] = [
   ["NIF/CIF", "B56742075"],
@@ -79,10 +80,13 @@ export function MirSummary({
 }) {
   const [copied, setCopied] = useState<string | null>(null);
   const [ine, setIne] = useState("");
+  const [xIne, setXIne] = useState("");
   const d = data || {};
   const v = getVehicle(row.vehicleId || "") || getVehicle("vlc-yearling");
   const n = splitName(d.fullName || guestName, d.surname);
   const address = [d.street, d.postalCode].filter(Boolean).join(", ");
+  const x = hasExtraDriver(d) && d.extraDriverDocType ? extraAsMain(d) : null;
+  const xn = splitName(x?.fullName || "", "");
   const docSupportNeeded = d.docType === "dni" || d.docType === "nie";
 
   // "Carrer de Nino Bravo, 3, 46013 Valencia" -> street, postal code, town.
@@ -150,15 +154,41 @@ export function MirSummary({
         ["Permiso: país", d.licenseCountry || ""],
       ],
     ],
+    ...(x
+      ? ([
+          [
+            "5. Datos del conductor secundario",
+            [
+              ["Nombre", xn.given],
+              ["Primer apellido", xn.first],
+              ["Segundo apellido", xn.second, true],
+              ["Sexo", SEX_ES[x.sex] || ""],
+              ["Tipo de documento", DOC_ES[x.docType] || ""],
+              ["Número de documento", x.docNumber],
+              ["Nacionalidad", x.nationality],
+              ["Fecha de nacimiento", es(x.birthDate)],
+              ["Dirección", [x.street, x.postalCode].filter(Boolean).join(", ")],
+              ["Localidad", x.city],
+              ["País", x.country],
+              ["Teléfono móvil", x.phone],
+              ["Permiso: tipo", "B"],
+              ["Permiso: número", x.licenseNumber],
+              ["Permiso: validez", es(x.licenseExpiry)],
+              ["Permiso: país", x.licenseCountry],
+            ],
+          ],
+        ] as [string, [string, string, boolean?][]][])
+      : []),
     ["Arrendador (datos de la entidad)", LESSOR],
   ];
 
   const missing = groups
-    .slice(0, 4)
+    .filter(([title]) => !title.startsWith("Arrendador"))
     .flatMap(([, fs]) =>
       fs.filter(([, val, optional]) => !optional && !val.trim()).map(([l]) => l),
     );
-  const extra = (d.extraDriverName || "").trim();
+  // Contracts before 28.11.2026 have only name, document and licence number.
+  const extraOld = hasExtraDriver(d) && !d.extraDriverDocType ? d.extraDriverName : "";
 
   const livesInSpain = toIso3(d.country) === "ESP";
   const ses = buildSesRentalXml({
@@ -168,6 +198,7 @@ export function MirSummary({
     kmPickup,
     kmReturn,
     guestIne: ine.trim(),
+    extraIne: xIne.trim(),
   });
   const download = () => {
     const blob = new Blob([ses.xml], { type: "application/xml" });
@@ -235,6 +266,20 @@ export function MirSummary({
             />
           </label>
         )}
+        {x && toIso3(x.country) === "ESP" && (
+          <label className="mt-2 block text-xs">
+            <span className="text-muted-foreground">
+              Второй водитель живёт в Испании: код INE для «{x.city}»
+            </span>
+            <input
+              className="mt-1 w-28 rounded-lg border border-border bg-background px-2 py-1 text-sm"
+              inputMode="numeric"
+              maxLength={5}
+              value={xIne}
+              onChange={(e) => setXIne(e.target.value.replace(/\D/g, ""))}
+            />
+          </label>
+        )}
         {ses.problems.length > 0 ? (
           <p className="mt-2 text-xs text-destructive">
             МВД не примет файл, пока не хватает: {ses.problems.join("; ")}.
@@ -289,11 +334,10 @@ export function MirSummary({
           </dl>
         </div>
       ))}
-      {extra && (
+      {extraOld && (
         <p className="mt-4 text-xs text-amber-500">
-          Есть второй водитель ({extra}): для МВД нужны его полные данные (пол, гражданство, дата
-          рождения, адрес, права). В договоре сейчас только имя, документ и номер прав — спросите
-          остальное при выдаче.
+          Второй водитель ({extraOld}) в этом договоре записан по старой форме: только имя, документ
+          и номер прав. Остальные его данные для МВД внесите вручную.
         </p>
       )}
     </details>

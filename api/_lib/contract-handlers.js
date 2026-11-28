@@ -390,8 +390,8 @@ export function createContractHandlers({
           const raw = body.data && typeof body.data === "object" ? body.data : {};
           const data = Object.fromEntries(
             Object.entries(raw)
-              .filter(([k, v]) => /^[A-Za-z]{2,24}$/.test(k) && typeof v === "string")
-              .slice(0, 30)
+              .filter(([k, v]) => /^[A-Za-z]{2,32}$/.test(k) && typeof v === "string")
+              .slice(0, 60)
               .map(([k, v]) => [k, v.slice(0, 200)]),
           );
           await store.save({ ...found.contract, staffDraft: { at: t, by: staff.email || "admin-token", data } }, { etag: found.etag });

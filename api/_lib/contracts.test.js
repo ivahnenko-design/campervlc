@@ -383,7 +383,8 @@ test("in person: guest sends data, staff verify, guest signs on the staff device
   assert.equal(sent.signed.length, 1);
   assert.equal(sent.signed[0].link, token, "the copy links to the guest's own booking page");
   const out = await PDFDocument.load(store.pdfs.get(id));
-  assert.equal(out.getPageCount(), 3, "blank contract + signature sheet + document annex");
+  // Blank contract + signature sheet (1-2 pages: it continues on a new page when long) + document annex.
+  assert.ok([3, 4].includes(out.getPageCount()), `pages: ${out.getPageCount()}`);
   assert.deepEqual(Object.keys(stored.signed.docHashes).sort(), ["idFront", "licenseBack", "licenseFront"]);
   assert.equal((await actas.get(id, "checkin")).acta.status, "signed", "the check-in report is signed with the contract");
 
@@ -488,6 +489,13 @@ test("document photos: deleted 12 months after the return unless kept", async ()
   assert.ok(d.body.contract.docsPurgedAt);
   const again = await runDocsPurge({ store, nowMs: end + DOCS_KEEP_MS + 5000 });
   assert.deepEqual(again.purged, [], "once only");
+});
+
+test("additional driver: all or nothing", () => {
+  const base = { fullName: "A B", docNumber: "X", docExpiry: "2030-01-01", nationality: "ES", street: "s", city: "c", postalCode: "1", country: "ES", phone: "+34600000000", licenseCountry: "ES", licenseIssued: "2010-01-01", licenseBSince: "2010-01-01", licenseExpiry: "2030-01-01", birthDate: "1980-01-01", docType: "passport" };
+  assert.throws(() => validateSignData({ ...base, extraDriverName: "Ana Ruiz" }), (e) => e.code === "field_required");
+  const none = validateSignData({ ...base, extraDriverDoc: "leftover" });
+  assert.equal(none.extraDriverDoc, "", "no name: the rest is dropped");
 });
 
 test("providers: own sends the invite, external is a documented stub", async () => {

@@ -6,6 +6,7 @@ import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, 
 import { blobStore, list, removeByPrefix } from "./blob.js";
 import { DEFAULT_VEHICLE_ID, getVehicle, isActiveVehicleId, vehicleOf } from "../../shared/vehicles.js";
 import { EXTRA_LABELS } from "../../shared/acta.js";
+import { EXTRA_FIELDS, EXTRA_KEYS, hasExtraDriver, missingExtra } from "../../shared/extra-driver.js";
 
 export const CONTRACT_PREFIX = process.env.CONTRACTS_BLOB_PREFIX || "campervlc-contracts/";
 // Matches TERMS_VERSION in create-checkout.js and public/contracts/contrato-v8.pdf
@@ -346,7 +347,7 @@ const REQUIRED = [
 ];
 // sex and docSupport (Spanish DNI/NIE card number): data the Interior Ministry
 // asks for every rental (Real Decreto 933/2021, annex II).
-const OPTIONAL = [["licenseNumber", 40], ["extraDriverName", 120], ["extraDriverDoc", 40], ["extraDriverLicense", 40], ["surname", 80], ["docSupport", 20]];
+const OPTIONAL = [["licenseNumber", 40], ["surname", 80], ["docSupport", 20]];
 export const SEXES = ["M", "F", "X"];
 
 /** @returns the cleaned data the contract is signed with */
@@ -358,6 +359,21 @@ export function validateSignData(input = {}) {
   }
   for (const [key, max] of OPTIONAL) data[key] = clean(input[key], max);
   data.sex = SEXES.includes(input.sex) ? input.sex : "";
+  // Additional driver: nothing, or all of it (same data as the main driver).
+  for (const [key, , type, max] of EXTRA_FIELDS) {
+    const v = clean(input[key], max);
+    data[key] =
+      type === "sex" ? (SEXES.includes(v) ? v : "") : type === "docType" ? (DOC_TYPES.includes(v) ? v : "") : v;
+  }
+  if (hasExtraDriver(data)) {
+    const gap = missingExtra(data)[0];
+    if (gap) throw new ContractError("field_required", `Missing ${gap}`);
+    if (!["extraDriverBirthDate", "extraDriverDocExpiry", "extraDriverBSince", "extraDriverLicExpiry"].every((k) => ISO_DATE.test(data[k]))) {
+      throw new ContractError("date_invalid", "Additional driver: a date is not valid");
+    }
+  } else {
+    for (const key of EXTRA_KEYS) data[key] = "";
+  }
   data.docType = DOC_TYPES.includes(input.docType) ? input.docType : null;
   if (!data.docType) throw new ContractError("field_required", "Missing docType");
   if (![data.birthDate, data.docExpiry, data.licenseIssued, data.licenseBSince, data.licenseExpiry].every((d) => ISO_DATE.test(d))) {

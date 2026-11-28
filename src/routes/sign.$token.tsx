@@ -6,6 +6,23 @@ import { ContractPreview } from "@/components/ContractPreview";
 import { CHECK_TEXT } from "@/components/sign-check-text";
 import { readMrz } from "@/components/mrz-reader";
 import { signRuleProblems } from "../../shared/sign-rules.js";
+import {
+  EXTRA_FIELDS,
+  EXTRA_KEYS,
+  hasExtraDriver,
+  missingExtra,
+} from "../../shared/extra-driver.js";
+
+// Under "Additional driver": he needs the same data as the main driver.
+const EXTRA_HINT: Record<string, string> = {
+  en: "Only if someone else will also drive. Enter the name and we will ask for the same details as yours; bring their original documents to the pickup.",
+  es: "Solo si otra persona también va a conducir. Escribe su nombre y te pediremos los mismos datos que los tuyos; trae sus documentos originales a la recogida.",
+  ru: "Только если машину будет водить ещё кто-то. Впишите имя — и мы попросим те же данные, что и ваши; возьмите на получение оригиналы его документов.",
+  uk: "Лише якщо машину кермуватиме ще хтось. Впишіть ім'я — і ми попросимо ті самі дані, що й ваші; візьміть на отримання оригінали його документів.",
+  de: "Nur wenn noch jemand fährt. Gib den Namen ein, dann fragen wir dieselben Angaben wie bei dir ab; bring die Originaldokumente zur Abholung mit.",
+  it: "Solo se guiderà anche un'altra persona. Inserisci il nome e ti chiederemo gli stessi dati dei tuoi; porta i suoi documenti originali al ritiro.",
+  nl: "Alleen als iemand anders ook rijdt. Vul de naam in, dan vragen we dezelfde gegevens als die van jou; neem de originele documenten mee bij het ophalen.",
+};
 import { DocScanner, type ScanTexts } from "@/components/DocScanner";
 import { AnnexPreview, type AnnexActa } from "@/components/AnnexPreview";
 import { IN_PERSON_TEXT } from "@/components/in-person-text";
@@ -1068,7 +1085,11 @@ function SignPage() {
     return j;
   }
 
-  const filled = BASE_FIELDS.every((k) => (form[k] || "").trim()) && !!form.sex;
+  const extraOn = hasExtraDriver(form);
+  const filled =
+    BASE_FIELDS.every((k) => (form[k] || "").trim()) &&
+    !!form.sex &&
+    missingExtra(form).length === 0;
   const allConsents = [
     "readContract",
     "electronicSignature",
@@ -1158,16 +1179,7 @@ function SignPage() {
     setBusy(true);
     try {
       const data: Record<string, string> = {};
-      for (const k of [
-        ...MAIN_FIELDS,
-        "docType",
-        "extraDriverName",
-        "extraDriverDoc",
-        "extraDriverLicense",
-        "surname",
-        "sex",
-        "docSupport",
-      ]) {
+      for (const k of [...MAIN_FIELDS, "docType", ...EXTRA_KEYS, "surname", "sex", "docSupport"]) {
         data[k] = (form[k] || "").trim();
       }
       await post({ action: "submit", data });
@@ -1664,18 +1676,63 @@ function SignPage() {
             </div>
 
             <h3 className="mt-5 text-sm font-semibold">{t.extraDriver}</h3>
-            <div className="mt-2 grid gap-3 sm:grid-cols-3">
-              {(["extraDriverName", "extraDriverDoc", "extraDriverLicense"] as const).map((k) => (
-                <label key={k} className="block text-sm">
-                  <span className="mb-1 block text-muted-foreground">{t.labels[k]}</span>
-                  <input
-                    className={inputCls}
-                    value={form[k] || ""}
-                    onChange={(e) => set(k, e.target.value)}
-                    autoComplete="off"
-                  />
-                </label>
-              ))}
+            <p className="mt-1 text-xs text-muted-foreground">{EXTRA_HINT[lang]}</p>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              {EXTRA_FIELDS.filter(([k]) => k === "extraDriverName" || extraOn).map(
+                ([k, main, type]) => {
+                  const required = extraOn;
+                  const rule = (form[k] || "").trim() ? ruleFor(k) : undefined;
+                  const missing =
+                    (required && tried && !(form[k] || "").trim()) || (!!rule && tried);
+                  const label =
+                    type === "sex"
+                      ? t.sexLabel
+                      : main === "licenseBSince"
+                        ? c.bSinceLabel
+                        : main === "licenseNumber"
+                          ? t.labels.extraDriverLicense
+                          : t.labels[main];
+                  const cls = `${inputCls} ${missing ? "border-destructive ring-1 ring-destructive" : ""}`;
+                  return (
+                    <label key={k} className="block text-sm">
+                      <span
+                        className={`mb-1 block ${missing ? "text-destructive" : "text-muted-foreground"}`}
+                      >
+                        {label} {required && <span className="text-destructive">*</span>}
+                      </span>
+                      {type === "sex" || type === "docType" ? (
+                        <select
+                          className={cls}
+                          value={form[k] || ""}
+                          onChange={(e) => set(k, e.target.value)}
+                          data-missing={missing || undefined}
+                        >
+                          <option value="">{t.choose}</option>
+                          {Object.entries(type === "sex" ? t.sexes : t.docTypes).map(([v, l]) => (
+                            <option key={v} value={v}>
+                              {l}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        <input
+                          className={cls}
+                          type={type === "date" ? "date" : type === "tel" ? "tel" : "text"}
+                          value={form[k] || ""}
+                          onChange={(e) => set(k, e.target.value)}
+                          autoComplete="off"
+                          data-missing={missing || undefined}
+                        />
+                      )}
+                      {rule && (
+                        <span className="mt-1 block text-xs text-destructive">
+                          {(c.rules as Record<string, string>)[rule]}
+                        </span>
+                      )}
+                    </label>
+                  );
+                },
+              )}
             </div>
           </section>
 

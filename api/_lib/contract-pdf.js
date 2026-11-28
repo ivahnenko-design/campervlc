@@ -424,27 +424,36 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
   fillBlanks(pdf, bold, contract, data, meta?.guestSignedAt ?? meta?.signedAt ?? Date.now());
   await stampSignatureBlock(pdf, bold, contract, data, signaturePng, owner);
   const actaOverflow = await fillActaPage(pdf, bold, contract, acta, { lesseePng: signaturePng, lessorPng: owner?.signaturePng || null });
-  const page = pdf.addPage([595.28, 841.89]);
+  let page = pdf.addPage([595.28, 841.89]);
   const M = 48;
   const W = page.getWidth() - M * 2;
   let y = page.getHeight() - M;
   const ink = rgb(0.1, 0.1, 0.1);
   const grey = rgb(0.4, 0.4, 0.4);
+  // The data sheet runs onto a second page when it is long (e.g. an additional driver).
+  const ensure = (h) => {
+    if (y - h >= M) return;
+    page = pdf.addPage([595.28, 841.89]);
+    y = page.getHeight() - M;
+  };
 
   const text = (t, { size = 9.5, f = font, x = M, color = ink } = {}) => {
+    ensure(size + 4);
     page.drawText(pdfText(t), { x, y, size, font: f, color });
     y -= size + 4;
   };
   const para = (t, opts = {}) => {
     const size = opts.size || 9;
     for (const l of wrap(font, t, size, W - (opts.indent || 0))) {
+      ensure(size + 3);
       page.drawText(l, { x: M + (opts.indent || 0), y, size, font: opts.f || font, color: opts.color || ink });
       y -= size + 3;
     }
   };
   const row = (label, value) => {
-    page.drawText(pdfText(label), { x: M, y, size: 9, font: bold, color: grey });
     const lines = wrap(font, value || "-", 9.5, W - 150);
+    ensure(Math.max(1, lines.length) * 12 + 2);
+    page.drawText(pdfText(label), { x: M, y, size: 9, font: bold, color: grey });
     lines.forEach((l, i) => page.drawText(l, { x: M + 150, y: y - i * 12, size: 9.5, font, color: ink }));
     y -= Math.max(1, lines.length) * 12 + 2;
   };
@@ -472,7 +481,23 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
     `${data.licenseNumber ? `${data.licenseNumber} ` : ""}(${data.licenseCountry})${data.licenseIssued ? `, expedido ${data.licenseIssued}` : ""}, caduca ${data.licenseExpiry}${data.licenseBSince ? `, clase B desde ${data.licenseBSince}` : ""}`,
   );
   if (data.extraDriverName) {
-    row("Conductor adicional", `${data.extraDriverName} - doc. ${data.extraDriverDoc || "-"} - permiso ${data.extraDriverLicense || "-"}`);
+    y -= 4;
+    text("Conductor adicional", { size: 10.5, f: bold });
+    row("Nombre y apellidos", data.extraDriverName);
+    if (data.extraDriverDocType) {
+      // Full data (contract v8+, Real Decreto 933/2021).
+      row("Documento", `${DOC_LABEL[data.extraDriverDocType] || data.extraDriverDocType} ${data.extraDriverDoc}${data.extraDriverDocExpiry ? `, caduca ${data.extraDriverDocExpiry}` : ""}`);
+      row("Fecha de nacimiento", data.extraDriverBirthDate);
+      row("Nacionalidad", data.extraDriverNationality);
+      row("Domicilio", `${data.extraDriverStreet}, ${data.extraDriverPostalCode} ${data.extraDriverCity}, ${data.extraDriverCountry}`);
+      row("Telefono", data.extraDriverPhone);
+      row(
+        "Permiso de conducir",
+        `${data.extraDriverLicense} (${data.extraDriverLicCountry}), caduca ${data.extraDriverLicExpiry}, clase B desde ${data.extraDriverBSince}`,
+      );
+    } else {
+      row("Documento / permiso", `doc. ${data.extraDriverDoc || "-"} - permiso ${data.extraDriverLicense || "-"}`);
+    }
   }
   y -= 4;
   rule();
@@ -508,6 +533,7 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
   // Two signatures side by side: the guest (drawn now) and the company.
   const boxW = (W - 20) / 2;
   const boxH = 84;
+  ensure(boxH + 60);
   const top = y;
   const sigBox = async (x, title, name, png) => {
     page.drawText(pdfText(title), { x, y: top, size: 10.5, font: bold, color: ink });

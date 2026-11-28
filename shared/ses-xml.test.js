@@ -57,3 +57,21 @@ test("what is missing is reported, not invented", () => {
   assert.ok(problems.some((p) => p.includes("Narnia")));
   assert.ok(problems.some((p) => p.includes("пробег")));
 });
+
+test("additional driver goes as CS with his own data; rules apply to him too", async () => {
+  const { signRuleProblems } = await import("./sign-rules.js");
+  const extra = {
+    extraDriverName: "Ana Ruiz Gómez", extraDriverSex: "F", extraDriverDocType: "passport", extraDriverDoc: "PA1234567",
+    extraDriverDocExpiry: "2030-01-01", extraDriverBirthDate: "1992-02-02", extraDriverNationality: "Ukraine",
+    extraDriverStreet: "Main st 5", extraDriverCity: "Kyiv", extraDriverPostalCode: "01001", extraDriverCountry: "Ukraine",
+    extraDriverPhone: "+380501112233", extraDriverLicense: "ABC123", extraDriverLicCountry: "Ukraine",
+    extraDriverBSince: "2012-01-01", extraDriverLicExpiry: "2031-01-01",
+  };
+  const { xml, problems } = buildSesRentalXml({ contract, data: { ...data, ...extra }, vehicle: getVehicle("vlc-yearling"), kmPickup: 1, guestIne: "28079" });
+  assert.deepEqual(problems, []);
+  assert.match(xml, /<rol>CS<\/rol>/);
+  assert.match(xml, /<nombreMunicipio>Kyiv<\/nombreMunicipio>/);
+  assert.match(xml, /<nacionalidad>UKR<\/nacionalidad>/);
+  const young = signRuleProblems({ ...data, ...extra, extraDriverBirthDate: "2005-01-01" }, { startDate: "2026-11-27", endDate: "2026-11-30", today: "2026-11-28" });
+  assert.ok(young.some((p) => p.field === "extraDriverBirthDate" && p.code === "age_under_25"));
+});

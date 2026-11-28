@@ -3,6 +3,7 @@
 // Real Decreto 933/2021). Pure: the order page builds it from the contract data
 // and offers it as a file to upload at hospedajes.ses.mir.es.
 import { toIso3 } from "./iso3.js";
+import { extraAsMain, hasExtraDriver } from "./extra-driver.js";
 
 const NS = "http://www.neg.hospedajes.mir.es/altaAlquilerVehiculo";
 const DOC = { dni: "NIF", nie: "NIE", passport: "PAS", id_card: "OTRO" };
@@ -68,7 +69,7 @@ function address(a, pad) {
  * @param {string} [p.guestIne]  INE code of the guest's town when they live in Spain
  * @returns {{ xml: string, problems: string[] }} problems: what the ministry will reject
  */
-export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn = null, guestIne = "" }) {
+export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn = null, guestIne = "", extraIne = "" }) {
   const d = data || {};
   const problems = [];
   const need = (ok, what) => {
@@ -110,7 +111,8 @@ export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn 
   if (d.nationality && !nat) problems.push(`гражданство «${d.nationality}» не распознано`);
 
   const P = "            ";
-  const person = (rol) =>
+  const person = (rol, x = null) => (x ? personXml(rol, x) : mainXml(rol));
+  const mainXml = (rol) =>
     `      <persona>\n        <datosPersona>\n` +
     tag("rol", rol, "          ") +
     tag("nombre", nombre, "          ") +
@@ -142,6 +144,44 @@ export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn 
     tag("numero", d.licenseNumber, "          ") +
     `        </permisoConducir>\n` +
     `      </persona>\n`;
+
+  // Additional driver (conductor secundario), same blocks as the main one.
+  const personXml = (rol, x) => {
+    const xn = splitName(x.fullName, "");
+    const xpais = toIso3(x.country);
+    return (
+      `      <persona>\n        <datosPersona>\n` +
+      tag("rol", rol, "          ") +
+      tag("nombre", latin(xn.given), "          ") +
+      tag("apellido1", latin(xn.first), "          ") +
+      tag("apellido2", latin(xn.second), "          ") +
+      tag("tipoDocumento", DOC[x.docType] || "", "          ") +
+      tag("numeroDocumento", String(x.docNumber || "").replace(/\s/g, "").toUpperCase(), "          ") +
+      tag("fechaNacimiento", x.birthDate, "          ") +
+      tag("nacionalidad", toIso3(x.nationality), "          ") +
+      tag("sexo", SEX[x.sex], "          ") +
+      `          <direccion>\n` +
+      address({ direccion: x.street, codigoMunicipio: extraIne, nombreMunicipio: x.city, codigoPostal: x.postalCode, pais: xpais }, P) +
+      `          </direccion>\n` +
+      tag("telefono", phone(x.phone), "          ") +
+      `        </datosPersona>\n        <permisoConducir>\n` +
+      tag("tipo", "B", "          ") +
+      tag("validez", x.licenseExpiry, "          ") +
+      tag("numero", x.licenseNumber, "          ") +
+      `        </permisoConducir>\n      </persona>\n`
+    );
+  };
+  const extra = hasExtraDriver(d) ? extraAsMain(d) : null;
+  if (extra) {
+    const xn = splitName(extra.fullName, "");
+    need(latin(xn.given) && latin(xn.first), "имя и фамилия второго водителя");
+    need(DOC[extra.docType] !== "NIF" || latin(xn.second), "вторая фамилия второго водителя (DNI)");
+    need(DOC[extra.docType] && extra.docNumber, "документ второго водителя");
+    need(extra.street && extra.postalCode, "адрес второго водителя");
+    need(toIso3(extra.country), `страна второго водителя («${extra.country}» не распознана)`);
+    need(toIso3(extra.country) !== "ESP" || /^\d{5}$/.test(extraIne || ""), "код INE города второго водителя");
+    need(extra.licenseNumber && extra.licenseExpiry, "права второго водителя");
+  }
 
   const place = (name) =>
     pick
@@ -176,6 +216,7 @@ export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn 
     `      </vehiculo>\n` +
     person("TI") +
     person("CP") +
+    (extra ? person("CS", extra) : "") +
     `    </comunicacion>\n  </solicitud>\n</ns2:peticion>\n`;
   return { xml, problems };
 }

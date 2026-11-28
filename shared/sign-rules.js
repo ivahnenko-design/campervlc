@@ -3,6 +3,8 @@
 // Contract 2.1: drivers at least 25, licence category B held for more than
 // 2 years (the insurer's condition); documents valid for the whole rental.
 
+import { MAIN_TO_EXTRA, extraAsMain, hasExtraDriver } from "./extra-driver.js";
+
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const DNI_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE";
 
@@ -39,7 +41,18 @@ export function validPhone(value) {
  * @param {{ startDate: string, endDate: string, today?: string }} rental
  * @returns {{ field: string, code: string }[]} empty when everything is fine
  */
-export function signRuleProblems(data, { startDate, endDate, today = new Date().toISOString().slice(0, 10) }) {
+export function signRuleProblems(data, rental) {
+  const out = mainRuleProblems(data, rental);
+  // The same rules for the additional driver, reported on his own fields.
+  if (hasExtraDriver(data)) {
+    for (const p of mainRuleProblems(extraAsMain(data), rental)) {
+      if (MAIN_TO_EXTRA[p.field]) out.push({ field: MAIN_TO_EXTRA[p.field], code: p.code });
+    }
+  }
+  return out;
+}
+
+function mainRuleProblems(data, { startDate, endDate, today = new Date().toISOString().slice(0, 10) }) {
   const out = [];
   const add = (field, code) => out.push({ field, code });
   const date = (k) => (ISO.test(data[k] || "") ? data[k] : null);

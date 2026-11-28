@@ -107,8 +107,21 @@ const FIELDS: [string, string][] = [
   ["licenseBSince", "Категория B с"],
   ["licenseExpiry", "Права до"],
   ["extraDriverName", "Второй водитель"],
+  ["extraDriverSex", "Его пол"],
+  ["extraDriverDocType", "Его документ (тип)"],
   ["extraDriverDoc", "Его документ"],
+  ["extraDriverDocExpiry", "Его документ до"],
+  ["extraDriverBirthDate", "Его дата рождения"],
+  ["extraDriverNationality", "Его гражданство"],
+  ["extraDriverStreet", "Его адрес"],
+  ["extraDriverCity", "Его город"],
+  ["extraDriverPostalCode", "Его индекс"],
+  ["extraDriverCountry", "Его страна"],
+  ["extraDriverPhone", "Его телефон"],
   ["extraDriverLicense", "Его права"],
+  ["extraDriverLicCountry", "Его права выданы"],
+  ["extraDriverBSince", "Его категория B с"],
+  ["extraDriverLicExpiry", "Его права до"],
 ];
 const DOC_SLOTS: [string, string][] = [
   ["idFront", "Документ"],
@@ -448,7 +461,11 @@ export function OrderView({
                     <div key={k} className="contents">
                       <dt className="text-muted-foreground">{label}</dt>
                       <dd className="break-words">
-                        {k === "sex" ? SEX_RU[data[k]] || data[k] : data[k]}
+                        {k === "sex" || k === "extraDriverSex"
+                          ? SEX_RU[data[k]] || data[k]
+                          : k === "extraDriverDocType"
+                            ? DOC_TYPE[data[k]] || data[k]
+                            : data[k]}
                       </dd>
                     </div>
                   ))}

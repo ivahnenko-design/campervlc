@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Camera, Check, FileText, Loader2, RotateCw, X } from "lucide-react";
 import { CHECK_TEXT } from "@/components/sign-check-text";
 import { signRuleProblems } from "../../../shared/sign-rules.js";
+import { EXTRA_FIELDS } from "../../../shared/extra-driver.js";
 
 // Pickup, one step per screen (phone first). Everything typed or photographed
 // is saved on the server right away, so leaving the screen never loses work:
@@ -55,7 +56,12 @@ const slotsFor = (docType: string) =>
     ? ["idFront", "licenseFront", "licenseBack"]
     : ["idFront", "idBack", "licenseFront", "licenseBack"];
 
-type F = [key: string, label: string, type: "text" | "date" | "tel" | "sex", optional?: boolean];
+type F = [
+  key: string,
+  label: string,
+  type: "text" | "date" | "tel" | "sex" | "docType",
+  optional?: boolean,
+];
 const GROUPS: [string, F[]][] = [
   [
     "Клиент",
@@ -90,11 +96,30 @@ const GROUPS: [string, F[]][] = [
     ],
   ],
 ];
-const EXTRA_DRIVER: F[] = [
-  ["extraDriverName", "Имя и фамилия", "text", true],
-  ["extraDriverDoc", "Номер документа", "text", true],
-  ["extraDriverLicense", "Номер прав", "text", true],
-];
+// Same data as the main driver (Interior Ministry, insurer's age/licence rules).
+const EXTRA_LABEL: Record<string, string> = {
+  extraDriverName: "Имя и фамилия (как в документе)",
+  extraDriverSex: "Пол",
+  extraDriverDocType: "Документ",
+  extraDriverDoc: "Номер документа",
+  extraDriverDocExpiry: "Документ действителен до",
+  extraDriverBirthDate: "Дата рождения",
+  extraDriverNationality: "Гражданство",
+  extraDriverStreet: "Улица и дом",
+  extraDriverCity: "Город",
+  extraDriverPostalCode: "Индекс",
+  extraDriverCountry: "Страна",
+  extraDriverPhone: "Телефон",
+  extraDriverLicense: "Номер прав",
+  extraDriverLicCountry: "Права: страна выдачи",
+  extraDriverBSince: "Категория B с",
+  extraDriverLicExpiry: "Права действительны до",
+};
+const EXTRA_DRIVER: F[] = EXTRA_FIELDS.map(([k, , type]) => [
+  k,
+  EXTRA_LABEL[k] || k,
+  type === "sex" || type === "docType" ? type : (type as "text" | "date" | "tel"),
+]);
 const REQUIRED = GROUPS.flatMap(([, fs]) => fs.filter((f) => !f[3]));
 const ALL_KEYS = [
   ...GROUPS.flatMap(([, fs]) => fs.map((f) => f[0])),
@@ -497,7 +522,9 @@ export function HandoverWizard({
         : [],
     [data, detail],
   );
-  const missing = REQUIRED.filter(([k]) => !(data[k] || "").trim());
+  const missing = [...REQUIRED, ...(showExtra ? EXTRA_DRIVER : [])].filter(
+    ([k]) => !(data[k] || "").trim(),
+  );
   const changedSinceVerify =
     !!detail?.verification &&
     ALL_KEYS.some((k) => (detail.verification!.data[k] || "") !== (data[k] || "").trim());
@@ -590,6 +617,19 @@ export function HandoverWizard({
             <option value="M">Мужской</option>
             <option value="F">Женский</option>
             <option value="X">Другое / не указан</option>
+          </select>
+        ) : type === "docType" ? (
+          <select
+            className={`${inputCls} ${bad ? "border-destructive" : ""}`}
+            value={data[k] || ""}
+            onChange={(e) => set(k, e.target.value)}
+          >
+            <option value="">Выберите</option>
+            {DOC_TYPES.map(([v, l]) => (
+              <option key={v} value={v}>
+                {l}
+              </option>
+            ))}
           </select>
         ) : (
           <input

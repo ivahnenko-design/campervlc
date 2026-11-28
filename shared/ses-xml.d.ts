@@ -21,4 +21,5 @@ export function buildSesRentalXml(p: {
   kmPickup: number | null;
   kmReturn?: number | null;
   guestIne?: string;
+  extraIne?: string;
 }): { xml: string; problems: string[] };
