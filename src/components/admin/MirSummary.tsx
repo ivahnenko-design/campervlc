@@ -100,47 +100,52 @@ export function MirSummary({
   const address = [d.street, d.postalCode].filter(Boolean).join(", ");
   const docSupportNeeded = d.docType === "dni" || d.docType === "nie";
 
+  // "Carrer de Nino Bravo, 3, 46013 Valencia" -> street, postal code, town.
+  const pa = /^(.*),\s*(\d{5})\s+(.+)$/.exec(v?.pickupAddress || "");
+  const place: [string, string][] = [
+    ["Dirección", pa ? pa[1] : v?.pickupAddress || ""],
+    ["País", "España"],
+    ["Provincia", pa ? pa[3] : ""],
+    ["Municipio", pa ? pa[3] : ""],
+    ["Código postal", pa ? pa[2] : ""],
+  ];
+  const person: [string, string, boolean?][] = [
+    ["Nombre", n.given],
+    ["Primer apellido", n.first],
+    ["Segundo apellido", n.second, true],
+    ["Sexo", SEX_ES[d.sex] || ""],
+    ["Tipo de documento", DOC_ES[d.docType] || ""],
+    ["Número de documento", d.docNumber || ""],
+    ...(docSupportNeeded
+      ? ([["Número de soporte", d.docSupport || ""]] as [string, string][])
+      : []),
+    ["Nacionalidad", d.nationality || ""],
+    ["Fecha de nacimiento", es(d.birthDate)],
+    ["Dirección", address],
+    ["Localidad", d.city || ""],
+    ["País", d.country || ""],
+    ["Teléfono móvil", d.phone || row.phone || ""],
+    ["Correo electrónico", row.email || ""],
+  ];
+
+  // Same order as the steps of the form "Alta comunicación → Alquiler de vehículo".
   const groups: [string, [string, string, boolean?][]][] = [
     [
-      "Arrendatario y conductor principal",
+      "1. Datos del contrato",
       [
-        ["Nombre", n.given],
-        ["Primer apellido", n.first],
-        ["Segundo apellido", n.second, true],
-        ["Sexo", SEX_ES[d.sex] || ""],
-        ["Tipo de documento", DOC_ES[d.docType] || ""],
-        ["Número de documento", d.docNumber || ""],
-        ...(docSupportNeeded
-          ? ([["Número de soporte", d.docSupport || ""]] as [string, string][])
-          : []),
-        ["Nacionalidad", d.nationality || ""],
-        ["Fecha de nacimiento", es(d.birthDate)],
-        ["Dirección", address],
-        ["Localidad", d.city || ""],
-        ["País de residencia", d.country || ""],
-        ["Teléfono móvil", d.phone || row.phone || ""],
-        ["Correo electrónico", row.email || ""],
-        ["Permiso: tipo", "B"],
-        ["Permiso: número", d.licenseNumber || ""],
-        ["Permiso: validez", es(d.licenseExpiry)],
-        ["Permiso: país", d.licenseCountry || ""],
-      ],
-    ],
-    [
-      "Contrato",
-      [
-        ["Número de referencia", row.number || row.id],
-        ["Fecha", esTime(row.guestSignedAt || row.signedAt)],
-        ["Lugar", v?.city.es || ""],
-        ["Lugar de recogida", v?.pickupAddress || ""],
+        ["Referencia", row.number || row.id],
+        ["Fecha del contrato", esTime(row.guestSignedAt || row.signedAt)],
         ["Fecha y hora de recogida", `${es(row.startDate)} ${row.pickupTime || ""}`.trim()],
-        ["Lugar de devolución", v?.pickupAddress || ""],
-        ["País de devolución", "España"],
         ["Fecha y hora de devolución", `${es(row.endDate)} ${row.returnTime || ""}`.trim()],
+        ...place.map(([l, val]) => [`Recogida: ${l}`, val] as [string, string]),
+        ["Devolución", "Rellenar con la dirección de recogida"],
+        ["Tipo de pago", PAY_ES[row.source] || ""],
+        ["Titular del pago", [n.given, n.first, n.second].filter(Boolean).join(" ")],
+        ["Referencia de la reserva", row.bookingRef || "", true],
       ],
     ],
     [
-      "Vehículo",
+      "2. Datos del vehículo",
       [
         ["Marca", v?.brand || ""],
         ["Modelo", v?.model || ""],
@@ -150,15 +155,17 @@ export function MirSummary({
         ["Tipo", "Autocaravana"],
       ],
     ],
+    ["3. Datos del titular", person],
     [
-      "Pago",
+      "4. Datos del conductor principal (el mismo titular)",
       [
-        ["Tipo de pago", PAY_ES[row.source] || ""],
-        ["Titular", [n.given, n.first, n.second].filter(Boolean).join(" ")],
-        ["Referencia", row.bookingRef || ""],
+        ["Permiso: tipo", "B"],
+        ["Permiso: número", d.licenseNumber || ""],
+        ["Permiso: validez", es(d.licenseExpiry)],
+        ["Permiso: país", d.licenseCountry || ""],
       ],
     ],
-    ["Arrendador", LESSOR],
+    ["Arrendador (datos de la entidad)", LESSOR],
   ];
 
   const missing = groups
