@@ -14,7 +14,7 @@ export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
 });
 
-const SECTIONS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"] as const;
+const SECTIONS = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"] as const;
 
 function PrivacyPage() {
   const { t } = useTranslation();
@@ -32,7 +32,7 @@ function PrivacyPage() {
               <h2 className="font-display text-lg text-foreground mb-2">
                 {t(`privacy.${s}_title`)}
               </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
                 {t(`privacy.${s}_body`)}
               </p>
             </div>

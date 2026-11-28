@@ -1,5 +1,6 @@
 import { track } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
+import { COOKIE_SETTINGS_LABEL, openCookieSettings } from "@/components/CookieBanner";
 import { Link } from "@tanstack/react-router";
 import { Instagram, MessageCircle } from "lucide-react";
 import { INSTAGRAM_URL, buildWhatsAppLink } from "@/lib/constants";
@@ -29,6 +30,11 @@ export function Footer() {
             <li><Link to="/privacy" className="hover:text-foreground transition-colors">{t("footer.privacy")}</Link></li>
             <li><Link to="/terms" className="hover:text-foreground transition-colors">{t("footer.terms")}</Link></li>
             <li><Link to="/cookies" className="hover:text-foreground transition-colors">{t("footer.cookies")}</Link></li>
+            <li>
+              <button type="button" onClick={openCookieSettings} className="hover:text-foreground transition-colors">
+                {COOKIE_SETTINGS_LABEL[normalizeLanguage(i18n.language) ?? "en"] || COOKIE_SETTINGS_LABEL.en}
+              </button>
+            </li>
             <li><Link to="/condiciones" className="hover:text-foreground transition-colors">{t("footer.conditions")}</Link></li>
             <li><Link to="/manage-booking" className="hover:text-foreground transition-colors">{t("footer.manage")}</Link></li>
             <li><Link to="/condiciones" hash="cancelacion" className="hover:text-foreground transition-colors">{t("footer.cancellationPolicy")}</Link></li>

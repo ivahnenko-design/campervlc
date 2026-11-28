@@ -66,7 +66,7 @@ export function LanguageSuggestion() {
       role="dialog"
       aria-label={text}
       lang={offer}
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-border bg-surface/95 px-4 py-3 text-sm text-foreground shadow-2xl backdrop-blur"
+      className="fixed inset-x-3 bottom-3 z-[60] [[data-cookie-banner]_&]:bottom-32 mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-border bg-surface/95 px-4 py-3 text-sm text-foreground shadow-2xl backdrop-blur"
     >
       <span className="text-lg leading-none">{flag}</span>
       <span className="flex-1">{text}</span>

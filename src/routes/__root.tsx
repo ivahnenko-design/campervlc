@@ -14,6 +14,7 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import { LanguageSuggestion } from "../components/LanguageSuggestion";
+import { CookieBanner } from "../components/CookieBanner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import {
   getI18nForLanguage,
@@ -111,13 +112,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#0f1b2d" },
     ],
     scripts: [
+      // Consent mode first: Google tags set no cookies until the visitor accepts
+      // them in the cookie banner (CookieBanner.tsx, stored in localStorage).
+      {
+        children:
+          "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} var cc = null; try { cc = localStorage.getItem('cookieConsent'); } catch (e) {} gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 }); if (cc === 'granted') gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); gtag('js', new Date()); gtag('config', 'G-83QK16R5R5');",
+      },
       {
         src: "https://www.googletagmanager.com/gtag/js?id=G-83QK16R5R5",
         async: true,
-      },
-      {
-        children:
-          "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-83QK16R5R5');",
       },
       // Google Ads tag (account 241-125-4841 "Camper Retreat VLC"), same dataLayer.
       {
@@ -243,6 +246,7 @@ function RootComponent() {
         <RootHead />
         <Outlet />
         <LanguageSuggestion />
+        <CookieBanner />
       </QueryClientProvider>
     </I18nextProvider>
   );

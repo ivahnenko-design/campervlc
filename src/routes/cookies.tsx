@@ -36,7 +36,7 @@ function CookiesPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border/40">
-              {(["row1", "row2", "row3"] as const).map((row) => (
+              {(["row1", "row2", "row3", "row4"] as const).map((row) => (
                 <tr key={row} className="bg-background">
                   <td className="px-4 py-3 text-muted-foreground">{t(`cookies.${row}_type`)}</td>
                   <td className="px-4 py-3 font-mono text-xs text-foreground">{t(`cookies.${row}_name`)}</td>
