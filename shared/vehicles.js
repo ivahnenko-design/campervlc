@@ -36,9 +36,10 @@ export const VEHICLES = [
     vin: "VF1VC000171608514",
     color: "Blanco",
     // Interior Ministry codes (SES.HOSPEDAJES): brand table and the pickup
-    // address with the INE code of the town (Valencia = 46250).
+    // place as registered there for Camper Retreat S.L. (entity 0000321266,
+    // establishment "Camper Retreat VLC - Parking"), INE code Valencia = 46250.
     sesBrand: "MCLOUIS",
-    sesPickup: { direccion: "Carrer de Nino Bravo, 3", codigoMunicipio: "46250", codigoPostal: "46013" },
+    sesPickup: { direccion: "Camí del Ribàs, 23", codigoMunicipio: "46250", codigoPostal: "46026" },
     name: "McLouis Yearling 89G",
     capacity: 5,
     // Who gets this camper's bookings, cancellations and signed contracts.

@@ -11,6 +11,7 @@ import { extraAsMain, hasExtraDriver } from "../../../shared/extra-driver.js";
 
 const LESSOR: [string, string][] = [
   ["NIF/CIF", "B56742075"],
+  ["Entidad en SES.HOSPEDAJES", "0000321266 - CAMPER RETREAT SL"],
   ["Nombre de la compañía", "Camper Retreat S.L."],
   ["Dirección", "Calle Donoso Cortés 26, 5.º izq."],
   ["Municipio", "Alicante"],
@@ -90,13 +91,14 @@ export function MirSummary({
   const docSupportNeeded = d.docType === "dni" || d.docType === "nie";
 
   // "Carrer de Nino Bravo, 3, 46013 Valencia" -> street, postal code, town.
-  const pa = /^(.*),\s*(\d{5})\s+(.+)$/.exec(v?.pickupAddress || "");
+  // The pickup place registered at the ministry (shared/vehicles.js sesPickup).
+  const sp = v?.sesPickup || null;
   const place: [string, string][] = [
-    ["Dirección", pa ? pa[1] : v?.pickupAddress || ""],
+    ["Dirección", sp?.direccion || ""],
     ["País", "España"],
-    ["Provincia", pa ? pa[3] : ""],
-    ["Municipio", pa ? pa[3] : ""],
-    ["Código postal", pa ? pa[2] : ""],
+    ["Provincia", sp ? "Valencia/València" : ""],
+    ["Municipio", sp ? "Valencia" : ""],
+    ["Código postal", sp?.codigoPostal || ""],
   ];
   const person: [string, string, boolean?][] = [
     ["Nombre", n.given],
