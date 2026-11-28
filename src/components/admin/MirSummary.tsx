@@ -49,6 +49,24 @@ const esTime = (t: number | null | undefined) =>
       })
     : "";
 
+export interface SesState {
+  status: "needs_data" | "sent" | "ok" | "error" | "failed";
+  lote: string | null;
+  at: number;
+  checkedAt: number | null;
+  message: string;
+  errors: string[];
+  problems: string[];
+  ine: { guest?: string; extra?: string };
+}
+const SES_LABEL: Record<SesState["status"], [string, string]> = {
+  ok: ["Принято МВД", "text-emerald-500"],
+  sent: ["Отправлено в МВД, ждём обработки", "text-amber-500"],
+  error: ["МВД отклонило сообщение", "text-destructive"],
+  needs_data: ["Не отправлено: не хватает данных", "text-destructive"],
+  failed: ["Не удалось связаться с МВД", "text-destructive"],
+};
+
 interface Row {
   number?: string;
   id: string;
@@ -72,16 +90,37 @@ export function MirSummary({
   guestName,
   kmPickup,
   kmReturn,
+  signed = false,
+  ses = null,
+  sesOn = false,
+  onSes,
 }: {
   row: Row;
   data: Record<string, string> | null;
   guestName: string;
   kmPickup: number | null;
   kmReturn: number | null;
+  signed?: boolean;
+  ses?: SesState | null;
+  sesOn?: boolean;
+  onSes?: (
+    action: "ses_send" | "ses_check",
+    ine?: { guest: string; extra: string },
+  ) => Promise<void>;
 }) {
   const [copied, setCopied] = useState<string | null>(null);
-  const [ine, setIne] = useState("");
-  const [xIne, setXIne] = useState("");
+  const [ine, setIne] = useState(ses?.ine?.guest || "");
+  const [xIne, setXIne] = useState(ses?.ine?.extra || "");
+  const [busy, setBusy] = useState(false);
+  const run = async (action: "ses_send" | "ses_check") => {
+    if (!onSes) return;
+    setBusy(true);
+    try {
+      await onSes(action, { guest: ine.trim(), extra: xIne.trim() });
+    } finally {
+      setBusy(false);
+    }
+  };
   const d = data || {};
   const v = getVehicle(row.vehicleId || "") || getVehicle("vlc-yearling");
   const n = splitName(d.fullName || guestName, d.surname);
@@ -193,7 +232,7 @@ export function MirSummary({
   const extraOld = hasExtraDriver(d) && !d.extraDriverDocType ? d.extraDriverName : "";
 
   const livesInSpain = toIso3(d.country) === "ESP";
-  const ses = buildSesRentalXml({
+  const file = buildSesRentalXml({
     contract: row,
     data: d,
     vehicle: v,
@@ -203,7 +242,7 @@ export function MirSummary({
     extraIne: xIne.trim(),
   });
   const download = () => {
-    const blob = new Blob([ses.xml], { type: "application/xml" });
+    const blob = new Blob([file.xml], { type: "application/xml" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -247,6 +286,62 @@ export function MirSummary({
       {missing.length > 0 && (
         <p className="mt-2 text-xs text-destructive">Не хватает: {missing.join(", ")}.</p>
       )}
+      {sesOn && signed && (
+        <div className="mt-3 rounded-xl border border-border p-3">
+          <p className="text-sm font-semibold">Автоматическая отправка в МВД</p>
+          {ses ? (
+            <>
+              <p className={`mt-1 text-sm ${SES_LABEL[ses.status]?.[1] || ""}`}>
+                {SES_LABEL[ses.status]?.[0] || ses.status}
+                <span className="text-xs text-muted-foreground">
+                  {" "}
+                  · {esTime(ses.checkedAt || ses.at)}
+                  {ses.lote ? ` · пакет ${ses.lote.slice(0, 8)}` : ""}
+                </span>
+              </p>
+              {ses.message && ses.message !== "Ok" && ses.status !== "ok" && (
+                <p className="mt-1 text-xs text-muted-foreground">{ses.message}</p>
+              )}
+              {[...(ses.problems || []), ...(ses.errors || [])].length > 0 && (
+                <ul className="mt-1 list-disc pl-4 text-xs text-destructive">
+                  {[...(ses.problems || []), ...(ses.errors || [])].map((e) => (
+                    <li key={e}>{e}</li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ) : (
+            <p className="mt-1 text-xs text-muted-foreground">
+              Договор подписан до включения автоотправки — отправьте кнопкой ниже.
+            </p>
+          )}
+          <div className="mt-2 flex gap-2">
+            {ses?.status !== "ok" && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void run("ses_send")}
+                className="flex-1 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40"
+              >
+                {ses ? "Отправить в МВД ещё раз" : "Отправить в МВД"}
+              </button>
+            )}
+            {ses?.status === "sent" && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void run("ses_check")}
+                className="flex-1 rounded-full border border-border px-4 py-2 text-sm font-semibold disabled:opacity-40"
+              >
+                Проверить статус
+              </button>
+            )}
+          </div>
+          <p className="mt-2 text-[11px] text-muted-foreground">
+            Код INE (если клиент живёт в Испании) берётся из поля в блоке ниже.
+          </p>
+        </div>
+      )}
       <div className="mt-3 rounded-xl border border-border p-3">
         <p className="text-sm font-semibold">Файл для загрузки в МВД</p>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -282,16 +377,16 @@ export function MirSummary({
             />
           </label>
         )}
-        {ses.problems.length > 0 ? (
+        {file.problems.length > 0 ? (
           <p className="mt-2 text-xs text-destructive">
-            МВД не примет файл, пока не хватает: {ses.problems.join("; ")}.
+            МВД не примет файл, пока не хватает: {file.problems.join("; ")}.
           </p>
         ) : (
           <p className="mt-2 text-xs text-emerald-500">Все обязательные поля на месте.</p>
         )}
         <button
           type="button"
-          disabled={ses.problems.length > 0}
+          disabled={file.problems.length > 0}
           onClick={download}
           className="mt-2 w-full rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40"
         >

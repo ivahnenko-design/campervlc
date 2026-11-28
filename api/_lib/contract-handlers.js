@@ -39,6 +39,7 @@ import { siteUrl } from "./email.js";
 import { adminAccess, adminConfigured, canSee, staffConfig, staffVehicles, visibleTo } from "./staff.js";
 import { activeVehicles, vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
 import { signRuleProblems } from "../../shared/sign-rules.js";
+import { sesSendContract, sesCheckContract } from "./ses.js";
 
 function reply(res, status, body) {
   return res.status(status).json(body);
@@ -118,6 +119,9 @@ function adminDetail(c) {
     guestSignature: c.guestSignature ? { at: c.guestSignature.at, ip: c.guestSignature.ip, staff: c.guestSignature.staff } : null,
     staffDraft: c.staffDraft?.data || null,
     docsPurgedAt: c.docsPurgedAt || null,
+    ses: c.ses
+      ? { status: c.ses.status, lote: c.ses.lote || null, at: c.ses.at, checkedAt: c.ses.checkedAt || null, message: c.ses.message || "", errors: c.ses.errors || [], problems: c.ses.problems || [], ine: c.ses.ine || {} }
+      : null,
     docsHold: !!c.docsHold,
     docsPurgeAt: docsPurgeAt(c),
     audit: (c.audit || []).map(({ t, ev, ip, by }) => ({ t, ev, ...(ip ? { ip } : {}), ...(by ? { by } : {}) })),
@@ -203,8 +207,28 @@ export function createContractHandlers({
   extractDocs = null, // (docs by slot) => {fields, warnings} | null; null: recognition switched off
   actas = null, // createActaStore(): the check-in report is annex I-A of the contract
   loadDiagram = async () => null, // (vehicle) => PNG of the camper outline, for the report PDF
+  ses = null, // SES.HOSPEDAJES client (api/_lib/ses.js); null: not configured, nothing is sent
+  onSesProblem = async () => {}, // (contract, ses) => Promise: owner email when the ministry report did not go through
   now = () => Date.now(),
 }) {
+  /** Keeps the ministry report state on the contract (latest version). */
+  async function saveSes(id, rec) {
+    const found = await store.get(id);
+    if (!found) return null;
+    const next = { ...found.contract, ses: rec, audit: [...(found.contract.audit || []), { t: rec.checkedAt || rec.at || now(), ev: `ses_${rec.status}` }] };
+    await store.save(next, { etag: found.etag });
+    return next;
+  }
+  async function sesSend(contract, ine = {}) {
+    const acta = actas ? (await actas.get(contract.id, "checkin").catch(() => null))?.acta : null;
+    const back = actas ? (await actas.get(contract.id, "checkout").catch(() => null))?.acta : null;
+    const kmPickup = acta?.odometerKm ?? contract.guestSignature?.acta?.odometerKm ?? null;
+    const rec = await sesSendContract(contract, { ses, kmPickup, kmReturn: back?.odometerKm ?? null, guestIne: ine.guest, extraIne: ine.extra, now: now() });
+    const saved = await saveSes(contract.id, rec);
+    if (rec.status !== "sent") await onSesProblem(saved || contract, rec).catch((err) => console.error("ses email failed:", err.message));
+    return saved;
+  }
+
   async function admin(req, res) {
     res.setHeader?.("Cache-Control", "no-store");
     if (!adminConfigured(adminToken, env)) return reply(res, 503, { error: "No admin access is configured", code: "admin_disabled" });
@@ -266,7 +290,7 @@ export function createContractHandlers({
           const found = await store.get(id);
           if (!found) return reply(res, 404, { error: "Not found", code: "not_found" });
           if (!canSee(staff, vehicleOf(found.contract))) return forbidden(res);
-          return reply(res, 200, { contract: adminDetail(found.contract) });
+          return reply(res, 200, { contract: adminDetail(found.contract), sesOn: !!ses });
         }
         if (id && req.query?.pdf) {
           const found = await store.get(id);
@@ -353,6 +377,24 @@ export function createContractHandlers({
           { etag: found.etag },
         );
         return reply(res, 200, { ok: true, docsHold: hold });
+      }
+      // Interior Ministry report: send again (after fixing data / the INE code) or ask how it went.
+      if (action === "ses_send" || action === "ses_check") {
+        const found = await store.get(String(body.id || ""));
+        if (!found) return reply(res, 404, { error: "Not found", code: "not_found" });
+        if (!canSee(staff, vehicleOf(found.contract))) return forbidden(res);
+        if (!ses) return reply(res, 409, { error: "The ministry web service is not configured", code: "ses_off" });
+        if (found.contract.status !== "signed") throw new ContractError("not_signed", "Only a signed contract is reported", 409);
+        const clean5 = (v) => (/^\d{5}$/.test(String(v || "")) ? String(v) : undefined);
+        if (action === "ses_send") {
+          if (found.contract.ses?.status === "ok") throw new ContractError("ses_done", "Already accepted by the ministry", 409);
+          const saved = await sesSend(found.contract, { guest: clean5(body.guestIne), extra: clean5(body.extraIne) });
+          return reply(res, 200, { contract: adminDetail(saved || found.contract) });
+        }
+        const rec = await sesCheckContract(found.contract, { ses, now: now() });
+        const saved = await saveSes(found.contract.id, rec);
+        if (rec.status === "error" && found.contract.ses?.status !== "error") await onSesProblem(saved, rec).catch(() => {});
+        return reply(res, 200, { contract: adminDetail(saved || found.contract) });
       }
       if (action === "resend" || action === "cancel") {
         const found = await store.get(String(body.id || ""));
@@ -531,7 +573,16 @@ export function createContractHandlers({
         } catch (err) {
           console.error("signed copy email failed:", err.message);
         }
-        return reply(res, 200, { contract: adminDetail(signed), emailed: emails.length > 0 && emails.every((x) => x === "fulfilled") });
+        // Interior Ministry (Real Decreto 933/2021): reported as soon as the contract is signed.
+        let latest = signed;
+        if (ses) {
+          try {
+            latest = (await sesSend(signed)) || signed;
+          } catch (err) {
+            console.error("ministry report failed:", err.message);
+          }
+        }
+        return reply(res, 200, { contract: adminDetail(latest), emailed: emails.length > 0 && emails.every((x) => x === "fulfilled") });
       }
       return reply(res, 400, { error: "Unknown action", code: "bad_action" });
     } catch (err) {

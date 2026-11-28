@@ -1,7 +1,8 @@
 // Wires the contract handlers to the real Blob store, Resend and the site.
 import { createContractStore } from "./contracts.js";
 import { createContractHandlers } from "./contract-handlers.js";
-import { sendCodeEmail, sendSignedEmails, sendSubmittedEmail, signingLink } from "./contract-email.js";
+import { sesClientFromEnv } from "./ses.js";
+import { sendCodeEmail, sendSignedEmails, sendSubmittedEmail, signingLink , sendSesProblemEmail } from "./contract-email.js";
 import { createActaStore } from "./actas.js";
 import { extractDocFields } from "./doc-extract.js";
 import { getSigningProvider } from "./signing-provider.js";
@@ -53,6 +54,9 @@ export const contractHandlers = createContractHandlers({
   listBookings: () => createBlobStore().listBookings(),
   onSigned: checkMemberDiscount,
   onSubmitted: (contract) => sendSubmittedEmail(contract),
+  // Interior Ministry report after the countersignature; off until SES_WS_USER / SES_WS_PASSWORD are set.
+  ses: sesClientFromEnv(),
+  onSesProblem: (contract, ses) => sendSesProblemEmail(contract, ses),
   actas: createActaStore(),
   loadDiagram: async (vehicle) => {
     const res = await fetch(`${siteUrl()}${vehicle.diagram.path}`);

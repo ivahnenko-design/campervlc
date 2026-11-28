@@ -5,6 +5,8 @@ import { createBlobStore } from "./_lib/store.js";
 import { postToResend } from "./_lib/email.js";
 import { runReviewRequests } from "./_lib/review.js";
 import { createContractStore, runDocsPurge } from "./_lib/contracts.js";
+import { runSesChecks, sesClientFromEnv } from "./_lib/ses.js";
+import { sendSesProblemEmail } from "./_lib/contract-email.js";
 import { getSigningProvider } from "./_lib/signing-provider.js";
 import { runContractReminders } from "./_lib/contract-auto.js";
 import { sendUnsignedSoonEmail } from "./_lib/contract-email.js";
@@ -45,7 +47,15 @@ export default async function handler(req, res) {
     } catch (err) {
       console.error("docs-purge failed:", err.message);
     }
-    return res.status(200).json({ ...result, contracts, docs });
+    // Same daily run: how the Interior Ministry processed the rentals reported after signing.
+    let mir = null;
+    try {
+      mir = await runSesChecks({ store: createContractStore(), ses: sesClientFromEnv(), notify: (c, rec) => sendSesProblemEmail(c, rec), nowMs: Date.now() });
+      console.log("ses-checks:", JSON.stringify(mir));
+    } catch (err) {
+      console.error("ses-checks failed:", err.message);
+    }
+    return res.status(200).json({ ...result, contracts, docs, mir });
   } catch (err) {
     console.error("review-requests failed:", err.message);
     return res.status(500).json({ error: "failed" });

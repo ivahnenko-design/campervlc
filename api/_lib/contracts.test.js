@@ -122,10 +122,10 @@ test("v8: bilingual contract PDF for every camper and the language consent is re
   assert.throws(() => requireConsents({ ...CONSENTS, languageNotice: false }), (e) => e instanceof ContractError && e.code === "consent_required");
 });
 
-test("licence: number optional, issue and expiry dates required", () => {
+test("licence: number, issue and expiry dates required (the ministry asks the number)", () => {
   const { licenseNumber, ...noNumber } = SIGN_DATA;
   assert.ok(licenseNumber);
-  assert.equal(validateSignData({ ...noNumber, docType: "passport" }).licenseNumber, "");
+  assert.throws(() => validateSignData({ ...noNumber, docType: "passport" }), (e) => e instanceof ContractError && e.code === "field_required");
   const { licenseIssued, ...noIssued } = SIGN_DATA;
   assert.ok(licenseIssued);
   assert.throws(() => validateSignData({ ...noIssued, docType: "passport" }), (e) => e instanceof ContractError && e.code === "field_required");
@@ -492,7 +492,7 @@ test("document photos: deleted 12 months after the return unless kept", async ()
 });
 
 test("additional driver: all or nothing", () => {
-  const base = { fullName: "A B", docNumber: "X", docExpiry: "2030-01-01", nationality: "ES", street: "s", city: "c", postalCode: "1", country: "ES", phone: "+34600000000", licenseCountry: "ES", licenseIssued: "2010-01-01", licenseBSince: "2010-01-01", licenseExpiry: "2030-01-01", birthDate: "1980-01-01", docType: "passport" };
+  const base = { fullName: "A B", docNumber: "X", docExpiry: "2030-01-01", nationality: "ES", street: "s", city: "c", postalCode: "1", country: "ES", phone: "+34600000000", licenseNumber: "L1", licenseCountry: "ES", licenseIssued: "2010-01-01", licenseBSince: "2010-01-01", licenseExpiry: "2030-01-01", birthDate: "1980-01-01", docType: "passport" };
   assert.throws(() => validateSignData({ ...base, extraDriverName: "Ana Ruiz" }), (e) => e.code === "field_required");
   const none = validateSignData({ ...base, extraDriverDoc: "leftover" });
   assert.equal(none.extraDriverDoc, "", "no name: the rest is dropped");

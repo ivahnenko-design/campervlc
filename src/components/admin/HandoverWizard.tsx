@@ -92,7 +92,7 @@ const GROUPS: [string, F[]][] = [
       ["licenseIssued", "Дата выдачи", "date"],
       ["licenseBSince", "Категория B с", "date"],
       ["licenseExpiry", "Действительны до", "date"],
-      ["licenseNumber", "Номер прав", "text", true],
+      ["licenseNumber", "Номер прав", "text"],
     ],
   ],
 ];

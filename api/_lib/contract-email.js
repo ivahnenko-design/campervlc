@@ -289,6 +289,24 @@ export async function sendSubmittedEmail(contract, deps = {}) {
   });
 }
 
+const SES_WHY = {
+  needs_data: "faltan datos para el Ministerio del Interior",
+  error: "el Ministerio del Interior ha rechazado la comunicación",
+  failed: "no se pudo conectar con el Ministerio del Interior",
+};
+/** Owner: the rental could not be reported to the Interior Ministry (SES.HOSPEDAJES, 24 h). */
+export async function sendSesProblemEmail(contract, ses, deps = {}) {
+  const send = deps.send || postToResend;
+  const name = contract.signed?.data?.fullName || contract.guestName;
+  const items = [...(ses.problems || []), ...(ses.errors || [])].map((x) => `<li>${esc(x)}</li>`).join("");
+  await send({
+    from: FROM,
+    to: ownerOf(contract),
+    subject: `MIR: ${SES_WHY[ses.status] || "comunicación pendiente"} — ${name} (${contract.startDate})`,
+    html: `<p>Contrato ${esc(contract.number || contract.id)} de ${esc(name)}: ${esc(SES_WHY[ses.status] || ses.status)}.</p>${ses.message ? `<p>${esc(ses.message)}</p>` : ""}${items ? `<ul>${items}</ul>` : ""}<p>Plazo: 24 horas. Corrígelo y vuelve a enviar desde el pedido, bloque «Данные для МВД»: ${esc(siteUrl())}/admin/contratos?id=${esc(contract.id)}</p>`,
+  });
+}
+
 /** Owner: pickups in the next 2 days whose contract is still unsigned. One email per camper owner. */
 export async function sendUnsignedSoonEmail(rows, deps = {}) {
   const byOwner = new Map();

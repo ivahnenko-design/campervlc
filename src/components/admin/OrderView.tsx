@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MirSummary } from "./MirSummary";
+import { MirSummary, type SesState } from "./MirSummary";
 import {
   ArrowLeft,
   Check,
@@ -67,6 +67,7 @@ interface Detail {
   docsPurgedAt?: number | null;
   docsHold?: boolean;
   docsPurgeAt?: number | null;
+  ses?: SesState | null;
   audit: { t: number; ev: string; ip?: string; by?: string }[];
 }
 interface Acta {
@@ -300,6 +301,7 @@ export function OrderView({
   const [actas, setActas] = useState<{ checkin: Acta | null; checkout: Acta | null } | null>(null);
   const [photos, setPhotos] = useState<Record<string, string>>({});
   const [failed, setFailed] = useState(false);
+  const [sesOn, setSesOn] = useState(false);
   const urls = useRef<string[]>([]);
   const id = row?.id;
 
@@ -308,7 +310,9 @@ export function OrderView({
     try {
       const [d, a] = await Promise.all([api(`id=${id}&detail=1`), actaApi(`contractId=${id}`)]);
       if (!d.ok) return setFailed(true);
-      setDetail(((await d.json()) as { contract: Detail }).contract);
+      const dj = (await d.json()) as { contract: Detail; sesOn?: boolean };
+      setDetail(dj.contract);
+      setSesOn(!!dj.sesOn);
       if (a.ok) {
         const j = (await a.json()) as { checkin: Acta | null; checkout: Acta | null };
         setActas({ checkin: j.checkin, checkout: j.checkout });
@@ -594,6 +598,18 @@ export function OrderView({
             guestName={name}
             kmPickup={actas?.checkin?.odometerKm ?? null}
             kmReturn={actas?.checkout?.odometerKm ?? null}
+            signed={status === "signed"}
+            ses={detail.ses || null}
+            sesOn={sesOn}
+            onSes={async (action, ine) => {
+              const r = await api("", {
+                method: "POST",
+                body: JSON.stringify({ action, id, guestIne: ine?.guest, extraIne: ine?.extra }),
+              });
+              const j = (await r.json().catch(() => ({}))) as { contract?: Detail; error?: string };
+              if (r.ok && j.contract) setDetail(j.contract);
+              else window.alert(j.error || "Не получилось. Попробуйте ещё раз.");
+            }}
           />
         )}
 

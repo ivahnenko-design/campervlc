@@ -129,7 +129,7 @@ const TEXT: Record<
       postalCode: "Postal code",
       country: "Country",
       phone: "Phone",
-      licenseNumber: "Driving licence number (if shown)",
+      licenseNumber: "Driving licence number",
       licenseCountry: "Licence issued in (country)",
       licenseIssued: "Licence issue date",
       licenseExpiry: "Licence expiry date",
@@ -204,7 +204,7 @@ const TEXT: Record<
       postalCode: "Código postal",
       country: "País",
       phone: "Teléfono",
-      licenseNumber: "Número de permiso de conducir (si figura)",
+      licenseNumber: "Número de permiso de conducir",
       licenseCountry: "Permiso expedido en (país)",
       licenseIssued: "Fecha de expedición del permiso",
       licenseExpiry: "Caducidad del permiso",
@@ -279,7 +279,7 @@ const TEXT: Record<
       postalCode: "Индекс",
       country: "Страна",
       phone: "Телефон",
-      licenseNumber: "Номер водительских прав (если есть)",
+      licenseNumber: "Номер водительских прав",
       licenseCountry: "Страна выдачи прав",
       licenseIssued: "Дата выдачи прав",
       licenseExpiry: "Срок действия прав",
@@ -353,7 +353,7 @@ const TEXT: Record<
       postalCode: "Індекс",
       country: "Країна",
       phone: "Телефон",
-      licenseNumber: "Номер водійського посвідчення (якщо є)",
+      licenseNumber: "Номер водійського посвідчення",
       licenseCountry: "Країна видачі посвідчення",
       licenseIssued: "Дата видачі посвідчення",
       licenseExpiry: "Термін дії посвідчення",
@@ -427,7 +427,7 @@ const TEXT: Record<
       postalCode: "Postleitzahl",
       country: "Land",
       phone: "Telefon",
-      licenseNumber: "Führerscheinnummer (falls vorhanden)",
+      licenseNumber: "Führerscheinnummer",
       licenseCountry: "Führerschein ausgestellt in (Land)",
       licenseIssued: "Führerschein ausgestellt am",
       licenseExpiry: "Führerschein gültig bis",
@@ -504,7 +504,7 @@ const TEXT: Record<
       postalCode: "CAP",
       country: "Paese",
       phone: "Telefono",
-      licenseNumber: "Numero della patente (se presente)",
+      licenseNumber: "Numero della patente",
       licenseCountry: "Patente rilasciata in (paese)",
       licenseIssued: "Data di rilascio della patente",
       licenseExpiry: "Scadenza della patente",
@@ -580,7 +580,7 @@ const TEXT: Record<
       postalCode: "Postcode",
       country: "Land",
       phone: "Telefoon",
-      licenseNumber: "Rijbewijsnummer (indien vermeld)",
+      licenseNumber: "Rijbewijsnummer",
       licenseCountry: "Rijbewijs afgegeven in (land)",
       licenseIssued: "Rijbewijs afgegeven op",
       licenseExpiry: "Rijbewijs geldig tot",
@@ -962,8 +962,8 @@ function withConditionsLink(label: string, linkText: string, lang: Lang) {
   );
 }
 
-// The guest's own fields, in the order shown. Not every licence shows a number,
-// so that one is optional; its issue and expiry dates are required.
+// The guest's own fields, in the order shown, all required (the licence number
+// too: the Interior Ministry rejects the rental report without it).
 const MAIN_FIELDS = [
   "fullName",
   "docNumber",
@@ -981,7 +981,7 @@ const MAIN_FIELDS = [
   "licenseBSince",
   "licenseExpiry",
 ] as const;
-const OPTIONAL_FIELDS = new Set<string>(["licenseNumber"]);
+const OPTIONAL_FIELDS = new Set<string>([]);
 const BASE_FIELDS = MAIN_FIELDS.filter((k) => !OPTIONAL_FIELDS.has(k));
 const DATE_FIELDS = new Set([
   "birthDate",
