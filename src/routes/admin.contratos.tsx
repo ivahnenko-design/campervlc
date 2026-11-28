@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { RentalRegister } from "@/components/admin/RentalRegister";
 import { createFileRoute } from "@tanstack/react-router";
 import { ActaEditor } from "@/components/admin/ActaEditor";
 import { DocPhotos, OwnerSignature } from "@/components/admin/OwnerSignature";
@@ -375,6 +376,7 @@ function Admin() {
   const [actaStatus, setActaStatus] = useState<Record<string, "draft" | "signed">>({});
   // The open order page: a contract id, or "b:<booking id>" for a booking without a contract.
   const [order, setOrder] = useState<string | null>(null);
+  const [registerOpen, setRegisterOpen] = useState(false);
   // The pickup wizard (full screen) of one contract.
   const [wizard, setWizard] = useState<string | null>(null);
   const [actaOpen, setActaOpen] = useState<{
@@ -1068,6 +1070,9 @@ function Admin() {
   }
 
   // ── main ──
+  if (registerOpen) {
+    return <RentalRegister api={api} onBack={() => setRegisterOpen(false)} />;
+  }
   if (actaOpen) {
     return (
       <ActaEditor
@@ -1431,6 +1436,19 @@ function Admin() {
           </ul>
         </details>
       )}
+
+      <button
+        onClick={() => setRegisterOpen(true)}
+        className="mt-10 flex w-full items-center justify-between rounded-xl border border-border px-4 py-3 text-left text-sm"
+      >
+        <span>
+          <span className="font-semibold">Журнал аренд (МВД)</span>
+          <span className="block text-xs text-muted-foreground">
+            Для полиции: все подписанные договоры, скачать для Excel
+          </span>
+        </span>
+        <ChevronRight className="h-5 w-5 text-muted-foreground" />
+      </button>
 
       {/* Rarely needed: everything that is set up once. */}
       <details className="mt-10 rounded-xl border border-border p-3 text-sm">

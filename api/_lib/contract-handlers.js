@@ -37,9 +37,10 @@ import { signingLink } from "./contract-email.js";
 import { calendarFeedUrl } from "./calendar-key.js";
 import { siteUrl } from "./email.js";
 import { adminAccess, adminConfigured, canSee, staffConfig, staffVehicles, visibleTo } from "./staff.js";
-import { activeVehicles, vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
+import { activeVehicles, getVehicle, vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
 import { signRuleProblems } from "../../shared/sign-rules.js";
 import { sesSendContract, sesCheckContract } from "./ses.js";
+import { registerRow } from "../../shared/ses-register.js";
 
 function reply(res, status, body) {
   return res.status(status).json(body);
@@ -268,6 +269,24 @@ export function createContractHandlers({
         if (req.query?.view === "bookings") {
           const rows = visibleTo(staff, await listBookings(), vehicleOf).map(bookingRow).sort((a, b) => (a.startDate < b.startDate ? -1 : 1));
           return reply(res, 200, { bookings: rows });
+        }
+        // Rental register (Real Decreto 933/2021, art. 5): one row per signed contract.
+        if (req.query?.view === "register") {
+          const signed = visibleTo(staff, await store.list(), vehicleOf).filter((c) => c.status === "signed");
+          const reports = actas ? await actas.list().catch(() => []) : [];
+          const km = (id, kind) => reports.find((a) => a.contractId === id && a.kind === kind)?.odometerKm ?? null;
+          const bookings = await listBookings().catch(() => []);
+          const rows = signed
+            .sort((a, b) => (a.startDate < b.startDate ? 1 : -1))
+            .map((c) =>
+              registerRow(c, {
+                vehicle: getVehicle(vehicleOf(c)),
+                kmPickup: km(c.id, "checkin"),
+                kmReturn: km(c.id, "checkout"),
+                booking: c.bookingRef ? bookings.find((b) => b.bookingRef === c.bookingRef) || null : null,
+              }),
+            );
+          return reply(res, 200, { rows });
         }
         if (req.query?.view === "owner-signature") {
           if (!owner) return forbidden(res);

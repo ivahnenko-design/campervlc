@@ -1,0 +1,28 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { registerRow, registerCsv } from "./ses-register.js";
+import { getVehicle } from "./vehicles.js";
+
+const data = {
+  fullName: "Saul Jara Sánchez", surname: "JARA SÁNCHEZ", sex: "M", docType: "dni", docNumber: "12345678Z",
+  birthDate: "1990-05-01", nationality: "España", street: "Calle Mayor 1", city: "Madrid", postalCode: "28013",
+  country: "España", phone: "+34600112233", licenseNumber: "12345678Z", licenseExpiry: "2030-01-01",
+};
+
+test("rental register: one row per contract, Excel CSV", () => {
+  const c = {
+    id: "x", number: "N1", startDate: "2026-12-10", endDate: "2026-12-15", pickupTime: "10:00", returnTime: "9:00",
+    email: "a@b.c", source: "web", priceTotal: 900,
+    guestSignature: { at: Date.parse("2026-12-10T09:00:00Z") }, signed: { at: Date.parse("2026-12-10T09:05:00Z"), data },
+  };
+  const row = registerRow(c, { vehicle: getVehicle("vlc-yearling"), kmPickup: 1000, booking: { createdAt: "2026-11-01T10:00:00Z" } });
+  const get = (h) => row.find(([k]) => k === h)?.[1];
+  assert.equal(get("Vehículo: bastidor"), "VF1VC000171608514");
+  assert.equal(get("Arrendatario y conductor principal: segundo apellido"), "SÁNCHEZ");
+  assert.equal(get("Pago: fecha"), "2026-11-01");
+  assert.equal(get("Recogida: lugar"), "Camí del Ribàs, 23, 46026 Valencia");
+  assert.equal(get("Conservar hasta"), "2029-12-15");
+  const csv = registerCsv([row]);
+  assert.ok(csv.startsWith("﻿Nº contrato;"));
+  assert.equal(csv.trim().split("\r\n").length, 2);
+});
