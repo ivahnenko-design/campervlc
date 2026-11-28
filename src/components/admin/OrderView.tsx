@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MirSummary } from "./MirSummary";
 import {
   ArrowLeft,
   Check,
@@ -32,6 +33,10 @@ export interface OrderRow {
   priceTotal: number | null;
   language: string;
   extras?: string[];
+  vehicleId?: string;
+  createdAt?: number;
+  signedAt?: number | null;
+  guestSignedAt?: number | null;
 }
 export interface OrderBooking {
   bookingRef: string;
@@ -83,10 +88,13 @@ const DOC_TYPE: Record<string, string> = {
   nie: "NIE / TIE",
   id_card: "ID-карта",
 };
+const SEX_RU: Record<string, string> = { M: "мужской", F: "женский", X: "другое / не указан" };
 const FIELDS: [string, string][] = [
   ["fullName", "Имя и фамилия"],
   ["birthDate", "Дата рождения"],
+  ["sex", "Пол"],
   ["nationality", "Гражданство"],
+  ["docSupport", "Номер бланка"],
   ["docNumber", "Номер документа"],
   ["docExpiry", "Документ до"],
   ["street", "Адрес"],
@@ -439,7 +447,9 @@ export function OrderView({
                   {FIELDS.filter(([k]) => (data[k] || "").trim()).map(([k, label]) => (
                     <div key={k} className="contents">
                       <dt className="text-muted-foreground">{label}</dt>
-                      <dd className="break-words">{data[k]}</dd>
+                      <dd className="break-words">
+                        {k === "sex" ? SEX_RU[data[k]] || data[k] : data[k]}
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -558,6 +568,10 @@ export function OrderView({
               </button>
             )}
           </section>
+        )}
+
+        {row && status !== "cancelled" && detail && (
+          <MirSummary row={row} data={data} guestName={name} />
         )}
 
         {/* ── handover reports ── */}

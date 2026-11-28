@@ -16,6 +16,10 @@ export interface Vehicle {
   plateDisplay: string;
   brand: string;
   model: string;
+  /** Chassis number (bastidor); "" while unknown. */
+  vin: string;
+  /** Colour as on the technical sheet, in Spanish; "" while unknown. */
+  color: string;
   name: string;
   capacity: number;
   ownerKey: "owner" | "partner" | string;

@@ -47,6 +47,9 @@ function docNumber(raw, check) {
   return checkDigit(fixed) === check ? fixed : null;
 }
 
+/** M / F / X from the MRZ sex character; "" when not stated ("<"). */
+const mrzSex = (c) => (c === "M" || c === "F" || c === "X" ? c : "");
+
 function td3(a, b) {
   const num = docNumber(b.slice(0, 9), digits(b[9]));
   const birth = digits(b.slice(13, 19));
@@ -61,6 +64,7 @@ function td3(a, b) {
     nationality: b.slice(10, 13).replace(/</g, ""),
     birthDate: mrzDate(birth, false),
     expiryDate: mrzDate(expiry, true),
+    sex: mrzSex(b[20]),
   };
 }
 
@@ -77,6 +81,7 @@ function td1(a, b, c) {
     // Spanish DNI / TIE: the DNI or NIE number is in the optional data.
     personalNumber: text(a.slice(15, 30)),
     nationality: b.slice(15, 18).replace(/</g, ""),
+    sex: mrzSex(b[7]),
     birthDate: mrzDate(birth, false),
     expiryDate: mrzDate(expiry, true),
   };

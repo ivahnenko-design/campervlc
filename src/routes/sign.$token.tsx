@@ -66,6 +66,10 @@ const TEXT: Record<
     yourData: string;
     labels: Record<string, string>;
     docTypes: Record<string, string>;
+    sexes: Record<"M" | "F" | "X", string>;
+    sexLabel: string;
+    docSupportLabel: string;
+    choose: string;
     extraDriver: string;
     signHere: string;
     clear: string;
@@ -116,6 +120,10 @@ const TEXT: Record<
       extraDriverDoc: "Document number",
       extraDriverLicense: "Licence number",
     },
+    sexes: { M: "Male", F: "Female", X: "Other / not stated" },
+    sexLabel: "Sex",
+    docSupportLabel: "Support number (on the card)",
+    choose: "Choose",
     docTypes: { passport: "Passport", dni: "DNI", nie: "NIE", id_card: "ID card" },
     extraDriver: "Additional driver (optional)",
     signHere: "Sign here",
@@ -187,6 +195,10 @@ const TEXT: Record<
       extraDriverDoc: "Número de documento",
       extraDriverLicense: "Número de permiso",
     },
+    sexes: { M: "Hombre", F: "Mujer", X: "Otro / no consta" },
+    sexLabel: "Sexo",
+    docSupportLabel: "Número de soporte (en la tarjeta)",
+    choose: "Elige",
     docTypes: { passport: "Pasaporte", dni: "DNI", nie: "NIE", id_card: "Documento de identidad" },
     extraDriver: "Conductor adicional (opcional)",
     signHere: "Firma aquí",
@@ -258,6 +270,10 @@ const TEXT: Record<
       extraDriverDoc: "Номер документа",
       extraDriverLicense: "Номер прав",
     },
+    sexes: { M: "Мужской", F: "Женский", X: "Другое / не указан" },
+    sexLabel: "Пол",
+    docSupportLabel: "Номер бланка (на карте)",
+    choose: "Выберите",
     docTypes: { passport: "Паспорт", dni: "DNI", nie: "NIE", id_card: "ID-карта" },
     extraDriver: "Дополнительный водитель (если есть)",
     signHere: "Подпись",
@@ -328,6 +344,10 @@ const TEXT: Record<
       extraDriverDoc: "Номер документа",
       extraDriverLicense: "Номер посвідчення",
     },
+    sexes: { M: "Чоловіча", F: "Жіноча", X: "Інше / не вказано" },
+    sexLabel: "Стать",
+    docSupportLabel: "Номер бланка (на картці)",
+    choose: "Оберіть",
     docTypes: { passport: "Паспорт", dni: "DNI", nie: "NIE", id_card: "ID-картка" },
     extraDriver: "Додатковий водій (за потреби)",
     signHere: "Підпис",
@@ -398,6 +418,10 @@ const TEXT: Record<
       extraDriverDoc: "Dokumentnummer",
       extraDriverLicense: "Führerscheinnummer",
     },
+    sexes: { M: "Männlich", F: "Weiblich", X: "Divers / nicht angegeben" },
+    sexLabel: "Geschlecht",
+    docSupportLabel: "Kartennummer (Soporte)",
+    choose: "Bitte wählen",
     docTypes: { passport: "Reisepass", dni: "DNI", nie: "NIE", id_card: "Personalausweis" },
     extraDriver: "Zusätzlicher Fahrer (optional)",
     signHere: "Hier unterschreiben",
@@ -471,6 +495,10 @@ const TEXT: Record<
       extraDriverDoc: "Numero del documento",
       extraDriverLicense: "Numero della patente",
     },
+    sexes: { M: "Maschile", F: "Femminile", X: "Altro / non indicato" },
+    sexLabel: "Sesso",
+    docSupportLabel: "Numero di supporto (sulla carta)",
+    choose: "Scegli",
     docTypes: { passport: "Passaporto", dni: "DNI", nie: "NIE", id_card: "Carta d'identità" },
     extraDriver: "Conducente aggiuntivo (facoltativo)",
     signHere: "Firma qui",
@@ -543,6 +571,10 @@ const TEXT: Record<
       extraDriverDoc: "Documentnummer",
       extraDriverLicense: "Rijbewijsnummer",
     },
+    sexes: { M: "Man", F: "Vrouw", X: "Anders / niet vermeld" },
+    sexLabel: "Geslacht",
+    docSupportLabel: "Kaartnummer (soporte)",
+    choose: "Kies",
     docTypes: { passport: "Paspoort", dni: "DNI", nie: "NIE", id_card: "Identiteitskaart" },
     extraDriver: "Extra bestuurder (optioneel)",
     signHere: "Hier ondertekenen",
@@ -1036,7 +1068,7 @@ function SignPage() {
     return j;
   }
 
-  const filled = BASE_FIELDS.every((k) => (form[k] || "").trim());
+  const filled = BASE_FIELDS.every((k) => (form[k] || "").trim()) && !!form.sex;
   const allConsents = [
     "readContract",
     "electronicSignature",
@@ -1133,6 +1165,8 @@ function SignPage() {
         "extraDriverDoc",
         "extraDriverLicense",
         "surname",
+        "sex",
+        "docSupport",
       ]) {
         data[k] = (form[k] || "").trim();
       }
@@ -1560,6 +1594,39 @@ function SignPage() {
               <p className="mt-2 rounded-lg bg-muted px-3 py-2 text-sm">{c.unread}</p>
             )}
             <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              <label className="block text-sm">
+                <span
+                  className={`mb-1 block ${tried && !form.sex ? "text-destructive" : "text-muted-foreground"}`}
+                >
+                  {t.sexLabel} <span className="text-destructive">*</span>
+                </span>
+                <select
+                  className={`${inputCls} ${tried && !form.sex ? "border-destructive ring-1 ring-destructive" : ""}`}
+                  value={form.sex || ""}
+                  onChange={(e) => set("sex", e.target.value)}
+                  data-missing={(tried && !form.sex) || undefined}
+                >
+                  <option value="">{t.choose}</option>
+                  {(["M", "F", "X"] as const).map((k) => (
+                    <option key={k} value={k}>
+                      {t.sexes[k]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {(form.docType === "dni" || form.docType === "nie") && (
+                <label className="block text-sm">
+                  <span className="mb-1 block text-muted-foreground">{t.docSupportLabel}</span>
+                  <input
+                    className={inputCls}
+                    value={form.docSupport || ""}
+                    onChange={(e) => set("docSupport", e.target.value.toUpperCase())}
+                    autoComplete="off"
+                  />
+                </label>
+              )}
+            </div>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {MAIN_FIELDS.map((k) => {
                 const required = !OPTIONAL_FIELDS.has(k);
                 const rule = (form[k] || "").trim() ? ruleFor(k) : undefined;

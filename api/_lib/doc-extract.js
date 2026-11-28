@@ -32,6 +32,8 @@ const SCHEMA = {
         "city",
         "postalCode",
         "mrz",
+        "sex",
+        "supportNumber",
       ],
       properties: {
         kind: { type: "string", enum: ["passport", "id_card", "residence_permit", "other", "none"] },
@@ -47,6 +49,8 @@ const SCHEMA = {
         city: str,
         postalCode: str,
         mrz: str,
+        sex: { type: "string", enum: ["M", "F", "X", ""] },
+        supportNumber: str,
       },
     },
     licence: {
@@ -87,6 +91,8 @@ Rules:
 - identity.surname / givenNames: as on the document (Latin script when the document has it).
 - identity.documentNumber: the document number (for a Spanish TIE/NIE card, the NIE number like Y1234567X, not the card serial).
 - identity.street / city / postalCode: only if an address is printed (e.g. back of a Spanish DNI), else "".
+- identity.sex: "M", "F" or "X" as printed on the document (field Sexo / Sex), "" if not shown.
+- identity.supportNumber: only for a Spanish DNI or NIE/TIE card, the card's support number (DNI: "Núm. soporte" / IDESP, 3 letters + 6 digits like BAA000589; TIE: the card number like E12345678); "" for any other document.
 - identity.mrz: the machine-readable zone lines (the lines with <<<), separated by \\n, exactly; "" if none.
 - licence: the driving licence. On EU licences: 1 surname, 2 given names, 3 date of birth, 4a issue date, 4b expiry date, 5 licence number. categoryBDate is the date in column 10 (date of first issue) of the row for category B on the back; "" if the back is not shown. A screenshot of an official app (e.g. miDGT) counts as the licence.`;
 
@@ -128,6 +134,8 @@ export function toFormFields(read) {
     fields.birthDate = mrz?.birthDate || iso(id.birthDate);
     fields.docExpiry = mrz?.expiryDate || iso(id.expiryDate);
     fields.nationality = id.nationality || "";
+    fields.sex = mrz?.sex || (["M", "F", "X"].includes(id.sex) ? id.sex : "");
+    if (fields.docType === "dni" || fields.docType === "nie") fields.docSupport = (id.supportNumber || "").replace(/\s/g, "").toUpperCase();
     if (id.street) fields.street = id.street;
     if (id.city) fields.city = id.city;
     if (id.postalCode) fields.postalCode = id.postalCode;

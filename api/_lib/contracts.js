@@ -344,7 +344,10 @@ const REQUIRED = [
   ["licenseExpiry", 10],
   ["birthDate", 10],
 ];
-const OPTIONAL = [["licenseNumber", 40], ["extraDriverName", 120], ["extraDriverDoc", 40], ["extraDriverLicense", 40], ["surname", 80]];
+// sex and docSupport (Spanish DNI/NIE card number): data the Interior Ministry
+// asks for every rental (Real Decreto 933/2021, annex II).
+const OPTIONAL = [["licenseNumber", 40], ["extraDriverName", 120], ["extraDriverDoc", 40], ["extraDriverLicense", 40], ["surname", 80], ["docSupport", 20]];
+export const SEXES = ["M", "F", "X"];
 
 /** @returns the cleaned data the contract is signed with */
 export function validateSignData(input = {}) {
@@ -354,6 +357,7 @@ export function validateSignData(input = {}) {
     if (!data[key]) throw new ContractError("field_required", `Missing ${key}`);
   }
   for (const [key, max] of OPTIONAL) data[key] = clean(input[key], max);
+  data.sex = SEXES.includes(input.sex) ? input.sex : "";
   data.docType = DOC_TYPES.includes(input.docType) ? input.docType : null;
   if (!data.docType) throw new ContractError("field_required", "Missing docType");
   if (![data.birthDate, data.docExpiry, data.licenseIssued, data.licenseBSince, data.licenseExpiry].every((d) => ISO_DATE.test(d))) {

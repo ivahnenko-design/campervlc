@@ -55,16 +55,18 @@ const slotsFor = (docType: string) =>
     ? ["idFront", "licenseFront", "licenseBack"]
     : ["idFront", "idBack", "licenseFront", "licenseBack"];
 
-type F = [key: string, label: string, type: "text" | "date" | "tel", optional?: boolean];
+type F = [key: string, label: string, type: "text" | "date" | "tel" | "sex", optional?: boolean];
 const GROUPS: [string, F[]][] = [
   [
     "Клиент",
     [
       ["fullName", "Имя и фамилия (как в документе)", "text"],
       ["birthDate", "Дата рождения", "date"],
+      ["sex", "Пол", "sex"],
       ["nationality", "Гражданство", "text"],
       ["docNumber", "Номер документа", "text"],
       ["docExpiry", "Документ действителен до", "date"],
+      ["docSupport", "Номер бланка (только DNI / NIE)", "text", true],
     ],
   ],
   [
@@ -578,14 +580,27 @@ export function HandoverWizard({
         >
           {label}
         </span>
-        <input
-          className={`${inputCls} ${bad ? "border-destructive" : ""}`}
-          type={type}
-          value={data[k] || ""}
-          autoComplete="off"
-          autoCapitalize={k === "docNumber" || k === "licenseNumber" ? "characters" : undefined}
-          onChange={(e) => set(k, e.target.value)}
-        />
+        {type === "sex" ? (
+          <select
+            className={`${inputCls} ${bad ? "border-destructive" : ""}`}
+            value={data[k] || ""}
+            onChange={(e) => set(k, e.target.value)}
+          >
+            <option value="">Выберите</option>
+            <option value="M">Мужской</option>
+            <option value="F">Женский</option>
+            <option value="X">Другое / не указан</option>
+          </select>
+        ) : (
+          <input
+            className={`${inputCls} ${bad ? "border-destructive" : ""}`}
+            type={type}
+            value={data[k] || ""}
+            autoComplete="off"
+            autoCapitalize={k === "docNumber" || k === "licenseNumber" ? "characters" : undefined}
+            onChange={(e) => set(k, e.target.value)}
+          />
+        )}
         {rule && (
           <span className="mt-1 block text-xs text-destructive">
             {RULES[rule.code] || rule.code}

@@ -32,6 +32,9 @@ export const VEHICLES = [
     plateDisplay: "1022 MPG",
     brand: "McLouis",
     model: "Yearling 89G",
+    // From the technical sheet (ficha técnica); the Interior Ministry asks for them.
+    vin: "VF1VC000171608514",
+    color: "Blanco",
     name: "McLouis Yearling 89G",
     capacity: 5,
     // Who gets this camper's bookings, cancellations and signed contracts.
@@ -64,6 +67,8 @@ export const VEHICLES = [
     coords: { lat: 38.3452, lng: -0.481 },
     plate: "",
     plateDisplay: "",
+    vin: "",
+    color: "",
     brand: "Knaus",
     model: "Boxlife 600 DQ Platinum Selection",
     name: "Knaus Boxlife 600 DQ",
