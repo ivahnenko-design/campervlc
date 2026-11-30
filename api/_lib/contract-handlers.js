@@ -300,6 +300,18 @@ export function createContractHandlers({
             );
           return reply(res, 200, { rows });
         }
+        // Owner: do the ministry web service credentials work? Asks the status of a batch that does
+        // not exist — no guest data is sent. Wrong user/password -> 401; right -> a normal reply.
+        if (req.query?.view === "ses-ping") {
+          if (!owner) return forbidden(res);
+          if (!ses) return reply(res, 200, { configured: false });
+          try {
+            const r = await ses.checkLote("00000000-0000-0000-0000-000000000000");
+            return reply(res, 200, { configured: true, authOk: r.code !== 401, code: r.code, description: String(r.description || "").slice(0, 200) });
+          } catch (err) {
+            return reply(res, 200, { configured: true, authOk: null, error: String(err.message || err).slice(0, 200) });
+          }
+        }
         if (req.query?.view === "owner-signature") {
           if (!owner) return forbidden(res);
           const png = await store.getOwnerSignature?.();
