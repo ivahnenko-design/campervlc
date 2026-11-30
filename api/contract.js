@@ -1,6 +1,7 @@
 // One function serves several jobs (the Vercel Hobby plan allows 12 functions in total):
 //  - ?scope=auth   guest accounts: email code, Google, passkeys, session (see _lib/auth-handlers.js)
 //  - ?scope=import Yescapa booking emails from the owner's Gmail script (x-import-key)
+//  - ?scope=admin&view=register  rental register for the police (RD 933/2021), incl. Stripe card data
 //  - ?scope=promo  is a promo code valid? -> { pct } (the codes themselves never reach the browser)
 //  - ?scope=admin  staff (site account in ADMIN_EMAILS / MANAGER_EMAILS, see _lib/staff.js)
 //                  or the legacy x-admin-token header: contracts, bookings, Yescapa imports
