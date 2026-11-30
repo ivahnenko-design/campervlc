@@ -26,3 +26,12 @@ test("rental register: one row per contract, Excel CSV", () => {
   assert.ok(csv.startsWith("﻿Nº contrato;"));
   assert.equal(csv.trim().split("\r\n").length, 2);
 });
+
+test("register: card of a site booking, last digits only", () => {
+  const c = { id: "y", number: "N2", startDate: "2026-12-10", endDate: "2026-12-12", source: "web", signed: { at: 1, data } };
+  const row = registerRow(c, { card: { brand: "visa", last4: "4242", expMonth: 3, expYear: 2029, holder: "SAUL JARA" } });
+  const get = (h) => row.find(([k]) => k === h)?.[1];
+  assert.equal(get("Pago: medio"), "VISA **** 4242 (Stripe)");
+  assert.equal(get("Pago: caducidad tarjeta"), "03/2029");
+  assert.equal(get("Pago: titular"), "SAUL JARA");
+});

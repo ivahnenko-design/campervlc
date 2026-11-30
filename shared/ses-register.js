@@ -50,7 +50,7 @@ function keepUntil(endDate) {
  * @param {{ vehicle?: object, kmPickup?: number|null, kmReturn?: number|null, booking?: object|null }} more
  * @returns {[header: string, value: string|number][]}
  */
-export function registerRow(c, { vehicle = null, kmPickup = null, kmReturn = null, booking = null } = {}) {
+export function registerRow(c, { vehicle = null, kmPickup = null, kmReturn = null, booking = null, card = null } = {}) {
   const d = c.signed?.data || {};
   const x = hasExtraDriver(d) && d.extraDriverDocType ? extraAsMain(d) : null;
   const pickup = vehicle?.sesPickup
@@ -84,8 +84,9 @@ export function registerRow(c, { vehicle = null, kmPickup = null, kmReturn = nul
     ...person("Segundo conductor", x || {}, ""),
     ["Segundo conductor (datos antiguos)", oldExtra],
     ["Pago: tipo", PAY[c.source] || ""],
-    ["Pago: medio", c.source === "yescapa" ? "Yescapa" : c.source === "web" ? "Stripe" : ""],
-    ["Pago: titular", d.fullName || c.guestName || ""],
+    ["Pago: medio", card?.last4 ? `${(card.brand || "tarjeta").toUpperCase()} **** ${card.last4} (Stripe)` : c.source === "yescapa" ? "Yescapa" : c.source === "web" ? "Stripe" : ""],
+    ["Pago: titular", card?.holder || d.fullName || c.guestName || ""],
+    ["Pago: caducidad tarjeta", card?.expMonth && card?.expYear ? `${String(card.expMonth).padStart(2, "0")}/${card.expYear}` : ""],
     ["Pago: fecha", day(paidAt)],
     ["Pago: importe total (EUR, IVA incl.)", c.priceTotal ?? ""],
     ["Reserva", c.bookingRef || ""],

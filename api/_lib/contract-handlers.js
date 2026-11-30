@@ -208,6 +208,7 @@ export function createContractHandlers({
   extractDocs = null, // (docs by slot) => {fields, warnings} | null; null: recognition switched off
   actas = null, // createActaStore(): the check-in report is annex I-A of the contract
   loadDiagram = async () => null, // (vehicle) => PNG of the camper outline, for the report PDF
+  cardOf = null, // (paymentIntentId) => { brand, last4, expMonth, expYear, holder } | null — Stripe card of a site booking
   ses = null, // SES.HOSPEDAJES client (api/_lib/ses.js); null: not configured, nothing is sent
   onSesProblem = async () => {}, // (contract, ses) => Promise: owner email when the ministry report did not go through
   now = () => Date.now(),
@@ -276,6 +277,12 @@ export function createContractHandlers({
           const reports = actas ? await actas.list().catch(() => []) : [];
           const km = (id, kind) => reports.find((a) => a.contractId === id && a.kind === kind)?.odometerKm ?? null;
           const bookings = await listBookings().catch(() => []);
+          // Card used for site bookings (annex II asks the card type, number and expiry): last 4 digits only.
+          const cards = {};
+          if (cardOf) {
+            const ids = [...new Set(signed.map((c) => bookings.find((b) => c.bookingRef && b.bookingRef === c.bookingRef)?.paymentIntentId).filter(Boolean))];
+            await Promise.all(ids.map(async (pi) => (cards[pi] = await cardOf(pi).catch(() => null))));
+          }
           const history = owner ? await store.getRegisterHistory?.().catch(() => []) || [] : [];
           const rows = [...signed, ...history]
             .sort((a, b) => (a.startDate < b.startDate ? 1 : -1))
@@ -285,6 +292,10 @@ export function createContractHandlers({
                 kmPickup: c.history ? c.kmPickup ?? null : km(c.id, "checkin"),
                 kmReturn: c.history ? c.kmReturn ?? null : km(c.id, "checkout"),
                 booking: c.history ? { paidAt: c.paidAt || null } : c.bookingRef ? bookings.find((b) => b.bookingRef === c.bookingRef) || null : null,
+                card: (() => {
+                  const b = !c.history && c.bookingRef ? bookings.find((x) => x.bookingRef === c.bookingRef) : null;
+                  return b?.paymentIntentId ? cards[b.paymentIntentId] || null : null;
+                })(),
               }),
             );
           return reply(res, 200, { rows });

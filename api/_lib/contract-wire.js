@@ -2,6 +2,18 @@
 import { createContractStore } from "./contracts.js";
 import { createContractHandlers } from "./contract-handlers.js";
 import { sesClientFromEnv } from "./ses.js";
+import Stripe from "stripe";
+
+// Card of a site booking for the rental register: brand, last 4 digits, expiry, holder (never the full number).
+const stripe = process.env.STRIPE_SECRET_KEY ? new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: "2025-06-30.basil" }) : null;
+async function cardOf(paymentIntentId) {
+  if (!stripe || !paymentIntentId) return null;
+  const pi = await stripe.paymentIntents.retrieve(paymentIntentId, { expand: ["latest_charge"] });
+  const ch = pi.latest_charge && typeof pi.latest_charge === "object" ? pi.latest_charge : null;
+  const card = ch?.payment_method_details?.card;
+  if (!card) return null;
+  return { brand: card.brand, last4: card.last4, expMonth: card.exp_month, expYear: card.exp_year, holder: ch.billing_details?.name || "" };
+}
 import { sendCodeEmail, sendSignedEmails, sendSubmittedEmail, signingLink , sendSesProblemEmail } from "./contract-email.js";
 import { createActaStore } from "./actas.js";
 import { extractDocFields } from "./doc-extract.js";
@@ -56,6 +68,7 @@ export const contractHandlers = createContractHandlers({
   onSubmitted: (contract) => sendSubmittedEmail(contract),
   // Interior Ministry report after the countersignature; off until SES_WS_USER / SES_WS_PASSWORD are set.
   ses: sesClientFromEnv(),
+  cardOf,
   onSesProblem: (contract, ses) => sendSesProblemEmail(contract, ses),
   actas: createActaStore(),
   loadDiagram: async (vehicle) => {
