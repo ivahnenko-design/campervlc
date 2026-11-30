@@ -494,7 +494,18 @@ export function createContractHandlers({
               .slice(0, 60)
               .map(([k, v]) => [k, v.slice(0, 200)]),
           );
-          await store.save({ ...found.contract, staffDraft: { at: t, by: staff.email || "admin-token", data } }, { etag: found.etag });
+          // Last write wins for a draft: on an ETag conflict read again and write the same data.
+          let cur = found;
+          for (let attempt = 0; ; attempt++) {
+            try {
+              await store.save({ ...cur.contract, staffDraft: { at: t, by: staff.email || "admin-token", data } }, { etag: cur.etag });
+              break;
+            } catch (err) {
+              if (attempt >= 3 || !/precondition|conflict/i.test(`${err?.name} ${err?.constructor?.name} ${err?.message}`)) throw err;
+              cur = await store.get(found.contract.id);
+              if (!cur || !OPEN_STATUSES.includes(cur.contract.status)) return reply(res, 200, { ok: true, saved: false });
+            }
+          }
           return reply(res, 200, { ok: true, saved: true });
         }
         // Staff photograph the documents themselves (the guest sent nothing before pickup).

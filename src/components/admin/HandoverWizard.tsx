@@ -398,11 +398,20 @@ export function HandoverWizard({
     const t = setTimeout(() => {
       draftTimer.current = null;
       dirty.current = false;
-      draftReq.current = api("", {
-        method: "POST",
-        body: JSON.stringify({ action: "draft", id: contractId, data }),
-      })
-        .then((r) => setSaved(r.ok ? "saved" : "idle"))
+      // One draft at a time, in order: the next waits for the previous one.
+      const prev = draftReq.current || Promise.resolve();
+      draftReq.current = prev
+        .catch(() => {})
+        .then(() =>
+          api("", {
+            method: "POST",
+            body: JSON.stringify({ action: "draft", id: contractId, data }),
+          }),
+        )
+        .then((r) => {
+          if (!r.ok) dirty.current = true;
+          setSaved(r.ok ? "saved" : "idle");
+        })
         .catch(() => setSaved("idle"));
     }, 700);
     draftTimer.current = t;
