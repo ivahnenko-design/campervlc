@@ -653,6 +653,13 @@ export function createContractStore({ prefix = CONTRACT_PREFIX } = {}) {
     async getSignature(id, who) {
       return blobStore.readBuffer(`${prefix}sig/${id}-${who}.png`);
     },
+    /** Rentals before the site kept contracts, entered by hand for the register (RD 933/2021). */
+    async getRegisterHistory() {
+      return (await blobStore.readJson(`${prefix}register-history.json`))?.data || [];
+    },
+    async putRegisterHistory(rows) {
+      await blobStore.put(`${prefix}register-history.json`, rows);
+    },
     async putOwnerSignature(bytes) {
       await blobStore.putRaw(`${prefix}owner-signature.png`, Buffer.from(bytes), { contentType: "image/png" });
     },
@@ -667,6 +674,7 @@ export function createMemoryContractStore(initial = []) {
   const pdfs = new Map();
   const docs = new Map();
   let ownerSignature = null;
+  let history = [];
   const sigs = new Map();
   return {
     rows,
@@ -712,6 +720,12 @@ export function createMemoryContractStore(initial = []) {
     },
     async getDoc(id, slot) {
       return docs.get(`${id}-${slot}`) || null;
+    },
+    async getRegisterHistory() {
+      return history;
+    },
+    async putRegisterHistory(rows) {
+      history = rows;
     },
     async putOwnerSignature(bytes) {
       ownerSignature = Buffer.from(bytes);

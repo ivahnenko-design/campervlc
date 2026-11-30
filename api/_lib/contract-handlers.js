@@ -276,14 +276,15 @@ export function createContractHandlers({
           const reports = actas ? await actas.list().catch(() => []) : [];
           const km = (id, kind) => reports.find((a) => a.contractId === id && a.kind === kind)?.odometerKm ?? null;
           const bookings = await listBookings().catch(() => []);
-          const rows = signed
+          const history = owner ? await store.getRegisterHistory?.().catch(() => []) || [] : [];
+          const rows = [...signed, ...history]
             .sort((a, b) => (a.startDate < b.startDate ? 1 : -1))
             .map((c) =>
               registerRow(c, {
                 vehicle: getVehicle(vehicleOf(c)),
-                kmPickup: km(c.id, "checkin"),
-                kmReturn: km(c.id, "checkout"),
-                booking: c.bookingRef ? bookings.find((b) => b.bookingRef === c.bookingRef) || null : null,
+                kmPickup: c.history ? c.kmPickup ?? null : km(c.id, "checkin"),
+                kmReturn: c.history ? c.kmReturn ?? null : km(c.id, "checkout"),
+                booking: c.history ? { paidAt: c.paidAt || null } : c.bookingRef ? bookings.find((b) => b.bookingRef === c.bookingRef) || null : null,
               }),
             );
           return reply(res, 200, { rows });
@@ -414,6 +415,17 @@ export function createContractHandlers({
         const saved = await saveSes(found.contract.id, rec);
         if (rec.status === "error" && found.contract.ses?.status !== "error") await onSesProblem(saved, rec).catch(() => {});
         return reply(res, 200, { contract: adminDetail(saved || found.contract) });
+      }
+      // Owner: past rentals for the register, as contract-shaped records { history: true, ... }.
+      if (action === "register_history") {
+        if (!owner) return forbidden(res);
+        const list = Array.isArray(body.rows) ? body.rows.slice(0, 500) : null;
+        if (!list) throw new ContractError("bad_rows", "rows must be a list", 400);
+        const clean = list
+          .filter((r) => r && typeof r === "object" && /^\d{4}-\d{2}-\d{2}$/.test(r.startDate || "") && /^\d{4}-\d{2}-\d{2}$/.test(r.endDate || ""))
+          .map((r) => ({ ...JSON.parse(JSON.stringify(r)), history: true, status: "signed" }));
+        await store.putRegisterHistory(clean);
+        return reply(res, 200, { ok: true, saved: clean.length });
       }
       if (action === "resend" || action === "cancel") {
         const found = await store.get(String(body.id || ""));

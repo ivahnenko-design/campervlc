@@ -60,6 +60,7 @@ export function registerRow(c, { vehicle = null, kmPickup = null, kmReturn = nul
   const oldExtra = hasExtraDriver(d) && !x ? [d.extraDriverName, d.extraDriverDoc, d.extraDriverLicense].filter(Boolean).join(" · ") : "";
   return [
     ["Nº contrato", c.number || c.id],
+    ["Origen del registro", c.history ? `Histórico (${c.historySource || "datos de factura y reserva"})` : "Contrato firmado en campervlc.com"],
     ["Fecha del contrato", day(c.guestSignature?.at || c.signed?.at)],
     ["Lugar del contrato", pickup],
     ["Firma arrendatario", stamp(c.guestSignature?.at || c.signed?.at)],
