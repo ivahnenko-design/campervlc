@@ -44,3 +44,9 @@ test("blob access: other errors are not retried", async () => {
   const sdk = { put: async () => { throw new Error("network down"); } };
   await assert.rejects(createBlobAccess(sdk).put("a", {}), /network down/);
 });
+
+test("weak ETags from reads become strong ones for put({ ifMatch })", async () => {
+  const { strongEtag } = await import("./blob.js");
+  assert.equal(strongEtag('W/"d3db"'), '"d3db"');
+  assert.equal(strongEtag('"d3db"'), '"d3db"');
+});
