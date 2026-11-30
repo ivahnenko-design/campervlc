@@ -15,6 +15,15 @@ import {
 
 type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl";
 
+/** Informative translation of the contract clauses (PDF), for languages other than es/en. */
+const TRANSLATION_LABEL: Partial<Record<string, string>> = {
+  ru: "Перевод договора (PDF, для информации)",
+  uk: "Переклад договору (PDF, для інформації)",
+  de: "Übersetzung des Vertrags (PDF, zur Information)",
+  it: "Traduzione del contratto (PDF, informativa)",
+  nl: "Vertaling van het contract (PDF, ter informatie)",
+};
+
 export interface CabinetContract {
   id: string;
   number?: string;
@@ -575,6 +584,16 @@ export function BookingCabinet({
       >
         <FileText className="h-4 w-4" /> {t.conditions}
       </a>
+      {lang in TRANSLATION_LABEL && (
+        <a
+          href={`/contracts/v8/traduccion-${lang}.pdf`}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-2 flex items-center justify-center gap-1.5 text-sm text-primary underline underline-offset-2"
+        >
+          <FileText className="h-4 w-4" /> {TRANSLATION_LABEL[lang]}
+        </a>
+      )}
 
       {!finished && (
         <section className="mt-6 text-sm">

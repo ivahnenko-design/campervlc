@@ -9,7 +9,11 @@ const FROM = "Camper Retreat VLC <info@campervlc.com>";
 const REPLY_TO = "info@campervlc.com";
 
 function esc(v) {
-  return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return String(v ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 const T = {
@@ -92,7 +96,6 @@ const T = {
   },
 };
 
-
 // ── branded layout ──────────────────────────────────────────────────────────
 // Table-based, inline styles only (Gmail, Outlook, ukr.net, phones). Navy +
 // amber like the site; the logo is the PNG on the site (SVG is blocked by many
@@ -107,22 +110,83 @@ const CREAM = "#FBF8F2";
 const WHATSAPP = "+34 624 038 085";
 
 const L = {
-  en: { cabinet: "My booking", pickup: "Pickup", ret: "Return", camper: "Motorhome", ref: "Booking", questions: "Questions? Reply to this email or WhatsApp" },
-  es: { cabinet: "Mi reserva", pickup: "Recogida", ret: "Devolución", camper: "Autocaravana", ref: "Reserva", questions: "¿Dudas? Responde a este email o escríbenos por WhatsApp" },
-  ru: { cabinet: "Моя бронь", pickup: "Получение", ret: "Возврат", camper: "Автодом", ref: "Бронь", questions: "Вопросы? Ответьте на это письмо или напишите в WhatsApp" },
-  uk: { cabinet: "Моє бронювання", pickup: "Отримання", ret: "Повернення", camper: "Автобудинок", ref: "Бронювання", questions: "Питання? Дайте відповідь на цей лист або напишіть у WhatsApp" },
-  de: { cabinet: "Meine Buchung", pickup: "Abholung", ret: "Rückgabe", camper: "Wohnmobil", ref: "Buchung", questions: "Fragen? Antworte auf diese E-Mail oder schreib per WhatsApp" },
-  it: { cabinet: "La mia prenotazione", pickup: "Ritiro", ret: "Riconsegna", camper: "Camper", ref: "Prenotazione", questions: "Domande? Rispondi a questa email o scrivici su WhatsApp" },
-  nl: { cabinet: "Mijn boeking", pickup: "Ophalen", ret: "Inleveren", camper: "Camper", ref: "Boeking", questions: "Vragen? Beantwoord deze e-mail of stuur een WhatsApp" },
+  en: {
+    cabinet: "My booking",
+    pickup: "Pickup",
+    ret: "Return",
+    camper: "Motorhome",
+    ref: "Booking",
+    questions: "Questions? Reply to this email or WhatsApp",
+  },
+  es: {
+    cabinet: "Mi reserva",
+    pickup: "Recogida",
+    ret: "Devolución",
+    camper: "Autocaravana",
+    ref: "Reserva",
+    questions: "¿Dudas? Responde a este email o escríbenos por WhatsApp",
+  },
+  ru: {
+    cabinet: "Моя бронь",
+    pickup: "Получение",
+    ret: "Возврат",
+    camper: "Автодом",
+    ref: "Бронь",
+    questions: "Вопросы? Ответьте на это письмо или напишите в WhatsApp",
+  },
+  uk: {
+    cabinet: "Моє бронювання",
+    pickup: "Отримання",
+    ret: "Повернення",
+    camper: "Автобудинок",
+    ref: "Бронювання",
+    questions: "Питання? Дайте відповідь на цей лист або напишіть у WhatsApp",
+  },
+  de: {
+    cabinet: "Meine Buchung",
+    pickup: "Abholung",
+    ret: "Rückgabe",
+    camper: "Wohnmobil",
+    ref: "Buchung",
+    questions: "Fragen? Antworte auf diese E-Mail oder schreib per WhatsApp",
+  },
+  it: {
+    cabinet: "La mia prenotazione",
+    pickup: "Ritiro",
+    ret: "Riconsegna",
+    camper: "Camper",
+    ref: "Prenotazione",
+    questions: "Domande? Rispondi a questa email o scrivici su WhatsApp",
+  },
+  nl: {
+    cabinet: "Mijn boeking",
+    pickup: "Ophalen",
+    ret: "Inleveren",
+    camper: "Camper",
+    ref: "Boeking",
+    questions: "Vragen? Beantwoord deze e-mail of stuur een WhatsApp",
+  },
 };
 
-const LOCALE = { en: "en-GB", es: "es-ES", ru: "ru-RU", uk: "uk-UA", de: "de-DE", it: "it-IT", nl: "nl-NL" };
+const LOCALE = {
+  en: "en-GB",
+  es: "es-ES",
+  ru: "ru-RU",
+  uk: "uk-UA",
+  de: "de-DE",
+  it: "it-IT",
+  nl: "nl-NL",
+};
 
 export function fmtDay(iso, lang) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return String(iso ?? "");
   try {
     return new Intl.DateTimeFormat(LOCALE[lang] || "en-GB", {
-      weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+      weekday: "short",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
     }).format(new Date(`${iso}T12:00:00Z`));
   } catch {
     return iso;
@@ -159,7 +223,10 @@ export function brandedHtml({ lang, title, preheader = "", body }) {
   const wa = WHATSAPP.replace(/\D/g, "");
   // Paragraph styling for the plain <p> of the message texts.
   const content = body
-    .replace(/<p>/g, `<p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:${INK}">`)
+    .replace(
+      /<p>/g,
+      `<p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:${INK}">`,
+    )
     .replace(/<a href=/g, `<a style="color:#B7791F;font-weight:bold" href=`);
   return `<!doctype html>
 <html lang="${esc(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(title)}</title></head>
@@ -180,11 +247,15 @@ export function brandedHtml({ lang, title, preheader = "", body }) {
 <h1 style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.25;font-weight:normal;color:${NAVY}">${esc(title)}</h1>
 ${content}
 </td></tr>
-${body.includes(WHATSAPP) ? "" : `<tr><td style="padding:6px 28px 26px">
+${
+  body.includes(WHATSAPP)
+    ? ""
+    : `<tr><td style="padding:6px 28px 26px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${LINE}"><tr><td style="padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:${MUTED}">
 ${esc(l.questions)}: <a href="https://wa.me/${wa}" style="color:#B7791F;font-weight:bold;text-decoration:none">${esc(WHATSAPP)}</a>
 </td></tr></table>
-</td></tr>`}
+</td></tr>`
+}
 <tr><td style="height:14px;line-height:14px;font-size:0">&nbsp;</td></tr>
 <tr><td bgcolor="${NAVY}" style="background:${NAVY};padding:18px 28px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#A9B4C2">
 <a href="${site}" style="color:${AMBER};text-decoration:none;font-weight:bold">campervlc.com</a> · CAMPER RETREAT S.L. · Alicante · Valencia
@@ -200,10 +271,18 @@ function inviteHtml(contract, link) {
   const t = T[lang];
   let body = t.inviteBody(contract, link);
   // "<p><a href=...>Open and sign</a></p>" -> summary card + button
-  body = body.replace(/<p><a href="([^"]+)">([^<]+)<\/a><\/p>/, (_, href, label) => summaryCard(contract, lang) + button(href, label));
+  body = body.replace(
+    /<p><a href="([^"]+)">([^<]+)<\/a><\/p>/,
+    (_, href, label) => summaryCard(contract, lang) + button(href, label),
+  );
   // The dates are in the card; drop the "(2026-11-27 → 2026-11-30)" from the sentence.
   body = body.replace(/\s*\([0-9-]{10} → [0-9-]{10}\)/, "");
-  return brandedHtml({ lang, title: t.inviteSubject, preheader: `${fmtDay(contract.startDate, lang)} → ${fmtDay(contract.endDate, lang)}`, body });
+  return brandedHtml({
+    lang,
+    title: t.inviteSubject,
+    preheader: `${fmtDay(contract.startDate, lang)} → ${fmtDay(contract.endDate, lang)}`,
+    body,
+  });
 }
 
 function codeHtml(contract, code) {
@@ -219,11 +298,27 @@ function codeHtml(contract, code) {
   return brandedHtml({ lang, title: t.codeSubject(code), preheader: t.codeSubject(code), body });
 }
 
-function signedHtml(contract, link = null) {
+export const TRANSLATED_LANGS = ["ru", "uk", "de", "it", "nl"];
+const TRANSLATION_NOTE = {
+  ru: "Во вложении также информационный перевод договора на русский язык. Юридическую силу имеет подписанный договор; при расхождении действует испанский текст (п. 17).",
+  uk: "У вкладенні також інформаційний переклад договору українською. Юридичну силу має підписаний договір; у разі розбіжності діє іспанський текст (п. 17).",
+  de: "Im Anhang findest du außerdem eine informative Übersetzung des Vertrags auf Deutsch. Rechtlich gilt der unterschriebene Vertrag; bei Abweichungen gilt der spanische Text (Ziff. 17).",
+  it: "In allegato trovi anche una traduzione informativa del contratto in italiano. Fa fede il contratto firmato; in caso di discrepanza prevale il testo spagnolo (punto 17).",
+  nl: "In de bijlage vind je ook een informatieve vertaling van het contract in het Nederlands. Het ondertekende contract is rechtsgeldig; bij verschillen geldt de Spaanse tekst (art. 17).",
+};
+/** The informative translation PDF for the guest's language, or null (es/en: the contract is already in their language). */
+async function loadTranslation(lang) {
+  if (!TRANSLATED_LANGS.includes(lang)) return null;
+  const res = await fetch(`${siteUrl()}/contracts/v8/traduccion-${lang}.pdf`);
+  return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
+}
+
+function signedHtml(contract, link = null, withTranslation = false) {
   const lang = T[contract.language] ? contract.language : "en";
   const t = T[lang];
   const body =
     t.signedBody(contract).replace(/<p>Camper Retreat VLC<\/p>$/, "") +
+    (withTranslation && TRANSLATION_NOTE[lang] ? `<p>${esc(TRANSLATION_NOTE[lang])}</p>` : "") +
     summaryCard(contract, lang) +
     (link ? button(esc(link), L[lang].cabinet) : "");
   return brandedHtml({ lang, title: t.signedSubject, preheader: t.signedSubject, body });
@@ -237,7 +332,15 @@ const ownerOf = (contract) => ownerRecipients(vehicleOf(contract), OWNER())[0] |
 export const signingLink = (token, lang) =>
   `${siteUrl()}/sign/${encodeURIComponent(token)}${lang ? `?lang=${encodeURIComponent(lang)}` : ""}`;
 
-const REMINDER_PREFIX = { en: "Reminder: ", es: "Recordatorio: ", ru: "Напоминание: ", uk: "Нагадування: ", de: "Erinnerung: ", it: "Promemoria: ", nl: "Herinnering: " };
+const REMINDER_PREFIX = {
+  en: "Reminder: ",
+  es: "Recordatorio: ",
+  ru: "Напоминание: ",
+  uk: "Нагадування: ",
+  de: "Erinnerung: ",
+  it: "Promemoria: ",
+  nl: "Herinnering: ",
+};
 
 export async function sendInviteEmail(contract, token, deps = {}) {
   const send = deps.send || postToResend;
@@ -255,7 +358,13 @@ export async function sendInviteEmail(contract, token, deps = {}) {
 export async function sendCodeEmail(contract, code, deps = {}) {
   const send = deps.send || postToResend;
   const t = tr(contract.language);
-  await send({ from: FROM, to: contract.email, reply_to: REPLY_TO, subject: t.codeSubject(code), html: codeHtml(contract, code) });
+  await send({
+    from: FROM,
+    to: contract.email,
+    reply_to: REPLY_TO,
+    subject: t.codeSubject(code),
+    html: codeHtml(contract, code),
+  });
 }
 
 export async function sendSignedEmails(contract, pdfBytes, deps = {}) {
@@ -264,9 +373,30 @@ export async function sendSignedEmails(contract, pdfBytes, deps = {}) {
   // Greet the guest with the name they signed with, not the one typed in the admin.
   const signedName = contract.signed?.data?.fullName;
   if (signedName) contract = { ...contract, guestName: signedName };
-  const attachment = { filename: `contrato-alquiler-${contract.number || contract.id}.pdf`, content: Buffer.from(pdfBytes).toString("base64") };
+  const attachment = {
+    filename: `contrato-alquiler-${contract.number || contract.id}.pdf`,
+    content: Buffer.from(pdfBytes).toString("base64"),
+  };
+  // Guests in another language also get the informative translation of the clauses
+  // (public/contracts/v8/traduccion-<lang>.pdf); the Spanish text prevails (clause 17).
+  const guestFiles = [attachment];
+  const translation = await (deps.loadTranslation || loadTranslation)(contract.language).catch(
+    () => null,
+  );
+  if (translation)
+    guestFiles.push({
+      filename: `traduccion-informativa-${contract.language}.pdf`,
+      content: Buffer.from(translation).toString("base64"),
+    });
   const results = await Promise.allSettled([
-    send({ from: FROM, to: contract.email, reply_to: REPLY_TO, subject: t.signedSubject, html: signedHtml(contract, deps.link), attachments: [attachment] }),
+    send({
+      from: FROM,
+      to: contract.email,
+      reply_to: REPLY_TO,
+      subject: t.signedSubject,
+      html: signedHtml(contract, deps.link, !!translation),
+      attachments: guestFiles,
+    }),
     send({
       from: FROM,
       to: ownerOf(contract),
@@ -298,7 +428,9 @@ const SES_WHY = {
 export async function sendSesProblemEmail(contract, ses, deps = {}) {
   const send = deps.send || postToResend;
   const name = contract.signed?.data?.fullName || contract.guestName;
-  const items = [...(ses.problems || []), ...(ses.errors || [])].map((x) => `<li>${esc(x)}</li>`).join("");
+  const items = [...(ses.problems || []), ...(ses.errors || [])]
+    .map((x) => `<li>${esc(x)}</li>`)
+    .join("");
   await send({
     from: FROM,
     to: ownerOf(contract),
@@ -320,7 +452,10 @@ export async function sendUnsignedSoonEmail(rows, deps = {}) {
 async function sendUnsignedSoonTo(to, rows, deps) {
   const send = deps.send || postToResend;
   const items = rows
-    .map((c) => `<li><strong>${esc(c.startDate)} ${esc(c.pickupTime || "")}</strong> · ${esc(c.guestName)} · ${esc(c.email)}${c.phone ? ` · ${esc(c.phone)}` : ""}${c.bookingRef ? ` · ${esc(c.bookingRef)}` : ""}</li>`)
+    .map(
+      (c) =>
+        `<li><strong>${esc(c.startDate)} ${esc(c.pickupTime || "")}</strong> · ${esc(c.guestName)} · ${esc(c.email)}${c.phone ? ` · ${esc(c.phone)}` : ""}${c.bookingRef ? ` · ${esc(c.bookingRef)}` : ""}</li>`,
+    )
     .join("");
   await send({
     from: FROM,
