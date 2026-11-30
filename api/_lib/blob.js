@@ -47,6 +47,22 @@ export function createBlobAccess(blob, initial = "private") {
     },
     /** { data, etag } parsed from JSON, or null when the blob is missing. */
     async readJson(pathname) {
+      // Public store: get() ignores useCache and the CDN may serve the previous version for up
+      // to a minute after an overwrite, so an ETag-guarded save right after a write fails.
+      // head() is fresh metadata; the content is fetched with a unique query (no cached copy).
+      if (access === "public" && typeof blob.head === "function") {
+        let h;
+        try {
+          h = await blob.head(pathname);
+        } catch (err) {
+          if (/not.?found/i.test(`${err?.name} ${err?.message}`)) return null;
+          throw err;
+        }
+        const res = await fetch(`${h.url}${h.url.includes("?") ? "&" : "?"}fresh=${Date.now()}`, { cache: "no-store" });
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error(`Blob read failed: ${res.status}`);
+        return { data: JSON.parse(await res.text()), etag: h.etag };
+      }
       const res = await withAccess((a) => blob.get(pathname, { access: a, useCache: false }));
       if (!res || res.statusCode !== 200) return null;
       const text = await new Response(res.stream).text();
@@ -56,7 +72,7 @@ export function createBlobAccess(blob, initial = "private") {
 }
 
 export const blobStore = createBlobAccess(sdk, process.env.BLOB_ACCESS || "private");
-export const { list } = sdk;
+export const { list, head } = sdk;
 
 /** Deletes every blob under each prefix; returns how many were removed. */
 export async function removeByPrefix(prefixes) {

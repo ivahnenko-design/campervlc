@@ -306,6 +306,14 @@ export function createContractHandlers({
         }
         // Owner: do the ministry web service credentials work? Asks the status of a batch that does
         // not exist — no guest data is sent. Wrong user/password -> 401; right -> a normal reply.
+        // Owner: storage diagnostics for one contract (access mode, ETag seen by a read vs. metadata).
+        if (req.query?.view === "blob-check" && id) {
+          if (!owner) return forbidden(res);
+          const { blobStore, head } = await import("./blob.js");
+          const read = await store.get(id).catch((e) => ({ error: e.message }));
+          const meta = await head(`${process.env.CONTRACTS_BLOB_PREFIX || "campervlc-contracts/"}${id}.json`).catch((e) => ({ error: e.message }));
+          return reply(res, 200, { access: blobStore.access, readEtag: read?.etag || read?.error || null, headEtag: meta?.etag || meta?.error || null, uploadedAt: meta?.uploadedAt || null });
+        }
         if (req.query?.view === "ses-ping") {
           if (!owner) return forbidden(res);
           if (!ses) return reply(res, 200, { configured: false });
