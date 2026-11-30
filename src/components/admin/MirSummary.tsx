@@ -50,7 +50,7 @@ const esTime = (t: number | null | undefined) =>
     : "";
 
 export interface SesState {
-  status: "needs_data" | "sent" | "ok" | "error" | "failed";
+  status: "needs_data" | "sent" | "ok" | "error" | "failed" | "skipped_test";
   lote: string | null;
   at: number;
   checkedAt: number | null;
@@ -65,6 +65,7 @@ const SES_LABEL: Record<SesState["status"], [string, string]> = {
   error: ["МВД отклонило сообщение", "text-destructive"],
   needs_data: ["Не отправлено: не хватает данных", "text-destructive"],
   failed: ["Не удалось связаться с МВД", "text-destructive"],
+  skipped_test: ["Тестовый договор — в МВД не отправлялся", "text-muted-foreground"],
 };
 
 interface Row {
@@ -316,7 +317,7 @@ export function MirSummary({
             </p>
           )}
           <div className="mt-2 flex gap-2">
-            {ses?.status !== "ok" && (
+            {ses?.status !== "ok" && ses?.status !== "skipped_test" && (
               <button
                 type="button"
                 disabled={busy}

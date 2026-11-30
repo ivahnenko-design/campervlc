@@ -222,6 +222,10 @@ export function createContractHandlers({
     return next;
   }
   async function sesSend(contract, ine = {}) {
+    // Test contracts ("TEST" in the guest name) never go to the ministry.
+    if (/\bTEST\b/.test(contract.guestName || "")) {
+      return saveSes(contract.id, { status: "skipped_test", at: now(), message: "Тестовый договор: в МВД не отправляется", problems: [], errors: [] });
+    }
     const acta = actas ? (await actas.get(contract.id, "checkin").catch(() => null))?.acta : null;
     const back = actas ? (await actas.get(contract.id, "checkout").catch(() => null))?.acta : null;
     const kmPickup = acta?.odometerKm ?? contract.guestSignature?.acta?.odometerKm ?? null;
