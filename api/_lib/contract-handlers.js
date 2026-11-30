@@ -48,7 +48,7 @@ function reply(res, status, body) {
 
 function fail(res, err) {
   if (err instanceof ContractError) return reply(res, err.status, { error: err.message, code: err.code });
-  if (/precondition|conflict/i.test(`${err?.name} ${err?.code}`)) {
+  if (/precondition|conflict/i.test(`${err?.name} ${err?.code} ${err?.constructor?.name} ${err?.message}`)) {
     return reply(res, 409, { error: "The contract changed, try again", code: "conflict" });
   }
   console.error("contract handler failed:", err);
@@ -505,6 +505,23 @@ export function createContractHandlers({
           return reply(res, 200, { ok: true, slot: body.slot });
         }
         if (action === "verify") {
+          // The wizard autosaves a draft while staff type: if that save lands between our
+          // read and write, read again and redo (the draft never changes what we write).
+          for (let attempt = 0; ; attempt++) {
+            if (attempt > 0) {
+              const fresh = await store.get(found.contract.id);
+              if (!fresh) return reply(res, 404, { error: "Not found", code: "not_found" });
+              found.contract = fresh.contract;
+              found.etag = fresh.etag;
+            }
+            try {
+              return await verifyOnce();
+            } catch (err) {
+              if (attempt >= 2 || !/precondition|conflict/i.test(`${err?.name} ${err?.constructor?.name} ${err?.message}`)) throw err;
+            }
+          }
+        }
+        async function verifyOnce() {
           const data = validateSignData(body.data);
           const problem = signRuleProblems(data, found.contract)[0];
           if (problem) throw new ContractError(problem.code, `Rule failed: ${problem.field} ${problem.code}`);

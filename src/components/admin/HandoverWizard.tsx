@@ -388,15 +388,24 @@ export function HandoverWizard({
   }, [step]);
 
   // ── autosave of what staff type (server side, survives leaving the screen) ──
+  // The pending draft (timer) and the one in flight: an action waits for them, so the
+  // two writes never race on the server.
+  const draftTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const draftReq = useRef<Promise<unknown> | null>(null);
   useEffect(() => {
     if (!dirty.current || !open) return;
     setSaved("saving");
     const t = setTimeout(() => {
+      draftTimer.current = null;
       dirty.current = false;
-      api("", { method: "POST", body: JSON.stringify({ action: "draft", id: contractId, data }) })
+      draftReq.current = api("", {
+        method: "POST",
+        body: JSON.stringify({ action: "draft", id: contractId, data }),
+      })
         .then((r) => setSaved(r.ok ? "saved" : "idle"))
         .catch(() => setSaved("idle"));
     }, 700);
+    draftTimer.current = t;
     return () => clearTimeout(t);
   }, [data, open, api, contractId]);
 
@@ -408,6 +417,11 @@ export function HandoverWizard({
   async function call(action: string, body: Record<string, unknown> = {}) {
     setBusy(action);
     setError(null);
+    if (draftTimer.current) {
+      clearTimeout(draftTimer.current);
+      draftTimer.current = null;
+    }
+    await draftReq.current?.catch(() => {});
     try {
       const r = await api("", {
         method: "POST",

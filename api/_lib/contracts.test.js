@@ -534,6 +534,29 @@ test("admin views: site bookings sorted by date, contract detail without secrets
   assert.equal(d.body.contract.audit.filter((a) => a.ev === "viewed").length, 1, "only the first opening is written");
 });
 
+test("verify survives a draft autosave landing at the same moment (blob ETag conflict)", async () => {
+  const { h, store } = await setup();
+  const created = res();
+  await h.admin({ method: "POST", headers: { "x-admin-token": "admin-secret" }, body: INVITE }, created);
+  const id = created.body.id;
+  for (const slot of ["idFront", "licenseFront", "licenseBack"]) await h.admin({ method: "POST", headers: ADMIN, body: { action: "doc", id, slot, image: DOC_JPEG } }, res());
+  const save = store.save.bind(store);
+  let failOnce = true;
+  store.save = async (c, opts) => {
+    if (failOnce && c.status === "verified") {
+      failOnce = false;
+      const e = new Error("Vercel Blob: Precondition failed: ETag mismatch.");
+      e.name = "BlobPreconditionFailedError";
+      throw e;
+    }
+    return save(c, opts);
+  };
+  const ok = res();
+  await h.admin({ method: "POST", headers: ADMIN, body: { action: "verify", id, data: SIGN_DATA, checks: ALL_CHECKS } }, ok);
+  assert.equal(ok.code, 200, JSON.stringify(ok.body));
+  assert.equal((await store.get(id)).contract.status, "verified");
+});
+
 test("staff fill in the data and photograph the documents when the guest sent nothing", async () => {
   const { h, store, sent } = await setup();
   const created = res();
