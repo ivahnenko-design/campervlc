@@ -1,4 +1,5 @@
 import { track } from "@/lib/analytics";
+import { purchaseEvents } from "../../shared/purchase-events.js";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -29,7 +30,8 @@ interface BookingSession {
 const REF_RETRIES = 20;
 const REF_RETRY_MS = 1500;
 
-// One GA4 purchase per Stripe session, even if the page is reloaded.
+// One report per Stripe session, even if the page is reloaded: a GA4 purchase
+// and the Google Ads "Покупка" conversion (see shared/purchase-events.js).
 function reportPurchase(sessionId: string, b: BookingSession) {
   try {
     const key = `purchase-${sessionId}`;
@@ -38,12 +40,7 @@ function reportPurchase(sessionId: string, b: BookingSession) {
   } catch {
     // storage blocked: report anyway
   }
-  track("purchase", {
-    transaction_id: sessionId,
-    currency: "EUR",
-    value: b.amountPaid,
-    coupon: b.promoCode ?? undefined,
-  });
+  for (const event of purchaseEvents(sessionId, b)) track(event.name, event.params);
 }
 
 function useBookingSession() {
