@@ -615,7 +615,7 @@ export function createContractStore({ prefix = CONTRACT_PREFIX } = {}) {
     },
     /** The record with its PDFs, signatures and document photos. Irreversible. */
     remove(id) {
-      return removeByPrefix([`${prefix}${id}.`, `${prefix}${id}-`, `${prefix}docs/${id}-`, `${prefix}sig/${id}-`]);
+      return removeByPrefix([`${prefix}${id}.`, `${prefix}${id}-`, `${prefix}docs/${id}-`, `${prefix}sig/${id}-`, `${prefix}drafts/${id}.`]);
     },
     async list() {
       const names = [];
@@ -653,6 +653,13 @@ export function createContractStore({ prefix = CONTRACT_PREFIX } = {}) {
     async getSignature(id, who) {
       return blobStore.readBuffer(`${prefix}sig/${id}-${who}.png`);
     },
+    /** What staff typed at pickup, autosaved: its own blob, so it never races the contract record. */
+    async getDraft(id) {
+      return (await blobStore.readJson(`${prefix}drafts/${id}.json`))?.data || null;
+    },
+    async putDraft(id, draft) {
+      await blobStore.put(`${prefix}drafts/${id}.json`, draft);
+    },
     /** Rentals before the site kept contracts, entered by hand for the register (RD 933/2021). */
     async getRegisterHistory() {
       return (await blobStore.readJson(`${prefix}register-history.json`))?.data || [];
@@ -675,6 +682,7 @@ export function createMemoryContractStore(initial = []) {
   const docs = new Map();
   let ownerSignature = null;
   let history = [];
+  const drafts = new Map();
   const sigs = new Map();
   return {
     rows,
@@ -720,6 +728,12 @@ export function createMemoryContractStore(initial = []) {
     },
     async getDoc(id, slot) {
       return docs.get(`${id}-${slot}`) || null;
+    },
+    async getDraft(id) {
+      return drafts.get(id) || null;
+    },
+    async putDraft(id, draft) {
+      drafts.set(id, draft);
     },
     async getRegisterHistory() {
       return history;

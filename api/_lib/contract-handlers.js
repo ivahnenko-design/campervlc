@@ -337,7 +337,10 @@ export function createContractHandlers({
           const found = await store.get(id);
           if (!found) return reply(res, 404, { error: "Not found", code: "not_found" });
           if (!canSee(staff, vehicleOf(found.contract))) return forbidden(res);
-          return reply(res, 200, { contract: adminDetail(found.contract), sesOn: !!ses });
+          const draft = await store.getDraft?.(id).catch(() => null);
+          const detail = adminDetail(found.contract);
+          if (draft?.data && (!found.contract.staffDraft || draft.at >= found.contract.staffDraft.at)) detail.staffDraft = draft.data;
+          return reply(res, 200, { contract: detail, sesOn: !!ses });
         }
         if (id && req.query?.pdf) {
           const found = await store.get(id);
@@ -494,18 +497,9 @@ export function createContractHandlers({
               .slice(0, 60)
               .map(([k, v]) => [k, v.slice(0, 200)]),
           );
-          // Last write wins for a draft: on an ETag conflict read again and write the same data.
-          let cur = found;
-          for (let attempt = 0; ; attempt++) {
-            try {
-              await store.save({ ...cur.contract, staffDraft: { at: t, by: staff.email || "admin-token", data } }, { etag: cur.etag });
-              break;
-            } catch (err) {
-              if (attempt >= 3 || !/precondition|conflict/i.test(`${err?.name} ${err?.constructor?.name} ${err?.message}`)) throw err;
-              cur = await store.get(found.contract.id);
-              if (!cur || !OPEN_STATUSES.includes(cur.contract.status)) return reply(res, 200, { ok: true, saved: false });
-            }
-          }
+          // Its own blob, last write wins: never races the contract record (a stale read of the
+          // contract right after a write made every draft fail with an ETag conflict).
+          await store.putDraft(found.contract.id, { at: t, by: staff.email || "admin-token", data });
           return reply(res, 200, { ok: true, saved: true });
         }
         // Staff photograph the documents themselves (the guest sent nothing before pickup).
@@ -520,6 +514,7 @@ export function createContractHandlers({
           // read and write, read again and redo (the draft never changes what we write).
           for (let attempt = 0; ; attempt++) {
             if (attempt > 0) {
+              await new Promise((r) => setTimeout(r, 400 * attempt));
               const fresh = await store.get(found.contract.id);
               if (!fresh) return reply(res, 404, { error: "Not found", code: "not_found" });
               found.contract = fresh.contract;
