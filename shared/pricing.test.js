@@ -144,16 +144,23 @@ test("OWNERTEST: 99% off until it expires, then ignored; floor keeps the charge 
   assert.equal(promoPctAt("CAMPER10", after), 10);
 });
 
-test("quote: paying 100% upfront has no discount for new bookings", () => {
+test("quote: paying 100% upfront gives new bookings 2% off", () => {
   const q = calculateQuote({ start: oct7, end: oct12, prepaymentOption: "full" });
   const d = calculateQuote({ start: oct7, end: oct12, prepaymentOption: "deposit" });
-  assert.equal(q.prepaymentDiscountAmount, 0);
-  assert.equal(q.finalTotalWithIva, d.finalTotalWithIva);
+  assert.equal(d.prepaymentDiscountAmount, 0);
+  assert.equal(q.prepaymentDiscountAmount, Math.round(d.finalTotal * 0.02));
+  assert.ok(q.prepaymentDiscountAmount > 0);
+  assert.equal(q.finalTotal, d.finalTotal - q.prepaymentDiscountAmount);
+  assert.ok(q.finalTotalWithIva < d.finalTotalWithIva);
   assert.equal(q.depositAmount, q.finalTotalWithIva);
 });
 
-test("prepaymentPctFor: bookings made before the cut-off keep 5%", () => {
+test("prepaymentPctFor: 5% before the cut-off, nothing in the gap, 2% since the restart", () => {
   assert.equal(prepaymentPctFor(Date.parse("2026-11-16T20:00:00Z")), 5);
   assert.equal(prepaymentPctFor(Date.parse("2026-11-17T00:00:00Z")), 0);
+  assert.equal(prepaymentPctFor(Date.parse("2026-11-30T18:59:59Z")), 0);
+  assert.equal(prepaymentPctFor(Date.parse("2026-11-30T19:00:00Z")), 2);
+  assert.equal(prepaymentPctFor(Date.parse("2027-03-01T10:00:00Z")), 2);
+  // a booking with no known date proves no entitlement
   assert.equal(prepaymentPctFor(NaN), 0);
 });

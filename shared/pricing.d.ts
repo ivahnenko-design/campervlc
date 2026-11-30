@@ -51,6 +51,7 @@ export const MEMBER_DISCOUNT_PCT: number;
 export const PREPAYMENT_DISCOUNT_PCT: number;
 export const LEGACY_PREPAYMENT_DISCOUNT_PCT: number;
 export const PREPAYMENT_DISCOUNT_ENDED_AT: string;
+export const PREPAYMENT_DISCOUNT_RESTARTED_AT: string;
 export function prepaymentPctFor(createdAtMs: number): number;
 export const DEPOSIT_SHARE: number;
 export function normalizeExtraIds(extraIds: unknown): ExtraId[];

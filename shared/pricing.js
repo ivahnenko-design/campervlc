@@ -238,16 +238,22 @@ export const EXCLUSIVE_EXTRA_GROUPS = [
 export const MEMBER_DISCOUNT_PCT = 5;
 // Stripe refuses charges under 0.50 EUR; prices here are whole euros.
 export const MIN_CHARGE_EUR = 1;
-// The 5% discount for paying 100% upfront ended on PREPAYMENT_DISCOUNT_ENDED_AT.
-// Bookings made before keep it when their dates or extras change.
-export const PREPAYMENT_DISCOUNT_PCT = 0;
+// Discount for paying 100% upfront. Three periods (owner's decisions):
+// 5% until PREPAYMENT_DISCOUNT_ENDED_AT, nothing until
+// PREPAYMENT_DISCOUNT_RESTARTED_AT, PREPAYMENT_DISCOUNT_PCT (2%) since then.
+// A booking keeps the percent in force when it was made, also when its dates
+// or extras change later.
+export const PREPAYMENT_DISCOUNT_PCT = 2;
 export const LEGACY_PREPAYMENT_DISCOUNT_PCT = 5;
 export const PREPAYMENT_DISCOUNT_ENDED_AT = "2026-11-17T00:00:00Z";
+export const PREPAYMENT_DISCOUNT_RESTARTED_AT = "2026-11-30T19:00:00Z";
 /** Prepayment discount percent a booking made at createdAtMs is entitled to. */
-export const prepaymentPctFor = (createdAtMs) =>
-  Number.isFinite(createdAtMs) && createdAtMs < Date.parse(PREPAYMENT_DISCOUNT_ENDED_AT)
-    ? LEGACY_PREPAYMENT_DISCOUNT_PCT
-    : PREPAYMENT_DISCOUNT_PCT;
+export const prepaymentPctFor = (createdAtMs) => {
+  if (!Number.isFinite(createdAtMs)) return 0;
+  if (createdAtMs < Date.parse(PREPAYMENT_DISCOUNT_ENDED_AT)) return LEGACY_PREPAYMENT_DISCOUNT_PCT;
+  if (createdAtMs < Date.parse(PREPAYMENT_DISCOUNT_RESTARTED_AT)) return 0;
+  return PREPAYMENT_DISCOUNT_PCT;
+};
 export const DEPOSIT_SHARE = 0.5;
 
 /**
