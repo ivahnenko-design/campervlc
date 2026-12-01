@@ -41,6 +41,12 @@
           ]
         },
         {
+          "h2": "Caravan or motorhome?",
+          "paragraphs": [
+            "Many people search for caravan hire in Valencia when what they want is a motorhome. A caravan is a trailer: it needs a car with a tow bar and, depending on the weight, a different licence. A motorhome has its own engine and is driven on a category B licence, like a large car. Ours is a motorhome: no car or tow bar needed."
+          ]
+        },
+        {
           "h2": "How much does it cost to rent a motorhome in Valencia?",
           "paragraphs": [
             "The price depends on the season. These are the nightly rates excluding VAT (21% is added), with the minimum stay for each season:"
@@ -732,6 +738,54 @@
       ],
       "cta": {
         "text": "Check the free dates and the exact price of your trip in the calendar.",
+        "button": "See dates and price"
+      }
+    },
+    "areas-autocaravanas-valencia": {
+      "metaTitle": "Motorhome stopovers in Valencia: map, water and waste points",
+      "metaDescription": "Interactive map of 23 motorhome stopovers within 45 km of Valencia, waste disposal and drinking water points, and the rules for overnight parking in the city.",
+      "h1": "Motorhome stopovers in Valencia: map with water and waste points",
+      "intro": "Within 45 km of Valencia there are 23 motorhome stopovers, plus campsites and separate service points. The map shows which are free, which have waste disposal and drinking water, and opens directions to each. The data comes from OpenStreetMap; check prices and opening times before you arrive.",
+      "updated": "December 2026",
+      "sections": [
+        {
+          "h2": "Where to sleep in a motorhome in Valencia",
+          "paragraphs": [
+            "There are no public stopovers next to the city centre: the nearest are in the metropolitan area, 10-20 minutes by car or public transport from the old town. To the south, the Albufera and the beaches of El Saler and Cullera have campsites open all year.",
+            "If you want full services (electricity, showers, security), filter the map by paid stopovers and campsites. For a single night in transit, the free stopovers in inland villages are usually enough."
+          ]
+        },
+        {
+          "h2": "The rules: parking is not camping",
+          "paragraphs": [
+            "In Spain a motorhome may park wherever any other vehicle may, and sleeping inside does not count as camping as long as you take up no more space than the vehicle itself.",
+            "Camping means putting out awnings, tables or chairs, using levelling blocks or stabilisers, or emptying liquids. That is only allowed at campsites and at stopovers that permit it. Each town can also limit parking time; always check the signs."
+          ]
+        },
+        {
+          "h2": "Water and waste before returning the motorhome",
+          "paragraphs": [
+            "Our pick-up point is at Camí del Ribàs, 23, south of Valencia, and it is on the map. Switch on the waste and water layers to find the nearest service point on your way back.",
+            "Empty grey water and the toilet only at signposted waste points; doing it on the street or in nature is fined."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Are there free motorhome stopovers near Valencia?",
+          "a": "Yes. On the map, stopovers marked as free show that label when you tap them. Most are in inland and coastal towns, not in the city itself."
+        },
+        {
+          "q": "Can you sleep in a motorhome on the street in Valencia?",
+          "a": "You can park and sleep inside wherever parking is allowed, without setting anything up outside the vehicle. Respect the signs and local by-laws."
+        },
+        {
+          "q": "Where can I empty grey water in Valencia?",
+          "a": "At motorhome stopovers and campsites with a waste point. Switch on the Waste disposal layer of the map to see them."
+        }
+      ],
+      "cta": {
+        "text": "No motorhome yet? Hire ours in Valencia and set off with the map on your phone.",
         "button": "See dates and price"
       }
     }

@@ -38,6 +38,14 @@ interface RouteMapData {
   line: [number, number][];
   stops: Stop[];
   pois: Poi[];
+  picks?: Pick[];
+}
+/** A place the article recommends by name, with our own one-line note. */
+interface Pick extends Omit<Partial<Poi>, "k" | "n" | "p"> {
+  n: string;
+  p: [number, number];
+  k: "area" | "camping" | "sight";
+  note: Record<Lang, string>;
 }
 
 const LOADERS = import.meta.glob<{ default: RouteMapData }>("../data/route-maps/*.json");
@@ -70,6 +78,9 @@ const TEXT: Record<
     hint: string;
     source: string;
     show: string;
+    picksTitle: string;
+    sight: string;
+    areaTitle: string;
     power: string;
     toilets: string;
     showers: string;
@@ -81,6 +92,9 @@ const TEXT: Record<
   }
 > = {
   es: {
+    picksTitle: "Recomendado en la ruta",
+    sight: "Qué ver",
+    areaTitle: "Mapa de áreas de autocaravanas, agua y vaciado",
     show: "Mostrar en el mapa",
     power: "electricidad",
     toilets: "aseos",
@@ -111,6 +125,9 @@ const TEXT: Record<
       "Áreas y puntos de servicio: OpenStreetMap. Comprueba horarios y precios antes de llegar.",
   },
   en: {
+    picksTitle: "Recommended on the route",
+    sight: "Sight",
+    areaTitle: "Map of motorhome stopovers, water and waste points",
     show: "Show on the map",
     power: "electricity",
     toilets: "toilets",
@@ -141,6 +158,9 @@ const TEXT: Record<
       "Stopovers and service points: OpenStreetMap. Check opening times and prices before you arrive.",
   },
   de: {
+    picksTitle: "Empfohlen auf der Route",
+    sight: "Sehenswert",
+    areaTitle: "Karte der Stellplätze, Wasser- und Entsorgungspunkte",
     show: "Auf der Karte zeigen",
     power: "Strom",
     toilets: "WC",
@@ -171,6 +191,9 @@ const TEXT: Record<
       "Stellplätze und Servicepunkte: OpenStreetMap. Öffnungszeiten und Preise vor der Ankunft prüfen.",
   },
   it: {
+    picksTitle: "Consigliato lungo l'itinerario",
+    sight: "Da vedere",
+    areaTitle: "Mappa di aree di sosta, acqua e scarico",
     show: "Mostra sulla mappa",
     power: "elettricità",
     toilets: "bagni",
@@ -201,6 +224,9 @@ const TEXT: Record<
       "Aree di sosta e punti di servizio: OpenStreetMap. Controlla orari e prezzi prima di arrivare.",
   },
   nl: {
+    picksTitle: "Aanbevolen op de route",
+    sight: "Bezienswaardigheid",
+    areaTitle: "Kaart met camperplaatsen, water en loospunten",
     show: "Toon op de kaart",
     power: "stroom",
     toilets: "toiletten",
@@ -226,6 +252,9 @@ const TEXT: Record<
       "Camperplaatsen en servicepunten: OpenStreetMap. Controleer openingstijden en prijzen voordat je aankomt.",
   },
   ru: {
+    picksTitle: "Рекомендуем на маршруте",
+    sight: "Что посмотреть",
+    areaTitle: "Карта стоянок, воды и слива",
     show: "Показать на карте",
     power: "электричество",
     toilets: "туалеты",
@@ -255,6 +284,9 @@ const TEXT: Record<
     source: "Стоянки и сервисные точки: OpenStreetMap. Проверяйте часы работы и цены до приезда.",
   },
   uk: {
+    picksTitle: "Радимо на маршруті",
+    sight: "Що подивитися",
+    areaTitle: "Карта стоянок, води та зливу",
     show: "Показати на карті",
     power: "електрика",
     toilets: "туалети",
@@ -287,7 +319,7 @@ const TEXT: Record<
 };
 
 /** Round badge with a white pictogram, drawn once per kind and used as the map icon. */
-function badge(kind: Kind | "stop", color: string): ImageData {
+function badge(kind: Kind | "stop" | "sight", color: string): ImageData {
   const S = 64;
   const c = document.createElement("canvas");
   c.width = c.height = S;
@@ -328,6 +360,15 @@ function badge(kind: Kind | "stop", color: string): ImageData {
     g.moveTo(19, 47);
     g.lineTo(45, 47);
     g.stroke();
+  } else if (kind === "sight") {
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? 8 : 18;
+      const a = (Math.PI / 5) * i - Math.PI / 2;
+      g[i ? "lineTo" : "moveTo"](32 + r * Math.cos(a), 33 + r * Math.sin(a));
+    }
+    g.closePath();
+    g.fill();
   } else if (kind === "water") {
     g.beginPath();
     g.moveTo(32, 14);
@@ -339,22 +380,36 @@ function badge(kind: Kind | "stop", color: string): ImageData {
   return g.getImageData(0, 0, S, S);
 }
 
+const SIGHT = "#f8fafc";
 interface Picked {
-  kind: Kind | "stop";
+  kind: Kind | "stop" | "sight";
+  note?: string;
   at: [number, number];
   name: string;
-  poi?: Partial<Poi>;
+  poi?: Omit<Partial<Poi>, "k">;
   index?: string;
 }
 
-export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
+export function RouteMap({
+  slug,
+  lang,
+  area = false,
+}: {
+  slug: string;
+  lang: Lang;
+  area?: boolean;
+}) {
   const tx = TEXT[lang] ?? TEXT.es;
+  // A map of an area (no route line) sits inside a guide column and has its own title.
+  const title = area ? tx.areaTitle : tx.title;
+  const wide = !area;
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
   const [data, setData] = useState<RouteMapData | null>(null);
   const [ready, setReady] = useState(false);
   const [off, setOff] = useState<Record<string, boolean>>({ camping: true, water: true });
   const [picked, setPicked] = useState<Picked | null>(null);
+  const flyTo = useRef<(at: [number, number]) => void>(() => {});
 
   const counts = useMemo(() => {
     const c: Record<Kind, number> = { area: 0, camping: 0, dump: 0, water: 0 };
@@ -384,7 +439,11 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
           maplibregl.setWorkerUrl(workerUrl);
           setData(d);
           const b = new maplibregl.LngLatBounds();
-          d.line.forEach((p) => b.extend(p));
+          // A map of an area has no driving line: frame its places instead.
+          (d.line.length
+            ? d.line
+            : [...d.pois.map((x) => x.p), ...d.stops.map((x) => x.p)]
+          ).forEach((p) => b.extend(p));
           const map = new maplibregl.Map({
             container: el,
             style: "https://tiles.openfreemap.org/styles/fiord",
@@ -399,28 +458,30 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
 
           map.on("load", () => {
             if (dead) return;
-            map.addSource("rm-line", {
-              type: "geojson",
-              data: {
-                type: "Feature",
-                properties: {},
-                geometry: { type: "LineString", coordinates: d.line },
-              },
-            });
-            map.addLayer({
-              id: "rm-line-case",
-              type: "line",
-              source: "rm-line",
-              layout: { "line-cap": "round", "line-join": "round" },
-              paint: { "line-color": "#0D1B2A", "line-width": 7, "line-opacity": 0.7 },
-            });
-            map.addLayer({
-              id: "rm-line",
-              type: "line",
-              source: "rm-line",
-              layout: { "line-cap": "round", "line-join": "round" },
-              paint: { "line-color": AMBER, "line-width": 3.5 },
-            });
+            if (d.line.length) {
+              map.addSource("rm-line", {
+                type: "geojson",
+                data: {
+                  type: "Feature",
+                  properties: {},
+                  geometry: { type: "LineString", coordinates: d.line },
+                },
+              });
+              map.addLayer({
+                id: "rm-line-case",
+                type: "line",
+                source: "rm-line",
+                layout: { "line-cap": "round", "line-join": "round" },
+                paint: { "line-color": "#0D1B2A", "line-width": 7, "line-opacity": 0.7 },
+              });
+              map.addLayer({
+                id: "rm-line",
+                type: "line",
+                source: "rm-line",
+                layout: { "line-cap": "round", "line-join": "round" },
+                paint: { "line-color": AMBER, "line-width": 3.5 },
+              });
+            }
 
             // Least important kind first, so areas are drawn over water points.
             for (const k of [...KINDS].reverse()) {
@@ -523,6 +584,48 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
               },
             });
 
+            // Recommended places: bigger icons with their names always on.
+            if (d.picks?.length) {
+              map.addImage("rm-i-sight", badge("sight", SIGHT), { pixelRatio: 2 });
+              map.addSource("rm-picks", {
+                type: "geojson",
+                data: {
+                  type: "FeatureCollection",
+                  features: d.picks.map((x, i) => ({
+                    type: "Feature" as const,
+                    properties: { i, n: x.n, icon: `rm-i-${x.k}` },
+                    geometry: { type: "Point" as const, coordinates: x.p },
+                  })),
+                },
+              });
+              map.addLayer({
+                id: "rm-picks",
+                type: "symbol",
+                source: "rm-picks",
+                layout: {
+                  "icon-image": ["get", "icon"],
+                  "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.75, 9, 1.1, 13, 1.3],
+                  "icon-allow-overlap": true,
+                  "text-field": ["step", ["zoom"], "", 8, ["get", "n"]],
+                  "text-font": ["Noto Sans Regular"],
+                  "text-size": 12.5,
+                  "text-offset": [0, 1.5],
+                  "text-anchor": "top",
+                  "text-optional": true,
+                  "text-max-width": 10,
+                },
+                paint: {
+                  "text-color": "#ffffff",
+                  "text-halo-color": "#0D1B2A",
+                  "text-halo-width": 1.6,
+                },
+              });
+              map.on("mouseenter", "rm-picks", () => (map.getCanvas().style.cursor = "pointer"));
+              map.on("mouseleave", "rm-picks", () => (map.getCanvas().style.cursor = ""));
+            }
+            flyTo.current = (at) =>
+              map.flyTo({ center: at, zoom: Math.max(map.getZoom(), 12.5), duration: 900 });
+
             // One click picks one place: a stop wins over the places drawn under it.
             map.on("click", (e) => {
               // A finger is not a pixel: look in a small box around the tap.
@@ -532,12 +635,27 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
                   [e.point.x - r, e.point.y - r],
                   [e.point.x + r, e.point.y + r],
                 ],
-                { layers: ["rm-stops", ...KINDS.map((k) => `rm-${k}`)] },
+                {
+                  layers: [
+                    ...(d.picks?.length ? ["rm-picks"] : []),
+                    "rm-stops",
+                    ...KINDS.map((k) => `rm-${k}`),
+                  ],
+                },
               )[0];
               if (!hit || hit.geometry.type !== "Point") return setPicked(null);
               const at = hit.geometry.coordinates as [number, number];
               const pr = hit.properties as Record<string, string | number | undefined>;
-              if (hit.layer.id === "rm-stops")
+              if (hit.layer.id === "rm-picks") {
+                const x = d.picks![Number(pr.i)];
+                setPicked({
+                  kind: x.k,
+                  at: x.p,
+                  name: x.n,
+                  poi: x,
+                  note: x.note[lang] ?? x.note.es,
+                });
+              } else if (hit.layer.id === "rm-stops")
                 setPicked({ kind: "stop", at, name: String(pr.n), index: String(pr.i) });
               else
                 setPicked({
@@ -568,7 +686,7 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, [slug]);
+  }, [slug, lang]);
 
   const toggle = (id: string) => {
     const next = !off[id];
@@ -622,13 +740,20 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
         p.c && `${p.c} ${tx.places}`,
       ].filter(Boolean)
     : [];
-  const color = picked ? (picked.kind === "stop" ? AMBER : COLOR[picked.kind]) : AMBER;
+  const color =
+    !picked || picked.kind === "stop"
+      ? AMBER
+      : picked.kind === "sight"
+        ? SIGHT
+        : COLOR[picked.kind];
 
   return (
-    <section className="mb-16 lg:-mx-12 xl:-mx-36" aria-label={tx.title}>
-      <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">{tx.title}</h2>
+    <section className={`mb-16 ${wide ? "lg:-mx-12 xl:-mx-36" : ""}`} aria-label={title}>
+      <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">{title}</h2>
       <p className="text-sm text-muted-foreground mb-5 max-w-3xl">{tx.lead}</p>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_250px]">
+      <div
+        className={`grid gap-4 ${data?.picks?.length ? "lg:grid-cols-[minmax(0,1fr)_320px]" : "lg:grid-cols-[minmax(0,1fr)_250px]"}`}
+      >
         <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-surface">
           <div ref={box} className="h-[460px] sm:h-[600px] w-full" />
           {!ready && (
@@ -648,12 +773,19 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
                 <X className="h-4 w-4" />
               </button>
               <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color }}>
-                {picked.kind === "stop" ? `${tx.stop} ${picked.index}` : tx.kinds[picked.kind]}
+                {picked.kind === "stop"
+                  ? `${tx.stop} ${picked.index}`
+                  : picked.kind === "sight"
+                    ? tx.sight
+                    : tx.kinds[picked.kind]}
               </p>
               {picked.name && (
                 <p className="mt-1 pr-6 font-display text-lg leading-snug text-foreground">
                   {picked.name}
                 </p>
+              )}
+              {picked.note && (
+                <p className="mt-1.5 text-sm leading-snug text-muted-foreground">{picked.note}</p>
               )}
               {(fee || facts.length > 0) && (
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -712,21 +844,71 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
             </div>
           )}
         </div>
-        <fieldset className="h-fit rounded-2xl border border-border/60 bg-surface p-3">
-          <legend className="sr-only">{tx.show}</legend>
-          <p className="px-2 pb-1 pt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {tx.show}
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1">
-            {row("stops", tx.stops, AMBER)}
-            {KINDS.filter((k) => !data || counts[k] > 0).map((k) =>
-              row(k, tx.kinds[k], COLOR[k], data ? counts[k] : undefined),
-            )}
-          </div>
-          <p className="mt-2 border-t border-border/40 px-2 pt-3 text-xs leading-relaxed text-muted-foreground/70">
-            {tx.source}
-          </p>
-        </fieldset>
+        <div className="flex min-w-0 flex-col gap-4">
+          {data?.picks?.length ? (
+            <div className="rounded-2xl border border-border/60 bg-surface p-2">
+              <p className="px-2 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                {tx.picksTitle}
+              </p>
+              <ul className="max-h-[340px] overflow-y-auto lg:max-h-[330px]">
+                {data.picks.map((x) => {
+                  const c = x.k === "sight" ? SIGHT : COLOR[x.k];
+                  const on = picked?.name === x.n;
+                  return (
+                    <li key={x.n}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPicked({
+                            kind: x.k,
+                            at: x.p,
+                            name: x.n,
+                            poi: x,
+                            note: x.note[lang] ?? x.note.es,
+                          });
+                          flyTo.current(x.p);
+                        }}
+                        className={`flex w-full items-start gap-3 rounded-xl px-2 py-2.5 text-left transition hover:bg-background/40 ${on ? "bg-background/50" : ""}`}
+                      >
+                        <span
+                          className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+                          style={{ background: c }}
+                        />
+                        <span className="min-w-0">
+                          <span className="block text-sm font-medium leading-snug text-foreground">
+                            {x.n}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-muted-foreground">
+                            {x.k === "sight" ? tx.sight : tx.kinds[x.k]}
+                            {x.f === 0 ? ` · ${tx.free}` : x.f === 1 ? ` · ${tx.paid}` : ""}
+                          </span>
+                          <span className="mt-1 block text-xs leading-snug text-muted-foreground/80">
+                            {x.note[lang] ?? x.note.es}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : null}
+          <fieldset className="h-fit rounded-2xl border border-border/60 bg-surface p-3">
+            <legend className="sr-only">{tx.show}</legend>
+            <p className="px-2 pb-1 pt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {tx.show}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1">
+              {row("stops", tx.stops, AMBER)}
+              {KINDS.filter((k) => !data || counts[k] > 0).map((k) =>
+                row(k, tx.kinds[k], COLOR[k], data ? counts[k] : undefined),
+              )}
+            </div>
+            <p className="mt-2 border-t border-border/40 px-2 pt-3 text-xs leading-relaxed text-muted-foreground/70">
+              {tx.source}
+            </p>
+          </fieldset>
+        </div>
       </div>
     </section>
   );

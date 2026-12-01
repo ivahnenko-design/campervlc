@@ -98,8 +98,8 @@ export function Navbar() {
       <MemberStrip />
       <LoginDialog />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 text-foreground">
+        <div className="flex h-16 items-center justify-between gap-6">
+          <Link to="/" className="flex shrink-0 items-center gap-2 text-foreground">
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#0d1b2a] text-[#f4a827]">
               <BrandMark className="h-7 w-7" strokeWidth={7} />
             </span>
@@ -108,7 +108,7 @@ export function Navbar() {
             </span>
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-6 whitespace-nowrap">
+          <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap">
             {SECTIONS.map((s) => (
               <a
                 key={s}

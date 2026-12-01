@@ -92,6 +92,165 @@
     "day": 8,
     "type": "end"
    }
+  ],
+  "picks": [
+   {
+    "name": "Àrea d'autocaravanes La Coromina, Cardona",
+    "lon": 1.69467,
+    "lat": 41.91087,
+    "kind": "area",
+    "note": {
+     "es": "Gratis, con agua y vaciado. Buena noche antes de la montaña.",
+     "en": "Free, with water and waste point. A good night before the mountains.",
+     "de": "Kostenlos, mit Wasser und Entsorgung. Gute Nacht vor den Bergen.",
+     "it": "Gratis, con acqua e scarico. Una buona notte prima della montagna.",
+     "nl": "Gratis, met water en loospunt. Goede nacht vóór de bergen.",
+     "ru": "Бесплатно, вода и слив. Удобная ночёвка перед горами.",
+     "uk": "Безкоштовно, вода і злив. Зручна ночівля перед горами."
+    }
+   },
+   {
+    "name": "Muntanya de Sal, Cardona",
+    "q": "Parc Cultural de la Muntanya de Sal, Cardona",
+    "kind": "sight",
+    "note": {
+     "es": "Antigua mina de sal, visita guiada por las galerías.",
+     "en": "Former salt mine, guided visit through the galleries.",
+     "de": "Ehemaliges Salzbergwerk, Führung durch die Stollen.",
+     "it": "Antica miniera di sale, visita guidata nelle gallerie.",
+     "nl": "Voormalige zoutmijn, rondleiding door de gangen.",
+     "ru": "Бывшая соляная шахта, экскурсия по галереям с гидом.",
+     "uk": "Колишня соляна шахта, екскурсія галереями з гідом."
+    }
+   },
+   {
+    "name": "Àrea d'autocaravanes de La Seu d'Urgell",
+    "lon": 1.46521,
+    "lat": 42.35871,
+    "kind": "area",
+    "note": {
+     "es": "De pago, con vaciado. El centro y la catedral quedan a un paseo.",
+     "en": "Paid, with waste point. The centre and the cathedral are a short walk away.",
+     "de": "Kostenpflichtig, mit Entsorgung. Zentrum und Kathedrale sind zu Fuß erreichbar.",
+     "it": "A pagamento, con scarico. Centro e cattedrale a due passi.",
+     "nl": "Betaald, met loospunt. Centrum en kathedraal op loopafstand.",
+     "ru": "Платная, со сливом. До центра и собора пешком.",
+     "uk": "Платна, зі зливом. До центру й собору пішки."
+    }
+   },
+   {
+    "name": "Càmping Valira, Andorra la Vella",
+    "lon": 1.51576,
+    "lat": 42.502,
+    "kind": "camping",
+    "note": {
+     "es": "Camping autorizado en la propia capital, abierto todo el año.",
+     "en": "Authorised campsite in the capital itself, open all year.",
+     "de": "Zugelassener Campingplatz direkt in der Hauptstadt, ganzjährig geöffnet.",
+     "it": "Campeggio autorizzato nella capitale stessa, aperto tutto l'anno.",
+     "nl": "Toegestane camping in de hoofdstad zelf, het hele jaar open.",
+     "ru": "Разрешённый кемпинг в самой столице, открыт круглый год.",
+     "uk": "Дозволений кемпінг у самій столиці, відкритий цілий рік."
+    }
+   },
+   {
+    "name": "Caldea, Escaldes-Engordany",
+    "q": "Caldea, Escaldes-Engordany, Andorra",
+    "kind": "sight",
+    "note": {
+     "es": "Centro termal con lagunas de agua caliente al aire libre.",
+     "en": "Thermal spa with outdoor hot-water lagoons.",
+     "de": "Thermalbad mit warmen Außenlagunen.",
+     "it": "Centro termale con lagune di acqua calda all'aperto.",
+     "nl": "Thermaal centrum met warme buitenlagunes.",
+     "ru": "Термальный центр с горячими лагунами под открытым небом.",
+     "uk": "Термальний центр із гарячими лагунами просто неба."
+    }
+   },
+   {
+    "name": "Port d'Envalira",
+    "q": "Port d'Envalira, Andorra",
+    "kind": "sight",
+    "note": {
+     "es": "2.408 m, el puerto de carretera más alto de los Pirineos.",
+     "en": "2,408 m, the highest road pass in the Pyrenees.",
+     "de": "2.408 m, der höchste Straßenpass der Pyrenäen.",
+     "it": "2.408 m, il valico stradale più alto dei Pirenei.",
+     "nl": "2.408 m, de hoogste bergpas met een weg in de Pyreneeën.",
+     "ru": "2408 м, самый высокий автомобильный перевал Пиренеев.",
+     "uk": "2408 м, найвищий автомобільний перевал Піренеїв."
+    }
+   },
+   {
+    "name": "Bassin des Ladres, Ax-les-Thermes",
+    "q": "Bassin des Ladres, Ax-les-Thermes",
+    "kind": "sight",
+    "note": {
+     "es": "Pila pública de agua termal en la plaza: pies a remojo, gratis.",
+     "en": "Public hot-spring basin on the square: soak your feet for free.",
+     "de": "Öffentliches Thermalbecken auf dem Platz: Füße baden, kostenlos.",
+     "it": "Vasca pubblica di acqua termale in piazza: piedi a mollo, gratis.",
+     "nl": "Openbaar bronwaterbassin op het plein: gratis voetenbad.",
+     "ru": "Общественный бассейн с термальной водой на площади: можно погреть ноги бесплатно.",
+     "uk": "Громадський басейн із термальною водою на площі: можна погріти ноги безкоштовно."
+    }
+   },
+   {
+    "name": "Parking de la Vigne, Foix",
+    "match": "parking de la Vigne",
+    "kind": "area",
+    "note": {
+     "es": "Gratis, con vaciado, bajo el castillo de Foix.",
+     "en": "Free, with waste point, below Foix castle.",
+     "de": "Kostenlos, mit Entsorgung, unterhalb der Burg von Foix.",
+     "it": "Gratis, con scarico, sotto il castello di Foix.",
+     "nl": "Gratis, met loospunt, onder het kasteel van Foix.",
+     "ru": "Бесплатно, со сливом, под замком Фуа.",
+     "uk": "Безкоштовно, зі зливом, під замком Фуа."
+    }
+   },
+   {
+    "name": "Aire de camping-cars de Carcassonne",
+    "match": "Aire de camping-cars de Carcassonne",
+    "kind": "area",
+    "note": {
+     "es": "De pago, abierta todo el año. La ciudadela queda a un cuarto de hora a pie.",
+     "en": "Paid, open all year. The citadel is a quarter of an hour away on foot.",
+     "de": "Kostenpflichtig, ganzjährig geöffnet. Zur Festung eine Viertelstunde zu Fuß.",
+     "it": "A pagamento, aperta tutto l'anno. La cittadella è a un quarto d'ora a piedi.",
+     "nl": "Betaald, het hele jaar open. De citadel ligt op een kwartier lopen.",
+     "ru": "Платная, открыта круглый год. До крепости четверть часа пешком.",
+     "uk": "Платна, відкрита цілий рік. До фортеці чверть години пішки."
+    }
+   },
+   {
+    "name": "Parking de Cap Dourats, Collioure",
+    "match": "Parking de Cap Dourats",
+    "kind": "area",
+    "note": {
+     "es": "Área municipal sobre el pueblo: 15 € las 24 h de noviembre a marzo, 20 € el resto del año.",
+     "en": "Municipal stopover above the town: €15 per 24 h from November to March, €20 the rest of the year.",
+     "de": "Städtischer Stellplatz oberhalb des Ortes: 15 € pro 24 h von November bis März, sonst 20 €.",
+     "it": "Area comunale sopra il paese: 15 € per 24 h da novembre a marzo, 20 € nel resto dell'anno.",
+     "nl": "Gemeentelijke camperplaats boven het dorp: €15 per 24 uur van november tot en met maart, anders €20.",
+     "ru": "Муниципальная стоянка над городом: 15 € за 24 ч с ноября по март, 20 € в остальное время.",
+     "uk": "Муніципальна стоянка над містом: 15 € за 24 год з листопада по березень, 20 € в інший час."
+    }
+   },
+   {
+    "name": "Amfiteatre de Tarragona",
+    "q": "Amfiteatre de Tarragona",
+    "kind": "sight",
+    "note": {
+     "es": "Anfiteatro romano del siglo II junto al mar.",
+     "en": "2nd-century Roman amphitheatre by the sea.",
+     "de": "Römisches Amphitheater aus dem 2. Jahrhundert am Meer.",
+     "it": "Anfiteatro romano del II secolo sul mare.",
+     "nl": "Romeins amfitheater uit de 2e eeuw aan zee.",
+     "ru": "Римский амфитеатр II века у самого моря.",
+     "uk": "Римський амфітеатр II століття біля самого моря."
+    }
+   }
   ]
  },
  "costa-blanca": {
@@ -426,6 +585,20 @@
     "name": "Valencia",
     "q": "Valencia, España",
     "type": "end"
+   }
+  ]
+ },
+ "areas-autocaravanas-valencia": {
+  "area": {
+   "lon": -0.3763,
+   "lat": 39.4699,
+   "km": 45
+  },
+  "stops": [
+   {
+    "name": "Camper Retreat VLC",
+    "lon": -0.35992,
+    "lat": 39.4324
    }
   ]
  }

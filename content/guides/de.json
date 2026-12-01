@@ -41,6 +41,12 @@
           ]
         },
         {
+          "h2": "Wohnwagen oder Wohnmobil?",
+          "paragraphs": [
+            "Viele suchen in Valencia nach einem Wohnwagen zur Miete, obwohl sie eigentlich ein Wohnmobil möchten. Ein Wohnwagen ist ein Anhänger: Er braucht ein Auto mit Anhängerkupplung und je nach Gewicht einen anderen Führerschein. Ein Wohnmobil hat einen eigenen Motor und wird mit dem Führerschein Klasse B gefahren, wie ein großes Auto. Unseres ist ein Wohnmobil: Auto und Kupplung sind nicht nötig."
+          ]
+        },
+        {
           "h2": "Was kostet ein Mietwohnmobil in Valencia?",
           "paragraphs": [
             "Der Preis hängt von der Saison ab. Das sind die Preise pro Nacht ohne MwSt. (zzgl. 21 %) mit der jeweiligen Mindestmietdauer:"
@@ -732,6 +738,54 @@
       ],
       "cta": {
         "text": "Sieh im Kalender die freien Termine und den genauen Preis deiner Reise.",
+        "button": "Termine und Preis ansehen"
+      }
+    },
+    "areas-autocaravanas-valencia": {
+      "metaTitle": "Wohnmobilstellplätze in Valencia: Karte, Wasser, Entsorgung",
+      "metaDescription": "Interaktive Karte mit 23 Wohnmobilstellplätzen im Umkreis von 45 km um Valencia, Entsorgungs- und Trinkwasserstellen sowie den Regeln für das Übernachten in der Stadt.",
+      "h1": "Wohnmobilstellplätze in Valencia: Karte mit Wasser und Entsorgung",
+      "intro": "Im Umkreis von 45 km um Valencia gibt es 23 Wohnmobilstellplätze, dazu Campingplätze und einzelne Servicepunkte. Die Karte zeigt, welche kostenlos sind, welche Entsorgung und Trinkwasser bieten, und öffnet die Navigation dorthin. Die Daten stammen von OpenStreetMap; prüfe Preise und Öffnungszeiten vor der Ankunft.",
+      "updated": "Dezember 2026",
+      "sections": [
+        {
+          "h2": "Wo man in Valencia im Wohnmobil übernachtet",
+          "paragraphs": [
+            "Direkt am Stadtzentrum gibt es keine öffentlichen Stellplätze: Die nächsten liegen im Großraum, 10-20 Minuten mit dem Auto oder öffentlichen Verkehrsmitteln von der Altstadt. Im Süden bieten die Albufera und die Strände von El Saler und Cullera ganzjährig geöffnete Campingplätze.",
+            "Wer vollen Service möchte (Strom, Duschen, Bewachung), filtert die Karte nach kostenpflichtigen Stellplätzen und Campingplätzen. Für eine Nacht auf der Durchreise reichen meist die kostenlosen Stellplätze der Orte im Hinterland."
+          ]
+        },
+        {
+          "h2": "Die Regeln: Parken ist nicht Campen",
+          "paragraphs": [
+            "In Spanien darf ein Wohnmobil überall parken, wo jedes andere Fahrzeug parken darf, und darin zu schlafen gilt nicht als Campen, solange man nicht mehr Platz belegt als das Fahrzeug selbst.",
+            "Campen heißt: Markise, Tisch oder Stühle aufstellen, Keile oder Stützen benutzen oder Flüssigkeiten ablassen. Das ist nur auf Campingplätzen und auf Stellplätzen erlaubt, die es zulassen. Jede Gemeinde kann außerdem die Parkdauer begrenzen; achte immer auf die Beschilderung."
+          ]
+        },
+        {
+          "h2": "Wasser und Entsorgung vor der Rückgabe",
+          "paragraphs": [
+            "Unser Abholort liegt in Camí del Ribàs, 23, im Süden von Valencia und ist auf der Karte eingezeichnet. Schalte die Ebenen Entsorgung und Wasser ein, um den nächsten Servicepunkt auf dem Rückweg zu finden.",
+            "Entleere Grauwasser und WC nur an ausgeschilderten Entsorgungsstellen; auf der Straße oder in der Natur wird das mit Bußgeld geahndet."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gibt es kostenlose Wohnmobilstellplätze bei Valencia?",
+          "a": "Ja. Auf der Karte zeigen kostenlose Stellplätze diesen Hinweis, wenn du sie antippst. Die meisten liegen in Orten im Hinterland und an der Küste, nicht in der Stadt selbst."
+        },
+        {
+          "q": "Darf man in Valencia im Wohnmobil an der Straße schlafen?",
+          "a": "Man darf dort parken und darin schlafen, wo Parken erlaubt ist, ohne außerhalb des Fahrzeugs etwas aufzubauen. Beachte Beschilderung und Gemeindeverordnungen."
+        },
+        {
+          "q": "Wo kann ich in Valencia Grauwasser entleeren?",
+          "a": "Auf Stellplätzen und Campingplätzen mit Entsorgungsstation. Schalte die Ebene Entsorgung der Karte ein, um sie zu sehen."
+        }
+      ],
+      "cta": {
+        "text": "Noch kein Wohnmobil? Miete unseres in Valencia und fahr mit der Karte auf dem Handy los.",
         "button": "Termine und Preis ansehen"
       }
     }

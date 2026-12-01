@@ -1,3 +1,4 @@
+import { RouteMap, hasRouteMap } from "@/components/RouteMap";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, ChevronLeft } from "lucide-react";
@@ -17,12 +18,13 @@ import {
 } from "@/i18n/language";
 
 const SITE = "https://campervlc.com";
-const LOGO =
-  "https://campervlc.com/logo.png";
+const LOGO = "https://campervlc.com/logo.png";
 
 // Spanish at the bare path, the other languages at ?lang=xx (same scheme as the sitemap).
 const urlFor = (slug: string, lang: LanguageCode) =>
-  lang === DEFAULT_LANGUAGE ? `${SITE}/guias/${slug}` : `${SITE}/guias/${slug}?${LANGUAGE_QUERY_PARAM}=${lang}`;
+  lang === DEFAULT_LANGUAGE
+    ? `${SITE}/guias/${slug}`
+    : `${SITE}/guias/${slug}?${LANGUAGE_QUERY_PARAM}=${lang}`;
 
 export const Route = createFileRoute("/guias/$slug")({
   head: ({ params }) => {
@@ -57,7 +59,11 @@ export const Route = createFileRoute("/guias/$slug")({
       links: [
         { rel: "canonical", href: url },
         { rel: "alternate", hrefLang: "x-default", href: urlFor(params.slug, DEFAULT_LANGUAGE) },
-        ...LANGUAGE_CODES.map((l) => ({ rel: "alternate", hrefLang: l, href: urlFor(params.slug, l) })),
+        ...LANGUAGE_CODES.map((l) => ({
+          rel: "alternate",
+          hrefLang: l,
+          href: urlFor(params.slug, l),
+        })),
       ],
       scripts: [
         {
@@ -137,7 +143,9 @@ function GuidePage() {
         </Link>
 
         <article>
-          <h1 className="font-display text-3xl sm:text-5xl text-foreground leading-tight text-balance">{guide.h1}</h1>
+          <h1 className="font-display text-3xl sm:text-5xl text-foreground leading-tight text-balance">
+            {guide.h1}
+          </h1>
           <p className="mt-3 text-xs text-muted-foreground/70">
             {ui.updated}: {guide.updated}
           </p>
@@ -157,9 +165,18 @@ function GuidePage() {
               {hero.credit && <PhotoCredit text={hero.credit} href={hero.creditUrl} />}
             </figure>
           )}
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-muted-foreground">{guide.intro}</p>
+          <p className="mt-6 text-base sm:text-lg leading-relaxed text-muted-foreground">
+            {guide.intro}
+          </p>
 
-          {slug === "mejor-epoca-autocaravana-valencia" && <SeasonCalendar year={2027} lang={lang} />}
+          {slug === "mejor-epoca-autocaravana-valencia" && (
+            <SeasonCalendar year={2027} lang={lang} />
+          )}
+          {hasRouteMap(slug) && (
+            <div className="mt-10">
+              <RouteMap slug={slug} lang={lang} area />
+            </div>
+          )}
 
           {guide.sections.map((s) => {
             const photo = guidePhoto(s.image);
@@ -199,10 +216,15 @@ function GuidePage() {
           })}
 
           <section className="mt-14">
-            <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-5">{ui.faqTitle}</h2>
+            <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-5">
+              {ui.faqTitle}
+            </h2>
             <div className="space-y-3">
               {guide.faq.map((f) => (
-                <details key={f.q} className="group rounded-xl border border-border/60 bg-surface p-4">
+                <details
+                  key={f.q}
+                  className="group rounded-xl border border-border/60 bg-surface p-4"
+                >
                   <summary className="cursor-pointer font-medium text-foreground">{f.q}</summary>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
                 </details>
@@ -222,17 +244,27 @@ function GuidePage() {
         </article>
 
         <nav className="mt-14 border-t border-border/40 pt-8" aria-label={ui.moreGuides}>
-          <h2 className="mb-3 text-sm uppercase tracking-[0.2em] text-muted-foreground">{ui.moreGuides}</h2>
+          <h2 className="mb-3 text-sm uppercase tracking-[0.2em] text-muted-foreground">
+            {ui.moreGuides}
+          </h2>
           <ul className="space-y-2">
             {others.map((s) => (
               <li key={s}>
-                <Link to="/guias/$slug" params={{ slug: s }} className="text-primary hover:underline">
+                <Link
+                  to="/guias/$slug"
+                  params={{ slug: s }}
+                  className="text-primary hover:underline"
+                >
                   {getGuide(lang, s)?.h1}
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/rutas/$slug" params={{ slug: "costa-blanca" }} className="text-primary hover:underline">
+              <Link
+                to="/rutas/$slug"
+                params={{ slug: "costa-blanca" }}
+                className="text-primary hover:underline"
+              >
                 {ui.routes}
               </Link>
             </li>
@@ -249,7 +281,14 @@ function PhotoCredit({ text, href }: { text: string; href?: string }) {
   const label = `Foto: ${text}`;
   return href ? (
     <figcaption className={cls}>
-      <a href={href} target="_blank" rel="noopener noreferrer license" className="hover:text-primary">{label}</a>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer license"
+        className="hover:text-primary"
+      >
+        {label}
+      </a>
     </figcaption>
   ) : (
     <figcaption className={cls}>{label}</figcaption>

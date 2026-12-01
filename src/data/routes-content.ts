@@ -1559,7 +1559,7 @@ const portugalNorte: RouteContent = {
   heroImage: "/images/routes/portugal-norte-hero.jpg",
 
   metaTitle: {
-    es: "Portugal en autocaravana: Lisboa, Oporto y Duero en 11 días",
+    es: "Portugal en camper o autocaravana: Lisboa, Oporto y Duero",
     en: "Portugal by motorhome: Lisbon, Porto and Douro in 11 days",
     de: "Portugal im Wohnmobil: Lissabon, Porto, Douro in 11 Tagen",
     it: "Portogallo in camper: Lisbona, Porto e il Douro in 11 giorni",
@@ -2065,7 +2065,7 @@ const portugalSur: RouteContent = {
   },
 
   metaTitle: {
-    es: "Algarve en autocaravana desde Valencia por Sevilla en 8 días",
+    es: "Algarve en autocaravana o camper desde Valencia: ruta de 8 días",
     en: "Algarve by motorhome from Valencia via Seville in 8 days",
     de: "Algarve im Wohnmobil ab Valencia über Sevilla in 8 Tagen",
     it: "Algarve in camper da Valencia via Siviglia in 8 giorni",

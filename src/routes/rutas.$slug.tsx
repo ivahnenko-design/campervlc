@@ -13,6 +13,17 @@ import {
 import { RouteMap, hasRouteMap } from "@/components/RouteMap";
 import { DEFAULT_LANGUAGE, hrefWithLanguage, resolveLanguage } from "@/i18n/language";
 
+// Anchor text of the link back to the home page: the rental query people search in each language.
+const HOME_ANCHOR: Record<Lang, string> = {
+  es: "Alquiler de autocaravanas en Valencia",
+  en: "Campervan and motorhome hire in Valencia",
+  de: "Wohnmobil mieten in Valencia",
+  it: "Noleggio camper a Valencia",
+  nl: "Camper huren in Valencia",
+  ru: "Аренда автодома в Валенсии",
+  uk: "Оренда автодома у Валенсії",
+};
+
 export const Route = createFileRoute("/rutas/$slug")({
   head: ({ params }) => {
     const route = getRouteBySlug(params.slug);
@@ -239,6 +250,11 @@ function RoutePageComponent() {
           </p>
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto text-sm">
             {t(route.ctaText)}
+          </p>
+          <p className="mb-8 text-sm">
+            <a href={hrefWithLanguage("/", i18n.language)} className="text-primary underline underline-offset-4 hover:brightness-110">
+              {HOME_ANCHOR[lang] ?? HOME_ANCHOR.es}
+            </a>
           </p>
           <a
             href={hrefWithLanguage("/#booking", i18n.language)}

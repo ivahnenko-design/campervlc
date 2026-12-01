@@ -41,6 +41,12 @@
           ]
         },
         {
+          "h2": "Caravan of camper?",
+          "paragraphs": [
+            "Veel mensen zoeken in Valencia een caravan te huur terwijl ze eigenlijk een camper willen. Een caravan is een aanhanger: je hebt een auto met trekhaak nodig en, afhankelijk van het gewicht, een ander rijbewijs. Een camper heeft een eigen motor en rijd je met rijbewijs B, zoals een grote auto. De onze is een camper: een auto of trekhaak is niet nodig."
+          ]
+        },
+        {
           "h2": "Wat kost een camper huren in Valencia",
           "paragraphs": [
             "De prijs hangt af van het seizoen. Dit zijn de prijzen per nacht, exclusief btw (daar komt 21% bij), met de minimale huurperiode per seizoen:"
@@ -732,6 +738,54 @@
       ],
       "cta": {
         "text": "Bekijk in de kalender de vrije data en de precieze prijs van je reis.",
+        "button": "Bekijk data en prijs"
+      }
+    },
+    "areas-autocaravanas-valencia": {
+      "metaTitle": "Camperplaatsen in Valencia: kaart, water en loospunten",
+      "metaDescription": "Interactieve kaart met 23 camperplaatsen binnen 45 km van Valencia, loospunten en drinkwaterpunten, en de regels voor overnachten in de stad.",
+      "h1": "Camperplaatsen in Valencia: kaart met water en loospunten",
+      "intro": "Binnen 45 km van Valencia liggen 23 camperplaatsen, plus campings en losse servicepunten. De kaart laat zien welke gratis zijn, welke een loospunt en drinkwater hebben, en opent de navigatie ernaartoe. De gegevens komen van OpenStreetMap; controleer prijzen en openingstijden voordat je aankomt.",
+      "updated": "december 2026",
+      "sections": [
+        {
+          "h2": "Waar je in Valencia in de camper slaapt",
+          "paragraphs": [
+            "Vlak bij het stadscentrum zijn geen openbare camperplaatsen: de dichtstbijzijnde liggen in de agglomeratie, op 10-20 minuten met de auto of het openbaar vervoer van de oude stad. In het zuiden hebben de Albufera en de stranden van El Saler en Cullera campings die het hele jaar open zijn.",
+            "Wil je volledige voorzieningen (stroom, douches, bewaking), filter de kaart dan op betaalde camperplaatsen en campings. Voor één nacht op doorreis zijn de gratis camperplaatsen in de dorpen in het binnenland meestal genoeg."
+          ]
+        },
+        {
+          "h2": "De regels: parkeren is niet kamperen",
+          "paragraphs": [
+            "In Spanje mag een camper parkeren waar elk ander voertuig dat mag, en erin slapen geldt niet als kamperen zolang je niet meer ruimte inneemt dan het voertuig zelf.",
+            "Kamperen is: luifel, tafel of stoelen buiten zetten, oprijblokken of steunpoten gebruiken of vloeistoffen lozen. Dat mag alleen op campings en op camperplaatsen die het toestaan. Elke gemeente kan bovendien de parkeerduur beperken; let altijd op de borden."
+          ]
+        },
+        {
+          "h2": "Water en lozen voordat je de camper terugbrengt",
+          "paragraphs": [
+            "Ons ophaalpunt ligt aan Camí del Ribàs, 23, ten zuiden van Valencia, en staat op de kaart. Zet de lagen lozen en water aan om het dichtstbijzijnde servicepunt op je terugweg te vinden.",
+            "Loos grijs water en het toilet alleen op aangegeven loospunten; op straat of in de natuur lozen wordt beboet."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Zijn er gratis camperplaatsen bij Valencia?",
+          "a": "Ja. Op de kaart tonen gratis camperplaatsen dat label wanneer je erop tikt. De meeste liggen in plaatsen in het binnenland en aan de kust, niet in de stad zelf."
+        },
+        {
+          "q": "Mag je in Valencia in de camper op straat slapen?",
+          "a": "Je mag parkeren en erin slapen waar parkeren is toegestaan, zonder iets buiten het voertuig op te stellen. Houd je aan de borden en de gemeentelijke regels."
+        },
+        {
+          "q": "Waar kan ik in Valencia grijs water lozen?",
+          "a": "Op camperplaatsen en campings met een loospunt. Zet de laag Loospunten van de kaart aan om ze te zien."
+        }
+      ],
+      "cta": {
+        "text": "Nog geen camper? Huur de onze in Valencia en vertrek met de kaart op je telefoon.",
         "button": "Bekijk data en prijs"
       }
     }

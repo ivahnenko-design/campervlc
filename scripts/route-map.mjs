@@ -99,19 +99,26 @@ async function build(slug) {
     s.lon = r5(+hit.lon);
     s.lat = r5(+hit.lat);
   }
-  const via = src.stops.filter((s) => s.via !== false);
-  const coords = via.map((s) => `${s.lon},${s.lat}`).join(";");
-  const osrm = await getJson(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`);
-  const full = osrm.routes[0].geometry.coordinates;
-  const line = simplify(full, 0.15).map(([x, y]) => [r5(x), r5(y)]);
-  const coarse = simplify(full, 1);
+  // "area" sources have no driving line: every place within a radius of a centre.
+  let full = [], coarse = [], line = [], distance = 0;
+  if (!src.area) {
+    const via = src.stops.filter((s) => s.via !== false);
+    const coords = via.map((s) => `${s.lon},${s.lat}`).join(";");
+    const osrm = await getJson(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`);
+    full = osrm.routes[0].geometry.coordinates;
+    distance = osrm.routes[0].distance;
+    line = simplify(full, 0.15).map(([x, y]) => [r5(x), r5(y)]);
+    coarse = simplify(full, 1);
+  }
 
   // All candidate places come from one cached Overpass download (see places()); keep
   // those within CORRIDOR_KM of the line.
   const all = await places();
   const xs = coarse.map((p) => p[0]), ys = coarse.map((p) => p[1]);
-  const box = [Math.min(...xs) - 0.1, Math.min(...ys) - 0.1, Math.max(...xs) + 0.1, Math.max(...ys) + 0.1];
+  const box = src.area ? [-180, -90, 180, 90] : [Math.min(...xs) - 0.1, Math.min(...ys) - 0.1, Math.max(...xs) + 0.1, Math.max(...ys) + 0.1];
   const near = (p) => {
+    if (p[0] == null) return false;
+    if (src.area) return km(p, [src.area.lon, src.area.lat]) <= src.area.km;
     if (p[0] < box[0] || p[1] < box[1] || p[0] > box[2] || p[1] > box[3]) return false;
     for (let i = 0; i < coarse.length - 1; i++) if (segKm(p, coarse[i], coarse[i + 1]) <= CORRIDOR_KM) return true;
     return false;
@@ -155,12 +162,28 @@ async function build(slug) {
   }
   // Areas first so that they win the de-duplication above on the next run order.
   pois.sort((x, y) => "area camping dump water".indexOf(x.k) - "area camping dump water".indexOf(y.k) || x.p[0] - y.p[0]);
+  // Hand-picked places of the article (scripts/route-map-sources.json "picks"): a point given
+  // directly, matched by name among the places above, or geocoded from "q".
+  const picks = [];
+  for (const k of src.picks || []) {
+    let at = k.lon != null ? [k.lon, k.lat] : null;
+    if (!at && k.match) at = pois.find((x) => x.n.toLowerCase().includes(k.match.toLowerCase()))?.p;
+    if (!at && k.q) {
+      const hit = (await getJson(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(k.q)}`, { headers: { "user-agent": "route-map-build/1.0" } }))[0];
+      await new Promise((r) => setTimeout(r, 1100));
+      if (hit) at = [r5(+hit.lon), r5(+hit.lat)];
+    }
+    if (!at) throw new Error(`pick not found: ${k.name}`);
+    const poi = pois.find((x) => km(x.p, at) < 0.15 && x.k !== "water");
+    picks.push({ n: k.name, p: at, k: k.kind, note: k.note, ...(poi && { f: poi.f, d: poi.d, w: poi.w, e: poi.e, c: poi.c, u: poi.u }) });
+  }
   const out = {
     slug,
-    km: Math.round(osrm.routes[0].distance / 1000),
+    km: Math.round(distance / 1000),
     line,
     stops: src.stops.map((s) => ({ n: s.name, p: [s.lon, s.lat], t: s.type || "stop", ...(s.day && { day: s.day }) })),
     pois,
+    ...(picks.length && { picks }),
   };
   writeFileSync(join(root, "src/data/route-maps", `${slug}.json`), JSON.stringify(out));
   const count = (k) => pois.filter((p) => p.k === k).length;

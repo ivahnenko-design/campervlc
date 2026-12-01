@@ -23,7 +23,7 @@
   "guides": {
     "alquilar-autocaravana-valencia": {
       "metaTitle": "Alquiler autocaravana Valencia: requisitos, precio y fianza",
-      "metaDescription": "Alquiler de autocaravana o camper en Valencia: edad, carnet, precio por noche, qué incluye, fianza de 900 €, kilómetros y cancelación.",
+      "metaDescription": "Alquiler de autocaravanas, campers y caravanas con motor en Valencia: edad, carnet, precio por noche, qué incluye, fianza de 900 €, kilómetros y cancelación.",
       "h1": "Alquilar una autocaravana en Valencia: requisitos, precio y fianza",
       "intro": "Si buscas alquilar una camper o autocaravana en Valencia, esta guía resume lo que necesitas saber antes de reservar: quién puede conducir, cuánto cuesta cada noche, qué incluye el precio, cómo funciona la fianza y qué pasa si cambias de planes. Los datos son los de nuestra autocaravana McLouis Yearling 89 para hasta 5 personas.",
       "updated": "octubre de 2026",
@@ -38,6 +38,12 @@
             "Permiso de conducir clase B con más de 2 años de antigüedad. Si no resides en la UE, además el permiso internacional.",
             "Una tarjeta bancaria para pagar la reserva online y para la fianza de 900 €.",
             "Recogida y devolución en Camí del Ribàs, 23, Valencia."
+          ]
+        },
+        {
+          "h2": "¿Caravana o autocaravana?",
+          "paragraphs": [
+            "Muchas personas buscan alquiler de caravanas en Valencia cuando en realidad quieren una autocaravana. Una caravana es un remolque: necesita un coche con bola de enganche y, según el peso, un carnet distinto. Una autocaravana lleva su propio motor y se conduce con el permiso B, como un coche grande. La nuestra es una autocaravana: no hace falta coche ni enganche."
           ]
         },
         {
@@ -732,6 +738,54 @@
       ],
       "cta": {
         "text": "Consulta las fechas libres y el precio exacto de tu viaje en el calendario.",
+        "button": "Ver fechas y precio"
+      }
+    },
+    "areas-autocaravanas-valencia": {
+      "metaTitle": "Áreas de autocaravanas en Valencia: mapa, agua y vaciado",
+      "metaDescription": "Mapa interactivo con 23 áreas de autocaravanas a menos de 45 km de Valencia, puntos de vaciado y de agua potable, y las normas para pernoctar en la ciudad.",
+      "h1": "Áreas de autocaravanas en Valencia: mapa con agua y vaciado",
+      "intro": "En un radio de 45 km alrededor de Valencia hay 23 áreas de autocaravanas, además de campings y puntos de servicio sueltos. En el mapa puedes ver cuáles son gratuitas, cuáles tienen vaciado de aguas y agua potable, y abrir la navegación hasta cada una. Los datos proceden de OpenStreetMap; comprueba precios y horarios antes de llegar.",
+      "updated": "diciembre de 2026",
+      "sections": [
+        {
+          "h2": "Dónde dormir con la autocaravana en Valencia",
+          "paragraphs": [
+            "Dentro de la ciudad no hay áreas públicas junto al centro: las más cercanas están en el área metropolitana, a 10-20 minutos en coche o con transporte público hasta el casco histórico. Hacia el sur, la Albufera y las playas de El Saler y Cullera concentran campings abiertos todo el año.",
+            "Si quieres servicios completos (electricidad, duchas, vigilancia), filtra el mapa por áreas de pago y campings. Para una sola noche de paso, las áreas gratuitas de los pueblos del interior suelen bastar."
+          ]
+        },
+        {
+          "h2": "Normas: aparcar no es acampar",
+          "paragraphs": [
+            "En España una autocaravana puede estacionar donde pueda hacerlo cualquier otro vehículo, y dormir dentro no se considera acampada mientras no ocupes más espacio que el propio vehículo.",
+            "Acampar es sacar toldos, mesas o sillas, apoyar calzos o patas estabilizadoras, o verter líquidos. Eso solo se puede hacer en campings y en las áreas que lo permitan. Cada ayuntamiento puede limitar además el tiempo de estacionamiento; mira siempre la señalización."
+          ]
+        },
+        {
+          "h2": "Agua y vaciado antes de devolver la autocaravana",
+          "paragraphs": [
+            "Nuestro punto de recogida está en Camí del Ribàs, 23, al sur de Valencia, y aparece en el mapa. Activa las capas de vaciado y de agua para encontrar el punto de servicio más cercano en tu camino de vuelta.",
+            "Vacía las aguas grises y el WC solo en puntos de vaciado señalizados; hacerlo en la vía pública o en la naturaleza está multado."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Hay áreas de autocaravanas gratuitas cerca de Valencia?",
+          "a": "Sí. En el mapa, las áreas marcadas como gratuitas aparecen con esa etiqueta al tocarlas. La mayoría están en municipios del interior y de la costa, no en la propia ciudad."
+        },
+        {
+          "q": "¿Se puede dormir en la autocaravana en la calle en Valencia?",
+          "a": "Se puede estacionar y dormir dentro donde esté permitido aparcar, sin desplegar nada fuera del vehículo. Respeta la señalización y las ordenanzas municipales."
+        },
+        {
+          "q": "¿Dónde vaciar las aguas grises en Valencia?",
+          "a": "En las áreas de autocaravanas y campings con punto de vaciado. Activa la capa Vaciado de aguas del mapa para verlos."
+        }
+      ],
+      "cta": {
+        "text": "¿Todavía no tienes autocaravana? Alquila la nuestra en Valencia y sal con el mapa en el móvil.",
         "button": "Ver fechas y precio"
       }
     }

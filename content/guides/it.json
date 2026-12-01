@@ -41,6 +41,12 @@
           ]
         },
         {
+          "h2": "Roulotte o camper?",
+          "paragraphs": [
+            "Molti cercano una roulotte a noleggio a Valencia quando in realtà vogliono un camper. Una roulotte è un rimorchio: serve un'auto con gancio di traino e, a seconda del peso, una patente diversa. Un camper ha il proprio motore e si guida con la patente B, come una grande auto. Il nostro è un camper: non servono né auto né gancio."
+          ]
+        },
+        {
           "h2": "Quanto costa noleggiare un camper a Valencia",
           "paragraphs": [
             "Il prezzo dipende dalla stagione. Ecco i prezzi a notte, IVA esclusa (si aggiunge il 21 %), con il soggiorno minimo di ciascuna stagione:"
@@ -732,6 +738,54 @@
       ],
       "cta": {
         "text": "Controlla nel calendario le date libere e il prezzo esatto del tuo viaggio.",
+        "button": "Vedi date e prezzo"
+      }
+    },
+    "areas-autocaravanas-valencia": {
+      "metaTitle": "Aree di sosta camper a Valencia: mappa, acqua e scarico",
+      "metaDescription": "Mappa interattiva con 23 aree di sosta camper entro 45 km da Valencia, punti di scarico e di acqua potabile e le regole per pernottare in città.",
+      "h1": "Aree di sosta camper a Valencia: mappa con acqua e scarico",
+      "intro": "Nel raggio di 45 km da Valencia ci sono 23 aree di sosta camper, oltre a campeggi e punti di servizio isolati. La mappa mostra quali sono gratuite, quali hanno scarico e acqua potabile, e apre la navigazione verso ciascuna. I dati provengono da OpenStreetMap; verifica prezzi e orari prima di arrivare.",
+      "updated": "dicembre 2026",
+      "sections": [
+        {
+          "h2": "Dove dormire in camper a Valencia",
+          "paragraphs": [
+            "In città non ci sono aree pubbliche accanto al centro: le più vicine sono nell'area metropolitana, a 10-20 minuti in auto o con i mezzi pubblici dal centro storico. A sud, l'Albufera e le spiagge di El Saler e Cullera hanno campeggi aperti tutto l'anno.",
+            "Se vuoi servizi completi (elettricità, docce, sorveglianza), filtra la mappa per aree a pagamento e campeggi. Per una sola notte di passaggio bastano di solito le aree gratuite dei paesi dell'interno."
+          ]
+        },
+        {
+          "h2": "Le regole: sostare non è campeggiare",
+          "paragraphs": [
+            "In Spagna un camper può sostare dove può farlo qualsiasi altro veicolo, e dormire all'interno non è considerato campeggio finché non occupi più spazio del veicolo stesso.",
+            "Campeggiare significa aprire tendalini, mettere tavoli o sedie, usare cunei o piedini stabilizzatori, o scaricare liquidi. Si può fare solo nei campeggi e nelle aree che lo consentono. Ogni comune può inoltre limitare la durata della sosta; controlla sempre la segnaletica."
+          ]
+        },
+        {
+          "h2": "Acqua e scarico prima di riconsegnare il camper",
+          "paragraphs": [
+            "Il nostro punto di ritiro è in Camí del Ribàs, 23, a sud di Valencia, ed è indicato sulla mappa. Attiva i livelli scarico e acqua per trovare il punto di servizio più vicino sulla via del ritorno.",
+            "Scarica le acque grigie e il WC solo nei punti di scarico segnalati; farlo in strada o in natura è multato."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ci sono aree di sosta camper gratuite vicino a Valencia?",
+          "a": "Sì. Sulla mappa le aree gratuite mostrano questa etichetta quando le tocchi. La maggior parte si trova nei comuni dell'interno e della costa, non in città."
+        },
+        {
+          "q": "Si può dormire in camper per strada a Valencia?",
+          "a": "Si può sostare e dormire all'interno dove è permesso parcheggiare, senza allestire nulla fuori dal veicolo. Rispetta la segnaletica e le ordinanze comunali."
+        },
+        {
+          "q": "Dove scaricare le acque grigie a Valencia?",
+          "a": "Nelle aree di sosta e nei campeggi con punto di scarico. Attiva il livello Scarico acque della mappa per vederli."
+        }
+      ],
+      "cta": {
+        "text": "Non hai ancora un camper? Noleggia il nostro a Valencia e parti con la mappa sul telefono.",
         "button": "Vedi date e prezzo"
       }
     }
