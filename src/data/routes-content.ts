@@ -1,3 +1,5 @@
+import { andorraFrancia } from "./route-andorra-francia.ts";
+
 export type Lang = "es" | "en" | "de" | "it" | "nl" | "ru" | "uk";
 
 export interface RouteDay {
@@ -2771,10 +2773,10 @@ const festivales2027: RouteContent = {
   },
 };
 
-export const ROUTE_PAGES: RouteContent[] = [costaBlanca, valenciaBarcalona, paisVasco, andalucia, costaCantabrica, portugalNorte, portugalSur, festivales2027];
+export const ROUTE_PAGES: RouteContent[] = [costaBlanca, valenciaBarcalona, paisVasco, andalucia, costaCantabrica, portugalNorte, portugalSur, andorraFrancia, festivales2027];
 
 /** Date of the last editorial review of the route guides (ISO 8601, used for Article.dateModified). */
-export const ROUTE_DATE_MODIFIED = "2026-08-15";
+export const ROUTE_DATE_MODIFIED = "2026-12-01";
 
 /** Operator byline rendered under the hero subtitle on every route page. */
 export const ROUTE_BYLINE: Record<Lang, string> = {

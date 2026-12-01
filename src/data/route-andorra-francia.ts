@@ -1,0 +1,341 @@
+import type { RouteContent } from "./routes-content";
+
+// Valencia - Andorra - south of France. Planned route (winter 2026-27): the owner
+// drives it and then adds first-hand notes and photos, so there are no day photos
+// yet and the byline says so. Facts checked on 2026-12-01: winter equipment
+// (policia.ad, Loi Montagne), overnight rules in Andorra, the Collioure area rates
+// (tourisme-collioure.com). The map data is src/data/route-maps/andorra-francia.json.
+export const andorraFrancia: RouteContent = {
+  slug: "andorra-francia",
+
+  metaTitle: {
+    es: "Andorra y sur de Francia en autocaravana desde Valencia: 8 días",
+    en: "Andorra and southern France by campervan from Valencia: 8 days",
+    de: "Andorra und Südfrankreich im Wohnmobil ab Valencia: 8 Tage",
+    it: "Andorra e sud della Francia in camper da Valencia: 8 giorni",
+    nl: "Andorra en Zuid-Frankrijk met de camper vanuit Valencia: 8 dagen",
+    ru: "Андорра и юг Франции на автодоме из Валенсии: 8 дней",
+    uk: "Андорра і південь Франції на автодомі з Валенсії: 8 днів",
+  },
+
+  metaDescription: {
+    es: "Ruta en autocaravana Valencia–Andorra–Francia: Cardona, Andorra, Ax-les-Thermes, Carcasona y Collioure. Mapa interactivo con áreas, agua y vaciado.",
+    en: "Campervan route Valencia–Andorra–France: Cardona, Andorra, Ax-les-Thermes, Carcassonne and Collioure. Interactive map of stopovers, water and waste points.",
+    de: "Wohnmobil-Route Valencia–Andorra–Frankreich: Cardona, Andorra, Ax-les-Thermes, Carcassonne und Collioure. Interaktive Karte mit Stellplätzen, Wasser und Entsorgung.",
+    it: "Itinerario in camper Valencia–Andorra–Francia: Cardona, Andorra, Ax-les-Thermes, Carcassonne e Collioure. Mappa interattiva di aree di sosta, acqua e scarico.",
+    nl: "Camperroute Valencia–Andorra–Frankrijk: Cardona, Andorra, Ax-les-Thermes, Carcassonne en Collioure. Interactieve kaart met camperplaatsen, water en loospunten.",
+    ru: "Маршрут на автодоме Валенсия–Андорра–Франция: Кардона, Андорра, Акс-ле-Терм, Каркасон и Кольюр. Интерактивная карта стоянок, воды и слива.",
+    uk: "Маршрут на автодомі Валенсія–Андорра–Франція: Кардона, Андорра, Акс-ле-Терм, Каркасон і Колліур. Інтерактивна карта стоянок, води та зливу.",
+  },
+
+  heroTitle: {
+    es: "Andorra y el sur de Francia en autocaravana: 8 días desde Valencia",
+    en: "Andorra and Southern France by Campervan: 8 Days from Valencia",
+    de: "Andorra und Südfrankreich im Wohnmobil: 8 Tage ab Valencia",
+    it: "Andorra e il sud della Francia in camper: 8 giorni da Valencia",
+    nl: "Andorra en Zuid-Frankrijk met de camper: 8 dagen vanuit Valencia",
+    ru: "Андорра и юг Франции на автодоме: 8 дней из Валенсии",
+    uk: "Андорра і південь Франції на автодомі: 8 днів з Валенсії",
+  },
+
+  heroSubtitle: {
+    es: "De las naranjas a la nieve: una montaña de sal, puertos a 2.400 metros, aguas termales, la ciudadela de Carcasona y vuelta por el Mediterráneo.",
+    en: "From orange groves to snow: a mountain of salt, passes at 2,400 metres, hot springs, the citadel of Carcassonne and back along the Mediterranean.",
+    de: "Von den Orangenhainen in den Schnee: ein Berg aus Salz, Pässe auf 2.400 Metern, Thermalquellen, die Festung von Carcassonne und zurück am Mittelmeer entlang.",
+    it: "Dagli aranceti alla neve: una montagna di sale, passi a 2.400 metri, acque termali, la cittadella di Carcassonne e ritorno lungo il Mediterraneo.",
+    nl: "Van sinaasappelboomgaarden naar sneeuw: een berg van zout, passen op 2.400 meter, warmwaterbronnen, de citadel van Carcassonne en terug langs de Middellandse Zee.",
+    ru: "От апельсиновых садов к снегу: соляная гора, перевалы на 2400 метрах, горячие источники, крепость Каркасон и возвращение вдоль Средиземного моря.",
+    uk: "Від апельсинових садів до снігу: соляна гора, перевали на 2400 метрах, гарячі джерела, фортеця Каркасон і повернення вздовж Середземного моря.",
+  },
+
+  byline: {
+    es: "Ruta planificada por el equipo de Camper Retreat VLC para el invierno 2026-27. La recorremos esta temporada y añadiremos aquí nuestras notas y fotos · Actualizado: diciembre de 2026",
+    en: "Route planned by the Camper Retreat VLC team for winter 2026-27. We are driving it this season and will add our own notes and photos here · Updated: December 2026",
+    de: "Vom Team von Camper Retreat VLC für den Winter 2026/27 geplante Route. Wir fahren sie in dieser Saison und ergänzen hier eigene Notizen und Fotos · Aktualisiert: Dezember 2026",
+    it: "Itinerario pianificato dal team di Camper Retreat VLC per l'inverno 2026-27. Lo percorriamo in questa stagione e aggiungeremo qui note e foto nostre · Aggiornato: dicembre 2026",
+    nl: "Route gepland door het team van Camper Retreat VLC voor de winter van 2026-27. We rijden haar dit seizoen en vullen hier eigen notities en foto's aan · Bijgewerkt: december 2026",
+    ru: "Маршрут составлен командой Camper Retreat VLC на зиму 2026-27. Мы проедем его в этом сезоне и добавим сюда свои заметки и фото · Обновлено: декабрь 2026",
+    uk: "Маршрут склала команда Camper Retreat VLC на зиму 2026-27. Ми проїдемо його цього сезону й додамо сюди свої нотатки та фото · Оновлено: грудень 2026",
+  },
+
+  intro: {
+    es: "Desde Valencia se llega a la nieve en una jornada de autopista sin peajes. Esta ruta sube por el interior de Cataluña hasta Andorra, cruza los Pirineos por el Port d'Envalira, baja a los pueblos termales del Ariège y a la ciudadela de Carcasona, y regresa por la costa: Collioure, Tarragona y de nuevo Valencia. Son unos 1.400 km en 8 días, con un único tramo largo al principio y otro al final. Funciona todo el año: en invierno hay esquí y termas, en verano los puertos están despejados y las noches son frescas. En el mapa de abajo están las áreas de autocaravanas y los puntos de agua y vaciado de todo el recorrido.",
+    en: "From Valencia you reach the snow in one day on toll-free motorway. This route climbs through inland Catalonia to Andorra, crosses the Pyrenees over the Port d'Envalira, drops to the spa towns of the Ariège and the citadel of Carcassonne, and returns along the coast: Collioure, Tarragona and back to Valencia. It is about 1,400 km in 8 days, with one long stage at the start and one at the end. It works all year: skiing and hot springs in winter, clear passes and cool nights in summer. The map below shows the motorhome stopovers and the water and waste points along the whole route.",
+    de: "Von Valencia aus ist man nach einem Tag auf mautfreier Autobahn im Schnee. Die Route führt durch das Hinterland Kataloniens nach Andorra, überquert die Pyrenäen am Port d'Envalira, geht hinunter zu den Thermalorten des Ariège und zur Festung von Carcassonne und kehrt an der Küste zurück: Collioure, Tarragona und wieder Valencia. Das sind rund 1.400 km in 8 Tagen, mit einer langen Etappe am Anfang und einer am Ende. Sie funktioniert das ganze Jahr: im Winter Ski und Thermen, im Sommer freie Pässe und kühle Nächte. Die Karte unten zeigt die Stellplätze sowie die Wasser- und Entsorgungspunkte der gesamten Strecke.",
+    it: "Da Valencia si arriva alla neve in una giornata di autostrada senza pedaggi. L'itinerario sale per l'entroterra della Catalogna fino ad Andorra, attraversa i Pirenei dal Port d'Envalira, scende ai paesi termali dell'Ariège e alla cittadella di Carcassonne e rientra lungo la costa: Collioure, Tarragona e di nuovo Valencia. Sono circa 1.400 km in 8 giorni, con una sola tappa lunga all'inizio e una alla fine. Funziona tutto l'anno: sci e terme d'inverno, passi liberi e notti fresche d'estate. Nella mappa qui sotto trovi le aree di sosta e i punti di carico acqua e scarico di tutto il percorso.",
+    nl: "Vanuit Valencia sta je na één dag tolvrije snelweg in de sneeuw. Deze route klimt door het binnenland van Catalonië naar Andorra, steekt de Pyreneeën over via de Port d'Envalira, daalt af naar de kuuroorden van de Ariège en de citadel van Carcassonne en keert terug langs de kust: Collioure, Tarragona en weer Valencia. Het is ongeveer 1.400 km in 8 dagen, met één lange etappe aan het begin en één aan het eind. De route kan het hele jaar: skiën en warmwaterbronnen in de winter, vrije passen en koele nachten in de zomer. Op de kaart hieronder staan de camperplaatsen en de water- en loospunten van de hele route.",
+    ru: "Из Валенсии до снега один день пути по бесплатной автомагистрали. Маршрут поднимается через внутреннюю Каталонию в Андорру, пересекает Пиренеи по перевалу Порт-д'Энвалира, спускается к термальным городкам Арьежа и к крепости Каркасон, а возвращается вдоль моря: Кольюр, Таррагона и снова Валенсия. Это около 1400 км за 8 дней, с одним длинным перегоном в начале и одним в конце. Маршрут подходит для любого сезона: зимой лыжи и горячие источники, летом открытые перевалы и прохладные ночи. На карте ниже отмечены стоянки для автодомов, точки набора воды и слива по всему пути.",
+    uk: "З Валенсії до снігу один день дороги безкоштовною автомагістраллю. Маршрут піднімається через внутрішню Каталонію до Андорри, перетинає Піренеї перевалом Порт-д'Енваліра, спускається до термальних містечок Ар'єжу та фортеці Каркасон, а повертається вздовж моря: Колліур, Таррагона і знову Валенсія. Це близько 1400 км за 8 днів, з одним довгим перегоном на початку і одним наприкінці. Маршрут підходить для будь-якого сезону: взимку лижі й гарячі джерела, влітку відкриті перевали та прохолодні ночі. На карті нижче позначено стоянки для автодомів, точки набору води та зливу на всьому шляху.",
+  },
+
+  days: [
+    {
+      photoSlot: "andorra-dia-1-cardona",
+      title: {
+        es: "Día 1: Valencia → Montblanc → Cardona (unos 400 km)",
+        en: "Day 1: Valencia → Montblanc → Cardona (about 400 km)",
+        de: "Tag 1: Valencia → Montblanc → Cardona (rund 400 km)",
+        it: "Giorno 1: Valencia → Montblanc → Cardona (circa 400 km)",
+        nl: "Dag 1: Valencia → Montblanc → Cardona (ongeveer 400 km)",
+        ru: "День 1: Валенсия → Монблан → Кардона (около 400 км)",
+        uk: "День 1: Валенсія → Монблан → Кардона (близько 400 км)",
+      },
+      text: {
+        es: "El tramo más largo de la ruta, casi todo por la AP-7 y la AP-2, hoy sin peaje. Para a comer en Montblanc: su muralla medieval con una treintena de torres se recorre a pie en una hora. Desde allí la carretera sube por Tàrrega y Calaf hasta Cardona. En el barrio de La Coromina hay un área gratuita para autocaravanas con vistas al castillo; es un buen lugar para dormir antes de la montaña. Llena aquí el depósito de agua limpia: más arriba, con heladas, algunos grifos se cierran.",
+        en: "The longest stage of the route, almost all of it on the AP-7 and AP-2, both toll-free today. Stop for lunch in Montblanc: you can walk its medieval wall with some thirty towers in an hour. From there the road climbs through Tàrrega and Calaf to Cardona. The La Coromina district has a free motorhome stopover with a view of the castle, a good place to sleep before the mountains. Fill the fresh-water tank here: higher up, some taps are shut off when it freezes.",
+        de: "Die längste Etappe der Route, fast vollständig auf der AP-7 und der AP-2, beide heute mautfrei. Mittagspause in Montblanc: Die mittelalterliche Stadtmauer mit rund dreißig Türmen umrundet man zu Fuß in einer Stunde. Von dort steigt die Straße über Tàrrega und Calaf nach Cardona. Im Ortsteil La Coromina gibt es einen kostenlosen Wohnmobilstellplatz mit Blick auf die Burg, ein guter Schlafplatz vor den Bergen. Fülle hier den Frischwassertank: Weiter oben werden manche Hähne bei Frost abgestellt.",
+        it: "La tappa più lunga dell'itinerario, quasi tutta su AP-7 e AP-2, oggi senza pedaggio. Fermati a pranzo a Montblanc: le mura medievali con una trentina di torri si percorrono a piedi in un'ora. Da lì la strada sale per Tàrrega e Calaf fino a Cardona. Nel quartiere di La Coromina c'è un'area di sosta camper gratuita con vista sul castello, un buon posto per dormire prima della montagna. Riempi qui il serbatoio dell'acqua: più in alto, con il gelo, alcuni rubinetti vengono chiusi.",
+        nl: "De langste etappe van de route, bijna helemaal over de AP-7 en de AP-2, tegenwoordig beide tolvrij. Stop voor de lunch in Montblanc: de middeleeuwse stadsmuur met een dertigtal torens loop je in een uur rond. Daarna klimt de weg via Tàrrega en Calaf naar Cardona. In de wijk La Coromina ligt een gratis camperplaats met uitzicht op het kasteel, een goede plek om te slapen vóór de bergen. Vul hier de schoonwatertank: hogerop worden sommige kranen bij vorst afgesloten.",
+        ru: "Самый длинный перегон маршрута, почти весь по AP-7 и AP-2, сейчас обе бесплатные. Остановитесь на обед в Монблане: его средневековую стену с тремя десятками башен можно обойти за час. Дальше дорога поднимается через Таррегу и Калаф в Кардону. В районе Ла-Коромина есть бесплатная стоянка для автодомов с видом на замок, удобное место для ночёвки перед горами. Залейте здесь полный бак чистой воды: выше в мороз часть кранов перекрывают.",
+        uk: "Найдовший перегін маршруту, майже весь по AP-7 та AP-2, нині обидві безкоштовні. Зупиніться на обід у Монблані: його середньовічний мур із трьома десятками веж можна обійти за годину. Далі дорога піднімається через Таррегу й Калаф до Кардони. У районі Ла-Короміна є безкоштовна стоянка для автодомів із видом на замок, зручне місце для ночівлі перед горами. Залийте тут повний бак чистої води: вище в мороз частину кранів перекривають.",
+      },
+    },
+    {
+      photoSlot: "andorra-dia-2-seu-urgell",
+      title: {
+        es: "Día 2: Cardona → La Seu d'Urgell → Andorra (unos 110 km)",
+        en: "Day 2: Cardona → La Seu d'Urgell → Andorra (about 110 km)",
+        de: "Tag 2: Cardona → La Seu d'Urgell → Andorra (rund 110 km)",
+        it: "Giorno 2: Cardona → La Seu d'Urgell → Andorra (circa 110 km)",
+        nl: "Dag 2: Cardona → La Seu d'Urgell → Andorra (ongeveer 110 km)",
+        ru: "День 2: Кардона → Ла-Сеу-д'Уржель → Андорра (около 110 км)",
+        uk: "День 2: Кардона → Ла-Сеу-д'Уржель → Андорра (близько 110 км)",
+      },
+      text: {
+        es: "Dedica la mañana a Cardona: el castillo que domina el valle y la Montaña de Sal, una antigua mina que se visita por dentro con guía. Después, por Solsona, la C-14 remonta el río Segre entre embalses y desfiladeros hasta La Seu d'Urgell, con su catedral románica del siglo XII. La frontera de Andorra queda a diez kilómetros. En Andorra solo se puede pasar la noche en campings y áreas autorizadas, así que ve directo a uno: el Camping Valira está en la propia Andorra la Vella.",
+        en: "Give the morning to Cardona: the castle above the valley and the Salt Mountain, a former mine you visit underground with a guide. Then, past Solsona, the C-14 follows the river Segre between reservoirs and gorges up to La Seu d'Urgell and its 12th-century Romanesque cathedral. The Andorran border is ten kilometres further. In Andorra you may only spend the night at authorised campsites and stopovers, so drive straight to one: Camping Valira is in Andorra la Vella itself.",
+        de: "Der Vormittag gehört Cardona: die Burg über dem Tal und der Salzberg, ein ehemaliges Bergwerk, das man mit Führung unter Tage besichtigt. Danach folgt die C-14 hinter Solsona dem Fluss Segre zwischen Stauseen und Schluchten hinauf nach La Seu d'Urgell mit seiner romanischen Kathedrale aus dem 12. Jahrhundert. Bis zur Grenze nach Andorra sind es noch zehn Kilometer. In Andorra darf man nur auf zugelassenen Campingplätzen und Stellplätzen übernachten, fahre also direkt zu einem: Der Camping Valira liegt in Andorra la Vella selbst.",
+        it: "Dedica la mattina a Cardona: il castello che domina la valle e la Montagna di Sale, un'antica miniera che si visita all'interno con la guida. Poi, oltre Solsona, la C-14 risale il fiume Segre tra bacini e gole fino a La Seu d'Urgell, con la cattedrale romanica del XII secolo. Il confine di Andorra è a dieci chilometri. In Andorra si può passare la notte solo in campeggi e aree autorizzate, quindi vai direttamente in uno: il Camping Valira è nella stessa Andorra la Vella.",
+        nl: "Besteed de ochtend aan Cardona: het kasteel boven het dal en de Zoutberg, een voormalige mijn die je met een gids ondergronds bezoekt. Daarna volgt de C-14 voorbij Solsona de rivier de Segre tussen stuwmeren en kloven omhoog naar La Seu d'Urgell met zijn romaanse kathedraal uit de 12e eeuw. De grens van Andorra ligt tien kilometer verder. In Andorra mag je alleen overnachten op toegestane campings en camperplaatsen, dus rijd er direct naartoe: Camping Valira ligt in Andorra la Vella zelf.",
+        ru: "Утро посвятите Кардоне: замок над долиной и Соляная гора, бывшая шахта, куда спускаются с гидом. Затем за Сольсоной трасса C-14 идёт вверх по реке Сегре между водохранилищами и ущельями до Ла-Сеу-д'Уржель с романским собором XII века. До границы Андорры оттуда десять километров. В Андорре ночевать можно только в кемпингах и на разрешённых стоянках, поэтому сразу езжайте на место: кемпинг Valira находится в самой Андорра-ла-Велье.",
+        uk: "Ранок присвятіть Кардоні: замок над долиною та Соляна гора, колишня шахта, куди спускаються з гідом. Потім за Сольсоною траса C-14 іде вгору річкою Сегре між водосховищами й ущелинами до Ла-Сеу-д'Уржель із романським собором XII століття. До кордону Андорри звідти десять кілометрів. В Андоррі ночувати можна лише в кемпінгах і на дозволених стоянках, тож одразу їдьте на місце: кемпінг Valira розташований у самій Андорра-ла-Вельї.",
+      },
+    },
+    {
+      photoSlot: "andorra-dia-3-andorra",
+      title: {
+        es: "Día 3: Andorra, termas y nieve",
+        en: "Day 3: Andorra, hot springs and snow",
+        de: "Tag 3: Andorra, Thermen und Schnee",
+        it: "Giorno 3: Andorra, terme e neve",
+        nl: "Dag 3: Andorra, thermen en sneeuw",
+        ru: "День 3: Андорра, термы и снег",
+        uk: "День 3: Андорра, терми і сніг",
+      },
+      text: {
+        es: "Día sin mover la autocaravana, o casi. Por la mañana, nieve: Grandvalira y Pal Arinsal tienen pistas para todos los niveles, y en Pal hay un área de autocaravanas pensada para el invierno. Si no esquías, sube al mirador del Roc del Quer, en Canillo, o pasea por Ordino. Por la tarde, el centro termal Caldea, en Escaldes, con lagunas de agua caliente al aire libre. Deja para el final las compras de la avenida Meritxell y llena el depósito: el combustible es más barato que en España y en Francia.",
+        en: "A day with the campervan parked, or nearly so. Snow in the morning: Grandvalira and Pal Arinsal have runs for every level, and Pal has a motorhome stopover designed for winter. If you do not ski, go up to the Roc del Quer viewpoint in Canillo or walk around Ordino. In the afternoon, the Caldea thermal spa in Escaldes, with outdoor hot-water lagoons. Leave the shopping on Avinguda Meritxell for last and fill the tank: fuel is cheaper than in Spain or France.",
+        de: "Ein Tag, an dem das Wohnmobil (fast) stehen bleibt. Vormittags Schnee: Grandvalira und Pal Arinsal haben Pisten für jedes Niveau, und in Pal gibt es einen Stellplatz, der für den Winter gedacht ist. Wer nicht Ski fährt, geht zum Aussichtspunkt Roc del Quer in Canillo oder bummelt durch Ordino. Nachmittags das Thermalbad Caldea in Escaldes mit warmen Außenlagunen. Hebe dir den Einkauf an der Avinguda Meritxell für den Schluss auf und tanke voll: Kraftstoff ist günstiger als in Spanien und Frankreich.",
+        it: "Una giornata con il camper fermo, o quasi. La mattina neve: Grandvalira e Pal Arinsal hanno piste per ogni livello, e a Pal c'è un'area camper pensata per l'inverno. Se non scii, sali al belvedere del Roc del Quer, a Canillo, o passeggia per Ordino. Nel pomeriggio il centro termale Caldea, a Escaldes, con lagune di acqua calda all'aperto. Lascia per ultimo lo shopping in Avinguda Meritxell e fai il pieno: il carburante costa meno che in Spagna e in Francia.",
+        nl: "Een dag waarop de camper (bijna) blijft staan. 's Ochtends sneeuw: Grandvalira en Pal Arinsal hebben pistes voor elk niveau, en in Pal ligt een camperplaats die voor de winter bedoeld is. Wie niet skiet, gaat naar het uitkijkpunt Roc del Quer in Canillo of wandelt door Ordino. 's Middags het thermale centrum Caldea in Escaldes, met warme buitenlagunes. Bewaar het winkelen aan de Avinguda Meritxell voor het laatst en tank vol: brandstof is goedkoper dan in Spanje en Frankrijk.",
+        ru: "День, когда автодом почти не двигается. Утром снег: в Грандвалире и Пал-Аринсале есть трассы любого уровня, а в Пале работает стоянка для автодомов, рассчитанная на зиму. Если не катаетесь, поднимитесь на смотровую площадку Рок-дель-Кер в Канильо или погуляйте по Ордино. После обеда термальный центр Caldea в Эскальдесе с горячими лагунами под открытым небом. Покупки на проспекте Меричель оставьте напоследок и заправьтесь до полного: топливо дешевле, чем в Испании и Франции.",
+        uk: "День, коли автодом майже не рухається. Вранці сніг: у Грандвалірі та Пал-Арінсалі є траси будь-якого рівня, а в Палі працює стоянка для автодомів, розрахована на зиму. Якщо не катаєтеся, підніміться на оглядовий майданчик Рок-дель-Кер у Канільйо або прогуляйтеся Ордіно. Після обіду термальний центр Caldea в Ескальдесі з гарячими лагунами просто неба. Покупки на проспекті Мерічель залиште наостанок і заправтеся до повного: пальне дешевше, ніж в Іспанії та Франції.",
+      },
+    },
+    {
+      photoSlot: "andorra-dia-4-envalira-ax",
+      title: {
+        es: "Día 4: Port d'Envalira → Ax-les-Thermes → Foix (unos 105 km)",
+        en: "Day 4: Port d'Envalira → Ax-les-Thermes → Foix (about 105 km)",
+        de: "Tag 4: Port d'Envalira → Ax-les-Thermes → Foix (rund 105 km)",
+        it: "Giorno 4: Port d'Envalira → Ax-les-Thermes → Foix (circa 105 km)",
+        nl: "Dag 4: Port d'Envalira → Ax-les-Thermes → Foix (ongeveer 105 km)",
+        ru: "День 4: Порт-д'Энвалира → Акс-ле-Терм → Фуа (около 105 км)",
+        uk: "День 4: Порт-д'Енваліра → Акс-ле-Терм → Фуа (близько 105 км)",
+      },
+      text: {
+        es: "La salida de Andorra hacia Francia pasa por el Port d'Envalira, a 2.408 metros, el puerto de carretera más alto de los Pirineos. Con nieve o hielo, toma el túnel de Envalira, de peaje. Tras Pas de la Casa y la aduana, la N20 baja por el valle del Ariège hasta Ax-les-Thermes: en la plaza hay una pila pública de agua termal, el Bassin des Ladres, donde se meten los pies gratis. Termina el día en Foix, bajo las tres torres de su castillo.",
+        en: "The way out of Andorra into France goes over the Port d'Envalira at 2,408 metres, the highest road pass in the Pyrenees. In snow or ice, take the Envalira toll tunnel instead. After Pas de la Casa and customs, the N20 runs down the Ariège valley to Ax-les-Thermes: on the square there is a public hot-spring basin, the Bassin des Ladres, where you can soak your feet for free. End the day in Foix, under the three towers of its castle.",
+        de: "Der Weg von Andorra nach Frankreich führt über den Port d'Envalira auf 2.408 Metern, den höchsten Straßenpass der Pyrenäen. Bei Schnee oder Eis nimm stattdessen den mautpflichtigen Envalira-Tunnel. Nach Pas de la Casa und dem Zoll führt die N20 durch das Ariège-Tal hinab nach Ax-les-Thermes: Auf dem Platz gibt es ein öffentliches Thermalbecken, das Bassin des Ladres, in dem man kostenlos die Füße badet. Der Tag endet in Foix, unter den drei Türmen der Burg.",
+        it: "L'uscita da Andorra verso la Francia passa per il Port d'Envalira, a 2.408 metri, il valico stradale più alto dei Pirenei. Con neve o ghiaccio prendi il tunnel di Envalira, a pedaggio. Dopo Pas de la Casa e la dogana, la N20 scende lungo la valle dell'Ariège fino ad Ax-les-Thermes: in piazza c'è una vasca pubblica di acqua termale, il Bassin des Ladres, dove si immergono i piedi gratis. Chiudi la giornata a Foix, sotto le tre torri del castello.",
+        nl: "De weg van Andorra naar Frankrijk gaat over de Port d'Envalira op 2.408 meter, de hoogste bergpas met een weg in de Pyreneeën. Neem bij sneeuw of ijs de Envalira-tunnel, met tol. Na Pas de la Casa en de douane daalt de N20 door het dal van de Ariège af naar Ax-les-Thermes: op het plein ligt een openbaar bassin met bronwater, het Bassin des Ladres, waar je gratis je voeten in het warme water zet. Sluit de dag af in Foix, onder de drie torens van het kasteel.",
+        ru: "Выезд из Андорры во Францию идёт через Порт-д'Энвалира, 2408 метров: это самый высокий автомобильный перевал Пиренеев. В снег или гололёд езжайте через платный тоннель Энвалира. После Пас-де-ла-Каса и таможни трасса N20 спускается по долине Арьежа в Акс-ле-Терм: на площади есть общественный бассейн с термальной водой Bassin des Ladres, где можно бесплатно погреть ноги. День заканчивается в Фуа, под тремя башнями замка.",
+        uk: "Виїзд з Андорри до Франції йде через Порт-д'Енваліра, 2408 метрів: це найвищий автомобільний перевал Піренеїв. У сніг чи ожеледь їдьте платним тунелем Енваліра. Після Пас-де-ла-Каса та митниці траса N20 спускається долиною Ар'єжу до Акс-ле-Терм: на площі є громадський басейн із термальною водою Bassin des Ladres, де можна безкоштовно погріти ноги. День закінчується у Фуа, під трьома вежами замку.",
+      },
+    },
+    {
+      photoSlot: "andorra-dia-5-carcassonne",
+      title: {
+        es: "Día 5: Foix → Mirepoix → Carcasona (unos 90 km)",
+        en: "Day 5: Foix → Mirepoix → Carcassonne (about 90 km)",
+        de: "Tag 5: Foix → Mirepoix → Carcassonne (rund 90 km)",
+        it: "Giorno 5: Foix → Mirepoix → Carcassonne (circa 90 km)",
+        nl: "Dag 5: Foix → Mirepoix → Carcassonne (ongeveer 90 km)",
+        ru: "День 5: Фуа → Мирпуа → Каркасон (около 90 км)",
+        uk: "День 5: Фуа → Мірпуа → Каркасон (близько 90 км)",
+      },
+      text: {
+        es: "Una etapa corta por carreteras secundarias. Mirepoix merece la parada: una plaza medieval rodeada de casas de entramado de madera sobre soportales, con mercado los lunes. Carcasona aparece después, de golpe, con su doble muralla y sus 52 torres, Patrimonio de la Humanidad. El área de autocaravanas junto al camping de la Cité abre todo el año y deja la ciudadela a un cuarto de hora a pie. Entra al atardecer, cuando se marchan los autobuses, y prueba el cassoulet.",
+        en: "A short stage on back roads. Mirepoix is worth the stop: a medieval square ringed by half-timbered houses over wooden arcades, with a market on Mondays. Carcassonne then appears all at once, with its double wall and 52 towers, a World Heritage site. The motorhome stopover next to the Cité campsite is open all year and leaves the citadel a quarter of an hour away on foot. Go in at dusk, when the coaches have left, and try the cassoulet.",
+        de: "Eine kurze Etappe über Nebenstraßen. Mirepoix lohnt den Halt: ein mittelalterlicher Platz, umgeben von Fachwerkhäusern über hölzernen Arkaden, montags mit Markt. Carcassonne taucht danach mit einem Schlag auf, mit doppelter Mauer und 52 Türmen, Weltkulturerbe. Der Wohnmobilstellplatz neben dem Campingplatz de la Cité ist ganzjährig geöffnet, zur Festung sind es zu Fuß eine Viertelstunde. Geh in der Dämmerung hinein, wenn die Reisebusse weg sind, und probiere das Cassoulet.",
+        it: "Una tappa breve su strade secondarie. Mirepoix merita la sosta: una piazza medievale circondata da case a graticcio su portici di legno, con il mercato il lunedì. Carcassonne appare poi all'improvviso, con la doppia cinta di mura e le 52 torri, Patrimonio dell'Umanità. L'area camper accanto al campeggio de la Cité è aperta tutto l'anno e lascia la cittadella a un quarto d'ora a piedi. Entra al tramonto, quando i pullman se ne sono andati, e assaggia il cassoulet.",
+        nl: "Een korte etappe over binnenwegen. Mirepoix is de stop waard: een middeleeuws plein omringd door vakwerkhuizen boven houten arcades, met markt op maandag. Daarna duikt Carcassonne ineens op, met zijn dubbele muur en 52 torens, Werelderfgoed. De camperplaats naast camping de la Cité is het hele jaar open en ligt op een kwartier lopen van de citadel. Ga in de schemering naar binnen, als de bussen weg zijn, en proef de cassoulet.",
+        ru: "Короткий перегон по второстепенным дорогам. В Мирпуа стоит остановиться: средневековая площадь в кольце фахверковых домов на деревянных аркадах, по понедельникам рынок. Потом сразу, целиком, открывается Каркасон: двойная стена и 52 башни, объект Всемирного наследия. Стоянка для автодомов рядом с кемпингом de la Cité работает круглый год, до крепости от неё четверть часа пешком. Заходите в сумерках, когда уезжают экскурсионные автобусы, и попробуйте кассуле.",
+        uk: "Короткий перегін другорядними дорогами. У Мірпуа варто зупинитися: середньовічна площа в кільці фахверкових будинків на дерев'яних аркадах, щопонеділка ринок. Потім одразу, цілком, відкривається Каркасон: подвійний мур і 52 вежі, об'єкт Світової спадщини. Стоянка для автодомів біля кемпінгу de la Cité працює цілий рік, до фортеці від неї чверть години пішки. Заходьте в сутінках, коли від'їжджають екскурсійні автобуси, і скуштуйте касуле.",
+      },
+    },
+    {
+      photoSlot: "andorra-dia-6-collioure",
+      title: {
+        es: "Día 6: Carcasona → Narbona → Collioure (unos 160 km)",
+        en: "Day 6: Carcassonne → Narbonne → Collioure (about 160 km)",
+        de: "Tag 6: Carcassonne → Narbonne → Collioure (rund 160 km)",
+        it: "Giorno 6: Carcassonne → Narbona → Collioure (circa 160 km)",
+        nl: "Dag 6: Carcassonne → Narbonne → Collioure (ongeveer 160 km)",
+        ru: "День 6: Каркасон → Нарбон → Кольюр (около 160 км)",
+        uk: "День 6: Каркасон → Нарбонн → Колліур (близько 160 км)",
+      },
+      text: {
+        es: "De la montaña al mar entre viñedos. En Narbona, compra el almuerzo en Les Halles, el mercado cubierto junto al canal de la Robine. Luego la costa se vuelve rocosa y aparece Collioure: el castillo real sobre el agua, el campanario de la iglesia que fue faro y las barcas de colores que pintaron Matisse y Derain en 1905. Las calles son estrechas: deja la autocaravana en el área municipal de Cap Dourats, en lo alto del pueblo (15 € las 24 horas de noviembre a marzo, 20 € el resto del año).",
+        en: "From the mountains to the sea through vineyards. In Narbonne, buy lunch at Les Halles, the covered market by the Robine canal. Then the coast turns rocky and Collioure appears: the royal castle on the water, the church bell tower that used to be a lighthouse, and the coloured boats Matisse and Derain painted in 1905. The streets are narrow: leave the campervan at the municipal stopover at Cap Dourats, above the town (15 € per 24 hours from November to March, 20 € the rest of the year).",
+        de: "Von den Bergen ans Meer, durch Weinberge. In Narbonne kaufst du das Mittagessen in Les Halles, der Markthalle am Canal de la Robine. Dann wird die Küste felsig und Collioure taucht auf: die Königsburg am Wasser, der Glockenturm der Kirche, der einst Leuchtturm war, und die bunten Boote, die Matisse und Derain 1905 malten. Die Gassen sind eng: Stell das Wohnmobil auf dem städtischen Stellplatz Cap Dourats oberhalb des Ortes ab (15 € pro 24 Stunden von November bis März, 20 € im übrigen Jahr).",
+        it: "Dalla montagna al mare tra i vigneti. A Narbona compra il pranzo a Les Halles, il mercato coperto lungo il canale della Robine. Poi la costa si fa rocciosa e appare Collioure: il castello reale sull'acqua, il campanile della chiesa che un tempo era un faro e le barche colorate dipinte da Matisse e Derain nel 1905. Le strade sono strette: lascia il camper nell'area comunale di Cap Dourats, sopra il paese (15 € per 24 ore da novembre a marzo, 20 € nel resto dell'anno).",
+        nl: "Van de bergen naar de zee, tussen de wijngaarden door. Koop in Narbonne de lunch in Les Halles, de overdekte markt aan het Canal de la Robine. Dan wordt de kust rotsachtig en verschijnt Collioure: het koninklijke kasteel aan het water, de klokkentoren van de kerk die ooit vuurtoren was en de gekleurde bootjes die Matisse en Derain in 1905 schilderden. De straten zijn smal: zet de camper op de gemeentelijke camperplaats Cap Dourats, boven het dorp (15 € per 24 uur van november tot en met maart, 20 € in de rest van het jaar).",
+        ru: "С гор к морю через виноградники. В Нарбоне купите обед в Les Halles, крытом рынке у канала Робин. Дальше берег становится скалистым и появляется Кольюр: королевский замок у воды, колокольня церкви, которая раньше была маяком, и цветные лодки, которые в 1905 году писали Матисс и Дерен. Улицы узкие: оставьте автодом на муниципальной стоянке Cap Dourats над городом (15 € за 24 часа с ноября по март, 20 € в остальное время года).",
+        uk: "З гір до моря через виноградники. У Нарбонні купіть обід у Les Halles, критому ринку біля каналу Робін. Далі берег стає скелястим і з'являється Колліур: королівський замок біля води, дзвіниця церкви, яка колись була маяком, і кольорові човни, які 1905 року малювали Матісс і Дерен. Вулиці вузькі: залиште автодом на муніципальній стоянці Cap Dourats над містом (15 € за 24 години з листопада по березень, 20 € в інший час року).",
+      },
+    },
+    {
+      photoSlot: "andorra-dia-7-tarragona",
+      title: {
+        es: "Día 7: Collioure → Tarragona (unos 285 km)",
+        en: "Day 7: Collioure → Tarragona (about 285 km)",
+        de: "Tag 7: Collioure → Tarragona (rund 285 km)",
+        it: "Giorno 7: Collioure → Tarragona (circa 285 km)",
+        nl: "Dag 7: Collioure → Tarragona (ongeveer 285 km)",
+        ru: "День 7: Кольюр → Таррагона (около 285 км)",
+        uk: "День 7: Колліур → Таррагона (близько 285 км)",
+      },
+      text: {
+        es: "Vuelta a España por el paso de Le Perthus y La Jonquera; desde la frontera la AP-7 es gratuita. Si quieres partir el tramo, Girona queda a medio camino: su barrio judío y las casas de colores sobre el río Onyar se ven en un par de horas. En Tarragona, aparca fuera del centro y baja andando al anfiteatro romano, construido frente al mar en el siglo II. Hay campings abiertos en invierno en la costa al norte de la ciudad.",
+        en: "Back into Spain over the Le Perthus pass and La Jonquera; from the border the AP-7 is free. If you want to split the stage, Girona is halfway: its Jewish quarter and the coloured houses over the river Onyar take a couple of hours. In Tarragona, park outside the centre and walk down to the Roman amphitheatre, built facing the sea in the 2nd century. There are campsites open in winter on the coast north of the city.",
+        de: "Zurück nach Spanien über den Pass von Le Perthus und La Jonquera; ab der Grenze ist die AP-7 mautfrei. Wer die Etappe teilen möchte: Girona liegt auf halbem Weg, das jüdische Viertel und die bunten Häuser über dem Fluss Onyar sieht man in ein paar Stunden. In Tarragona parkst du außerhalb des Zentrums und gehst zu Fuß hinunter zum römischen Amphitheater, im 2. Jahrhundert direkt am Meer gebaut. An der Küste nördlich der Stadt gibt es im Winter geöffnete Campingplätze.",
+        it: "Rientro in Spagna dal valico di Le Perthus e La Jonquera; dal confine la AP-7 è gratuita. Se vuoi spezzare la tappa, Girona è a metà strada: il quartiere ebraico e le case colorate sul fiume Onyar si vedono in un paio d'ore. A Tarragona parcheggia fuori dal centro e scendi a piedi all'anfiteatro romano, costruito di fronte al mare nel II secolo. Sulla costa a nord della città ci sono campeggi aperti d'inverno.",
+        nl: "Terug naar Spanje via de pas van Le Perthus en La Jonquera; vanaf de grens is de AP-7 gratis. Wil je de etappe opsplitsen, dan ligt Girona halverwege: de Joodse wijk en de gekleurde huizen boven de rivier de Onyar bekijk je in een paar uur. Parkeer in Tarragona buiten het centrum en loop naar het Romeinse amfitheater, in de 2e eeuw aan zee gebouwd. Aan de kust ten noorden van de stad liggen campings die in de winter open zijn.",
+        ru: "Возвращение в Испанию через перевал Ле-Пертюс и Ла-Жонкеру; от границы AP-7 бесплатная. Если хотите разбить перегон, на полпути лежит Жирона: еврейский квартал и цветные дома над рекой Оньяр можно посмотреть за пару часов. В Таррагоне припаркуйтесь за пределами центра и спуститесь пешком к римскому амфитеатру, построенному у самого моря во II веке. На побережье к северу от города есть кемпинги, открытые зимой.",
+        uk: "Повернення до Іспанії через перевал Ле-Пертюс і Ла-Жонкеру; від кордону AP-7 безкоштовна. Якщо хочете розбити перегін, на півдорозі лежить Жирона: єврейський квартал і кольорові будинки над річкою Оньяр можна оглянути за кілька годин. У Таррагоні припаркуйтеся за межами центру і спустіться пішки до римського амфітеатру, збудованого біля самого моря у II столітті. На узбережжі на північ від міста є кемпінги, відкриті взимку.",
+      },
+    },
+    {
+      photoSlot: "andorra-dia-8-regreso",
+      title: {
+        es: "Día 8: Tarragona → Valencia (unos 260 km)",
+        en: "Day 8: Tarragona → Valencia (about 260 km)",
+        de: "Tag 8: Tarragona → Valencia (rund 260 km)",
+        it: "Giorno 8: Tarragona → Valencia (circa 260 km)",
+        nl: "Dag 8: Tarragona → Valencia (ongeveer 260 km)",
+        ru: "День 8: Таррагона → Валенсия (около 260 км)",
+        uk: "День 8: Таррагона → Валенсія (близько 260 км)",
+      },
+      text: {
+        es: "El último tramo baja por la AP-7 junto al mar. Dos paradas posibles: el delta del Ebro, con arrozales y flamencos incluso en invierno, y Peñíscola, con el castillo del Papa Luna sobre el Mediterráneo. Antes de devolver la autocaravana, vacía las aguas grises y el WC en una de las áreas de servicio marcadas en el mapa y llena el depósito de combustible.",
+        en: "The last stage follows the AP-7 south along the sea. Two possible stops: the Ebro delta, with rice fields and flamingos even in winter, and Peñíscola, with the castle of Papa Luna above the Mediterranean. Before you return the campervan, empty the grey water and the toilet at one of the service points marked on the map and fill the fuel tank.",
+        de: "Die letzte Etappe führt auf der AP-7 am Meer entlang nach Süden. Zwei mögliche Stopps: das Ebrodelta mit Reisfeldern und Flamingos auch im Winter und Peñíscola mit der Burg des Papa Luna über dem Mittelmeer. Bevor du das Wohnmobil zurückgibst, entleere Grauwasser und WC an einem der auf der Karte markierten Servicepunkte und tanke voll.",
+        it: "L'ultima tappa scende lungo la AP-7 accanto al mare. Due soste possibili: il delta dell'Ebro, con risaie e fenicotteri anche d'inverno, e Peñíscola, con il castello del Papa Luna sul Mediterraneo. Prima di riconsegnare il camper, scarica le acque grigie e il WC in uno dei punti di servizio segnati sulla mappa e fai il pieno di carburante.",
+        nl: "De laatste etappe volgt de AP-7 langs de zee naar het zuiden. Twee mogelijke stops: de Ebrodelta, met rijstvelden en flamingo's ook in de winter, en Peñíscola, met het kasteel van Papa Luna boven de Middellandse Zee. Leeg voordat je de camper terugbrengt het grijze water en het toilet bij een van de servicepunten op de kaart en tank vol.",
+        ru: "Последний перегон идёт по AP-7 на юг вдоль моря. Две возможные остановки: дельта Эбро с рисовыми полями и фламинго даже зимой и Пеньискола с замком Папы Луны над Средиземным морем. Перед возвратом автодома слейте серую воду и туалет на одной из сервисных точек, отмеченных на карте, и заправьте полный бак топлива.",
+        uk: "Останній перегін іде по AP-7 на південь уздовж моря. Дві можливі зупинки: дельта Ебро з рисовими полями та фламінго навіть узимку і Пеньїскола із замком Папи Луни над Середземним морем. Перед поверненням автодома злийте сіру воду й туалет на одній із сервісних точок, позначених на карті, і заправте повний бак пального.",
+      },
+    },
+  ],
+
+  tips: [
+    {
+      tip: {
+        es: "Avísanos al reservar: según el contrato, para circular por Andorra y Francia hace falta nuestra autorización previa por escrito. La damos sin coste; solo necesitamos saber el itinerario.",
+        en: "Tell us when you book: under the rental contract, driving in Andorra and France needs our prior written authorisation. We give it at no cost; we only need to know your itinerary.",
+        de: "Sag uns bei der Buchung Bescheid: Laut Mietvertrag brauchst du für Fahrten nach Andorra und Frankreich unsere vorherige schriftliche Genehmigung. Sie kostet nichts; wir müssen nur die Route kennen.",
+        it: "Avvisaci al momento della prenotazione: secondo il contratto, per circolare in Andorra e in Francia serve la nostra autorizzazione scritta preventiva. La diamo senza costi; ci basta conoscere l'itinerario.",
+        nl: "Laat het ons weten bij het boeken: volgens het huurcontract is voor rijden in Andorra en Frankrijk vooraf onze schriftelijke toestemming nodig. Die geven we kosteloos; we hoeven alleen je route te kennen.",
+        ru: "Предупредите нас при бронировании: по договору для поездки в Андорру и Францию нужно наше предварительное письменное разрешение. Мы даём его бесплатно, нужно только знать ваш маршрут.",
+        uk: "Попередьте нас під час бронювання: за договором для поїздки до Андорри та Франції потрібен наш попередній письмовий дозвіл. Ми даємо його безкоштовно, потрібно лише знати ваш маршрут.",
+      },
+    },
+    {
+      tip: {
+        es: "Equipo de invierno. En Andorra es obligatorio del 1 de noviembre al 15 de mayo llevar neumáticos de invierno (M+S) o cadenas a bordo; en fase roja, cadenas puestas. En Francia, la Loi Montagne exige lo mismo del 1 de noviembre al 31 de marzo en los municipios de montaña del Ariège, el Aude y los Pirineos Orientales. Confirma con nosotros antes de salir qué equipo lleva la autocaravana.",
+        en: "Winter equipment. In Andorra it is compulsory from 1 November to 15 May to have winter tyres (M+S) or carry snow chains; in the red phase, chains must be fitted. In France, the Loi Montagne requires the same from 1 November to 31 March in the mountain municipalities of the Ariège, Aude and Pyrénées-Orientales. Check with us before you leave what equipment the campervan carries.",
+        de: "Winterausrüstung. In Andorra sind vom 1. November bis 15. Mai Winterreifen (M+S) oder mitgeführte Schneeketten Pflicht; in der roten Phase müssen Ketten montiert sein. In Frankreich verlangt die Loi Montagne dasselbe vom 1. November bis 31. März in den Berggemeinden von Ariège, Aude und Pyrénées-Orientales. Kläre vor der Abfahrt mit uns, welche Ausrüstung das Wohnmobil an Bord hat.",
+        it: "Equipaggiamento invernale. In Andorra dal 1º novembre al 15 maggio è obbligatorio avere pneumatici invernali (M+S) o catene a bordo; in fase rossa, catene montate. In Francia la Loi Montagne impone lo stesso dal 1º novembre al 31 marzo nei comuni di montagna di Ariège, Aude e Pirenei Orientali. Verifica con noi prima di partire quale dotazione ha il camper.",
+        nl: "Winteruitrusting. In Andorra zijn van 1 november tot en met 15 mei winterbanden (M+S) of sneeuwkettingen aan boord verplicht; in de rode fase moeten de kettingen gemonteerd zijn. In Frankrijk eist de Loi Montagne hetzelfde van 1 november tot en met 31 maart in de berggemeenten van Ariège, Aude en Pyrénées-Orientales. Vraag ons vóór vertrek welke uitrusting de camper aan boord heeft.",
+        ru: "Зимнее оснащение. В Андорре с 1 ноября по 15 мая обязательны зимние шины (M+S) или цепи в машине; в красной фазе цепи должны быть надеты. Во Франции закон Loi Montagne требует того же с 1 ноября по 31 марта в горных коммунах Арьежа, Ода и Восточных Пиренеев. Перед выездом уточните у нас, какое оснащение есть в автодоме.",
+        uk: "Зимове оснащення. В Андоррі з 1 листопада по 15 травня обов'язкові зимові шини (M+S) або ланцюги в машині; у червоній фазі ланцюги мають бути надягнуті. У Франції закон Loi Montagne вимагає того самого з 1 листопада по 31 березня в гірських комунах Ар'єжу, Оду та Східних Піренеїв. Перед виїздом уточніть у нас, яке оснащення є в автодомі.",
+      },
+    },
+    {
+      tip: {
+        es: "En Andorra no se puede pernoctar por libre: solo en campings y áreas autorizadas. La multa es de 600 €. De día sí puedes aparcar en los aparcamientos señalizados.",
+        en: "In Andorra you cannot spend the night wherever you like: only at authorised campsites and stopovers. The fine is 600 €. By day you can park in the signposted car parks.",
+        de: "In Andorra darf man nicht frei übernachten: nur auf zugelassenen Campingplätzen und Stellplätzen. Das Bußgeld beträgt 600 €. Tagsüber kannst du auf den ausgeschilderten Parkplätzen parken.",
+        it: "In Andorra non si può pernottare liberamente: solo in campeggi e aree autorizzate. La multa è di 600 €. Di giorno puoi parcheggiare nei parcheggi segnalati.",
+        nl: "In Andorra mag je niet vrij overnachten: alleen op toegestane campings en camperplaatsen. De boete is 600 €. Overdag kun je op de aangegeven parkeerterreinen parkeren.",
+        ru: "В Андорре нельзя ночевать где придётся: только в кемпингах и на разрешённых стоянках. Штраф 600 €. Днём можно стоять на обозначенных парковках.",
+        uk: "В Андоррі не можна ночувати будь-де: лише в кемпінгах і на дозволених стоянках. Штраф 600 €. Удень можна стояти на позначених парковках.",
+      },
+    },
+    {
+      tip: {
+        es: "Andorra no pertenece a la Unión Europea. Desactiva los datos móviles antes de la frontera, porque el roaming europeo no se aplica, y revisa las franquicias de aduana de alcohol y tabaco: hay controles al salir hacia España y hacia Francia.",
+        en: "Andorra is not in the European Union. Turn off mobile data before the border, because EU roaming does not apply, and check the customs allowances for alcohol and tobacco: there are checks when you leave for Spain and for France.",
+        de: "Andorra gehört nicht zur Europäischen Union. Schalte die mobilen Daten vor der Grenze aus, denn das EU-Roaming gilt nicht, und prüfe die Zollfreimengen für Alkohol und Tabak: Bei der Ausreise nach Spanien und nach Frankreich wird kontrolliert.",
+        it: "Andorra non fa parte dell'Unione Europea. Disattiva i dati mobili prima del confine, perché il roaming europeo non vale, e controlla le franchigie doganali per alcol e tabacco: ci sono controlli in uscita verso la Spagna e verso la Francia.",
+        nl: "Andorra hoort niet bij de Europese Unie. Zet mobiele data uit vóór de grens, want EU-roaming geldt er niet, en controleer de douanevrijstellingen voor alcohol en tabak: er zijn controles bij vertrek naar Spanje en naar Frankrijk.",
+        ru: "Андорра не входит в Евросоюз. Отключите мобильный интернет до границы: европейский роуминг там не действует. Проверьте таможенные нормы на алкоголь и табак: на выезде в Испанию и во Францию бывают проверки.",
+        uk: "Андорра не входить до Євросоюзу. Вимкніть мобільний інтернет до кордону: європейський роумінг там не діє. Перевірте митні норми на алкоголь і тютюн: на виїзді до Іспанії та Франції бувають перевірки.",
+      },
+    },
+    {
+      tip: {
+        es: "Antes de subir al Port d'Envalira consulta el estado de las carreteras en mobilitat.ad. Con nieve, el túnel de peaje evita el puerto.",
+        en: "Before climbing the Port d'Envalira, check road conditions at mobilitat.ad. In snow, the toll tunnel avoids the pass.",
+        de: "Prüfe vor der Auffahrt zum Port d'Envalira den Straßenzustand auf mobilitat.ad. Bei Schnee umgeht der Mauttunnel den Pass.",
+        it: "Prima di salire al Port d'Envalira controlla lo stato delle strade su mobilitat.ad. Con la neve, il tunnel a pedaggio evita il valico.",
+        nl: "Controleer vóór de klim naar de Port d'Envalira de wegsituatie op mobilitat.ad. Bij sneeuw vermijd je de pas met de toltunnel.",
+        ru: "Перед подъёмом на Порт-д'Энвалира проверьте состояние дорог на mobilitat.ad. В снег платный тоннель позволяет объехать перевал.",
+        uk: "Перед підйомом на Порт-д'Енваліра перевірте стан доріг на mobilitat.ad. У сніг платний тунель дає змогу оминути перевал.",
+      },
+    },
+    {
+      tip: {
+        es: "Agua en invierno: en las áreas de montaña a veces cortan los grifos por las heladas. Sal con el depósito lleno, vacía las grises con frecuencia y mantén la calefacción encendida por la noche para proteger los depósitos.",
+        en: "Water in winter: taps at mountain stopovers are sometimes shut off because of frost. Set off with a full tank, empty the grey water often and keep the heating on at night to protect the tanks.",
+        de: "Wasser im Winter: An Stellplätzen in den Bergen werden die Hähne bei Frost manchmal abgestellt. Fahre mit vollem Tank los, entleere das Grauwasser häufig und lass die Heizung nachts an, um die Tanks zu schützen.",
+        it: "Acqua d'inverno: nelle aree di montagna a volte chiudono i rubinetti per il gelo. Parti con il serbatoio pieno, scarica spesso le acque grigie e tieni acceso il riscaldamento di notte per proteggere i serbatoi.",
+        nl: "Water in de winter: op camperplaatsen in de bergen worden de kranen bij vorst soms afgesloten. Vertrek met een volle tank, loos het grijze water vaak en laat 's nachts de verwarming aan om de tanks te beschermen.",
+        ru: "Вода зимой: на горных стоянках краны иногда перекрывают из-за морозов. Выезжайте с полным баком, чаще сливайте серую воду и не выключайте отопление на ночь, чтобы защитить баки.",
+        uk: "Вода взимку: на гірських стоянках крани іноді перекривають через морози. Виїжджайте з повним баком, частіше зливайте сіру воду й не вимикайте опалення на ніч, щоб захистити баки.",
+      },
+    },
+    {
+      tip: {
+        es: "Peajes: en España todo el recorrido es gratuito y antes de Francia solo se paga el túnel de Envalira, en Andorra. En Francia, la A61 y la A9 son de pago; la N20 y las carreteras departamentales de la ruta no lo son.",
+        en: "Tolls: in Spain the whole route is free, and the only toll before France is the Envalira tunnel in Andorra. In France the A61 and A9 are toll motorways; the N20 and the departmental roads on the route are not.",
+        de: "Maut: In Spanien ist die gesamte Strecke mautfrei, vor Frankreich kostet nur der Envalira-Tunnel in Andorra. In Frankreich sind die A61 und die A9 mautpflichtig; die N20 und die Departementsstraßen der Route nicht.",
+        it: "Pedaggi: in Spagna tutto il percorso è gratuito e prima della Francia si paga solo il tunnel di Envalira, in Andorra. In Francia la A61 e la A9 sono a pagamento; la N20 e le strade dipartimentali dell'itinerario no.",
+        nl: "Tol: in Spanje is de hele route gratis en vóór Frankrijk betaal je alleen voor de Envalira-tunnel in Andorra. In Frankrijk zijn de A61 en de A9 tolwegen; de N20 en de departementale wegen van de route niet.",
+        ru: "Платные дороги: в Испании весь путь бесплатный, до Франции платить нужно только за тоннель Энвалира в Андорре. Во Франции платные A61 и A9; N20 и департаментские дороги маршрута бесплатные.",
+        uk: "Платні дороги: в Іспанії весь шлях безкоштовний, до Франції платити треба лише за тунель Енваліра в Андоррі. У Франції платні A61 та A9; N20 і департаментські дороги маршруту безкоштовні.",
+      },
+    },
+  ],
+
+  ctaText: {
+    es: "Nuestra autocaravana sale de Valencia con calefacción estacionaria y todo lo necesario para dormir en la montaña.",
+    en: "Our campervan leaves Valencia with a parking heater and everything you need to sleep in the mountains.",
+    de: "Unser Wohnmobil startet in Valencia mit Standheizung und allem, was man für Nächte in den Bergen braucht.",
+    it: "Il nostro camper parte da Valencia con riscaldamento autonomo e tutto il necessario per dormire in montagna.",
+    nl: "Onze camper vertrekt uit Valencia met standkachel en alles wat je nodig hebt om in de bergen te slapen.",
+    ru: "Наш автодом выезжает из Валенсии с автономным отоплением и всем необходимым для ночёвок в горах.",
+    uk: "Наш автодом виїжджає з Валенсії з автономним опаленням і всім потрібним для ночівель у горах.",
+  },
+
+  ctaButton: {
+    es: "Ver fechas libres",
+    en: "See available dates",
+    de: "Freie Termine ansehen",
+    it: "Vedi le date libere",
+    nl: "Bekijk vrije data",
+    ru: "Посмотреть свободные даты",
+    uk: "Переглянути вільні дати",
+  },
+};

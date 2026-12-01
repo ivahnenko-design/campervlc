@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, Clock } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { SectionHeader } from "./Fleet";
+import { RoutesOverviewMap } from "./RoutesOverviewMap";
+import type { Lang } from "@/data/routes-content";
 
 const ROUTES = [
   { id: "r1", gradient: "from-amber-500/30 to-rose-500/20", slug: "costa-blanca", photo: "/images/routes/costa-blanca-hero.jpg" },
@@ -12,15 +14,21 @@ const ROUTES = [
   { id: "r8", gradient: "from-emerald-500/30 to-sky-500/20", slug: "costa-cantabrica", photo: "/images/routes/costa-cantabrica-hero.jpg" as string | undefined },
   { id: "r6", gradient: "from-sky-500/30 to-emerald-500/20", slug: "portugal-norte", photo: "/images/routes/portugal-norte-hero.jpg" as string | undefined },
   { id: "r7", gradient: "from-amber-400/30 to-sky-500/20", slug: "portugal-sur", photo: "/images/routes/portugal-sur-hero.jpg" as string | undefined },
+  { id: "r9", gradient: "from-sky-400/30 to-indigo-500/25", slug: "andorra-francia", photo: undefined as string | undefined },
   { id: "r5", gradient: "from-fuchsia-500/30 to-amber-400/20", slug: "festivales-2027", photo: "/images/routes/festivales-2027-hero.jpg" as string | undefined },
 ] as const;
 
 export function Routes() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = (i18n.language?.slice(0, 2) || "es") as Lang;
+  // Routes that have a map, in the order of the cards.
+  const names = Object.fromEntries(ROUTES.filter((r) => r.slug !== "festivales-2027").map((r) => [r.slug, t(`routes.${r.id}_name`)]));
   return (
     <section id="routes" className="py-24 sm:py-32 border-t border-border/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader title={t("routes.title")} subtitle={t("routes.subtitle")} />
+
+        <RoutesOverviewMap lang={lang} names={names} />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {ROUTES.map((r, i) => (

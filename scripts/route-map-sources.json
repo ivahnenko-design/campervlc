@@ -1,0 +1,432 @@
+{
+ "andorra-francia": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "lon": -0.3763,
+    "lat": 39.4699,
+    "day": 1
+   },
+   {
+    "name": "Montblanc",
+    "lon": 1.1617,
+    "lat": 41.3765,
+    "day": 1
+   },
+   {
+    "name": "Cardona",
+    "lon": 1.679,
+    "lat": 41.914,
+    "day": 1
+   },
+   {
+    "name": "Solsona",
+    "lon": 1.517,
+    "lat": 41.994,
+    "day": 2
+   },
+   {
+    "name": "La Seu d'Urgell",
+    "lon": 1.456,
+    "lat": 42.358,
+    "day": 2
+   },
+   {
+    "name": "Andorra la Vella",
+    "lon": 1.5218,
+    "lat": 42.5063,
+    "day": 3
+   },
+   {
+    "name": "Pas de la Casa",
+    "lon": 1.7335,
+    "lat": 42.5425,
+    "day": 4
+   },
+   {
+    "name": "Ax-les-Thermes",
+    "lon": 1.838,
+    "lat": 42.72,
+    "day": 4
+   },
+   {
+    "name": "Foix",
+    "lon": 1.607,
+    "lat": 42.965,
+    "day": 4
+   },
+   {
+    "name": "Mirepoix",
+    "lon": 1.874,
+    "lat": 43.088,
+    "day": 5
+   },
+   {
+    "name": "Carcassonne",
+    "lon": 2.363,
+    "lat": 43.206,
+    "day": 5
+   },
+   {
+    "name": "Narbonne",
+    "lon": 3.003,
+    "lat": 43.184,
+    "day": 6
+   },
+   {
+    "name": "Collioure",
+    "lon": 3.07,
+    "lat": 42.529,
+    "day": 6
+   },
+   {
+    "name": "Tarragona",
+    "lon": 1.245,
+    "lat": 41.119,
+    "day": 7
+   },
+   {
+    "name": "Valencia",
+    "lon": -0.3763,
+    "lat": 39.4699,
+    "day": 8,
+    "type": "end"
+   }
+  ]
+ },
+ "costa-blanca": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "q": "Valencia, España"
+   },
+   {
+    "name": "Cullera",
+    "q": "Cullera, Valencia"
+   },
+   {
+    "name": "Gandía",
+    "q": "Gandia, Valencia"
+   },
+   {
+    "name": "Dénia",
+    "q": "Dénia, Alicante"
+   },
+   {
+    "name": "Jávea",
+    "q": "Xàbia, Alicante"
+   },
+   {
+    "name": "Calpe",
+    "q": "Calp, Alicante"
+   },
+   {
+    "name": "Altea",
+    "q": "Altea, Alicante"
+   },
+   {
+    "name": "Villajoyosa",
+    "q": "La Vila Joiosa, Alicante"
+   },
+   {
+    "name": "Alicante",
+    "q": "Alicante, España"
+   },
+   {
+    "name": "Valencia",
+    "q": "Valencia, España",
+    "type": "end"
+   }
+  ]
+ },
+ "valencia-barcelona": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "q": "Valencia, España"
+   },
+   {
+    "name": "Benicàssim",
+    "q": "Benicàssim, Castellón"
+   },
+   {
+    "name": "Peñíscola",
+    "q": "Peñíscola, Castellón"
+   },
+   {
+    "name": "Delta del Ebro",
+    "q": "Deltebre, Tarragona"
+   },
+   {
+    "name": "Tarragona",
+    "q": "Tarragona, España"
+   },
+   {
+    "name": "Sitges",
+    "q": "Sitges, Barcelona"
+   },
+   {
+    "name": "Barcelona",
+    "q": "Barcelona, España"
+   },
+   {
+    "name": "Valencia",
+    "q": "Valencia, España",
+    "type": "end"
+   }
+  ]
+ },
+ "pais-vasco": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "q": "Valencia, España"
+   },
+   {
+    "name": "Teruel",
+    "q": "Teruel, España"
+   },
+   {
+    "name": "Albarracín",
+    "q": "Albarracín, Teruel"
+   },
+   {
+    "name": "Zaragoza",
+    "q": "Zaragoza, España"
+   },
+   {
+    "name": "Pamplona",
+    "q": "Pamplona, Navarra"
+   },
+   {
+    "name": "San Sebastián",
+    "q": "Donostia, Gipuzkoa"
+   },
+   {
+    "name": "Zarautz",
+    "q": "Zarautz, Gipuzkoa"
+   },
+   {
+    "name": "Bilbao",
+    "q": "Bilbao, Bizkaia"
+   },
+   {
+    "name": "Haro",
+    "q": "Haro, La Rioja"
+   },
+   {
+    "name": "Soria",
+    "q": "Soria, España"
+   },
+   {
+    "name": "Calatayud",
+    "q": "Calatayud, Zaragoza"
+   },
+   {
+    "name": "Valencia",
+    "q": "Valencia, España",
+    "type": "end"
+   }
+  ]
+ },
+ "andalucia": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "q": "Valencia, España"
+   },
+   {
+    "name": "Granada",
+    "q": "Granada, España"
+   },
+   {
+    "name": "Órgiva",
+    "q": "Órgiva, Granada"
+   },
+   {
+    "name": "Ronda",
+    "q": "Ronda, Málaga"
+   },
+   {
+    "name": "Setenil de las Bodegas",
+    "q": "Setenil de las Bodegas, Cádiz"
+   },
+   {
+    "name": "Málaga",
+    "q": "Málaga, España"
+   },
+   {
+    "name": "Nerja",
+    "q": "Nerja, Málaga"
+   },
+   {
+    "name": "Cabo de Gata",
+    "q": "San José, Níjar, Almería"
+   },
+   {
+    "name": "Cartagena",
+    "q": "Cartagena, Murcia"
+   },
+   {
+    "name": "Valencia",
+    "q": "Valencia, España",
+    "type": "end"
+   }
+  ]
+ },
+ "costa-cantabrica": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "q": "Valencia, España"
+   },
+   {
+    "name": "Bilbao",
+    "q": "Bilbao, Bizkaia"
+   },
+   {
+    "name": "Gaztelugatxe",
+    "q": "Bakio, Bizkaia"
+   },
+   {
+    "name": "Castro Urdiales",
+    "q": "Castro Urdiales, Cantabria"
+   },
+   {
+    "name": "Santander",
+    "q": "Santander, Cantabria"
+   },
+   {
+    "name": "Liencres",
+    "q": "Liencres, Cantabria"
+   },
+   {
+    "name": "Cabezón de la Sal",
+    "q": "Cabezón de la Sal, Cantabria"
+   },
+   {
+    "name": "Llanes",
+    "q": "Llanes, Asturias"
+   },
+   {
+    "name": "Ribadesella",
+    "q": "Ribadesella, Asturias"
+   },
+   {
+    "name": "Oviedo",
+    "q": "Oviedo, Asturias"
+   },
+   {
+    "name": "Valencia",
+    "q": "Valencia, España",
+    "type": "end"
+   }
+  ]
+ },
+ "portugal-norte": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "q": "Valencia, España"
+   },
+   {
+    "name": "Salamanca",
+    "q": "Salamanca, España"
+   },
+   {
+    "name": "Pinhão",
+    "q": "Pinhão, Alijó, Portugal"
+   },
+   {
+    "name": "Peso da Régua",
+    "q": "Peso da Régua, Portugal"
+   },
+   {
+    "name": "Oporto",
+    "q": "Porto, Portugal"
+   },
+   {
+    "name": "Aveiro",
+    "q": "Aveiro, Portugal"
+   },
+   {
+    "name": "Batalha",
+    "q": "Batalha, Leiria, Portugal"
+   },
+   {
+    "name": "Nazaré",
+    "q": "Nazaré, Portugal"
+   },
+   {
+    "name": "Óbidos",
+    "q": "Óbidos, Portugal"
+   },
+   {
+    "name": "Lisboa",
+    "q": "Lisboa, Portugal"
+   },
+   {
+    "name": "Sintra",
+    "q": "Sintra, Portugal"
+   },
+   {
+    "name": "Évora",
+    "q": "Évora, Portugal"
+   },
+   {
+    "name": "Mérida",
+    "q": "Mérida, Badajoz"
+   },
+   {
+    "name": "Valencia",
+    "q": "Valencia, España",
+    "type": "end"
+   }
+  ]
+ },
+ "portugal-sur": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "q": "Valencia, España"
+   },
+   {
+    "name": "Córdoba",
+    "q": "Córdoba, España"
+   },
+   {
+    "name": "Sevilla",
+    "q": "Sevilla, España"
+   },
+   {
+    "name": "Tavira",
+    "q": "Tavira, Portugal"
+   },
+   {
+    "name": "Carvoeiro",
+    "q": "Carvoeiro, Lagoa, Portugal"
+   },
+   {
+    "name": "Lagos",
+    "q": "Lagos, Faro, Portugal"
+   },
+   {
+    "name": "Sagres",
+    "q": "Sagres, Portugal"
+   },
+   {
+    "name": "Évora",
+    "q": "Évora, Portugal"
+   },
+   {
+    "name": "Mérida",
+    "q": "Mérida, Badajoz"
+   },
+   {
+    "name": "Valencia",
+    "q": "Valencia, España",
+    "type": "end"
+   }
+  ]
+ }
+}

@@ -10,6 +10,7 @@ import {
   type Lang,
   type RouteContent,
 } from "@/data/routes-content";
+import { RouteMap, hasRouteMap } from "@/components/RouteMap";
 import { DEFAULT_LANGUAGE, hrefWithLanguage, resolveLanguage } from "@/i18n/language";
 
 export const Route = createFileRoute("/rutas/$slug")({
@@ -155,7 +156,7 @@ function RoutePageComponent() {
           />
           {route.heroImageCredit && <PhotoCredit text={route.heroImageCredit} href={route.heroImageCreditUrl} overlay />}
         </div>
-      ) : (
+      ) : hasRouteMap(route.slug) ? null : (
         <div
           className="route-photo-placeholder w-full aspect-[16/6] bg-surface border-b border-border/40 flex items-center justify-center text-muted-foreground/30 text-sm"
           data-photo={route.heroPhotoSlot ?? `hero-${route.slug}`}
@@ -170,6 +171,9 @@ function RoutePageComponent() {
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-16 max-w-3xl">
           {t(route.intro)}
         </p>
+
+        {/* Interactive map: route line, stops, motorhome areas, water and waste points */}
+        <RouteMap slug={route.slug} lang={lang} />
 
         {/* Day-by-day */}
         <div className="space-y-20">
@@ -193,7 +197,7 @@ function RoutePageComponent() {
                   </div>
                   {day.imageCredit && <PhotoCredit text={day.imageCredit} href={day.imageCreditUrl} />}
                 </figure>
-              ) : (
+              ) : hasRouteMap(route.slug) ? null : (
                 <div
                   className="route-photo-placeholder w-full aspect-[16/7] rounded-2xl bg-surface border border-border/60 flex items-center justify-center text-muted-foreground/30 text-sm"
                   data-photo={day.photoSlot}
