@@ -675,6 +675,65 @@
         "text": "Se il tuo viaggio esce dalla Spagna, indicaci i paesi alla prenotazione e ti prepariamo l'autorizzazione scritta.",
         "button": "Verifica disponibilità e prenota"
       }
+    },
+    "alquiler-autocaravanas-alicante": {
+      "metaTitle": "Noleggio camper ad Alicante: prezzi e ritiro",
+      "metaDescription": "Noleggio camper per Alicante e la Costa Blanca: ritiro oggi a Valencia, a 170 km, e presto un camper Knaus con ritiro ad Alicante. Da 90 €/notte.",
+      "h1": "Noleggio camper ad Alicante e sulla Costa Blanca",
+      "intro": "Se cerchi un camper a noleggio ad Alicante, queste sono le due opzioni di Camper Retreat: il nostro camper McLouis Yearling 89G per 5 persone, che si ritira a Valencia, e un furgonato Knaus Boxlife 600 per 4 persone, che avrà il punto di ritiro ad Alicante. La società, Camper Retreat S.L., ha sede ad Alicante.",
+      "updated": "dicembre 2026",
+      "sections": [
+        {
+          "h2": "Dove si ritira il camper",
+          "paragraphs": [
+            "Oggi ritiro e riconsegna sono in Camí del Ribàs, 23, Valencia. Da Alicante sono circa 170 km lungo la A-7 o la AP-7, che è gratuita, e ci sono treni diretti tra le due città.",
+            "Il camper Knaus Boxlife 600 si ritirerà ad Alicante. La data di inizio e l'indirizzo esatto saranno pubblicati su questa pagina e nel calendario delle prenotazioni non appena sarà disponibile."
+          ]
+        },
+        {
+          "h2": "Quanto costa",
+          "paragraphs": [
+            "I prezzi del camper McLouis Yearling 89G sono per notte, IVA esclusa (si aggiunge il 21 %):"
+          ],
+          "list": [
+            "Bassa stagione: 90 € a notte, minimo 3 notti.",
+            "Media stagione: 125 € a notte, minimo 3 notti.",
+            "Alta stagione: 155 € a notte, minimo 4 notti.",
+            "Altissima stagione (Natale e agosto): 185 € a notte, minimo 5 notti."
+          ]
+        },
+        {
+          "h2": "Camper semintegrale o furgonato",
+          "paragraphs": [
+            "Il McLouis Yearling 89G è un semintegrale: 5 posti per viaggiare e dormire, bagno con doccia separata, cucina, riscaldamento a gas e aria condizionata. È la scelta comoda per le famiglie e i viaggi lunghi.",
+            "Il Knaus Boxlife 600 è un furgonato di 6 metri per 4 persone: più facile da guidare e da parcheggiare nei paesi della costa. Entrambi si guidano con la patente B."
+          ]
+        },
+        {
+          "h2": "Cosa vedere in camper da Alicante",
+          "paragraphs": [
+            "La Costa Blanca si visita bene in 3-5 giorni: Villajoyosa, Altea, Calpe, Jávea e Dénia distano meno di un'ora l'una dall'altra, con aree di sosta e campeggi aperti tutto l'anno. Nel nostro itinerario della Costa Blanca c'è una mappa interattiva con aree di sosta, punti acqua e punti di scarico."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Posso ritirare il camper ad Alicante?",
+          "a": "Non ancora. Il camper McLouis Yearling 89G si ritira a Valencia. Il Knaus Boxlife 600 avrà il ritiro ad Alicante; lo indicheremo su questa pagina quando sarà prenotabile."
+        },
+        {
+          "q": "Che patente serve?",
+          "a": "La patente B conseguita da più di 2 anni. L'età minima è di 25 anni."
+        },
+        {
+          "q": "Cosa include il prezzo?",
+          "a": "Stoviglie, gas, prodotti per il WC e assicurazione kasko con franchigia di 900 €. La pulizia finale costa 50 €."
+        }
+      ],
+      "cta": {
+        "text": "Controlla nel calendario le date libere e il prezzo esatto del tuo viaggio.",
+        "button": "Vedi date e prezzo"
+      }
     }
   }
 }

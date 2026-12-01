@@ -9,7 +9,7 @@ export const andorraFrancia: RouteContent = {
   slug: "andorra-francia",
 
   metaTitle: {
-    es: "Andorra y sur de Francia en autocaravana desde Valencia: 8 días",
+    es: "Andorra en autocaravana o camper desde Valencia: ruta de 8 días",
     en: "Andorra and southern France by campervan from Valencia: 8 days",
     de: "Andorra und Südfrankreich im Wohnmobil ab Valencia: 8 Tage",
     it: "Andorra e sud della Francia in camper da Valencia: 8 giorni",
@@ -19,7 +19,7 @@ export const andorraFrancia: RouteContent = {
   },
 
   metaDescription: {
-    es: "Ruta en autocaravana Valencia–Andorra–Francia: Cardona, Andorra, Ax-les-Thermes, Carcasona y Collioure. Mapa interactivo con áreas, agua y vaciado.",
+    es: "Camper en Andorra y sur de Francia desde Valencia: Cardona, Andorra, Ax-les-Thermes, Carcasona y Collioure. Mapa interactivo con áreas, agua y vaciado.",
     en: "Campervan route Valencia–Andorra–France: Cardona, Andorra, Ax-les-Thermes, Carcassonne and Collioure. Interactive map of stopovers, water and waste points.",
     de: "Wohnmobil-Route Valencia–Andorra–Frankreich: Cardona, Andorra, Ax-les-Thermes, Carcassonne und Collioure. Interaktive Karte mit Stellplätzen, Wasser und Entsorgung.",
     it: "Itinerario in camper Valencia–Andorra–Francia: Cardona, Andorra, Ax-les-Thermes, Carcassonne e Collioure. Mappa interattiva di aree di sosta, acqua e scarico.",

@@ -675,6 +675,65 @@
         "text": "Gaat je reis verder dan Spanje, geef dan bij het boeken de landen door. Wij maken de schriftelijke toestemming klaar.",
         "button": "Beschikbaarheid bekijken en boeken"
       }
+    },
+    "alquiler-autocaravanas-alicante": {
+      "metaTitle": "Camper huren in Alicante: prijzen en ophalen",
+      "metaDescription": "Camper huren voor Alicante en de Costa Blanca: nu ophalen in Valencia, op 170 km, en binnenkort een Knaus-buscamper met ophalen in Alicante. Vanaf €90/nacht.",
+      "h1": "Camper huren in Alicante en aan de Costa Blanca",
+      "intro": "Wil je een camper huren in Alicante, dan zijn dit de twee mogelijkheden bij Camper Retreat: onze camper McLouis Yearling 89G voor 5 personen, die je in Valencia ophaalt, en een buscamper Knaus Boxlife 600 voor 4 personen, die zijn ophaalpunt in Alicante krijgt. Het bedrijf, Camper Retreat S.L., is gevestigd in Alicante.",
+      "updated": "december 2026",
+      "sections": [
+        {
+          "h2": "Waar je de camper ophaalt",
+          "paragraphs": [
+            "Nu zijn ophalen en inleveren op Camí del Ribàs, 23, Valencia. Vanaf Alicante is het ongeveer 170 km over de A-7 of de tolvrije AP-7, en er rijden directe treinen tussen de twee steden.",
+            "De buscamper Knaus Boxlife 600 haal je op in Alicante. De startdatum en het precieze adres publiceren we op deze pagina en in de boekingskalender zodra hij beschikbaar is."
+          ]
+        },
+        {
+          "h2": "Wat het kost",
+          "paragraphs": [
+            "De prijzen van de camper McLouis Yearling 89G zijn per nacht, exclusief btw (21 % komt erbij):"
+          ],
+          "list": [
+            "Laagseizoen: €90 per nacht, minimaal 3 nachten.",
+            "Middenseizoen: €125 per nacht, minimaal 3 nachten.",
+            "Hoogseizoen: €155 per nacht, minimaal 4 nachten.",
+            "Topseizoen (Kerst en augustus): €185 per nacht, minimaal 5 nachten."
+          ]
+        },
+        {
+          "h2": "Camper of buscamper",
+          "paragraphs": [
+            "De McLouis Yearling 89G is een halfintegraal: 5 zit- en slaapplaatsen, badkamer met aparte douche, keuken, gaskachel en airco. De comfortabele keuze voor gezinnen en lange reizen.",
+            "De Knaus Boxlife 600 is een buscamper van 6 meter voor 4 personen: makkelijker te rijden en te parkeren in de kustdorpen. Beide rijd je met rijbewijs B."
+          ]
+        },
+        {
+          "h2": "Wat je met de camper ziet vanuit Alicante",
+          "paragraphs": [
+            "De Costa Blanca doe je goed in 3-5 dagen: Villajoyosa, Altea, Calpe, Jávea en Dénia liggen op minder dan een uur van elkaar, met camperplaatsen en campings die het hele jaar open zijn. Onze Costa Blanca-route heeft een interactieve kaart met camperplaatsen, waterpunten en loospunten."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kan ik de camper in Alicante ophalen?",
+          "a": "Nog niet. De camper McLouis Yearling 89G haal je op in Valencia. De buscamper Knaus Boxlife 600 krijgt ophalen in Alicante; we melden het op deze pagina zodra hij te boeken is."
+        },
+        {
+          "q": "Welk rijbewijs heb ik nodig?",
+          "a": "Rijbewijs B dat je langer dan 2 jaar hebt. De minimumleeftijd is 25 jaar."
+        },
+        {
+          "q": "Wat is bij de prijs inbegrepen?",
+          "a": "Servies, gas, toiletartikelen en allriskverzekering met een eigen risico van €900. De eindschoonmaak kost €50."
+        }
+      ],
+      "cta": {
+        "text": "Bekijk in de kalender de vrije data en de precieze prijs van je reis.",
+        "button": "Bekijk data en prijs"
+      }
     }
   }
 }

@@ -675,6 +675,65 @@
         "text": "If your trip leaves Spain, tell us the countries when you book and we will prepare the written permission.",
         "button": "Check availability and book"
       }
+    },
+    "alquiler-autocaravanas-alicante": {
+      "metaTitle": "Campervan & Motorhome Hire in Alicante: prices and pick-up",
+      "metaDescription": "Campervan or motorhome hire for Alicante and the Costa Blanca: pick-up in Valencia today, 170 km away, and a Knaus campervan with Alicante pick-up coming soon. From €90/night.",
+      "h1": "Campervan and motorhome hire in Alicante and the Costa Blanca",
+      "intro": "If you are looking to hire a motorhome or a campervan in Alicante, these are the two options we offer at Camper Retreat: our McLouis Yearling 89G motorhome for 5 people, collected in Valencia, and a Knaus Boxlife 600 campervan for 4 people, which will have its pick-up point in Alicante. The company, Camper Retreat S.L., is registered in Alicante.",
+      "updated": "December 2026",
+      "sections": [
+        {
+          "h2": "Where you collect the motorhome",
+          "paragraphs": [
+            "Today pick-up and return are at Camí del Ribàs, 23, Valencia. From Alicante it is about 170 km on the A-7 or the AP-7, which is toll-free, and there are direct trains between the two cities.",
+            "The Knaus Boxlife 600 campervan will be collected in Alicante. The start date and the exact address will be published on this page and in the booking calendar as soon as it is available."
+          ]
+        },
+        {
+          "h2": "How much it costs",
+          "paragraphs": [
+            "Prices for the McLouis Yearling 89G motorhome are per night, excluding VAT (21 % is added):"
+          ],
+          "list": [
+            "Low season: €90 per night, minimum 3 nights.",
+            "Mid season: €125 per night, minimum 3 nights.",
+            "High season: €155 per night, minimum 4 nights.",
+            "Peak season (Christmas and August): €185 per night, minimum 5 nights."
+          ]
+        },
+        {
+          "h2": "Motorhome or campervan",
+          "paragraphs": [
+            "The McLouis Yearling 89G is a low-profile motorhome: 5 seats for travelling and sleeping, a bathroom with separate shower, kitchen, gas heating and air conditioning. It is the comfortable choice for families and long trips.",
+            "The Knaus Boxlife 600 is a 6-metre campervan for 4 people: easier to drive and to park in the coastal villages. Both are driven on a category B licence."
+          ]
+        },
+        {
+          "h2": "What to see by motorhome from Alicante",
+          "paragraphs": [
+            "The Costa Blanca works well in 3-5 days: Villajoyosa, Altea, Calpe, Jávea and Dénia are less than an hour apart, with motorhome stopovers and campsites open all year. Our Costa Blanca route has an interactive map of stopovers, water points and waste points."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I collect the motorhome in Alicante?",
+          "a": "Not yet. The McLouis Yearling 89G motorhome is collected in Valencia. The Knaus Boxlife 600 campervan will have pick-up in Alicante; we will say so on this page when it can be booked."
+        },
+        {
+          "q": "Which licence do I need?",
+          "a": "A category B driving licence held for more than 2 years. The minimum age is 25."
+        },
+        {
+          "q": "What does the price include?",
+          "a": "Kitchenware, gas, toilet supplies and comprehensive insurance with an excess of €900. Final cleaning costs €50."
+        }
+      ],
+      "cta": {
+        "text": "Check the free dates and the exact price of your trip in the calendar.",
+        "button": "See dates and price"
+      }
     }
   }
 }

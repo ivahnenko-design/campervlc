@@ -675,6 +675,65 @@
         "text": "Si tu viaje sale de España, dinos los países al reservar y te preparamos la autorización por escrito.",
         "button": "Consultar fechas y reservar"
       }
+    },
+    "alquiler-autocaravanas-alicante": {
+      "metaTitle": "Alquiler de autocaravanas en Alicante: precios y recogida",
+      "metaDescription": "Alquiler de autocaravana o camper para viajar por Alicante y la Costa Blanca: recogida hoy en Valencia, a 170 km, y muy pronto una camper Knaus con recogida en Alicante. Desde 90 €/noche.",
+      "h1": "Alquiler de autocaravanas en Alicante y la Costa Blanca",
+      "intro": "Si buscas alquilar una autocaravana o una camper en Alicante, estas son las dos opciones que ofrecemos en Camper Retreat: nuestra autocaravana McLouis Yearling 89G para 5 personas, que se recoge en Valencia, y una furgoneta camper Knaus Boxlife 600 para 4 personas, que tendrá su punto de recogida en Alicante. La empresa, Camper Retreat S.L., tiene su domicilio en Alicante.",
+      "updated": "diciembre de 2026",
+      "sections": [
+        {
+          "h2": "Dónde se recoge la autocaravana",
+          "paragraphs": [
+            "Hoy la recogida y la devolución son en Camí del Ribàs, 23, Valencia. Desde Alicante son unos 170 km por la A-7 o la AP-7, que es gratuita, y hay trenes directos entre las dos ciudades.",
+            "La camper Knaus Boxlife 600 se recogerá en Alicante. La fecha de inicio y la dirección exacta se publicarán en esta página y en el calendario de reservas en cuanto esté disponible."
+          ]
+        },
+        {
+          "h2": "Cuánto cuesta",
+          "paragraphs": [
+            "Los precios de la autocaravana McLouis Yearling 89G son por noche, sin IVA (se suma el 21 %):"
+          ],
+          "list": [
+            "Temporada baja: 90 € por noche, mínimo 3 noches.",
+            "Temporada media: 125 € por noche, mínimo 3 noches.",
+            "Temporada alta: 155 € por noche, mínimo 4 noches.",
+            "Temporada superalta (Navidad y agosto): 185 € por noche, mínimo 5 noches."
+          ]
+        },
+        {
+          "h2": "Autocaravana o furgoneta camper",
+          "paragraphs": [
+            "La McLouis Yearling 89G es una autocaravana perfilada: 5 plazas para viajar y dormir, baño con ducha separada, cocina, calefacción de gas y aire acondicionado. Es la opción cómoda para familias y para viajes largos.",
+            "La Knaus Boxlife 600 es una furgoneta camper de 6 metros para 4 personas: más fácil de conducir y de aparcar en los pueblos de la costa. Las dos se conducen con el permiso B."
+          ]
+        },
+        {
+          "h2": "Qué ver con la autocaravana desde Alicante",
+          "paragraphs": [
+            "La Costa Blanca se recorre bien en 3-5 días: Villajoyosa, Altea, Calpe, Jávea y Dénia quedan a menos de una hora entre sí, con áreas de autocaravanas y campings abiertos todo el año. En nuestra ruta por la Costa Blanca hay un mapa interactivo con las áreas, los puntos de agua y los de vaciado."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Puedo recoger la autocaravana en Alicante?",
+          "a": "Todavía no. La autocaravana McLouis Yearling 89G se recoge en Valencia. La camper Knaus Boxlife 600 tendrá recogida en Alicante; avisaremos en esta página cuando se pueda reservar."
+        },
+        {
+          "q": "¿Qué carnet hace falta?",
+          "a": "El permiso de conducir clase B con más de 2 años de antigüedad. La edad mínima es de 25 años."
+        },
+        {
+          "q": "¿Qué incluye el precio?",
+          "a": "Menaje de cocina, gas, productos para el WC y seguro a todo riesgo con una franquicia de 900 €. La limpieza final cuesta 50 €."
+        }
+      ],
+      "cta": {
+        "text": "Consulta las fechas libres y el precio exacto de tu viaje en el calendario.",
+        "button": "Ver fechas y precio"
+      }
     }
   }
 }

@@ -675,6 +675,65 @@
         "text": "Wenn deine Reise über Spanien hinausgeht, nenn uns die Länder bei der Buchung, und wir bereiten die schriftliche Erlaubnis vor.",
         "button": "Verfügbarkeit prüfen und buchen"
       }
+    },
+    "alquiler-autocaravanas-alicante": {
+      "metaTitle": "Wohnmobil & Camper mieten in Alicante: Preise und Abholung",
+      "metaDescription": "Wohnmobil oder Camper für Alicante und die Costa Blanca mieten: Abholung heute in Valencia, 170 km entfernt, und bald ein Knaus-Camper mit Abholung in Alicante. Ab 90 €/Nacht.",
+      "h1": "Wohnmobil und Camper mieten in Alicante und an der Costa Blanca",
+      "intro": "Wer in Alicante ein Wohnmobil oder einen Camper mieten möchte, findet bei Camper Retreat zwei Möglichkeiten: unser Wohnmobil McLouis Yearling 89G für 5 Personen, das in Valencia abgeholt wird, und einen Kastenwagen Knaus Boxlife 600 für 4 Personen, der seinen Abholort in Alicante haben wird. Das Unternehmen Camper Retreat S.L. hat seinen Sitz in Alicante.",
+      "updated": "Dezember 2026",
+      "sections": [
+        {
+          "h2": "Wo das Wohnmobil abgeholt wird",
+          "paragraphs": [
+            "Derzeit erfolgen Abholung und Rückgabe in Camí del Ribàs, 23, Valencia. Von Alicante sind es rund 170 km über die A-7 oder die mautfreie AP-7, und zwischen beiden Städten fahren direkte Züge.",
+            "Der Camper Knaus Boxlife 600 wird in Alicante abgeholt. Starttermin und genaue Adresse veröffentlichen wir auf dieser Seite und im Buchungskalender, sobald er verfügbar ist."
+          ]
+        },
+        {
+          "h2": "Was es kostet",
+          "paragraphs": [
+            "Die Preise für das Wohnmobil McLouis Yearling 89G gelten pro Nacht, ohne Mehrwertsteuer (21 % kommen hinzu):"
+          ],
+          "list": [
+            "Nebensaison: 90 € pro Nacht, mindestens 3 Nächte.",
+            "Zwischensaison: 125 € pro Nacht, mindestens 3 Nächte.",
+            "Hauptsaison: 155 € pro Nacht, mindestens 4 Nächte.",
+            "Spitzensaison (Weihnachten und August): 185 € pro Nacht, mindestens 5 Nächte."
+          ]
+        },
+        {
+          "h2": "Wohnmobil oder Kastenwagen",
+          "paragraphs": [
+            "Der McLouis Yearling 89G ist ein teilintegriertes Wohnmobil: 5 Sitz- und Schlafplätze, Bad mit separater Dusche, Küche, Gasheizung und Klimaanlage. Die bequeme Wahl für Familien und lange Reisen.",
+            "Der Knaus Boxlife 600 ist ein 6 Meter langer Kastenwagen für 4 Personen: leichter zu fahren und in den Küstenorten zu parken. Beide fährt man mit dem Führerschein Klasse B."
+          ]
+        },
+        {
+          "h2": "Was man ab Alicante mit dem Wohnmobil sieht",
+          "paragraphs": [
+            "Die Costa Blanca lässt sich gut in 3-5 Tagen bereisen: Villajoyosa, Altea, Calpe, Jávea und Dénia liegen weniger als eine Stunde auseinander, mit Stellplätzen und ganzjährig geöffneten Campingplätzen. Unsere Costa-Blanca-Route enthält eine interaktive Karte mit Stellplätzen, Wasser- und Entsorgungspunkten."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kann ich das Wohnmobil in Alicante abholen?",
+          "a": "Noch nicht. Das Wohnmobil McLouis Yearling 89G wird in Valencia abgeholt. Der Camper Knaus Boxlife 600 wird in Alicante abgeholt; wir geben auf dieser Seite Bescheid, sobald er buchbar ist."
+        },
+        {
+          "q": "Welchen Führerschein brauche ich?",
+          "a": "Einen Führerschein der Klasse B, den du seit mehr als 2 Jahren besitzt. Das Mindestalter beträgt 25 Jahre."
+        },
+        {
+          "q": "Was ist im Preis enthalten?",
+          "a": "Geschirr, Gas, WC-Zubehör und Vollkasko mit 900 € Selbstbeteiligung. Die Endreinigung kostet 50 €."
+        }
+      ],
+      "cta": {
+        "text": "Sieh im Kalender die freien Termine und den genauen Preis deiner Reise.",
+        "button": "Termine und Preis ansehen"
+      }
     }
   }
 }
