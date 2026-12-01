@@ -141,8 +141,17 @@ async function build(slug) {
     // A dump/water point inside an area we already list is the same place.
     if (seen.some((s) => km(s, p) < 0.12)) continue;
     seen.push(p);
+    const rawSite = t.website || t["contact:website"] || "";
+    const site = /^https?:\/\/[^\s"<>]+$/.test(rawSite) && rawSite.length < 120 ? rawSite : "";
     const fee = t.fee === "no" ? 0 : t.fee === "yes" ? 1 : undefined;
-    pois.push({ k: kind, n: t.name || "", p, ...(fee !== undefined && { f: fee }), ...(kind !== "dump" && kind !== "water" && dump && { d: 1 }), ...(kind !== "water" && water && { w: 1 }), ...(t.capacity && /^\d+$/.test(t.capacity) && { c: +t.capacity }) });
+    pois.push({ k: kind, n: t.name || "", p, ...(fee !== undefined && { f: fee }), ...(kind !== "dump" && kind !== "water" && dump && { d: 1 }), ...(kind !== "water" && water && { w: 1 }), ...(t.capacity && /^\d+$/.test(t.capacity) && { c: +t.capacity }),
+      ...(t.charge && t.charge.length < 40 && { ch: t.charge }),
+      ...(t.opening_hours && t.opening_hours.length < 60 && { h: t.opening_hours }),
+      ...(site && { u: site }),
+      ...((t.power_supply === "yes" || (t.power_supply && t.power_supply !== "no")) && { e: 1 }),
+      ...(t.toilets === "yes" && { t: 1 }),
+      ...((t.shower === "yes" || t.showers === "yes" || t.shower === "hot") && { s: 1 }),
+    });
   }
   // Areas first so that they win the de-duplication above on the next run order.
   pois.sort((x, y) => "area camping dump water".indexOf(x.k) - "area camping dump water".indexOf(y.k) || x.p[0] - y.p[0]);

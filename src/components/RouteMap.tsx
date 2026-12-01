@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Navigation } from "lucide-react";
+import { Check, ExternalLink, Navigation, Star, X } from "lucide-react";
 import type { Lang } from "@/data/routes-content";
 
 /**
@@ -19,6 +19,12 @@ interface Poi {
   d?: 1;
   w?: 1;
   c?: number;
+  ch?: string;
+  h?: string;
+  u?: string;
+  e?: 1;
+  t?: 1;
+  s?: 1;
 }
 interface Stop {
   n: string;
@@ -63,9 +69,27 @@ const TEXT: Record<
     loading: string;
     hint: string;
     source: string;
+    show: string;
+    power: string;
+    toilets: string;
+    showers: string;
+    hours: string;
+    site: string;
+    reviews: string;
+    stop: string;
+    close: string;
   }
 > = {
   es: {
+    show: "Mostrar en el mapa",
+    power: "electricidad",
+    toilets: "aseos",
+    showers: "duchas",
+    hours: "Horario",
+    site: "Web",
+    reviews: "Fotos y opiniones en Google Maps",
+    stop: "Parada",
+    close: "Cerrar",
     title: "Mapa de la ruta: áreas, agua y vaciado",
     lead: "Toca un punto para ver qué hay y abrir la navegación. Los filtros muestran u ocultan cada tipo de lugar.",
     stops: "Paradas",
@@ -87,6 +111,15 @@ const TEXT: Record<
       "Áreas y puntos de servicio: OpenStreetMap. Comprueba horarios y precios antes de llegar.",
   },
   en: {
+    show: "Show on the map",
+    power: "electricity",
+    toilets: "toilets",
+    showers: "showers",
+    hours: "Hours",
+    site: "Website",
+    reviews: "Photos and reviews on Google Maps",
+    stop: "Stop",
+    close: "Close",
     title: "Route map: stopovers, water and waste points",
     lead: "Tap a point to see what is there and open directions. The filters show or hide each kind of place.",
     stops: "Stops",
@@ -108,6 +141,15 @@ const TEXT: Record<
       "Stopovers and service points: OpenStreetMap. Check opening times and prices before you arrive.",
   },
   de: {
+    show: "Auf der Karte zeigen",
+    power: "Strom",
+    toilets: "WC",
+    showers: "Duschen",
+    hours: "Öffnungszeiten",
+    site: "Website",
+    reviews: "Fotos und Bewertungen auf Google Maps",
+    stop: "Etappe",
+    close: "Schließen",
     title: "Routenkarte: Stellplätze, Wasser und Entsorgung",
     lead: "Tippe auf einen Punkt, um Details zu sehen und die Navigation zu öffnen. Mit den Filtern blendest du jede Art von Ort ein oder aus.",
     stops: "Etappen",
@@ -129,6 +171,15 @@ const TEXT: Record<
       "Stellplätze und Servicepunkte: OpenStreetMap. Öffnungszeiten und Preise vor der Ankunft prüfen.",
   },
   it: {
+    show: "Mostra sulla mappa",
+    power: "elettricità",
+    toilets: "bagni",
+    showers: "docce",
+    hours: "Orari",
+    site: "Sito",
+    reviews: "Foto e recensioni su Google Maps",
+    stop: "Tappa",
+    close: "Chiudi",
     title: "Mappa dell'itinerario: aree di sosta, acqua e scarico",
     lead: "Tocca un punto per vedere cosa c'è e aprire la navigazione. I filtri mostrano o nascondono ogni tipo di luogo.",
     stops: "Tappe",
@@ -150,6 +201,15 @@ const TEXT: Record<
       "Aree di sosta e punti di servizio: OpenStreetMap. Controlla orari e prezzi prima di arrivare.",
   },
   nl: {
+    show: "Toon op de kaart",
+    power: "stroom",
+    toilets: "toiletten",
+    showers: "douches",
+    hours: "Openingstijden",
+    site: "Website",
+    reviews: "Foto's en reviews op Google Maps",
+    stop: "Stop",
+    close: "Sluiten",
     title: "Routekaart: camperplaatsen, water en lozen",
     lead: "Tik op een punt om te zien wat er is en de navigatie te openen. Met de filters toon of verberg je elk type plek.",
     stops: "Stops",
@@ -166,6 +226,15 @@ const TEXT: Record<
       "Camperplaatsen en servicepunten: OpenStreetMap. Controleer openingstijden en prijzen voordat je aankomt.",
   },
   ru: {
+    show: "Показать на карте",
+    power: "электричество",
+    toilets: "туалеты",
+    showers: "душ",
+    hours: "Часы работы",
+    site: "Сайт",
+    reviews: "Фото и отзывы в Google Maps",
+    stop: "Остановка",
+    close: "Закрыть",
     title: "Карта маршрута: стоянки, вода и слив",
     lead: "Нажмите на точку, чтобы увидеть, что там есть, и открыть навигацию. Фильтры показывают и скрывают каждый тип мест.",
     stops: "Остановки",
@@ -186,6 +255,15 @@ const TEXT: Record<
     source: "Стоянки и сервисные точки: OpenStreetMap. Проверяйте часы работы и цены до приезда.",
   },
   uk: {
+    show: "Показати на карті",
+    power: "електрика",
+    toilets: "туалети",
+    showers: "душ",
+    hours: "Години роботи",
+    site: "Сайт",
+    reviews: "Фото й відгуки в Google Maps",
+    stop: "Зупинка",
+    close: "Закрити",
     title: "Карта маршруту: стоянки, вода і злив",
     lead: "Натисніть на точку, щоб побачити, що там є, і відкрити навігацію. Фільтри показують і ховають кожен тип місць.",
     stops: "Зупинки",
@@ -208,11 +286,66 @@ const TEXT: Record<
   },
 };
 
-const esc = (s: string) =>
-  s.replace(
-    /[&<>"]/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string,
-  );
+/** Round badge with a white pictogram, drawn once per kind and used as the map icon. */
+function badge(kind: Kind | "stop", color: string): ImageData {
+  const S = 64;
+  const c = document.createElement("canvas");
+  c.width = c.height = S;
+  const g = c.getContext("2d")!;
+  g.beginPath();
+  g.arc(32, 32, 27, 0, Math.PI * 2);
+  g.fillStyle = color;
+  g.fill();
+  g.lineWidth = 5;
+  g.strokeStyle = "#0D1B2A";
+  g.stroke();
+  g.fillStyle = g.strokeStyle = "#0D1B2A";
+  g.lineWidth = 5;
+  g.lineCap = g.lineJoin = "round";
+  if (kind === "area") {
+    g.font = "bold 36px Arial, sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText("P", 32, 34);
+  } else if (kind === "camping") {
+    g.beginPath();
+    g.moveTo(15, 45);
+    g.lineTo(32, 17);
+    g.lineTo(49, 45);
+    g.closePath();
+    g.stroke();
+    g.beginPath();
+    g.moveTo(32, 45);
+    g.lineTo(32, 33);
+    g.stroke();
+  } else if (kind === "dump") {
+    g.beginPath();
+    g.moveTo(32, 15);
+    g.lineTo(32, 37);
+    g.moveTo(22, 28);
+    g.lineTo(32, 38);
+    g.lineTo(42, 28);
+    g.moveTo(19, 47);
+    g.lineTo(45, 47);
+    g.stroke();
+  } else if (kind === "water") {
+    g.beginPath();
+    g.moveTo(32, 14);
+    g.bezierCurveTo(44, 28, 46, 34, 46, 38);
+    g.arc(32, 38, 14, 0, Math.PI);
+    g.bezierCurveTo(18, 34, 20, 28, 32, 14);
+    g.fill();
+  }
+  return g.getImageData(0, 0, S, S);
+}
+
+interface Picked {
+  kind: Kind | "stop";
+  at: [number, number];
+  name: string;
+  poi?: Partial<Poi>;
+  index?: string;
+}
 
 export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
   const tx = TEXT[lang] ?? TEXT.es;
@@ -221,6 +354,7 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
   const [data, setData] = useState<RouteMapData | null>(null);
   const [ready, setReady] = useState(false);
   const [off, setOff] = useState<Record<string, boolean>>({ camping: true, water: true });
+  const [picked, setPicked] = useState<Picked | null>(null);
 
   const counts = useMemo(() => {
     const c: Record<Kind, number> = { area: 0, camping: 0, dump: 0, water: 0 };
@@ -249,7 +383,6 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
           if (dead) return;
           maplibregl.setWorkerUrl(workerUrl);
           setData(d);
-          const t = TEXT[lang] ?? TEXT.es;
           const b = new maplibregl.LngLatBounds();
           d.line.forEach((p) => b.extend(p));
           const map = new maplibregl.Map({
@@ -263,22 +396,6 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
           mapRef.current = map;
           map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
           map.addControl(new maplibregl.FullscreenControl(), "top-right");
-
-          // One popup at a time: a stop drawn over an area would otherwise open two.
-          let open: import("maplibre-gl").Popup | null = null;
-          const popup = (lngLat: [number, number], html: string) => {
-            open?.remove();
-            open = new maplibregl.Popup({
-              offset: 10,
-              maxWidth: "260px",
-              className: "route-map-popup",
-            })
-              .setLngLat(lngLat)
-              .setHTML(html)
-              .addTo(map);
-          };
-          const goLink = (p: [number, number]) =>
-            `<a href="https://www.google.com/maps/dir/?api=1&destination=${p[1]},${p[0]}" target="_blank" rel="noopener noreferrer">${esc(t.go)} →</a>`;
 
           map.on("load", () => {
             if (dead) return;
@@ -295,17 +412,19 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
               type: "line",
               source: "rm-line",
               layout: { "line-cap": "round", "line-join": "round" },
-              paint: { "line-color": "#0D1B2A", "line-width": 6, "line-opacity": 0.7 },
+              paint: { "line-color": "#0D1B2A", "line-width": 7, "line-opacity": 0.7 },
             });
             map.addLayer({
               id: "rm-line",
               type: "line",
               source: "rm-line",
               layout: { "line-cap": "round", "line-join": "round" },
-              paint: { "line-color": AMBER, "line-width": 3 },
+              paint: { "line-color": AMBER, "line-width": 3.5 },
             });
 
-            for (const k of KINDS) {
+            // Least important kind first, so areas are drawn over water points.
+            for (const k of [...KINDS].reverse()) {
+              map.addImage(`rm-i-${k}`, badge(k, COLOR[k]), { pixelRatio: 2 });
               map.addSource(`rm-${k}`, {
                 type: "geojson",
                 data: {
@@ -321,33 +440,28 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
               });
               map.addLayer({
                 id: `rm-${k}`,
-                type: "circle",
+                type: "symbol",
                 source: `rm-${k}`,
-                layout: { visibility: k === "camping" || k === "water" ? "none" : "visible" },
-                paint: {
-                  "circle-color": COLOR[k],
-                  "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 3, 9, 6, 13, 9],
-                  "circle-stroke-color": "#0D1B2A",
-                  "circle-stroke-width": 1.5,
+                layout: {
+                  visibility: k === "camping" || k === "water" ? "none" : "visible",
+                  "icon-image": `rm-i-${k}`,
+                  "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 9, 0.8, 13, 1.05],
+                  // Icons that would pile up are thinned out until the visitor zooms in.
+                  "icon-allow-overlap": ["step", ["zoom"], false, 9, true],
+                  "icon-padding": 0,
+                  "text-field": ["step", ["zoom"], "", 10.5, ["get", "n"]],
+                  "text-font": ["Noto Sans Regular"],
+                  "text-size": 12,
+                  "text-offset": [0, 1.3],
+                  "text-anchor": "top",
+                  "text-optional": true,
+                  "text-max-width": 9,
                 },
-              });
-              map.on("click", `rm-${k}`, (e) => {
-                const f = e.features?.[0];
-                if (!f || f.geometry.type !== "Point") return;
-                const pr = f.properties as Partial<Poi>;
-                const at = f.geometry.coordinates as [number, number];
-                const tags = [
-                  pr.f === 0 ? t.free : pr.f === 1 ? t.paid : "",
-                  pr.d ? t.dump : "",
-                  pr.w ? t.water : "",
-                  pr.c ? `${pr.c} ${t.places}` : "",
-                ]
-                  .filter(Boolean)
-                  .join(" · ");
-                popup(
-                  at,
-                  `<p class="rm-kind" style="color:${COLOR[k]}">${esc(t.kinds[k])}</p>${pr.n ? `<p class="rm-name">${esc(pr.n)}</p>` : ""}${tags ? `<p class="rm-tags">${esc(tags)}</p>` : ""}${goLink(at)}`,
-                );
+                paint: {
+                  "text-color": "#e8edf5",
+                  "text-halo-color": "#0D1B2A",
+                  "text-halo-width": 1.4,
+                },
               });
               map.on("mouseenter", `rm-${k}`, () => (map.getCanvas().style.cursor = "pointer"));
               map.on("mouseleave", `rm-${k}`, () => (map.getCanvas().style.cursor = ""));
@@ -372,9 +486,9 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
               source: "rm-stops",
               paint: {
                 "circle-color": AMBER,
-                "circle-radius": 11,
+                "circle-radius": 12,
                 "circle-stroke-color": "#0D1B2A",
-                "circle-stroke-width": 2,
+                "circle-stroke-width": 2.5,
               },
             });
             map.addLayer({
@@ -384,7 +498,7 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
               layout: {
                 "text-field": ["get", "i"],
                 "text-font": ["Noto Sans Regular"],
-                "text-size": 12,
+                "text-size": 13,
                 "text-allow-overlap": true,
                 "text-ignore-placement": true,
               },
@@ -408,15 +522,34 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
                 "text-halo-width": 1.6,
               },
             });
-            map.on("click", "rm-stops", (e) => {
-              const f = e.features?.[0];
-              if (!f || f.geometry.type !== "Point") return;
-              const at = f.geometry.coordinates as [number, number];
-              popup(
-                at,
-                `<p class="rm-kind" style="color:${AMBER}">${esc(t.stops)} · ${esc(String(f.properties?.i))}</p><p class="rm-name">${esc(String(f.properties?.n))}</p>${goLink(at)}`,
-              );
+
+            // One click picks one place: a stop wins over the places drawn under it.
+            map.on("click", (e) => {
+              // A finger is not a pixel: look in a small box around the tap.
+              const r = 10;
+              const hit = map.queryRenderedFeatures(
+                [
+                  [e.point.x - r, e.point.y - r],
+                  [e.point.x + r, e.point.y + r],
+                ],
+                { layers: ["rm-stops", ...KINDS.map((k) => `rm-${k}`)] },
+              )[0];
+              if (!hit || hit.geometry.type !== "Point") return setPicked(null);
+              const at = hit.geometry.coordinates as [number, number];
+              const pr = hit.properties as Record<string, string | number | undefined>;
+              if (hit.layer.id === "rm-stops")
+                setPicked({ kind: "stop", at, name: String(pr.n), index: String(pr.i) });
+              else
+                setPicked({
+                  kind: hit.layer.id.slice(3) as Kind,
+                  at,
+                  name: String(pr.n || ""),
+                  poi: pr as Partial<Poi>,
+                });
             });
+            map.on("mouseenter", "rm-stops", () => (map.getCanvas().style.cursor = "pointer"));
+            map.on("mouseleave", "rm-stops", () => (map.getCanvas().style.cursor = ""));
+
             // Start with the attribution folded (it stays one tap away) so it does not cover the map on phones.
             el.querySelector(".maplibregl-ctrl-attrib")?.classList.remove(
               "maplibregl-compact-show",
@@ -435,12 +568,13 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
       mapRef.current?.remove();
       mapRef.current = null;
     };
-    // The map is built once per route; its popups use the language of that moment.
-  }, [slug, lang]);
+  }, [slug]);
 
   const toggle = (id: string) => {
     const next = !off[id];
     setOff((o) => ({ ...o, [id]: next }));
+    if (picked && (picked.kind === id || (id === "stops" && picked.kind === "stop")) && next)
+      setPicked(null);
     const map = mapRef.current;
     if (!map || !ready) return;
     for (const layer of id === "stops"
@@ -452,47 +586,148 @@ export function RouteMap({ slug, lang }: { slug: string; lang: Lang }) {
 
   if (!loaderFor(slug)) return null;
 
-  const chip = (id: string, label: string, color: string, n?: number) => (
-    <button
+  const row = (id: string, label: string, color: string, n?: number) => (
+    <label
       key={id}
-      type="button"
-      onClick={() => toggle(id)}
-      aria-pressed={!off[id]}
-      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs sm:text-sm transition ${
-        off[id]
-          ? "border-border/60 text-muted-foreground/70"
-          : "border-primary/40 bg-surface text-foreground"
-      }`}
+      className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-sm text-foreground hover:bg-background/40"
     >
-      <span
-        className="h-2.5 w-2.5 rounded-full"
-        style={{ background: color, opacity: off[id] ? 0.35 : 1 }}
+      <input
+        type="checkbox"
+        className="peer sr-only"
+        checked={!off[id]}
+        onChange={() => toggle(id)}
       />
-      {label}
-      {n !== undefined && <span className="text-muted-foreground">{n}</span>}
-    </button>
+      <span
+        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 peer-focus-visible:ring-2 peer-focus-visible:ring-primary"
+        style={{ borderColor: color, background: off[id] ? "transparent" : color }}
+      >
+        {!off[id] && <Check className="h-3.5 w-3.5 text-background" strokeWidth={3.5} />}
+      </span>
+      <span className={off[id] ? "text-muted-foreground" : ""}>{label}</span>
+      {n !== undefined && (
+        <span className="ml-auto text-xs tabular-nums text-muted-foreground">{n}</span>
+      )}
+    </label>
   );
 
+  const p = picked?.poi;
+  const fee = p?.f === 0 ? tx.free : p?.f === 1 ? (p.ch ? `${tx.paid} · ${p.ch}` : tx.paid) : "";
+  const facts = p
+    ? [
+        p.d && tx.dump,
+        p.w && tx.water,
+        p.e && tx.power,
+        p.t && tx.toilets,
+        p.s && tx.showers,
+        p.c && `${p.c} ${tx.places}`,
+      ].filter(Boolean)
+    : [];
+  const color = picked ? (picked.kind === "stop" ? AMBER : COLOR[picked.kind]) : AMBER;
+
   return (
-    <section className="mb-16" aria-label={tx.title}>
+    <section className="mb-16 lg:-mx-12 xl:-mx-36" aria-label={tx.title}>
       <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">{tx.title}</h2>
       <p className="text-sm text-muted-foreground mb-5 max-w-3xl">{tx.lead}</p>
-      <div className="flex flex-wrap gap-2 mb-4">
-        {chip("stops", tx.stops, AMBER)}
-        {KINDS.filter((k) => !data || counts[k] > 0).map((k) =>
-          chip(k, tx.kinds[k], COLOR[k], data ? counts[k] : undefined),
-        )}
-      </div>
-      <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-surface">
-        <div ref={box} className="h-[440px] sm:h-[560px] w-full" />
-        {!ready && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Navigation className="h-4 w-4 animate-pulse text-primary" />
-            {tx.loading}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_250px]">
+        <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-surface">
+          <div ref={box} className="h-[460px] sm:h-[600px] w-full" />
+          {!ready && (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+              <Navigation className="h-4 w-4 animate-pulse text-primary" />
+              {tx.loading}
+            </div>
+          )}
+          {picked && (
+            <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-border/60 bg-background/95 p-4 shadow-2xl backdrop-blur sm:left-3 sm:right-auto sm:w-[360px]">
+              <button
+                type="button"
+                onClick={() => setPicked(null)}
+                aria-label={tx.close}
+                className="absolute right-2 top-2 rounded-full p-1.5 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color }}>
+                {picked.kind === "stop" ? `${tx.stop} ${picked.index}` : tx.kinds[picked.kind]}
+              </p>
+              {picked.name && (
+                <p className="mt-1 pr-6 font-display text-lg leading-snug text-foreground">
+                  {picked.name}
+                </p>
+              )}
+              {(fee || facts.length > 0) && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {fee && (
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${p?.f === 0 ? "bg-emerald-400/15 text-emerald-300" : "bg-primary/15 text-primary"}`}
+                    >
+                      {fee}
+                    </span>
+                  )}
+                  {facts.map((f) => (
+                    <span
+                      key={String(f)}
+                      className="rounded-full bg-surface px-2.5 py-0.5 text-xs text-muted-foreground"
+                    >
+                      {f}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {p?.h && (
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {tx.hours}: {p.h}
+                </p>
+              )}
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${picked.at[1]},${picked.at[0]}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:brightness-110"
+                >
+                  <Navigation className="h-3.5 w-3.5" /> {tx.go}
+                </a>
+                {picked.name && picked.kind !== "stop" && (
+                  <a
+                    href={`https://www.google.com/maps/search/${encodeURIComponent(picked.name)}/@${picked.at[1]},${picked.at[0]},16z`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                  >
+                    <Star className="h-3.5 w-3.5" /> {tx.reviews}
+                  </a>
+                )}
+                {p?.u && (
+                  <a
+                    href={p.u}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" /> {tx.site}
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+        <fieldset className="h-fit rounded-2xl border border-border/60 bg-surface p-3">
+          <legend className="sr-only">{tx.show}</legend>
+          <p className="px-2 pb-1 pt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {tx.show}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1">
+            {row("stops", tx.stops, AMBER)}
+            {KINDS.filter((k) => !data || counts[k] > 0).map((k) =>
+              row(k, tx.kinds[k], COLOR[k], data ? counts[k] : undefined),
+            )}
           </div>
-        )}
+          <p className="mt-2 border-t border-border/40 px-2 pt-3 text-xs leading-relaxed text-muted-foreground/70">
+            {tx.source}
+          </p>
+        </fieldset>
       </div>
-      <p className="mt-3 text-xs text-muted-foreground/70">{tx.source}</p>
     </section>
   );
 }

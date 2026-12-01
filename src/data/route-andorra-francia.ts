@@ -264,6 +264,17 @@ export const andorraFrancia: RouteContent = {
     },
     {
       tip: {
+        es: "Calefacción y gas. La autocaravana se calienta con una Truma de gas alimentada por dos bombonas, que solo se pueden cambiar en España: sal con las dos llenas y cámbialas antes de cruzar a Andorra si queda poco. El aire acondicionado de techo también da calor, pero solo enchufado a 220 V en un camping o un área con electricidad; el cable y los adaptadores van incluidos.",
+        en: "Heating and gas. The campervan is heated by a gas Truma fed by two bottles, which can only be exchanged in Spain: leave with both full and swap them before crossing into Andorra if they are running low. The roof air conditioner also heats, but only when plugged into 220 V at a campsite or a stopover with electricity; the cable and adapters are included.",
+        de: "Heizung und Gas. Das Wohnmobil wird mit einer Truma-Gasheizung aus zwei Flaschen beheizt, die nur in Spanien getauscht werden können: Fahre mit zwei vollen Flaschen los und tausche sie vor der Grenze nach Andorra, wenn sie zur Neige gehen. Die Dachklimaanlage heizt ebenfalls, aber nur am 220-V-Anschluss auf einem Campingplatz oder Stellplatz mit Strom; Kabel und Adapter sind dabei.",
+        it: "Riscaldamento e gas. Il camper si scalda con una Truma a gas alimentata da due bombole, che si possono sostituire solo in Spagna: parti con entrambe piene e cambiale prima di entrare in Andorra se stanno finendo. Il climatizzatore a tetto scalda anche, ma solo collegato alla 220 V in un campeggio o in un'area con elettricità; cavo e adattatori sono inclusi.",
+        nl: "Verwarming en gas. De camper wordt verwarmd door een Truma-gaskachel op twee flessen, die alleen in Spanje omgeruild kunnen worden: vertrek met twee volle flessen en ruil ze om vóór de grens met Andorra als ze bijna leeg zijn. De dakairco verwarmt ook, maar alleen op 220 V op een camping of camperplaats met stroom; kabel en adapters zijn inbegrepen.",
+        ru: "Отопление и газ. Автодом обогревает газовая Truma от двух баллонов, а поменять их можно только в Испании: выезжайте с двумя полными и замените до границы с Андоррой, если газа осталось мало. Потолочный кондиционер тоже греет, но только при подключении к розетке 220 В в кемпинге или на стоянке с электричеством; кабель и переходники входят в комплект.",
+        uk: "Опалення і газ. Автодом обігріває газова Truma від двох балонів, а поміняти їх можна лише в Іспанії: виїжджайте з двома повними й замініть до кордону з Андоррою, якщо газу залишилося мало. Стельовий кондиціонер теж гріє, але тільки при підключенні до розетки 220 В у кемпінгу або на стоянці з електрикою; кабель і перехідники входять у комплект.",
+      },
+    },
+    {
+      tip: {
         es: "En Andorra no se puede pernoctar por libre: solo en campings y áreas autorizadas. La multa es de 600 €. De día sí puedes aparcar en los aparcamientos señalizados.",
         en: "In Andorra you cannot spend the night wherever you like: only at authorised campsites and stopovers. The fine is 600 €. By day you can park in the signposted car parks.",
         de: "In Andorra darf man nicht frei übernachten: nur auf zugelassenen Campingplätzen und Stellplätzen. Das Bußgeld beträgt 600 €. Tagsüber kannst du auf den ausgeschilderten Parkplätzen parken.",
@@ -320,13 +331,13 @@ export const andorraFrancia: RouteContent = {
   ],
 
   ctaText: {
-    es: "Nuestra autocaravana sale de Valencia con calefacción estacionaria y todo lo necesario para dormir en la montaña.",
-    en: "Our campervan leaves Valencia with a parking heater and everything you need to sleep in the mountains.",
-    de: "Unser Wohnmobil startet in Valencia mit Standheizung und allem, was man für Nächte in den Bergen braucht.",
-    it: "Il nostro camper parte da Valencia con riscaldamento autonomo e tutto il necessario per dormire in montagna.",
-    nl: "Onze camper vertrekt uit Valencia met standkachel en alles wat je nodig hebt om in de bergen te slapen.",
-    ru: "Наш автодом выезжает из Валенсии с автономным отоплением и всем необходимым для ночёвок в горах.",
-    uk: "Наш автодом виїжджає з Валенсії з автономним опаленням і всім потрібним для ночівель у горах.",
+    es: "Nuestra autocaravana sale de Valencia con calefacción de gas y todo lo necesario para dormir en la montaña.",
+    en: "Our campervan leaves Valencia with gas heating and everything you need to sleep in the mountains.",
+    de: "Unser Wohnmobil startet in Valencia mit Gasheizung und allem, was man für Nächte in den Bergen braucht.",
+    it: "Il nostro camper parte da Valencia con riscaldamento a gas e tutto il necessario per dormire in montagna.",
+    nl: "Onze camper vertrekt uit Valencia met gaskachel en alles wat je nodig hebt om in de bergen te slapen.",
+    ru: "Наш автодом выезжает из Валенсии с газовым отоплением и всем необходимым для ночёвок в горах.",
+    uk: "Наш автодом виїжджає з Валенсії з газовим опаленням і всім потрібним для ночівель у горах.",
   },
 
   ctaButton: {
