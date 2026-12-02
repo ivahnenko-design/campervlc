@@ -9,15 +9,19 @@ import { differenceInCalendarDays, getPriceForDate, parseIsoDate, withIva } from
 
 export const ACTA_KINDS = ["checkin", "checkout"];
 
-/** Paper annex I-A / I-B, same order. `group`: estado (state) or equipo (equipment). */
-export const CHECKLIST = [
+/**
+ * Every row printed on paper annex I-A / I-B, same order: the PDF ticks rows by position.
+ * `group`: estado (state) or equipo (equipment). `retired`: printed on the blank but no
+ * longer checked (the vehicle papers are not handed to the guest); the PDF blanks the row.
+ */
+export const CHECKLIST_PRINTED = [
   { key: "freshWater", group: "estado", es: "Depósito de agua limpia lleno", ru: "Бак чистой воды полный" },
   { key: "greyWater", group: "estado", es: "Aguas grises vacías", ru: "Серая вода слита" },
   { key: "cassette", group: "estado", es: "Casete del WC vacío y limpio", ru: "Кассета туалета пустая и чистая" },
   { key: "gas", group: "estado", es: "2 bombonas de gas", ru: "2 газовых баллона" },
   { key: "interiorClean", group: "estado", es: "Limpieza interior correcta", ru: "Салон чистый" },
   { key: "tyresLights", group: "estado", es: "Neumáticos y luces OK", ru: "Шины и фары в порядке" },
-  { key: "documents", group: "estado", es: "Documentación del vehículo", ru: "Документы на автомобиль" },
+  { key: "documents", group: "estado", es: "Documentación del vehículo", ru: "Документы на автомобиль", retired: true },
   { key: "keys", group: "estado", es: "Llaves (1 juego)", ru: "Ключи (1 комплект)" },
   { key: "campingTable", group: "equipo", es: "Mesa y sillas de camping", ru: "Кемпинговый стол и стулья" },
   { key: "beachChairs", group: "equipo", es: "3 sillas de playa · sombrilla", ru: "3 пляжных стула и зонт" },
@@ -26,6 +30,8 @@ export const CHECKLIST = [
   { key: "bookedExtras", group: "equipo", es: "Opciones contratadas", ru: "Заказанные опции" },
   { key: "cableHose", group: "equipo", es: "Cable eléctrico y manguera", ru: "Электрокабель и шланг" },
 ];
+/** Rows the staff actually check. */
+export const CHECKLIST = CHECKLIST_PRINTED.filter((c) => !c.retired);
 export const CHECKLIST_KEYS = CHECKLIST.map((c) => c.key);
 
 /** Damage marks; `symbol` is the paper annex legend. */
@@ -208,7 +214,7 @@ export function suggestedCharges(cmp, { dayRate = null } = {}) {
   }
   if (cmp.smell) add("smell", "Olor a tabaco o animales, ozonización (coste real)", "Запах табака/животных, озонирование (по факту)", null, { max: T.smellMax });
   if (failed.has("keys")) add("keys", "Pérdida de llaves (coste real)", "Потеря ключей (по факту)", null, { max: T.keysMax });
-  const missing = CHECKLIST.filter((c) => c.group === "equipo" || c.key === "gas" || c.key === "documents")
+  const missing = CHECKLIST.filter((c) => c.group === "equipo" || c.key === "gas")
     .filter((c) => failed.has(c.key));
   if (missing.length) {
     add(

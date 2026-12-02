@@ -873,7 +873,20 @@ function SignaturePad({
   const ref = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const last = useRef<{ x: number; y: number } | null>(null);
+  // Bounding box of the ink, so the PNG holds only the signature: the pad is half the
+  // screen tall, but the contract PDF fits the image into a 34 pt high line.
+  const box = useRef<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const [hasInk, setHasInk] = useState(false);
+
+  // Drawing buffer follows the pad's real size, so strokes are not stretched.
+  useEffect(() => {
+    const c = ref.current;
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    const k = Math.min(2, 1400 / Math.max(1, r.width));
+    c.width = Math.max(1, Math.round(r.width * k));
+    c.height = Math.max(1, Math.round(r.height * k));
+  }, []);
 
   const point = (e: React.PointerEvent) => {
     const c = ref.current!;
@@ -883,6 +896,12 @@ function SignaturePad({
       y: ((e.clientY - r.top) / r.height) * c.height,
     };
   };
+  const grow = (p: { x: number; y: number }) => {
+    const b = box.current;
+    box.current = b
+      ? { x0: Math.min(b.x0, p.x), y0: Math.min(b.y0, p.y), x1: Math.max(b.x1, p.x), y1: Math.max(b.y1, p.y) }
+      : { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
+  };
   const start = (e: React.PointerEvent) => {
     ref.current?.setPointerCapture(e.pointerId);
     drawing.current = true;
@@ -890,9 +909,10 @@ function SignaturePad({
   };
   const move = (e: React.PointerEvent) => {
     if (!drawing.current) return;
-    const ctx = ref.current!.getContext("2d")!;
+    const c = ref.current!;
+    const ctx = c.getContext("2d")!;
     const p = point(e);
-    ctx.lineWidth = 3.5;
+    ctx.lineWidth = Math.max(3.5, c.width / 200);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.strokeStyle = "#111";
@@ -900,6 +920,8 @@ function SignaturePad({
     ctx.moveTo(last.current!.x, last.current!.y);
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
+    grow(last.current!);
+    grow(p);
     last.current = p;
     if (!hasInk) setHasInk(true);
   };
@@ -907,11 +929,26 @@ function SignaturePad({
     if (!drawing.current) return;
     drawing.current = false;
     last.current = null;
-    onChange(ref.current!.toDataURL("image/png"));
+    const c = ref.current!;
+    const b = box.current;
+    if (!b) return;
+    const pad = Math.ceil(c.width / 50);
+    const x = Math.max(0, Math.floor(b.x0 - pad));
+    const y = Math.max(0, Math.floor(b.y0 - pad));
+    const w = Math.min(c.width, Math.ceil(b.x1 + pad)) - x;
+    const h = Math.min(c.height, Math.ceil(b.y1 + pad)) - y;
+    // Downscale a big crop so the PNG stays well under the server's size limit.
+    const s = Math.min(1, 900 / w, 400 / h);
+    const out = document.createElement("canvas");
+    out.width = Math.max(1, Math.round(w * s));
+    out.height = Math.max(1, Math.round(h * s));
+    out.getContext("2d")!.drawImage(c, x, y, w, h, 0, 0, out.width, out.height);
+    onChange(out.toDataURL("image/png"));
   };
   const clear = () => {
     const c = ref.current!;
     c.getContext("2d")!.clearRect(0, 0, c.width, c.height);
+    box.current = null;
     setHasInk(false);
     onChange(null);
   };
@@ -921,9 +958,8 @@ function SignaturePad({
       <canvas
         ref={ref}
         width={700}
-        height={220}
-        className="w-full touch-none rounded-lg border border-dashed border-border bg-white"
-        style={{ aspectRatio: "700 / 220" }}
+        height={700}
+        className="block h-[50vh] w-full touch-none rounded-lg border border-dashed border-border bg-white [height:50dvh]"
         onPointerDown={start}
         onPointerMove={move}
         onPointerUp={end}

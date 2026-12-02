@@ -5,7 +5,7 @@
 // JSON record.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { contractPdfPathOf, vehicleView } from "./contracts.js";
-import { CHECKLIST, DAMAGE_TYPES, EXTRA_LABELS, kmPlanFromExtras, newDamageMarks, rentalNights } from "../../shared/acta.js";
+import { CHECKLIST_PRINTED, DAMAGE_TYPES, EXTRA_LABELS, kmPlanFromExtras, newDamageMarks, rentalNights } from "../../shared/acta.js";
 
 const CYR = {
   а: "a", б: "b", в: "v", г: "g", ґ: "g", д: "d", е: "e", є: "ye", ё: "e", ж: "zh", з: "z", и: "i", і: "i", ї: "yi",
@@ -346,9 +346,12 @@ export async function fillActaPage(pdf, font, contract, acta, { lesseePng, lesso
   if (Number.isInteger(acta.odometerKm)) write(spec.km, `${acta.odometerKm.toLocaleString("es-ES")} km`, 520);
   const fx = spec.fuel[acta.fuel];
   if (fx) tickAt(fx, spec.fuel.w, spec.fuel.top, spec.fuel.bottom);
-  CHECKLIST.forEach((c, i) => {
+  CHECKLIST_PRINTED.forEach((c, i) => {
     const top = spec.checklistTops[i];
-    if (top != null && acta.checklist?.[c.key] === true) tickAt(spec.checklistX, 6.97, top, top + 7.7);
+    if (top == null) return;
+    // A retired row (vehicle papers) is blanked out on the annex.
+    if (c.retired) cover([spec.checklistX - 0.5, 502, top - 2.4, top + 8.6]);
+    else if (acta.checklist?.[c.key] === true) tickAt(spec.checklistX, 6.97, top, top + 7.7);
   });
   // Marks on the drawing, numbered like the list below and the admin editor.
   const d = spec.drawing;

@@ -1,7 +1,7 @@
 // Annex I-A (handover report) as the guest sees it before signing on the staff
 // device: the page image of the blank with the check-in report written over it,
 // in the same places as the signed PDF (api/_lib/contract-pdf.js, ACTA_PAGES).
-import { CHECKLIST, DAMAGE_TYPES } from "../../shared/acta.js";
+import { CHECKLIST_PRINTED, DAMAGE_TYPES } from "../../shared/acta.js";
 
 export interface AnnexActa {
   datetime: string | null;
@@ -116,8 +116,19 @@ export function AnnexPreview({
       {acta.fuel != null && SPEC.fuel[acta.fuel] != null && (
         <X x={SPEC.fuel[acta.fuel]} y={SPEC.fuel.top} />
       )}
-      {CHECKLIST.map((c, i) =>
-        acta.checklist?.[c.key] === true ? (
+      {CHECKLIST_PRINTED.map((c, i) =>
+        c.retired ? (
+          <span
+            key={c.key}
+            className="absolute bg-white"
+            style={{
+              left: left(SPEC.checklistX - 0.5),
+              top: top(SPEC.checklistTops[i] - 2.4),
+              width: left(502 - SPEC.checklistX + 0.5),
+              height: top(11),
+            }}
+          />
+        ) : acta.checklist?.[c.key] === true ? (
           <X key={c.key} x={SPEC.checklistX} y={SPEC.checklistTops[i]} />
         ) : null,
       )}

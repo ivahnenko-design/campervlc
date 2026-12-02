@@ -60,6 +60,7 @@ export interface ChargeItem {
 
 export const ACTA_KINDS: readonly ActaKind[];
 export const CHECKLIST: readonly ChecklistItem[];
+export const CHECKLIST_PRINTED: readonly (ChecklistItem & { retired?: boolean })[];
 export const CHECKLIST_KEYS: readonly string[];
 export const DAMAGE_TYPES: Record<DamageType, { symbol: string; es: string; ru: string }>;
 export const DAMAGE_TYPE_KEYS: readonly DamageType[];
