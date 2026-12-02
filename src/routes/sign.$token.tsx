@@ -33,9 +33,11 @@ import { countryName, parseCountries } from "../../shared/countries-abroad";
 // Trip abroad (contract clause 7.2): which countries besides Spain the guest plans to visit.
 const TRIP_TEXT: Record<
   string,
-  { title: string; hint: string; pt: string; label: string; none: string }
+  { title: string; hint: string; pt: string; label: string; none: string; no: string; yes: string }
 > = {
   es: {
+    no: "No, solo España",
+    yes: "Sí",
     title: "¿Vas a salir de España?",
     hint: "Marca los países que piensas visitar. Sin marcar, el contrato solo autoriza España (cláusula 7.1); los países marcados los autoriza el Arrendador al firmar (7.2).",
     pt: "Portugal tiene peajes electrónicos: tendrás que acreditar que los has pagado; si no, pagarás los peajes pendientes más 50 € de gestión (cláusula 7.2).",
@@ -43,6 +45,8 @@ const TRIP_TEXT: Record<
     none: "Solo España",
   },
   en: {
+    no: "No, Spain only",
+    yes: "Yes",
     title: "Leaving Spain?",
     hint: "Tick the countries you plan to visit. With none ticked, the contract allows Spain only (clause 7.1); ticked countries are authorised by the Lessor on signing (7.2).",
     pt: "Portugal has electronic tolls: you will need to show they were paid; otherwise you pay the outstanding tolls plus a 50 € handling fee (clause 7.2).",
@@ -50,6 +54,8 @@ const TRIP_TEXT: Record<
     none: "Spain only",
   },
   ru: {
+    no: "Нет, только Испания",
+    yes: "Да",
     title: "Поедете за пределы Испании?",
     hint: "Отметьте страны, которые планируете посетить. Без отметок договор разрешает только Испанию (п. 7.1); отмеченные страны арендодатель разрешает при подписании (п. 7.2).",
     pt: "В Португалии электронные платные дороги: нужно будет подтвердить, что они оплачены; иначе вы оплатите неоплаченные дороги и 50 € за оформление (п. 7.2).",
@@ -57,6 +63,8 @@ const TRIP_TEXT: Record<
     none: "Только Испания",
   },
   uk: {
+    no: "Ні, лише Іспанія",
+    yes: "Так",
     title: "Поїдете за межі Іспанії?",
     hint: "Позначте країни, які плануєте відвідати. Без позначок договір дозволяє лише Іспанію (п. 7.1); позначені країни орендодавець дозволяє під час підписання (п. 7.2).",
     pt: "У Португалії електронні платні дороги: треба буде підтвердити, що їх оплачено; інакше ви сплатите неоплачені дороги і 50 € за оформлення (п. 7.2).",
@@ -64,6 +72,8 @@ const TRIP_TEXT: Record<
     none: "Лише Іспанія",
   },
   de: {
+    no: "Nein, nur Spanien",
+    yes: "Ja",
     title: "Fährst du ins Ausland?",
     hint: "Kreuze die Länder an, die du besuchen willst. Ohne Kreuz erlaubt der Vertrag nur Spanien (Klausel 7.1); angekreuzte Länder genehmigt der Vermieter bei der Unterschrift (7.2).",
     pt: "Portugal hat elektronische Mautstraßen: du musst die Zahlung nachweisen; sonst zahlst du die offene Maut plus 50 € Bearbeitungsgebühr (Klausel 7.2).",
@@ -71,6 +81,8 @@ const TRIP_TEXT: Record<
     none: "Nur Spanien",
   },
   it: {
+    no: "No, solo Spagna",
+    yes: "Sì",
     title: "Uscirai dalla Spagna?",
     hint: "Segna i paesi che pensi di visitare. Senza segni il contratto autorizza solo la Spagna (clausola 7.1); i paesi segnati li autorizza il Locatore alla firma (7.2).",
     pt: "In Portogallo i pedaggi sono elettronici: dovrai dimostrare di averli pagati; altrimenti paghi i pedaggi dovuti più 50 € di gestione (clausola 7.2).",
@@ -78,6 +90,8 @@ const TRIP_TEXT: Record<
     none: "Solo Spagna",
   },
   nl: {
+    no: "Nee, alleen Spanje",
+    yes: "Ja",
     title: "Ga je buiten Spanje?",
     hint: "Vink de landen aan die je wilt bezoeken. Zonder vinkje staat het contract alleen Spanje toe (clausule 7.1); aangevinkte landen keurt de verhuurder goed bij ondertekening (7.2).",
     pt: "Portugal heeft elektronische tol: je moet aantonen dat die betaald is; anders betaal je de openstaande tol plus 50 € administratiekosten (clausule 7.2).",
@@ -1859,6 +1873,8 @@ function SignPage() {
                 onChange={(v) => set("countries", v)}
                 lang={lang}
                 portugalNote={(TRIP_TEXT[lang] || TRIP_TEXT.en).pt}
+                noLabel={(TRIP_TEXT[lang] || TRIP_TEXT.en).no}
+                yesLabel={(TRIP_TEXT[lang] || TRIP_TEXT.en).yes}
               />
             </div>
 

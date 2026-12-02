@@ -825,6 +825,8 @@ export function HandoverWizard({
                   value={data.countries || ""}
                   onChange={(v) => set("countries", v)}
                   lang="ru"
+                  noLabel="Нет, только Испания"
+                  yesLabel="Да"
                   portugalNote="Португалия: клиент должен подтвердить оплату платных дорог, иначе по п. 7.2 он оплачивает неоплаченные дороги и 50 € за оформление."
                 />
               </div>
