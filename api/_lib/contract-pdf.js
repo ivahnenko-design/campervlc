@@ -5,7 +5,7 @@
 // JSON record.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { contractPdfPathOf, vehicleView } from "./contracts.js";
-import { BLANKS_V8, DOC_LABEL, blankValues as sharedBlankValues, kmTotalText } from "../../shared/contract-blanks.js";
+import { BLANKS_V8, DOC_LABEL, blankValues as sharedBlankValues, kmTotalText, rowRules } from "../../shared/contract-blanks.js";
 import { CHECKLIST_PRINTED, DAMAGE_TYPES, EXTRA_LABELS, kmPlanFromExtras, newDamageMarks, rentalNights } from "../../shared/acta.js";
 
 const CYR = {
@@ -165,6 +165,12 @@ function fillBlanks(pdf, font, contract, data, signedAt) {
     page.drawText(t, { x: x0, y: H - bottom + 2.2, size, font, color: ink });
   };
   for (const h of spec.hide) cover(pages[h.page], h.x0, h.x1, h.top, h.bottom);
+  // Thin rule under each row of the parties: label on the left, value on the right.
+  if (spec.rules) {
+    for (const y of rowRules(data)) {
+      pages[0].drawLine({ start: { x: spec.rules.x0, y: H - y }, end: { x: spec.rules.x1, y: H - y }, thickness: 0.4, color: rgb(0.72, 0.72, 0.72) });
+    }
+  }
   const values = blankValues(contract, data, signedAt);
   for (const f of spec.fields) {
     const value = values[f.key];

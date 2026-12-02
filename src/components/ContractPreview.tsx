@@ -170,6 +170,20 @@ export function ContractPreview({
               {fills
                 ?.filter((f) => f.page === i)
                 .map((f, j) => {
+                if (f.rule) {
+                  return (
+                    <span
+                      key={j}
+                      className="absolute bg-neutral-300"
+                      style={{
+                        left: `${(f.x / PW) * 100}%`,
+                        top: `${(f.top / PH) * 100}%`,
+                        width: `${((f.maxX - f.x) / PW) * 100}%`,
+                        height: "1px",
+                      }}
+                    />
+                  );
+                }
                   // Same fit as the PDF: 8.8 pt, smaller when the text is long.
                   const room = f.maxX - f.x;
                   const size = f.center
