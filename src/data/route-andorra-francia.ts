@@ -38,6 +38,10 @@ export const andorraFrancia: RouteContent = {
     uk: "Андорра і південь Франції на автодомі: 8 днів з Валенсії",
   },
 
+  heroImage: "/images/routes/andorra-hero.jpg",
+  heroImageCredit: "Carlos Delgado · CC BY-SA 3.0 · Wikimedia Commons",
+  heroImageCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=6001777",
+
   heroSubtitle: {
     es: "De las naranjas a la nieve: una montaña de sal, puertos a 2.400 metros, aguas termales, la ciudadela de Carcasona y vuelta por el Mediterráneo.",
     en: "From orange groves to snow: a mountain of salt, passes at 2,400 metres, hot springs, the citadel of Carcassonne and back along the Mediterranean.",
@@ -71,6 +75,9 @@ export const andorraFrancia: RouteContent = {
   days: [
     {
       photoSlot: "andorra-dia-1-cardona",
+      image: "/images/routes/andorra-dia-1-montblanc.jpg",
+      imageCredit: "pere prlpz · CC BY-SA 3.0 · Wikimedia Commons",
+      imageCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=35048599",
       title: {
         es: "Día 1: Valencia → Montblanc → Cardona (unos 400 km)",
         en: "Day 1: Valencia → Montblanc → Cardona (about 400 km)",
@@ -92,6 +99,9 @@ export const andorraFrancia: RouteContent = {
     },
     {
       photoSlot: "andorra-dia-2-seu-urgell",
+      image: "/images/routes/andorra-dia-2-seu-urgell.jpg",
+      imageCredit: "L. Miguel Bugallo Sánchez · CC BY-SA 3.0 · Wikimedia Commons",
+      imageCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=31524294",
       title: {
         es: "Día 2: Cardona → La Seu d'Urgell → Andorra (unos 110 km)",
         en: "Day 2: Cardona → La Seu d'Urgell → Andorra (about 110 km)",
@@ -113,6 +123,9 @@ export const andorraFrancia: RouteContent = {
     },
     {
       photoSlot: "andorra-dia-3-andorra",
+      image: "/images/routes/andorra-dia-3-roc-del-quer.jpg",
+      imageCredit: "Alberto-g-rovi · CC BY 3.0 · Wikimedia Commons",
+      imageCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=51996523",
       title: {
         es: "Día 3: Andorra, termas y nieve",
         en: "Day 3: Andorra, hot springs and snow",
@@ -134,6 +147,9 @@ export const andorraFrancia: RouteContent = {
     },
     {
       photoSlot: "andorra-dia-4-envalira-ax",
+      image: "/images/routes/andorra-dia-4-foix.jpg",
+      imageCredit: "Krzysztof Golik · CC BY-SA 4.0 · Wikimedia Commons",
+      imageCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=72563732",
       title: {
         es: "Día 4: Port d'Envalira → Ax-les-Thermes → Foix (unos 105 km)",
         en: "Day 4: Port d'Envalira → Ax-les-Thermes → Foix (about 105 km)",
@@ -155,6 +171,9 @@ export const andorraFrancia: RouteContent = {
     },
     {
       photoSlot: "andorra-dia-5-carcassonne",
+      image: "/images/routes/andorra-dia-5-carcassonne.jpg",
+      imageCredit: "Lesueur André · CC BY-SA 4.0 · Wikimedia Commons",
+      imageCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=82417440",
       title: {
         es: "Día 5: Foix → Mirepoix → Carcasona (unos 90 km)",
         en: "Day 5: Foix → Mirepoix → Carcassonne (about 90 km)",
@@ -176,6 +195,9 @@ export const andorraFrancia: RouteContent = {
     },
     {
       photoSlot: "andorra-dia-6-collioure",
+      image: "/images/routes/andorra-dia-6-collioure.jpg",
+      imageCredit: "Fildefer · CC BY-SA 3.0 · Wikimedia Commons",
+      imageCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=16643584",
       title: {
         es: "Día 6: Carcasona → Narbona → Collioure (unos 160 km)",
         en: "Day 6: Carcassonne → Narbonne → Collioure (about 160 km)",
@@ -197,6 +219,9 @@ export const andorraFrancia: RouteContent = {
     },
     {
       photoSlot: "andorra-dia-7-tarragona",
+      image: "/images/routes/andorra-dia-7-tarragona.jpg",
+      imageCredit: "Mike McBey · CC BY 2.0 · Wikimedia Commons",
+      imageCreditUrl: "https://commons.wikimedia.org/w/index.php?curid=97069373",
       title: {
         es: "Día 7: Collioure → Tarragona (unos 285 km)",
         en: "Day 7: Collioure → Tarragona (about 285 km)",
@@ -218,6 +243,7 @@ export const andorraFrancia: RouteContent = {
     },
     {
       photoSlot: "andorra-dia-8-regreso",
+      image: "/images/routes/dia-2-delta-ebro.jpg",
       title: {
         es: "Día 8: Tarragona → Valencia (unos 260 km)",
         en: "Day 8: Tarragona → Valencia (about 260 km)",

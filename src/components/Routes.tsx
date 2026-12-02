@@ -14,7 +14,7 @@ const ROUTES = [
   { id: "r8", gradient: "from-emerald-500/30 to-sky-500/20", slug: "costa-cantabrica", photo: "/images/routes/costa-cantabrica-hero.jpg" as string | undefined },
   { id: "r6", gradient: "from-sky-500/30 to-emerald-500/20", slug: "portugal-norte", photo: "/images/routes/portugal-norte-hero.jpg" as string | undefined },
   { id: "r7", gradient: "from-amber-400/30 to-sky-500/20", slug: "portugal-sur", photo: "/images/routes/portugal-sur-hero.jpg" as string | undefined },
-  { id: "r9", gradient: "from-sky-400/30 to-indigo-500/25", slug: "andorra-francia", photo: undefined as string | undefined },
+  { id: "r9", gradient: "from-sky-400/30 to-indigo-500/25", slug: "andorra-francia", photo: "/images/routes/andorra-hero.jpg" as string | undefined },
   { id: "r5", gradient: "from-fuchsia-500/30 to-amber-400/20", slug: "festivales-2027", photo: "/images/routes/festivales-2027-hero.jpg" as string | undefined },
 ] as const;
 
