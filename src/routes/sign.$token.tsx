@@ -1483,15 +1483,27 @@ function SignPage() {
           </p>
         )}
 
+        {/* In person the staff checked the originals: one button signs. The email
+            code stays available as an extra proof, behind a small link. */}
         {!codeSent ? (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={askCode}
-            className="mt-5 w-full rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60"
-          >
-            {busy ? <Loader2 className="mx-auto h-4 w-4 animate-spin" /> : t.sendCode}
-          </button>
+          <>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void sign(true)}
+              className="mt-5 w-full rounded-full bg-primary px-5 py-3 text-base font-semibold text-primary-foreground disabled:opacity-60"
+            >
+              {busy ? t.signing : t.sign}
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={askCode}
+              className="mt-4 w-full text-center text-sm text-muted-foreground underline"
+            >
+              {ip.withCode}
+            </button>
+          </>
         ) : (
           <div className="mt-5 rounded-xl border border-border p-4">
             <p className="text-sm">{t.codeSent(codeSent)}</p>
@@ -1514,16 +1526,16 @@ function SignPage() {
             >
               {busy ? t.signing : t.sign}
             </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void sign(true)}
+              className="mt-4 w-full text-center text-sm text-muted-foreground underline"
+            >
+              {ip.noEmail}
+            </button>
           </div>
         )}
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => void sign(true)}
-          className="mt-5 w-full text-center text-sm text-muted-foreground underline"
-        >
-          {ip.noEmail}
-        </button>
       </Shell>
     );
   }
