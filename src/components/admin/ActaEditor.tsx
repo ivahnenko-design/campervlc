@@ -859,9 +859,20 @@ export function ActaEditor({
                   key={t}
                   type="button"
                   onClick={() => setMarkType(t)}
-                  className={`min-h-10 rounded-full border px-3 text-sm ${markType === t ? "border-red-600 bg-red-600 text-white" : "border-border"}`}
+                  className={`min-h-10 rounded-full border px-3 text-sm ${markType === t ? "text-white" : "border-border"}`}
+                  style={
+                    markType === t
+                      ? { background: DAMAGE_TYPES[t].color, borderColor: DAMAGE_TYPES[t].color }
+                      : undefined
+                  }
                 >
-                  {DAMAGE_TYPES[t].symbol} {DAMAGE_TYPES[t].ru}
+                  <span
+                    className="font-bold"
+                    style={markType === t ? undefined : { color: DAMAGE_TYPES[t].color }}
+                  >
+                    {DAMAGE_TYPES[t].symbol}
+                  </span>{" "}
+                  {DAMAGE_TYPES[t].ru}
                 </button>
               ))}
             </div>
@@ -902,13 +913,29 @@ export function ActaEditor({
                       setSelected(m.id);
                     }}
                     className={`absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white/90 text-xs font-bold ${
-                      freshIds.has(m.id)
-                        ? "border-red-600 text-red-600"
-                        : "border-gray-400 text-gray-500"
-                    } ${selected === m.id ? "ring-4 ring-red-300" : ""}`}
-                    style={{ left: `${m.x * 100}%`, top: `${m.y * 100}%` }}
+                      freshIds.has(m.id) ? "" : "border-gray-400 text-gray-500"
+                    } ${selected === m.id ? "ring-4 ring-black/20" : ""}`}
+                    style={{
+                      left: `${m.x * 100}%`,
+                      top: `${m.y * 100}%`,
+                      ...(freshIds.has(m.id)
+                        ? {
+                            borderColor: DAMAGE_TYPES[m.type]?.color,
+                            color: DAMAGE_TYPES[m.type]?.color,
+                          }
+                        : {}),
+                    }}
                   >
                     {i + 1}
+                    {/* The type's symbol in the corner: X dent, / scratch, O crack, ● missing part. */}
+                    <span
+                      className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full text-[9px] leading-none text-white"
+                      style={{
+                        background: freshIds.has(m.id) ? DAMAGE_TYPES[m.type]?.color : "#9ca3af",
+                      }}
+                    >
+                      {DAMAGE_TYPES[m.type]?.symbol}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -952,7 +979,8 @@ export function ActaEditor({
               >
                 <div className="flex items-center gap-2">
                   <span
-                    className={`w-8 shrink-0 text-center font-bold ${freshIds.has(m.id) ? "text-red-600" : "text-gray-500"}`}
+                    className={`w-8 shrink-0 text-center font-bold ${freshIds.has(m.id) ? "" : "text-gray-500"}`}
+                    style={freshIds.has(m.id) ? { color: DAMAGE_TYPES[m.type]?.color } : undefined}
                   >
                     {i + 1}
                   </span>

@@ -36,12 +36,16 @@ export const CHECKLIST = CHECKLIST_PRINTED.filter((c) => !c.retired);
 export const CHECKLIST_KEYS = CHECKLIST.map((c) => c.key);
 
 /** Damage marks; `symbol` is the paper annex legend. */
+/** `color`: the mark of this type on the drawing (editor, previews, PDFs); damage already
+ * on the check-in report stays grey. */
 export const DAMAGE_TYPES = {
-  dent: { symbol: "X", es: "Golpe / abolladura", ru: "Вмятина / удар" },
-  scratch: { symbol: "/", es: "Arañazo", ru: "Царапина" },
-  crack: { symbol: "O", es: "Rotura / fisura", ru: "Трещина / поломка" },
-  missing: { symbol: "●", es: "Falta pieza", ru: "Нет детали" },
+  dent: { symbol: "X", es: "Golpe / abolladura", ru: "Вмятина / удар", color: "#D92D20" },
+  scratch: { symbol: "/", es: "Arañazo", ru: "Царапина", color: "#1D6FE0" },
+  crack: { symbol: "O", es: "Rotura / fisura", ru: "Трещина / поломка", color: "#7A3FD1" },
+  missing: { symbol: "●", es: "Falta pieza", ru: "Нет детали", color: "#0E8A5F" },
 };
+/** Colour of a damage type, "#RRGGBB" (red when unknown). */
+export const damageColor = (type) => DAMAGE_TYPES[type]?.color || "#D92D20";
 export const DAMAGE_TYPE_KEYS = Object.keys(DAMAGE_TYPES);
 
 /** Extras as the acta names them (cleaning fee and mileage plans are not equipment). */

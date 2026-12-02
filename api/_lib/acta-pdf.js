@@ -2,8 +2,9 @@
 // like annexes I-A / I-B of the paper contract. pdf-lib standard fonts only
 // cover WinAnsi: text goes through pdfText (Cyrillic transliterated).
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+const hexRgb = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 import { pdfText } from "./contract-pdf.js";
-import { CHECKLIST, DAMAGE_TYPES, EXTRA_LABELS, compareActas, fuelLabel, newDamageMarks, suggestedCharges } from "../../shared/acta.js";
+import { CHECKLIST, DAMAGE_TYPES, damageColor, EXTRA_LABELS, compareActas, fuelLabel, newDamageMarks, suggestedCharges } from "../../shared/acta.js";
 
 const A4 = [595.28, 841.89];
 const M = 40;
@@ -180,7 +181,7 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
     ...marks.map((m, i) => ({
       label: String(i + 1),
       m,
-      color: k === "checkout" && !fresh.has(m.id) ? GREY : RED,
+      color: k === "checkout" && !fresh.has(m.id) ? GREY : hexRgb(damageColor(m.type)),
       tag: k === "checkout" ? (fresh.has(m.id) ? "NUEVO" : "ya constaba en la entrega") : "",
     })),
   ];
@@ -201,6 +202,8 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
       page.drawCircle({ x: cx, y: cy, size: 6.5, color: rgb(1, 1, 1), borderColor: l.color, borderWidth: 1.2 });
       const tw = bold.widthOfTextAtSize(l.label, 6.5);
       page.drawText(l.label, { x: cx - tw / 2, y: cy - 2.3, size: 6.5, font: bold, color: l.color });
+      const sym = DAMAGE_TYPES[l.m.type]?.symbol === "●" ? "" : DAMAGE_TYPES[l.m.type]?.symbol || "";
+      if (sym) page.drawText(sym, { x: cx + 7, y: cy + 2, size: 7, font: bold, color: l.color });
     }
     // legend to the right of the drawing
     const lx = M + dw + 14;

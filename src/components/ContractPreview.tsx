@@ -172,7 +172,7 @@ export function ContractPreview({
                 .map((f, j) => {
                 if (f.mark) {
                   // A damage mark on the drawing of the handover report.
-                  const tone = f.old ? "#8c8c8c" : "#c71a1a";
+                  const tone = f.old ? "#8c8c8c" : f.color || "#D92D20";
                   return (
                     <span
                       key={j}

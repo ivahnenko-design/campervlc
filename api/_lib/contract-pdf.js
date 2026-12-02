@@ -4,10 +4,11 @@
 // text is transliterated for the PDF; the original Unicode data stays in the
 // JSON record.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+const hexRgb = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 import { contractPdfPathOf, vehicleView } from "./contracts.js";
 import { LAYOUT_V9, SIGNATURE_AREAS_V9, V9_PDF_PATH, piecesV9 } from "../../shared/contract-fill-v9.js";
 import { BLANKS_V8, DOC_LABEL, blankValues as sharedBlankValues, kmTotalText, rowRules } from "../../shared/contract-blanks.js";
-import { CHECKLIST_PRINTED, DAMAGE_TYPES, EXTRA_LABELS, kmPlanFromExtras, newDamageMarks, rentalNights } from "../../shared/acta.js";
+import { CHECKLIST_PRINTED, DAMAGE_TYPES, damageColor, EXTRA_LABELS, kmPlanFromExtras, newDamageMarks, rentalNights } from "../../shared/acta.js";
 
 const CYR = {
   а: "a", б: "b", в: "v", г: "g", ґ: "g", д: "d", е: "e", є: "ye", ё: "e", ж: "zh", з: "z", и: "i", і: "i", ї: "yi",
@@ -265,7 +266,6 @@ const ACTA_PAGES = {
   "/contracts/contrato-v8.pdf": { checkin: CHECKIN_V8, checkout: CHECKOUT_V8 },
 };
 
-const MARK_RED = rgb(0.78, 0.1, 0.1);
 
 /** "2026-11-27T14:05" -> "27/11/2026 14:05". */
 const wallText = (v) => {
@@ -326,7 +326,7 @@ export async function fillActaPage(pdf, font, contract, acta, { lesseePng, lesso
   const fresh = kind === "checkout" && checkin ? new Set(newDamageMarks(checkin.marks || [], acta.marks || []).map((m) => m.id)) : null;
   (acta.marks || []).forEach((m, i) => {
     // On the return, damage already on the check-in report is grey.
-    const MARK = fresh && !fresh.has(m.id) ? GREY : MARK_RED;
+    const MARK = fresh && !fresh.has(m.id) ? GREY : hexRgb(damageColor(m.type));
     const cx = d.x0 + m.x * (d.x1 - d.x0);
     const cy = H - (d.top + m.y * (d.bottom - d.top));
     const label = String(i + 1);
@@ -415,7 +415,7 @@ function drawPiecesV9(pdf, font, regular, pieces) {
       const w = font.widthOfTextAtSize("X", size);
       page.drawText("X", { x: p.cx - w / 2, y: H - p.cy - size * 0.36, size, font, color: ink });
     } else if (p.kind === "mark") {
-      const MARK = p.old ? GREY : MARK_RED;
+      const MARK = p.old ? GREY : hexRgb(damageColor(p.type));
       const cy = H - p.cy;
       page.drawCircle({ x: p.cx, y: cy, size: 5.5, color: rgb(1, 1, 1), borderColor: MARK, borderWidth: 1.1 });
       const tw = font.widthOfTextAtSize(p.text, 6.3);

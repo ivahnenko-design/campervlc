@@ -11,6 +11,7 @@ export interface BlankPiece {
   mark?: boolean;
   old?: boolean;
   symbol?: string;
+  color?: string;
 }
 export const DOC_LABEL: Record<string, string>;
 export const BLANKS_V8: unknown;

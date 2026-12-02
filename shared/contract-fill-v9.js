@@ -170,6 +170,7 @@ export function piecesV9(o) {
           cx: d.x0 + m.x * (d.x1 - d.x0),
           cy: d.top + m.y * (d.bottom - d.top),
           text: String(i + 1),
+          type: m.type,
           symbol: DAMAGE_TYPES[m.type]?.symbol === "●" ? "" : DAMAGE_TYPES[m.type]?.symbol || "",
           old: !!(oldIds && oldIds.has(m.id)),
         });
@@ -230,6 +231,6 @@ export function previewPiecesV9(o) {
   return piecesV9(o).map((p) => {
     if (p.kind === "text") return { page: p.page, x: p.x, top: p.top, bottom: p.bottom - 2.6, maxX: p.x1, cover: null, text: p.text };
     if (p.kind === "tick") return { page: p.page, x: p.cx - 4.25, top: p.cy - 4.5, bottom: p.cy + 3.6, maxX: p.cx + 4.25, cover: null, text: "X", center: true };
-    return { page: p.page, x: p.cx, top: p.cy, bottom: p.cy, maxX: p.cx, cover: null, text: p.text, mark: true, old: p.old, symbol: p.symbol };
+    return { page: p.page, x: p.cx, top: p.cy, bottom: p.cy, maxX: p.cx, cover: null, text: p.text, mark: true, old: p.old, symbol: p.symbol, color: DAMAGE_TYPES[p.type]?.color };
   });
 }

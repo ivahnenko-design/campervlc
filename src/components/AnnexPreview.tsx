@@ -135,8 +135,10 @@ export function AnnexPreview({
       {acta.marks.map((m, i) => (
         <span
           key={m.id}
-          className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-red-700 bg-white font-bold text-red-700"
+          className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white font-bold"
           style={{
+            borderColor: (DAMAGE_TYPES as Record<string, { color: string }>)[m.type]?.color,
+            color: (DAMAGE_TYPES as Record<string, { color: string }>)[m.type]?.color,
             left: left(d.x0 + m.x * (d.x1 - d.x0)),
             top: top(d.top + m.y * (d.bottom - d.top)),
             width: pt(12),
