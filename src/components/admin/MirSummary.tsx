@@ -128,7 +128,10 @@ export function MirSummary({
   const address = [d.street, d.postalCode].filter(Boolean).join(", ");
   const x = hasExtraDriver(d) && d.extraDriverDocType ? extraAsMain(d) : null;
   const xn = splitName(x?.fullName || "", "");
-  const docSupportNeeded = d.docType === "dni" || d.docType === "nie";
+  // "Número de soporte" belongs to the hotel guest report (parte de viajeros); the vehicle
+  // rental report has no such field (instructions v1.2.0, section 5; personaTitularConductorType).
+  // Shown when known, never counted as missing.
+  const docSupportKnown = !!d.docSupport;
 
   // "Camí del Ribàs, 23, 46026 Valencia" -> street, postal code, town.
   // The pickup place registered at the ministry (shared/vehicles.js sesPickup).
@@ -147,7 +150,7 @@ export function MirSummary({
     ["Sexo", SEX_ES[d.sex] || ""],
     ["Tipo de documento", DOC_ES[d.docType] || ""],
     ["Número de documento", d.docNumber || ""],
-    ...(docSupportNeeded
+    ...(docSupportKnown
       ? ([["Número de soporte", d.docSupport || ""]] as [string, string][])
       : []),
     ["Nacionalidad", d.nationality || ""],
