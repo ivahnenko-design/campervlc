@@ -1,3 +1,4 @@
+import { DateField, dateKindOf } from "./DateField";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Camera, Check, FileText, Loader2, RotateCw, X } from "lucide-react";
 import { CHECK_TEXT } from "@/components/sign-check-text";
@@ -623,14 +624,23 @@ export function HandoverWizard({
   const field = ([k, label, type, optional]: F) => {
     const rule = (data[k] || "").trim() ? rules.find((p) => p.field === k) : undefined;
     const bad = (tried && !optional && !(data[k] || "").trim()) || !!rule;
+    // A date opens its own picker with buttons, so it must not sit inside a <label>.
+    const Wrap = type === "date" ? "div" : "label";
     return (
-      <label key={k} className="block">
+      <Wrap key={k} className="block">
         <span
           className={`mb-1 block text-sm ${bad ? "text-destructive" : "text-muted-foreground"}`}
         >
           {label}
         </span>
-        {type === "sex" ? (
+        {type === "date" ? (
+          <DateField
+            value={data[k] || ""}
+            onChange={(v) => set(k, v)}
+            kind={dateKindOf(k)}
+            invalid={bad}
+          />
+        ) : type === "sex" ? (
           <select
             className={`${inputCls} ${bad ? "border-destructive" : ""}`}
             value={data[k] || ""}
@@ -669,7 +679,7 @@ export function HandoverWizard({
             {RULES[rule.code] || rule.code}
           </span>
         )}
-      </label>
+      </Wrap>
     );
   };
 
