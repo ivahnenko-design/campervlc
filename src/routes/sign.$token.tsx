@@ -1566,17 +1566,7 @@ function SignPage() {
           </dl>
         </section>
 
-        <section className="mt-5">
-          <h2 className="font-semibold">{t.signHere}</h2>
-          <div
-            className={`mt-2 rounded-lg ${tried && !signature ? "ring-2 ring-destructive" : ""}`}
-            data-missing={(tried && !signature) || undefined}
-          >
-            <SignaturePad onChange={setSignature} clearLabel={t.clear} />
-          </div>
-        </section>
-
-        <section className="mt-5 space-y-2 text-sm">
+        <section className="mt-5 space-y-3 text-sm">
           {Object.entries(t.consents).map(([k, label]) => (
             <label
               key={k}
@@ -1585,7 +1575,7 @@ function SignPage() {
             >
               <input
                 type="checkbox"
-                className="mt-1"
+                className="mt-0.5 h-5 w-5 shrink-0"
                 checked={!!consents[k]}
                 onChange={(e) => setConsents((c) => ({ ...c, [k]: e.target.checked }))}
               />
@@ -1594,6 +1584,16 @@ function SignPage() {
               </span>
             </label>
           ))}
+        </section>
+
+        <section className="mt-5">
+          <h2 className="font-semibold">{t.signHere}</h2>
+          <div
+            className={`mt-2 rounded-lg ${tried && !signature ? "ring-2 ring-destructive" : ""}`}
+            data-missing={(tried && !signature) || undefined}
+          >
+            <SignaturePad onChange={setSignature} clearLabel={t.clear} />
+          </div>
         </section>
 
         {error && (
