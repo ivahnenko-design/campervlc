@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Lang } from "@/data/routes-content";
 import { googleLook } from "@/lib/map-look";
 
@@ -30,30 +30,49 @@ export const ROUTE_COLOR: Record<string, string> = {
   "andorra-francia": "#38bdf8",
 };
 
-const TEXT: Record<Lang, { open: string; places: string; label: string }> = {
+const TEXT: Record<Lang, { all: string; open: string; places: string; label: string }> = {
   es: {
+    all: "Todas las rutas",
     open: "Abrir la ruta",
     places: "áreas y puntos de vaciado",
     label: "Mapa de todas las rutas",
   },
-  en: { open: "Open the route", places: "stopovers and waste points", label: "Map of all routes" },
+  en: {
+    all: "All routes",
+    open: "Open the route",
+    places: "stopovers and waste points",
+    label: "Map of all routes",
+  },
   de: {
+    all: "Alle Routen",
     open: "Route öffnen",
     places: "Stellplätze und Entsorgungspunkte",
     label: "Karte aller Routen",
   },
   it: {
+    all: "Tutti gli itinerari",
     open: "Apri l'itinerario",
     places: "aree di sosta e punti di scarico",
     label: "Mappa di tutti gli itinerari",
   },
   nl: {
+    all: "Alle routes",
     open: "Route openen",
     places: "camperplaatsen en loospunten",
     label: "Kaart van alle routes",
   },
-  ru: { open: "Открыть маршрут", places: "стоянок и точек слива", label: "Карта всех маршрутов" },
-  uk: { open: "Відкрити маршрут", places: "стоянок і точок зливу", label: "Карта всіх маршрутів" },
+  ru: {
+    all: "Все маршруты",
+    open: "Открыть маршрут",
+    places: "стоянок и точек слива",
+    label: "Карта всех маршрутов",
+  },
+  uk: {
+    all: "Усі маршрути",
+    open: "Відкрити маршрут",
+    places: "стоянок і точок зливу",
+    label: "Карта всіх маршрутів",
+  },
 };
 
 export function RoutesOverviewMap({
@@ -152,6 +171,13 @@ export function RoutesOverviewMap({
               map.on("mouseenter", `${id}-hit`, () => (map.getCanvas().style.cursor = "pointer"));
               map.on("mouseleave", `${id}-hit`, () => (map.getCanvas().style.cursor = ""));
             });
+            // A click on the map outside every line shows all routes again.
+            map.on("click", (e) => {
+              const hit = map.queryRenderedFeatures(e.point, {
+                layers: list.map((r) => `ov-${r.slug}-hit`),
+              });
+              if (!hit.length) pick.current(null);
+            });
             el.querySelector(".maplibregl-ctrl-attrib")?.classList.remove(
               "maplibregl-compact-show",
             );
@@ -197,6 +223,15 @@ export function RoutesOverviewMap({
     >
       {!ready && placeholder && <div className="absolute inset-0">{placeholder}</div>}
       <div ref={box} className={`h-[420px] w-full sm:h-[560px] ${ready ? "" : "opacity-0"}`} />
+      {chosen && ready && (
+        <button
+          type="button"
+          onClick={() => onActive(null)}
+          className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/90 px-3.5 py-2 text-sm font-medium text-foreground shadow-lg backdrop-blur transition hover:border-primary hover:text-primary"
+        >
+          <ArrowLeft className="h-4 w-4" /> {tx.all}
+        </button>
+      )}
       {chosen && ready && (
         <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/90 px-4 py-3 backdrop-blur sm:left-3 sm:right-auto sm:min-w-[340px]">
           <div>

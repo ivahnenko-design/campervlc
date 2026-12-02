@@ -121,3 +121,10 @@
   border-radius: 5px;
   background: rgb(var(--c));
 }
+
+/* Maps: the library's "Use ⌘ + scroll to zoom" overlay is hidden. The page still scrolls
+   over the map (one finger on phones, the wheel on desktop); zoom with the buttons,
+   a pinch or a double click. */
+.maplibregl-cooperative-gesture-screen {
+  display: none !important;
+}
