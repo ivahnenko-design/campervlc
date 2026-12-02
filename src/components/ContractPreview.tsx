@@ -20,7 +20,7 @@ const T: Record<
 > = {
   en: {
     title: "Read the contract",
-    hint: "Scroll through the whole contract (Spanish on the left, English on the right). The form to fill in appears below once you reach the end. Tap a page to enlarge it.",
+    hint: "Tap a page to enlarge it.",
     progress: (p) => `Read ${p}% - scroll to the end`,
     done: "You have read the contract to the end",
     openPdf: "Open as PDF",
@@ -28,7 +28,7 @@ const T: Record<
   },
   es: {
     title: "Lee el contrato",
-    hint: "Desplázate por todo el contrato (español a la izquierda, inglés a la derecha). El formulario aparecerá debajo cuando llegues al final. Toca una página para ampliarla.",
+    hint: "Toca una página para ampliarla.",
     progress: (p) => `Leído ${p}% - desplázate hasta el final`,
     done: "Has leído el contrato hasta el final",
     openPdf: "Abrir en PDF",
@@ -36,7 +36,7 @@ const T: Record<
   },
   ru: {
     title: "Прочитайте договор",
-    hint: "Пролистайте договор до конца (слева испанский текст, справа английский). Форма для заполнения появится ниже, когда вы дойдёте до конца. Нажмите на страницу, чтобы увеличить её.",
+    hint: "Нажмите на страницу, чтобы увеличить её.",
     progress: (p) => `Прочитано ${p}% — пролистайте до конца`,
     done: "Вы прочитали договор до конца",
     openPdf: "Открыть в PDF",
@@ -44,7 +44,7 @@ const T: Record<
   },
   uk: {
     title: "Прочитайте договір",
-    hint: "Прогорніть договір до кінця (ліворуч іспанський текст, праворуч англійський). Форма для заповнення з'явиться нижче, коли ви дійдете до кінця. Натисніть на сторінку, щоб збільшити її.",
+    hint: "Натисніть на сторінку, щоб збільшити її.",
     progress: (p) => `Прочитано ${p}% — прогорніть до кінця`,
     done: "Ви прочитали договір до кінця",
     openPdf: "Відкрити в PDF",
@@ -52,7 +52,7 @@ const T: Record<
   },
   de: {
     title: "Lies den Vertrag",
-    hint: "Scrolle durch den ganzen Vertrag (links Spanisch, rechts Englisch). Das Formular erscheint darunter, sobald du am Ende bist. Tippe auf eine Seite, um sie zu vergrößern.",
+    hint: "Tippe auf eine Seite, um sie zu vergrößern.",
     progress: (p) => `${p}% gelesen - scrolle bis zum Ende`,
     done: "Du hast den Vertrag bis zum Ende gelesen",
     openPdf: "Als PDF öffnen",
@@ -60,7 +60,7 @@ const T: Record<
   },
   it: {
     title: "Leggi il contratto",
-    hint: "Scorri tutto il contratto (spagnolo a sinistra, inglese a destra). Il modulo da compilare apparirà sotto quando arrivi alla fine. Tocca una pagina per ingrandirla.",
+    hint: "Tocca una pagina per ingrandirla.",
     progress: (p) => `Letto ${p}% - scorri fino alla fine`,
     done: "Hai letto il contratto fino alla fine",
     openPdf: "Apri in PDF",
@@ -68,7 +68,7 @@ const T: Record<
   },
   nl: {
     title: "Lees het contract",
-    hint: "Scrol door het hele contract (links Spaans, rechts Engels). Het formulier verschijnt eronder zodra je het einde bereikt. Tik op een pagina om hem te vergroten.",
+    hint: "Tik op een pagina om hem te vergroten.",
     progress: (p) => `${p}% gelezen - scrol tot het einde`,
     done: "Je hebt het contract tot het einde gelezen",
     openPdf: "Openen als PDF",

@@ -26,7 +26,7 @@ export interface InPersonText {
 export const IN_PERSON_TEXT: Record<Lang, InPersonText> = {
   en: {
     intro:
-      "Read the contract and send us your details with photos of your documents. At pickup we check them against your original documents and you sign the contract there.",
+      "Read the rental contract and fill in your details. You will also need a photo of your driving licence and of your passport or ID card.",
     sendData: "Send my details",
     sending: "Sending...",
     sentTitle: "Details sent",
@@ -52,7 +52,7 @@ export const IN_PERSON_TEXT: Record<Lang, InPersonText> = {
   },
   es: {
     intro:
-      "Lee el contrato y envíanos tus datos con fotos de tus documentos. En la recogida los comprobamos con tus documentos originales y firmas el contrato allí.",
+      "Lee el contrato de alquiler y rellena tus datos. También necesitarás una foto de tu permiso de conducir y de tu pasaporte o DNI.",
     sendData: "Enviar mis datos",
     sending: "Enviando...",
     sentTitle: "Datos enviados",
@@ -78,7 +78,7 @@ export const IN_PERSON_TEXT: Record<Lang, InPersonText> = {
   },
   ru: {
     intro:
-      "Прочитайте договор и отправьте нам свои данные с фото документов. При получении автодома мы сверим их с оригиналами, и вы подпишете договор на месте.",
+      "Прочтите и заполните свои данные в договоре аренды. Также потребуется фото ваших водительских прав и паспорт либо ID-карта.",
     sendData: "Отправить данные",
     sending: "Отправляем...",
     sentTitle: "Данные отправлены",
@@ -104,7 +104,7 @@ export const IN_PERSON_TEXT: Record<Lang, InPersonText> = {
   },
   uk: {
     intro:
-      "Прочитайте договір і надішліть нам свої дані з фото документів. Під час отримання автобудинку ми звіримо їх з оригіналами, і ви підпишете договір на місці.",
+      "Прочитайте договір оренди й заповніть свої дані. Також знадобиться фото вашого водійського посвідчення та паспорта або ID-картки.",
     sendData: "Надіслати дані",
     sending: "Надсилаємо...",
     sentTitle: "Дані надіслано",
@@ -130,7 +130,7 @@ export const IN_PERSON_TEXT: Record<Lang, InPersonText> = {
   },
   de: {
     intro:
-      "Lies den Vertrag und sende uns deine Daten mit Fotos deiner Dokumente. Bei der Abholung prüfen wir sie mit den Originalen und du unterschreibst den Vertrag vor Ort.",
+      "Lies den Mietvertrag und fülle deine Daten aus. Du brauchst außerdem ein Foto deines Führerscheins und deines Reisepasses oder Personalausweises.",
     sendData: "Meine Daten senden",
     sending: "Wird gesendet...",
     sentTitle: "Daten gesendet",
@@ -156,7 +156,7 @@ export const IN_PERSON_TEXT: Record<Lang, InPersonText> = {
   },
   it: {
     intro:
-      "Leggi il contratto e inviaci i tuoi dati con le foto dei documenti. Al ritiro li verifichiamo con gli originali e firmi il contratto sul posto.",
+      "Leggi il contratto di noleggio e compila i tuoi dati. Ti servirà anche una foto della patente e del passaporto o della carta d'identità.",
     sendData: "Invia i miei dati",
     sending: "Invio...",
     sentTitle: "Dati inviati",
@@ -181,7 +181,7 @@ export const IN_PERSON_TEXT: Record<Lang, InPersonText> = {
   },
   nl: {
     intro:
-      "Lees het contract en stuur ons je gegevens met foto's van je documenten. Bij het ophalen controleren we ze met de originelen en onderteken je het contract ter plekke.",
+      "Lees het huurcontract en vul je gegevens in. Je hebt ook een foto nodig van je rijbewijs en van je paspoort of identiteitskaart.",
     sendData: "Mijn gegevens sturen",
     sending: "Versturen...",
     sentTitle: "Gegevens verstuurd",
