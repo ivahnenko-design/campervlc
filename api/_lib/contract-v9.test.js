@@ -61,3 +61,13 @@ test("v9: territory defaults to Spain (7.1), card from Stripe or Yescapa", () =>
   assert.match(val(piecesV9({ contract: { ...contract, source: "yescapa" }, data, at }), "card"), /Yescapa/);
   assert.equal(cardText(null), "");
 });
+
+test("v9: countries the guest plans to visit become the authorised territory (7.2)", async () => {
+  const { validateSignData } = await import("./contracts.js");
+  const at = Date.parse("2026-12-27T09:00:00Z");
+  const val = (p, k) => p.find((x) => x.kind === "text" && x.top === LAYOUT_V9.slots[k].top && x.x === LAYOUT_V9.slots[k].x0)?.text;
+  const t = val(piecesV9({ contract, data: { ...data, countries: "FR,PT" }, at }), "territory");
+  assert.match(t, /^España \+ Portugal, Francia \(autorizado por el Arrendador/);
+  const SIGN = { fullName: "A B", docNumber: "X", docExpiry: "2030-01-01", nationality: "ES", street: "s", city: "c", postalCode: "1", country: "ES", phone: "+34600000000", licenseCountry: "ES", licenseIssued: "2010-01-01", licenseBSince: "2010-01-01", licenseExpiry: "2030-01-01", birthDate: "1980-01-01", docType: "passport" };
+  assert.equal(validateSignData({ ...SIGN, countries: "pt, xx ,FR" }).countries, "PT,FR");
+});

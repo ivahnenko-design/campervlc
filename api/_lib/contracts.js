@@ -7,6 +7,7 @@ import { blobStore, list, removeByPrefix } from "./blob.js";
 import { DEFAULT_VEHICLE_ID, getVehicle, isActiveVehicleId, vehicleOf } from "../../shared/vehicles.js";
 import { EXTRA_LABELS } from "../../shared/acta.js";
 import { EXTRA_FIELDS, EXTRA_KEYS, hasExtraDriver, missingExtra } from "../../shared/extra-driver.js";
+import { parseCountries } from "../../shared/countries-abroad.js";
 
 export const CONTRACT_PREFIX = process.env.CONTRACTS_BLOB_PREFIX || "campervlc-contracts/";
 // The terms text is TERMS_VERSION in create-checkout.js (2026-11-v8); v9 keeps that text word for word
@@ -352,7 +353,7 @@ const REQUIRED = [
 // asks for every rental (Real Decreto 933/2021, annex II).
 // licenseNumber: optional for the guest; the ministry report still needs it and the
 // staff add it from the licence photo (shared/ses-xml.js flags it when missing).
-const OPTIONAL = [["surname", 80], ["docSupport", 20], ["licenseNumber", 40]];
+const OPTIONAL = [["surname", 80], ["docSupport", 20], ["licenseNumber", 40], ["countries", 200]];
 export const SEXES = ["M", "F", "X"];
 
 /** @returns the cleaned data the contract is signed with */
@@ -363,6 +364,8 @@ export function validateSignData(input = {}) {
     if (!data[key]) throw new ContractError("field_required", `Missing ${key}`);
   }
   for (const [key, max] of OPTIONAL) data[key] = clean(input[key], max);
+  // Countries besides Spain (clause 7.2): known codes only.
+  data.countries = parseCountries(data.countries).join(",");
   data.sex = SEXES.includes(input.sex) ? input.sex : "";
   // Additional driver: nothing, or all of it (same data as the main driver).
   for (const [key, , type, max] of EXTRA_FIELDS) {

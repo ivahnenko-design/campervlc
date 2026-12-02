@@ -6,6 +6,7 @@
 import layout from "./contract-layout-v9.js";
 import { blankValues, DOC_LABEL } from "./contract-blanks.js";
 import { CHECKLIST, DAMAGE_TYPES } from "./acta.js";
+import { territoryText } from "./countries-abroad.js";
 
 export const LAYOUT_V9 = layout;
 export const V9_PDF_PATH = "/contracts/contrato-v9.pdf";
@@ -112,7 +113,7 @@ export function piecesV9(o) {
   const fIn = Number.isInteger(checkout?.fuel) ? FUEL[checkout.fuel] : "";
   if (fOut || fIn) text("fuelLevels", `${fOut || "-"} / ${fIn || "-"}`);
   // Clause 7.1: unless agreed otherwise in writing, Spain only (7.2 lists the countries that need it).
-  text("territory", o.territory || "España · Spain (apdo. 7.1 · sec. 7.1)");
+  text("territory", o.territory || territoryText(data.countries));
   text("payment", PAYMENT[contract.source] || "");
   text("card", o.card || (contract.source === "yescapa" ? "Pago a través de Yescapa · Paid via Yescapa" : ""));
   if (checkin) {

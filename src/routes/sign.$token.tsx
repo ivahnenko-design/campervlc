@@ -27,6 +27,64 @@ const EXTRA_HINT: Record<string, string> = {
   nl: "Alleen als iemand anders ook rijdt. Vul de naam in, dan vragen we dezelfde gegevens als die van jou; neem de originele documenten mee bij het ophalen.",
 };
 import { DocScanner, type ScanTexts } from "@/components/DocScanner";
+import { CountryPicker } from "@/components/CountryPicker";
+import { countryName, parseCountries } from "../../shared/countries-abroad";
+
+// Trip abroad (contract clause 7.2): which countries besides Spain the guest plans to visit.
+const TRIP_TEXT: Record<
+  string,
+  { title: string; hint: string; pt: string; label: string; none: string }
+> = {
+  es: {
+    title: "¿Vas a salir de España?",
+    hint: "Marca los países que piensas visitar. Sin marcar, el contrato solo autoriza España (cláusula 7.1); los países marcados los autoriza el Arrendador al firmar (7.2).",
+    pt: "Portugal tiene peajes electrónicos: tendrás que acreditar que los has pagado; si no, pagarás los peajes pendientes más 50 € de gestión (cláusula 7.2).",
+    label: "Países además de España",
+    none: "Solo España",
+  },
+  en: {
+    title: "Leaving Spain?",
+    hint: "Tick the countries you plan to visit. With none ticked, the contract allows Spain only (clause 7.1); ticked countries are authorised by the Lessor on signing (7.2).",
+    pt: "Portugal has electronic tolls: you will need to show they were paid; otherwise you pay the outstanding tolls plus a 50 € handling fee (clause 7.2).",
+    label: "Countries besides Spain",
+    none: "Spain only",
+  },
+  ru: {
+    title: "Поедете за пределы Испании?",
+    hint: "Отметьте страны, которые планируете посетить. Без отметок договор разрешает только Испанию (п. 7.1); отмеченные страны арендодатель разрешает при подписании (п. 7.2).",
+    pt: "В Португалии электронные платные дороги: нужно будет подтвердить, что они оплачены; иначе вы оплатите неоплаченные дороги и 50 € за оформление (п. 7.2).",
+    label: "Страны кроме Испании",
+    none: "Только Испания",
+  },
+  uk: {
+    title: "Поїдете за межі Іспанії?",
+    hint: "Позначте країни, які плануєте відвідати. Без позначок договір дозволяє лише Іспанію (п. 7.1); позначені країни орендодавець дозволяє під час підписання (п. 7.2).",
+    pt: "У Португалії електронні платні дороги: треба буде підтвердити, що їх оплачено; інакше ви сплатите неоплачені дороги і 50 € за оформлення (п. 7.2).",
+    label: "Країни крім Іспанії",
+    none: "Лише Іспанія",
+  },
+  de: {
+    title: "Fährst du ins Ausland?",
+    hint: "Kreuze die Länder an, die du besuchen willst. Ohne Kreuz erlaubt der Vertrag nur Spanien (Klausel 7.1); angekreuzte Länder genehmigt der Vermieter bei der Unterschrift (7.2).",
+    pt: "Portugal hat elektronische Mautstraßen: du musst die Zahlung nachweisen; sonst zahlst du die offene Maut plus 50 € Bearbeitungsgebühr (Klausel 7.2).",
+    label: "Länder außer Spanien",
+    none: "Nur Spanien",
+  },
+  it: {
+    title: "Uscirai dalla Spagna?",
+    hint: "Segna i paesi che pensi di visitare. Senza segni il contratto autorizza solo la Spagna (clausola 7.1); i paesi segnati li autorizza il Locatore alla firma (7.2).",
+    pt: "In Portogallo i pedaggi sono elettronici: dovrai dimostrare di averli pagati; altrimenti paghi i pedaggi dovuti più 50 € di gestione (clausola 7.2).",
+    label: "Paesi oltre la Spagna",
+    none: "Solo Spagna",
+  },
+  nl: {
+    title: "Ga je buiten Spanje?",
+    hint: "Vink de landen aan die je wilt bezoeken. Zonder vinkje staat het contract alleen Spanje toe (clausule 7.1); aangevinkte landen keurt de verhuurder goed bij ondertekening (7.2).",
+    pt: "Portugal heeft elektronische tol: je moet aantonen dat die betaald is; anders betaal je de openstaande tol plus 50 € administratiekosten (clausule 7.2).",
+    label: "Landen naast Spanje",
+    none: "Alleen Spanje",
+  },
+};
 import { AnnexPreview, type AnnexActa } from "@/components/AnnexPreview";
 import { IN_PERSON_TEXT } from "@/components/in-person-text";
 
@@ -1234,7 +1292,15 @@ function SignPage() {
     setBusy(true);
     try {
       const data: Record<string, string> = {};
-      for (const k of [...MAIN_FIELDS, "docType", ...EXTRA_KEYS, "surname", "sex", "docSupport"]) {
+      for (const k of [
+        ...MAIN_FIELDS,
+        "docType",
+        ...EXTRA_KEYS,
+        "surname",
+        "sex",
+        "docSupport",
+        "countries",
+      ]) {
         data[k] = (form[k] || "").trim();
       }
       await post({ action: "submit", data });
@@ -1425,7 +1491,11 @@ function SignPage() {
                     checkin: (contract.acta as unknown as Record<string, unknown>) || null,
                     draft: true,
                   })
-                : blankPieces(contract as unknown as Record<string, unknown>, contract.data || {}, opts);
+                : blankPieces(
+                    contract as unknown as Record<string, unknown>,
+                    contract.data || {},
+                    opts,
+                  );
             })()}
             pageSlots={
               contract.acta && contract.version !== "2026-12-v9"
@@ -1459,6 +1529,12 @@ function SignPage() {
                 <dd className="break-words">{contract.data?.[k]}</dd>
               </Fragment>
             ))}
+            <dt className="text-muted-foreground">{(TRIP_TEXT[lang] || TRIP_TEXT.en).label}</dt>
+            <dd>
+              {parseCountries(contract.data?.countries)
+                .map((c) => countryName(c, lang))
+                .join(", ") || (TRIP_TEXT[lang] || TRIP_TEXT.en).none}
+            </dd>
             {contract.data?.extraDriverName && (
               <>
                 <dt className="text-muted-foreground">{t.extraDriver}</dt>
@@ -1769,6 +1845,21 @@ function SignPage() {
                   </label>
                 );
               })}
+            </div>
+
+            <h3 className="mt-5 text-sm font-semibold">
+              {(TRIP_TEXT[lang] || TRIP_TEXT.en).title}
+            </h3>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {(TRIP_TEXT[lang] || TRIP_TEXT.en).hint}
+            </p>
+            <div className="mt-3">
+              <CountryPicker
+                value={form.countries || ""}
+                onChange={(v) => set("countries", v)}
+                lang={lang}
+                portugalNote={(TRIP_TEXT[lang] || TRIP_TEXT.en).pt}
+              />
             </div>
 
             <h3 className="mt-5 text-sm font-semibold">{t.extraDriver}</h3>

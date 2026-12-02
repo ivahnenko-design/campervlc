@@ -1,4 +1,5 @@
 import { DateField, dateKindOf } from "./DateField";
+import { CountryPicker } from "@/components/CountryPicker";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Camera, Check, FileText, Loader2, RotateCw, X } from "lucide-react";
 import { CHECK_TEXT } from "@/components/sign-check-text";
@@ -127,6 +128,7 @@ const ALL_KEYS = [
   ...EXTRA_DRIVER.map((f) => f[0]),
   "docType",
   "surname",
+  "countries",
 ];
 const ALL_CHECKS = {
   name: true,
@@ -812,6 +814,21 @@ export function HandoverWizard({
                 <div className="mt-3 space-y-3">{fields.map(field)}</div>
               </section>
             ))}
+            <section className={card}>
+              <h2 className="font-semibold">Страны кроме Испании (п. 7.2)</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Отмеченные попадут в договор как разрешённые вами. Ничего не отмечено — только
+                Испания (п. 7.1).
+              </p>
+              <div className="mt-3">
+                <CountryPicker
+                  value={data.countries || ""}
+                  onChange={(v) => set("countries", v)}
+                  lang="ru"
+                  portugalNote="Португалия: клиент должен подтвердить оплату платных дорог, иначе по п. 7.2 он оплачивает неоплаченные дороги и 50 € за оформление."
+                />
+              </div>
+            </section>
             <section className={card}>
               <label className="flex items-center justify-between gap-3">
                 <span className="font-semibold">Есть второй водитель</span>
