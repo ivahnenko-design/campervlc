@@ -107,7 +107,10 @@
      "nl": "Gratis, met water en loospunt. Goede nacht vóór de bergen.",
      "ru": "Бесплатно, вода и слив. Удобная ночёвка перед горами.",
      "uk": "Безкоштовно, вода і злив. Зручна ночівля перед горами."
-    }
+    },
+    "fee": 0,
+    "dump": 1,
+    "water": 1
    },
    {
     "name": "Muntanya de Sal, Cardona",

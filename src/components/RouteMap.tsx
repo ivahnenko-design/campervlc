@@ -10,7 +10,10 @@ import type { Lang } from "@/data/routes-content";
  * into view, so the article itself stays light.
  */
 
-type Kind = "area" | "camping" | "dump" | "water";
+// "free" and "day" are split out on the map: a stopover marked free of charge, and an ordinary
+// car park where motorhomes are allowed. In the data a free stopover is an "area" with f = 0.
+type Kind = "free" | "area" | "day" | "camping" | "dump" | "water";
+const kindOf = (p: { k: Kind; f?: 0 | 1 }): Kind => (p.k === "area" && p.f === 0 ? "free" : p.k);
 interface Poi {
   k: Kind;
   n: string;
@@ -20,6 +23,7 @@ interface Poi {
   w?: 1;
   c?: number;
   ch?: string;
+  ms?: string;
   h?: string;
   u?: string;
   e?: 1;
@@ -52,9 +56,11 @@ const LOADERS = import.meta.glob<{ default: RouteMapData }>("../data/route-maps/
 const loaderFor = (slug: string) => LOADERS[`../data/route-maps/${slug}.json`];
 export const hasRouteMap = (slug: string) => !!loaderFor(slug);
 
-const KINDS: Kind[] = ["area", "camping", "dump", "water"];
+const KINDS: Kind[] = ["free", "area", "day", "camping", "dump", "water"];
 const COLOR: Record<Kind, string> = {
-  area: "#34d399",
+  free: "#34d399",
+  area: "#facc15",
+  day: "#93c5fd",
   camping: "#a78bfa",
   dump: "#fb7185",
   water: "#38bdf8",
@@ -78,6 +84,8 @@ const TEXT: Record<
     hint: string;
     source: string;
     show: string;
+    dayHint: string;
+    maxStay: string;
     picksTitle: string;
     sight: string;
     areaTitle: string;
@@ -92,6 +100,9 @@ const TEXT: Record<
   }
 > = {
   es: {
+    dayHint:
+      "Aparcamiento donde se admiten autocaravanas. Para pasar la noche, mira la señalización.",
+    maxStay: "Estancia máxima",
     picksTitle: "Recomendado en la ruta",
     sight: "Qué ver",
     areaTitle: "Mapa de áreas de autocaravanas, agua y vaciado",
@@ -108,7 +119,9 @@ const TEXT: Record<
     lead: "Toca un punto para ver qué hay y abrir la navegación. Los filtros muestran u ocultan cada tipo de lugar.",
     stops: "Paradas",
     kinds: {
-      area: "Áreas de autocaravanas",
+      free: "Áreas gratuitas",
+      area: "Áreas de pago o sin precio indicado",
+      day: "Aparcamientos para autocaravanas (de día)",
       camping: "Campings",
       dump: "Vaciado de aguas",
       water: "Agua potable",
@@ -125,6 +138,8 @@ const TEXT: Record<
       "Áreas y puntos de servicio: OpenStreetMap. Comprueba horarios y precios antes de llegar.",
   },
   en: {
+    dayHint: "Car park where motorhomes are allowed. For overnight stays, check the signs.",
+    maxStay: "Maximum stay",
     picksTitle: "Recommended on the route",
     sight: "Sight",
     areaTitle: "Map of motorhome stopovers, water and waste points",
@@ -141,7 +156,9 @@ const TEXT: Record<
     lead: "Tap a point to see what is there and open directions. The filters show or hide each kind of place.",
     stops: "Stops",
     kinds: {
-      area: "Motorhome stopovers",
+      free: "Free stopovers",
+      area: "Paid stopovers or price not stated",
+      day: "Car parks for motorhomes (daytime)",
       camping: "Campsites",
       dump: "Waste disposal",
       water: "Drinking water",
@@ -158,6 +175,8 @@ const TEXT: Record<
       "Stopovers and service points: OpenStreetMap. Check opening times and prices before you arrive.",
   },
   de: {
+    dayHint: "Parkplatz, auf dem Wohnmobile erlaubt sind. Für die Nacht die Beschilderung prüfen.",
+    maxStay: "Höchstparkdauer",
     picksTitle: "Empfohlen auf der Route",
     sight: "Sehenswert",
     areaTitle: "Karte der Stellplätze, Wasser- und Entsorgungspunkte",
@@ -174,7 +193,9 @@ const TEXT: Record<
     lead: "Tippe auf einen Punkt, um Details zu sehen und die Navigation zu öffnen. Mit den Filtern blendest du jede Art von Ort ein oder aus.",
     stops: "Etappen",
     kinds: {
-      area: "Wohnmobilstellplätze",
+      free: "Kostenlose Stellplätze",
+      area: "Kostenpflichtige Stellplätze oder ohne Preisangabe",
+      day: "Parkplätze für Wohnmobile (tagsüber)",
       camping: "Campingplätze",
       dump: "Entsorgung",
       water: "Trinkwasser",
@@ -191,6 +212,8 @@ const TEXT: Record<
       "Stellplätze und Servicepunkte: OpenStreetMap. Öffnungszeiten und Preise vor der Ankunft prüfen.",
   },
   it: {
+    dayHint: "Parcheggio dove i camper sono ammessi. Per la notte controlla la segnaletica.",
+    maxStay: "Sosta massima",
     picksTitle: "Consigliato lungo l'itinerario",
     sight: "Da vedere",
     areaTitle: "Mappa di aree di sosta, acqua e scarico",
@@ -207,7 +230,9 @@ const TEXT: Record<
     lead: "Tocca un punto per vedere cosa c'è e aprire la navigazione. I filtri mostrano o nascondono ogni tipo di luogo.",
     stops: "Tappe",
     kinds: {
-      area: "Aree di sosta camper",
+      free: "Aree gratuite",
+      area: "Aree a pagamento o senza prezzo indicato",
+      day: "Parcheggi per camper (di giorno)",
       camping: "Campeggi",
       dump: "Scarico acque",
       water: "Acqua potabile",
@@ -224,6 +249,8 @@ const TEXT: Record<
       "Aree di sosta e punti di servizio: OpenStreetMap. Controlla orari e prezzi prima di arrivare.",
   },
   nl: {
+    dayHint: "Parkeerplaats waar campers zijn toegestaan. Controleer voor overnachten de borden.",
+    maxStay: "Maximale parkeerduur",
     picksTitle: "Aanbevolen op de route",
     sight: "Bezienswaardigheid",
     areaTitle: "Kaart met camperplaatsen, water en loospunten",
@@ -239,7 +266,14 @@ const TEXT: Record<
     title: "Routekaart: camperplaatsen, water en lozen",
     lead: "Tik op een punt om te zien wat er is en de navigatie te openen. Met de filters toon of verberg je elk type plek.",
     stops: "Stops",
-    kinds: { area: "Camperplaatsen", camping: "Campings", dump: "Loospunten", water: "Drinkwater" },
+    kinds: {
+      free: "Gratis camperplaatsen",
+      area: "Betaalde camperplaatsen of prijs onbekend",
+      day: "Parkeerplaatsen voor campers (overdag)",
+      camping: "Campings",
+      dump: "Loospunten",
+      water: "Drinkwater",
+    },
     free: "Gratis",
     paid: "Betaald",
     dump: "lozen",
@@ -252,6 +286,8 @@ const TEXT: Record<
       "Camperplaatsen en servicepunten: OpenStreetMap. Controleer openingstijden en prijzen voordat je aankomt.",
   },
   ru: {
+    dayHint: "Парковка, где разрешены автодомы. Можно ли ночевать, смотрите по знакам на месте.",
+    maxStay: "Максимальное время",
     picksTitle: "Рекомендуем на маршруте",
     sight: "Что посмотреть",
     areaTitle: "Карта стоянок, воды и слива",
@@ -268,7 +304,9 @@ const TEXT: Record<
     lead: "Нажмите на точку, чтобы увидеть, что там есть, и открыть навигацию. Фильтры показывают и скрывают каждый тип мест.",
     stops: "Остановки",
     kinds: {
-      area: "Стоянки для автодомов",
+      free: "Бесплатные стоянки",
+      area: "Платные стоянки и без указания цены",
+      day: "Парковки для автодомов (днём)",
       camping: "Кемпинги",
       dump: "Слив воды",
       water: "Питьевая вода",
@@ -284,6 +322,8 @@ const TEXT: Record<
     source: "Стоянки и сервисные точки: OpenStreetMap. Проверяйте часы работы и цены до приезда.",
   },
   uk: {
+    dayHint: "Парковка, де дозволені автодоми. Чи можна ночувати, дивіться за знаками на місці.",
+    maxStay: "Максимальний час",
     picksTitle: "Радимо на маршруті",
     sight: "Що подивитися",
     areaTitle: "Карта стоянок, води та зливу",
@@ -300,7 +340,9 @@ const TEXT: Record<
     lead: "Натисніть на точку, щоб побачити, що там є, і відкрити навігацію. Фільтри показують і ховають кожен тип місць.",
     stops: "Зупинки",
     kinds: {
-      area: "Стоянки для автодомів",
+      free: "Безкоштовні стоянки",
+      area: "Платні стоянки та без зазначення ціни",
+      day: "Парковки для автодомів (удень)",
       camping: "Кемпінги",
       dump: "Злив води",
       water: "Питна вода",
@@ -334,7 +376,7 @@ function badge(kind: Kind | "stop" | "sight", color: string): ImageData {
   g.fillStyle = g.strokeStyle = "#0D1B2A";
   g.lineWidth = 5;
   g.lineCap = g.lineJoin = "round";
-  if (kind === "area") {
+  if (kind === "area" || kind === "free" || kind === "day") {
     g.font = "bold 36px Arial, sans-serif";
     g.textAlign = "center";
     g.textBaseline = "middle";
@@ -381,6 +423,8 @@ function badge(kind: Kind | "stop" | "sight", color: string): ImageData {
 }
 
 const SIGHT = "#f8fafc";
+const pickKind = (x: Pick): Kind | "sight" =>
+  x.k === "sight" ? "sight" : kindOf({ k: x.k, f: x.f });
 interface Picked {
   kind: Kind | "stop" | "sight";
   note?: string;
@@ -408,12 +452,13 @@ export function RouteMap({
   const [data, setData] = useState<RouteMapData | null>(null);
   const [ready, setReady] = useState(false);
   const [off, setOff] = useState<Record<string, boolean>>({ camping: true, water: true });
+  const hiddenAtStart = (k: Kind) => k === "camping" || k === "water";
   const [picked, setPicked] = useState<Picked | null>(null);
   const flyTo = useRef<(at: [number, number]) => void>(() => {});
 
   const counts = useMemo(() => {
-    const c: Record<Kind, number> = { area: 0, camping: 0, dump: 0, water: 0 };
-    data?.pois.forEach((p) => c[p.k]++);
+    const c: Record<Kind, number> = { free: 0, area: 0, day: 0, camping: 0, dump: 0, water: 0 };
+    data?.pois.forEach((p) => c[kindOf(p)]++);
     return c;
   }, [data]);
 
@@ -491,7 +536,7 @@ export function RouteMap({
                 data: {
                   type: "FeatureCollection",
                   features: d.pois
-                    .filter((p) => p.k === k)
+                    .filter((p) => kindOf(p) === k)
                     .map((p) => ({
                       type: "Feature" as const,
                       properties: { ...p, p: undefined },
@@ -504,7 +549,7 @@ export function RouteMap({
                 type: "symbol",
                 source: `rm-${k}`,
                 layout: {
-                  visibility: k === "camping" || k === "water" ? "none" : "visible",
+                  visibility: hiddenAtStart(k) ? "none" : "visible",
                   "icon-image": `rm-i-${k}`,
                   "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.5, 9, 0.8, 13, 1.05],
                   // Icons that would pile up are thinned out until the visitor zooms in.
@@ -593,7 +638,7 @@ export function RouteMap({
                   type: "FeatureCollection",
                   features: d.picks.map((x, i) => ({
                     type: "Feature" as const,
-                    properties: { i, n: x.n, icon: `rm-i-${x.k}` },
+                    properties: { i, n: x.n, icon: `rm-i-${pickKind(x)}` },
                     geometry: { type: "Point" as const, coordinates: x.p },
                   })),
                 },
@@ -649,7 +694,7 @@ export function RouteMap({
               if (hit.layer.id === "rm-picks") {
                 const x = d.picks![Number(pr.i)];
                 setPicked({
-                  kind: x.k,
+                  kind: pickKind(x),
                   at: x.p,
                   name: x.n,
                   poi: x,
@@ -755,7 +800,7 @@ export function RouteMap({
         className={`grid gap-4 ${data?.picks?.length ? "lg:grid-cols-[minmax(0,1fr)_320px]" : "lg:grid-cols-[minmax(0,1fr)_250px]"}`}
       >
         <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-surface">
-          <div ref={box} className="h-[460px] sm:h-[600px] w-full" />
+          <div ref={box} className="h-[460px] w-full sm:h-[600px] lg:h-full lg:min-h-[600px]" />
           {!ready && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">
               <Navigation className="h-4 w-4 animate-pulse text-primary" />
@@ -806,6 +851,12 @@ export function RouteMap({
                   ))}
                 </div>
               )}
+              {picked?.kind === "day" && (
+                <p className="mt-2 text-xs leading-snug text-muted-foreground">
+                  {tx.dayHint}
+                  {p?.ms ? ` ${tx.maxStay}: ${p.ms}.` : ""}
+                </p>
+              )}
               {p?.h && (
                 <p className="mt-2 text-xs text-muted-foreground">
                   {tx.hours}: {p.h}
@@ -852,7 +903,8 @@ export function RouteMap({
               </p>
               <ul className="max-h-[340px] overflow-y-auto lg:max-h-[330px]">
                 {data.picks.map((x) => {
-                  const c = x.k === "sight" ? SIGHT : COLOR[x.k];
+                  const pk = pickKind(x);
+                  const c = pk === "sight" ? SIGHT : COLOR[pk];
                   const on = picked?.name === x.n;
                   return (
                     <li key={x.n}>
@@ -860,7 +912,7 @@ export function RouteMap({
                         type="button"
                         onClick={() => {
                           setPicked({
-                            kind: x.k,
+                            kind: pickKind(x),
                             at: x.p,
                             name: x.n,
                             poi: x,
@@ -879,8 +931,7 @@ export function RouteMap({
                             {x.n}
                           </span>
                           <span className="mt-0.5 block text-xs text-muted-foreground">
-                            {x.k === "sight" ? tx.sight : tx.kinds[x.k]}
-                            {x.f === 0 ? ` · ${tx.free}` : x.f === 1 ? ` · ${tx.paid}` : ""}
+                            {pk === "sight" ? tx.sight : tx.kinds[pk]}
                           </span>
                           <span className="mt-1 block text-xs leading-snug text-muted-foreground/80">
                             {x.note[lang] ?? x.note.es}

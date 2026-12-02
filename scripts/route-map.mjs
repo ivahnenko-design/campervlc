@@ -67,7 +67,8 @@ async function overpass(q) {
 // Motorhome areas, campsites, dump stations and water points of Iberia and the south
 // of France, downloaded once per tag and kept in node_modules/.cache/route-map.
 const BBOX = "35.8,-9.7,44.2,3.6";
-const TAGS = ["tourism=caravan_site", "tourism=camp_site", "amenity=sanitary_dump_station", "amenity=water_point"];
+// The last one: ordinary car parks where OpenStreetMap says motorhomes are allowed (day parking).
+const TAGS = ["tourism=caravan_site", "tourism=camp_site", "amenity=sanitary_dump_station", "amenity=water_point", 'amenity=parking][motorhome~"^(yes|designated)$"'];
 let PLACES;
 async function places() {
   if (PLACES) return PLACES;
@@ -75,7 +76,7 @@ async function places() {
   mkdirSync(dir, { recursive: true });
   PLACES = [];
   for (const tag of TAGS) {
-    const file = join(dir, `${tag.replace("=", "-")}.json`);
+    const file = join(dir, `${tag.replace(/[^a-z_=]/g, "").replace(/=/g, "-")}.json`);
     if (!existsSync(file)) {
       const res = await overpass(`[out:json][timeout:170][bbox:${BBOX}];nwr[${tag}];out center tags;`);
       writeFileSync(file, JSON.stringify(res.elements));
@@ -141,6 +142,7 @@ async function build(slug) {
     let kind;
     if (t.tourism === "caravan_site") kind = "area";
     else if (t.tourism === "camp_site") { if (t.caravans === "no" || t.motorhome === "no" || t.tents === "only") continue; kind = "camping"; }
+    else if (t.amenity === "parking") kind = "day";
     else if (t.amenity === "sanitary_dump_station") kind = "dump";
     else kind = "water";
     if (kind === "camping" && !t.name) continue;
@@ -152,6 +154,7 @@ async function build(slug) {
     const site = /^https?:\/\/[^\s"<>]+$/.test(rawSite) && rawSite.length < 120 ? rawSite : "";
     const fee = t.fee === "no" ? 0 : t.fee === "yes" ? 1 : undefined;
     pois.push({ k: kind, n: t.name || "", p, ...(fee !== undefined && { f: fee }), ...(kind !== "dump" && kind !== "water" && dump && { d: 1 }), ...(kind !== "water" && water && { w: 1 }), ...(t.capacity && /^\d+$/.test(t.capacity) && { c: +t.capacity }),
+      ...(kind === "day" && t.maxstay && t.maxstay.length < 30 && { ms: t.maxstay }),
       ...(t.charge && t.charge.length < 40 && { ch: t.charge }),
       ...(t.opening_hours && t.opening_hours.length < 60 && { h: t.opening_hours }),
       ...(site && { u: site }),
@@ -161,7 +164,7 @@ async function build(slug) {
     });
   }
   // Areas first so that they win the de-duplication above on the next run order.
-  pois.sort((x, y) => "area camping dump water".indexOf(x.k) - "area camping dump water".indexOf(y.k) || x.p[0] - y.p[0]);
+  pois.sort((x, y) => "area camping dump water day".indexOf(x.k) - "area camping dump water day".indexOf(y.k) || x.p[0] - y.p[0]);
   // Hand-picked places of the article (scripts/route-map-sources.json "picks"): a point given
   // directly, matched by name among the places above, or geocoded from "q".
   const picks = [];
@@ -175,7 +178,8 @@ async function build(slug) {
     }
     if (!at) throw new Error(`pick not found: ${k.name}`);
     const poi = pois.find((x) => km(x.p, at) < 0.15 && x.k !== "water");
-    picks.push({ n: k.name, p: at, k: k.kind, note: k.note, ...(poi && { f: poi.f, d: poi.d, w: poi.w, e: poi.e, c: poi.c, u: poi.u }) });
+    // What we know first-hand (fee, dump, water in the source) wins over the map data.
+    picks.push({ n: k.name, p: at, k: k.kind, note: k.note, ...(poi && { f: poi.f, d: poi.d, w: poi.w, e: poi.e, c: poi.c, u: poi.u }), ...(k.fee != null && { f: k.fee }), ...(k.dump && { d: 1 }), ...(k.water && { w: 1 }) });
   }
   const out = {
     slug,
@@ -187,7 +191,7 @@ async function build(slug) {
   };
   writeFileSync(join(root, "src/data/route-maps", `${slug}.json`), JSON.stringify(out));
   const count = (k) => pois.filter((p) => p.k === k).length;
-  console.log(slug, `${out.km} km, line ${line.length} pts, areas ${count("area")}, campings ${count("camping")}, dump ${count("dump")}, water ${count("water")}`);
+  console.log(slug, `${out.km} km, line ${line.length} pts, areas ${count("area")}, campings ${count("camping")}, dump ${count("dump")}, water ${count("water")}, day ${count("day")}`);
 }
 
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SOURCES);
