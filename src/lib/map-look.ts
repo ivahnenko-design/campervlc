@@ -124,3 +124,46 @@ export function googleLook(map: MapLibreMap, lang: string) {
     map.setPaintProperty("highway_ref", "text-halo-width", 0);
   }
 }
+
+/**
+ * Satellite view: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0, 10 m per pixel, free public
+ * tiles without an uptime promise). With VITE_MAPTILER_KEY set, MapTiler's sharper imagery
+ * is used instead. Roads, borders and names stay on top of the picture.
+ */
+const AREA_LAYERS = [
+  "water",
+  "landuse_residential",
+  "landcover_wood",
+  "landcover_ice_shelf",
+  "park",
+  "park_outline",
+  "building",
+  "aeroway-area",
+];
+export function setSatellite(map: MapLibreMap, on: boolean) {
+  if (!map.getSource("look-sat")) {
+    const key = import.meta.env.VITE_MAPTILER_KEY as string | undefined;
+    map.addSource("look-sat", {
+      type: "raster",
+      tileSize: 256,
+      maxzoom: key ? 20 : 14,
+      tiles: [
+        key
+          ? `https://api.maptiler.com/tiles/satellite-v2/{z}/{x}/{y}.jpg?key=${key}`
+          : "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+      ],
+      attribution: key
+        ? '<a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a>'
+        : '<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)',
+    });
+    // Just above the plain background, under everything else.
+    const first = map.getStyle().layers.find((l) => l.type !== "background")?.id;
+    map.addLayer(
+      { id: "look-sat", type: "raster", source: "look-sat", layout: { visibility: "none" } },
+      first,
+    );
+  }
+  map.setLayoutProperty("look-sat", "visibility", on ? "visible" : "none");
+  for (const id of AREA_LAYERS)
+    if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "none" : "visible");
+}

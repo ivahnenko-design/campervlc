@@ -68,7 +68,9 @@ async function overpass(q) {
 // of France, downloaded once per tag and kept in node_modules/.cache/route-map.
 const BBOX = "35.8,-9.7,44.2,3.6";
 // The last one: ordinary car parks where OpenStreetMap says motorhomes are allowed (day parking).
-const TAGS = ["tourism=caravan_site", "tourism=camp_site", "amenity=sanitary_dump_station", "amenity=water_point", 'amenity=parking][motorhome~"^(yes|designated)$"'];
+const TAGS = ["tourism=caravan_site", "tourism=camp_site", "amenity=sanitary_dump_station", "amenity=water_point", 'amenity=parking][motorhome~"^(yes|designated)$"', "tourism=attraction][wikipedia", "historic=castle][wikipedia"];
+// Sights are worth a longer detour than a water tap.
+const SIGHT_KM = 8;
 let PLACES;
 async function places() {
   if (PLACES) return PLACES;
@@ -117,17 +119,17 @@ async function build(slug) {
   const all = await places();
   const xs = coarse.map((p) => p[0]), ys = coarse.map((p) => p[1]);
   const box = src.area ? [-180, -90, 180, 90] : [Math.min(...xs) - 0.1, Math.min(...ys) - 0.1, Math.max(...xs) + 0.1, Math.max(...ys) + 0.1];
-  const near = (p) => {
+  const near = (p, limit = CORRIDOR_KM) => {
     if (p[0] == null) return false;
     if (src.area) return km(p, [src.area.lon, src.area.lat]) <= src.area.km;
     if (p[0] < box[0] || p[1] < box[1] || p[0] > box[2] || p[1] > box[3]) return false;
-    for (let i = 0; i < coarse.length - 1; i++) if (segKm(p, coarse[i], coarse[i + 1]) <= CORRIDOR_KM) return true;
+    for (let i = 0; i < coarse.length - 1; i++) if (segKm(p, coarse[i], coarse[i + 1]) <= limit) return true;
     return false;
   };
   const order = { caravan_site: 0, camp_site: 1 };
   const over = {
     elements: all
-      .filter((el) => near([el.lon ?? el.center?.lon, el.lat ?? el.center?.lat]))
+      .filter((el) => near([el.lon ?? el.center?.lon, el.lat ?? el.center?.lat], el.tags?.tourism === "attraction" || el.tags?.historic ? SIGHT_KM : CORRIDOR_KM))
       .sort((x, y) => (order[x.tags?.tourism] ?? 2) - (order[y.tags?.tourism] ?? 2)),
   };
   const seen = [];
@@ -143,15 +145,19 @@ async function build(slug) {
     if (t.tourism === "caravan_site") kind = "area";
     else if (t.tourism === "camp_site") { if (t.caravans === "no" || t.motorhome === "no" || t.tents === "only") continue; kind = "camping"; }
     else if (t.amenity === "parking") kind = "day";
+    else if (t.tourism === "attraction" || t.historic) kind = "sight";
     else if (t.amenity === "sanitary_dump_station") kind = "dump";
     else kind = "water";
     if (kind === "camping" && !t.name) continue;
+    if (kind === "sight" && (!t.name || !/^[a-z-]+:.+/.test(t.wikipedia || ""))) continue;
     const p = [r5(lon), r5(lat)];
     // A dump/water point inside an area we already list is the same place.
     if (seen.some((s) => km(s, p) < 0.12)) continue;
     seen.push(p);
     const rawSite = t.website || t["contact:website"] || "";
-    const site = /^https?:\/\/[^\s"<>]+$/.test(rawSite) && rawSite.length < 120 ? rawSite : "";
+    // A sight links to its Wikipedia article ("es:Castillo de Cardona").
+    const wiki = kind === "sight" ? `https://${t.wikipedia.split(":")[0]}.wikipedia.org/wiki/${encodeURIComponent(t.wikipedia.slice(t.wikipedia.indexOf(":") + 1).replace(/ /g, "_"))}` : "";
+    const site = wiki || (/^https?:\/\/[^\s"<>]+$/.test(rawSite) && rawSite.length < 120 ? rawSite : "");
     const fee = t.fee === "no" ? 0 : t.fee === "yes" ? 1 : undefined;
     pois.push({ k: kind, n: t.name || "", p, ...(fee !== undefined && { f: fee }), ...(kind !== "dump" && kind !== "water" && dump && { d: 1 }), ...(kind !== "water" && water && { w: 1 }), ...(t.capacity && /^\d+$/.test(t.capacity) && { c: +t.capacity }),
       ...(kind === "day" && t.maxstay && t.maxstay.length < 30 && { ms: t.maxstay }),
@@ -164,7 +170,7 @@ async function build(slug) {
     });
   }
   // Areas first so that they win the de-duplication above on the next run order.
-  pois.sort((x, y) => "area camping dump water day".indexOf(x.k) - "area camping dump water day".indexOf(y.k) || x.p[0] - y.p[0]);
+  pois.sort((x, y) => "area camping dump water day sight".indexOf(x.k) - "area camping dump water day sight".indexOf(y.k) || x.p[0] - y.p[0]);
   // Hand-picked places of the article (scripts/route-map-sources.json "picks"): a point given
   // directly, matched by name among the places above, or geocoded from "q".
   const picks = [];
@@ -191,7 +197,7 @@ async function build(slug) {
   };
   writeFileSync(join(root, "src/data/route-maps", `${slug}.json`), JSON.stringify(out));
   const count = (k) => pois.filter((p) => p.k === k).length;
-  console.log(slug, `${out.km} km, line ${line.length} pts, areas ${count("area")}, campings ${count("camping")}, dump ${count("dump")}, water ${count("water")}, day ${count("day")}`);
+  console.log(slug, `${out.km} km, line ${line.length} pts, areas ${count("area")}, campings ${count("camping")}, dump ${count("dump")}, water ${count("water")}, day ${count("day")}, sights ${count("sight")}`);
 }
 
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SOURCES);

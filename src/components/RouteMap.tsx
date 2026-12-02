@@ -1,4 +1,4 @@
-import { BOX_OPTIONS, boxImage, googleLook } from "@/lib/map-look";
+import { BOX_OPTIONS, boxImage, googleLook, setSatellite } from "@/lib/map-look";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ExternalLink, Navigation, Star, X } from "lucide-react";
 import type { Lang } from "@/data/routes-content";
@@ -13,7 +13,7 @@ import type { Lang } from "@/data/routes-content";
 
 // "free" and "day" are split out on the map: a stopover marked free of charge, and an ordinary
 // car park where motorhomes are allowed. In the data a free stopover is an "area" with f = 0.
-type Kind = "free" | "area" | "day" | "camping" | "dump" | "water";
+type Kind = "free" | "area" | "day" | "sight" | "camping" | "dump" | "water";
 const kindOf = (p: { k: Kind; f?: 0 | 1 }): Kind => (p.k === "area" && p.f === 0 ? "free" : p.k);
 interface Poi {
   k: Kind;
@@ -61,10 +61,11 @@ const LOADERS = import.meta.glob<{ default: RouteMapData }>("../data/route-maps/
 const loaderFor = (slug: string) => LOADERS[`../data/route-maps/${slug}.json`];
 export const hasRouteMap = (slug: string) => !!loaderFor(slug);
 
-const KINDS: Kind[] = ["free", "area", "day", "camping", "dump", "water"];
+const KINDS: Kind[] = ["free", "area", "day", "sight", "camping", "dump", "water"];
 const COLOR: Record<Kind, string> = {
   free: "#34d399",
   area: "#facc15",
+  sight: "#f8fafc",
   day: "#93c5fd",
   camping: "#a78bfa",
   dump: "#fb7185",
@@ -89,6 +90,8 @@ const TEXT: Record<
     hint: string;
     source: string;
     show: string;
+    viewMap: string;
+    viewSat: string;
     dayHint: string;
     maxStay: string;
     picksTitle: string;
@@ -105,6 +108,8 @@ const TEXT: Record<
   }
 > = {
   es: {
+    viewMap: "Mapa",
+    viewSat: "Satélite",
     dayHint:
       "Aparcamiento donde se admiten autocaravanas. Para pasar la noche, mira la señalización.",
     maxStay: "Estancia máxima",
@@ -125,7 +130,8 @@ const TEXT: Record<
     stops: "Paradas",
     kinds: {
       free: "Áreas gratuitas",
-      area: "Áreas de pago o sin precio indicado",
+      area: "Áreas de pago",
+      sight: "Qué ver",
       day: "Aparcamientos para autocaravanas (de día)",
       camping: "Campings",
       dump: "Vaciado de aguas",
@@ -143,6 +149,8 @@ const TEXT: Record<
       "Áreas y puntos de servicio: OpenStreetMap. Comprueba horarios y precios antes de llegar.",
   },
   en: {
+    viewMap: "Map",
+    viewSat: "Satellite",
     dayHint: "Car park where motorhomes are allowed. For overnight stays, check the signs.",
     maxStay: "Maximum stay",
     picksTitle: "Recommended on the route",
@@ -162,7 +170,8 @@ const TEXT: Record<
     stops: "Stops",
     kinds: {
       free: "Free stopovers",
-      area: "Paid stopovers or price not stated",
+      area: "Paid stopovers",
+      sight: "Sights",
       day: "Car parks for motorhomes (daytime)",
       camping: "Campsites",
       dump: "Waste disposal",
@@ -180,6 +189,8 @@ const TEXT: Record<
       "Stopovers and service points: OpenStreetMap. Check opening times and prices before you arrive.",
   },
   de: {
+    viewMap: "Karte",
+    viewSat: "Satellit",
     dayHint: "Parkplatz, auf dem Wohnmobile erlaubt sind. Für die Nacht die Beschilderung prüfen.",
     maxStay: "Höchstparkdauer",
     picksTitle: "Empfohlen auf der Route",
@@ -199,7 +210,8 @@ const TEXT: Record<
     stops: "Etappen",
     kinds: {
       free: "Kostenlose Stellplätze",
-      area: "Kostenpflichtige Stellplätze oder ohne Preisangabe",
+      area: "Kostenpflichtige Stellplätze",
+      sight: "Sehenswürdigkeiten",
       day: "Parkplätze für Wohnmobile (tagsüber)",
       camping: "Campingplätze",
       dump: "Entsorgung",
@@ -217,6 +229,8 @@ const TEXT: Record<
       "Stellplätze und Servicepunkte: OpenStreetMap. Öffnungszeiten und Preise vor der Ankunft prüfen.",
   },
   it: {
+    viewMap: "Mappa",
+    viewSat: "Satellite",
     dayHint: "Parcheggio dove i camper sono ammessi. Per la notte controlla la segnaletica.",
     maxStay: "Sosta massima",
     picksTitle: "Consigliato lungo l'itinerario",
@@ -236,7 +250,8 @@ const TEXT: Record<
     stops: "Tappe",
     kinds: {
       free: "Aree gratuite",
-      area: "Aree a pagamento o senza prezzo indicato",
+      area: "Aree a pagamento",
+      sight: "Da vedere",
       day: "Parcheggi per camper (di giorno)",
       camping: "Campeggi",
       dump: "Scarico acque",
@@ -254,6 +269,8 @@ const TEXT: Record<
       "Aree di sosta e punti di servizio: OpenStreetMap. Controlla orari e prezzi prima di arrivare.",
   },
   nl: {
+    viewMap: "Kaart",
+    viewSat: "Satelliet",
     dayHint: "Parkeerplaats waar campers zijn toegestaan. Controleer voor overnachten de borden.",
     maxStay: "Maximale parkeerduur",
     picksTitle: "Aanbevolen op de route",
@@ -273,7 +290,8 @@ const TEXT: Record<
     stops: "Stops",
     kinds: {
       free: "Gratis camperplaatsen",
-      area: "Betaalde camperplaatsen of prijs onbekend",
+      area: "Betaalde camperplaatsen",
+      sight: "Bezienswaardigheden",
       day: "Parkeerplaatsen voor campers (overdag)",
       camping: "Campings",
       dump: "Loospunten",
@@ -291,6 +309,8 @@ const TEXT: Record<
       "Camperplaatsen en servicepunten: OpenStreetMap. Controleer openingstijden en prijzen voordat je aankomt.",
   },
   ru: {
+    viewMap: "Карта",
+    viewSat: "Спутник",
     dayHint: "Парковка, где разрешены автодомы. Можно ли ночевать, смотрите по знакам на месте.",
     maxStay: "Максимальное время",
     picksTitle: "Рекомендуем на маршруте",
@@ -310,7 +330,8 @@ const TEXT: Record<
     stops: "Остановки",
     kinds: {
       free: "Бесплатные стоянки",
-      area: "Платные стоянки и без указания цены",
+      area: "Платные стоянки",
+      sight: "Достопримечательности",
       day: "Парковки для автодомов (днём)",
       camping: "Кемпинги",
       dump: "Слив воды",
@@ -327,6 +348,8 @@ const TEXT: Record<
     source: "Стоянки и сервисные точки: OpenStreetMap. Проверяйте часы работы и цены до приезда.",
   },
   uk: {
+    viewMap: "Карта",
+    viewSat: "Супутник",
     dayHint: "Парковка, де дозволені автодоми. Чи можна ночувати, дивіться за знаками на місці.",
     maxStay: "Максимальний час",
     picksTitle: "Радимо на маршруті",
@@ -346,7 +369,8 @@ const TEXT: Record<
     stops: "Зупинки",
     kinds: {
       free: "Безкоштовні стоянки",
-      area: "Платні стоянки та без зазначення ціни",
+      area: "Платні стоянки",
+      sight: "Визначні місця",
       day: "Парковки для автодомів (удень)",
       camping: "Кемпінги",
       dump: "Злив води",
@@ -428,8 +452,17 @@ function badge(kind: Kind | "stop" | "sight", color: string): ImageData {
 }
 
 const SIGHT = "#f8fafc";
-const pickKind = (x: Pick): Kind | "sight" =>
-  x.k === "sight" ? "sight" : kindOf({ k: x.k, f: x.f });
+const pickKind = (x: Pick): Kind => (x.k === "sight" ? "sight" : kindOf({ k: x.k, f: x.f }));
+/** The same badge as on the map, as an image for the legend. */
+function badgeUrl(kind: Kind | "stop", color: string): string {
+  const img = badge(kind, color);
+  const c = document.createElement("canvas");
+  c.width = img.width;
+  c.height = img.height;
+  c.getContext("2d")!.putImageData(img, 0, 0);
+  return c.toDataURL();
+}
+
 interface Picked {
   kind: Kind | "stop" | "sight";
   note?: string;
@@ -462,10 +495,29 @@ export function RouteMap({
   const [off, setOff] = useState<Record<string, boolean>>({ camping: true, water: true });
   const hiddenAtStart = (k: Kind) => k === "camping" || k === "water";
   const [picked, setPicked] = useState<Picked | null>(null);
+  const [sat, setSat] = useState(false);
+  const [icons, setIcons] = useState<Record<string, string>>({});
+  useEffect(() => {
+    setIcons(
+      Object.fromEntries([
+        ["stops", badgeUrl("stop", AMBER)],
+        ["picks", badgeUrl("sight", "#e2e8f0")],
+        ...KINDS.map((k) => [k, badgeUrl(k, COLOR[k])]),
+      ]),
+    );
+  }, []);
   const flyTo = useRef<(at: [number, number]) => void>(() => {});
 
   const counts = useMemo(() => {
-    const c: Record<Kind, number> = { free: 0, area: 0, day: 0, camping: 0, dump: 0, water: 0 };
+    const c: Record<Kind, number> = {
+      free: 0,
+      area: 0,
+      day: 0,
+      sight: 0,
+      camping: 0,
+      dump: 0,
+      water: 0,
+    };
     data?.pois.forEach((p) => c[kindOf(p)]++);
     return c;
   }, [data]);
@@ -640,7 +692,8 @@ export function RouteMap({
 
             // Recommended places: bigger icons with their names always on.
             if (d.picks?.length) {
-              map.addImage("rm-i-sight", badge("sight", SIGHT), { pixelRatio: 2 });
+              if (!map.hasImage("rm-i-sight"))
+                map.addImage("rm-i-sight", badge("sight", SIGHT), { pixelRatio: 2 });
               map.addSource("rm-picks", {
                 type: "geojson",
                 data: {
@@ -773,7 +826,9 @@ export function RouteMap({
     if (!map || !ready) return;
     for (const layer of id === "stops"
       ? ["rm-stops", "rm-stops-n", "rm-stops-name"]
-      : [`rm-${id}`]) {
+      : id === "picks"
+        ? ["rm-picks", "rm-picks-pill"]
+        : [`rm-${id}`]) {
       map.setLayoutProperty(layer, "visibility", next ? "none" : "visible");
     }
   };
@@ -797,6 +852,15 @@ export function RouteMap({
       >
         {!off[id] && <Check className="h-3.5 w-3.5 text-background" strokeWidth={3.5} />}
       </span>
+      {icons[id] && (
+        <img
+          src={icons[id]}
+          alt=""
+          width={22}
+          height={22}
+          className={`h-[22px] w-[22px] shrink-0 ${off[id] ? "opacity-40" : ""}`}
+        />
+      )}
       <span className={off[id] ? "text-muted-foreground" : ""}>{label}</span>
       {n !== undefined && (
         <span className="ml-auto text-xs tabular-nums text-muted-foreground">{n}</span>
@@ -832,6 +896,29 @@ export function RouteMap({
       >
         <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-surface">
           <div ref={box} className="h-[460px] w-full sm:h-[600px] lg:h-full lg:min-h-[600px]" />
+          {ready && (
+            <div
+              role="radiogroup"
+              aria-label={`${tx.viewMap} / ${tx.viewSat}`}
+              className="absolute left-3 top-3 inline-flex rounded-full border border-border/60 bg-background/90 p-0.5 text-xs font-medium shadow-lg backdrop-blur"
+            >
+              {[false, true].map((v) => (
+                <button
+                  key={String(v)}
+                  type="button"
+                  role="radio"
+                  aria-checked={sat === v}
+                  onClick={() => {
+                    setSat(v);
+                    if (mapRef.current) setSatellite(mapRef.current, v);
+                  }}
+                  className={`rounded-full px-3 py-1.5 transition ${sat === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                >
+                  {v ? tx.viewSat : tx.viewMap}
+                </button>
+              ))}
+            </div>
+          )}
           {!ready && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">
               <Navigation className="h-4 w-4 animate-pulse text-primary" />
@@ -940,7 +1027,10 @@ export function RouteMap({
                       rel="noopener noreferrer nofollow"
                       className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
                     >
-                      <ExternalLink className="h-3.5 w-3.5" /> {tx.site}
+                      <ExternalLink className="h-3.5 w-3.5" />{" "}
+                      {picked.kind === "sight" && p.u.includes("wikipedia.org")
+                        ? "Wikipedia"
+                        : tx.site}
                     </a>
                   )}
                 </div>
@@ -1022,6 +1112,9 @@ export function RouteMap({
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1">
               {row("stops", tx.stops, AMBER)}
+              {data?.picks?.length
+                ? row("picks", tx.picksTitle, "#e2e8f0", data.picks.length)
+                : null}
               {KINDS.filter((k) => !data || counts[k] > 0).map((k) =>
                 row(k, tx.kinds[k], COLOR[k], data ? counts[k] : undefined),
               )}
