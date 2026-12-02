@@ -1,3 +1,4 @@
+import { googleLook } from "@/lib/map-look";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ExternalLink, Navigation, Star, X } from "lucide-react";
 import type { Lang } from "@/data/routes-content";
@@ -503,6 +504,7 @@ export function RouteMap({
 
           map.on("load", () => {
             if (dead) return;
+            googleLook(map, lang);
             if (d.line.length) {
               map.addSource("rm-line", {
                 type: "geojson",

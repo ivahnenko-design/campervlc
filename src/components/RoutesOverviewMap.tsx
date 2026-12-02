@@ -1,3 +1,4 @@
+import { googleLook } from "@/lib/map-look";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Navigation } from "lucide-react";
@@ -132,6 +133,7 @@ export function RoutesOverviewMap({ lang, names }: { lang: Lang; names: Record<s
           };
           map.on("load", () => {
             if (dead) return;
+            googleLook(map, lang);
             list.forEach((r, i) => {
               const id = `ov-${r.slug}`;
               map.addSource(id, {
