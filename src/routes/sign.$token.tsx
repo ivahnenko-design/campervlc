@@ -977,7 +977,7 @@ function SignaturePad({
         type="button"
         onClick={clear}
         disabled={!hasInk}
-        className="ml-auto mt-2 block rounded-full border border-primary px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primary/10 disabled:opacity-40"
+        className="ml-auto mt-2 block rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-40"
       >
         {clearLabel}
       </button>
