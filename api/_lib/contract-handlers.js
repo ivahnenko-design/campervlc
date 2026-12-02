@@ -706,6 +706,18 @@ export function createContractHandlers({
     return staff;
   }
 
+  /** Staff logged in on this device, for the lessor signature right after the guest's. */
+  async function lessorHere(req, contract) {
+    const staff = adminAccess(req, { adminToken, sessionSecret, env, now: now() });
+    if (!staff || !canSee(staff, vehicleOf(contract))) return null;
+    const owner = staff.role === "owner";
+    return {
+      owner,
+      name: owner ? ownerSignerName : "",
+      storedSignature: owner ? !!(await store.getOwnerSignature?.().catch(() => null)) : false,
+    };
+  }
+
   async function guest(req, res) {
     try {
       if (req.method === "GET") {
@@ -749,6 +761,7 @@ export function createContractHandlers({
           view.verified = { at: c.verification.at, name: c.verification.name };
           view.acta = acta ? actaFields(acta) : null;
           view.email = c.email;
+          view.lessor = await lessorHere(req, c);
         }
         return reply(res, 200, { contract: view });
       }
@@ -832,6 +845,8 @@ export function createContractHandlers({
       if (body.action === "code" || body.action === "sign") {
         if (found.via !== "kiosk") throw new ContractError("in_person_required", "The contract is signed in person at pickup", 403);
         const staff = requireStaffHere(req, c);
+        // The kiosk link stays open after the guest signed (for the lessor), not for signing again.
+        if (c.status !== "verified") throw new ContractError("not_open", "Already signed by the guest", 409);
         if (body.action === "code") {
           const issued = issueOtp(c, { now: t, secret });
           await store.save(issued.contract, { etag: found.etag });
@@ -866,7 +881,7 @@ export function createContractHandlers({
         guestSigned.guestSignature.emailCode = !noCode;
         if (noCode) guestSigned.audit.push({ t, ev: "signed_without_code", by: staff.email || "admin-token" });
         await store.save(guestSigned, { etag: found.etag });
-        return reply(res, 200, { ok: true, id: c.id });
+        return reply(res, 200, { ok: true, id: c.id, lessor: await lessorHere(req, c) });
       }
       return reply(res, 400, { error: "Unknown action", code: "bad_action" });
     } catch (err) {

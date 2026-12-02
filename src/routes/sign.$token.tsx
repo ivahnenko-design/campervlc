@@ -68,6 +68,8 @@ interface ContractView {
   signedAt?: number | null;
   signerName?: string | null;
   vehicle?: CabinetContract["vehicle"];
+  /** Staff logged in on this device (kiosk): the lessor signs right after the guest. */
+  lessor?: { owner: boolean; name: string; storedSignature: boolean } | null;
   preview?: { base: string; pages: number } | null;
   readAt?: number | null;
 }
@@ -910,7 +912,11 @@ function SignaturePad({
       : { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
   };
   const start = (e: React.PointerEvent) => {
-    ref.current?.setPointerCapture(e.pointerId);
+    try {
+      ref.current?.setPointerCapture(e.pointerId);
+    } catch {
+      /* synthetic or finished pointer */
+    }
     drawing.current = true;
     last.current = point(e);
   };
@@ -1049,6 +1055,7 @@ function SignPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [lessor, setLessor] = useState<ContractView["lessor"]>(null);
   const [sent, setSent] = useState(false);
   const [uploaded, setUploaded] = useState<Partial<Record<DocSlot, boolean>>>({});
   // After a failed "send code" every missing item is outlined in red.
@@ -1283,11 +1290,12 @@ function SignPage() {
     }
     setBusy(true);
     try {
-      await post(
+      const j = await post(
         noCode
           ? { action: "sign", noCode: true, consents, signature }
           : { action: "sign", code: code.trim(), consents, signature },
       );
+      setLessor((j.lessor as ContractView["lessor"]) || null);
       setDone(true);
       window.scrollTo({ top: 0 });
     } catch (e) {
@@ -1326,6 +1334,19 @@ function SignPage() {
       </div>
     </Shell>
   );
+  const lessorNow = lessor || (contract.kiosk ? contract.lessor : null);
+  if ((done || (contract.kiosk && contract.status === "guest_signed")) && lessorNow) {
+    return (
+      <Shell>
+        <LessorSign
+          contractId={contract.id}
+          lessor={lessorNow}
+          staffHeader={staffHeader}
+          guestJustSigned={done}
+        />
+      </Shell>
+    );
+  }
   if (done) {
     return (
       <Shell>
@@ -1830,5 +1851,128 @@ function Shell({ children }: { children: React.ReactNode }) {
       </p>
       {children}
     </main>
+  );
+}
+
+/**
+ * Right after the guest signs on the staff device: the lessor signs on the same
+ * screen (stored signature for the owner, or drawn), then the PDF is built and sent.
+ */
+function LessorSign({
+  contractId,
+  lessor,
+  staffHeader,
+  guestJustSigned,
+}: {
+  contractId: string;
+  lessor: { owner: boolean; name: string; storedSignature: boolean };
+  staffHeader: () => Record<string, string>;
+  guestJustSigned: boolean;
+}) {
+  const [useStored, setUseStored] = useState(lessor.owner && lessor.storedSignature);
+  const [sig, setSig] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState<null | { emailed: boolean }>(null);
+
+  async function countersign() {
+    setError(null);
+    if (!useStored && !sig) return setError("Нарисуйте подпись.");
+    if (!lessor.owner && name.trim().length < 2) return setError("Укажите имя и фамилию.");
+    setBusy(true);
+    try {
+      const r = await fetch("/api/contract?scope=admin", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", ...staffHeader() },
+        body: JSON.stringify({
+          action: "countersign",
+          id: contractId,
+          name,
+          ...(useStored ? {} : { signature: sig }),
+        }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { emailed?: boolean; error?: string };
+      if (!r.ok) throw new Error(j.error || "Не получилось подписать");
+      setSent({ emailed: !!j.emailed });
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (sent) {
+    return (
+      <div className="text-center">
+        <CheckCircle className="mx-auto h-10 w-10 text-green-500" />
+        <h1 className="mt-3 font-display text-2xl">Договор подписан обеими сторонами</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {sent.emailed
+            ? "PDF отправлен на почту клиенту и вам."
+            : "PDF готов, но письмо не ушло — отправьте его из карточки заказа."}
+        </p>
+        <a
+          href={`/admin/contratos?id=${contractId}`}
+          className="mt-8 flex min-h-14 w-full items-center justify-center rounded-xl bg-primary px-4 text-base font-semibold text-primary-foreground"
+        >
+          К заказу →
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {guestJustSigned && (
+        <p className="flex items-center gap-2 text-sm font-medium text-green-500">
+          <CheckCircle className="h-5 w-5" /> Клиент подписал договор
+        </p>
+      )}
+      <h1 className="mt-3 font-display text-2xl">Подпись арендодателя</h1>
+      <p className="mt-1 text-sm text-muted-foreground">
+        После неё договор соберётся в PDF и уйдёт на почту клиенту и вам.
+      </p>
+      {lessor.owner && lessor.storedSignature && (
+        <label className="mt-4 flex items-center gap-3 text-base">
+          <input
+            type="checkbox"
+            className="h-6 w-6"
+            checked={useStored}
+            onChange={(e) => setUseStored(e.target.checked)}
+          />
+          Поставить мою сохранённую подпись ({lessor.name})
+        </label>
+      )}
+      {!lessor.owner && (
+        <label className="mt-4 block text-sm">
+          <span className="mb-1 block text-muted-foreground">Ваше имя и фамилия</span>
+          <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} />
+        </label>
+      )}
+      {!useStored && (
+        <div className="mt-4">
+          <SignaturePad onChange={setSig} clearLabel="Очистить" />
+        </div>
+      )}
+      {error && (
+        <p
+          role="alert"
+          className="mt-4 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive"
+        >
+          {error}
+        </p>
+      )}
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => void countersign()}
+        className="mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-semibold text-primary-foreground disabled:opacity-60"
+      >
+        {busy && <Loader2 className="h-5 w-5 animate-spin" />}
+        Подписать и отправить договор
+      </button>
+    </div>
   );
 }
