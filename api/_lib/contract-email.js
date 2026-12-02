@@ -198,9 +198,8 @@ export function fmtDay(iso, lang) {
 const AMBER_FILL = `background-color:${AMBER};background-image:linear-gradient(${AMBER},${AMBER})`;
 
 function button(href, label) {
-  // Like the site's main button: a full-width amber pill, dark navy bold text, soft glow.
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 10px"><tr><td align="center" bgcolor="${AMBER}" style="border-radius:999px;${AMBER_FILL};box-shadow:0 8px 22px rgba(244,168,39,0.35)">
-<a target="_blank" style="display:block;padding:17px 24px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:22px;font-weight:bold;letter-spacing:0.2px;color:${NAVY};text-align:center;text-decoration:none;border-radius:999px;${AMBER_FILL}" href="${href}">${label}<span style="white-space:nowrap">&nbsp;&nbsp;&rarr;</span></a>
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 8px"><tr><td align="center" bgcolor="${AMBER}" style="border-radius:999px;${AMBER_FILL}">
+<a target="_blank" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:${NAVY};text-decoration:none;border-radius:999px;${AMBER_FILL}" href="${href}">${label}<span style="white-space:nowrap">&nbsp;&rarr;</span></a>
 </td></tr></table>`;
 }
 
