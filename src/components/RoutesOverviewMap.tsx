@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Lang } from "@/data/routes-content";
@@ -7,8 +7,7 @@ import { googleLook } from "@/lib/map-look";
 /**
  * Every route on one interactive map (the first screen of the home page). The parent
  * owns which route is selected: its cards and the lines on the map select the same one.
- * Data: src/data/routes-overview.json (scripts/route-overview.mjs). Until the map
- * library has loaded, `placeholder` is shown in its place.
+ * Data: src/data/routes-overview.json (scripts/route-overview.mjs).
  */
 
 interface Overview {
@@ -80,14 +79,12 @@ export function RoutesOverviewMap({
   names,
   active,
   onActive,
-  placeholder,
 }: {
   lang: Lang;
   /** slug -> route name, for the routes to draw. */
   names: Record<string, string>;
   active: string | null;
   onActive: (slug: string | null) => void;
-  placeholder?: ReactNode;
 }) {
   const tx = TEXT[lang] ?? TEXT.es;
   const box = useRef<HTMLDivElement>(null);
@@ -221,7 +218,12 @@ export function RoutesOverviewMap({
       role="region"
       aria-label={tx.label}
     >
-      {!ready && placeholder && <div className="absolute inset-0">{placeholder}</div>}
+      {!ready && (
+        <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#0d2146] text-sm text-white/60">
+          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-primary" />
+          {tx.label}
+        </div>
+      )}
       <div ref={box} className={`h-[420px] w-full sm:h-[560px] ${ready ? "" : "opacity-0"}`} />
       {chosen && ready && (
         <button
