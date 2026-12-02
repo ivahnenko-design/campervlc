@@ -179,7 +179,7 @@ async function build(slug) {
     if (!at) throw new Error(`pick not found: ${k.name}`);
     const poi = pois.find((x) => km(x.p, at) < 0.15 && x.k !== "water");
     // What we know first-hand (fee, dump, water in the source) wins over the map data.
-    picks.push({ n: k.name, p: at, k: k.kind, note: k.note, ...(poi && { f: poi.f, d: poi.d, w: poi.w, e: poi.e, c: poi.c, u: poi.u }), ...(k.fee != null && { f: k.fee }), ...(k.dump && { d: 1 }), ...(k.water && { w: 1 }) });
+    picks.push({ n: k.name, p: at, k: k.kind, note: k.note, ...(poi && { f: poi.f, d: poi.d, w: poi.w, e: poi.e, c: poi.c, u: poi.u }), ...(k.fee != null && { f: k.fee }), ...(k.dump && { d: 1 }), ...(k.water && { w: 1 }), ...(k.img && { img: k.img, cr: k.credit, cu: k.creditUrl }) });
   }
   const out = {
     slug,

@@ -1,4 +1,4 @@
-import { googleLook } from "@/lib/map-look";
+import { BOX_OPTIONS, boxImage, googleLook } from "@/lib/map-look";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ExternalLink, Navigation, Star, X } from "lucide-react";
 import type { Lang } from "@/data/routes-content";
@@ -51,6 +51,10 @@ interface Pick extends Omit<Partial<Poi>, "k" | "n" | "p"> {
   p: [number, number];
   k: "area" | "camping" | "sight";
   note: Record<Lang, string>;
+  /** Photo of the place or the town around it, with its Wikimedia credit. */
+  img?: string;
+  cr?: string;
+  cu?: string;
 }
 
 const LOADERS = import.meta.glob<{ default: RouteMapData }>("../data/route-maps/*.json");
@@ -429,6 +433,9 @@ const pickKind = (x: Pick): Kind | "sight" =>
 interface Picked {
   kind: Kind | "stop" | "sight";
   note?: string;
+  img?: string;
+  cr?: string;
+  cu?: string;
   at: [number, number];
   name: string;
   poi?: Omit<Partial<Poi>, "k">;
@@ -645,6 +652,31 @@ export function RouteMap({
                   })),
                 },
               });
+              // Name on a dark pill to the right of the badge, like the labels of a places search.
+              map.addImage("rm-pill", boxImage("rgba(13,27,42,0.94)", "#3c5068", 12), BOX_OPTIONS);
+              map.addLayer({
+                id: "rm-picks-pill",
+                type: "symbol",
+                source: "rm-picks",
+                minzoom: 7,
+                layout: {
+                  "text-field": ["get", "n"],
+                  "text-font": ["Noto Sans Regular"],
+                  "text-size": 12,
+                  "text-anchor": "left",
+                  "text-offset": [1.9, 0],
+                  "text-max-width": 13,
+                  "icon-image": "rm-pill",
+                  "icon-text-fit": "both",
+                  "icon-text-fit-padding": [4, 8, 4, 8],
+                  // Only a handful of places: always show them, over everything else.
+                  "text-allow-overlap": true,
+                  "icon-allow-overlap": true,
+                  "text-ignore-placement": true,
+                  "icon-ignore-placement": true,
+                },
+                paint: { "text-color": "#ffffff" },
+              });
               map.addLayer({
                 id: "rm-picks",
                 type: "symbol",
@@ -653,20 +685,14 @@ export function RouteMap({
                   "icon-image": ["get", "icon"],
                   "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.75, 9, 1.1, 13, 1.3],
                   "icon-allow-overlap": true,
-                  "text-field": ["step", ["zoom"], "", 8, ["get", "n"]],
-                  "text-font": ["Noto Sans Regular"],
-                  "text-size": 12.5,
-                  "text-offset": [0, 1.5],
-                  "text-anchor": "top",
-                  "text-optional": true,
-                  "text-max-width": 10,
-                },
-                paint: {
-                  "text-color": "#ffffff",
-                  "text-halo-color": "#0D1B2A",
-                  "text-halo-width": 1.6,
                 },
               });
+              map.on(
+                "mouseenter",
+                "rm-picks-pill",
+                () => (map.getCanvas().style.cursor = "pointer"),
+              );
+              map.on("mouseleave", "rm-picks-pill", () => (map.getCanvas().style.cursor = ""));
               map.on("mouseenter", "rm-picks", () => (map.getCanvas().style.cursor = "pointer"));
               map.on("mouseleave", "rm-picks", () => (map.getCanvas().style.cursor = ""));
             }
@@ -684,7 +710,7 @@ export function RouteMap({
                 ],
                 {
                   layers: [
-                    ...(d.picks?.length ? ["rm-picks"] : []),
+                    ...(d.picks?.length ? ["rm-picks", "rm-picks-pill"] : []),
                     "rm-stops",
                     ...KINDS.map((k) => `rm-${k}`),
                   ],
@@ -693,7 +719,7 @@ export function RouteMap({
               if (!hit || hit.geometry.type !== "Point") return setPicked(null);
               const at = hit.geometry.coordinates as [number, number];
               const pr = hit.properties as Record<string, string | number | undefined>;
-              if (hit.layer.id === "rm-picks") {
+              if (hit.layer.id === "rm-picks" || hit.layer.id === "rm-picks-pill") {
                 const x = d.picks![Number(pr.i)];
                 setPicked({
                   kind: pickKind(x),
@@ -701,6 +727,9 @@ export function RouteMap({
                   name: x.n,
                   poi: x,
                   note: x.note[lang] ?? x.note.es,
+                  img: x.img,
+                  cr: x.cr,
+                  cu: x.cu,
                 });
               } else if (hit.layer.id === "rm-stops")
                 setPicked({ kind: "stop", at, name: String(pr.n), index: String(pr.i) });
@@ -810,89 +839,111 @@ export function RouteMap({
             </div>
           )}
           {picked && (
-            <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-border/60 bg-background/95 p-4 shadow-2xl backdrop-blur sm:left-3 sm:right-auto sm:w-[360px]">
-              <button
-                type="button"
-                onClick={() => setPicked(null)}
-                aria-label={tx.close}
-                className="absolute right-2 top-2 rounded-full p-1.5 text-muted-foreground hover:text-foreground"
-              >
-                <X className="h-4 w-4" />
-              </button>
-              <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color }}>
-                {picked.kind === "stop"
-                  ? `${tx.stop} ${picked.index}`
-                  : picked.kind === "sight"
-                    ? tx.sight
-                    : tx.kinds[picked.kind]}
-              </p>
-              {picked.name && (
-                <p className="mt-1 pr-6 font-display text-lg leading-snug text-foreground">
-                  {picked.name}
-                </p>
-              )}
-              {picked.note && (
-                <p className="mt-1.5 text-sm leading-snug text-muted-foreground">{picked.note}</p>
-              )}
-              {(fee || facts.length > 0) && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {fee && (
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${p?.f === 0 ? "bg-emerald-400/15 text-emerald-300" : "bg-primary/15 text-primary"}`}
+            <div className="absolute inset-x-3 bottom-3 overflow-hidden rounded-2xl border border-border/60 bg-background/95 shadow-2xl backdrop-blur sm:left-3 sm:right-auto sm:w-[360px]">
+              {picked.img && (
+                <div className="relative h-32 w-full">
+                  <img
+                    src={picked.img}
+                    alt={picked.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                  {picked.cr && (
+                    <a
+                      href={picked.cu}
+                      target="_blank"
+                      rel="noopener noreferrer license"
+                      className="absolute bottom-1 right-1.5 rounded bg-background/70 px-1.5 py-0.5 text-[10px] text-foreground/80"
                     >
-                      {fee}
-                    </span>
+                      Foto: {picked.cr}
+                    </a>
                   )}
-                  {facts.map((f) => (
-                    <span
-                      key={String(f)}
-                      className="rounded-full bg-surface px-2.5 py-0.5 text-xs text-muted-foreground"
-                    >
-                      {f}
-                    </span>
-                  ))}
                 </div>
               )}
-              {picked?.kind === "day" && (
-                <p className="mt-2 text-xs leading-snug text-muted-foreground">
-                  {tx.dayHint}
-                  {p?.ms ? ` ${tx.maxStay}: ${p.ms}.` : ""}
-                </p>
-              )}
-              {p?.h && (
-                <p className="mt-2 text-xs text-muted-foreground">
-                  {tx.hours}: {p.h}
-                </p>
-              )}
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <a
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${picked.at[1]},${picked.at[0]}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:brightness-110"
+              <div className="relative p-4">
+                <button
+                  type="button"
+                  onClick={() => setPicked(null)}
+                  aria-label={tx.close}
+                  className="absolute right-2 top-2 rounded-full p-1.5 text-muted-foreground hover:text-foreground"
                 >
-                  <Navigation className="h-3.5 w-3.5" /> {tx.go}
-                </a>
-                {picked.name && picked.kind !== "stop" && (
+                  <X className="h-4 w-4" />
+                </button>
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color }}>
+                  {picked.kind === "stop"
+                    ? `${tx.stop} ${picked.index}`
+                    : picked.kind === "sight"
+                      ? tx.sight
+                      : tx.kinds[picked.kind]}
+                </p>
+                {picked.name && (
+                  <p className="mt-1 pr-6 font-display text-lg leading-snug text-foreground">
+                    {picked.name}
+                  </p>
+                )}
+                {picked.note && (
+                  <p className="mt-1.5 text-sm leading-snug text-muted-foreground">{picked.note}</p>
+                )}
+                {(fee || facts.length > 0) && (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {fee && (
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${p?.f === 0 ? "bg-emerald-400/15 text-emerald-300" : "bg-primary/15 text-primary"}`}
+                      >
+                        {fee}
+                      </span>
+                    )}
+                    {facts.map((f) => (
+                      <span
+                        key={String(f)}
+                        className="rounded-full bg-surface px-2.5 py-0.5 text-xs text-muted-foreground"
+                      >
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {picked?.kind === "day" && (
+                  <p className="mt-2 text-xs leading-snug text-muted-foreground">
+                    {tx.dayHint}
+                    {p?.ms ? ` ${tx.maxStay}: ${p.ms}.` : ""}
+                  </p>
+                )}
+                {p?.h && (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {tx.hours}: {p.h}
+                  </p>
+                )}
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <a
-                    href={`https://www.google.com/maps/search/${encodeURIComponent(picked.name)}/@${picked.at[1]},${picked.at[0]},16z`}
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${picked.at[1]},${picked.at[0]}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:brightness-110"
                   >
-                    <Star className="h-3.5 w-3.5" /> {tx.reviews}
+                    <Navigation className="h-3.5 w-3.5" /> {tx.go}
                   </a>
-                )}
-                {p?.u && (
-                  <a
-                    href={p.u}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" /> {tx.site}
-                  </a>
-                )}
+                  {picked.name && picked.kind !== "stop" && (
+                    <a
+                      href={`https://www.google.com/maps/search/${encodeURIComponent(picked.name)}/@${picked.at[1]},${picked.at[0]},16z`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                    >
+                      <Star className="h-3.5 w-3.5" /> {tx.reviews}
+                    </a>
+                  )}
+                  {p?.u && (
+                    <a
+                      href={p.u}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" /> {tx.site}
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           )}
@@ -919,15 +970,33 @@ export function RouteMap({
                             name: x.n,
                             poi: x,
                             note: x.note[lang] ?? x.note.es,
+                            img: x.img,
+                            cr: x.cr,
+                            cu: x.cu,
                           });
                           flyTo.current(x.p);
                         }}
                         className={`flex w-full items-start gap-3 rounded-xl px-2 py-2.5 text-left transition hover:bg-background/40 ${on ? "bg-background/50" : ""}`}
                       >
-                        <span
-                          className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
-                          style={{ background: c }}
-                        />
+                        {x.img ? (
+                          <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
+                            <img
+                              src={x.img}
+                              alt=""
+                              loading="lazy"
+                              className="h-full w-full object-cover"
+                            />
+                            <span
+                              className="absolute left-1 top-1 h-2.5 w-2.5 rounded-full ring-2 ring-background"
+                              style={{ background: c }}
+                            />
+                          </span>
+                        ) : (
+                          <span
+                            className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+                            style={{ background: c }}
+                          />
+                        )}
                         <span className="min-w-0">
                           <span className="block text-sm font-medium leading-snug text-foreground">
                             {x.n}

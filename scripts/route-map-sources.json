@@ -110,7 +110,10 @@
     },
     "fee": 0,
     "dump": 1,
-    "water": 1
+    "water": 1,
+    "img": "/images/routes/picks/coromina.jpg",
+    "credit": "Pitxiquin · CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Castell_de_Cardona_des_de_la_Pietat.jpg"
    },
    {
     "name": "Muntanya de Sal, Cardona",
@@ -124,7 +127,10 @@
      "nl": "Voormalige zoutmijn, rondleiding door de gangen.",
      "ru": "Бывшая соляная шахта, экскурсия по галереям с гидом.",
      "uk": "Колишня соляна шахта, екскурсія галереями з гідом."
-    }
+    },
+    "img": "/images/routes/picks/muntanya-sal.jpg",
+    "credit": "DagafeSQV · CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Muntanya_de_Sal_de_Cardona,_formacions_de_sal_3.JPG"
    },
    {
     "name": "Àrea d'autocaravanes de La Seu d'Urgell",
@@ -139,7 +145,10 @@
      "nl": "Betaald, met loospunt. Centrum en kathedraal op loopafstand.",
      "ru": "Платная, со сливом. До центра и собора пешком.",
      "uk": "Платна, зі зливом. До центру й собору пішки."
-    }
+    },
+    "img": "/images/routes/picks/seu-urgell.jpg",
+    "credit": "Reinhardhauke · CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:La_Seu_d%27Urgell_Cathedral_4572.JPG"
    },
    {
     "name": "Càmping Valira, Andorra la Vella",
@@ -154,7 +163,10 @@
      "nl": "Toegestane camping in de hoofdstad zelf, het hele jaar open.",
      "ru": "Разрешённый кемпинг в самой столице, открыт круглый год.",
      "uk": "Дозволений кемпінг у самій столиці, відкритий цілий рік."
-    }
+    },
+    "img": "/images/routes/picks/andorra-la-vella.jpg",
+    "credit": "Tiia Monto · CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Andorra_la_Vella_-_view2.jpg"
    },
    {
     "name": "Caldea, Escaldes-Engordany",
@@ -168,7 +180,10 @@
      "nl": "Thermaal centrum met warme buitenlagunes.",
      "ru": "Термальный центр с горячими лагунами под открытым небом.",
      "uk": "Термальний центр із гарячими лагунами просто неба."
-    }
+    },
+    "img": "/images/routes/picks/caldea.jpg",
+    "credit": "FrankAndProust · CC0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Caldea_20231205_122111.jpg"
    },
    {
     "name": "Port d'Envalira",
@@ -182,7 +197,10 @@
      "nl": "2.408 m, de hoogste bergpas met een weg in de Pyreneeën.",
      "ru": "2408 м, самый высокий автомобильный перевал Пиренеев.",
      "uk": "2408 м, найвищий автомобільний перевал Піренеїв."
-    }
+    },
+    "img": "/images/routes/picks/envalira.jpg",
+    "credit": "Krzysztof Golik · CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:View_from_Port_d%27Envalira_(3).jpg"
    },
    {
     "name": "Bassin des Ladres, Ax-les-Thermes",
@@ -196,7 +214,10 @@
      "nl": "Openbaar bronwaterbassin op het plein: gratis voetenbad.",
      "ru": "Общественный бассейн с термальной водой на площади: можно погреть ноги бесплатно.",
      "uk": "Громадський басейн із термальною водою на площі: можна погріти ноги безкоштовно."
-    }
+    },
+    "img": "/images/routes/picks/ladres.jpg",
+    "credit": "MOSSOT · CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Ax-les-Thermes_-_Bassin_des_Ladres.jpg"
    },
    {
     "name": "Parking de la Vigne, Foix",
@@ -210,7 +231,10 @@
      "nl": "Gratis, met loospunt, onder het kasteel van Foix.",
      "ru": "Бесплатно, со сливом, под замком Фуа.",
      "uk": "Безкоштовно, зі зливом, під замком Фуа."
-    }
+    },
+    "img": "/images/routes/picks/foix.jpg",
+    "credit": "Krzysztof Golik · CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Castle_of_Foix_04.jpg"
    },
    {
     "name": "Aire de camping-cars de Carcassonne",
@@ -224,7 +248,10 @@
      "nl": "Betaald, het hele jaar open. De citadel ligt op een kwartier lopen.",
      "ru": "Платная, открыта круглый год. До крепости четверть часа пешком.",
      "uk": "Платна, відкрита цілий рік. До фортеці чверть години пішки."
-    }
+    },
+    "img": "/images/routes/picks/carcassonne.jpg",
+    "credit": "Daniel VILLAFRUELA. · CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Panorama_de_la_Cit%C3%A9_de_Carcassonne-20190903.jpg"
    },
    {
     "name": "Parking de Cap Dourats, Collioure",
@@ -238,7 +265,10 @@
      "nl": "Gemeentelijke camperplaats boven het dorp: €15 per 24 uur van november tot en met maart, anders €20.",
      "ru": "Муниципальная стоянка над городом: 15 € за 24 ч с ноября по март, 20 € в остальное время.",
      "uk": "Муніципальна стоянка над містом: 15 € за 24 год з листопада по березень, 20 € в інший час."
-    }
+    },
+    "img": "/images/routes/picks/collioure.jpg",
+    "credit": "Krzysztof Golik · CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Notre-Dame_des_Anges_church_of_Collioure_04.jpg"
    },
    {
     "name": "Amfiteatre de Tarragona",
@@ -252,7 +282,10 @@
      "nl": "Romeins amfitheater uit de 2e eeuw aan zee.",
      "ru": "Римский амфитеатр II века у самого моря.",
      "uk": "Римський амфітеатр II століття біля самого моря."
-    }
+    },
+    "img": "/images/routes/picks/tarragona.jpg",
+    "credit": "Bernard Gagnon · CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Tarragona_02.jpg"
    }
   ]
  },

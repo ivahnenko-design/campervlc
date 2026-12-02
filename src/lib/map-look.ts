@@ -59,6 +59,28 @@ const LABELS: Record<string, string> = {
   place_continent: "#dde8ea",
 };
 
+/** Rounded box that stretches around a label (road shields, name pills). */
+export function boxImage(fill: string, stroke: string, radius: number): ImageData {
+  const S = 40;
+  const c = document.createElement("canvas");
+  c.width = c.height = S;
+  const g = c.getContext("2d")!;
+  g.beginPath();
+  g.roundRect(2, 2, S - 4, S - 4, radius);
+  g.fillStyle = fill;
+  g.fill();
+  g.lineWidth = 2;
+  g.strokeStyle = stroke;
+  g.stroke();
+  return g.getImageData(0, 0, S, S);
+}
+export const BOX_OPTIONS = {
+  pixelRatio: 2,
+  stretchX: [[14, 26]] as [number, number][],
+  stretchY: [[14, 26]] as [number, number][],
+  content: [10, 8, 30, 32] as [number, number, number, number],
+};
+
 export function googleLook(map: MapLibreMap, lang: string) {
   const has = (id: string) => !!map.getLayer(id);
   for (const [id, props] of Object.entries(PAINT)) {
@@ -66,7 +88,12 @@ export function googleLook(map: MapLibreMap, lang: string) {
     for (const [k, v] of Object.entries(props)) map.setPaintProperty(id, k as never, v as never);
   }
   // Names: the visitor's language first, then Latin script, then the local name.
-  const name = ["coalesce", ["get", `name:${lang}`], ["get", "name:latin"], ["get", "name"]] as ExpressionSpecification;
+  const name = [
+    "coalesce",
+    ["get", `name:${lang}`],
+    ["get", "name:latin"],
+    ["get", "name"],
+  ] as ExpressionSpecification;
   for (const [id, color] of Object.entries(LABELS)) {
     if (!has(id)) continue;
     map.setPaintProperty(id, "text-color", color);
@@ -75,4 +102,25 @@ export function googleLook(map: MapLibreMap, lang: string) {
     map.setLayoutProperty(id, "text-field", name);
   }
   if (has("water_name")) map.setLayoutProperty("water_name", "text-field", name);
+  // Road numbers (A61, AP-7) on a pink shield.
+  if (has("highway_ref")) {
+    if (!map.hasImage("look-shield"))
+      map.addImage("look-shield", boxImage("#f2a7b0", "#6d2a34", 7), BOX_OPTIONS);
+    // The style ships this layer hidden and for motorways only.
+    map.setLayoutProperty("highway_ref", "visibility", "visible");
+    map.setFilter("highway_ref", [
+      "all",
+      ["has", "ref"],
+      ["match", ["get", "class"], ["motorway", "trunk", "primary"], true, false],
+    ]);
+    map.setLayoutProperty("highway_ref", "symbol-spacing", 480);
+    map.setLayoutProperty("highway_ref", "icon-rotation-alignment", "viewport");
+    map.setPaintProperty("highway_ref", "text-translate", [0, 0]);
+    map.setLayoutProperty("highway_ref", "icon-image", "look-shield");
+    map.setLayoutProperty("highway_ref", "icon-text-fit", "both");
+    map.setLayoutProperty("highway_ref", "icon-text-fit-padding", [1, 3, 1, 3]);
+    map.setLayoutProperty("highway_ref", "text-size", 10.5);
+    map.setPaintProperty("highway_ref", "text-color", "#3a0f17");
+    map.setPaintProperty("highway_ref", "text-halo-width", 0);
+  }
 }
