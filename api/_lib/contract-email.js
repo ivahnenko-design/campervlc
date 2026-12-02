@@ -378,7 +378,7 @@ export async function sendSignedEmails(contract, pdfBytes, deps = {}) {
   const signedName = contract.signed?.data?.fullName;
   if (signedName) contract = { ...contract, guestName: signedName };
   const attachment = {
-    filename: `contrato-alquiler-${contract.number || contract.id}.pdf`,
+    filename: `contrato-alquiler-${String(contract.number || contract.id).replace(/[\/\\]/g, "-")}.pdf`,
     content: Buffer.from(pdfBytes).toString("base64"),
   };
   // Guests in another language also get the informative translation of the clauses

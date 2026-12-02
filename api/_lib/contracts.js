@@ -169,13 +169,46 @@ export function uniqueContractNumber(base, others, selfId) {
 
 export const numberOf = (contract) => contract.number || contract.id;
 
-export function createContract(input, { now = Date.now(), provider = "own" } = {}) {
+/** "DD/MM-NN": the owner's numbering since 2026-12-02 (day/month of creation, NN-th of that day). */
+export const SEQ_NUMBER = /^(\d{2})\/(\d{2})-(\d{2,})$/;
+
+/** Madrid calendar date of a moment: "2026-11-07". */
+const madridDay = (ms) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+
+/**
+ * Next number for a contract created at `now`: 07/11-01 for the first one of 7 November,
+ * 07/11-02 for the second... Counted among the contracts of the same day (and year).
+ */
+export function nextContractNumber(others, now = Date.now()) {
+  const day = madridDay(now);
+  const [, mm, dd] = day.split("-");
+  let max = 0;
+  for (const c of others || []) {
+    const m = SEQ_NUMBER.exec(String(c.number || ""));
+    if (m && (c.numberDate || madridDay(c.createdAt || 0)) === day) max = Math.max(max, Number(m[3]));
+  }
+  return { number: `${dd}/${mm}-${String(max + 1).padStart(2, "0")}`, numberDate: day };
+}
+
+/** "07/11-01 de 07.11.2026" (Spanish documents); the number alone for old contracts. */
+export function numberWithDate(contract) {
+  const n = numberOf(contract);
+  if (!SEQ_NUMBER.test(String(contract.number || "")) || !contract.numberDate) return n;
+  const [y, m, d] = contract.numberDate.split("-");
+  return `${n} de ${d}.${m}.${y}`;
+}
+
+/** The number in a file name: slashes are not allowed there ("07-11-01"). */
+export const numberForFile = (contract) => String(numberOf(contract)).replace(/[\/\\]/g, "-");
+
+export function createContract(input, { now = Date.now(), provider = "own", others = [] } = {}) {
   const fields = validateInvite(input);
   const id = randomBytes(6).toString("hex");
   const token = newToken(id);
   const contract = {
     id,
-    number: contractNumber(fields.startDate, fields.guestName),
+    // The owner's numbering, given at once: 07/11-01 of 07.11.2026.
+    ...nextContractNumber(others, now),
     ...fields,
     version: CONTRACT_VERSION,
     provider,
@@ -252,6 +285,7 @@ export function publicView(contract) {
   return {
     id: contract.id,
     number: numberOf(contract),
+    numberDate: contract.numberDate || null,
     status: contract.status,
     version: contract.version,
     language: contract.language,

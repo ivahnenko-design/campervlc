@@ -47,7 +47,7 @@ export async function autoCreateContract(booking, { store, provider, now = Date.
     (c) => c.status !== "cancelled" && String(c.bookingRef || "").trim().toUpperCase() === ref,
   );
   if (existing) return { skipped: "exists", id: existing.id };
-  const { contract, token } = createContract(contractInputFromBooking(booking), { now, provider: provider.name });
+  const { contract, token } = createContract(contractInputFromBooking(booking), { now, provider: provider.name, others: await store.list() });
   const withNote = { ...contract, audit: [...contract.audit, { t: now, ev: "auto_from_booking" }] };
   await store.save(withNote);
   await provider.invite(withNote, token);

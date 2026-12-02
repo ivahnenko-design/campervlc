@@ -7,6 +7,8 @@ import {
   checkOtp,
   contractNumber,
   uniqueContractNumber,
+  SEQ_NUMBER,
+  numberForFile,
   DOC_SLOTS,
   createContract,
   decodeDocJpeg,
@@ -68,6 +70,7 @@ function adminRow(c) {
     id: c.id,
     extras: c.extras || [],
     number: c.number || c.id,
+    numberDate: c.numberDate || null,
     vehicleId: vehicleOf(c),
     status: c.status,
     guestName: c.guestName,
@@ -379,7 +382,7 @@ export function createContractHandlers({
           draft = await imports.get(body.importId).catch(() => null);
           if (draft && !canSee(staff, draftVehicle(draft.draft))) return forbidden(res);
         }
-        const { contract, token } = createContract({ ...body, vehicleId }, { now: now(), provider: provider.name });
+        const { contract, token } = createContract({ ...body, vehicleId }, { now: now(), provider: provider.name, others: await store.list() });
         contract.tokenSeal = sealToken(token, secret);
         await store.save(contract);
         const link = signingLink(token, contract.language);
@@ -595,11 +598,15 @@ export function createContractHandlers({
         }
         const basePdfBytes = await loadBasePdf(c);
         const basePdfHash = sha256(basePdfBytes);
-        const number = uniqueContractNumber(
-          contractNumber(c.startDate, data.fullName, data.surname && data.fullName.toUpperCase().includes(data.surname.toUpperCase()) ? data.surname : ""),
-          await store.list(),
-          c.id,
-        );
+        // Contracts numbered at creation (07/11-01) keep their number; older ones get the
+        // pickup-date + surname number now, as before.
+        const number = SEQ_NUMBER.test(String(c.number || ""))
+          ? c.number
+          : uniqueContractNumber(
+              contractNumber(c.startDate, data.fullName, data.surname && data.fullName.toUpperCase().includes(data.surname.toUpperCase()) ? data.surname : ""),
+              await store.list(),
+              c.id,
+            );
         const contractNow = { ...c, number };
         const acta = c.guestSignature.acta || null;
         // Card of a site booking (Stripe): "VISA **** 4242 · holder" on the particular conditions.
@@ -743,7 +750,7 @@ export function createContractHandlers({
           const acta = actas ? (await actas.get(c.id, "checkin").catch(() => null))?.acta : null;
           const pdf = await buildDraftPdf({ basePdfBytes: await loadBasePdf(c), contract: c, data: c.verification.data, acta, at: now() });
           res.setHeader("Content-Type", "application/pdf");
-          res.setHeader("Content-Disposition", `inline; filename="contrato-borrador-${c.number || c.id}.pdf"`);
+          res.setHeader("Content-Disposition", `inline; filename="contrato-borrador-${numberForFile(c)}.pdf"`);
           res.setHeader("Cache-Control", "no-store");
           return res.status(200).send(Buffer.from(pdf));
         }
@@ -755,7 +762,7 @@ export function createContractHandlers({
               : null;
           if (!pdf) return reply(res, 404, { error: "No signed PDF", code: "not_found" });
           res.setHeader("Content-Type", "application/pdf");
-          res.setHeader("Content-Disposition", `attachment; filename="contrato-alquiler-${c.number || c.id}.pdf"`);
+          res.setHeader("Content-Disposition", `attachment; filename="contrato-alquiler-${numberForFile(c)}.pdf"`);
           return res.status(200).send(pdf);
         }
         // First opening only, so the owner sees "opened" without a write per page view.

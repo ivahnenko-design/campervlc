@@ -84,7 +84,7 @@ export async function sendActaEmails(contract, acta, pdfBytes, deps = {}) {
   // Return: also the contract with annex I-B filled in and signed.
   if (deps.contractPdf) {
     attachments.push({
-      filename: `contrato-${contract.number || contract.id}-con-devolucion.pdf`,
+      filename: `contrato-${String(contract.number || contract.id).replace(/[\/\\]/g, "-")}-con-devolucion.pdf`,
       content: Buffer.from(deps.contractPdf).toString("base64"),
     });
   }

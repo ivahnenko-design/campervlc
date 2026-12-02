@@ -80,8 +80,14 @@ export function piecesV9(o) {
     if (b) out.push({ kind: "tick", page: b.page, cx: b.cx, cy: b.cy, text: "X" });
   };
 
-  // Before signing the number is not final (it gets the second surname, a suffix if taken).
-  const number = o.draft ? "(se asigna al firmar · assigned on signing)" : contract.number || contract.id;
+  // Numbered at creation (07/11-01 of 07.11.2026): final from the start, drafts included.
+  // Older contracts got their number at signing, so their drafts show a placeholder.
+  const seq = /^\d{2}\/\d{2}-\d{2,}$/.test(String(contract.number || "")) && contract.numberDate;
+  const number = seq
+    ? `${contract.number} de ${contract.numberDate.split("-").reverse().join(".")}`
+    : o.draft
+      ? "(se asigna al firmar · assigned on signing)"
+      : contract.number || contract.id;
   const date = dateOf(at);
   const v = blankValues(contract, data, { at, city, place });
 

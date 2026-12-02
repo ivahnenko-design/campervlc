@@ -374,7 +374,7 @@ test("in person: guest sends data, staff verify, guest signs on the staff device
   assert.equal(counter.code, 200, JSON.stringify(counter.body));
   stored = (await store.get(id)).contract;
   assert.equal(stored.status, "signed");
-  assert.match(stored.number, /^\d{8}_[A-Z-]+$/);
+  assert.match(stored.number, /^\d{2}\/\d{2}-\d{2}$/, "numbered at creation, kept at signing");
   assert.equal(stored.signed.ip, "203.0.113.7");
   assert.equal(stored.signed.data.docNumber, "AB1234568", "the verified data is the signed data");
   assert.ok(stored.signed.verified.at);
@@ -578,4 +578,20 @@ test("staff fill in the data and photograph the documents when the guest sent no
   assert.ok(c.submission.byStaff);
   assert.ok(c.audit.some((a) => a.ev === "filled_by_staff"));
   assert.equal(sent.submitted.length, 0);
+});
+
+test("contract numbers: DD/MM-NN of the day of creation, counted per day", async () => {
+  const { nextContractNumber, numberWithDate } = await import("./contracts.js");
+  const at = Date.parse("2026-11-07T10:00:00Z");
+  assert.deepEqual(nextContractNumber([], at), { number: "07/11-01", numberDate: "2026-11-07" });
+  const others = [
+    { number: "07/11-01", numberDate: "2026-11-07" },
+    { number: "07/11-02", numberDate: "2026-11-07" },
+    { number: "07/11-05", numberDate: "2025-11-07" },
+    { number: "20261107_PEREZ" },
+  ];
+  assert.equal(nextContractNumber(others, at).number, "07/11-03");
+  assert.equal(nextContractNumber(others, Date.parse("2026-11-08T08:00:00Z")).number, "08/11-01");
+  assert.equal(numberWithDate({ number: "07/11-03", numberDate: "2026-11-07" }), "07/11-03 de 07.11.2026");
+  assert.equal(numberWithDate({ id: "x", number: "20261107_PEREZ" }), "20261107_PEREZ");
 });

@@ -5,7 +5,7 @@
 // JSON record.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 const hexRgb = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
-import { contractPdfPathOf, vehicleView } from "./contracts.js";
+import { contractPdfPathOf, numberWithDate, vehicleView } from "./contracts.js";
 import { LAYOUT_V9, SIGNATURE_AREAS_V9, V9_PDF_PATH, piecesV9 } from "../../shared/contract-fill-v9.js";
 import { BLANKS_V8, DOC_LABEL, blankValues as sharedBlankValues, kmTotalText, rowRules } from "../../shared/contract-blanks.js";
 import { CHECKLIST_PRINTED, DAMAGE_TYPES, damageColor, EXTRA_LABELS, kmPlanFromExtras, newDamageMarks, rentalNights } from "../../shared/acta.js";
@@ -153,8 +153,8 @@ function stampHeader(pdf, font, contract, signedAt) {
     if (isV9(contract) && i === 0) return;
     const t = pdfText(
       isV9(contract)
-        ? `Contrato n.º ${contract.number || contract.id}`
-        : `Contrato n.º ${contract.number || contract.id}  ·  ${v.city || "Valencia"}, ${date}  ·  Página ${i + 1} de ${pages.length}`,
+        ? `Contrato n.º ${numberWithDate(contract)}`
+        : `Contrato n.º ${numberWithDate(contract)}  ·  ${v.city || "Valencia"}, ${date}  ·  Página ${i + 1} de ${pages.length}`,
     );
     // Page 1 carries it larger: number, place and date must be seen at a glance.
     const size = i === 0 ? 9.5 : 7.5;
@@ -551,7 +551,7 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
 
   text("HOJA DE DATOS Y FIRMA ELECTRONICA", { size: 14, f: bold });
   text(`Contrato de alquiler de autocaravana sin conductor - version ${contract.version} - CAMPER RETREAT S.L.`, { size: 8.5, color: grey });
-  text(`Contrato n.º ${contract.number || contract.id}${contract.bookingRef ? ` - Reserva ${contract.bookingRef}` : ""}`, { size: 8.5, color: grey });
+  text(`Contrato n.º ${numberWithDate(contract)}${contract.bookingRef ? ` - Reserva ${contract.bookingRef}` : ""}`, { size: 8.5, color: grey });
   y -= 6;
   rule();
 

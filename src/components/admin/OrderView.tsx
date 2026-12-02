@@ -20,6 +20,7 @@ type Api = (path: string, init?: RequestInit) => Promise<Response>;
 export interface OrderRow {
   id: string;
   number?: string;
+  numberDate?: string | null;
   status: string;
   guestName: string;
   email: string;
@@ -543,7 +544,10 @@ export function OrderView({
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-semibold">Договор</h2>
               {row.number && row.number !== row.id && (
-                <span className="font-mono text-xs text-muted-foreground">№ {row.number}</span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  № {row.number}
+                  {row.numberDate ? ` от ${row.numberDate.split("-").reverse().join(".")}` : ""}
+                </span>
               )}
             </div>
             <ol className="mt-3 space-y-2 text-sm">
