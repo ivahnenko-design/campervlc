@@ -20,7 +20,6 @@ import { Fleet } from "@/components/Fleet";
 import { HowItWorks } from "@/components/HowItWorks";
 import { BookingCalendar } from "@/components/BookingCalendar";
 import { SeasonStrip } from "@/components/SeasonStrip";
-import { Routes as RoutesSection } from "@/components/Routes";
 import { Reviews } from "@/components/Reviews";
 import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
@@ -89,7 +88,6 @@ function Index() {
         <SeasonStrip />
         <BookingCalendar />
         <Reviews />
-        <RoutesSection />
         <FAQ />
         <Contact />
       </main>

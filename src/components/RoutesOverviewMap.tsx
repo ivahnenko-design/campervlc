@@ -1,14 +1,14 @@
-import { googleLook } from "@/lib/map-look";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Navigation } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Lang } from "@/data/routes-content";
+import { googleLook } from "@/lib/map-look";
 
 /**
- * Home page: every route on one map. Pick a route (chip or line) to highlight it
- * and open its article, where the detailed map with stopovers lives.
- * Data: src/data/routes-overview.json (scripts/route-overview.mjs). The map
- * library loads only when the block scrolls into view.
+ * Every route on one interactive map (the first screen of the home page). The parent
+ * owns which route is selected: its cards and the lines on the map select the same one.
+ * Data: src/data/routes-overview.json (scripts/route-overview.mjs). Until the map
+ * library has loaded, `placeholder` is shown in its place.
  */
 
 interface Overview {
@@ -18,80 +18,66 @@ interface Overview {
   line: [number, number][];
 }
 
-const COLORS = [
-  "#F4A827",
-  "#38bdf8",
-  "#34d399",
-  "#fb7185",
-  "#a78bfa",
-  "#facc15",
-  "#2dd4bf",
-  "#f472b6",
-];
-
-const TEXT: Record<
-  Lang,
-  { title: string; lead: string; open: string; places: string; loading: string }
-> = {
-  es: {
-    title: "Todas las rutas en un mapa",
-    lead: "Elige una ruta para verla en el mapa. Dentro de cada una hay un mapa con áreas de autocaravanas, agua y vaciado.",
-    open: "Abrir la ruta",
-    places: "áreas y puntos de vaciado",
-    loading: "Cargando el mapa…",
-  },
-  en: {
-    title: "All routes on one map",
-    lead: "Pick a route to see it on the map. Each one has its own map of motorhome stopovers, water and waste points.",
-    open: "Open the route",
-    places: "stopovers and waste points",
-    loading: "Loading the map…",
-  },
-  de: {
-    title: "Alle Routen auf einer Karte",
-    lead: "Wähle eine Route, um sie auf der Karte zu sehen. Jede hat eine eigene Karte mit Stellplätzen, Wasser und Entsorgung.",
-    open: "Route öffnen",
-    places: "Stellplätze und Entsorgungspunkte",
-    loading: "Karte wird geladen…",
-  },
-  it: {
-    title: "Tutti gli itinerari su una mappa",
-    lead: "Scegli un itinerario per vederlo sulla mappa. Ognuno ha la sua mappa con aree di sosta, acqua e scarico.",
-    open: "Apri l'itinerario",
-    places: "aree di sosta e punti di scarico",
-    loading: "Caricamento della mappa…",
-  },
-  nl: {
-    title: "Alle routes op één kaart",
-    lead: "Kies een route om haar op de kaart te zien. Elke route heeft een eigen kaart met camperplaatsen, water en loospunten.",
-    open: "Route openen",
-    places: "camperplaatsen en loospunten",
-    loading: "Kaart laden…",
-  },
-  ru: {
-    title: "Все маршруты на одной карте",
-    lead: "Выберите маршрут, чтобы увидеть его на карте. Внутри каждого есть своя карта со стоянками для автодомов, водой и сливом.",
-    open: "Открыть маршрут",
-    places: "стоянок и точек слива",
-    loading: "Загружаем карту…",
-  },
-  uk: {
-    title: "Усі маршрути на одній карті",
-    lead: "Оберіть маршрут, щоб побачити його на карті. Усередині кожного є своя карта зі стоянками для автодомів, водою та зливом.",
-    open: "Відкрити маршрут",
-    places: "стоянок і точок зливу",
-    loading: "Завантажуємо карту…",
-  },
+/** Line colour of each route, shared with the cards under the map. */
+export const ROUTE_COLOR: Record<string, string> = {
+  "costa-blanca": "#34d399",
+  "valencia-barcelona": "#f472b6",
+  "pais-vasco": "#a78bfa",
+  andalucia: "#F4A827",
+  "costa-cantabrica": "#fb7185",
+  "portugal-norte": "#facc15",
+  "portugal-sur": "#2dd4bf",
+  "andorra-francia": "#38bdf8",
 };
 
-export function RoutesOverviewMap({ lang, names }: { lang: Lang; names: Record<string, string> }) {
+const TEXT: Record<Lang, { open: string; places: string; label: string }> = {
+  es: {
+    open: "Abrir la ruta",
+    places: "áreas y puntos de vaciado",
+    label: "Mapa de todas las rutas",
+  },
+  en: { open: "Open the route", places: "stopovers and waste points", label: "Map of all routes" },
+  de: {
+    open: "Route öffnen",
+    places: "Stellplätze und Entsorgungspunkte",
+    label: "Karte aller Routen",
+  },
+  it: {
+    open: "Apri l'itinerario",
+    places: "aree di sosta e punti di scarico",
+    label: "Mappa di tutti gli itinerari",
+  },
+  nl: {
+    open: "Route openen",
+    places: "camperplaatsen en loospunten",
+    label: "Kaart van alle routes",
+  },
+  ru: { open: "Открыть маршрут", places: "стоянок и точек слива", label: "Карта всех маршрутов" },
+  uk: { open: "Відкрити маршрут", places: "стоянок і точок зливу", label: "Карта всіх маршрутів" },
+};
+
+export function RoutesOverviewMap({
+  lang,
+  names,
+  active,
+  onActive,
+  placeholder,
+}: {
+  lang: Lang;
+  /** slug -> route name, for the routes to draw. */
+  names: Record<string, string>;
+  active: string | null;
+  onActive: (slug: string | null) => void;
+  placeholder?: ReactNode;
+}) {
   const tx = TEXT[lang] ?? TEXT.es;
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
-  const fit = useRef<(slug: string) => void>(() => {});
+  const fit = useRef<(slug: string | null) => void>(() => {});
+  const pick = useRef(onActive);
+  pick.current = onActive;
   const [routes, setRoutes] = useState<Overview[]>([]);
   const [ready, setReady] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
     const el = box.current;
@@ -128,13 +114,13 @@ export function RoutesOverviewMap({ lang, names }: { lang: Lang; names: Record<s
           mapRef.current = map;
           map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
           fit.current = (slug) => {
-            const r = list.find((x) => x.slug === slug);
-            if (r) map.fitBounds(boundsOf([r]), { padding: 40, duration: 700 });
+            const rs = slug ? list.filter((x) => x.slug === slug) : list;
+            if (rs.length) map.fitBounds(boundsOf(rs), { padding: slug ? 60 : 28, duration: 800 });
           };
           map.on("load", () => {
             if (dead) return;
             googleLook(map, lang);
-            list.forEach((r, i) => {
+            list.forEach((r) => {
               const id = `ov-${r.slug}`;
               map.addSource(id, {
                 type: "geojson",
@@ -150,9 +136,9 @@ export function RoutesOverviewMap({ lang, names }: { lang: Lang; names: Record<s
                 source: id,
                 layout: { "line-cap": "round", "line-join": "round" },
                 paint: {
-                  "line-color": COLORS[i % COLORS.length],
+                  "line-color": ROUTE_COLOR[r.slug] ?? "#F4A827",
                   "line-width": 3,
-                  "line-opacity": 0.85,
+                  "line-opacity": 0.9,
                 },
               });
               // A wide invisible line makes the route easy to hit with a finger.
@@ -162,7 +148,7 @@ export function RoutesOverviewMap({ lang, names }: { lang: Lang; names: Record<s
                 source: id,
                 paint: { "line-color": "#000", "line-width": 18, "line-opacity": 0 },
               });
-              map.on("click", `${id}-hit`, () => setActive(r.slug));
+              map.on("click", `${id}-hit`, () => pick.current(r.slug));
               map.on("mouseenter", `${id}-hit`, () => (map.getCanvas().style.cursor = "pointer"));
               map.on("mouseleave", `${id}-hit`, () => (map.getCanvas().style.cursor = ""));
             });
@@ -183,85 +169,53 @@ export function RoutesOverviewMap({ lang, names }: { lang: Lang; names: Record<s
       mapRef.current?.remove();
       mapRef.current = null;
     };
-    // Built once; the route names only label the chips outside the map.
+    // Built once per language; the names only decide which routes are drawn.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [lang]);
 
-  // Highlight the chosen route and fade the rest.
+  // Highlight the chosen route, fade the rest and frame it.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
+    const drawn = routes.some((r) => r.slug === active);
     for (const r of routes) {
       const id = `ov-${r.slug}`;
-      const on = !active || active === r.slug;
-      map.setPaintProperty(id, "line-opacity", on ? 0.95 : 0.18);
+      map.setPaintProperty(id, "line-opacity", !drawn || active === r.slug ? 0.95 : 0.2);
       map.setPaintProperty(id, "line-width", active === r.slug ? 5 : 3);
       if (active === r.slug) map.moveLayer(id);
     }
-    if (active) fit.current(active);
+    fit.current(drawn ? active : null);
   }, [active, ready, routes]);
 
   const chosen = routes.find((r) => r.slug === active);
 
   return (
-    <div className="mt-12">
-      <h3 className="font-display text-2xl text-foreground">{tx.title}</h3>
-      <p className="mt-2 text-sm text-muted-foreground max-w-3xl">{tx.lead}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {Object.keys(names).map((slug) => {
-          const i = routes.findIndex((r) => r.slug === slug);
-          return (
-            <button
-              key={slug}
-              type="button"
-              onClick={() => setActive(active === slug ? null : slug)}
-              aria-pressed={active === slug}
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs sm:text-sm transition ${
-                active === slug
-                  ? "border-primary/60 bg-surface text-foreground"
-                  : "border-border/60 text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <span
-                className="h-2.5 w-2.5 rounded-full"
-                style={{
-                  background: i >= 0 ? COLORS[i % COLORS.length] : "transparent",
-                  border: i >= 0 ? undefined : "1px solid currentColor",
-                }}
-              />
-              {names[slug]}
-            </button>
-          );
-        })}
-      </div>
-      <div className="relative mt-4 overflow-hidden rounded-2xl border border-border/60 bg-surface">
-        <div ref={box} className="h-[380px] sm:h-[520px] w-full" />
-        {!ready && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Navigation className="h-4 w-4 animate-pulse text-primary" />
-            {tx.loading}
+    <div
+      className="relative overflow-hidden rounded-2xl border border-border/60 bg-surface"
+      role="region"
+      aria-label={tx.label}
+    >
+      {!ready && placeholder && <div className="absolute inset-0">{placeholder}</div>}
+      <div ref={box} className={`h-[420px] w-full sm:h-[560px] ${ready ? "" : "opacity-0"}`} />
+      {chosen && ready && (
+        <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/90 px-4 py-3 backdrop-blur sm:left-3 sm:right-auto sm:min-w-[340px]">
+          <div>
+            <p className="font-display text-lg leading-tight text-foreground">
+              {names[chosen.slug]}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {chosen.km.toLocaleString(lang)} km · {chosen.places} {tx.places}
+            </p>
           </div>
-        )}
-        {chosen && (
-          <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/90 px-4 py-3 backdrop-blur">
-            <div>
-              <p className="font-display text-lg text-foreground leading-tight">
-                {names[chosen.slug]}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                {chosen.km.toLocaleString(lang)} km · {chosen.places} {tx.places}
-              </p>
-            </div>
-            <Link
-              to="/rutas/$slug"
-              params={{ slug: chosen.slug }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:brightness-110 transition"
-            >
-              {tx.open} <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        )}
-      </div>
+          <Link
+            to="/rutas/$slug"
+            params={{ slug: chosen.slug }}
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:brightness-110"
+          >
+            {tx.open} <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

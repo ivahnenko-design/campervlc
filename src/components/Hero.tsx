@@ -5,13 +5,15 @@ import { Link } from "@tanstack/react-router";
 import { Star, Users, Snowflake, Sun, PawPrint, ArrowRight, CalendarDays } from "lucide-react";
 import LAND from "@/data/iberia-land.json";
 import { EXTRAS, PRICES, longStayDiscountPct, withIva } from "@/utils/pricing";
+import { RoutesOverviewMap, ROUTE_COLOR } from "./RoutesOverviewMap";
+import type { Lang } from "@/data/routes-content";
 
 export const SLOGAN = "Rent. Retreat. Repeat.";
 
 /** dy: vertical label nudge in map px, for stops that sit almost on top of each other. */
 type Stop = { name: string; lat: number; lng: number; side?: "l" | "r"; dy?: number };
 type HeroRoute = {
-  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8";
+  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9";
   slug: string;
   /** Nights used for the "whole trip from" price; null = no fixed trip (festivals). */
   nights: number | null;
@@ -29,7 +31,11 @@ const VALENCIA: Stop = { name: "Valencia", lat: 39.47, lng: -0.38 };
 // Stops follow the order of the day-by-day guides in src/data/routes-content.ts.
 const ROUTES: HeroRoute[] = [
   {
-    id: "r1", slug: "costa-blanca", nights: 3, path: true, photo: "/images/routes/costa-blanca-hero-map.jpg",
+    id: "r1",
+    slug: "costa-blanca",
+    nights: 3,
+    path: true,
+    photo: "/images/routes/costa-blanca-hero-map.jpg",
     stops: [
       { name: "Cullera", lat: 39.16, lng: -0.25 },
       { name: "Gandía", lat: 38.97, lng: -0.18 },
@@ -41,7 +47,11 @@ const ROUTES: HeroRoute[] = [
     ],
   },
   {
-    id: "r4", slug: "valencia-barcelona", nights: 4, path: true, photo: "/images/routes/hero-valencia-barcelona-map.jpg",
+    id: "r4",
+    slug: "valencia-barcelona",
+    nights: 4,
+    path: true,
+    photo: "/images/routes/hero-valencia-barcelona-map.jpg",
     photoCredit: "Juan Emilio Prades Bel · CC BY 4.0",
     stops: [
       { name: "Benicàssim", lat: 40.05, lng: 0.07 },
@@ -53,7 +63,11 @@ const ROUTES: HeroRoute[] = [
     ],
   },
   {
-    id: "r2", slug: "pais-vasco", nights: 10, path: true, photo: "/images/routes/hero-pais-vasco-map.jpg",
+    id: "r2",
+    slug: "pais-vasco",
+    nights: 10,
+    path: true,
+    photo: "/images/routes/hero-pais-vasco-map.jpg",
     photoCredit: "Juanedc · CC BY 2.0",
     stops: [
       { name: "Teruel", lat: 40.34, lng: -1.11 },
@@ -65,7 +79,11 @@ const ROUTES: HeroRoute[] = [
     ],
   },
   {
-    id: "r3", slug: "andalucia", nights: 10, path: true, photo: "/images/routes/hero-andalucia-map.jpg",
+    id: "r3",
+    slug: "andalucia",
+    nights: 10,
+    path: true,
+    photo: "/images/routes/hero-andalucia-map.jpg",
     stops: [
       { name: "Granada", lat: 37.18, lng: -3.6 },
       { name: "Ronda", lat: 36.74, lng: -5.17, side: "l" },
@@ -75,7 +93,11 @@ const ROUTES: HeroRoute[] = [
     ],
   },
   {
-    id: "r8", slug: "costa-cantabrica", nights: 6, path: true, photo: "/images/routes/costa-cantabrica-hero-map.jpg",
+    id: "r8",
+    slug: "costa-cantabrica",
+    nights: 6,
+    path: true,
+    photo: "/images/routes/costa-cantabrica-hero-map.jpg",
     // Castro Urdiales, Liencres and Llanes sit too close to these at this zoom to label legibly.
     stops: [
       { name: "Bilbao", lat: 43.26, lng: -2.93, side: "r", dy: 4 },
@@ -86,7 +108,11 @@ const ROUTES: HeroRoute[] = [
     ],
   },
   {
-    id: "r6", slug: "portugal-norte", nights: 10, path: true, photo: "/images/routes/portugal-norte-hero-map.jpg",
+    id: "r6",
+    slug: "portugal-norte",
+    nights: 10,
+    path: true,
+    photo: "/images/routes/portugal-norte-hero-map.jpg",
     stops: [
       { name: "Salamanca", lat: 40.97, lng: -5.66 },
       { name: "Douro (Pinhão)", lat: 41.19, lng: -7.55 },
@@ -100,7 +126,11 @@ const ROUTES: HeroRoute[] = [
     ],
   },
   {
-    id: "r7", slug: "portugal-sur", nights: 7, path: true, photo: "/images/routes/portugal-sur-hero-map.jpg",
+    id: "r7",
+    slug: "portugal-sur",
+    nights: 7,
+    path: true,
+    photo: "/images/routes/portugal-sur-hero-map.jpg",
     photoCredit: "Tobi 87 · CC BY-SA 3.0",
     stops: [
       { name: "Córdoba", lat: 37.88, lng: -4.78 },
@@ -113,7 +143,25 @@ const ROUTES: HeroRoute[] = [
     ],
   },
   {
-    id: "r5", slug: "festivales-2027", nights: null, path: false, photo: "/images/routes/festivales-2027-hero-map.jpg",
+    id: "r9",
+    slug: "andorra-francia",
+    nights: 7,
+    path: true,
+    stops: [
+      { name: "Cardona", lat: 41.91, lng: 1.68, side: "l" },
+      { name: "Andorra", lat: 42.51, lng: 1.52, side: "l" },
+      { name: "Foix", lat: 42.97, lng: 1.61, side: "l" },
+      { name: "Carcassonne", lat: 43.21, lng: 2.36 },
+      { name: "Collioure", lat: 42.53, lng: 3.07 },
+      { name: "Tarragona", lat: 41.12, lng: 1.25 },
+    ],
+  },
+  {
+    id: "r5",
+    slug: "festivales-2027",
+    nights: null,
+    path: false,
+    photo: "/images/routes/festivales-2027-hero-map.jpg",
     stops: [
       { name: "FIB · Rototom", lat: 40.05, lng: 0.07 },
       { name: "Arenal Sound", lat: 39.89, lng: -0.08 },
@@ -156,14 +204,27 @@ function ortho(lat: number, lng: number) {
 function project(points: Stop[], insetRight = 0, insetBottom = 0) {
   const ps = points.map((p) => ortho(p.lat, p.lng));
   let [x0, x1, y0, y1] = [
-    Math.min(...ps.map((p) => p.x)), Math.max(...ps.map((p) => p.x)),
-    Math.min(...ps.map((p) => p.y)), Math.max(...ps.map((p) => p.y)),
+    Math.min(...ps.map((p) => p.x)),
+    Math.max(...ps.map((p) => p.x)),
+    Math.min(...ps.map((p) => p.y)),
+    Math.max(...ps.map((p) => p.y)),
   ];
   // Never zoom closer than ~1.4° so short routes keep some context.
   const minSpan = 1.4 * RAD;
-  if (x1 - x0 < minSpan) { const c = (x0 + x1) / 2; x0 = c - minSpan / 2; x1 = c + minSpan / 2; }
-  if (y1 - y0 < minSpan) { const c = (y0 + y1) / 2; y0 = c - minSpan / 2; y1 = c + minSpan / 2; }
-  const k = Math.min((W - insetRight - PAD * 2) / (x1 - x0), (H - insetBottom - PAD * 2) / (y1 - y0));
+  if (x1 - x0 < minSpan) {
+    const c = (x0 + x1) / 2;
+    x0 = c - minSpan / 2;
+    x1 = c + minSpan / 2;
+  }
+  if (y1 - y0 < minSpan) {
+    const c = (y0 + y1) / 2;
+    y0 = c - minSpan / 2;
+    y1 = c + minSpan / 2;
+  }
+  const k = Math.min(
+    (W - insetRight - PAD * 2) / (x1 - x0),
+    (H - insetBottom - PAD * 2) / (y1 - y0),
+  );
   const ox = (W - insetRight - (x1 - x0) * k) / 2;
   const oy = (H - insetBottom - (y1 - y0) * k) / 2;
   const at = (lat: number, lng: number) => {
@@ -174,18 +235,28 @@ function project(points: Stop[], insetRight = 0, insetBottom = 0) {
   const latMax = Math.max(...points.map((p) => p.lat));
   const lngMin = Math.min(...points.map((p) => p.lng));
   const lngMax = Math.max(...points.map((p) => p.lng));
-  return { at, k, span: Math.max(latMax - latMin, lngMax - lngMin, 1.4), box: { latMin, latMax, lngMin, lngMax } };
+  return {
+    at,
+    k,
+    span: Math.max(latMax - latMin, lngMax - lngMin, 1.4),
+    box: { latMin, latMax, lngMin, lngMax },
+  };
 }
 
 /** Fine graticule: thin lines every `step` degrees, slightly stronger whole degrees. */
-function graticule(at: (lat: number, lng: number) => { x: number; y: number }, box: { latMin: number; latMax: number; lngMin: number; lngMax: number }, span: number) {
+function graticule(
+  at: (lat: number, lng: number) => { x: number; y: number },
+  box: { latMin: number; latMax: number; lngMin: number; lngMax: number },
+  span: number,
+) {
   const step = span > 5 ? 0.5 : span > 2.5 ? 0.25 : 0.2;
   const m = Math.max(3, span);
   const la0 = Math.floor((box.latMin - m) / step) * step;
   const la1 = box.latMax + m;
   const lo0 = Math.floor((box.lngMin - m) / step) * step;
   const lo1 = box.lngMax + m;
-  const line = (pts: { x: number; y: number }[]) => pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("");
+  const line = (pts: { x: number; y: number }[]) =>
+    pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("");
   const minor: string[] = [];
   const major: string[] = [];
   const isMajor = (v: number) => Math.abs(v - Math.round(v)) < 1e-6;
@@ -203,13 +274,30 @@ function graticule(at: (lat: number, lng: number) => { x: number; y: number }, b
   for (let la = Math.ceil(la0); la <= la1; la++) {
     // Label each whole parallel where it crosses the left edge of the frame.
     let best: { x: number; y: number } | null = null;
-    for (let lo = lo0; lo <= lo1; lo += 0.05) { const p = at(la, lo); if (p.x >= 8) { best = p; break; } }
+    for (let lo = lo0; lo <= lo1; lo += 0.05) {
+      const p = at(la, lo);
+      if (p.x >= 8) {
+        best = p;
+        break;
+      }
+    }
     if (best && best.y > 18 && best.y < H - 10) labels.push({ t: `${la}°N`, x: 10, y: best.y - 6 });
   }
   for (let lo = Math.ceil(lo0); lo <= lo1; lo++) {
     let best: { x: number; y: number } | null = null;
-    for (let la = la0; la <= la1; la += 0.05) { const p = at(la, lo); if (p.y <= H - 8) { best = p; break; } }
-    if (best && best.x > 40 && best.x < W - 40) labels.push({ t: lo === 0 ? "0°" : `${Math.abs(lo)}°${lo < 0 ? "W" : "E"}`, x: best.x + 6, y: H - 12 });
+    for (let la = la0; la <= la1; la += 0.05) {
+      const p = at(la, lo);
+      if (p.y <= H - 8) {
+        best = p;
+        break;
+      }
+    }
+    if (best && best.x > 40 && best.x < W - 40)
+      labels.push({
+        t: lo === 0 ? "0°" : `${Math.abs(lo)}°${lo < 0 ? "W" : "E"}`,
+        x: best.x + 6,
+        y: H - 12,
+      });
   }
   return { minor, major, labels };
 }
@@ -224,8 +312,14 @@ function smoothPath(pts: { x: number; y: number }[], tension = 0.5) {
     const p1 = pts[i];
     const p2 = pts[i + 1];
     const p3 = pts[i + 2] ?? p2;
-    const c1 = { x: p1.x + ((p2.x - p0.x) / 6) * tension * 2, y: p1.y + ((p2.y - p0.y) / 6) * tension * 2 };
-    const c2 = { x: p2.x - ((p3.x - p1.x) / 6) * tension * 2, y: p2.y - ((p3.y - p1.y) / 6) * tension * 2 };
+    const c1 = {
+      x: p1.x + ((p2.x - p0.x) / 6) * tension * 2,
+      y: p1.y + ((p2.y - p0.y) / 6) * tension * 2,
+    };
+    const c2 = {
+      x: p2.x - ((p3.x - p1.x) / 6) * tension * 2,
+      y: p2.y - ((p3.y - p1.y) / 6) * tension * 2,
+    };
     d += ` C${f(c1.x)},${f(c1.y)} ${f(c2.x)},${f(c2.y)} ${f(p2.x)},${f(p2.y)}`;
   }
   return d;
@@ -240,9 +334,28 @@ function MapPhoto({ href }: { href: string }) {
   const c = { x: W - PW - PM, y: H - PH - PM };
   return (
     <g>
-      <clipPath id="map-photo-clip"><rect x={c.x} y={c.y} width={PW} height={PH} rx="14" /></clipPath>
-      <image href={href} x={c.x} y={c.y} width={PW} height={PH} preserveAspectRatio="xMidYMid slice" clipPath="url(#map-photo-clip)" />
-      <rect x={c.x} y={c.y} width={PW} height={PH} rx="14" fill="none" stroke="var(--color-background)" strokeWidth="5" />
+      <clipPath id="map-photo-clip">
+        <rect x={c.x} y={c.y} width={PW} height={PH} rx="14" />
+      </clipPath>
+      <image
+        href={href}
+        x={c.x}
+        y={c.y}
+        width={PW}
+        height={PH}
+        preserveAspectRatio="xMidYMid slice"
+        clipPath="url(#map-photo-clip)"
+      />
+      <rect
+        x={c.x}
+        y={c.y}
+        width={PW}
+        height={PH}
+        rx="14"
+        fill="none"
+        stroke="var(--color-background)"
+        strokeWidth="5"
+      />
     </g>
   );
 }
@@ -268,7 +381,15 @@ function RouteMap({ route, label, sea }: { route: HeroRoute; label: string; sea:
       pr = a.k >= b.k ? a : b;
     }
     const land = (LAND as number[][][])
-      .map((ring) => ring.map(([lng, lat], i) => { const q = pr.at(lat, lng); return `${i ? "L" : "M"}${q.x.toFixed(1)},${q.y.toFixed(1)}`; }).join("") + "Z")
+      .map(
+        (ring) =>
+          ring
+            .map(([lng, lat], i) => {
+              const q = pr.at(lat, lng);
+              return `${i ? "L" : "M"}${q.x.toFixed(1)},${q.y.toFixed(1)}`;
+            })
+            .join("") + "Z",
+      )
       .join("");
     return { at: pr.at, grid: graticule(pr.at, pr.box, pr.span), land };
   }, [route.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -288,20 +409,61 @@ function RouteMap({ route, label, sea }: { route: HeroRoute; label: string; sea:
       <rect width={W} height={H} fill="#122036" />
       <path d={land} fill="#1f3f66" stroke="#5b7ea6" strokeWidth="1.2" strokeLinejoin="round" />
       <rect width={W} height={H} fill="url(#globe-glow)" />
-      <g fill="none" stroke="currentColor" className="text-muted-foreground" strokeWidth="0.6" opacity="0.18">
-        {grid.minor.map((p, i) => <path key={`n${i}`} d={p} />)}
+      <g
+        fill="none"
+        stroke="currentColor"
+        className="text-muted-foreground"
+        strokeWidth="0.6"
+        opacity="0.18"
+      >
+        {grid.minor.map((p, i) => (
+          <path key={`n${i}`} d={p} />
+        ))}
       </g>
-      <g fill="none" stroke="currentColor" className="text-muted-foreground" strokeWidth="1" opacity="0.4">
-        {grid.major.map((p, i) => <path key={`j${i}`} d={p} />)}
+      <g
+        fill="none"
+        stroke="currentColor"
+        className="text-muted-foreground"
+        strokeWidth="1"
+        opacity="0.4"
+      >
+        {grid.major.map((p, i) => (
+          <path key={`j${i}`} d={p} />
+        ))}
       </g>
-      <g className="fill-muted-foreground" fontSize="11" fontFamily="var(--font-mono)" opacity="0.8">
-        {grid.labels.map((l) => <text key={l.t} x={l.x} y={l.y}>{l.t}</text>)}
+      <g
+        className="fill-muted-foreground"
+        fontSize="11"
+        fontFamily="var(--font-mono)"
+        opacity="0.8"
+      >
+        {grid.labels.map((l) => (
+          <text key={l.t} x={l.x} y={l.y}>
+            {l.t}
+          </text>
+        ))}
       </g>
       {!["r2", "r3", "r6", "r7", "r8"].includes(route.id) && (
-        <text x={Math.min(seaPos.x, W - 16)} y={seaPos.y} textAnchor={seaPos.x > W - 160 ? "end" : "start"} className="fill-muted-foreground" fontSize="15" fontStyle="italic" opacity="0.7">{sea}</text>
+        <text
+          x={Math.min(seaPos.x, W - 16)}
+          y={seaPos.y}
+          textAnchor={seaPos.x > W - 160 ? "end" : "start"}
+          className="fill-muted-foreground"
+          fontSize="15"
+          fontStyle="italic"
+          opacity="0.7"
+        >
+          {sea}
+        </text>
       )}
       <AnimatePresence mode="wait" initial={false}>
-        <motion.g key={route.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.25 }}>
+        <motion.g
+          key={route.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: reduce ? 0 : 0.25 }}
+        >
           {route.path && (
             <motion.path
               d={d}
@@ -319,8 +481,23 @@ function RouteMap({ route, label, sea }: { route: HeroRoute; label: string; sea:
             const right = p.side ? p.side === "r" : p.x < W * 0.62;
             return (
               <g key={p.name}>
-                <circle cx={p.x} cy={p.y} r={i === 0 ? 9 : 6} className={i === 0 ? "fill-primary" : "fill-foreground"} />
-                {i === 0 && <circle cx={p.x} cy={p.y} r="16" fill="none" className="stroke-primary" strokeWidth="2" opacity="0.5" />}
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r={i === 0 ? 9 : 6}
+                  className={i === 0 ? "fill-primary" : "fill-foreground"}
+                />
+                {i === 0 && (
+                  <circle
+                    cx={p.x}
+                    cy={p.y}
+                    r="16"
+                    fill="none"
+                    className="stroke-primary"
+                    strokeWidth="2"
+                    opacity="0.5"
+                  />
+                )}
                 <text
                   x={p.x + (right ? 14 : -14)}
                   y={p.y + 5 + (p.dy ?? 0)}
@@ -344,109 +521,168 @@ function RouteMap({ route, label, sea }: { route: HeroRoute; label: string; sea:
   );
 }
 
+/** Photo of each route card (the hero photo of its article). */
+const CARD_PHOTO: Record<HeroRoute["id"], string> = {
+  r1: "/images/routes/costa-blanca-hero.jpg",
+  r2: "/images/routes/hero-pais-vasco.jpg",
+  r3: "/images/routes/hero-andalucia.jpg",
+  r4: "/images/routes/hero-valencia-barcelona.jpg",
+  r5: "/images/routes/festivales-2027-hero.jpg",
+  r6: "/images/routes/portugal-norte-hero.jpg",
+  r7: "/images/routes/portugal-sur-hero.jpg",
+  r8: "/images/routes/costa-cantabrica-hero.jpg",
+  r9: "/images/routes/andorra-hero.jpg",
+};
+
 export function Hero() {
-  const { t } = useTranslation();
-  const [active, setActive] = useState<HeroRoute["id"]>("r1");
-  // Touch screens: the first tap on a route only selects it (map, price,
-  // buttons below update); a tap on the already selected route opens it.
+  const { t, i18n } = useTranslation();
+  const lang = (i18n.language?.slice(0, 2) || "es") as Lang;
+  const [active, setActive] = useState<HeroRoute["id"] | null>(null);
+  // Touch screens: the first tap on a card only selects it (the map zooms to the
+  // route); a tap on the already selected card opens the article.
   // Captured on pointerdown, before the emulated mouseenter/focus select it.
   const tap = useRef<{ touch: boolean; wasActive: boolean }>({ touch: false, wasActive: false });
-  const route = ROUTES.find((r) => r.id === active) ?? ROUTES[0];
+  const route = ROUTES.find((r) => r.id === active) ?? null;
   const days = (r: HeroRoute) =>
     `${t(`routes.${r.id}_dur`)} ${t(`routes.${r.id}_unit`, { defaultValue: t("routes.days") })}`;
+  // Routes with a line on the map (the festivals are separate venues, not a trip).
+  const names = useMemo(
+    () =>
+      Object.fromEntries(
+        ROUTES.filter((r) => r.path).map((r) => [r.slug, t(`routes.${r.id}_name`)]),
+      ),
+    [t],
+  );
 
   return (
     <section id="top" className="relative w-full overflow-hidden pt-28 pb-4 sm:pt-32 lg:pb-8">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14 lg:px-8">
-        <div className="min-w-0">
-          <p className="font-poster text-xl uppercase tracking-[0.06em] text-primary sm:text-2xl">{SLOGAN}</p>
-          {/* The H1 carries the search phrase (small line) and the poster question. */}
-          <h1 className="mt-3">
-            <span className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:text-sm">
-              {t("hero.h1Keyword")}
-            </span>
-            <span className="font-poster mt-2 block text-5xl uppercase leading-[1.02] text-foreground text-balance sm:text-6xl lg:text-7xl">
-              {t("hero.question")}
-            </span>
-          </h1>
-          <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">{t("hero.routesSub")}</p>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end lg:gap-14">
+          <div className="min-w-0">
+            <p className="font-poster text-xl uppercase tracking-[0.06em] text-primary sm:text-2xl">
+              {SLOGAN}
+            </p>
+            {/* The H1 carries the search phrase (small line) and the poster question. */}
+            <h1 className="mt-3">
+              <span className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:text-sm">
+                {t("hero.h1Keyword")}
+              </span>
+              <span className="font-poster mt-2 block text-5xl uppercase leading-[1.02] text-foreground text-balance sm:text-6xl lg:text-7xl">
+                {t("hero.question")}
+              </span>
+            </h1>
+          </div>
+          <div className="min-w-0">
+            <p className="max-w-xl text-base text-muted-foreground sm:text-lg">
+              {t("hero.routesSub")}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href="#booking"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground glow-amber"
+              >
+                <CalendarDays className="h-4 w-4" /> {t("hero.chooseDates")}
+              </a>
+              <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+                <Badge icon={<Star className="h-3.5 w-3.5 fill-primary text-primary" />}>
+                  {t("hero.badges.rating")}
+                </Badge>
+                <Badge icon={<Users className="h-3.5 w-3.5" />}>{t("hero.badges.capacity")}</Badge>
+                <Badge icon={<Snowflake className="h-3.5 w-3.5" />}>{t("hero.badges.ac")}</Badge>
+                <Badge icon={<Sun className="h-3.5 w-3.5" />}>{t("hero.badges.solar")}</Badge>
+                <Badge icon={<PawPrint className="h-3.5 w-3.5" />}>{t("hero.badges.pet")}</Badge>
+              </div>
+            </div>
+          </div>
+        </div>
 
-          <ul className="mt-7 grid gap-2.5" aria-label={t("routes.title")}>
+        {/* All routes on one interactive map; the drawn route map stands in until it loads. */}
+        <div className="mt-8">
+          <RoutesOverviewMap
+            lang={lang}
+            names={names}
+            active={route?.path ? route.slug : null}
+            onActive={(slug) => setActive(ROUTES.find((r) => r.slug === slug)?.id ?? null)}
+            placeholder={
+              <RouteMap route={ROUTES[0]} label={t("hero.mapLabel")} sea={t("hero.sea")} />
+            }
+          />
+        </div>
+
+        {/* Route cards: hover or tap selects the route on the map, a second tap or a click opens the article. */}
+        <div id="routes" className="mt-8 scroll-mt-24">
+          <h2 className="font-display text-2xl text-foreground sm:text-3xl">{t("routes.title")}</h2>
+          <p className="mt-1.5 text-sm text-muted-foreground">{t("routes.subtitle")}</p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {ROUTES.map((r) => {
               const on = r.id === active;
               return (
                 <li key={r.id}>
-                <Link
-                  to="/rutas/$slug"
-                  params={{ slug: r.slug }}
-                  aria-current={on ? "true" : undefined}
-                  onPointerDown={(e) => {
-                    tap.current = { touch: e.pointerType !== "mouse", wasActive: on };
-                  }}
-                  onClick={(e) => {
-                    if (tap.current.touch && !tap.current.wasActive) {
-                      e.preventDefault();
-                      setActive(r.id);
-                    }
-                    tap.current = { touch: false, wasActive: false };
-                  }}
-                  onMouseEnter={() => setActive(r.id)}
-                  onFocus={() => setActive(r.id)}
-                  className={`group flex items-center justify-between gap-4 rounded-xl border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                    on ? "border-primary bg-surface" : "border-border/60 bg-surface/40 hover:border-border"
-                  }`}
-                >
-                  <span className="min-w-0">
-                    <span className="block font-medium text-foreground">{t(`routes.${r.id}_name`)}</span>
-                    <span className="block text-xs text-muted-foreground">{days(r)}</span>
-                  </span>
-                  <span className="flex shrink-0 items-center gap-2">
-                    <span className="font-poster text-lg text-primary [word-spacing:0.18em]">
-                      {r.nights ? t("hero.tripFrom", { price: groupThousands(tripPrice(r.nights)) }) : t("hero.tripFrom", { price: "420" })}
+                  <Link
+                    to="/rutas/$slug"
+                    params={{ slug: r.slug }}
+                    aria-current={on ? "true" : undefined}
+                    onPointerDown={(e) => {
+                      tap.current = { touch: e.pointerType !== "mouse", wasActive: on };
+                    }}
+                    onClick={(e) => {
+                      if (tap.current.touch && !tap.current.wasActive) {
+                        e.preventDefault();
+                        setActive(r.id);
+                      }
+                      tap.current = { touch: false, wasActive: false };
+                    }}
+                    onMouseEnter={() => setActive(r.id)}
+                    onFocus={() => setActive(r.id)}
+                    className={`group relative flex min-h-[168px] flex-col justify-end overflow-hidden rounded-2xl border p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                      on ? "border-primary" : "border-border/60 hover:border-border"
+                    }`}
+                  >
+                    <img
+                      src={CARD_PHOTO[r.id]}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/10" />
+                    <span className="relative flex items-end justify-between gap-3">
+                      <span className="min-w-0">
+                        <span className="flex items-center gap-2">
+                          {r.path && (
+                            <span
+                              className="h-2.5 w-2.5 shrink-0 rounded-full"
+                              style={{ background: ROUTE_COLOR[r.slug] }}
+                            />
+                          )}
+                          <span className="font-display text-xl leading-tight text-foreground">
+                            {t(`routes.${r.id}_name`)}
+                          </span>
+                        </span>
+                        <span className="mt-1 block text-xs text-foreground/75">
+                          {days(r)} · {t(`routes.${r.id}_high`)}
+                        </span>
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1.5">
+                        <span className="font-poster text-lg text-primary [word-spacing:0.18em]">
+                          {r.nights
+                            ? t("hero.tripFrom", { price: groupThousands(tripPrice(r.nights)) })
+                            : t("hero.tripFrom", { price: "420" })}
+                        </span>
+                        <ArrowRight className="h-4 w-4 text-foreground/70 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                      </span>
                     </span>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
-                  </span>
-                </Link>
+                  </Link>
                 </li>
               );
             })}
           </ul>
-          <p className="mt-3 text-xs text-muted-foreground">
-            {route.nights ? t("hero.tripNote", { n: route.nights }) : t("hero.festNote")}
+          <p className="mt-3 min-h-4 text-xs text-muted-foreground">
+            {route
+              ? route.nights
+                ? t("hero.tripNote", { n: route.nights })
+                : t("hero.festNote")
+              : ""}
           </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href="#booking"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground glow-amber"
-            >
-              <CalendarDays className="h-4 w-4" /> {t("hero.chooseDates")}
-            </a>
-            <Link
-              to="/rutas/$slug"
-              params={{ slug: route.slug }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors"
-            >
-              {t("hero.viewRoute")} <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-
-        <div className="relative min-w-0">
-          <div className="relative aspect-[15/16] w-full overflow-hidden rounded-2xl border border-border/60 bg-surface">
-            <RouteMap route={route} label={t("hero.mapLabel")} sea={t("hero.sea")} />
-            <div className="absolute left-4 top-4 rounded-lg bg-background/85 px-3 py-1.5 text-xs text-foreground backdrop-blur">
-              {t(`routes.${route.id}_name`)} · {days(route)}
-            </div>
-          </div>
-          {route.photoCredit && <p className="mt-1.5 text-right text-[11px] text-muted-foreground">Foto: {route.photoCredit}</p>}
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
-            <Badge icon={<Star className="h-3.5 w-3.5 fill-primary text-primary" />}>{t("hero.badges.rating")}</Badge>
-            <Badge icon={<Users className="h-3.5 w-3.5" />}>{t("hero.badges.capacity")}</Badge>
-            <Badge icon={<Snowflake className="h-3.5 w-3.5" />}>{t("hero.badges.ac")}</Badge>
-            <Badge icon={<Sun className="h-3.5 w-3.5" />}>{t("hero.badges.solar")}</Badge>
-            <Badge icon={<PawPrint className="h-3.5 w-3.5" />}>{t("hero.badges.pet")}</Badge>
-          </div>
         </div>
       </div>
     </section>
