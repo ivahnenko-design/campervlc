@@ -193,9 +193,13 @@ export function fmtDay(iso, lang) {
   }
 }
 
+// Dark mode of some mail apps (iOS Mail with ukr.net, Gmail) darkens a flat amber to brown;
+// a background *image* of the same colour is left alone, so the button keeps the brand amber.
+const AMBER_FILL = `background-color:${AMBER};background-image:linear-gradient(${AMBER},${AMBER})`;
+
 function button(href, label) {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 8px"><tr><td align="center" bgcolor="${AMBER}" style="border-radius:999px">
-<a target="_blank" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:${NAVY};text-decoration:none;border-radius:999px" href="${href}">${label}&nbsp;&rarr;</a>
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 8px"><tr><td align="center" bgcolor="${AMBER}" style="border-radius:999px;${AMBER_FILL}">
+<a target="_blank" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:${NAVY};text-decoration:none;border-radius:999px;${AMBER_FILL}" href="${href}">${label}&nbsp;&rarr;</a>
 </td></tr></table>`;
 }
 
