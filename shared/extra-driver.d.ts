@@ -5,3 +5,4 @@ export const MAIN_TO_EXTRA: Record<string, string>;
 export function hasExtraDriver(data: Record<string, string> | null | undefined): boolean;
 export function extraAsMain(data: Record<string, string> | null | undefined): Record<string, string>;
 export function missingExtra(data: Record<string, string> | null | undefined): string[];
+export const OPTIONAL_EXTRA: Set<string>;

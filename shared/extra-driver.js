@@ -26,6 +26,9 @@ export const EXTRA_KEYS = EXTRA_FIELDS.map((f) => f[0]);
 export const EXTRA_TO_MAIN = Object.fromEntries(EXTRA_FIELDS.map(([k, m]) => [k, m]));
 export const MAIN_TO_EXTRA = Object.fromEntries(EXTRA_FIELDS.map(([k, m]) => [m, k]));
 
+/** Like the main driver, the licence number may stay empty. */
+export const OPTIONAL_EXTRA = new Set(["extraDriverLicense"]);
+
 export const hasExtraDriver = (data) => !!String(data?.extraDriverName || "").trim();
 
 /** The additional driver's data under the main driver's keys (for the shared rules). */
@@ -36,5 +39,5 @@ export function extraAsMain(data) {
 /** Keys still empty for an additional driver that was started. */
 export function missingExtra(data) {
   if (!hasExtraDriver(data)) return [];
-  return EXTRA_KEYS.filter((k) => !String(data?.[k] || "").trim());
+  return EXTRA_KEYS.filter((k) => !OPTIONAL_EXTRA.has(k) && !String(data?.[k] || "").trim());
 }

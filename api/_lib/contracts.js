@@ -339,8 +339,6 @@ const REQUIRED = [
   ["postalCode", 20],
   ["country", 60],
   ["phone", 40],
-  // The Interior Ministry rejects a rental report without the licence number.
-  ["licenseNumber", 40],
   ["licenseCountry", 60],
   ["licenseIssued", 10],
   ["licenseBSince", 10],
@@ -349,7 +347,9 @@ const REQUIRED = [
 ];
 // sex and docSupport (Spanish DNI/NIE card number): data the Interior Ministry
 // asks for every rental (Real Decreto 933/2021, annex II).
-const OPTIONAL = [["surname", 80], ["docSupport", 20]];
+// licenseNumber: optional for the guest; the ministry report still needs it and the
+// staff add it from the licence photo (shared/ses-xml.js flags it when missing).
+const OPTIONAL = [["surname", 80], ["docSupport", 20], ["licenseNumber", 40]];
 export const SEXES = ["M", "F", "X"];
 
 /** @returns the cleaned data the contract is signed with */

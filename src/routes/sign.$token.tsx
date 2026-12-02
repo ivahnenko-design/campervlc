@@ -11,6 +11,7 @@ import {
   EXTRA_KEYS,
   hasExtraDriver,
   missingExtra,
+  OPTIONAL_EXTRA,
 } from "../../shared/extra-driver.js";
 
 // Under "Additional driver": he needs the same data as the main driver.
@@ -1017,7 +1018,9 @@ const MAIN_FIELDS = [
   "licenseBSince",
   "licenseExpiry",
 ] as const;
-const OPTIONAL_FIELDS = new Set<string>([]);
+// The licence number is optional: guests often cannot find it (field 5 of the EU card).
+// The ministry report still needs it; the staff add it from the licence photo.
+const OPTIONAL_FIELDS = new Set<string>(["licenseNumber"]);
 const BASE_FIELDS = MAIN_FIELDS.filter((k) => !OPTIONAL_FIELDS.has(k));
 const DATE_FIELDS = new Set([
   "birthDate",
@@ -1716,7 +1719,7 @@ function SignPage() {
             <div className="mt-2 grid gap-3 sm:grid-cols-2">
               {EXTRA_FIELDS.filter(([k]) => k === "extraDriverName" || extraOn).map(
                 ([k, main, type]) => {
-                  const required = extraOn;
+                  const required = extraOn && !OPTIONAL_EXTRA.has(k);
                   const rule = (form[k] || "").trim() ? ruleFor(k) : undefined;
                   const missing =
                     (required && tried && !(form[k] || "").trim()) || (!!rule && tried);

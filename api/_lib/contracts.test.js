@@ -122,10 +122,10 @@ test("v8: bilingual contract PDF for every camper and the language consent is re
   assert.throws(() => requireConsents({ ...CONSENTS, languageNotice: false }), (e) => e instanceof ContractError && e.code === "consent_required");
 });
 
-test("licence: number, issue and expiry dates required (the ministry asks the number)", () => {
+test("licence: number optional, issue and expiry dates required", () => {
   const { licenseNumber, ...noNumber } = SIGN_DATA;
   assert.ok(licenseNumber);
-  assert.throws(() => validateSignData({ ...noNumber, docType: "passport" }), (e) => e instanceof ContractError && e.code === "field_required");
+  assert.equal(validateSignData({ ...noNumber, docType: "passport" }).licenseNumber, "");
   const { licenseIssued, ...noIssued } = SIGN_DATA;
   assert.ok(licenseIssued);
   assert.throws(() => validateSignData({ ...noIssued, docType: "passport" }), (e) => e instanceof ContractError && e.code === "field_required");
