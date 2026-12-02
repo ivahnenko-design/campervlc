@@ -9,19 +9,22 @@ import { EXTRA_LABELS } from "../../shared/acta.js";
 import { EXTRA_FIELDS, EXTRA_KEYS, hasExtraDriver, missingExtra } from "../../shared/extra-driver.js";
 
 export const CONTRACT_PREFIX = process.env.CONTRACTS_BLOB_PREFIX || "campervlc-contracts/";
-// Matches TERMS_VERSION in create-checkout.js and public/contracts/contrato-v8.pdf
+// The terms text is TERMS_VERSION in create-checkout.js (2026-11-v8); v9 keeps that text word for word
 // (v7: Spanish | English side by side; clause 17: the Spanish version prevails).
-export const CONTRACT_VERSION = "2026-11-v8";
-export const CONTRACT_PDF_PATH = "/contracts/contrato-v8.pdf";
+// v9 (2026-12-02): the v8 text, laid out like a notarial document (scripts/contract-v9/build.py).
+export const CONTRACT_VERSION = "2026-12-v9";
+export const CONTRACT_PDF_PATH = "/contracts/contrato-v9.pdf";
 // A contract is always signed on the blank of the version it was created with.
 const PDF_BY_VERSION = {
   "2026-11-v7": "/contracts/contrato-v7.pdf",
   "2026-11-v8": "/contracts/contrato-v8.pdf",
+  "2026-12-v9": "/contracts/contrato-v9.pdf",
 };
 // Page images of the blank, shown on the signing page so the guest reads the
 // contract before filling in anything (public/contracts/v8/page-01.webp ...).
 const PREVIEW_BY_VERSION = {
   "2026-11-v8": { base: "/contracts/v8/page-", pages: 15 },
+  "2026-12-v9": { base: "/contracts/v9/page-", pages: 18 },
 };
 export const contractPreviewOf = (contract) => PREVIEW_BY_VERSION[contract?.version] || null;
 

@@ -4,6 +4,7 @@ import { CheckCircle, Loader2 } from "lucide-react";
 import { BookingCabinet, type CabinetContract } from "@/components/BookingCabinet";
 import { ContractPreview } from "@/components/ContractPreview";
 import { blankPieces } from "../../shared/contract-blanks";
+import { previewPiecesV9 } from "../../shared/contract-fill-v9";
 import { CHECK_TEXT } from "@/components/sign-check-text";
 import { readMrz } from "@/components/mrz-reader";
 import { signRuleProblems } from "../../shared/sign-rules.js";
@@ -68,6 +69,8 @@ interface ContractView {
   signedAt?: number | null;
   signerName?: string | null;
   vehicle?: CabinetContract["vehicle"];
+  /** Contract version ("2026-12-v9"): which blank and layout. */
+  version?: string;
   /** Staff logged in on this device (kiosk): the lessor signs right after the guest. */
   lessor?: { owner: boolean; name: string; storedSignature: boolean } | null;
   preview?: { base: string; pages: number } | null;
@@ -1408,19 +1411,24 @@ function SignPage() {
           <ContractPreview
             preview={contract.preview}
             pdfPath={`/api/contract?token=${encodeURIComponent(token)}&pdf=draft`}
-            fills={blankPieces(
-              contract as unknown as Record<string, unknown>,
-              contract.data || {},
-              {
-                at: Date.now(),
-                city: contract.vehicle?.city,
-                place: String(contract.vehicle?.pickupAddress || "")
-                  .split(/,\s*\d{5}/)[0]
-                  .trim(),
-              },
-            )}
+            fills={(() => {
+              const place = String(contract.vehicle?.pickupAddress || "")
+                .split(/,\s*\d{5}/)[0]
+                .trim();
+              const opts = { at: Date.now(), city: contract.vehicle?.city, place };
+              // v9: the whole contract, annex I-A included, from one layout.
+              return contract.version === "2026-12-v9"
+                ? previewPiecesV9({
+                    ...opts,
+                    contract: contract as unknown as Record<string, unknown>,
+                    data: contract.data || {},
+                    checkin: (contract.acta as unknown as Record<string, unknown>) || null,
+                    draft: true,
+                  })
+                : blankPieces(contract as unknown as Record<string, unknown>, contract.data || {}, opts);
+            })()}
             pageSlots={
-              contract.acta
+              contract.acta && contract.version !== "2026-12-v9"
                 ? {
                     13: (
                       <AnnexPreview

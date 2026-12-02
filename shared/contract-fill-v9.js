@@ -1,0 +1,226 @@
+// What goes where on contract blank v9 (public/contracts/contrato-v9.pdf): the
+// positions come from shared/contract-layout-v9.js (scripts/contract-v9/build.py).
+// One list of pieces serves the signed PDF (api/_lib/contract-pdf.js) and the
+// preview on the signing page, so the guest sees exactly what will be signed.
+// Piece kinds: text (in a cell), tick (X in a box), mark (damage on the drawing).
+import layout from "./contract-layout-v9.js";
+import { blankValues, DOC_LABEL } from "./contract-blanks.js";
+import { CHECKLIST, DAMAGE_TYPES } from "./acta.js";
+
+export const LAYOUT_V9 = layout;
+export const V9_PDF_PATH = "/contracts/contrato-v9.pdf";
+
+const dmy = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join("/") : iso || "");
+/** "2026-11-27T14:05" -> "27/11/2026 14:05". */
+const wall = (v) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})$/.exec(String(v || ""));
+  return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}` : "";
+};
+const dateOf = (ms) =>
+  new Date(ms).toLocaleDateString("es-ES", { timeZone: "Europe/Madrid", day: "2-digit", month: "2-digit", year: "numeric" });
+const FUEL = { 0: "vacío · empty", 1: "1/4", 2: "1/2", 3: "3/4", 4: "lleno · full" };
+const PAYMENT = {
+  web: "Tarjeta bancaria (campervlc.com) · Bank card",
+  yescapa: "A través de Yescapa · Via Yescapa",
+};
+const SOURCE = { web: "campervlc.com", yescapa: "Yescapa" };
+
+/** Break `text` into lines of at most `n` characters (word boundaries). */
+function lines(text, n) {
+  const out = [];
+  let cur = "";
+  for (const w of String(text || "").split(/\s+/).filter(Boolean)) {
+    if (cur && (cur + " " + w).length > n) {
+      out.push(cur);
+      cur = w;
+    } else cur = cur ? `${cur} ${w}` : w;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+/** Damage of a report in words, one line per mark (numbers as on the drawing). */
+function damageRows(acta, { checkinMarks = null } = {}) {
+  const marks = acta?.marks || [];
+  const rows = marks.map((m, i) => ({
+    n: String(i + 1),
+    type: DAMAGE_TYPES[m.type]?.es || m.type,
+    text: m.note || "",
+    old: checkinMarks ? checkinMarks.has(m.id) : false,
+  }));
+  return rows;
+}
+
+/**
+ * Every piece of a v9 contract.
+ * @param {object} o
+ * @param {object} o.contract   contract record (number, bookingRef, source, dates, price, extras, email)
+ * @param {object} o.data       the checked guest data
+ * @param {number} o.at         signing time (ms)
+ * @param {string} [o.city]     city of the pickup ("Valencia")
+ * @param {string} [o.place]    pickup street ("Camí del Ribàs, 23")
+ * @param {object} [o.checkin]  check-in report fields (annex I-A)
+ * @param {object} [o.checkout] return report fields (annex I-B)
+ * @param {string} [o.lessorName] who signs for the lessor
+ * @param {string} [o.card]     "VISA •••• 4242 · Holder"
+ * @param {boolean} [o.draft]   before signing: no contract number yet
+ */
+export function piecesV9(o) {
+  const { contract, data = {}, at = Date.now(), city = "Valencia", place = "", checkin = null, checkout = null } = o;
+  const L = layout;
+  const out = [];
+  const text = (k, value, opts = {}) => {
+    const s = L.slots[k];
+    if (!s || value == null || String(value).trim() === "") return;
+    out.push({ kind: "text", page: s.page, x: s.x0, x1: s.x1, top: s.top, bottom: s.bottom, text: String(value), ...opts });
+  };
+  const tick = (k) => {
+    const b = L.boxes[k];
+    if (b) out.push({ kind: "tick", page: b.page, cx: b.cx, cy: b.cy, text: "X" });
+  };
+
+  // Before signing the number is not final (it gets the second surname, a suffix if taken).
+  const number = o.draft ? "(se asigna al firmar · assigned on signing)" : contract.number || contract.id;
+  const date = dateOf(at);
+  const v = blankValues(contract, data, { at, city, place });
+
+  // Header
+  text("hdNumber", number);
+  text("hdPlace", [city, place].filter(Boolean).join(", "));
+  text("hdDate", date);
+  text("hdBooking", [contract.bookingRef, SOURCE[contract.source]].filter(Boolean).join(" · "));
+
+  // Parties
+  for (const k of ["fullName", "doc", "docDates", "licenseNumber", "licenseCountry", "licenseDates", "birth", "nationality", "address", "contact", "taxResidence",
+    "extraDriverName", "extraDriverDoc", "extraDriverLicense", "extraDriverDates", "extraDriverAddress"]) {
+    text(k, v[k]);
+  }
+
+  // Particular conditions
+  tick(SOURCE[contract.source] ? `src_${contract.source}` : "src_other");
+  text("bookingRef", contract.bookingRef);
+  text("pickup", v.pickup);
+  text("return", v.return);
+  text("price", v.price);
+  const plan = (contract.extras || []).includes("km_unlimited") ? "unlimited" : (contract.extras || []).includes("km_200") ? "200" : "100";
+  tick(`km_${plan}`);
+  text("kmTotal", v.kmTotal);
+  const kmOut = Number.isInteger(checkin?.odometerKm) ? `${checkin.odometerKm.toLocaleString("es-ES")} km` : "";
+  const kmIn = Number.isInteger(checkout?.odometerKm) ? `${checkout.odometerKm.toLocaleString("es-ES")} km` : "";
+  if (kmOut || kmIn) text("odometer", `${kmOut || "-"} / ${kmIn || "-"}`);
+  const fOut = Number.isInteger(checkin?.fuel) ? FUEL[checkin.fuel] : "";
+  const fIn = Number.isInteger(checkout?.fuel) ? FUEL[checkout.fuel] : "";
+  if (fOut || fIn) text("fuelLevels", `${fOut || "-"} / ${fIn || "-"}`);
+  text("territory", o.territory || "");
+  text("payment", PAYMENT[contract.source] || "");
+  text("card", o.card || "");
+  if (checkin) {
+    const rows = damageRows(checkin);
+    const summary = rows.length
+      ? rows.map((r) => `${r.n}. ${r.type}${r.text ? `: ${r.text}` : ""}`).join("; ") + (checkin.notes ? `; Interior / otros: ${checkin.notes}` : "")
+      : checkin.notes
+        ? `Interior / otros: ${checkin.notes}`
+        : "Sin daños preexistentes (Anexo I-A) · No pre-existing damage (Annex I-A)";
+    const ls = lines(summary, 118);
+    text("damage1", ls[0]);
+    text("damage2", ls.length > 2 ? `${ls[1]} …` : ls[1]);
+  }
+
+  // Signatures page
+  text("sigLessorName", o.lessorName || "");
+  text("sigLesseeName", data.fullName);
+  text("sigPlaceDate1", `${city}, ${date}`);
+  text("sigLesseeDoc", `${DOC_LABEL[data.docType] || ""} ${data.docNumber || ""}`.trim());
+
+  // Annexes
+  const annex = (p, acta, kind) => {
+    if (!acta) return;
+    text(p + "number", number);
+    text(p + "booking", contract.bookingRef || "");
+    text(p + "when", wall(acta.datetime) || (kind === "checkin" ? `${dmy(contract.startDate)} ${contract.pickupTime || ""}` : ""));
+    if (Number.isInteger(acta.odometerKm)) text(p + "km", `${acta.odometerKm.toLocaleString("es-ES")} km`);
+    if (Number.isInteger(acta.fuel) && acta.fuel > 0) tick(p + "fuel" + acta.fuel);
+    for (const c of CHECKLIST) {
+      const val = acta.checklist?.[c.key];
+      if (val === true) tick(p + "y_" + c.key);
+      else if (val === false) tick(p + "n_" + c.key);
+    }
+    // Damage: on the return report only the new marks are listed (the old ones stay grey on the drawing).
+    const oldIds = kind === "checkout" && checkin ? new Set((checkin.marks || []).map((m) => m.id)) : null;
+    const rows = damageRows(acta, { checkinMarks: oldIds }).filter((r) => !r.old);
+    if (acta.notes) rows.push({ n: "-", type: "Interior / otros", text: acta.notes });
+    if (!rows.length) {
+      text(p + "dn1", "-");
+      text(p + "dd1", kind === "checkout" ? "Sin daños nuevos · No new damage" : "Sin daños preexistentes · No pre-existing damage");
+    }
+    rows.slice(0, 3).forEach((r, i) => {
+      text(p + "dn" + (i + 1), r.n);
+      text(p + "dt" + (i + 1), r.type);
+      text(p + "dd" + (i + 1), i === 2 && rows.length > 3 ? `${r.text} … (+${rows.length - 3}, ver hoja de datos · see data sheet)` : r.text);
+    });
+    const marks = acta.marks || [];
+    const d = L.areas[p + "drawing"];
+    if (d) {
+      marks.forEach((m, i) => {
+        out.push({
+          kind: "mark",
+          page: d.page,
+          cx: d.x0 + m.x * (d.x1 - d.x0),
+          cy: d.top + m.y * (d.bottom - d.top),
+          text: String(i + 1),
+          symbol: DAMAGE_TYPES[m.type]?.symbol === "●" ? "" : DAMAGE_TYPES[m.type]?.symbol || "",
+          old: !!(oldIds && oldIds.has(m.id)),
+        });
+      });
+    }
+    const photos = (acta.photos || []).length > 0;
+    tick(p + (photos ? "photos_y" : "photos_n"));
+    if (acta.petsOnBoard === true) tick(p + "pets_y");
+    else if (acta.petsOnBoard === false) tick(p + "pets_n");
+    if (kind === "checkout") {
+      if (acta.guestPresent === true) tick(p + "present_y");
+      else if (acta.guestPresent === false) tick(p + "present_n");
+      const charges = String(acta.chargesText || "")
+        .split(/[;\n]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      let total = 0;
+      let allPriced = charges.length > 0;
+      charges.slice(0, 3).forEach((c, i) => {
+        const m = /(\d+(?:[.,]\d{1,2})?)\s*€/.exec(c);
+        const amount = m ? Number(m[1].replace(",", ".")) : null;
+        if (amount == null) allPriced = false;
+        else total += amount;
+        text(p + "ac" + (i + 1), m ? c.replace(m[0], "").replace(/[:\s-]+$/, "").trim() : c);
+        if (amount != null) text(p + "aa" + (i + 1), `${amount.toFixed(2).replace(".", ",")} €`);
+      });
+      if (charges.length > 3) allPriced = false;
+      if (charges.length === 0) text(p + "ac1", "Ninguno · None");
+      if (allPriced) text(p + "atotal", `${total.toFixed(2).replace(".", ",")} €`);
+    }
+    text(p + "lessorName", acta.staffName || o.lessorName || "");
+    text(p + "lesseeName", acta.guestName || data.fullName || "");
+  };
+  annex("a1_", checkin, "checkin");
+  annex("a2_", checkout, "checkout");
+  return out;
+}
+
+/** Where the signatures go: { key: area } for the PDF code. */
+export const SIGNATURE_AREAS_V9 = {
+  contract: { lessor: layout.areas.sigLessor, lessee: layout.areas.sigLessee },
+  checkin: { lessor: layout.areas.a1_sigLessor, lessee: layout.areas.a1_sigLessee },
+  checkout: { lessor: layout.areas.a2_sigLessor, lessee: layout.areas.a2_sigLessee },
+};
+
+/**
+ * The same pieces for the page images of the signing page (ContractPreview):
+ * text and ticks as positioned text, damage marks as `mark` pieces.
+ */
+export function previewPiecesV9(o) {
+  return piecesV9(o).map((p) => {
+    if (p.kind === "text") return { page: p.page, x: p.x, top: p.top, bottom: p.bottom - 2.6, maxX: p.x1, cover: null, text: p.text };
+    if (p.kind === "tick") return { page: p.page, x: p.cx - 4.25, top: p.cy - 4.5, bottom: p.cy + 3.6, maxX: p.cx + 4.25, cover: null, text: "X", center: true };
+    return { page: p.page, x: p.cx, top: p.cy, bottom: p.cy, maxX: p.cx, cover: null, text: p.text, mark: true, old: p.old, symbol: p.symbol };
+  });
+}

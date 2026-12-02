@@ -8,6 +8,9 @@ export interface BlankPiece {
   text: string;
   center?: boolean;
   rule?: boolean;
+  mark?: boolean;
+  old?: boolean;
+  symbol?: string;
 }
 export const DOC_LABEL: Record<string, string>;
 export const BLANKS_V8: unknown;

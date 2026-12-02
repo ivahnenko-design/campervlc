@@ -5,6 +5,7 @@
 // JSON record.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { contractPdfPathOf, vehicleView } from "./contracts.js";
+import { LAYOUT_V9, SIGNATURE_AREAS_V9, V9_PDF_PATH, piecesV9 } from "../../shared/contract-fill-v9.js";
 import { BLANKS_V8, DOC_LABEL, blankValues as sharedBlankValues, kmTotalText, rowRules } from "../../shared/contract-blanks.js";
 import { CHECKLIST_PRINTED, DAMAGE_TYPES, EXTRA_LABELS, kmPlanFromExtras, newDamageMarks, rentalNights } from "../../shared/acta.js";
 
@@ -147,7 +148,13 @@ function stampHeader(pdf, font, contract, signedAt) {
   const date = new Date(signedAt).toLocaleDateString("es-ES", { timeZone: "Europe/Madrid", day: "2-digit", month: "2-digit", year: "numeric" });
   const pages = pdf.getPages();
   pages.forEach((page, i) => {
-    const t = pdfText(`Contrato n.º ${contract.number || contract.id}  ·  ${v.city || "Valencia"}, ${date}  ·  Página ${i + 1} de ${pages.length}`);
+    // v9: page 1 has the number in its header table.
+    if (isV9(contract) && i === 0) return;
+    const t = pdfText(
+      isV9(contract)
+        ? `Contrato n.º ${contract.number || contract.id}`
+        : `Contrato n.º ${contract.number || contract.id}  ·  ${v.city || "Valencia"}, ${date}  ·  Página ${i + 1} de ${pages.length}`,
+    );
     // Page 1 carries it larger: number, place and date must be seen at a glance.
     const size = i === 0 ? 9.5 : 7.5;
     const w = font.widthOfTextAtSize(t, size);
@@ -383,11 +390,90 @@ const fmtTime = (ms) => new Date(ms).toISOString().replace("T", " ").replace(/\.
  * The contract as it will be signed, before the signatures: blanks and annex I-A
  * filled in, marked as a draft. Shown to the guest on the staff device before signing.
  */
+// ── blank v9 (scripts/contract-v9/build.py): cells, tick boxes, signature boxes ──
+
+const isV9 = (contract) => contractPdfPathOf(contract) === V9_PDF_PATH;
+
+/** Draw the pieces of shared/contract-fill-v9.js on the pages of the blank. */
+function drawPiecesV9(pdf, font, regular, pieces) {
+  const pages = pdf.getPages();
+  const ink = rgb(0, 0, 0);
+  const GREY = rgb(0.55, 0.55, 0.55);
+  for (const p of pieces) {
+    const page = pages[p.page];
+    if (!page) continue;
+    const H = page.getHeight();
+    if (p.kind === "text") {
+      const t = pdfText(p.text);
+      let size = 8.6;
+      const room = p.x1 - p.x - 1;
+      while (size > 5 && font.widthOfTextAtSize(t, size) > room) size -= 0.2;
+      const mid = (p.top + p.bottom) / 2;
+      page.drawText(t, { x: p.x, y: H - mid - size * 0.33, size, font, color: ink });
+    } else if (p.kind === "tick") {
+      const size = 8.5;
+      const w = font.widthOfTextAtSize("X", size);
+      page.drawText("X", { x: p.cx - w / 2, y: H - p.cy - size * 0.36, size, font, color: ink });
+    } else if (p.kind === "mark") {
+      const MARK = p.old ? GREY : MARK_RED;
+      const cy = H - p.cy;
+      page.drawCircle({ x: p.cx, y: cy, size: 5.5, color: rgb(1, 1, 1), borderColor: MARK, borderWidth: 1.1 });
+      const tw = font.widthOfTextAtSize(p.text, 6.3);
+      page.drawText(p.text, { x: p.cx - tw / 2, y: cy - 2.2, size: 6.3, font, color: MARK });
+      if (p.symbol) page.drawText(p.symbol, { x: p.cx + 6.5, y: cy + 2, size: 7, font: regular, color: MARK });
+    }
+  }
+}
+
+/** A signature fitted into its box (top-left points), centred, with a little air. */
+async function signatureInArea(pdf, png, area) {
+  if (!png || !area) return null;
+  const page = pdf.getPages()[area.page];
+  if (!page) return null;
+  const img = await pdf.embedPng(png);
+  const pad = 4;
+  const w0 = area.x1 - area.x0 - pad * 2;
+  const h0 = area.bottom - area.top - pad * 2;
+  const scale = Math.min(w0 / img.width, h0 / img.height);
+  const w = img.width * scale;
+  const h = img.height * scale;
+  page.drawImage(img, { x: area.x0 + pad + (w0 - w) / 2, y: page.getHeight() - area.bottom + pad + (h0 - h) / 2, width: w, height: h });
+  return img;
+}
+
+/** Both signatures, small, next to "Initials:" at the foot of every page of the contract. */
+function stampInitialsV9(pdf, lessorImg, lesseeImg) {
+  const pages = pdf.getPages();
+  LAYOUT_V9.initials.forEach((spot, i) => {
+    const page = spot && pages[i];
+    if (!page) return;
+    let x = spot.x;
+    for (const img of [lessorImg, lesseeImg]) {
+      if (!img) continue;
+      const h = 13;
+      const w = Math.min(40, (img.width / img.height) * h);
+      const hh = w < 40 ? h : (img.height / img.width) * w;
+      page.drawImage(img, { x, y: page.getHeight() - spot.y - 1, width: w, height: hh });
+      x += 44;
+    }
+  });
+}
+
+function v9Pieces(contract, data, { at, checkin = null, checkout = null, lessorName = "", draft = false }) {
+  const v = vehicleView(contract);
+  return piecesV9({ contract, data, at, city: v.city, place: placeOf(v), checkin, checkout, lessorName, draft });
+}
+
 export async function buildDraftPdf({ basePdfBytes, contract, data, acta = null, at = Date.now() }) {
   const pdf = await PDFDocument.load(basePdfBytes);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-  fillBlanks(pdf, bold, contract, data, at);
-  if (acta) await fillActaPage(pdf, bold, contract, acta, { lesseePng: null, lessorPng: null });
+  if (isV9(contract)) {
+    const regular = await pdf.embedFont(StandardFonts.Helvetica);
+    drawPiecesV9(pdf, bold, regular, v9Pieces(contract, data, { at, checkin: acta, draft: true }));
+  } else {
+    fillBlanks(pdf, bold, contract, data, at);
+    if (acta) await fillActaPage(pdf, bold, contract, acta, { lesseePng: null, lessorPng: null });
+  }
   const first = pdf.getPages()[0];
   if (first) {
     first.drawText("BORRADOR - pendiente de firma / DRAFT - not signed yet", {
@@ -406,9 +492,25 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   // Filled-in values: bold black, like a typed paper contract.
-  fillBlanks(pdf, bold, contract, data, meta?.guestSignedAt ?? meta?.signedAt ?? Date.now());
-  await stampSignatureBlock(pdf, bold, contract, data, signaturePng, owner);
-  const actaOverflow = await fillActaPage(pdf, bold, contract, acta, { lesseePng: signaturePng, lessorPng: owner?.signaturePng || null });
+  let actaOverflow = [];
+  if (isV9(contract)) {
+    const at = meta?.guestSignedAt ?? meta?.signedAt ?? Date.now();
+    const pieces = v9Pieces(contract, data, { at, checkin: acta, lessorName: owner?.name || "" });
+    drawPiecesV9(pdf, bold, font, pieces);
+    const lessorImg = await signatureInArea(pdf, owner?.signaturePng, SIGNATURE_AREAS_V9.contract.lessor);
+    const lesseeImg = await signatureInArea(pdf, signaturePng, SIGNATURE_AREAS_V9.contract.lessee);
+    if (acta) {
+      await signatureInArea(pdf, owner?.signaturePng, SIGNATURE_AREAS_V9.checkin.lessor);
+      await signatureInArea(pdf, signaturePng, SIGNATURE_AREAS_V9.checkin.lessee);
+      // More than three damage lines: the whole list goes on a continuation page.
+      if ((acta.marks || []).length + (acta.notes ? 1 : 0) > 3) actaOverflow = [true];
+    }
+    stampInitialsV9(pdf, lessorImg, lesseeImg);
+  } else {
+    fillBlanks(pdf, bold, contract, data, meta?.guestSignedAt ?? meta?.signedAt ?? Date.now());
+    await stampSignatureBlock(pdf, bold, contract, data, signaturePng, owner);
+    actaOverflow = await fillActaPage(pdf, bold, contract, acta, { lesseePng: signaturePng, lessorPng: owner?.signaturePng || null });
+  }
   let page = pdf.addPage([595.28, 841.89]);
   const M = 48;
   const W = page.getWidth() - M * 2;
@@ -629,16 +731,28 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
  * is a new copy. Returns null when the blank has no annex I-B page we know.
  */
 export async function buildContractWithReturn({ signedPdfBytes, contract, acta, checkin, staffSignature, guestSignature }) {
-  if (!ACTA_PAGES[contractPdfPathOf(contract)]?.checkout) return null;
+  if (!isV9(contract) && !ACTA_PAGES[contractPdfPathOf(contract)]?.checkout) return null;
   const pdf = await PDFDocument.load(signedPdfBytes);
   const font = await pdf.embedFont(StandardFonts.HelveticaBold);
   const regular = await pdf.embedFont(StandardFonts.Helvetica);
-  const overflow = await fillActaPage(pdf, font, contract, acta, {
-    kind: "checkout",
-    checkin,
-    lesseePng: guestSignature,
-    lessorPng: staffSignature,
-  });
+  let overflow = [];
+  if (isV9(contract)) {
+    // Only the return report page: the contract pages were signed as they are.
+    const data = contract.signed?.data || contract.verification?.data || {};
+    const page = LAYOUT_V9.annexPages.checkout;
+    const pieces = v9Pieces(contract, data, { at: Date.now(), checkin, checkout: acta }).filter((p) => p.page === page);
+    drawPiecesV9(pdf, font, regular, pieces);
+    await signatureInArea(pdf, staffSignature, SIGNATURE_AREAS_V9.checkout.lessor);
+    await signatureInArea(pdf, guestSignature, SIGNATURE_AREAS_V9.checkout.lessee);
+    if ((acta.marks || []).length + (acta.notes ? 1 : 0) > 3) overflow = [true];
+  } else {
+    overflow = await fillActaPage(pdf, font, contract, acta, {
+      kind: "checkout",
+      checkin,
+      lesseePng: guestSignature,
+      lessorPng: staffSignature,
+    });
+  }
   if (overflow.length) {
     const more = pdf.addPage([595.28, 841.89]);
     let y = more.getHeight() - 48;

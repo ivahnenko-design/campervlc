@@ -170,6 +170,27 @@ export function ContractPreview({
               {fills
                 ?.filter((f) => f.page === i)
                 .map((f, j) => {
+                if (f.mark) {
+                  // A damage mark on the drawing of the handover report.
+                  const tone = f.old ? "#8c8c8c" : "#c71a1a";
+                  return (
+                    <span
+                      key={j}
+                      className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white font-sans font-bold"
+                      style={{
+                        left: `${(f.x / PW) * 100}%`,
+                        top: `${(f.top / PH) * 100}%`,
+                        width: `${(11 / PW) * 100}cqw`,
+                        height: `${(11 / PW) * 100}cqw`,
+                        border: `${(1.1 / PW) * 100}cqw solid ${tone}`,
+                        color: tone,
+                        fontSize: `${(6.3 / PW) * 100}cqw`,
+                      }}
+                    >
+                      {f.text}
+                    </span>
+                  );
+                }
                 if (f.rule) {
                   return (
                     <span

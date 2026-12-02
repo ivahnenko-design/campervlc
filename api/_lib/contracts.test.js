@@ -113,9 +113,9 @@ test("validateInvite cleans fields and rejects bad input", () => {
   assert.throws(() => validateInvite({ ...INVITE, guestName: "" }), (e) => e.code === "guest_name_required");
 });
 
-test("v8: bilingual contract PDF for every camper and the language consent is required", () => {
-  assert.equal(CONTRACT_VERSION, "2026-11-v8");
-  assert.equal(CONTRACT_PDF_PATH, "/contracts/contrato-v8.pdf");
+test("v9: bilingual contract PDF for every camper and the language consent is required", () => {
+  assert.equal(CONTRACT_VERSION, "2026-12-v9");
+  assert.equal(CONTRACT_PDF_PATH, "/contracts/contrato-v9.pdf");
   for (const v of VEHICLES) assert.equal(v.contractPdfPath, CONTRACT_PDF_PATH, v.id);
   assert.ok(CONSENT_KEYS.includes("languageNotice"));
   assert.deepEqual(Object.keys(requireConsents(CONSENTS)).sort(), [...CONSENT_KEYS].sort());
