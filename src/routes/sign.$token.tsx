@@ -901,7 +901,12 @@ function SignaturePad({
   const grow = (p: { x: number; y: number }) => {
     const b = box.current;
     box.current = b
-      ? { x0: Math.min(b.x0, p.x), y0: Math.min(b.y0, p.y), x1: Math.max(b.x1, p.x), y1: Math.max(b.y1, p.y) }
+      ? {
+          x0: Math.min(b.x0, p.x),
+          y0: Math.min(b.y0, p.y),
+          x1: Math.max(b.x1, p.x),
+          y1: Math.max(b.y1, p.y),
+        }
       : { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
   };
   const start = (e: React.PointerEvent) => {
@@ -1382,10 +1387,27 @@ function SignPage() {
           <ContractPreview
             preview={contract.preview}
             pdfPath={`/api/contract?token=${encodeURIComponent(token)}&pdf=draft`}
-            fills={blankPieces(contract as unknown as Record<string, unknown>, contract.data || {}, {
-              at: Date.now(),
-              city: contract.vehicle?.city,
-            })}
+            fills={blankPieces(
+              contract as unknown as Record<string, unknown>,
+              contract.data || {},
+              {
+                at: Date.now(),
+                city: contract.vehicle?.city,
+              },
+            )}
+            pageSlots={
+              contract.acta
+                ? {
+                    13: (
+                      <AnnexPreview
+                        acta={contract.acta}
+                        image={`${contract.preview?.base || "/contracts/v8/page-"}14.webp`}
+                        bookingRef={contract.bookingRef}
+                      />
+                    ),
+                  }
+                : undefined
+            }
             lang={lang}
             read={!!contract.readAt || readNow}
             onRead={markRead}
@@ -1421,20 +1443,6 @@ function SignPage() {
             )}
           </dl>
         </section>
-
-        {contract.acta && (
-          <section className="mt-5">
-            <h2 className="font-semibold">{ip.annexTitle}</h2>
-            <p className="mt-1 text-xs text-muted-foreground">{ip.annexIntro}</p>
-            <div className="mt-2">
-              <AnnexPreview
-                acta={contract.acta}
-                image={`${contract.preview?.base || "/contracts/v8/page-"}14.webp`}
-                bookingRef={contract.bookingRef}
-              />
-            </div>
-          </section>
-        )}
 
         <section className="mt-5">
           <h2 className="font-semibold">{t.signHere}</h2>

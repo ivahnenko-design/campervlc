@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CheckCircle, ChevronsDown, ExternalLink } from "lucide-react";
 import type { BlankPiece } from "../../shared/contract-blanks";
 
@@ -88,6 +88,7 @@ export function ContractPreview({
   read,
   onRead,
   fills,
+  pageSlots,
 }: {
   preview: { base: string; pages: number };
   pdfPath: string;
@@ -96,6 +97,8 @@ export function ContractPreview({
   onRead: () => void;
   /** The guest's checked data written over the blanks, like the signed PDF. */
   fills?: BlankPiece[];
+  /** A page drawn by the caller instead of the blank image (index from 0), e.g. the filled annex. */
+  pageSlots?: Record<number, ReactNode>;
 }) {
   const t = T[lang] || T.en;
   const boxRef = useRef<HTMLDivElement>(null);
@@ -142,59 +145,67 @@ export function ContractPreview({
         ref={boxRef}
         className="mt-3 h-[70vh] overflow-y-auto rounded-xl border border-border bg-neutral-200 p-2"
       >
-        {pages.map((src, i) => (
-          <a
-            key={src}
-            href={fills?.some((f) => f.page === i) ? pdfPath : src}
-            target="_blank"
-            rel="noreferrer"
-            className="relative mb-2 block overflow-hidden last:mb-0"
-            style={{ containerType: "inline-size" }}
-          >
-            <img
-              src={src}
-              alt={`${t.page} ${i + 1}`}
-              loading={i < 2 ? "eager" : "lazy"}
-              width={1075}
-              height={1521}
-              className="h-auto w-full rounded bg-white shadow"
-            />
-            {fills
-              ?.filter((f) => f.page === i)
-              .map((f, j) => {
-                // Same fit as the PDF: 8.8 pt, smaller when the text is long.
-                const room = f.maxX - f.x;
-                const size = f.center ? 8 : Math.max(5.5, Math.min(8.8, room / (f.text.length * 0.56)));
-                return (
-                  <span key={j}>
-                    {f.cover && (
+        {pages.map((src, i) =>
+          pageSlots?.[i] ? (
+            <div key={src} className="mb-2 last:mb-0">
+              {pageSlots[i]}
+            </div>
+          ) : (
+            <a
+              key={src}
+              href={fills?.some((f) => f.page === i) ? pdfPath : src}
+              target="_blank"
+              rel="noreferrer"
+              className="relative mb-2 block overflow-hidden last:mb-0"
+              style={{ containerType: "inline-size" }}
+            >
+              <img
+                src={src}
+                alt={`${t.page} ${i + 1}`}
+                loading={i < 2 ? "eager" : "lazy"}
+                width={1075}
+                height={1521}
+                className="h-auto w-full rounded bg-white shadow"
+              />
+              {fills
+                ?.filter((f) => f.page === i)
+                .map((f, j) => {
+                  // Same fit as the PDF: 8.8 pt, smaller when the text is long.
+                  const room = f.maxX - f.x;
+                  const size = f.center
+                    ? 8
+                    : Math.max(5.5, Math.min(8.8, room / (f.text.length * 0.56)));
+                  return (
+                    <span key={j}>
+                      {f.cover && (
+                        <span
+                          className="absolute bg-white"
+                          style={{
+                            left: `${((f.cover[0] - 0.5) / PW) * 100}%`,
+                            top: `${(f.top / PH) * 100}%`,
+                            width: `${((f.cover[1] - f.cover[0] + 1) / PW) * 100}%`,
+                            height: `${((f.bottom - f.top) / PH) * 100}%`,
+                          }}
+                        />
+                      )}
                       <span
-                        className="absolute bg-white"
+                        className="absolute overflow-hidden whitespace-nowrap font-sans font-bold leading-none text-black"
                         style={{
-                          left: `${((f.cover[0] - 0.5) / PW) * 100}%`,
-                          top: `${(f.top / PH) * 100}%`,
-                          width: `${((f.cover[1] - f.cover[0] + 1) / PW) * 100}%`,
-                          height: `${((f.bottom - f.top) / PH) * 100}%`,
+                          left: `${(f.x / PW) * 100}%`,
+                          top: `${((f.bottom - size * 1.05) / PH) * 100}%`,
+                          width: `${((f.center ? f.maxX - f.x : room) / PW) * 100}%`,
+                          textAlign: f.center ? "center" : undefined,
+                          fontSize: `${(size / PW) * 100}cqw`,
                         }}
-                      />
-                    )}
-                    <span
-                      className="absolute overflow-hidden whitespace-nowrap font-sans font-bold leading-none text-black"
-                      style={{
-                        left: `${(f.x / PW) * 100}%`,
-                        top: `${((f.bottom - size * 1.05) / PH) * 100}%`,
-                        width: `${((f.center ? f.maxX - f.x : room) / PW) * 100}%`,
-                        textAlign: f.center ? "center" : undefined,
-                        fontSize: `${(size / PW) * 100}cqw`,
-                      }}
-                    >
-                      {f.text}
+                      >
+                        {f.text}
+                      </span>
                     </span>
-                  </span>
-                );
-              })}
-          </a>
-        ))}
+                  );
+                })}
+            </a>
+          ),
+        )}
       </div>
 
       <div className="mt-2">
