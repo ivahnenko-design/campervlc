@@ -136,13 +136,13 @@ export function kmTotalText(contract) {
 }
 
 /** What each blank says. `city`: where the camper is handed over; `at`: signing time (ms). */
-export function blankValues(contract, data, { at, city }) {
+export function blankValues(contract, data, { at, city, place = "" }) {
   const docLabel = DOC_LABEL[data.docType] || "";
   const address = [data.street, data.postalCode, data.city, data.country]
     .filter(Boolean)
     .join(", ");
   return {
-    placeDate: `${city || "Valencia"}, ${dmy(new Date(at).toISOString().slice(0, 10))} (firma electronica / e-signature)`,
+    placeDate: `${[city || "Valencia", place].filter(Boolean).join(", ")} - ${dmy(new Date(at).toISOString().slice(0, 10))}`,
     fullName: data.fullName,
     doc: `${docLabel} ${data.docNumber || ""}`.trim(),
     docDates: data.docExpiry ? `- / ${dmy(data.docExpiry)}` : "",
@@ -194,8 +194,8 @@ export function rowRules(data) {
  * The same blanks as positioned pieces of text for the page images of the preview:
  * { page, x, top, bottom, maxX, cover: [x0, x1] | null, text }. Ticks have cover null.
  */
-export function blankPieces(contract, data, { at, city }) {
-  const v = blankValues(contract, data, { at, city });
+export function blankPieces(contract, data, { at, city, place = "" }) {
+  const v = blankValues(contract, data, { at, city, place });
   const out = [];
   for (const f of BLANKS_V8.fields) {
     const text = v[f.key];

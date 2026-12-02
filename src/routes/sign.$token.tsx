@@ -1414,6 +1414,9 @@ function SignPage() {
               {
                 at: Date.now(),
                 city: contract.vehicle?.city,
+                place: String(contract.vehicle?.pickupAddress || "")
+                  .split(/,\s*\d{5}/)[0]
+                  .trim(),
               },
             )}
             pageSlots={

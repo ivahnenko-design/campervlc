@@ -136,8 +136,28 @@ const FILL_BLANKS = {
 
 const dmy = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join("/") : iso || "");
 
+/** "Camí del Ribàs, 23" out of "Camí del Ribàs, 23, 46026 València": where the contract is signed. */
+function placeOf(v) {
+  return String(v.pickupAddress || "").split(/,\s*\d{5}/)[0].trim();
+}
+
+/** Every page: contract number, place and date, page x of n (like a notarial copy). */
+function stampHeader(pdf, font, contract, signedAt) {
+  const v = vehicleView(contract);
+  const date = new Date(signedAt).toLocaleDateString("es-ES", { timeZone: "Europe/Madrid", day: "2-digit", month: "2-digit", year: "numeric" });
+  const pages = pdf.getPages();
+  pages.forEach((page, i) => {
+    const t = pdfText(`Contrato n.º ${contract.number || contract.id}  ·  ${v.city || "Valencia"}, ${date}  ·  Página ${i + 1} de ${pages.length}`);
+    // Page 1 carries it larger: number, place and date must be seen at a glance.
+    const size = i === 0 ? 9.5 : 7.5;
+    const w = font.widthOfTextAtSize(t, size);
+    page.drawText(t, { x: page.getWidth() - 36.75 - w, y: page.getHeight() - 22, size, font, color: rgb(0.15, 0.15, 0.15) });
+  });
+}
+
 function blankValues(contract, data, signedAt) {
-  return sharedBlankValues(contract, data, { at: signedAt, city: vehicleView(contract).city });
+  const v = vehicleView(contract);
+  return sharedBlankValues(contract, data, { at: signedAt, city: v.city, place: placeOf(v) });
 }
 
 /** Options booked, in Spanish, without the mileage plan. */
@@ -596,6 +616,7 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
     }
   }
 
+  stampHeader(pdf, bold, contract, meta?.signedAt ?? Date.now());
   pdf.setTitle(`Contrato de alquiler ${contract.number || contract.id}`);
   pdf.setAuthor("CAMPER RETREAT S.L.");
   pdf.setSubject(`Contrato firmado electronicamente - version ${contract.version}`);
