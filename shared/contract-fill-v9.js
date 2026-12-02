@@ -111,9 +111,10 @@ export function piecesV9(o) {
   const fOut = Number.isInteger(checkin?.fuel) ? FUEL[checkin.fuel] : "";
   const fIn = Number.isInteger(checkout?.fuel) ? FUEL[checkout.fuel] : "";
   if (fOut || fIn) text("fuelLevels", `${fOut || "-"} / ${fIn || "-"}`);
-  text("territory", o.territory || "");
+  // Clause 7.1: unless agreed otherwise in writing, Spain only (7.2 lists the countries that need it).
+  text("territory", o.territory || "España · Spain (apdo. 7.1 · sec. 7.1)");
   text("payment", PAYMENT[contract.source] || "");
-  text("card", o.card || "");
+  text("card", o.card || (contract.source === "yescapa" ? "Pago a través de Yescapa · Paid via Yescapa" : ""));
   if (checkin) {
     const rows = damageRows(checkin);
     const summary = rows.length
@@ -204,6 +205,13 @@ export function piecesV9(o) {
   annex("a1_", checkin, "checkin");
   annex("a2_", checkout, "checkout");
   return out;
+}
+
+/** "VISA **** 4242 · Juan Perez" from the Stripe card of the booking (shared with the rental register). */
+export function cardText(card) {
+  if (!card?.last4) return "";
+  const brand = String(card.brand || "tarjeta").toUpperCase();
+  return [`${brand} **** ${card.last4}`, card.holder].filter(Boolean).join(" · ");
 }
 
 /** Where the signatures go: { key: area } for the PDF code. */

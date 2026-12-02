@@ -459,9 +459,9 @@ function stampInitialsV9(pdf, lessorImg, lesseeImg) {
   });
 }
 
-function v9Pieces(contract, data, { at, checkin = null, checkout = null, lessorName = "", draft = false }) {
+function v9Pieces(contract, data, { at, checkin = null, checkout = null, lessorName = "", draft = false, card = "" }) {
   const v = vehicleView(contract);
-  return piecesV9({ contract, data, at, city: v.city, place: placeOf(v), checkin, checkout, lessorName, draft });
+  return piecesV9({ contract, data, at, city: v.city, place: placeOf(v), checkin, checkout, lessorName, draft, card });
 }
 
 export async function buildDraftPdf({ basePdfBytes, contract, data, acta = null, at = Date.now() }) {
@@ -487,7 +487,7 @@ export async function buildDraftPdf({ basePdfBytes, contract, data, acta = null,
   return pdf.save();
 }
 
-export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePng, docs = {}, owner = null, acta = null, meta }) {
+export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePng, docs = {}, owner = null, acta = null, meta, card = "" }) {
   const pdf = await PDFDocument.load(basePdfBytes);
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
@@ -495,7 +495,7 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
   let actaOverflow = [];
   if (isV9(contract)) {
     const at = meta?.guestSignedAt ?? meta?.signedAt ?? Date.now();
-    const pieces = v9Pieces(contract, data, { at, checkin: acta, lessorName: owner?.name || "" });
+    const pieces = v9Pieces(contract, data, { at, checkin: acta, lessorName: owner?.name || "", card });
     drawPiecesV9(pdf, bold, font, pieces);
     const lessorImg = await signatureInArea(pdf, owner?.signaturePng, SIGNATURE_AREAS_V9.contract.lessor);
     const lesseeImg = await signatureInArea(pdf, signaturePng, SIGNATURE_AREAS_V9.contract.lessee);

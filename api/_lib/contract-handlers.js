@@ -32,6 +32,7 @@ import {
   docsPurgeAt,
 } from "./contracts.js";
 import { buildDraftPdf, buildSignedPdf } from "./contract-pdf.js";
+import { cardText } from "../../shared/contract-fill-v9.js";
 import { signActa } from "./acta-handlers.js";
 import { signingLink } from "./contract-email.js";
 import { calendarFeedUrl } from "./calendar-key.js";
@@ -601,7 +602,18 @@ export function createContractHandlers({
         );
         const contractNow = { ...c, number };
         const acta = c.guestSignature.acta || null;
+        // Card of a site booking (Stripe): "VISA **** 4242 · holder" on the particular conditions.
+        let card = "";
+        if (cardOf && c.bookingRef) {
+          try {
+            const b = (await listBookings()).find((x) => x.bookingRef === c.bookingRef);
+            if (b?.paymentIntentId) card = cardText(await cardOf(b.paymentIntentId));
+          } catch (err) {
+            console.error("card lookup failed:", err.message);
+          }
+        }
         const pdfBytes = await buildSignedPdf({
+          card,
           basePdfBytes,
           contract: contractNow,
           data,

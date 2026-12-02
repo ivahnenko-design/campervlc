@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PDFDocument } from "pdf-lib";
-import { LAYOUT_V9, piecesV9 } from "../../shared/contract-fill-v9.js";
+import { LAYOUT_V9, cardText, piecesV9 } from "../../shared/contract-fill-v9.js";
 import { CHECKLIST } from "../../shared/acta.js";
 import { buildContractWithReturn, buildDraftPdf, buildSignedPdf } from "./contract-pdf.js";
 
@@ -50,4 +50,14 @@ test("v9 PDFs: draft, signed and with the return report", async () => {
   const checkout = { ...checkin, datetime: "2026-12-30T10:00", odometerKm: 49110, fuel: 3, guestPresent: true, chargesText: "Combustible 1/4: 35 €; aguas grises: 20 €", staffName: "S", guestName: "Juan Pérez" };
   const back = await buildContractWithReturn({ signedPdfBytes: signed, contract: { ...contract, signed: { data } }, acta: checkout, checkin, staffSignature: png, guestSignature: png });
   assert.ok(back && (await PDFDocument.load(back)).getPageCount() === doc.getPageCount());
+});
+
+test("v9: territory defaults to Spain (7.1), card from Stripe or Yescapa", () => {
+  const at = Date.parse("2026-12-27T09:00:00Z");
+  const val = (p, k) => p.find((x) => x.kind === "text" && x.top === LAYOUT_V9.slots[k].top && x.x === LAYOUT_V9.slots[k].x0)?.text;
+  const web = piecesV9({ contract, data, at, card: cardText({ brand: "visa", last4: "4242", holder: "Juan Perez" }) });
+  assert.match(val(web, "territory"), /^España/);
+  assert.equal(val(web, "card"), "VISA **** 4242 · Juan Perez");
+  assert.match(val(piecesV9({ contract: { ...contract, source: "yescapa" }, data, at }), "card"), /Yescapa/);
+  assert.equal(cardText(null), "");
 });
