@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle, ChevronsDown, ExternalLink } from "lucide-react";
+import type { BlankPiece } from "../../shared/contract-blanks";
+
+// Page size of the contract PDF in points (the blanks are in points, top-left origin).
+const PW = 594.96;
+const PH = 841.92;
 
 // The whole contract shown on the signing page, page by page, before the form.
 // The guest scrolls through it; reaching the end unlocks the form and is
@@ -82,12 +87,15 @@ export function ContractPreview({
   lang,
   read,
   onRead,
+  fills,
 }: {
   preview: { base: string; pages: number };
   pdfPath: string;
   lang: Lang;
   read: boolean;
   onRead: () => void;
+  /** The guest's checked data written over the blanks, like the signed PDF. */
+  fills?: BlankPiece[];
 }) {
   const t = T[lang] || T.en;
   const boxRef = useRef<HTMLDivElement>(null);
@@ -135,7 +143,14 @@ export function ContractPreview({
         className="mt-3 h-[70vh] overflow-y-auto rounded-xl border border-border bg-neutral-200 p-2"
       >
         {pages.map((src, i) => (
-          <a key={src} href={src} target="_blank" rel="noreferrer" className="mb-2 block last:mb-0">
+          <a
+            key={src}
+            href={fills?.some((f) => f.page === i) ? pdfPath : src}
+            target="_blank"
+            rel="noreferrer"
+            className="relative mb-2 block overflow-hidden last:mb-0"
+            style={{ containerType: "inline-size" }}
+          >
             <img
               src={src}
               alt={`${t.page} ${i + 1}`}
@@ -144,6 +159,40 @@ export function ContractPreview({
               height={1521}
               className="h-auto w-full rounded bg-white shadow"
             />
+            {fills
+              ?.filter((f) => f.page === i)
+              .map((f, j) => {
+                // Same fit as the PDF: 8.8 pt, smaller when the text is long.
+                const room = f.maxX - f.x;
+                const size = f.center ? 8 : Math.max(5.5, Math.min(8.8, room / (f.text.length * 0.56)));
+                return (
+                  <span key={j}>
+                    {f.cover && (
+                      <span
+                        className="absolute bg-white"
+                        style={{
+                          left: `${((f.cover[0] - 0.5) / PW) * 100}%`,
+                          top: `${(f.top / PH) * 100}%`,
+                          width: `${((f.cover[1] - f.cover[0] + 1) / PW) * 100}%`,
+                          height: `${((f.bottom - f.top) / PH) * 100}%`,
+                        }}
+                      />
+                    )}
+                    <span
+                      className="absolute overflow-hidden whitespace-nowrap font-sans font-bold leading-none text-black"
+                      style={{
+                        left: `${(f.x / PW) * 100}%`,
+                        top: `${((f.bottom - size * 1.05) / PH) * 100}%`,
+                        width: `${((f.center ? f.maxX - f.x : room) / PW) * 100}%`,
+                        textAlign: f.center ? "center" : undefined,
+                        fontSize: `${(size / PW) * 100}cqw`,
+                      }}
+                    >
+                      {f.text}
+                    </span>
+                  </span>
+                );
+              })}
           </a>
         ))}
       </div>

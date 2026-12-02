@@ -31,7 +31,7 @@ import {
   validateSignData,
   docsPurgeAt,
 } from "./contracts.js";
-import { buildSignedPdf } from "./contract-pdf.js";
+import { buildDraftPdf, buildSignedPdf } from "./contract-pdf.js";
 import { signActa } from "./acta-handlers.js";
 import { signingLink } from "./contract-email.js";
 import { calendarFeedUrl } from "./calendar-key.js";
@@ -711,6 +711,18 @@ export function createContractHandlers({
       if (req.method === "GET") {
         const found = await load(req.query?.token);
         const c = found.contract;
+        // Before signing in person: the contract filled in with the checked data, unsigned.
+        if (req.query?.pdf === "draft") {
+          if (found.via !== "kiosk" || c.status !== "verified" || !loadBasePdf) {
+            return reply(res, 404, { error: "No draft", code: "not_found" });
+          }
+          const acta = actas ? (await actas.get(c.id, "checkin").catch(() => null))?.acta : null;
+          const pdf = await buildDraftPdf({ basePdfBytes: await loadBasePdf(c), contract: c, data: c.verification.data, acta, at: now() });
+          res.setHeader("Content-Type", "application/pdf");
+          res.setHeader("Content-Disposition", `inline; filename="contrato-borrador-${c.number || c.id}.pdf"`);
+          res.setHeader("Cache-Control", "no-store");
+          return res.status(200).send(Buffer.from(pdf));
+        }
         // The signed copy, for the guest's booking page (the link from the email is the key).
         if (req.query?.pdf) {
           const pdf =

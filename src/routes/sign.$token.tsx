@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { BookingCabinet, type CabinetContract } from "@/components/BookingCabinet";
 import { ContractPreview } from "@/components/ContractPreview";
+import { blankPieces } from "../../shared/contract-blanks";
 import { CHECK_TEXT } from "@/components/sign-check-text";
 import { readMrz } from "@/components/mrz-reader";
 import { signRuleProblems } from "../../shared/sign-rules.js";
@@ -1380,7 +1381,11 @@ function SignPage() {
         {contract.preview && (
           <ContractPreview
             preview={contract.preview}
-            pdfPath={contract.pdfPath}
+            pdfPath={`/api/contract?token=${encodeURIComponent(token)}&pdf=draft`}
+            fills={blankPieces(contract as unknown as Record<string, unknown>, contract.data || {}, {
+              at: Date.now(),
+              city: contract.vehicle?.city,
+            })}
             lang={lang}
             read={!!contract.readAt || readNow}
             onRead={markRead}

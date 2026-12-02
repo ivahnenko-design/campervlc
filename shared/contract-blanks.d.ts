@@ -1,0 +1,15 @@
+export interface BlankPiece {
+  page: number;
+  x: number;
+  top: number;
+  bottom: number;
+  maxX: number;
+  cover: [number, number] | null;
+  text: string;
+  center?: boolean;
+}
+export const DOC_LABEL: Record<string, string>;
+export const BLANKS_V8: unknown;
+export function kmTotalText(contract: Record<string, unknown>): string;
+export function blankValues(contract: Record<string, unknown>, data: Record<string, string>, o: { at: number; city?: string }): Record<string, string>;
+export function blankPieces(contract: Record<string, unknown>, data: Record<string, string>, o: { at: number; city?: string }): BlankPiece[];

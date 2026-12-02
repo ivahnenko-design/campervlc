@@ -5,6 +5,7 @@
 // JSON record.
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { contractPdfPathOf, vehicleView } from "./contracts.js";
+import { BLANKS_V8, DOC_LABEL, blankValues as sharedBlankValues, kmTotalText } from "../../shared/contract-blanks.js";
 import { CHECKLIST_PRINTED, DAMAGE_TYPES, EXTRA_LABELS, kmPlanFromExtras, newDamageMarks, rentalNights } from "../../shared/acta.js";
 
 const CYR = {
@@ -32,7 +33,6 @@ export function pdfText(value) {
   return out;
 }
 
-const DOC_LABEL = { dni: "DNI", nie: "NIE", passport: "Pasaporte", id_card: "Documento de identidad" };
 
 function wrap(font, text, size, maxWidth) {
   const words = pdfText(text).split(" ");
@@ -131,79 +131,13 @@ const FILL_BLANKS = {
       other: [[261.4, 767.5, 268.5, 775.4], [506.7, 767.5, 513.8, 775.4]],
     },
   },
-  "/contracts/contrato-v8.pdf": {
-    hide: [],
-    fields: [
-      { page: 0, key: "placeDate", boxes: [[92.4, 189.7, 100.9, 110.6], [364.0, 461.3, 100.9, 110.6]], maxX: [291, 558] },
-      { page: 0, key: "fullName", line: 304.9 },
-      { page: 0, key: "doc", line: 317.6 },
-      { page: 0, key: "docDates", line: 329.6 },
-      { page: 0, key: "licenseNumber", line: 342.4 },
-      { page: 0, key: "licenseCountry", line: 365.6 },
-      { page: 0, key: "licenseDates", line: 377.6 },
-      { page: 0, key: "birth", line: 390.4 },
-      { page: 0, key: "nationality", line: 402.4 },
-      { page: 0, key: "address", line: 415.1 },
-      { page: 0, key: "contact", line: 438.4 },
-      { page: 0, key: "taxResidence", line: 451.1 },
-      { page: 0, key: "extraDriverName", line: 481.9 },
-      { page: 0, key: "extraDriverDoc", line: 493.9 },
-      { page: 0, key: "extraDriverLicense", line: 506.6 },
-      { page: 0, key: "bookingRef", boxes: [[126.4, 161.2, 760.9, 770.6], [395.5, 430.3, 760.9, 770.6]], maxX: [291, 558] },
-      { page: 0, key: "pickup", boxes: [[126.1, 223.4, 773.6, 783.4], [407.5, 504.8, 773.6, 783.4]], maxX: [291, 558] },
-      { page: 1, key: "return", boxes: [[163.4, 260.7, 37.1, 46.9], [419.0, 516.3, 37.1, 46.9]], maxX: [291, 558] },
-      { page: 1, key: "price", boxes: [[186.2, 283.5, 73.9, 83.6], [434.7, 532.0, 73.9, 83.6]], maxX: [291, 558] },
-      { page: 1, key: "kmTotal", boxes: [[201.6, 245.6, 180.4, 190.1], [449.8, 493.9, 180.4, 190.1]], maxX: [291, 558] },
-    ],
-    // ☐ 100 km/night / 200 km/night / unlimited (page 2), Spanish and English column
-    kmBoxes: {
-      100: [[119.4, 171.3, 126.5, 179.1], [374.0, 171.3, 381.1, 179.1]],
-      200: [[185.9, 171.3, 193.1, 179.1], [437.7, 171.3, 444.8, 179.1]],
-      unlimited: [[36.7, 182.5, 43.9, 190.4], [535.8, 171.3, 542.9, 179.1]],
-    },
-    sourceBoxes: {
-      web: [[150.7, 751.8, 157.9, 759.6], [396.0, 751.8, 403.2, 759.6]],
-      yescapa: [[219.5, 751.8, 226.6, 759.6], [464.8, 751.8, 471.9, 759.6]],
-      other: [[261.4, 751.8, 268.5, 759.6], [506.7, 751.8, 513.8, 759.6]],
-    },
-  },
+  "/contracts/contrato-v8.pdf": BLANKS_V8,
 };
 
 const dmy = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join("/") : iso || "");
 
 function blankValues(contract, data, signedAt) {
-  const docLabel = DOC_LABEL[data.docType] || "";
-  const address = [data.street, data.postalCode, data.city, data.country].filter(Boolean).join(", ");
-  const v = vehicleView(contract);
-  return {
-    placeDate: `${v.city || "Valencia"}, ${dmy(new Date(signedAt).toISOString().slice(0, 10))} (firma electronica / e-signature)`,
-    fullName: data.fullName,
-    doc: `${docLabel} ${data.docNumber}`.trim(),
-    docDates: data.docExpiry ? `- / ${dmy(data.docExpiry)}` : "",
-    licenseNumber: data.licenseNumber,
-    licenseCountry: data.licenseCountry,
-    licenseDates: `${data.licenseIssued ? dmy(data.licenseIssued) : "-"} / ${dmy(data.licenseExpiry)}`,
-    birth: [dmy(data.birthDate), data.birthCountry].filter(Boolean).join(", "),
-    nationality: data.nationality,
-    address,
-    contact: [data.phone, contract.email].filter(Boolean).join(" / "),
-    taxResidence: data.taxResidence || data.country,
-    extraDriverName: data.extraDriverName,
-    extraDriverDoc: data.extraDriverDoc,
-    extraDriverLicense: data.extraDriverLicense,
-    bookingRef: contract.bookingRef || "",
-    pickup: `${dmy(contract.startDate)} ${contract.pickupTime || ""}`.trim(),
-    return: `${dmy(contract.endDate)} ${contract.returnTime || ""}`.trim(),
-    price: contract.priceTotal != null ? `${contract.priceTotal} EUR` : "",
-    kmTotal: kmTotalText(contract),
-  };
-}
-
-/** "300 km" (100 or 200 per night) or "ilimitado / unlimited". */
-function kmTotalText(contract) {
-  const plan = kmPlanFromExtras(contract.extras);
-  if (plan === "unlimited") return "ilimitado / unlimited";
-  return `${Number(plan) * rentalNights(contract.startDate, contract.endDate)} km`;
+  return sharedBlankValues(contract, data, { at: signedAt, city: vehicleView(contract).city });
 }
 
 /** Options booked, in Spanish, without the mileage plan. */
@@ -419,6 +353,28 @@ const fmtTime = (ms) => new Date(ms).toISOString().replace("T", " ").replace(/\.
  * @param {object} args.meta { signedAt, ip, userAgent, basePdfHash, signatureHash }
  * @returns {Promise<Uint8Array>}
  */
+/**
+ * The contract as it will be signed, before the signatures: blanks and annex I-A
+ * filled in, marked as a draft. Shown to the guest on the staff device before signing.
+ */
+export async function buildDraftPdf({ basePdfBytes, contract, data, acta = null, at = Date.now() }) {
+  const pdf = await PDFDocument.load(basePdfBytes);
+  const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
+  fillBlanks(pdf, bold, contract, data, at);
+  if (acta) await fillActaPage(pdf, bold, contract, acta, { lesseePng: null, lessorPng: null });
+  const first = pdf.getPages()[0];
+  if (first) {
+    first.drawText("BORRADOR - pendiente de firma / DRAFT - not signed yet", {
+      x: 36,
+      y: first.getHeight() - 22,
+      size: 9,
+      font: bold,
+      color: rgb(0.75, 0.1, 0.1),
+    });
+  }
+  return pdf.save();
+}
+
 export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePng, docs = {}, owner = null, acta = null, meta }) {
   const pdf = await PDFDocument.load(basePdfBytes);
   const font = await pdf.embedFont(StandardFonts.Helvetica);
