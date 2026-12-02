@@ -17,7 +17,6 @@ import { FAQ_ITEMS } from "@/data/faq";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Fleet } from "@/components/Fleet";
-import { HowItWorks } from "@/components/HowItWorks";
 import { BookingCalendar } from "@/components/BookingCalendar";
 import { SeasonStrip } from "@/components/SeasonStrip";
 import { Reviews } from "@/components/Reviews";
@@ -84,7 +83,6 @@ function Index() {
       <main>
         <Hero />
         <Fleet />
-        <HowItWorks />
         <SeasonStrip />
         <BookingCalendar />
         <Reviews />
