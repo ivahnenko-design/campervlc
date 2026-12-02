@@ -20,7 +20,7 @@ const T = {
   en: {
     inviteSubject: "Your rental contract: please send your details before pickup",
     inviteBody: (c, link) =>
-      `<p>Hello ${esc(c.guestName)},</p><p>Your rental of the Camper Retreat VLC motorhome (${esc(c.startDate)} → ${esc(c.endDate)}) is confirmed. Before pickup, please read the rental contract and send us your details with photos of your ID and driving licence. It takes about 5 minutes. At pickup we check the details against your original documents and you sign the contract on the spot; the copy signed by both parties then arrives by email.</p><p><a href="${esc(link)}">Open the contract and send my details</a></p><p>The link is personal; please do not share it. Questions: just reply to this email or WhatsApp +34 624 038 085.</p>`,
+      `<p>Hello ${esc(c.guestName)},</p><p>Your Camper Retreat motorhome rental (${esc(c.startDate)} → ${esc(c.endDate)}) is coming up soon. Before pickup, please read and fill in the rental contract. Once filled in and signed by both parties, the contract is the legal document that entitles you to drive the vehicle.</p><p><a href="${esc(link)}">Open the contract and send my details</a></p><p>The link is personal; please do not share it. Questions: just reply to this email or WhatsApp +34 624 038 085.</p>`,
     codeSubject: (c) => `${c} is your code to sign the rental contract`,
     codeBody: (code) =>
       `<p>Your one-time code to sign the rental contract:</p><p style="font-size:26px;letter-spacing:4px"><strong>${esc(code)}</strong></p><p>It is valid for 10 minutes. If you did not request it, ignore this email.</p>`,
@@ -31,7 +31,7 @@ const T = {
   es: {
     inviteSubject: "Tu contrato de alquiler: envía tus datos antes de la recogida",
     inviteBody: (c, link) =>
-      `<p>Hola ${esc(c.guestName)},</p><p>Tu alquiler de la autocaravana de Camper Retreat VLC (${esc(c.startDate)} → ${esc(c.endDate)}) está confirmado. Antes de la recogida, lee el contrato de alquiler y envíanos tus datos con fotos de tu documento de identidad y de tu permiso de conducir. Son unos 5 minutos. En la recogida comprobamos los datos con tus documentos originales y firmas el contrato allí mismo; después recibirás por email la copia firmada por ambas partes.</p><p><a href="${esc(link)}">Abrir el contrato y enviar mis datos</a></p><p>El enlace es personal; no lo compartas. Dudas: responde a este email o escribe por WhatsApp al +34 624 038 085.</p>`,
+      `<p>Hola ${esc(c.guestName)},</p><p>Tu alquiler de autocaravana con Camper Retreat (${esc(c.startDate)} → ${esc(c.endDate)}) está muy cerca. Antes de la recogida, lee y rellena el contrato de alquiler. Una vez rellenado y firmado por ambas partes, el contrato es el documento legal que te permite conducir el vehículo.</p><p><a href="${esc(link)}">Abrir el contrato y enviar mis datos</a></p><p>El enlace es personal; no lo compartas. Dudas: responde a este email o escribe por WhatsApp al +34 624 038 085.</p>`,
     codeSubject: (c) => `${c} es tu código para firmar el contrato`,
     codeBody: (code) =>
       `<p>Tu código de un solo uso para firmar el contrato de alquiler:</p><p style="font-size:26px;letter-spacing:4px"><strong>${esc(code)}</strong></p><p>Es válido durante 10 minutos. Si no lo has pedido, ignora este email.</p>`,
@@ -42,7 +42,7 @@ const T = {
   ru: {
     inviteSubject: "Договор аренды: отправьте свои данные до получения автодома",
     inviteBody: (c, link) =>
-      `<p>Здравствуйте, ${esc(c.guestName)}!</p><p>Ваша аренда автодома Camper Retreat VLC (${esc(c.startDate)} → ${esc(c.endDate)}) подтверждена. До получения автодома прочитайте, пожалуйста, договор аренды и отправьте нам свои данные с фото паспорта и водительских прав. Это займёт около 5 минут. При получении мы сверим данные с оригиналами документов, и вы подпишете договор на месте; копия, подписанная обеими сторонами, придёт на почту.</p><p><a href="${esc(link)}">Открыть договор и отправить данные</a></p><p>Ссылка личная, не передавайте её другим. Вопросы: ответьте на это письмо или напишите в WhatsApp +34 624 038 085.</p>`,
+      `<p>Здравствуйте, ${esc(c.guestName)}!</p><p>Ваша аренда автодома в Camper Retreat (${esc(c.startDate)} → ${esc(c.endDate)}) совсем скоро. До получения автодома прочитайте и заполните договор аренды. Заполненный и подписанный обеими сторонами договор будет являться законным документом для управления транспортным средством.</p><p><a href="${esc(link)}">Открыть договор и отправить данные</a></p><p>Ссылка личная, не передавайте её другим. Вопросы: ответьте на это письмо или напишите в WhatsApp +34 624 038 085.</p>`,
     codeSubject: (c) => `${c}: код для подписи договора аренды`,
     codeBody: (code) =>
       `<p>Одноразовый код для подписания договора аренды:</p><p style="font-size:26px;letter-spacing:4px"><strong>${esc(code)}</strong></p><p>Код действует 10 минут. Если вы его не запрашивали, проигнорируйте письмо.</p>`,
@@ -53,7 +53,7 @@ const T = {
   uk: {
     inviteSubject: "Договір оренди: надішліть свої дані до отримання автобудинку",
     inviteBody: (c, link) =>
-      `<p>Вітаємо, ${esc(c.guestName)}!</p><p>Вашу оренду автобудинку Camper Retreat VLC (${esc(c.startDate)} → ${esc(c.endDate)}) підтверджено. До отримання автобудинку прочитайте, будь ласка, договір оренди та надішліть нам свої дані з фото паспорта й водійського посвідчення. Це займе близько 5 хвилин. Під час отримання ми звіримо дані з оригіналами документів, і ви підпишете договір на місці; копія, підписана обома сторонами, надійде на пошту.</p><p><a href="${esc(link)}">Відкрити договір і надіслати дані</a></p><p>Посилання особисте, не передавайте його іншим. Питання: дайте відповідь на цей лист або напишіть у WhatsApp +34 624 038 085.</p>`,
+      `<p>Вітаємо, ${esc(c.guestName)}!</p><p>Ваша оренда автобудинку в Camper Retreat (${esc(c.startDate)} → ${esc(c.endDate)}) зовсім скоро. До отримання автобудинку прочитайте й заповніть договір оренди. Заповнений і підписаний обома сторонами договір буде законним документом для керування транспортним засобом.</p><p><a href="${esc(link)}">Відкрити договір і надіслати дані</a></p><p>Посилання особисте, не передавайте його іншим. Питання: дайте відповідь на цей лист або напишіть у WhatsApp +34 624 038 085.</p>`,
     codeSubject: (c) => `${c}: код для підпису договору оренди`,
     codeBody: (code) =>
       `<p>Одноразовий код для підписання договору оренди:</p><p style="font-size:26px;letter-spacing:4px"><strong>${esc(code)}</strong></p><p>Код дійсний 10 хвилин. Якщо ви його не запитували, проігноруйте лист.</p>`,
@@ -64,7 +64,7 @@ const T = {
   de: {
     inviteSubject: "Dein Mietvertrag: bitte sende deine Daten vor der Abholung",
     inviteBody: (c, link) =>
-      `<p>Hallo ${esc(c.guestName)},</p><p>Deine Miete des Wohnmobils von Camper Retreat VLC (${esc(c.startDate)} → ${esc(c.endDate)}) ist bestätigt. Bitte lies vor der Abholung den Mietvertrag und sende uns deine Daten mit Fotos von Ausweis und Führerschein. Das dauert etwa 5 Minuten. Bei der Abholung prüfen wir die Daten mit deinen Originaldokumenten und du unterschreibst den Vertrag vor Ort; die von beiden Seiten unterschriebene Kopie kommt dann per E-Mail.</p><p><a href="${esc(link)}">Vertrag öffnen und Daten senden</a></p><p>Der Link ist persönlich, bitte gib ihn nicht weiter. Fragen: Antworte einfach auf diese E-Mail oder schreib per WhatsApp an +34 624 038 085.</p>`,
+      `<p>Hallo ${esc(c.guestName)},</p><p>Deine Wohnmobilmiete bei Camper Retreat (${esc(c.startDate)} → ${esc(c.endDate)}) steht kurz bevor. Bitte lies vor der Abholung den Mietvertrag und fülle ihn aus. Ausgefüllt und von beiden Seiten unterschrieben ist der Vertrag das rechtliche Dokument, mit dem du das Fahrzeug fahren darfst.</p><p><a href="${esc(link)}">Vertrag öffnen und Daten senden</a></p><p>Der Link ist persönlich, bitte gib ihn nicht weiter. Fragen: Antworte einfach auf diese E-Mail oder schreib per WhatsApp an +34 624 038 085.</p>`,
     codeSubject: (c) => `${c} ist dein Code zum Unterschreiben des Mietvertrags`,
     codeBody: (code) =>
       `<p>Dein Einmalcode zum Unterschreiben des Mietvertrags:</p><p style="font-size:26px;letter-spacing:4px"><strong>${esc(code)}</strong></p><p>Er gilt 10 Minuten. Wenn du ihn nicht angefordert hast, ignoriere diese E-Mail.</p>`,
@@ -75,7 +75,7 @@ const T = {
   it: {
     inviteSubject: "Il tuo contratto di noleggio: invia i tuoi dati prima del ritiro",
     inviteBody: (c, link) =>
-      `<p>Ciao ${esc(c.guestName)},</p><p>Il noleggio del camper di Camper Retreat VLC (${esc(c.startDate)} → ${esc(c.endDate)}) è confermato. Prima del ritiro leggi il contratto di noleggio e inviaci i tuoi dati con le foto del documento d'identità e della patente. Bastano circa 5 minuti. Al ritiro verifichiamo i dati con i documenti originali e firmi il contratto sul posto; poi ricevi via email la copia firmata da entrambe le parti.</p><p><a href="${esc(link)}">Apri il contratto e invia i miei dati</a></p><p>Il link è personale, non condividerlo. Domande: rispondi a questa email o scrivici su WhatsApp al +34 624 038 085.</p>`,
+      `<p>Ciao ${esc(c.guestName)},</p><p>Il tuo noleggio del camper con Camper Retreat (${esc(c.startDate)} → ${esc(c.endDate)}) è ormai vicino. Prima del ritiro leggi e compila il contratto di noleggio. Compilato e firmato da entrambe le parti, il contratto è il documento legale che ti consente di guidare il veicolo.</p><p><a href="${esc(link)}">Apri il contratto e invia i miei dati</a></p><p>Il link è personale, non condividerlo. Domande: rispondi a questa email o scrivici su WhatsApp al +34 624 038 085.</p>`,
     codeSubject: (c) => `${c} è il tuo codice per firmare il contratto`,
     codeBody: (code) =>
       `<p>Il tuo codice monouso per firmare il contratto di noleggio:</p><p style="font-size:26px;letter-spacing:4px"><strong>${esc(code)}</strong></p><p>Vale 10 minuti. Se non l'hai richiesto, ignora questa email.</p>`,
@@ -86,7 +86,7 @@ const T = {
   nl: {
     inviteSubject: "Je huurcontract: stuur je gegevens vóór het ophalen",
     inviteBody: (c, link) =>
-      `<p>Hallo ${esc(c.guestName)},</p><p>Je huur van de camper van Camper Retreat VLC (${esc(c.startDate)} → ${esc(c.endDate)}) is bevestigd. Lees vóór het ophalen het huurcontract en stuur ons je gegevens met foto's van je identiteitsbewijs en rijbewijs. Het duurt ongeveer 5 minuten. Bij het ophalen controleren we de gegevens met je originele documenten en onderteken je het contract ter plekke; de door beide partijen ondertekende kopie komt daarna per e-mail.</p><p><a href="${esc(link)}">Contract openen en gegevens sturen</a></p><p>De link is persoonlijk, deel hem niet. Vragen: beantwoord deze e-mail of stuur een WhatsApp naar +34 624 038 085.</p>`,
+      `<p>Hallo ${esc(c.guestName)},</p><p>Je camperhuur bij Camper Retreat (${esc(c.startDate)} → ${esc(c.endDate)}) komt er bijna aan. Lees en vul vóór het ophalen het huurcontract in. Ingevuld en door beide partijen ondertekend is het contract het wettelijke document waarmee je het voertuig mag besturen.</p><p><a href="${esc(link)}">Contract openen en gegevens sturen</a></p><p>De link is persoonlijk, deel hem niet. Vragen: beantwoord deze e-mail of stuur een WhatsApp naar +34 624 038 085.</p>`,
     codeSubject: (c) => `${c} is je code om het huurcontract te ondertekenen`,
     codeBody: (code) =>
       `<p>Je eenmalige code om het huurcontract te ondertekenen:</p><p style="font-size:26px;letter-spacing:4px"><strong>${esc(code)}</strong></p><p>Hij is 10 minuten geldig. Heb je hem niet aangevraagd, negeer dan deze e-mail.</p>`,
