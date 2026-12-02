@@ -21,7 +21,8 @@ export const CHECKLIST_PRINTED = [
   { key: "gas", group: "estado", es: "2 bombonas de gas", ru: "2 газовых баллона" },
   { key: "interiorClean", group: "estado", es: "Limpieza interior correcta", ru: "Салон чистый" },
   { key: "tyresLights", group: "estado", es: "Neumáticos y luces OK", ru: "Шины и фары в порядке" },
-  { key: "documents", group: "estado", es: "Documentación del vehículo", ru: "Документы на автомобиль", retired: true },
+  // Certified copies (copias compulsadas) of the registration and the ITV card stay in the camper.
+  { key: "documents", group: "estado", es: "Documentación del vehículo a bordo (copias compulsadas)", ru: "Документы на автодом в машине (заверенные копии)" },
   { key: "keys", group: "estado", es: "Llaves (1 juego)", ru: "Ключи (1 комплект)" },
   { key: "campingTable", group: "equipo", es: "Mesa y sillas de camping", ru: "Кемпинговый стол и стулья" },
   { key: "beachChairs", group: "equipo", es: "3 sillas de playa · sombrilla", ru: "3 пляжных стула и зонт" },
@@ -214,7 +215,7 @@ export function suggestedCharges(cmp, { dayRate = null } = {}) {
   }
   if (cmp.smell) add("smell", "Olor a tabaco o animales, ozonización (coste real)", "Запах табака/животных, озонирование (по факту)", null, { max: T.smellMax });
   if (failed.has("keys")) add("keys", "Pérdida de llaves (coste real)", "Потеря ключей (по факту)", null, { max: T.keysMax });
-  const missing = CHECKLIST.filter((c) => c.group === "equipo" || c.key === "gas")
+  const missing = CHECKLIST.filter((c) => c.group === "equipo" || c.key === "gas" || c.key === "documents")
     .filter((c) => failed.has(c.key));
   if (missing.length) {
     add(

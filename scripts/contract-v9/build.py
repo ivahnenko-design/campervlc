@@ -116,12 +116,12 @@ table.sigt th, table.sigt td { border: 0.6pt solid #000; padding: 3pt 6pt; text-
 table.sigt th { width: 50%; background: #f2f2f2; font-weight: bold; }
 table.sigt th i, table.sigt td i { display: inline; font-weight: normal; color: #444; }
 table.sigt td.s { height: 58pt; position: relative; }
-.ax table.sigt td.s { height: 40pt; }
+.ax table.sigt td.s { height: 34pt; }
 .ax table.sigt { margin-top: 3pt; }
 table.sigt td .lab { color: #444; font-size: 7.3pt; display: block; }
 /* annex */
 .ax { font-size: 7.8pt; line-height: 1.25; break-before: page; }
-.ax-title { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1.6pt solid #000; border-bottom: 0.6pt solid #000; padding: 4pt 0 3pt; margin-bottom: 6pt; }
+.ax-title { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1.6pt solid #000; border-bottom: 0.6pt solid #000; padding: 3pt 0 2pt; margin-bottom: 4pt; }
 .ax-title b { font-size: 11pt; letter-spacing: .4pt; display: block; }
 .ax-title span.en { font-size: 8.8pt; }
 .ax table { width: 100%; border-collapse: collapse; margin-bottom: 5pt; }
@@ -264,6 +264,7 @@ CHECK_ESTADO = [("freshWater", "Depósito de agua limpia lleno", "Fresh water ta
                 ("gas", "2 bombonas de gas", "2 gas bottles"),
                 ("interiorClean", "Limpieza interior correcta", "Interior properly clean"),
                 ("tyresLights", "Neumáticos y luces OK", "Tyres and lights OK"),
+                ("documents", "Documentación del vehículo a bordo (copias compulsadas)", "Vehicle documents on board (certified copies)"),
                 ("keys", "Llaves (1 juego)", "Keys (1 set)")]
 CHECK_EQUIPO = [("campingTable", "Mesa y sillas de camping", "Camping table and chairs"),
                 ("beachChairs", "3 sillas de playa · sombrilla", "3 beach chairs · beach umbrella"),
