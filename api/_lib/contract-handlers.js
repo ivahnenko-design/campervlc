@@ -5,9 +5,9 @@
 import {
   ContractError,
   checkOtp,
-  contractNumber,
-  uniqueContractNumber,
   SEQ_NUMBER,
+  OLD_DAY_NUMBER,
+  nextContractNumber,
   numberForFile,
   DOC_SLOTS,
   createContract,
@@ -557,7 +557,11 @@ export function createContractHandlers({
             base = { ...base, submission: { ...base.submission, byStaff: staff.email || "admin-token" } };
             base.audit[base.audit.length - 1] = { ...base.audit[base.audit.length - 1], ev: "filled_by_staff", by: staff.email || "admin-token" };
           }
-          const verified = markVerified(base, { data, checks: body.checks || {}, by: staff.email || "admin-token", name: staffName, now: t });
+          let verified = markVerified(base, { data, checks: body.checks || {}, by: staff.email || "admin-token", name: staffName, now: t });
+          // A contract still on the one-day "DD/MM-NN" numbering moves to "YYYY-NN" here.
+          if (OLD_DAY_NUMBER.test(String(verified.number || ""))) {
+            verified = { ...verified, ...nextContractNumber(await store.list(), t) };
+          }
           await store.save(verified, { etag: found.etag });
           return reply(res, 200, { contract: adminDetail(verified) });
         }
@@ -598,16 +602,11 @@ export function createContractHandlers({
         }
         const basePdfBytes = await loadBasePdf(c);
         const basePdfHash = sha256(basePdfBytes);
-        // Contracts numbered at creation (07/11-01) keep their number; older ones get the
-        // pickup-date + surname number now, as before.
-        const number = SEQ_NUMBER.test(String(c.number || ""))
-          ? c.number
-          : uniqueContractNumber(
-              contractNumber(c.startDate, data.fullName, data.surname && data.fullName.toUpperCase().includes(data.surname.toUpperCase()) ? data.surname : ""),
-              await store.list(),
-              c.id,
-            );
-        const contractNow = { ...c, number };
+        // Contracts numbered "YYYY-NN" keep their number; any older one (created before the
+        // yearly numbering) gets the next number of the year now.
+        const numbering = SEQ_NUMBER.test(String(c.number || "")) ? {} : nextContractNumber(await store.list(), t);
+        const contractNow = { ...c, ...numbering };
+        const number = contractNow.number;
         const acta = c.guestSignature.acta || null;
         // Card of a site booking (Stripe): "VISA **** 4242 · holder" on the particular conditions.
         let card = "";

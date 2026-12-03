@@ -374,7 +374,7 @@ test("in person: guest sends data, staff verify, guest signs on the staff device
   assert.equal(counter.code, 200, JSON.stringify(counter.body));
   stored = (await store.get(id)).contract;
   assert.equal(stored.status, "signed");
-  assert.match(stored.number, /^\d{2}\/\d{2}-\d{2}$/, "numbered at creation, kept at signing");
+  assert.match(stored.number, /^\d{4}-\d{2}$/, "numbered at creation, kept at signing");
   assert.equal(stored.signed.ip, "203.0.113.7");
   assert.equal(stored.signed.data.docNumber, "AB1234568", "the verified data is the signed data");
   assert.ok(stored.signed.verified.at);
@@ -580,18 +580,13 @@ test("staff fill in the data and photograph the documents when the guest sent no
   assert.equal(sent.submitted.length, 0);
 });
 
-test("contract numbers: DD/MM-NN of the day of creation, counted per day", async () => {
+test("contract numbers: YYYY-NN counted per year, restarting on 1 January", async () => {
   const { nextContractNumber, numberWithDate } = await import("./contracts.js");
-  const at = Date.parse("2026-11-07T10:00:00Z");
-  assert.deepEqual(nextContractNumber([], at), { number: "07/11-01", numberDate: "2026-11-07" });
-  const others = [
-    { number: "07/11-01", numberDate: "2026-11-07" },
-    { number: "07/11-02", numberDate: "2026-11-07" },
-    { number: "07/11-05", numberDate: "2025-11-07" },
-    { number: "20261107_PEREZ" },
-  ];
-  assert.equal(nextContractNumber(others, at).number, "07/11-03");
-  assert.equal(nextContractNumber(others, Date.parse("2026-11-08T08:00:00Z")).number, "08/11-01");
-  assert.equal(numberWithDate({ number: "07/11-03", numberDate: "2026-11-07" }), "07/11-03 de 07.11.2026");
+  const at = Date.parse("2026-12-03T10:00:00Z");
+  assert.deepEqual(nextContractNumber([], at), { number: "2026-01", numberDate: "2026-12-03" });
+  const others = [{ number: "2026-01" }, { number: "2026-07" }, { number: "2025-30" }, { number: "03/12-01" }, { number: "20261107_PEREZ" }];
+  assert.equal(nextContractNumber(others, at).number, "2026-08");
+  assert.equal(nextContractNumber(others, Date.parse("2027-01-01T10:00:00Z")).number, "2027-01");
+  assert.equal(numberWithDate({ number: "2026-08", numberDate: "2026-12-03" }), "2026-08 de 03.12.2026");
   assert.equal(numberWithDate({ id: "x", number: "20261107_PEREZ" }), "20261107_PEREZ");
 });

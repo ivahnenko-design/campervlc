@@ -80,9 +80,9 @@ export function piecesV9(o) {
     if (b) out.push({ kind: "tick", page: b.page, cx: b.cx, cy: b.cy, text: "X" });
   };
 
-  // Numbered at creation (07/11-01 of 07.11.2026): final from the start, drafts included.
+  // Numbered at creation (2026-01 of 03.12.2026): final from the start, drafts included.
   // Older contracts got their number at signing, so their drafts show a placeholder.
-  const seq = /^\d{2}\/\d{2}-\d{2,}$/.test(String(contract.number || "")) && contract.numberDate;
+  const seq = /^\d{4}-\d{2,}$/.test(String(contract.number || "")) && contract.numberDate;
   const number = seq
     ? `${contract.number} de ${contract.numberDate.split("-").reverse().join(".")}`
     : o.draft

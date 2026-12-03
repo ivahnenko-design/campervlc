@@ -169,28 +169,30 @@ export function uniqueContractNumber(base, others, selfId) {
 
 export const numberOf = (contract) => contract.number || contract.id;
 
-/** "DD/MM-NN": the owner's numbering since 2026-12-02 (day/month of creation, NN-th of that day). */
-export const SEQ_NUMBER = /^(\d{2})\/(\d{2})-(\d{2,})$/;
+/** "YYYY-NN": the owner's numbering since 2026-12-03 (year, NN-th contract of that year). */
+export const SEQ_NUMBER = /^(\d{4})-(\d{2,})$/;
+/** "DD/MM-NN": the numbering of 2026-12-02 only; such a contract moves to YYYY-NN at the staff check. */
+export const OLD_DAY_NUMBER = /^\d{2}\/\d{2}-\d{2,}$/;
 
 /** Madrid calendar date of a moment: "2026-11-07". */
 const madridDay = (ms) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
 
 /**
- * Next number for a contract created at `now`: 07/11-01 for the first one of 7 November,
- * 07/11-02 for the second... Counted among the contracts of the same day (and year).
+ * Next number at `now`: 2026-01, 2026-02... counted per year; on 1 January the count starts
+ * again (2027-01). numberDate is the day the number was given ("2026-12-03").
  */
 export function nextContractNumber(others, now = Date.now()) {
   const day = madridDay(now);
-  const [, mm, dd] = day.split("-");
+  const year = day.slice(0, 4);
   let max = 0;
   for (const c of others || []) {
     const m = SEQ_NUMBER.exec(String(c.number || ""));
-    if (m && (c.numberDate || madridDay(c.createdAt || 0)) === day) max = Math.max(max, Number(m[3]));
+    if (m && m[1] === year) max = Math.max(max, Number(m[2]));
   }
-  return { number: `${dd}/${mm}-${String(max + 1).padStart(2, "0")}`, numberDate: day };
+  return { number: `${year}-${String(max + 1).padStart(2, "0")}`, numberDate: day };
 }
 
-/** "07/11-01 de 07.11.2026" (Spanish documents); the number alone for old contracts. */
+/** "2026-01 de 03.12.2026" (Spanish documents); the number alone for old contracts. */
 export function numberWithDate(contract) {
   const n = numberOf(contract);
   if (!SEQ_NUMBER.test(String(contract.number || "")) || !contract.numberDate) return n;
@@ -207,7 +209,7 @@ export function createContract(input, { now = Date.now(), provider = "own", othe
   const token = newToken(id);
   const contract = {
     id,
-    // The owner's numbering, given at once: 07/11-01 of 07.11.2026.
+    // The owner's numbering, given at once: 2026-01 of 03.12.2026.
     ...nextContractNumber(others, now),
     ...fields,
     version: CONTRACT_VERSION,
