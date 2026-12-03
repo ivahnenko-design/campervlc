@@ -230,6 +230,11 @@ export function createContractHandlers({
     if (/\bTEST\b/.test(contract.guestName || "")) {
       return saveSes(contract.id, { status: "skipped_test", at: now(), message: "Тестовый договор: в МВД не отправляется", problems: [], errors: [] });
     }
+    // Gestor, 2026-12-03: rentals already over are not reported after the fact.
+    const today = new Date(now()).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+    if (contract.endDate && contract.endDate < today) {
+      return saveSes(contract.id, { status: "skipped_past", at: now(), message: "Аренда уже закончилась: задним числом в МВД не подаём (совет гестора)", problems: [], errors: [] });
+    }
     const acta = actas ? (await actas.get(contract.id, "checkin").catch(() => null))?.acta : null;
     const back = actas ? (await actas.get(contract.id, "checkout").catch(() => null))?.acta : null;
     const kmPickup = acta?.odometerKm ?? contract.guestSignature?.acta?.odometerKm ?? null;
