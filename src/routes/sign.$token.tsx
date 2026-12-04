@@ -1,3 +1,4 @@
+import { isSpain } from "../../shared/spanish-licence.js";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle, Loader2 } from "lucide-react";
@@ -1046,8 +1047,8 @@ function SignaturePad({
       <canvas
         ref={ref}
         width={700}
-        height={700}
-        className="block h-[50vh] w-full touch-none rounded-lg border border-dashed border-border bg-white [height:50dvh]"
+        height={320}
+        className="block h-44 w-full touch-none rounded-lg border border-dashed border-border bg-white"
         onPointerDown={start}
         onPointerMove={move}
         onPointerUp={end}
@@ -1101,7 +1102,6 @@ const MAIN_FIELDS = [
   "phone",
   "licenseNumber",
   "licenseCountry",
-  "licenseIssued",
   "licenseBSince",
   "licenseExpiry",
 ] as const;
@@ -1825,6 +1825,8 @@ function SignPage() {
             </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {MAIN_FIELDS.map((k) => {
+                // A Spanish licence has no number of its own: it is the DNI/NIE.
+                if (k === "licenseNumber" && isSpain(form.licenseCountry)) return null;
                 const required = !OPTIONAL_FIELDS.has(k);
                 const rule = (form[k] || "").trim() ? ruleFor(k) : undefined;
                 const missing = (required && tried && !(form[k] || "").trim()) || (!!rule && tried);
@@ -1880,7 +1882,11 @@ function SignPage() {
             <h3 className="mt-5 text-sm font-semibold">{t.extraDriver}</h3>
             <p className="mt-1 text-xs text-muted-foreground">{EXTRA_HINT[lang]}</p>
             <div className="mt-2 grid gap-3 sm:grid-cols-2">
-              {EXTRA_FIELDS.filter(([k]) => k === "extraDriverName" || extraOn).map(
+              {EXTRA_FIELDS.filter(
+                ([k]) =>
+                  (k === "extraDriverName" || extraOn) &&
+                  !(k === "extraDriverLicense" && isSpain(form.extraDriverLicCountry)),
+              ).map(
                 ([k, main, type]) => {
                   const required = extraOn && !OPTIONAL_EXTRA.has(k);
                   const rule = (form[k] || "").trim() ? ruleFor(k) : undefined;

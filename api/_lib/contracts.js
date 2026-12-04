@@ -2,6 +2,7 @@
 // a signing link with an unguessable token, an email one-time code and an
 // audit trail. Pure logic: the HTTP layer and the email/PDF side effects live
 // in contract-handlers.js so this file can be tested without network.
+import { licenceNumberOf, extraLicenceNumberOf } from "../../shared/spanish-licence.js";
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { blobStore, list, removeByPrefix } from "./blob.js";
 import { DEFAULT_VEHICLE_ID, getVehicle, isActiveVehicleId, vehicleOf } from "../../shared/vehicles.js";
@@ -380,7 +381,6 @@ const REQUIRED = [
   ["country", 60],
   ["phone", 40],
   ["licenseCountry", 60],
-  ["licenseIssued", 10],
   ["licenseBSince", 10],
   ["licenseExpiry", 10],
   ["birthDate", 10],
@@ -389,7 +389,8 @@ const REQUIRED = [
 // asks for every rental (Real Decreto 933/2021, annex II).
 // licenseNumber: optional for the guest; the ministry report still needs it and the
 // staff add it from the licence photo (shared/ses-xml.js flags it when missing).
-const OPTIONAL = [["surname", 80], ["docSupport", 20], ["licenseNumber", 40], ["countries", 200]];
+// licenseIssued: optional since 2026-12-04 (the class B date is what the rules use).
+const OPTIONAL = [["surname", 80], ["docSupport", 20], ["licenseNumber", 40], ["licenseIssued", 10], ["countries", 200]];
 export const SEXES = ["M", "F", "X"];
 
 /** @returns the cleaned data the contract is signed with */
@@ -420,9 +421,13 @@ export function validateSignData(input = {}) {
   }
   data.docType = DOC_TYPES.includes(input.docType) ? input.docType : null;
   if (!data.docType) throw new ContractError("field_required", "Missing docType");
-  if (![data.birthDate, data.docExpiry, data.licenseIssued, data.licenseBSince, data.licenseExpiry].every((d) => ISO_DATE.test(d))) {
+  if (![data.birthDate, data.docExpiry, data.licenseBSince, data.licenseExpiry].every((d) => ISO_DATE.test(d))) {
     throw new ContractError("date_invalid", "Birth date or license expiry is not a valid date");
   }
+  if (data.licenseIssued && !ISO_DATE.test(data.licenseIssued)) data.licenseIssued = "";
+  // Spanish licence: its number is the DNI/NIE.
+  data.licenseNumber = licenceNumberOf(data);
+  if (hasExtraDriver(data)) data.extraDriverLicense = extraLicenceNumberOf(data);
   return data;
 }
 

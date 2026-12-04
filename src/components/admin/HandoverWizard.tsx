@@ -5,6 +5,8 @@ import { ArrowLeft, Camera, Check, FileText, Loader2, RotateCw, X } from "lucide
 import { CHECK_TEXT } from "@/components/sign-check-text";
 import { signRuleProblems } from "../../../shared/sign-rules.js";
 import { EXTRA_FIELDS } from "../../../shared/extra-driver.js";
+import { isSpain } from "../../../shared/spanish-licence.js";
+import { LANG_NAME, WIZARD_LANGS, WIZARD_TEXT, asWizardLang, type WizardLang } from "./wizard-lang";
 
 // Pickup, one step per screen (phone first). Everything typed or photographed
 // is saved on the server right away, so leaving the screen never loses work:
@@ -64,9 +66,9 @@ type F = [
   type: "text" | "date" | "tel" | "sex" | "docType",
   optional?: boolean,
 ];
-const GROUPS: [string, F[]][] = [
+const GROUPS: ["client" | "address" | "license", F[]][] = [
   [
-    "Клиент",
+    "client",
     [
       ["fullName", "Имя и фамилия (как в документе)", "text"],
       ["birthDate", "Дата рождения", "date"],
@@ -78,7 +80,7 @@ const GROUPS: [string, F[]][] = [
     ],
   ],
   [
-    "Адрес и телефон",
+    "address",
     [
       ["phone", "Телефон", "tel"],
       ["street", "Улица и дом", "text"],
@@ -88,10 +90,9 @@ const GROUPS: [string, F[]][] = [
     ],
   ],
   [
-    "Водительские права",
+    "license",
     [
       ["licenseCountry", "Страна выдачи", "text"],
-      ["licenseIssued", "Дата выдачи", "date"],
       ["licenseBSince", "Категория B с", "date"],
       ["licenseExpiry", "Действительны до", "date"],
       ["licenseNumber", "Номер прав", "text", true],
@@ -117,6 +118,10 @@ const EXTRA_LABEL: Record<string, string> = {
   extraDriverBSince: "Категория B с",
   extraDriverLicExpiry: "Права действительны до",
 };
+// extraDriverDoc -> docNumber etc., for the labels in the guest's language.
+const EXTRA_MAIN: Record<string, string> = Object.fromEntries(
+  EXTRA_FIELDS.map(([k, main]) => [k, main === "sex" ? "sex" : main]),
+);
 const EXTRA_DRIVER: F[] = EXTRA_FIELDS.map(([k, , type]) => [
   k,
   EXTRA_LABEL[k] || k,
@@ -268,6 +273,17 @@ export function HandoverWizard({
   const [acta, setActa] = useState<ActaInfo | null>(null);
   const [photos, setPhotos] = useState<Record<string, string>>({});
   const [step, setStep] = useState(0);
+  // Language of the client-facing fields (the guest often fills them on this phone).
+  const [lang, setLang] = useState<WizardLang>("ru");
+  const langSet = useRef(false);
+  useEffect(() => {
+    if (detail && !langSet.current) {
+      langSet.current = true;
+      setLang(asWizardLang(detail.language));
+    }
+  }, [detail]);
+  const T = WIZARD_TEXT[lang];
+  const RULES_L = (CHECK_TEXT[lang]?.rules || RULES) as Record<string, string>;
   const [data, setData] = useState<Record<string, string>>({});
   const [confirmed, setConfirmed] = useState(false);
   const [showExtra, setShowExtra] = useState(false);
@@ -623,7 +639,11 @@ export function HandoverWizard({
     );
   }
 
-  const field = ([k, label, type, optional]: F) => {
+  const field = ([k, ruLabel, type, optional]: F) => {
+    // A Spanish licence has no number of its own: it is the DNI/NIE.
+    if (k === "licenseNumber" && isSpain(data.licenseCountry)) return null;
+    if (k === "extraDriverLicense" && isSpain(data.extraDriverLicCountry)) return null;
+    const label = T.labels[EXTRA_MAIN[k] || k] || ruLabel;
     const rule = (data[k] || "").trim() ? rules.find((p) => p.field === k) : undefined;
     const bad = (tried && !optional && !(data[k] || "").trim()) || !!rule;
     // A date opens its own picker with buttons, so it must not sit inside a <label>.
@@ -648,10 +668,10 @@ export function HandoverWizard({
             value={data[k] || ""}
             onChange={(e) => set(k, e.target.value)}
           >
-            <option value="">Выберите</option>
-            <option value="M">Мужской</option>
-            <option value="F">Женский</option>
-            <option value="X">Другое / не указан</option>
+            <option value="">{T.choose}</option>
+            <option value="M">{T.sexes.M}</option>
+            <option value="F">{T.sexes.F}</option>
+            <option value="X">{T.sexes.X}</option>
           </select>
         ) : type === "docType" ? (
           <select
@@ -659,10 +679,10 @@ export function HandoverWizard({
             value={data[k] || ""}
             onChange={(e) => set(k, e.target.value)}
           >
-            <option value="">Выберите</option>
+            <option value="">{T.choose}</option>
             {DOC_TYPES.map(([v, l]) => (
               <option key={v} value={v}>
-                {l}
+                {T.docTypes[v] || l}
               </option>
             ))}
           </select>
@@ -678,7 +698,7 @@ export function HandoverWizard({
         )}
         {rule && (
           <span className="mt-1 block text-xs text-destructive">
-            {RULES[rule.code] || rule.code}
+            {RULES_L[rule.code] || RULES[rule.code] || rule.code}
           </span>
         )}
       </Wrap>
@@ -808,32 +828,42 @@ export function HandoverWizard({
                 Данные сверены. Можно исправить поле ниже — тогда подтвердите сверку ещё раз.
               </p>
             )}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-sm text-muted-foreground">Язык / Idioma:</span>
+              {WIZARD_LANGS.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  className={`min-h-10 rounded-lg border px-3 text-sm font-semibold ${l === lang ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
+                >
+                  {LANG_NAME[l]}
+                </button>
+              ))}
+            </div>
             {GROUPS.map(([title, fields]) => (
               <section key={title} className={card}>
-                <h2 className="font-semibold">{title}</h2>
+                <h2 className="font-semibold">{T.groups[title]}</h2>
                 <div className="mt-3 space-y-3">{fields.map(field)}</div>
               </section>
             ))}
             <section className={card}>
-              <h2 className="font-semibold">Страны кроме Испании (п. 7.2)</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Отмеченные попадут в договор как разрешённые вами. Ничего не отмечено — только
-                Испания (п. 7.1).
-              </p>
+              <h2 className="font-semibold">{T.trip.title}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{T.trip.hint}</p>
               <div className="mt-3">
                 <CountryPicker
                   value={data.countries || ""}
                   onChange={(v) => set("countries", v)}
-                  lang="ru"
-                  noLabel="Нет, только Испания"
-                  yesLabel="Да"
-                  portugalNote="Португалия: клиент должен подтвердить оплату платных дорог, иначе по п. 7.2 он оплачивает неоплаченные дороги и 50 € за оформление."
+                  lang={lang}
+                  noLabel={T.trip.no}
+                  yesLabel={T.trip.yes}
+                  portugalNote={T.trip.pt}
                 />
               </div>
             </section>
             <section className={card}>
               <label className="flex items-center justify-between gap-3">
-                <span className="font-semibold">Есть второй водитель</span>
+                <span className="font-semibold">{T.extraToggle}</span>
                 <input
                   type="checkbox"
                   className="h-6 w-6"

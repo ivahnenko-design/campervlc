@@ -125,13 +125,16 @@ test("v9: bilingual contract PDF for every camper and the language consent is re
   assert.equal(requireConsents(CONSENTS).cardAuthorization, true);
 });
 
-test("licence: number optional, issue and expiry dates required", () => {
+test("licence: number and issue date optional; Spanish licence takes the DNI/NIE", () => {
   const { licenseNumber, ...noNumber } = SIGN_DATA;
   assert.ok(licenseNumber);
   assert.equal(validateSignData({ ...noNumber, docType: "passport" }).licenseNumber, "");
   const { licenseIssued, ...noIssued } = SIGN_DATA;
   assert.ok(licenseIssued);
-  assert.throws(() => validateSignData({ ...noIssued, docType: "passport" }), (e) => e instanceof ContractError && e.code === "field_required");
+  assert.equal(validateSignData({ ...noIssued, docType: "passport" }).licenseIssued, "");
+  const es = validateSignData({ ...noNumber, licenseCountry: "España", docType: "dni", docNumber: "12345678Z" });
+  assert.equal(es.licenseNumber, "12345678Z");
+  assert.equal(validateSignData({ ...noNumber, licenseCountry: "France", docType: "dni", docNumber: "12345678Z" }).licenseNumber, "");
 });
 
 test("invite keeps known options (mileage plan + extras) only", () => {
