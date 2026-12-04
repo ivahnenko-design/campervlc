@@ -750,7 +750,7 @@
       "metaDescription": "40 posti verificati vicino a Valencia: aree sosta e parcheggi camper per la notte, spiagge dove si parcheggia solo di giorno e la norma del 2026.",
       "h1": "Aree sosta camper a Valencia: dove passare la notte e dove parcheggiare solo di giorno",
       "heroImage": "OWN-areas",
-      "intro": "Abbiamo raccolto 40 posti per camper a Valencia e dintorni: aree sosta, campeggi, punti di carico e scarico e parcheggi in spiaggia. Ognuno è stato verificato sul suo sito, su quello del comune o su OpenStreetMap. Qui ti spieghiamo dove si può dormire, dove si può solo parcheggiare di giorno e cosa dice la norma; i dettagli di ogni posto sono nell'elenco qui sotto.",
+      "intro": "Abbiamo raccolto 40 posti per camper a Valencia e dintorni: aree sosta, campeggi, punti di carico e scarico e parcheggi in spiaggia. Ognuno è stato verificato sul suo sito, su quello del comune o su OpenStreetMap. Prima dove si può dormire, poi dove si parcheggia solo di giorno e cosa dice la norma. Prezzi e servizi di ogni posto sono nell'elenco qui sotto.",
       "updated": "dicembre 2026",
       "sections": [
         {
@@ -805,7 +805,7 @@
           "h2": "Aree gratuite più lontane e consigli per l'arrivo",
           "paragraphs": [
             "Le aree gratuite sono fuori dall'area metropolitana. Verso nord, lungo la costa, Moncofa ha 30 posti a circa 700 m dalla spiaggia, con acqua e scarico e un massimo di 48 ore. Verso l'interno, Requena e Utiel hanno un'area gratuita con acqua e scarico, e Benagéber, accanto al lago artificiale, ammette fino a 72 ore.",
-            "Sono ottime prime o ultime tappe di un itinerario, non una base per visitare Valencia."
+            "Vanno bene come prima o ultima notte di un itinerario. Per andare a Valencia sono troppo lontane."
           ],
           "list": [
             "In estate e nei ponti arriva prima di mezzogiorno: le aree vicino al mare si riempiono presto.",
@@ -838,7 +838,7 @@
         }
       ],
       "cta": {
-        "text": "Se non hai ancora un camper, noleggia il nostro a Valencia: parti con questo elenco sul telefono e con i posti già verificati.",
+        "text": "Se non hai ancora un camper, noleggia il nostro a Valencia. L'elenco si apre sul telefono, quindi lo hai con te in viaggio.",
         "button": "Vedi date e prezzo"
       }
     },
@@ -847,7 +847,7 @@
       "metaDescription": "Dove scaricare le acque grigie, caricare acqua e svuotare la cassetta WC del camper vicino a Valencia: 40 posti verificati, prezzi e passaggi.",
       "h1": "Dove scaricare acque grigie e cassetta WC a Valencia e dove caricare acqua",
       "heroImage": "OWN-vaciado",
-      "intro": "Caricare acqua, scaricare le acque grigie e svuotare la cassetta WC sono tre operazioni da dieci minuti, se sai dove farle. Qui le spieghiamo una per una, passo dopo passo, e ti diciamo dove c'è un camper service a Valencia e dintorni. Nell'elenco qui sotto trovi tutti i 40 posti, ognuno verificato sul suo sito, su quello del comune o su OpenStreetMap.",
+      "intro": "Caricare acqua, scaricare le acque grigie e svuotare la cassetta WC sono tre operazioni da dieci minuti, se sai dove farle. Sotto trovi i passaggi di ognuna e i camper service a Valencia e dintorni. L'elenco in fondo raccoglie tutti i 40 posti con servizi e prezzi.",
       "updated": "dicembre 2026",
       "sections": [
         {
@@ -938,7 +938,7 @@
         }
       ],
       "cta": {
-        "text": "Quando ritiri il camper ti facciamo vedere dove si trova ogni valvola e come si estrae la cassetta. Parti che sai già come si fa.",
+        "text": "Quando ritiri il camper ti facciamo vedere dove si trova ogni valvola e come si estrae la cassetta.",
         "button": "Vedi date e prezzo"
       }
     },
@@ -947,14 +947,14 @@
       "metaDescription": "In Spagna si può dormire in camper in strada se è parcheggiato bene. Cosa conta come campeggio, l'elenco di ciò che è permesso e le multe da 100 a 500 €.",
       "h1": "Dormire in camper in Spagna: quando è sosta e quando è campeggio",
       "heroImage": "OWN-noche",
-      "intro": "In Spagna puoi dormire dentro un camper parcheggiato correttamente ovunque sia permessa la sosta. A essere sanzionato non è dormire, è campeggiare: mettere fuori le cose, appoggiare il veicolo su qualcosa di diverso dalle ruote o scaricare acqua. Questa guida spiega dove passa il confine dal 1 ottobre 2026, quali multe ci sono e cosa cambia nella città di Valencia.",
+      "intro": "In Spagna puoi dormire dentro un camper parcheggiato correttamente ovunque sia permessa la sosta. Si sanziona il campeggio: mettere fuori le cose, appoggiare il veicolo su qualcosa di diverso dalle ruote o scaricare acqua. Dal 1 ottobre 2026 questo confine è scritto nel codice della strada. Più sotto le multe e cosa cambia nella città di Valencia.",
       "updated": "dicembre 2026",
       "sections": [
         {
           "h2": "Si può dormire in camper in strada: la risposta breve",
           "paragraphs": [
             "Sì. L'istruzione sui camper della DGT, la direzione generale del traffico spagnola (PROT 2026/04), lo dice chiaramente: finché il veicolo è in sosta regolare, è irrilevante che ci siano persone a bordo. Puoi dormire, cucinare e cenare dentro.",
-            "Se smetti di rispettare le condizioni della sosta, non sei più parcheggiato: stai svolgendo un'attività, il campeggio (acampada), regolata dalla legge sul turismo di ogni comunità autonoma e consentita solo nei luoghi autorizzati.",
+            "Se smetti di rispettare le condizioni della sosta, non sei più parcheggiato, stai campeggiando (acampada). Il campeggio è regolato dalla legge sul turismo di ogni comunità autonoma ed è consentito solo nei luoghi autorizzati.",
             "Dal 1 ottobre 2026 queste condizioni sono scritte nel Reglamento General de Circulación, il regolamento spagnolo della circolazione (articolo 92.4, aggiunto dal Real Decreto 518/2026). Sono tre:"
           ],
           "list": [
@@ -979,7 +979,7 @@
         {
           "h2": "Cosa trasforma la sosta in campeggio",
           "paragraphs": [
-            "Il criterio della DGT sta in una frase: il camper non può occupare più superficie di quando è chiuso né emettere liquidi o rumori all'esterno.",
+            "Secondo il criterio della DGT il camper non può occupare più superficie di quando è chiuso né emettere liquidi o rumori all'esterno.",
             "L'errore più frequente sono le finestre laterali, perché con il caldo viene voglia di aprirle. Di notte in strada, arieggia con gli oblò del tetto. Ecco cosa non devi fare sulla strada pubblica:"
           ],
           "list": [
@@ -997,7 +997,7 @@
         {
           "h2": "Chi regola cosa",
           "paragraphs": [
-            "I livelli sono quattro ed è meglio non confonderli. Per questo la regola pratica è doppia: rispetta le tre condizioni e leggi il cartello della via in cui parcheggi."
+            "Le norme arrivano da quattro livelli diversi. In pratica significa due cose: rispettare le tre condizioni e leggere il cartello della via in cui parcheggi."
           ],
           "list": [
             "Norma sulla circolazione, statale: definisce che cos'è la sosta. È la stessa in tutta la Spagna.",
@@ -1007,7 +1007,7 @@
           ]
         },
         {
-          "h2": "Multe: quanto costa sbagliare",
+          "h2": "Multe per sosta o campeggio irregolare",
           "paragraphs": [
             "Le infrazioni stradali hanno tre fasce nella legge statale: lieve, fino a 100 €; grave, 200 €; molto grave, 500 €. Se paghi entro i primi 20 giorni, la multa si riduce del 50 %.",
             "Sulla costa il conto è un altro. Sul demanio pubblico marittimo-terrestre, cioè la spiaggia e la riva del mare, la Ley de Costas fissa per il campeggio un minimo di 40 € per metro quadrato occupato al giorno. Parcheggiare o circolare lì senza autorizzazione costa tra 50 e 150 €.",
@@ -1019,7 +1019,7 @@
           "paragraphs": [
             "A Valencia città puoi parcheggiare il camper come qualsiasi altro veicolo e dormirci dentro. Quello che l'Ordenanza de Movilidad, il regolamento comunale sulla mobilità, vieta (articolo 77.2.b) è sostare sulla strada pubblica con camper che si intendano usare come luogo abitabile con una certa intenzione di permanenza.",
             "Il regolamento vede questa intenzione in tre casi: caravan sganciata, tendalino aperto o veicolo appoggiato su calzos de sujeción (cunei di bloccaggio) o elementi simili. È un'infrazione grave, e diventa molto grave se compromette seriamente la sicurezza o il traffico o se dura più di un mese. Le sanzioni sono quelle della legge sulla circolazione.",
-            "Qui sta la sfumatura. Il testo comunale è precedente alla norma statale, che invece ammette i cunei di sicurezza, e nomina i cunei espressamente. Il nostro consiglio: nelle strade di Valencia non mettere né cunei né rampe. Cerca una via in piano e usa il freno a mano."
+            "Il testo comunale è precedente alla norma statale, che invece ammette i cunei di sicurezza, e nomina i cunei espressamente. Il nostro consiglio: nelle strade di Valencia non mettere né cunei né rampe. Cerca una via in piano e usa il freno a mano."
           ]
         },
         {
@@ -1059,7 +1059,7 @@
         }
       ],
       "cta": {
-        "text": "Noleggia il nostro camper a Valencia e parti con le regole chiare: questa guida e l'elenco delle aree di sosta verificate viaggiano con te sul telefono.",
+        "text": "Noleggia il nostro camper a Valencia. Questa guida e l'elenco delle aree di sosta verificate si aprono sul telefono, così puoi consultarli in viaggio.",
         "button": "Vedi date e prezzo"
       }
     }

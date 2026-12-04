@@ -750,7 +750,7 @@
       "metaDescription": "40 sitios comprobados cerca de Valencia: áreas y parking de autocaravanas para pernoctar, playas donde solo se aparca de día y la norma de 2026.",
       "h1": "Áreas de autocaravanas en Valencia: dónde pernoctar y dónde solo aparcar de día",
       "heroImage": "OWN-areas",
-      "intro": "Hemos reunido 40 sitios para autocaravanas en Valencia y alrededores: áreas, campings, puntos de servicio y aparcamientos de playa. Cada uno está comprobado en su propia web, en la del ayuntamiento o en OpenStreetMap. Aquí te contamos dónde se puede dormir, dónde solo aparcar de día y qué dice la norma; los detalles de cada sitio están en la lista de abajo.",
+      "intro": "Hemos reunido 40 sitios para autocaravanas en Valencia y alrededores: áreas, campings, puntos de servicio y aparcamientos de playa. Cada uno está comprobado en su propia web, en la del ayuntamiento o en OpenStreetMap. Primero va dónde se puede dormir, luego dónde solo se aparca de día y qué dice la norma. Precio y servicios de cada sitio, en la lista de abajo.",
       "updated": "diciembre 2026",
       "sections": [
         {
@@ -805,7 +805,7 @@
           "h2": "Áreas gratuitas más lejos y consejos para llegar",
           "paragraphs": [
             "Las áreas gratuitas están fuera del área metropolitana. Hacia el norte, por la costa, Moncofa tiene 30 plazas a unos 700 m de la playa, con agua y vaciado y un máximo de 48 horas. Hacia el interior, Requena y Utiel tienen área gratuita con agua y vaciado, y Benagéber, junto al embalse, admite hasta 72 horas.",
-            "Son buenas primeras o últimas paradas de una ruta, no una base para visitar Valencia."
+            "Sirven como primera o última parada de una ruta. Para visitar Valencia quedan lejos."
           ],
           "list": [
             "En verano y en puentes llega antes de mediodía: las áreas de playa se llenan pronto.",
@@ -838,7 +838,7 @@
         }
       ],
       "cta": {
-        "text": "Si todavía no tienes autocaravana, alquila la nuestra en Valencia: sales con esta lista en el móvil y con los sitios ya comprobados.",
+        "text": "Si todavía no tienes autocaravana, alquila la nuestra en Valencia. Esta lista se abre en el móvil, así que la llevas en ruta.",
         "button": "Ver fechas y precio"
       }
     },
@@ -847,7 +847,7 @@
       "metaDescription": "Dónde vaciar aguas grises, llenar agua y vaciar el WC químico de la autocaravana cerca de Valencia: 40 sitios comprobados, precios y pasos.",
       "h1": "Vaciar aguas grises, llenar agua y vaciar el WC químico de la autocaravana en Valencia",
       "heroImage": "OWN-vaciado",
-      "intro": "Llenar agua, vaciar las aguas grises y vaciar el WC químico son tres tareas de diez minutos si sabes dónde hacerlas. Aquí explicamos cada una paso a paso y dónde hay vaciado de autocaravanas en Valencia y alrededores. En la lista de abajo están los 40 sitios, cada uno comprobado en su propia web, en la del ayuntamiento o en OpenStreetMap.",
+      "intro": "Llenar agua, vaciar las aguas grises y vaciar el WC químico son tres tareas de diez minutos si sabes dónde hacerlas. Abajo van los pasos de cada una y los puntos de vaciado de autocaravanas en Valencia y alrededores. La lista del final reúne los 40 sitios con sus servicios y precios.",
       "updated": "diciembre 2026",
       "sections": [
         {
@@ -938,7 +938,7 @@
         }
       ],
       "cta": {
-        "text": "Al recoger la autocaravana te enseñamos dónde está cada válvula y cómo se saca la cassette. Sales sabiendo hacerlo.",
+        "text": "Al recoger la autocaravana te enseñamos dónde está cada válvula y cómo se saca la cassette.",
         "button": "Ver fechas y precio"
       }
     },
@@ -947,14 +947,14 @@
       "metaDescription": "Se puede dormir en una autocaravana en la calle si está bien estacionada. Qué cuenta como acampar, lista de lo permitido y multas de 100 a 500 €.",
       "h1": "Pernoctar en autocaravana en España: cuándo es estacionar y cuándo es acampar",
       "heroImage": "OWN-noche",
-      "intro": "En España puedes dormir dentro de una autocaravana bien estacionada en cualquier sitio donde esté permitido aparcar. Lo que se sanciona no es dormir, es acampar: sacar cosas fuera, apoyar el vehículo en algo más que las ruedas o verter agua. Esta guía explica dónde está la línea desde el 1 de octubre de 2026, qué multas hay y qué cambia en la ciudad de Valencia.",
+      "intro": "En España puedes dormir dentro de una autocaravana bien estacionada en cualquier sitio donde esté permitido aparcar. Se multa la acampada: sacar cosas fuera, apoyar el vehículo en algo más que las ruedas o verter agua. Desde el 1 de octubre de 2026 esa línea está escrita en la norma de tráfico. Abajo van las multas y lo que cambia en la ciudad de Valencia.",
       "updated": "diciembre 2026",
       "sections": [
         {
           "h2": "Se puede dormir en una autocaravana en la calle: la respuesta corta",
           "paragraphs": [
             "Sí. La instrucción de la DGT sobre autocaravanas (PROT 2026/04) lo deja claro: mientras el vehículo esté correctamente estacionado, es irrelevante que haya personas dentro. Puedes dormir, cocinar y cenar dentro.",
-            "Si dejas de cumplir las condiciones del estacionamiento, ya no estás aparcado: estás realizando una actividad, la acampada, que regula la ley de turismo de cada comunidad autónoma y que solo se permite en lugares autorizados.",
+            "Si dejas de cumplir las condiciones del estacionamiento, ya no estás aparcado, estás acampando. La acampada la regula la ley de turismo de cada comunidad autónoma, y solo se permite en lugares autorizados.",
             "Desde el 1 de octubre de 2026 esas condiciones están escritas en el Reglamento General de Circulación (artículo 92.4, añadido por el Real Decreto 518/2026). Son tres:"
           ],
           "list": [
@@ -979,7 +979,7 @@
         {
           "h2": "Qué convierte el estacionamiento en acampada",
           "paragraphs": [
-            "El criterio de la DGT cabe en una frase: la autocaravana no puede ocupar más superficie que cuando está cerrada ni emitir fluidos o ruidos al exterior.",
+            "Según el criterio de la DGT, la autocaravana no puede ocupar más superficie que cuando está cerrada ni emitir fluidos o ruidos al exterior.",
             "El fallo más habitual son las ventanas laterales, porque con calor apetece abrirlas. De noche en la calle, ventila con las claraboyas del techo. Esto es lo que no debes hacer en la vía pública:"
           ],
           "list": [
@@ -997,7 +997,7 @@
         {
           "h2": "Quién regula qué",
           "paragraphs": [
-            "Hay cuatro niveles y conviene no mezclarlos. Por eso la regla práctica es doble: cumple las tres condiciones y lee la señal de la calle donde aparcas."
+            "Las normas vienen de cuatro niveles distintos. En la práctica eso se traduce en dos cosas: cumplir las tres condiciones y leer la señal de la calle donde aparcas."
           ],
           "list": [
             "Norma de tráfico, estatal: define qué es estacionar. Es la misma en toda España.",
@@ -1007,7 +1007,7 @@
           ]
         },
         {
-          "h2": "Multas: cuánto cuesta equivocarse",
+          "h2": "Multas por estacionar o acampar mal",
           "paragraphs": [
             "Las infracciones de tráfico tienen tres tramos en la ley estatal: leve, hasta 100 €; grave, 200 €; muy grave, 500 €. Si pagas en los primeros 20 días, la multa se reduce un 50 %.",
             "En la costa la cuenta es otra. Sobre el dominio público marítimo-terrestre, es decir, la playa y la ribera del mar, la Ley de Costas fija para la acampada un mínimo de 40 € por metro cuadrado ocupado y día. Estacionar o circular allí sin autorización cuesta entre 50 y 150 €.",
@@ -1019,7 +1019,7 @@
           "paragraphs": [
             "En Valencia ciudad puedes aparcar la autocaravana como cualquier otro vehículo y dormir dentro. Lo que la Ordenanza de Movilidad prohíbe (artículo 77.2.b) es estacionar en la vía pública autocaravanas que se pretendan utilizar como lugar habitable con cierta vocación de permanencia.",
             "La ordenanza ve esa vocación en tres casos: caravana desenganchada, toldo extendido o vehículo apoyado en calzos de sujeción o elementos similares. Es infracción grave, y pasa a muy grave si afecta seriamente a la seguridad o al tráfico o si dura más de un mes. Las sanciones son las de la ley de tráfico.",
-            "Aquí está el matiz. El texto municipal es anterior a la norma estatal, que sí admite calzos de seguridad, y nombra los calzos expresamente. Nuestro consejo: en las calles de Valencia no pongas calzos ni rampas. Busca una calle llana y usa el freno de mano."
+            "El texto municipal es anterior a la norma estatal, que sí admite calzos de seguridad, y nombra los calzos expresamente. Nuestro consejo: en las calles de Valencia no pongas calzos ni rampas. Busca una calle llana y usa el freno de mano."
           ]
         },
         {
@@ -1059,7 +1059,7 @@
         }
       ],
       "cta": {
-        "text": "Alquila nuestra autocaravana en Valencia y sal con las normas claras: esta guía y la lista de áreas comprobadas van contigo en el móvil.",
+        "text": "Alquila nuestra autocaravana en Valencia. Esta guía y la lista de áreas comprobadas se abren en el móvil, para consultarlas en ruta.",
         "button": "Ver fechas y precio"
       }
     }

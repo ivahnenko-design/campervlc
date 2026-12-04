@@ -750,7 +750,7 @@
       "metaDescription": "40 geprüfte Plätze rund um Valencia: Wohnmobil-Stellplätze zum Übernachten, Strandparkplätze nur für tagsüber und die neue Regel von 2026.",
       "h1": "Wohnmobil-Stellplätze in Valencia: wo du übernachten und wo du nur tagsüber parken darfst",
       "heroImage": "OWN-areas",
-      "intro": "Wir haben 40 Plätze für Wohnmobile in Valencia und Umgebung zusammengetragen: Stellplätze, Campingplätze, Ver- und Entsorgungsstationen und Strandparkplätze. Jeden haben wir auf seiner eigenen Website, auf der Seite der Gemeinde oder in OpenStreetMap geprüft. Hier erfährst du, wo du schlafen darfst, wo nur tagsüber geparkt werden kann und was die Vorschriften sagen; die Einzelheiten zu jedem Platz stehen in der Liste unten.",
+      "intro": "Wir haben 40 Plätze für Wohnmobile in Valencia und Umgebung zusammengetragen: Stellplätze, Campingplätze, Ver- und Entsorgungsstationen und Strandparkplätze. Jeden haben wir auf seiner eigenen Website, auf der Seite der Gemeinde oder in OpenStreetMap geprüft. Zuerst geht es darum, wo du schlafen darfst, dann, wo nur tagsüber geparkt werden kann und was die Vorschriften sagen. Preise und Ausstattung jedes Platzes stehen in der Liste unten.",
       "updated": "Dezember 2026",
       "sections": [
         {
@@ -805,7 +805,7 @@
           "h2": "Kostenlose Stellplätze weiter draußen und Tipps zur Anfahrt",
           "paragraphs": [
             "Die kostenlosen Stellplätze liegen außerhalb des Großraums Valencia. Richtung Norden an der Küste hat Moncofa 30 Plätze etwa 700 m vom Strand, mit Wasser und Entsorgung und höchstens 48 Stunden Aufenthalt. Im Landesinneren haben Requena und Utiel kostenlose Stellplätze mit Wasser und Entsorgung, und in Benagéber am Stausee darfst du bis zu 72 Stunden bleiben.",
-            "Das sind gute erste oder letzte Stopps einer Route, aber kein Standort für einen Besuch in Valencia."
+            "Sie eignen sich als erster oder letzter Stopp einer Route. Für Ausflüge nach Valencia liegen sie zu weit weg."
           ],
           "list": [
             "Komm im Sommer und an langen Wochenenden vor dem Mittag an: Stellplätze am Strand sind schnell voll.",
@@ -838,7 +838,7 @@
         }
       ],
       "cta": {
-        "text": "Du hast noch kein Wohnmobil? Dann miete unseres in Valencia: Du fährst mit dieser Liste auf dem Handy los, und die Plätze sind schon geprüft.",
+        "text": "Du hast noch kein Wohnmobil? Dann miete unseres in Valencia. Die Liste öffnet sich auf dem Handy, du hast sie also unterwegs dabei.",
         "button": "Termine und Preis ansehen"
       }
     },
@@ -847,7 +847,7 @@
       "metaDescription": "Wo du bei Valencia Grauwasser ablassen, Frischwasser tanken und die Toilettenkassette des Wohnmobils leeren kannst: 40 geprüfte Plätze, Preise, Schritte.",
       "h1": "Grauwasser und Toilettenkassette entsorgen in Valencia und Frischwasser tanken",
       "heroImage": "OWN-vaciado",
-      "intro": "Wasser tanken, Grauwasser ablassen und die Toilettenkassette leeren sind drei Aufgaben von je zehn Minuten, wenn du weißt, wo es geht. Hier erklären wir jede Schritt für Schritt und zeigen, wo es in Valencia und Umgebung eine Entsorgung für Wohnmobile gibt. In der Liste unten stehen alle 40 Plätze, jeder auf seiner eigenen Website, auf der Seite der Gemeinde oder in OpenStreetMap geprüft.",
+      "intro": "Wasser tanken, Grauwasser ablassen und die Toilettenkassette leeren sind drei Aufgaben von je zehn Minuten, wenn du weißt, wo es geht. Unten stehen die Schritte für jede Aufgabe und die Entsorgungsstationen für Wohnmobile in Valencia und Umgebung. Die Liste am Ende enthält alle 40 Plätze mit Ausstattung und Preisen.",
       "updated": "Dezember 2026",
       "sections": [
         {
@@ -938,7 +938,7 @@
         }
       ],
       "cta": {
-        "text": "Bei der Übergabe zeigen wir dir, wo jedes Ventil sitzt und wie die Kassette herauskommt. Du fährst los und weißt, wie es geht.",
+        "text": "Bei der Übergabe zeigen wir dir, wo jedes Ventil sitzt und wie die Kassette herauskommt.",
         "button": "Termine und Preis ansehen"
       }
     },
@@ -947,14 +947,14 @@
       "metaDescription": "Wildcampen ist in Spanien tabu, im korrekt geparkten Wohnmobil an der Straße schlafen ist erlaubt. Was als Campen gilt, was geht und Bußgelder von 100 bis 500 €.",
       "h1": "Wildcampen in Spanien mit dem Wohnmobil: wann du parkst und wann du campst",
       "heroImage": "OWN-noche",
-      "intro": "In Spanien darfst du in einem korrekt geparkten Wohnmobil überall dort schlafen, wo Parken erlaubt ist. Geahndet wird nicht das Schlafen, sondern das Campen, also das, was man landläufig Wildcampen nennt: Sachen nach draußen stellen, das Fahrzeug auf mehr als den Rädern abstützen oder Wasser ablassen. Dieser Ratgeber erklärt, wo die Grenze seit dem 1. Oktober 2026 verläuft, welche Bußgelder drohen und was in der Stadt Valencia anders ist.",
+      "intro": "In Spanien darfst du in einem korrekt geparkten Wohnmobil überall dort schlafen, wo Parken erlaubt ist. Geahndet wird das Campen, also das, was man landläufig Wildcampen nennt: Sachen nach draußen stellen, das Fahrzeug auf mehr als den Rädern abstützen oder Wasser ablassen. Seit dem 1. Oktober 2026 steht diese Grenze in der Straßenverkehrsordnung. Weiter unten: die Bußgelder und was in der Stadt Valencia anders ist.",
       "updated": "Dezember 2026",
       "sections": [
         {
           "h2": "Darf man im Wohnmobil an der Straße schlafen? Die kurze Antwort",
           "paragraphs": [
             "Ja. Die Wohnmobil-Anweisung der spanischen Verkehrsbehörde DGT (PROT 2026/04) stellt es klar: Solange das Fahrzeug korrekt geparkt ist, spielt es keine Rolle, ob sich Personen darin aufhalten. Du kannst drinnen schlafen, kochen und zu Abend essen.",
-            "Hältst du die Bedingungen des Parkens nicht mehr ein, parkst du nicht mehr: Du übst eine Tätigkeit aus, das Campen (acampada). Das regelt das Tourismusgesetz der jeweiligen autonomen Region, und erlaubt ist es nur an dafür zugelassenen Orten.",
+            "Hältst du die Bedingungen des Parkens nicht mehr ein, parkst du nicht mehr, sondern campst (acampada). Das regelt das Tourismusgesetz der jeweiligen autonomen Region, und erlaubt ist es nur an dafür zugelassenen Orten.",
             "Seit dem 1. Oktober 2026 stehen diese Bedingungen im Reglamento General de Circulación, der spanischen Straßenverkehrsordnung (Artikel 92.4, eingefügt durch das Real Decreto 518/2026). Es sind drei:"
           ],
           "list": [
@@ -979,7 +979,7 @@
         {
           "h2": "Was aus dem Parken Campen macht",
           "paragraphs": [
-            "Der Maßstab der DGT passt in einen Satz: Das Wohnmobil darf nicht mehr Fläche belegen als im geschlossenen Zustand und weder Flüssigkeiten noch Lärm nach außen abgeben.",
+            "Nach dem Maßstab der DGT darf das Wohnmobil nicht mehr Fläche belegen als im geschlossenen Zustand und weder Flüssigkeiten noch Lärm nach außen abgeben.",
             "Der häufigste Fehler sind die Seitenfenster, denn bei Hitze möchte man sie öffnen. Nachts an der Straße lüftest du über die Dachluken. Das solltest du auf öffentlichen Straßen nicht tun:"
           ],
           "list": [
@@ -997,7 +997,7 @@
         {
           "h2": "Wer regelt was",
           "paragraphs": [
-            "Es gibt vier Ebenen, und man sollte sie nicht vermischen. Deshalb hat die Faustregel zwei Teile: Halte die drei Bedingungen ein und lies das Schild in der Straße, in der du parkst."
+            "Die Regeln kommen von vier verschiedenen Ebenen. Praktisch heißt das zweierlei: die drei Bedingungen einhalten und das Schild in der Straße lesen, in der du parkst."
           ],
           "list": [
             "Verkehrsrecht, landesweit: Es legt fest, was Parken ist. Es gilt in ganz Spanien gleich.",
@@ -1007,7 +1007,7 @@
           ]
         },
         {
-          "h2": "Bußgelder: was ein Fehler kostet",
+          "h2": "Bußgelder fürs falsche Parken und Campen",
           "paragraphs": [
             "Verkehrsverstöße sind im landesweiten Gesetz in drei Stufen eingeteilt: leicht, bis 100 €; schwer, 200 €; sehr schwer, 500 €. Zahlst du innerhalb der ersten 20 Tage, verringert sich das Bußgeld um 50 %.",
             "An der Küste wird anders gerechnet. Auf dem öffentlichen Küstenstreifen (dominio público marítimo-terrestre), also Strand und Meeresufer, setzt die Ley de Costas für das Campen mindestens 40 € pro belegtem Quadratmeter und Tag an. Dort ohne Genehmigung zu parken oder zu fahren kostet zwischen 50 und 150 €.",
@@ -1019,7 +1019,7 @@
           "paragraphs": [
             "In der Stadt Valencia kannst du das Wohnmobil wie jedes andere Fahrzeug parken und darin schlafen. Was die Ordenanza de Movilidad, die städtische Mobilitätsverordnung, verbietet (Artikel 77.2.b), ist das Abstellen von Wohnmobilen auf öffentlichen Straßen, wenn sie als Wohnstätte mit einer gewissen Absicht zu bleiben genutzt werden sollen.",
             "Die Verordnung erkennt diese Absicht in drei Fällen: abgekuppelter Wohnwagen, ausgefahrene Markise oder ein Fahrzeug, das auf calzos de sujeción (Haltekeilen) oder ähnlichen Elementen steht. Das ist ein schwerer Verstoß, und er wird zum sehr schweren, wenn er die Sicherheit oder den Verkehr ernsthaft beeinträchtigt oder länger als einen Monat dauert. Die Bußgelder sind die des Verkehrsgesetzes.",
-            "Hier liegt die Feinheit. Der städtische Text ist älter als die landesweite Regel, die Unterlegkeile zur Sicherung sehr wohl zulässt, und er nennt die Keile ausdrücklich. Unser Rat: Verzichte in den Straßen von Valencia auf Keile und Rampen. Such dir eine ebene Straße und zieh die Handbremse an."
+            "Der städtische Text ist älter als die landesweite Regel, die Unterlegkeile zur Sicherung sehr wohl zulässt, und er nennt die Keile ausdrücklich. Unser Rat: Verzichte in den Straßen von Valencia auf Keile und Rampen. Such dir eine ebene Straße und zieh die Handbremse an."
           ]
         },
         {
@@ -1059,7 +1059,7 @@
         }
       ],
       "cta": {
-        "text": "Miete unser Wohnmobil in Valencia und fahr mit klaren Regeln los: Dieser Ratgeber und die Liste der geprüften Stellplätze sind auf dem Handy dabei.",
+        "text": "Miete unser Wohnmobil in Valencia. Dieser Ratgeber und die Liste der geprüften Stellplätze öffnen sich auf dem Handy, du kannst sie unterwegs nachlesen.",
         "button": "Termine und Preis ansehen"
       }
     }

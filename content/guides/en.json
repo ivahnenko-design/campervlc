@@ -750,7 +750,7 @@
       "metaDescription": "40 checked places near Valencia: motorhome areas and car parks for overnight stays, beaches where you can only park by day, and the 2026 rule.",
       "h1": "Motorhome parking in Valencia: where to stay overnight and where you can only park by day",
       "heroImage": "OWN-areas",
-      "intro": "We've put together 40 places for motorhomes in and around Valencia: motorhome areas, campsites, service points and beach car parks. Each one has been checked against its own website, the town hall's website or OpenStreetMap. Here we explain where you can sleep, where you can only park during the day and what the rules say; the details for each place are in the list below.",
+      "intro": "We've put together 40 places for motorhomes in and around Valencia: motorhome areas, campsites, service points and beach car parks. Each one has been checked against its own website, the town hall's website or OpenStreetMap. First, where you can sleep; then, where you can only park by day and what the rules say. Prices and facilities for each place are in the list below.",
       "updated": "December 2026",
       "sections": [
         {
@@ -805,7 +805,7 @@
           "h2": "Free areas further out, and tips for arriving",
           "paragraphs": [
             "The free areas are outside the metropolitan area. Heading north along the coast, Moncofa has 30 pitches about 700 m from the beach, with water and waste disposal and a maximum stay of 48 hours. Inland, Requena and Utiel have free areas with water and waste disposal, and Benagéber, next to the reservoir, allows up to 72 hours.",
-            "They make good first or last stops on a route, not a base for visiting Valencia."
+            "They work as a first or last night on a route. For trips into Valencia they are too far out."
           ],
           "list": [
             "In summer and on long weekends, arrive before midday: beach areas fill up early.",
@@ -838,7 +838,7 @@
         }
       ],
       "cta": {
-        "text": "If you don't have a motorhome yet, rent ours in Valencia: you set off with this list on your phone and the places already checked.",
+        "text": "If you don't have a motorhome yet, rent ours in Valencia. The list opens on your phone, so it comes with you on the road.",
         "button": "See dates and price"
       }
     },
@@ -847,7 +847,7 @@
       "metaDescription": "Where to empty grey water, fill up with fresh water and empty your motorhome's toilet cassette near Valencia: 40 checked places, prices and steps.",
       "h1": "Where to empty grey water and the toilet cassette in Valencia, and where to fill up with water",
       "heroImage": "OWN-vaciado",
-      "intro": "Filling up with water, emptying the grey water and emptying the toilet cassette are three ten-minute jobs if you know where to do them. Here we go through each one step by step and show where motorhomes can empty their tanks in and around Valencia. The list below has all 40 places, each checked against its own website, the town hall's website or OpenStreetMap.",
+      "intro": "Filling up with water, emptying the grey water and emptying the toilet cassette are three ten-minute jobs if you know where to do them. Below are the steps for each, and the places where motorhomes can empty their tanks in and around Valencia. The list at the end has all 40 places with facilities and prices.",
       "updated": "December 2026",
       "sections": [
         {
@@ -938,7 +938,7 @@
         }
       ],
       "cta": {
-        "text": "When you pick up the motorhome, we show you where each valve is and how the cassette comes out. You drive off knowing how to do it.",
+        "text": "When you pick up the motorhome, we show you where each valve is and how the cassette comes out.",
         "button": "See dates and price"
       }
     },
@@ -947,14 +947,14 @@
       "metaDescription": "You can sleep in a motorhome on the street in Spain if it is properly parked. What counts as camping, a list of what is allowed and fines from 100 to 500 €.",
       "h1": "Sleeping in a motorhome in Spain: parking vs camping, and where the line is",
       "heroImage": "OWN-noche",
-      "intro": "In Spain you can sleep inside a properly parked motorhome anywhere parking is allowed. What gets fined is not sleeping, it is camping: putting things outside, resting the vehicle on anything other than its wheels or emptying water. This guide explains where the line has been since 1 October 2026, what the fines are and what is different in the city of Valencia.",
+      "intro": "In Spain you can sleep inside a properly parked motorhome anywhere parking is allowed. What gets fined is camping: putting things outside, resting the vehicle on anything other than its wheels or emptying water. Since 1 October 2026 that line is written into the traffic rules. Below are the fines and what is different in the city of Valencia.",
       "updated": "December 2026",
       "sections": [
         {
           "h2": "Can you sleep in a motorhome on the street? The short answer",
           "paragraphs": [
             "Yes. The motorhome instruction issued by the DGT, Spain's traffic authority (PROT 2026/04), makes it clear: as long as the vehicle is correctly parked, it is irrelevant whether there are people inside. You can sleep, cook and have dinner inside.",
-            "If you stop meeting the conditions for parking, you are no longer parked: you are carrying out an activity, camping (acampada), which is governed by the tourism law of each autonomous community and is only allowed in authorised places.",
+            "If you stop meeting the conditions for parking, you are no longer parked, you are camping (acampada). Camping is governed by the tourism law of each autonomous community and is only allowed in authorised places.",
             "Since 1 October 2026 those conditions have been written into the Reglamento General de Circulación, the national traffic regulations (article 92.4, added by Real Decreto 518/2026). There are three:"
           ],
           "list": [
@@ -979,7 +979,7 @@
         {
           "h2": "What turns parking into camping",
           "paragraphs": [
-            "The DGT's test fits in one sentence: the motorhome must not take up more space than it does when closed, and must not let fluids or noise out.",
+            "Under the DGT's test, the motorhome must not take up more space than it does when closed, and must not let fluids or noise out.",
             "The most common mistake is the side windows, because in the heat you want them open. At night on the street, ventilate through the roof vents. This is what you must not do on the public road:"
           ],
           "list": [
@@ -997,7 +997,7 @@
         {
           "h2": "Who regulates what",
           "paragraphs": [
-            "There are four levels and it pays not to mix them up. That is why the practical rule has two parts: meet the three conditions and read the sign on the street where you park."
+            "The rules come from four different levels. In practice that means two things: meet the three conditions and read the sign on the street where you park."
           ],
           "list": [
             "Traffic law, national: it defines what parking is. It is the same all over Spain.",
@@ -1007,7 +1007,7 @@
           ]
         },
         {
-          "h2": "Fines: what a mistake costs",
+          "h2": "Fines for parking or camping in the wrong place",
           "paragraphs": [
             "Under national law, traffic offences fall into three bands: minor, up to 100 €; serious, 200 €; very serious, 500 €. If you pay within the first 20 days, the fine is cut by 50 %.",
             "On the coast the sums work differently. On the public maritime-terrestrial domain, meaning the beach and the seashore, the Ley de Costas sets a minimum for camping of 40 € per square metre occupied per day. Parking or driving there without authorisation costs between 50 and 150 €.",
@@ -1019,7 +1019,7 @@
           "paragraphs": [
             "In the city of Valencia you can park a motorhome like any other vehicle and sleep inside. What the Ordenanza de Movilidad, the city's mobility bylaw, prohibits (article 77.2.b) is parking motorhomes on the public road when they are meant to be used as a place to live with a certain intention of staying.",
             "The bylaw sees that intention in three cases: a caravan unhitched, an awning out, or a vehicle resting on calzos de sujeción (holding chocks) or similar items. It is a serious offence, and becomes very serious if it seriously affects safety or traffic or lasts more than a month. The penalties are those of the traffic law.",
-            "Here is the catch. The municipal text predates the national rule, which does accept safety chocks, and it names chocks explicitly. Our advice: on the streets of Valencia, use neither chocks nor ramps. Find a level street and use the handbrake."
+            "The municipal text predates the national rule, which does accept safety chocks, and it names chocks explicitly. Our advice: on the streets of Valencia, use neither chocks nor ramps. Find a level street and use the handbrake."
           ]
         },
         {
@@ -1059,7 +1059,7 @@
         }
       ],
       "cta": {
-        "text": "Rent our motorhome in Valencia and set off with the rules clear: this guide and the list of checked motorhome areas travel with you on your phone.",
+        "text": "Rent our motorhome in Valencia. This guide and the list of checked motorhome areas open on your phone, so you can look things up on the road.",
         "button": "See dates and price"
       }
     }
