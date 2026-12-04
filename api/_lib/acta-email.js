@@ -97,7 +97,7 @@ export async function sendActaEmails(contract, acta, pdfBytes, deps = {}) {
       from: FROM,
       to: ownerTo(acta.vehicleId, company, env),
       subject: `${what} firmada: ${contract.guestName} (${contract.startDate} → ${contract.endDate})`,
-      html: `<p>${esc(what)} del contrato ${esc(contract.id)} firmada por ${esc(acta.guestName)} y ${esc(acta.staffName)}${acta.staffEmail ? ` (${esc(acta.staffEmail)})` : ""}. Vehículo: ${esc(vehicleLabel(acta.vehicleId))}. Km: ${esc(acta.odometerKm)}. Combustible: ${esc(acta.fuel)}/8. PDF adjunto.</p>`,
+      html: `<p>${esc(what)} del contrato ${esc(contract.number || contract.id)} firmada por ${esc(acta.guestName)} y ${esc(acta.staffName)}${acta.staffEmail ? ` (${esc(acta.staffEmail)})` : ""}. Vehículo: ${esc(vehicleLabel(acta.vehicleId))}. Km: ${esc(acta.odometerKm)}. Combustible: ${esc(acta.fuel)}/4. PDF adjunto.</p>`,
       attachments,
     }),
   ]);
