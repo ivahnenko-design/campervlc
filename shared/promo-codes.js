@@ -2,11 +2,16 @@
 // imports ends up in the public JS bundle, and a code readable there is a code
 // anyone can use. The browser checks a code through /api/contract?scope=promo.
 
-export const PROMO_CODES = { CAMPER10: 10, OWNERTEST: 99 };
+// The owner's test code (99 % off, for live checks of payment and ad tracking) is NOT written here:
+// this repository is public. It comes from the Vercel environment variable OWNER_TEST_PROMO and
+// stops working at OWNER_TEST_EXPIRES (default below). Not set = no test code.
+const OWNER_TEST = (typeof process !== "undefined" && process.env && process.env.OWNER_TEST_PROMO || "").trim().toUpperCase();
+const OWNER_TEST_EXPIRES = (typeof process !== "undefined" && process.env && process.env.OWNER_TEST_EXPIRES) || "2026-12-31T23:00:00Z";
 
-// Codes that stop working at a fixed moment (UTC). OWNERTEST is a temporary
-// owner test code for live checks; it is never listed anywhere on the site.
-export const PROMO_EXPIRES_AT = { OWNERTEST: "2026-10-09T20:00:00Z" };
+export const PROMO_CODES = { CAMPER10: 10, ...(OWNER_TEST ? { [OWNER_TEST]: 99 } : {}) };
+
+// Codes that stop working at a fixed moment (UTC).
+export const PROMO_EXPIRES_AT = OWNER_TEST ? { [OWNER_TEST]: OWNER_TEST_EXPIRES } : {};
 
 export const normPromoCode = (code) => (typeof code === "string" ? code.trim().toUpperCase().slice(0, 32) : "");
 

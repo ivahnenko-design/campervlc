@@ -128,8 +128,11 @@ test("parseIsoDate rejects malformed and rolled-over dates", () => {
 });
 
 test("OWNERTEST: 99% off until it expires, then ignored; floor keeps the charge >= 1 EUR", async () => {
+  // The owner's test code comes from the environment (the repository is public).
+  process.env.OWNER_TEST_PROMO = "ownertest";
+  process.env.OWNER_TEST_EXPIRES = "2026-10-09T20:00:00Z";
   const { calculateQuote, parseIsoDate } = await import("./pricing.js");
-  const { promoPctAt, PROMO_EXPIRES_AT } = await import("./promo-codes.js");
+  const { promoPctAt, PROMO_EXPIRES_AT } = await import("./promo-codes.js?owner-test");
   const base = { start: parseIsoDate("2026-11-16"), end: parseIsoDate("2026-11-23"), prepaymentOption: "full" };
   const before = Date.parse(PROMO_EXPIRES_AT.OWNERTEST) - 1000;
   const after = Date.parse(PROMO_EXPIRES_AT.OWNERTEST) + 1000;
