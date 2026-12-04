@@ -10,6 +10,13 @@ export interface GuidePhoto {
 }
 
 export const GUIDE_PHOTOS: Record<string, GuidePhoto> = {
+  // Our own photos (Camper Retreat), 1600x900 covers: page header + messenger preview.
+  "OWN-alquilar": { src: "/images/guides/own/alquilar.jpg", width: 1600, height: 900 },
+  "OWN-temporadas": { src: "/images/guides/own/temporadas.jpg", width: 1600, height: 900 },
+  "OWN-interior": { src: "/images/guides/own/interior.jpg", width: 1600, height: 900 },
+  "OWN-alicante": { src: "/images/guides/own/alicante.jpg", width: 1600, height: 900 },
+  "OWN-areas": { src: "/images/guides/own/areas.jpg", width: 1600, height: 900 },
+  "OWN-vaciado": { src: "/images/guides/own/vaciado.jpg", width: 1600, height: 900 },
   "H-1": { src: "/images/guides/paises/h-1.jpg", width: 1920, height: 1280 },
   "FR-1": { src: "/images/guides/paises/fr-1.jpg", width: 1600, height: 1067 },
   "AD-2": { src: "/images/guides/paises/ad-2.jpg", width: 1600, height: 897 },
