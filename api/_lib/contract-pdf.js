@@ -414,6 +414,9 @@ function drawPiecesV9(pdf, font, regular, pieces) {
       const size = 8.5;
       const w = font.widthOfTextAtSize("X", size);
       page.drawText("X", { x: p.cx - w / 2, y: H - p.cy - size * 0.36, size, font, color: ink });
+    } else if (p.kind === "strike") {
+      // Empty cell, crossed out from corner to corner.
+      page.drawLine({ start: { x: p.x0 + 1.5, y: H - p.bottom + 1.5 }, end: { x: p.x1 - 1.5, y: H - p.top - 1.5 }, thickness: 0.6, color: ink });
     } else if (p.kind === "mark") {
       const MARK = p.old ? GREY : hexRgb(damageColor(p.type));
       const cy = H - p.cy;

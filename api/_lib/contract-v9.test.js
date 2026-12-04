@@ -71,3 +71,13 @@ test("v9: countries the guest plans to visit become the authorised territory (7.
   const SIGN = { fullName: "A B", docNumber: "X", docExpiry: "2030-01-01", nationality: "ES", street: "s", city: "c", postalCode: "1", country: "ES", phone: "+34600000000", licenseCountry: "ES", licenseIssued: "2010-01-01", licenseBSince: "2010-01-01", licenseExpiry: "2030-01-01", birthDate: "1980-01-01", docType: "passport" };
   assert.equal(validateSignData({ ...SIGN, countries: "pt, xx ,FR" }).countries, "PT,FR");
 });
+
+test("v9: empty cells of the signed contract are crossed out, not in drafts", () => {
+  const at = Date.parse("2026-12-27T09:00:00Z");
+  const strikes = (o) => piecesV9({ contract, data, at, checkin, lessorName: "S", ...o }).filter((x) => x.kind === "strike");
+  const signed = strikes({});
+  const cell = LAYOUT_V9.slots.extraDriverName.cell;
+  assert.ok(signed.some((s) => s.page === LAYOUT_V9.slots.extraDriverName.page && s.top === cell[1]));
+  assert.ok(!signed.some((s) => s.top === LAYOUT_V9.slots.fullName.cell[1] && s.page === LAYOUT_V9.slots.fullName.page));
+  assert.equal(strikes({ draft: true }).length, 0);
+});

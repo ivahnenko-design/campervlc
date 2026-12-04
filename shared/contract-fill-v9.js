@@ -212,6 +212,26 @@ export function piecesV9(o) {
   };
   annex("a1_", checkin, "checkin");
   annex("a2_", checkout, "checkout");
+
+  // Signed contract: a cell of the contract pages left empty is crossed out corner
+  // to corner, so nothing can be added after signing (owner, 2026-12-04). The annexes
+  // are filled at pickup and return, so they are left alone.
+  if (!o.draft) {
+    const annexPages = new Set(Object.values(L.annexPages || {}));
+    const filled = new Set(out.filter((x) => x.kind === "text").map((x) => `${x.page}:${x.top}:${x.x}`));
+    const cells = new Map();
+    for (const s of Object.values(L.slots)) {
+      if (!s.cell || annexPages.has(s.page)) continue;
+      const id = `${s.page}:${s.cell.join(",")}`;
+      const has = filled.has(`${s.page}:${s.top}:${s.x0}`);
+      const c = cells.get(id) || { page: s.page, cell: s.cell, has: false };
+      c.has = c.has || has;
+      cells.set(id, c);
+    }
+    for (const c of cells.values()) {
+      if (!c.has) out.push({ kind: "strike", page: c.page, x0: c.cell[0], top: c.cell[1], x1: c.cell[2], bottom: c.cell[3] });
+    }
+  }
   return out;
 }
 
@@ -234,7 +254,7 @@ export const SIGNATURE_AREAS_V9 = {
  * text and ticks as positioned text, damage marks as `mark` pieces.
  */
 export function previewPiecesV9(o) {
-  return piecesV9(o).map((p) => {
+  return piecesV9(o).filter((p) => p.kind !== "strike").map((p) => {
     if (p.kind === "text") return { page: p.page, x: p.x, top: p.top, bottom: p.bottom - 2.6, maxX: p.x1, cover: null, text: p.text };
     if (p.kind === "tick") return { page: p.page, x: p.cx - 4.25, top: p.cy - 4.5, bottom: p.cy + 3.6, maxX: p.cx + 4.25, cover: null, text: "X", center: true };
     return { page: p.page, x: p.cx, top: p.cy, bottom: p.cy, maxX: p.cx, cover: null, text: p.text, mark: true, old: p.old, symbol: p.symbol, color: DAMAGE_TYPES[p.type]?.color };
