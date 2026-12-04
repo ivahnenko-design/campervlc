@@ -105,3 +105,19 @@ export function ineName(code) {
   const end = INE_MUNICIPIOS.indexOf("\n", at);
   return INE_MUNICIPIOS.slice(at + 6, end < 0 ? undefined : end);
 }
+
+/** Towns of the province of a Spanish postal code, as people write them (for suggestions). */
+export function townsFor(postalCode) {
+  const pc = String(postalCode || "").trim();
+  if (!/^\d{5}$/.test(pc)) return [];
+  const prov = pc.slice(0, 2);
+  const out = [];
+  for (const line of INE_MUNICIPIOS.split("\n")) {
+    if (!line.startsWith(prov)) continue;
+    for (const part of line.slice(6).split("/")) {
+      const m = part.match(/^(.*),\s*(.+)$/);
+      out.push(m ? `${m[2].charAt(0).toUpperCase()}${m[2].slice(1)}${m[2].endsWith("'") ? "" : " "}${m[1]}` : part);
+    }
+  }
+  return [...new Set(out)].sort((a, b) => a.localeCompare(b, "es"));
+}

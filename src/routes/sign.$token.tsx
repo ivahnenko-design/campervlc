@@ -1,3 +1,5 @@
+import { PhoneField } from "@/components/PhoneField";
+import { townsFor } from "../../shared/ine-lookup.js";
 import { COUNTRY_KEYS, CountrySelect } from "@/components/CountrySelect";
 import { isSpain } from "../../shared/spanish-licence.js";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
@@ -1096,10 +1098,10 @@ const MAIN_FIELDS = [
   "docExpiry",
   "birthDate",
   "nationality",
-  "street",
-  "city",
-  "postalCode",
   "country",
+  "postalCode",
+  "city",
+  "street",
   "phone",
   "licenseNumber",
   "licenseCountry",
@@ -1177,7 +1179,17 @@ function SignPage() {
       .catch(() => setLoadFailed(true));
   }, [token]);
 
-  const set = useCallback((k: string, v: string) => setForm((f) => ({ ...f, [k]: v })), []);
+  // The first country chosen also fills residence / nationality / licence country while empty.
+  const set = useCallback(
+    (k: string, v: string) =>
+      setForm((f) => {
+        const out = { ...f, [k]: v };
+        const trio = ["country", "nationality", "licenseCountry"];
+        if (v && trio.includes(k)) for (const o of trio) if (!(f[o] || "").trim()) out[o] = v;
+        return out;
+      }),
+    [],
+  );
   const errText = (code?: string) =>
     (code === "staff_session_required"
       ? "Откройте подписание из админки на устройстве, где вы вошли в аккаунт · Open it from the admin on the staff device"
@@ -1248,6 +1260,14 @@ function SignPage() {
     try {
       const shots = [photos.current.idBack, photos.current.idFront].filter(Boolean) as string[];
       fields = (await readMrz(shots)) || {};
+    } catch {
+      /* fall through */
+    }
+    // The driving licence (EU card fields 4a, 4b, 5 and the B row), also in this browser.
+    try {
+      const { readLicence } = await import("@/components/licence-reader");
+      const lic = await readLicence(photos.current.licenseFront, photos.current.licenseBack);
+      if (lic) fields = { ...lic, ...fields };
     } catch {
       /* fall through to the server */
     }
@@ -1825,6 +1845,11 @@ function SignPage() {
               )}
             </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <datalist id="towns-guest">
+                {(isSpain(form.country) ? townsFor(form.postalCode) : []).map((tw) => (
+                  <option key={tw} value={tw} />
+                ))}
+              </datalist>
               {MAIN_FIELDS.map((k) => {
                 // A Spanish licence has no number of its own: it is the DNI/NIE.
                 if (k === "licenseNumber" && isSpain(form.licenseCountry)) return null;
@@ -1839,7 +1864,16 @@ function SignPage() {
                       {k === "licenseBSince" ? c.bSinceLabel : t.labels[k]}{" "}
                       {required && <span className="text-destructive">*</span>}
                     </span>
-                    {COUNTRY_KEYS.has(k) ? (
+                    {k === "phone" ? (
+                      <PhoneField
+                        className={inputCls}
+                        value={form[k] || ""}
+                        onChange={(v) => set(k, v)}
+                        lang={lang}
+                        homeCountry={form.country}
+                        invalid={missing}
+                      />
+                    ) : COUNTRY_KEYS.has(k) ? (
                       <CountrySelect
                         className={`${inputCls} ${missing ? "border-destructive ring-1 ring-destructive" : ""}`}
                         value={form[k] || ""}
@@ -1850,7 +1884,9 @@ function SignPage() {
                     ) : (
                       <input
                         className={`${inputCls} ${missing ? "border-destructive ring-1 ring-destructive" : ""}`}
-                        type={DATE_FIELDS.has(k) ? "date" : k === "phone" ? "tel" : "text"}
+                        type={DATE_FIELDS.has(k) ? "date" : "text"}
+                        inputMode={k === "postalCode" ? "numeric" : undefined}
+                        list={k === "city" ? "towns-guest" : undefined}
                         value={form[k] || ""}
                         onChange={(e) => set(k, e.target.value)}
                         autoComplete="off"

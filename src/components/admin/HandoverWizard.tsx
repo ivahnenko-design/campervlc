@@ -1,3 +1,5 @@
+import { PhoneField } from "@/components/PhoneField";
+import { townsFor } from "../../../shared/ine-lookup.js";
 import { COUNTRY_KEYS, CountrySelect } from "@/components/CountrySelect";
 import { DateField, dateKindOf } from "./DateField";
 import { CountryPicker } from "@/components/CountryPicker";
@@ -83,11 +85,11 @@ const GROUPS: ["client" | "address" | "license", F[]][] = [
   [
     "address",
     [
-      ["phone", "Телефон", "tel"],
-      ["street", "Улица и дом", "text"],
-      ["city", "Город", "text"],
-      ["postalCode", "Индекс", "text"],
       ["country", "Страна", "text"],
+      ["postalCode", "Индекс", "text"],
+      ["city", "Город", "text"],
+      ["street", "Улица и дом", "text"],
+      ["phone", "Телефон", "tel"],
     ],
   ],
   [
@@ -438,9 +440,18 @@ export function HandoverWizard({
     return () => clearTimeout(t);
   }, [data, open, api, contractId]);
 
+  // Countries: the first one chosen also fills the other two while they are empty
+  // (residence, nationality and licence country are usually the same).
+  const COUNTRY_TRIO = ["country", "nationality", "licenseCountry"];
   const set = (k: string, v: string) => {
     dirty.current = true;
-    setData((d) => ({ ...d, [k]: v }));
+    setData((d) => {
+      const out = { ...d, [k]: v };
+      if (v && COUNTRY_TRIO.includes(k)) {
+        for (const o of COUNTRY_TRIO) if (!(d[o] || "").trim()) out[o] = v;
+      }
+      return out;
+    });
   };
 
   async function call(action: string, body: Record<string, unknown> = {}) {
@@ -499,6 +510,23 @@ export function HandoverWizard({
       }
       const next = { ...photos, [slot]: image };
       setPhotos(next);
+      // The driving licence: dates, number and country read on this phone (free).
+      if (slot === "licenseFront" || slot === "licenseBack") {
+        void (async () => {
+          const { readLicence } = await import("@/components/licence-reader");
+          const f = await readLicence(
+            slot === "licenseFront" ? image : null,
+            slot === "licenseBack" ? image : null,
+          ).catch(() => null);
+          if (!f) return;
+          dirty.current = true;
+          setData((d) => {
+            const out = { ...d };
+            for (const [k, v] of Object.entries(f)) if (v && !(d[k] || "").trim()) out[k] = v;
+            return out;
+          });
+        })();
+      }
       // The machine-readable zone of the passport / ID fills the empty fields.
       if ((slot === "idFront" || slot === "idBack") && next.idFront?.startsWith("data:")) {
         const { readMrz } = await import("@/components/mrz-reader");
@@ -663,6 +691,15 @@ export function HandoverWizard({
             kind={dateKindOf(k)}
             invalid={bad}
           />
+        ) : k === "phone" || k === "extraDriverPhone" ? (
+          <PhoneField
+            className={inputCls}
+            value={data[k] || ""}
+            onChange={(v) => set(k, v)}
+            lang={lang}
+            homeCountry={k === "phone" ? data.country : data.extraDriverCountry}
+            invalid={bad}
+          />
         ) : COUNTRY_KEYS.has(k) ? (
           <CountrySelect
             className={`${inputCls} ${bad ? "border-destructive" : ""}`}
@@ -702,6 +739,8 @@ export function HandoverWizard({
             value={data[k] || ""}
             autoComplete="off"
             autoCapitalize={k === "docNumber" || k === "licenseNumber" ? "characters" : undefined}
+            inputMode={k === "postalCode" || k === "extraDriverPostalCode" ? "numeric" : undefined}
+            list={k === "city" ? "towns-main" : k === "extraDriverCity" ? "towns-extra" : undefined}
             onChange={(e) => set(k, e.target.value)}
           />
         )}
@@ -714,8 +753,22 @@ export function HandoverWizard({
     );
   };
 
+  // Spanish towns of the postal code's province: tap instead of typing.
+  const townsMain = isSpain(data.country) ? townsFor(data.postalCode) : [];
+  const townsExtra = isSpain(data.extraDriverCountry) ? townsFor(data.extraDriverPostalCode) : [];
+
   return (
     <div className="mx-auto min-h-screen max-w-xl bg-background pb-32 text-foreground">
+      <datalist id="towns-main">
+        {townsMain.map((t) => (
+          <option key={t} value={t} />
+        ))}
+      </datalist>
+      <datalist id="towns-extra">
+        {townsExtra.map((t) => (
+          <option key={t} value={t} />
+        ))}
+      </datalist>
       <header className="sticky top-0 z-10 border-b border-border bg-background/95 px-4 pb-3 pt-3 backdrop-blur">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
