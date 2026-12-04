@@ -468,3 +468,38 @@ async function sendUnsignedSoonTo(to, rows, deps) {
     html: `<p>Estos clientes recogen la autocaravana pronto y todavía no han firmado el contrato:</p><ul>${items}</ul><p>Puedes reenviar el enlace o copiarlo para WhatsApp en ${esc(siteUrl())}/admin/contratos.</p>`,
   });
 }
+
+/** One hour before pickup, guest data still missing: the link to start the pickup on the phone. */
+export function pickupAlertEmail(contract) {
+  const link = `${siteUrl()}/admin/contratos?id=${encodeURIComponent(contract.id)}&start=1`;
+  return {
+    from: FROM,
+    to: ownerOf(contract),
+    subject: `Через час выдача: ${contract.guestName} (${contract.pickupTime || ""}) — договор не заполнен`,
+    html:
+      `<p>Сегодня в <strong>${esc(contract.pickupTime || "")}</strong> выдача: <strong>${esc(contract.guestName)}</strong>` +
+      `${contract.phone ? `, ${esc(contract.phone)}` : ""}${contract.bookingRef ? ` · бронь ${esc(contract.bookingRef)}` : ""}.</p>` +
+      `<p>Клиент сам данные не прислал. Оформление займёт время — начните заранее:</p>` +
+      `<p><a href="${esc(link)}" style="display:inline-block;background-color:${AMBER};background-image:linear-gradient(${AMBER},${AMBER});color:#0B1424;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none">Начать оформление договора&nbsp;→</a></p>` +
+      `<p style="color:#667085;font-size:13px">Если клиент успеет заполнить сам, это письмо не придёт.</p>`,
+  };
+}
+
+/** @returns Resend id of the scheduled email */
+export async function schedulePickupAlert(contract, scheduledAt, deps = {}) {
+  const send = deps.send || postToResend;
+  const r = await send({ ...pickupAlertEmail(contract), scheduled_at: scheduledAt });
+  return r?.id || null;
+}
+
+/** The guest sent the data (or the contract was cancelled): the scheduled alert is not needed. */
+export async function cancelPickupAlert(contract, { fetchImpl = fetch } = {}) {
+  const ids = (contract.audit || []).filter((a) => a.ev === "pickup_alert" && a.id && (a.at || 0) > Date.now()).map((a) => a.id);
+  for (const id of ids) {
+    const res = await fetchImpl(`https://api.resend.com/emails/${encodeURIComponent(id)}/cancel`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+    }).catch(() => null);
+    if (!res?.ok) console.error("pickup alert cancel failed:", id, res?.status);
+  }
+}

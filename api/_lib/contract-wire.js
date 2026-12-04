@@ -14,7 +14,7 @@ async function cardOf(paymentIntentId) {
   if (!card) return null;
   return { brand: card.brand, last4: card.last4, expMonth: card.exp_month, expYear: card.exp_year, holder: ch.billing_details?.name || "" };
 }
-import { sendCodeEmail, sendSignedEmails, sendSubmittedEmail, signingLink , sendSesProblemEmail } from "./contract-email.js";
+import { cancelPickupAlert, schedulePickupAlert, sendCodeEmail, sendSignedEmails, sendSubmittedEmail, signingLink, sendSesProblemEmail } from "./contract-email.js";
 import { createActaStore } from "./actas.js";
 import { extractDocFields } from "./doc-extract.js";
 import { getSigningProvider } from "./signing-provider.js";
@@ -65,7 +65,12 @@ export const contractHandlers = createContractHandlers({
   loadBasePdf,
   listBookings: () => createBlobStore().listBookings(),
   onSigned: checkMemberDiscount,
-  onSubmitted: (contract) => sendSubmittedEmail(contract),
+  onSubmitted: async (contract) => {
+    await cancelPickupAlert(contract).catch(() => {});
+    await sendSubmittedEmail(contract);
+  },
+  onCancelled: (contract) => cancelPickupAlert(contract),
+  schedulePickupAlert: (contract, at) => schedulePickupAlert(contract, at),
   // Interior Ministry report after the countersignature; off until SES_WS_USER / SES_WS_PASSWORD are set.
   ses: sesClientFromEnv(),
   cardOf,

@@ -13,6 +13,18 @@ export function madridToday(nowMs = Date.now()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date(nowMs));
 }
 
+/** "2026-12-04" + "14:00" in Madrid -> ms (UTC). */
+export function madridInstant(date, time = "00:00") {
+  const guess = Date.parse(`${date}T${time || "00:00"}:00Z`);
+  // Offset of Madrid at that moment (+1 h winter, +2 h summer).
+  const wall = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(new Date(guess));
+  const g = Object.fromEntries(wall.map((x) => [x.type, x.value]));
+  const asUtc = Date.parse(`${g.year}-${g.month}-${g.day}T${g.hour}:${g.minute}:00Z`);
+  return guess - (asUtc - guess);
+}
+
 /** Whole days from `today` to `date` (both YYYY-MM-DD). */
 export function daysBetween(today, date) {
   return Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / DAY);
@@ -60,7 +72,9 @@ export const REMINDER_DAYS = [7, 2];
  * Daily: a new link + reminder for unsigned contracts whose pickup is exactly
  * 7 or 2 days away, and one owner email listing unsigned pickups within 2 days.
  */
-export async function runContractReminders({ store, provider, sendOwner, nowMs = Date.now() }) {
+const HOUR = 3_600_000;
+
+export async function runContractReminders({ store, provider, sendOwner, schedulePickupAlert = null, nowMs = Date.now() }) {
   const today = madridToday(nowMs);
   const pending = (await store.list()).filter((c) => c.status === "pending");
   const reminded = [];
@@ -85,5 +99,25 @@ export async function runContractReminders({ store, provider, sendOwner, nowMs =
   if (soon.length && sendOwner) {
     await sendOwner(soon.sort((a, b) => (a.startDate < b.startDate ? -1 : 1)));
   }
-  return { today, pending: pending.length, reminded, unsignedSoon: soon.map((c) => c.id) };
+  // One hour before pickup, the owner gets the link to start the paperwork on the
+  // phone, unless the guest sends the data first (the scheduled email is cancelled
+  // then, see cancelPickupAlert). Resend schedules up to 72 h ahead.
+  const alerts = [];
+  if (schedulePickupAlert) {
+    for (const c of soon) {
+      if ((c.audit || []).some((a) => a.ev === "pickup_alert")) continue;
+      const at = madridInstant(c.startDate, c.pickupTime) - HOUR;
+      if (at < nowMs + 5 * 60_000 || at > nowMs + 70 * HOUR) continue;
+      try {
+        const id = await schedulePickupAlert(c, new Date(at).toISOString());
+        const found = await store.get(c.id);
+        if (!found) continue;
+        await store.save({ ...found.contract, audit: [...found.contract.audit, { t: nowMs, ev: "pickup_alert", id: id || null, at }] }, { etag: found.etag });
+        alerts.push(c.id);
+      } catch (err) {
+        console.error("pickup alert failed for", c.id, "-", err.message);
+      }
+    }
+  }
+  return { today, pending: pending.length, reminded, unsignedSoon: soon.map((c) => c.id), pickupAlerts: alerts };
 }

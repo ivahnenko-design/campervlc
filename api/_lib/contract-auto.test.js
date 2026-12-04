@@ -75,3 +75,27 @@ test("signed contracts get no reminder", async () => {
   assert.deepEqual(r.reminded, []);
   assert.equal(provider.sent.length, 0);
 });
+
+test("pickup alert: scheduled one hour before pickup for guests who sent nothing", async () => {
+  const { madridInstant, runContractReminders } = await import("./contract-auto.js");
+  assert.equal(new Date(madridInstant("2026-12-04", "14:00")).toISOString(), "2026-12-04T13:00:00.000Z");
+  assert.equal(new Date(madridInstant("2026-07-04", "14:00")).toISOString(), "2026-07-04T12:00:00.000Z");
+  const saved = [];
+  const c = { id: "a1", status: "pending", startDate: "2026-12-05", pickupTime: "14:00", guestName: "G", audit: [] };
+  const store = {
+    list: async () => [c],
+    get: async () => ({ contract: c, etag: "e" }),
+    save: async (x) => saved.push(x),
+  };
+  const calls = [];
+  const out = await runContractReminders({
+    store,
+    provider: { invite: async () => {} },
+    sendOwner: async () => {},
+    schedulePickupAlert: async (x, at) => (calls.push([x.id, at]), "rs_1"),
+    nowMs: Date.parse("2026-12-04T08:00:00Z"),
+  });
+  assert.deepEqual(calls, [["a1", "2026-12-05T12:00:00.000Z"]]);
+  assert.deepEqual(out.pickupAlerts, ["a1"]);
+  assert.ok(saved.some((x) => x.audit.some((a) => a.ev === "pickup_alert" && a.id === "rs_1")));
+});

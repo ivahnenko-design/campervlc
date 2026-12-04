@@ -9,7 +9,7 @@ import { runSesChecks, sesClientFromEnv } from "./_lib/ses.js";
 import { sendSesProblemEmail } from "./_lib/contract-email.js";
 import { getSigningProvider } from "./_lib/signing-provider.js";
 import { runContractReminders } from "./_lib/contract-auto.js";
-import { sendUnsignedSoonEmail } from "./_lib/contract-email.js";
+import { sendUnsignedSoonEmail, schedulePickupAlert } from "./_lib/contract-email.js";
 
 export default async function handler(req, res) {
   const secret = process.env.CRON_SECRET;
@@ -33,6 +33,7 @@ export default async function handler(req, res) {
         store: createContractStore(),
         provider: getSigningProvider(),
         sendOwner: (rows) => sendUnsignedSoonEmail(rows),
+        schedulePickupAlert: (c, at) => schedulePickupAlert(c, at),
         nowMs: Date.now(),
       });
       console.log("contract-reminders:", JSON.stringify(contracts));

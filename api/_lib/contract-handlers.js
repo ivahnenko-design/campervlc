@@ -2,6 +2,7 @@
 // a contract for a booking, e.g. from Yescapa, resend the link, download the
 // signed PDF) and the guest endpoint behind /sign/:token (read, email code, sign).
 // Dependencies are injected so tests run without Blob, Resend or the network.
+import { madridInstant } from "./contract-auto.js";
 import {
   ContractError,
   checkOtp,
@@ -202,6 +203,8 @@ export function createContractHandlers({
   listBookings = async () => [], // site bookings, for the admin list
   onSigned = async () => {}, // (signedContract) => Promise, after the PDF is stored
   onSubmitted = async () => {}, // (contract) => Promise, the guest sent the data (owner notice)
+  onCancelled = async () => {}, // (contract) => Promise, an unsigned contract was cancelled
+  schedulePickupAlert = null, // (contract, isoTime) => Promise<resend id>
   imports = null, // Yescapa email drafts: { list, get, save }
   importSetup = () => null, // () => { key, script } for the Gmail forwarder
   adminToken,
@@ -401,6 +404,19 @@ export function createContractHandlers({
         if (draft) {
           await imports.save({ ...draft.draft, status: "done", contractId: contract.id }, { etag: draft.etag }).catch(() => {});
         }
+        // Pickup within the next days: the "one hour before" alert now (the daily run may come too late).
+        if (schedulePickupAlert) {
+          const at = madridInstant(contract.startDate, contract.pickupTime) - 3_600_000;
+          if (at > now() + 5 * 60_000 && at < now() + 70 * 3_600_000) {
+            try {
+              const id = await schedulePickupAlert(contract, new Date(at).toISOString());
+              const fresh = await store.get(contract.id);
+              if (fresh) await store.save({ ...fresh.contract, audit: [...fresh.contract.audit, { t: now(), ev: "pickup_alert", id: id || null, at }] }, { etag: fresh.etag });
+            } catch (err) {
+              console.error("pickup alert failed:", err.message);
+            }
+          }
+        }
         return reply(res, 201, { id: contract.id, link, emailSent });
       }
       if (action === "owner_signature") {
@@ -482,6 +498,7 @@ export function createContractHandlers({
           if (!UNSIGNED_STATUSES.includes(found.contract.status)) throw new ContractError("not_pending", "Only an unsigned contract can be cancelled", 409);
           const cancelled = { ...found.contract, status: "cancelled", audit: [...found.contract.audit, { t: now(), ev: "cancelled" }] };
           await store.save(cancelled, { etag: found.etag });
+          await onCancelled(cancelled).catch(() => {});
           return reply(res, 200, { ok: true });
         }
         const reissued = reissueToken(found.contract, { now: now() });

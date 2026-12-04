@@ -554,6 +554,9 @@ function Admin() {
     // Back from the guest's signature: straight to the lessor's signature.
     setOrder(id);
     if (row.status === "guest_signed") setWizard(id);
+    // From the "pickup in one hour" email: straight into the pickup wizard.
+    const start = new URLSearchParams(window.location.search).get("start") === "1";
+    if (start && ["pending", "submitted", "verified"].includes(row.status)) setWizard(id);
   }, [rows]);
 
   function loginWithToken(e: React.FormEvent) {
