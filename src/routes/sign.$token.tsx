@@ -1,3 +1,4 @@
+import { COUNTRY_KEYS, CountrySelect } from "@/components/CountrySelect";
 import { isSpain } from "../../shared/spanish-licence.js";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -1838,15 +1839,25 @@ function SignPage() {
                       {k === "licenseBSince" ? c.bSinceLabel : t.labels[k]}{" "}
                       {required && <span className="text-destructive">*</span>}
                     </span>
-                    <input
-                      className={`${inputCls} ${missing ? "border-destructive ring-1 ring-destructive" : ""}`}
-                      type={DATE_FIELDS.has(k) ? "date" : k === "phone" ? "tel" : "text"}
-                      value={form[k] || ""}
-                      onChange={(e) => set(k, e.target.value)}
-                      autoComplete="off"
-                      aria-invalid={missing || undefined}
-                      data-missing={missing || undefined}
-                    />
+                    {COUNTRY_KEYS.has(k) ? (
+                      <CountrySelect
+                        className={`${inputCls} ${missing ? "border-destructive ring-1 ring-destructive" : ""}`}
+                        value={form[k] || ""}
+                        onChange={(v) => set(k, v)}
+                        lang={lang}
+                        placeholder={t.choose}
+                      />
+                    ) : (
+                      <input
+                        className={`${inputCls} ${missing ? "border-destructive ring-1 ring-destructive" : ""}`}
+                        type={DATE_FIELDS.has(k) ? "date" : k === "phone" ? "tel" : "text"}
+                        value={form[k] || ""}
+                        onChange={(e) => set(k, e.target.value)}
+                        autoComplete="off"
+                        aria-invalid={missing || undefined}
+                        data-missing={missing || undefined}
+                      />
+                    )}
                     {k === "licenseBSince" && (
                       <span className="mt-1 block text-xs text-muted-foreground">
                         {c.bSinceHint}
@@ -1886,61 +1897,66 @@ function SignPage() {
                 ([k]) =>
                   (k === "extraDriverName" || extraOn) &&
                   !(k === "extraDriverLicense" && isSpain(form.extraDriverLicCountry)),
-              ).map(
-                ([k, main, type]) => {
-                  const required = extraOn && !OPTIONAL_EXTRA.has(k);
-                  const rule = (form[k] || "").trim() ? ruleFor(k) : undefined;
-                  const missing =
-                    (required && tried && !(form[k] || "").trim()) || (!!rule && tried);
-                  const label =
-                    type === "sex"
-                      ? t.sexLabel
-                      : main === "licenseBSince"
-                        ? c.bSinceLabel
-                        : main === "licenseNumber"
-                          ? t.labels.extraDriverLicense
-                          : t.labels[main];
-                  const cls = `${inputCls} ${missing ? "border-destructive ring-1 ring-destructive" : ""}`;
-                  return (
-                    <label key={k} className="block text-sm">
-                      <span
-                        className={`mb-1 block ${missing ? "text-destructive" : "text-muted-foreground"}`}
+              ).map(([k, main, type]) => {
+                const required = extraOn && !OPTIONAL_EXTRA.has(k);
+                const rule = (form[k] || "").trim() ? ruleFor(k) : undefined;
+                const missing = (required && tried && !(form[k] || "").trim()) || (!!rule && tried);
+                const label =
+                  type === "sex"
+                    ? t.sexLabel
+                    : main === "licenseBSince"
+                      ? c.bSinceLabel
+                      : main === "licenseNumber"
+                        ? t.labels.extraDriverLicense
+                        : t.labels[main];
+                const cls = `${inputCls} ${missing ? "border-destructive ring-1 ring-destructive" : ""}`;
+                return (
+                  <label key={k} className="block text-sm">
+                    <span
+                      className={`mb-1 block ${missing ? "text-destructive" : "text-muted-foreground"}`}
+                    >
+                      {label} {required && <span className="text-destructive">*</span>}
+                    </span>
+                    {type === "sex" || type === "docType" ? (
+                      <select
+                        className={cls}
+                        value={form[k] || ""}
+                        onChange={(e) => set(k, e.target.value)}
+                        data-missing={missing || undefined}
                       >
-                        {label} {required && <span className="text-destructive">*</span>}
+                        <option value="">{t.choose}</option>
+                        {Object.entries(type === "sex" ? t.sexes : t.docTypes).map(([v, l]) => (
+                          <option key={v} value={v}>
+                            {l}
+                          </option>
+                        ))}
+                      </select>
+                    ) : COUNTRY_KEYS.has(k) ? (
+                      <CountrySelect
+                        className={cls}
+                        value={form[k] || ""}
+                        onChange={(v) => set(k, v)}
+                        lang={lang}
+                        placeholder={t.choose}
+                      />
+                    ) : (
+                      <input
+                        className={cls}
+                        type={type === "date" ? "date" : type === "tel" ? "tel" : "text"}
+                        value={form[k] || ""}
+                        onChange={(e) => set(k, e.target.value)}
+                        autoComplete="off"
+                        data-missing={missing || undefined}
+                      />
+                    )}
+                    {rule && (
+                      <span className="mt-1 block text-xs text-destructive">
+                        {(c.rules as Record<string, string>)[rule]}
                       </span>
-                      {type === "sex" || type === "docType" ? (
-                        <select
-                          className={cls}
-                          value={form[k] || ""}
-                          onChange={(e) => set(k, e.target.value)}
-                          data-missing={missing || undefined}
-                        >
-                          <option value="">{t.choose}</option>
-                          {Object.entries(type === "sex" ? t.sexes : t.docTypes).map(([v, l]) => (
-                            <option key={v} value={v}>
-                              {l}
-                            </option>
-                          ))}
-                        </select>
-                      ) : (
-                        <input
-                          className={cls}
-                          type={type === "date" ? "date" : type === "tel" ? "tel" : "text"}
-                          value={form[k] || ""}
-                          onChange={(e) => set(k, e.target.value)}
-                          autoComplete="off"
-                          data-missing={missing || undefined}
-                        />
-                      )}
-                      {rule && (
-                        <span className="mt-1 block text-xs text-destructive">
-                          {(c.rules as Record<string, string>)[rule]}
-                        </span>
-                      )}
-                    </label>
-                  );
-                },
-              )}
+                    )}
+                  </label>
+                );
+              })}
             </div>
           </section>
 

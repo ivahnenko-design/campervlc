@@ -1,3 +1,4 @@
+import { COUNTRY_KEYS, CountrySelect } from "@/components/CountrySelect";
 import { DateField, dateKindOf } from "./DateField";
 import { CountryPicker } from "@/components/CountryPicker";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -661,6 +662,14 @@ export function HandoverWizard({
             onChange={(v) => set(k, v)}
             kind={dateKindOf(k)}
             invalid={bad}
+          />
+        ) : COUNTRY_KEYS.has(k) ? (
+          <CountrySelect
+            className={`${inputCls} ${bad ? "border-destructive" : ""}`}
+            value={data[k] || ""}
+            onChange={(v) => set(k, v)}
+            lang={lang}
+            placeholder={T.choose}
           />
         ) : type === "sex" ? (
           <select
