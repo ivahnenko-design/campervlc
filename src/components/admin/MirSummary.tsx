@@ -2,6 +2,7 @@
 // Decreto 933/2021, annex II), laid out in the order of its form: tap a value to
 // copy it. Missing values are shown in red so they can be asked for before the
 // report (deadline: 24 h after the booking/contract and 24 h after pickup).
+import { ineFor, ineName } from "../../../shared/ine-lookup.js";
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { getVehicle } from "../../../shared/vehicles.js";
@@ -111,8 +112,11 @@ export function MirSummary({
   ) => Promise<void>;
 }) {
   const [copied, setCopied] = useState<string | null>(null);
-  const [ine, setIne] = useState(ses?.ine?.guest || "");
-  const [xIne, setXIne] = useState(ses?.ine?.extra || "");
+  // Filled from the town and postal code; staff can still type another one.
+  const [ine, setIne] = useState(ses?.ine?.guest || ineFor(data?.city, data?.postalCode));
+  const [xIne, setXIne] = useState(
+    ses?.ine?.extra || ineFor(data?.extraDriverCity, data?.extraDriverPostalCode),
+  );
   const [busy, setBusy] = useState(false);
   const run = async (action: "ses_send" | "ses_check") => {
     if (!onSes) return;
@@ -366,6 +370,9 @@ export function MirSummary({
               value={ine}
               onChange={(e) => setIne(e.target.value.replace(/\D/g, ""))}
             />
+            <span className="ml-2 text-muted-foreground">
+              {ineName(ine) || "не найден по городу и индексу — впишите вручную"}
+            </span>
           </label>
         )}
         {x && toIso3(x.country) === "ESP" && (
@@ -380,6 +387,9 @@ export function MirSummary({
               value={xIne}
               onChange={(e) => setXIne(e.target.value.replace(/\D/g, ""))}
             />
+            <span className="ml-2 text-muted-foreground">
+              {ineName(xIne) || "не найден по городу и индексу — впишите вручную"}
+            </span>
           </label>
         )}
         {file.problems.length > 0 ? (

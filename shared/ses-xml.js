@@ -4,6 +4,7 @@
 // and offers it as a file to upload at hospedajes.ses.mir.es.
 import { toIso3 } from "./iso3.js";
 import { extraAsMain, hasExtraDriver } from "./extra-driver.js";
+import { ineFor } from "./ine-lookup.js";
 import { licenceNumberOf, extraLicenceNumberOf } from "./spanish-licence.js";
 
 const NS = "http://www.neg.hospedajes.mir.es/altaAlquilerVehiculo";
@@ -71,6 +72,10 @@ function address(a, pad) {
  * @returns {{ xml: string, problems: string[] }} problems: what the ministry will reject
  */
 export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn = null, guestIne = "", extraIne = "" }) {
+  // Guests living in Spain: the INE code comes from their town and postal code
+  // unless staff typed one (shared/ine-lookup.js).
+  guestIne = guestIne || ineFor(data?.city, data?.postalCode);
+  extraIne = extraIne || ineFor(data?.extraDriverCity, data?.extraDriverPostalCode);
   const d0 = data || {};
   // Spanish licence: its number is the DNI/NIE (older contracts may lack it).
   const d = { ...d0, licenseNumber: licenceNumberOf(d0), extraDriverLicense: hasExtraDriver(d0) ? extraLicenceNumberOf(d0) : d0.extraDriverLicense };
