@@ -2,6 +2,7 @@ import { BOX_OPTIONS, boxImage, googleLook, setSatellite } from "@/lib/map-look"
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ExternalLink, Navigation, Star, X } from "lucide-react";
 import type { Lang } from "@/data/routes-content";
+import { PLACES_TEXT } from "./service-places-text";
 
 /**
  * Interactive map of a route article: the driving line, the stops of the article
@@ -1120,7 +1121,8 @@ export function RouteMap({
               )}
             </div>
             <p className="mt-2 border-t border-border/40 px-2 pt-3 text-xs leading-relaxed text-muted-foreground/70">
-              {tx.source}
+              {/* Area maps draw the checked list (service-places.json), not raw OpenStreetMap. */}
+              {area ? PLACES_TEXT[lang].warn : tx.source}
             </p>
           </fieldset>
         </div>

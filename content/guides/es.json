@@ -746,51 +746,320 @@
       }
     },
     "areas-autocaravanas-valencia": {
-      "metaTitle": "Áreas de autocaravanas en Valencia: mapa, agua y vaciado",
-      "metaDescription": "Mapa interactivo con 23 áreas de autocaravanas a menos de 45 km de Valencia, puntos de vaciado y de agua potable, y las normas para pernoctar en la ciudad.",
-      "h1": "Áreas de autocaravanas en Valencia: mapa con agua y vaciado",
+      "metaTitle": "Áreas de autocaravanas en Valencia: dónde dormir y aparcar",
+      "metaDescription": "40 sitios comprobados cerca de Valencia: áreas y parking de autocaravanas para pernoctar, playas donde solo se aparca de día y la norma de 2026.",
+      "h1": "Áreas de autocaravanas en Valencia: dónde pernoctar y dónde solo aparcar de día",
       "heroImage": "OWN-areas",
-      "intro": "En un radio de 45 km alrededor de Valencia hay 23 áreas de autocaravanas, además de campings y puntos de servicio sueltos. En el mapa puedes ver cuáles son gratuitas, cuáles tienen vaciado de aguas y agua potable, y abrir la navegación hasta cada una. Los datos proceden de OpenStreetMap; comprueba precios y horarios antes de llegar.",
-      "updated": "diciembre de 2026",
+      "intro": "Hemos reunido 40 sitios para autocaravanas en Valencia y alrededores: áreas, campings, puntos de servicio y aparcamientos de playa. Cada uno está comprobado en su propia web, en la del ayuntamiento o en OpenStreetMap. Aquí te contamos dónde se puede dormir, dónde solo aparcar de día y qué dice la norma; los detalles de cada sitio están en la lista de abajo.",
+      "updated": "diciembre 2026",
       "sections": [
         {
-          "h2": "Dónde dormir con la autocaravana en Valencia",
+          "h2": "Dónde dormir con autocaravana cerca de Valencia",
           "paragraphs": [
-            "Dentro de la ciudad no hay áreas públicas junto al centro: las más cercanas están en el área metropolitana, a 10-20 minutos en coche o con transporte público hasta el casco histórico. Hacia el sur, la Albufera y las playas de El Saler y Cullera concentran campings abiertos todo el año.",
-            "Si quieres servicios completos (electricidad, duchas, vigilancia), filtra el mapa por áreas de pago y campings. Para una sola noche de paso, las áreas gratuitas de los pueblos del interior suelen bastar."
+            "Dentro de la ciudad no hay un área de autocaravanas junto al centro. Para pernoctar en Valencia con autocaravana lo práctico es ir a una de las áreas privadas del área metropolitana y entrar al centro en metro o autobús.",
+            "Estas son las más cercanas. En la lista de abajo, el filtro Pernocta las muestra todas, con precio y servicios."
+          ],
+          "list": [
+            "Aldaia: Camper Park Aldaia, área privada de 50 plazas a unos 3 km del límite de Valencia. 20 € al día con luz, agua, vaciado y duchas para 2 personas.",
+            "Bétera: Valencia Camper Park, abierto todo el año, con acceso de vehículos de 8:30 a 22:00. El metro queda a 5 minutos a pie y tarda unos 25 minutos al centro.",
+            "Albalat dels Sorells: Nomadic Experience, abierto todo el año, con metro al centro. El precio cambia según parcela y temporada.",
+            "La Pobla de Farnals: área municipal de 20 parcelas a 15 minutos a pie de la playa. 6 € por estancia, máximo 72 horas.",
+            "El Saler y Pinedo: campings dentro del Parque Natural de la Albufera, con autobús a Valencia."
           ]
         },
         {
-          "h2": "Normas: aparcar no es acampar",
+          "h2": "Campings de El Saler: dormir junto a la playa",
           "paragraphs": [
-            "En España una autocaravana puede estacionar donde pueda hacerlo cualquier otro vehículo, y dormir dentro no se considera acampada mientras no ocupes más espacio que el propio vehículo.",
-            "Acampar es sacar toldos, mesas o sillas, apoyar calzos o patas estabilizadoras, o verter líquidos. Eso solo se puede hacer en campings y en las áreas que lo permitan. Cada ayuntamiento puede limitar además el tiempo de estacionamiento; mira siempre la señalización."
+            "Si quieres playa y Albufera, en El Saler hay varios campings seguidos en la Carrera del Riu, y uno más en Pinedo. Camping Valencia El Saler abre todo el año y tiene la parada del autobús EMT en la entrada, a unos 15 minutos de la Ciudad de las Artes y las Ciencias.",
+            "Camping Park El Saler publica parcelas desde 45 € la noche en temporada alta. Los demás no publican precios para autocaravanas, así que conviene llamar antes. En verano conviene reservar o llegar temprano."
           ]
         },
         {
-          "h2": "Agua y vaciado antes de devolver la autocaravana",
+          "h2": "Dónde solo se puede aparcar de día",
           "paragraphs": [
-            "Nuestro punto de recogida está en Camí del Ribàs, 23, al sur de Valencia, y aparece en el mapa. Activa las capas de vaciado y de agua para encontrar el punto de servicio más cercano en tu camino de vuelta.",
-            "Vacía las aguas grises y el WC solo en puntos de vaciado señalizados; hacerlo en la vía pública o en la naturaleza está multado."
+            "Los aparcamientos de la playa de El Saler son cómodos para pasar el día, pero no para dormir. Desde mayo de 2024 está prohibido aparcar de 1:30 a 8:00 en el parking de la playa de El Saler y en la playa de Los Ferros, y de 22:00 a 8:00 en la zona de Sidi Saler. Está señalizado y la policía local multa.",
+            "Además, todo esto es Parque Natural de la Albufera, y su plan de gestión (art. 45) prohíbe la acampada libre, también con autocaravana.",
+            "En la ciudad de Valencia puedes aparcar la autocaravana como cualquier otro vehículo. Lo que la Ordenanza de Movilidad prohíbe (art. 77.2.b) es usarla como vivienda en la calle: sacar el toldo, apoyarla en soportes de nivelación o dejar una caravana desenganchada. Es una infracción grave."
+          ]
+        },
+        {
+          "h2": "Aparcar no es acampar: la norma de 2026",
+          "paragraphs": [
+            "Desde el 1 de octubre de 2026 la diferencia está escrita en el Reglamento General de Circulación (art. 92.4, RD 518/2026). Una autocaravana está estacionada, y no acampada, si cumple tres condiciones:"
+          ],
+          "list": [
+            "No saca nada fuera de su perímetro: ni toldo, ni mesas, ni sillas.",
+            "Se apoya solo en sus ruedas. Los calzos de rueda están permitidos; las patas estabilizadoras, no.",
+            "No vierte líquidos de la zona de vivienda: ni aguas grises ni nada parecido."
+          ]
+        },
+        {
+          "h2": "Qué significa en la práctica y la regla de las 48 horas",
+          "paragraphs": [
+            "Dormir dentro no cambia nada: si cumples las tres condiciones, estás aparcado. Aun así mandan las señales de cada municipio, que puede limitar horas, tamaño o zonas, como ocurre en El Saler.",
+            "La Comunitat Valenciana añade su propia norma (Decreto 10/2021). En las áreas de pernocta en tránsito, que son de pago y solo para autocaravanas y campers, la estancia no puede pasar de 48 horas. Se pueden sacar mesa y sillas, pero no toldos. La acampada libre no está permitida en toda la comunidad.",
+            "Las áreas municipales no entran en esa categoría y cada ayuntamiento fija su límite. Por eso verás 48 horas en unas y 72 horas en otras."
+          ]
+        },
+        {
+          "h2": "Áreas gratuitas más lejos y consejos para llegar",
+          "paragraphs": [
+            "Las áreas gratuitas están fuera del área metropolitana. Hacia el norte, por la costa, Moncofa tiene 30 plazas a unos 700 m de la playa, con agua y vaciado y un máximo de 48 horas. Hacia el interior, Requena y Utiel tienen área gratuita con agua y vaciado, y Benagéber, junto al embalse, admite hasta 72 horas.",
+            "Son buenas primeras o últimas paradas de una ruta, no una base para visitar Valencia."
+          ],
+          "list": [
+            "En verano y en puentes llega antes de mediodía: las áreas de playa se llenan pronto.",
+            "Nuestra autocaravana mide 3,30 m de alto. Mira los gálibos de entrada y evita aparcamientos con barrera de altura.",
+            "Lleva efectivo y monedas: algunas áreas municipales cobran en mano o con fichas.",
+            "Si un dato viene solo de OpenStreetMap o de una app, lo indicamos en la nota del sitio. Ten siempre un plan B cerca."
           ]
         }
       ],
       "faq": [
         {
-          "q": "¿Hay áreas de autocaravanas gratuitas cerca de Valencia?",
-          "a": "Sí. En el mapa, las áreas marcadas como gratuitas aparecen con esa etiqueta al tocarlas. La mayoría están en municipios del interior y de la costa, no en la propia ciudad."
+          "q": "¿Hay un área de autocaravanas dentro de la ciudad de Valencia?",
+          "a": "Junto al centro, no. Las más cercanas están en Aldaia, Albalat dels Sorells y Bétera, las dos últimas con metro al centro, y en los campings de El Saler, con autobús."
         },
         {
           "q": "¿Se puede dormir en la autocaravana en la calle en Valencia?",
-          "a": "Se puede estacionar y dormir dentro donde esté permitido aparcar, sin desplegar nada fuera del vehículo. Respeta la señalización y las ordenanzas municipales."
+          "a": "Si está bien aparcada, sin toldo, sin soportes y sin sacar nada fuera, cuenta como un vehículo estacionado. Usarla como vivienda en la vía pública es infracción grave según la ordenanza municipal."
         },
         {
-          "q": "¿Dónde vaciar las aguas grises en Valencia?",
-          "a": "En las áreas de autocaravanas y campings con punto de vaciado. Activa la capa Vaciado de aguas del mapa para verlos."
+          "q": "¿Se puede pernoctar en la playa de El Saler?",
+          "a": "En los aparcamientos de la playa, no: está prohibido aparcar de 1:30 a 8:00, y de 22:00 a 8:00 en la zona de Sidi Saler. Para dormir cerca de esa playa están los campings de El Saler."
+        },
+        {
+          "q": "¿Hay áreas gratuitas cerca de Valencia?",
+          "a": "Cerca de la ciudad son de pago. Las gratuitas con servicios empiezan más lejos: Moncofa en la costa norte, Requena y Utiel en el interior. En la lista de abajo aparecen con su estancia máxima."
+        },
+        {
+          "q": "¿Cuánto tiempo puedo quedarme en un área?",
+          "a": "Depende del sitio. En las áreas de pernocta en tránsito el máximo legal es de 48 horas; las municipales ponen su propio límite, normalmente 48 o 72 horas. Lo indicamos en cada sitio de la lista."
         }
       ],
       "cta": {
-        "text": "¿Todavía no tienes autocaravana? Alquila la nuestra en Valencia y sal con el mapa en el móvil.",
+        "text": "Si todavía no tienes autocaravana, alquila la nuestra en Valencia: sales con esta lista en el móvil y con los sitios ya comprobados.",
+        "button": "Ver fechas y precio"
+      }
+    },
+    "vaciar-aguas-autocaravana-valencia": {
+      "metaTitle": "Vaciar aguas grises y WC químico de la autocaravana en Valencia",
+      "metaDescription": "Dónde vaciar aguas grises, llenar agua y vaciar el WC químico de la autocaravana cerca de Valencia: 40 sitios comprobados, precios y pasos.",
+      "h1": "Vaciar aguas grises, llenar agua y vaciar el WC químico de la autocaravana en Valencia",
+      "heroImage": "OWN-vaciado",
+      "intro": "Llenar agua, vaciar las aguas grises y vaciar el WC químico son tres tareas de diez minutos si sabes dónde hacerlas. Aquí explicamos cada una paso a paso y dónde hay vaciado de autocaravanas en Valencia y alrededores. En la lista de abajo están los 40 sitios, cada uno comprobado en su propia web, en la del ayuntamiento o en OpenStreetMap.",
+      "updated": "diciembre 2026",
+      "sections": [
+        {
+          "h2": "Cómo llenar agua en la autocaravana",
+          "paragraphs": [
+            "El depósito de agua limpia se llena por la boca exterior, la que lleva tapón con llave. Usa siempre el grifo de agua potable del punto de servicio. Muchas áreas tienen un segundo grifo junto al vaciado para enjuagar la cassette: ese no se usa para el depósito.",
+            "Deja correr el agua unos segundos antes de conectar la manguera y no apoyes la boquilla en el suelo. En algunos sitios el agua va con monedas o fichas, así que lleva suelto.",
+            "El agua pesa. Para una ruta de montaña no hace falta salir con el depósito hasta arriba si vas a pasar por otro punto de agua ese mismo día."
+          ]
+        },
+        {
+          "h2": "Cómo vaciar las aguas grises",
+          "paragraphs": [
+            "Las aguas grises son las del fregadero, el lavabo y la ducha. Van a un depósito bajo el vehículo que se vacía abriendo una válvula.",
+            "No esperes a que el depósito esté lleno: con calor huele, y un depósito lleno pesa en carretera."
+          ],
+          "list": [
+            "Coloca la autocaravana con la salida de grises justo encima de la rejilla del punto de vaciado.",
+            "Abre la válvula y espera a que deje de salir agua.",
+            "Cierra la válvula antes de mover el vehículo.",
+            "Si ha caído agua fuera de la rejilla, límpiala con la manguera del punto."
+          ]
+        },
+        {
+          "h2": "Cómo vaciar el WC químico",
+          "paragraphs": [
+            "El WC de la autocaravana es de cassette: un depósito extraíble que se saca por una trampilla exterior. Se vacía solo en el vertedero para WC químico de un área o camping, nunca en la rejilla de las aguas grises."
+          ],
+          "list": [
+            "Cierra la trampilla del inodoro desde dentro y saca la cassette por la puerta exterior.",
+            "Llévala en vertical hasta el vertedero y gira el tubo de vaciado hacia fuera.",
+            "Vierte despacio mientras pulsas el botón de aireación, para que no salpique.",
+            "Enjuaga con el grifo del vertedero, agita y vuelve a vaciar hasta que salga limpia.",
+            "Añade un poco de agua y el aditivo, cierra y vuelve a colocarla hasta que haga clic.",
+            "Lávate las manos. Si llevas guantes desechables, mejor."
+          ]
+        },
+        {
+          "h2": "Solo en puntos autorizados",
+          "paragraphs": [
+            "Vaciar en una alcantarilla, en una cuneta o en el campo está prohibido y se multa.",
+            "Desde el 1 de octubre de 2026 la norma de tráfico también lo recoge (RD 518/2026): una autocaravana que suelta líquidos de la zona de vivienda ya no se considera estacionada. Circula y aparca siempre con la válvula de grises cerrada."
+          ]
+        },
+        {
+          "h2": "Dónde vaciar y cargar agua cerca de Valencia",
+          "paragraphs": [
+            "Cerca de la ciudad los puntos fiables son de pago y admiten vehículos que no pernoctan. En la lista de abajo, los filtros Agua potable, Aguas grises y WC químico muestran el resto.",
+            "Los puntos gratuitos quedan más lejos y sirven en ruta: Moncofa, Requena, Utiel, Chera, Benagéber, La Vall de Gallinera y las Coves de Sant Josep. En Utiel el grifo de agua sale muy lento según opiniones en apps; en La Vall de Gallinera el vaciado es gratuito y el agua va con fichas."
+          ],
+          "list": [
+            "Aldaia, Camper Park Aldaia: 5 € por agua y vaciado de grises y WC, solo en horario de recepción, de 9:00 a 18:00.",
+            "Bétera, Valencia Camper Park: 4 € por el vaciado de grises y WC; unos 40 litros de agua cuestan 0,50 €. Acceso de 8:30 a 22:00.",
+            "Burriana, área Camping-Car Park: 6 € la parada de servicio. Hace falta la tarjeta de la red.",
+            "Manises: punto gratuito donde el vaciado funciona, pero el grifo de agua no, según opiniones de este otoño. Sirve para vaciar, no para llenar."
+          ]
+        },
+        {
+          "h2": "Antes de devolver la autocaravana",
+          "paragraphs": [
+            "El contrato pide tres cosas a la devolución: aguas grises vaciadas, cassette del WC vacía y limpia, y depósito de agua limpia lleno. Nuestro punto de entrega está en Camí del Ribàs 23, al sur de Valencia.",
+            "La opción más cómoda es Camper Park Aldaia, a unos 8 km en línea recta: por 5 € haces las tres cosas en una parada, pero solo de 9:00 a 18:00. Si llegas fuera de ese horario, Valencia Camper Park en Bétera queda a unos 18 km y abre hasta las 22:00.",
+            "El punto de Manises, a unos 11 km, es gratuito para vaciar, pero no cuentes con él para el agua. Los campings de El Saler están a unos 5 km, aunque no publican si admiten vaciado sin alojarse: pregunta en recepción.",
+            "Si vuelves por la costa norte, puedes vaciar gratis en Moncofa y llenar agua allí mismo. Calcula media hora para todo y hazlo antes de entrar en Valencia, no con la hora de entrega encima."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Dónde vaciar las aguas grises de la autocaravana en Valencia?",
+          "a": "En Camper Park Aldaia (5 €, de 9:00 a 18:00) y en Valencia Camper Park de Bétera (4 €). En Manises hay un punto gratuito. El filtro Aguas grises de la lista de abajo muestra todos."
+        },
+        {
+          "q": "¿Dónde vaciar el WC químico?",
+          "a": "Solo en el vertedero para WC químico de un área o camping. La lista de abajo se abre ya filtrada por WC químico, y puedes ordenarla por cercanía."
+        },
+        {
+          "q": "¿Se puede vaciar el WC químico en un baño público o en una alcantarilla?",
+          "a": "En una alcantarilla, nunca: está prohibido y multado. Tampoco uses baños públicos; el contenido lleva aditivo químico y debe ir a un vertedero preparado."
+        },
+        {
+          "q": "¿Dónde llenar agua de la autocaravana gratis?",
+          "a": "En áreas gratuitas como Moncofa, Requena o Benagéber. Cerca de Valencia el agua es de pago: va incluida en los 5 € de Aldaia o cuesta 0,50 € por unos 40 litros en Bétera."
+        },
+        {
+          "q": "¿Puedo vaciar en un camping sin alojarme?",
+          "a": "Depende de cada camping. Los de El Saler no lo publican, así que pregunta en recepción antes de entrar. Las áreas de Aldaia, Bétera y Burriana sí tienen tarifa de solo servicio."
+        }
+      ],
+      "cta": {
+        "text": "Al recoger la autocaravana te enseñamos dónde está cada válvula y cómo se saca la cassette. Sales sabiendo hacerlo.",
+        "button": "Ver fechas y precio"
+      }
+    },
+    "pernoctar-autocaravana-normas": {
+      "metaTitle": "Pernoctar en autocaravana: estacionar o acampar, normas, multas 2026",
+      "metaDescription": "Se puede dormir en una autocaravana en la calle si está bien estacionada. Qué cuenta como acampar, lista de lo permitido y multas de 100 a 500 €.",
+      "h1": "Pernoctar en autocaravana en España: cuándo es estacionar y cuándo es acampar",
+      "heroImage": "OWN-noche",
+      "intro": "En España puedes dormir dentro de una autocaravana bien estacionada en cualquier sitio donde esté permitido aparcar. Lo que se sanciona no es dormir, es acampar: sacar cosas fuera, apoyar el vehículo en algo más que las ruedas o verter agua. Esta guía explica dónde está la línea desde el 1 de octubre de 2026, qué multas hay y qué cambia en la ciudad de Valencia.",
+      "updated": "diciembre 2026",
+      "sections": [
+        {
+          "h2": "Se puede dormir en una autocaravana en la calle: la respuesta corta",
+          "paragraphs": [
+            "Sí. La instrucción de la DGT sobre autocaravanas (PROT 2026/04) lo deja claro: mientras el vehículo esté correctamente estacionado, es irrelevante que haya personas dentro. Puedes dormir, cocinar y cenar dentro.",
+            "Si dejas de cumplir las condiciones del estacionamiento, ya no estás aparcado: estás realizando una actividad, la acampada, que regula la ley de turismo de cada comunidad autónoma y que solo se permite en lugares autorizados.",
+            "Desde el 1 de octubre de 2026 esas condiciones están escritas en el Reglamento General de Circulación (artículo 92.4, añadido por el Real Decreto 518/2026). Son tres:"
+          ],
+          "list": [
+            "No extender elementos propios que sobresalgan del perímetro del vehículo, es decir, de su silueta vista desde arriba.",
+            "Descansar solo sobre los neumáticos. Se admiten calzos o cuñas de seguridad.",
+            "No verter fluidos procedentes del habitáculo."
+          ]
+        },
+        {
+          "h2": "Qué puedes hacer estando aparcado en la calle",
+          "paragraphs": [
+            "Todo lo que ocurre dentro y no sale del perímetro del vehículo es estacionar. En la práctica, esto está permitido:"
+          ],
+          "list": [
+            "Dormir, cocinar, comer y estar dentro mientras la señalización permita aparcar.",
+            "Abrir las claraboyas del techo: no sobresalen de la planta del vehículo.",
+            "Abrir las ventanas correderas.",
+            "Poner calzos de seguridad en las ruedas si la calle tiene pendiente. En la ciudad de Valencia, mejor no: lo explicamos más abajo.",
+            "Llevar las bicicletas sujetas en el portabicicletas cerrado."
+          ]
+        },
+        {
+          "h2": "Qué convierte el estacionamiento en acampada",
+          "paragraphs": [
+            "El criterio de la DGT cabe en una frase: la autocaravana no puede ocupar más superficie que cuando está cerrada ni emitir fluidos o ruidos al exterior.",
+            "El fallo más habitual son las ventanas laterales, porque con calor apetece abrirlas. De noche en la calle, ventila con las claraboyas del techo. Esto es lo que no debes hacer en la vía pública:"
+          ],
+          "list": [
+            "Sacar el toldo, aunque sea un poco.",
+            "Abrir las ventanas laterales batientes. La mayoría de las ventanas laterales de una autocaravana se abren hacia fuera y cuentan como elemento que sobresale.",
+            "Dejar el escalón desplegado.",
+            "Usar rampas de nivelación o bajar las patas estabilizadoras.",
+            "Poner fuera sillas, mesa, alfombra, barbacoa, zapatos, cuencos de la mascota o bicicletas bajadas del portabicicletas.",
+            "Tender ropa.",
+            "Encender un generador o hacer ruido que se oiga fuera.",
+            "Vaciar cualquier agua o el WC: ni aguas grises, ni agua limpia, ni la cassette.",
+            "Ocupar más de una plaza."
+          ]
+        },
+        {
+          "h2": "Quién regula qué",
+          "paragraphs": [
+            "Hay cuatro niveles y conviene no mezclarlos. Por eso la regla práctica es doble: cumple las tres condiciones y lee la señal de la calle donde aparcas."
+          ],
+          "list": [
+            "Norma de tráfico, estatal: define qué es estacionar. Es la misma en toda España.",
+            "Ley de turismo de cada comunidad: regula la acampada. En la Comunitat Valenciana (Decreto 10/2021) solo se acampa en campings y áreas autorizadas, y la acampada libre no está permitida.",
+            "Ayuntamientos: pueden limitar el tiempo y las zonas de estacionamiento con ordenanzas y señales. El límite debe estar justificado y aplicarse a todos los vehículos, no solo a las autocaravanas.",
+            "Espacios protegidos y costa: tienen normas propias. El plan de gestión del Parque Natural de la Albufera prohíbe la acampada libre con autocaravana, y en la playa y la ribera del mar se aplica la Ley de Costas."
+          ]
+        },
+        {
+          "h2": "Multas: cuánto cuesta equivocarse",
+          "paragraphs": [
+            "Las infracciones de tráfico tienen tres tramos en la ley estatal: leve, hasta 100 €; grave, 200 €; muy grave, 500 €. Si pagas en los primeros 20 días, la multa se reduce un 50 %.",
+            "En la costa la cuenta es otra. Sobre el dominio público marítimo-terrestre, es decir, la playa y la ribera del mar, la Ley de Costas fija para la acampada un mínimo de 40 € por metro cuadrado ocupado y día. Estacionar o circular allí sin autorización cuesta entre 50 y 150 €.",
+            "El ejemplo más cercano es El Saler. Desde mayo de 2024 las señales prohíben aparcar de 1:30 a 8:00 en el aparcamiento de la playa de El Saler y en Los Ferros, y de 22:00 a 8:00 en la zona de Sidi Saler. En la primera semana la policía local puso 42 multas."
+          ]
+        },
+        {
+          "h2": "Ciudad de Valencia: ni calzos ni rampas",
+          "paragraphs": [
+            "En Valencia ciudad puedes aparcar la autocaravana como cualquier otro vehículo y dormir dentro. Lo que la Ordenanza de Movilidad prohíbe (artículo 77.2.b) es estacionar en la vía pública autocaravanas que se pretendan utilizar como lugar habitable con cierta vocación de permanencia.",
+            "La ordenanza ve esa vocación en tres casos: caravana desenganchada, toldo extendido o vehículo apoyado en calzos de sujeción o elementos similares. Es infracción grave, y pasa a muy grave si afecta seriamente a la seguridad o al tráfico o si dura más de un mes. Las sanciones son las de la ley de tráfico.",
+            "Aquí está el matiz. El texto municipal es anterior a la norma estatal, que sí admite calzos de seguridad, y nombra los calzos expresamente. Nuestro consejo: en las calles de Valencia no pongas calzos ni rampas. Busca una calle llana y usa el freno de mano."
+          ]
+        },
+        {
+          "h2": "Si alquilas con nosotros",
+          "paragraphs": [
+            "Las multas que lleguen durante el alquiler son del arrendatario, igual que los gastos de grúa y depósito. Como empresa estamos obligados a identificar al conductor ante la autoridad, así que la multa se te notifica a ti.",
+            "A eso se suma un cargo de gestión de 40 € por cada expediente de multa. Está en las condiciones del contrato.",
+            "La forma sencilla de no pensar en nada de esto es dormir en áreas y campings. En un área de pernocta en tránsito puedes sacar mesa y sillas, aunque no el toldo, y la estancia máxima es de 48 horas. En la guía de áreas de autocaravanas en Valencia tienes las más cercanas, con precio y servicios.",
+            "Un dato para elegir sitio: nuestra McLouis Yearling 89G tiene 5 plazas y mide 3,30 m de alto, así que los aparcamientos con barrera de altura quedan descartados."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Se puede dormir en una autocaravana en la calle?",
+          "a": "Sí, si está correctamente estacionada en un sitio donde se permite aparcar. Para la DGT es irrelevante que haya personas dentro. No puedes sacar nada fuera del perímetro, apoyarla en algo que no sean las ruedas ni verter líquidos."
+        },
+        {
+          "q": "¿Qué diferencia hay entre pernoctar y acampar?",
+          "a": "Pernoctar es dormir dentro del vehículo estacionado. Acampar empieza cuando el vehículo ocupa más espacio que cerrado, se apoya en patas o rampas o emite fluidos o ruidos: toldo, sillas, ventanas batientes abiertas, generador."
+        },
+        {
+          "q": "¿Puedo abrir las ventanas para dormir?",
+          "a": "Las claraboyas del techo y las ventanas correderas, sí. Las ventanas laterales que se abren hacia fuera sobresalen del perímetro, así que en la calle se dejan cerradas."
+        },
+        {
+          "q": "¿Está permitida la acampada libre en España?",
+          "a": "La acampada la regula la ley de turismo de cada comunidad y solo se permite en lugares autorizados. En la Comunitat Valenciana no se puede acampar fuera de campings y áreas autorizadas. Dormir en una autocaravana bien estacionada no es acampar."
+        },
+        {
+          "q": "¿Qué multas hay por estacionar o acampar mal?",
+          "a": "Depende de quién sancione. En tráfico, hasta 100 € la leve, 200 € la grave y 500 € la muy grave, con un 50 % de reducción si pagas en 20 días. En la playa, la Ley de Costas parte de 40 € por metro cuadrado y día."
+        },
+        {
+          "q": "¿Puedo usar calzos en Valencia?",
+          "a": "La norma estatal admite calzos de seguridad, pero la ordenanza de Valencia cita los calzos de sujeción como señal de permanencia. En las calles de la ciudad recomendamos no usarlos. En un área o en un camping no hay problema."
+        }
+      ],
+      "cta": {
+        "text": "Alquila nuestra autocaravana en Valencia y sal con las normas claras: esta guía y la lista de áreas comprobadas van contigo en el móvil.",
         "button": "Ver fechas y precio"
       }
     }

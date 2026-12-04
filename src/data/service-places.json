@@ -1,0 +1,1216 @@
+{
+ "checked": "2026-12-04",
+ "places": [
+  {
+   "id": "camping-valencia-el-saler",
+   "name": "Camping Valencia El Saler",
+   "town": "València (El Saler)",
+   "lat": 39.38782,
+   "lon": -0.33304,
+   "kind": "camping",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": null,
+   "service": null,
+   "url": "https://www.campingvalenciaelsaler.com/",
+   "sources": [
+    "https://www.campingvalenciaelsaler.com/",
+    "https://www.openstreetmap.org/way/408016931"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "En el Parque Natural de la Albufera, abierto todo el año. Autobús EMT en la entrada, unos 15 min hasta la Ciudad de las Artes. Entrada a parcela 12:00-20:00, salida 9:00-12:00.",
+    "en": "Inside the Albufera Natural Park, open all year. EMT bus stop at the entrance, about 15 min to the City of Arts and Sciences. Pitch check-in 12:00-20:00, check-out 9:00-12:00.",
+    "de": "Im Naturpark Albufera, ganzjährig geöffnet. EMT-Bushaltestelle am Eingang, etwa 15 Min. bis zur Stadt der Künste. Anreise 12:00-20:00, Abreise 9:00-12:00.",
+    "it": "Nel Parco Naturale dell'Albufera, aperto tutto l'anno. Fermata del bus EMT all'ingresso, circa 15 min fino alla Città delle Arti. Arrivo in piazzola 12:00-20:00, partenza 9:00-12:00.",
+    "nl": "In het natuurpark Albufera, het hele jaar open. EMT-bushalte bij de ingang, ongeveer 15 min naar de Stad van Kunst en Wetenschap. Aankomst 12:00-20:00, vertrek 9:00-12:00.",
+    "ru": "В природном парке Альбуфера, открыт круглый год. Остановка автобуса EMT у входа, до Города искусств около 15 минут. Заезд на участок 12:00-20:00, выезд 9:00-12:00.",
+    "uk": "У природному парку Альбуфера, працює цілий рік. Зупинка автобуса EMT біля входу, до Міста мистецтв близько 15 хвилин. Заїзд на ділянку 12:00-20:00, виїзд 9:00-12:00."
+   }
+  },
+  {
+   "id": "camping-park-el-saler",
+   "name": "Camping Park El Saler",
+   "town": "València (El Saler)",
+   "lat": 39.3891,
+   "lon": -0.33297,
+   "kind": "camping",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": null,
+   "service": null,
+   "url": "https://www.campingparkelsaler.com/",
+   "sources": [
+    "https://www.campingparkelsaler.com/precios-camping",
+    "https://www.campingparkelsaler.com/",
+    "https://www.openstreetmap.org/way/408016930"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "El precio desde 45 € es para 2 personas del 20 de julio al 1 de septiembre; fines de semana y festivos, a consultar. Duchas, lavandería, bar y piscina (desde el 21 de junio).",
+    "en": "The from-45 € rate is for 2 people from 20 July to 1 September; weekends and holidays on request. Showers, laundry, bar and pool (pool from 21 June).",
+    "de": "Der Preis ab 45 € gilt für 2 Personen vom 20. Juli bis 1. September; Wochenenden und Feiertage auf Anfrage. Duschen, Waschsalon, Bar und Pool (ab 21. Juni).",
+    "it": "Il prezzo da 45 € vale per 2 persone dal 20 luglio al 1 settembre; fine settimana e festivi su richiesta. Docce, lavanderia, bar e piscina (dal 21 giugno).",
+    "nl": "De prijs vanaf 45 € geldt voor 2 personen van 20 juli tot 1 september; weekends en feestdagen op aanvraag. Douches, wasserette, bar en zwembad (vanaf 21 juni).",
+    "ru": "Цена от 45 € указана за 2 человек с 20 июля по 1 сентября; выходные и праздники по запросу. Душ, прачечная, бар и бассейн (с 21 июня).",
+    "uk": "Ціна від 45 € вказана за 2 осіб з 20 липня до 1 вересня; вихідні та свята за запитом. Душ, пральня, бар і басейн (з 21 червня)."
+   }
+  },
+  {
+   "id": "bungalows-park-albufera-motorhomes",
+   "name": "Bungalows Park Albufera – motorhome pitches",
+   "town": "València (El Saler)",
+   "lat": 39.38705,
+   "lon": -0.33313,
+   "kind": "camping",
+   "water": true,
+   "grey": true,
+   "black": null,
+   "electricity": true,
+   "overnight": "yes",
+   "night": null,
+   "service": null,
+   "url": "https://www.bungalowsalbufera.com/autocaravanas-2",
+   "sources": [
+    "https://www.bungalowsalbufera.com/autocaravanas-2",
+    "https://www.bungalowsalbufera.com/bungalows",
+    "https://www.openstreetmap.org/way/1116942900"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Carrera del Riu 556. Parcelas para autocaravanas con duchas calientes y lavandería; autobuses EMT 24 y 25, parada Pinar - El Saler. No publica precios: llama antes de ir.",
+    "en": "Carrera del Riu 556. Motorhome pitches with hot showers and laundry; EMT buses 24 and 25, stop Pinar - El Saler. Prices are not published, so call ahead.",
+    "de": "Carrera del Riu 556. Wohnmobilplätze mit warmen Duschen und Waschsalon; EMT-Busse 24 und 25, Haltestelle Pinar - El Saler. Preise nicht veröffentlicht: vorher anrufen.",
+    "it": "Carrera del Riu 556. Piazzole per camper con docce calde e lavanderia; bus EMT 24 e 25, fermata Pinar - El Saler. Prezzi non pubblicati: chiama prima di andare.",
+    "nl": "Carrera del Riu 556. Camperplaatsen met warme douches en wasserette; EMT-bussen 24 en 25, halte Pinar - El Saler. Prijzen staan niet online: bel vooraf.",
+    "ru": "Carrera del Riu 556. Участки для автодомов с горячим душем и прачечной; автобусы EMT 24 и 25, остановка Pinar - El Saler. Цены не публикуют: позвоните заранее.",
+    "uk": "Carrera del Riu 556. Ділянки для автодомів з гарячим душем і пральнею; автобуси EMT 24 і 25, зупинка Pinar - El Saler. Ціни не публікують: зателефонуйте заздалегідь."
+   }
+  },
+  {
+   "id": "eco-area-el-saler",
+   "name": "Eco Área El Saler",
+   "town": "València (El Saler)",
+   "lat": 39.38675,
+   "lon": -0.33314,
+   "kind": "area",
+   "water": null,
+   "grey": null,
+   "black": null,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 15,
+   "service": null,
+   "url": null,
+   "sources": [
+    "https://park4night.com/en/place/480020",
+    "https://www.campercontact.com/en/spain/valencian-community/valencia/108036/eco-area-el-saler",
+    "https://www.openstreetmap.org/node/13627147003"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Área privada junto a los campings de El Saler, a unos 15 min a pie de la playa. Sin web oficial: el precio (unos 15 € sin luz) y la recepción 9:00-20:00 salen de apps, confírmalos.",
+    "en": "Private area next to the El Saler campsites, about 15 min walk to the beach. No official website: the price (about 15 € without power) and reception 9:00-20:00 come from apps, so confirm.",
+    "de": "Privater Stellplatz neben den Campingplätzen von El Saler, etwa 15 Min. zu Fuß zum Strand. Keine offizielle Website: Preis (ca. 15 € ohne Strom) und Rezeption 9:00-20:00 laut Apps, bitte prüfen.",
+    "it": "Area privata accanto ai campeggi di El Saler, a circa 15 min a piedi dalla spiaggia. Nessun sito ufficiale: prezzo (circa 15 € senza corrente) e reception 9:00-20:00 vengono dalle app, da confermare.",
+    "nl": "Particuliere camperplaats naast de campings van El Saler, ongeveer 15 min lopen naar het strand. Geen officiële website: prijs (circa 15 € zonder stroom) en receptie 9:00-20:00 komen uit apps, check dit.",
+    "ru": "Частная стоянка рядом с кемпингами Эль-Салера, до пляжа около 15 минут пешком. Официального сайта нет: цена (около 15 € без электричества) и ресепшен 9:00-20:00 взяты из приложений, уточните.",
+    "uk": "Приватна стоянка поруч із кемпінгами Ель-Салера, до пляжу близько 15 хвилин пішки. Офіційного сайту немає: ціна (близько 15 € без електрики) і рецепція 9:00-20:00 взяті з застосунків, уточніть."
+   }
+  },
+  {
+   "id": "camping-coll-vert",
+   "name": "Camping Coll Vert",
+   "town": "València (Pinedo)",
+   "lat": 39.39642,
+   "lon": -0.33291,
+   "kind": "camping",
+   "water": true,
+   "grey": null,
+   "black": null,
+   "electricity": true,
+   "overnight": "yes",
+   "night": null,
+   "service": null,
+   "url": "https://www.collvertcamping.com/",
+   "sources": [
+    "https://www.collvertcamping.com/",
+    "https://www.openstreetmap.org/way/215391060"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Camping de playa en Pinedo, dentro del Parque Natural de la Albufera. Autobuses a Valencia y a El Palmar en la puerta. No publica precios para autocaravanas ni datos de vaciado: pregunta antes.",
+    "en": "Beach campsite in Pinedo, inside the Albufera Natural Park. Buses to central Valencia and El Palmar stop outside. Motorhome prices and dump details are not published: ask first.",
+    "de": "Strandcamping in Pinedo im Naturpark Albufera. Busse nach Valencia und El Palmar halten vor der Tür. Wohnmobilpreise und Entsorgung sind nicht veröffentlicht: vorher fragen.",
+    "it": "Campeggio sul mare a Pinedo, nel Parco Naturale dell'Albufera. Bus per Valencia ed El Palmar davanti all'ingresso. Prezzi per camper e scarico non pubblicati: chiedi prima.",
+    "nl": "Strandcamping in Pinedo, in het natuurpark Albufera. Bussen naar Valencia en El Palmar stoppen voor de deur. Camperprijzen en loosmogelijkheden staan niet online: vraag het vooraf.",
+    "ru": "Пляжный кемпинг в Пинедо, в природном парке Альбуфера. Автобусы в Валенсию и Эль-Пальмар останавливаются у ворот. Цены для автодомов и условия слива не публикуют: уточните заранее.",
+    "uk": "Пляжний кемпінг у Пінедо, у природному парку Альбуфера. Автобуси до Валенсії та Ель-Пальмара зупиняються біля воріт. Ціни для автодомів та умови зливу не публікують: уточніть заздалегідь."
+   }
+  },
+  {
+   "id": "camper-park-aldaia",
+   "name": "Camper Park Aldaia",
+   "town": "Aldaia",
+   "lat": 39.46259,
+   "lon": -0.44785,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 20,
+   "service": 5,
+   "url": "https://camperparkaldaia.com/",
+   "sources": [
+    "https://camperparkaldaia.com/precios/",
+    "https://camperparkaldaia.com/",
+    "https://park4night.com/es/place/486342",
+    "https://www.openstreetmap.org/way/1363061373"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Área privada de 50 plazas a unos 3 km del límite de Valencia. Sin pernoctar, agua y vaciado solo en horario de recepción, 9:00-18:00. En verano confirma fechas: según una app cerró en julio de 2026.",
+    "en": "Private area with 50 places about 3 km from the Valencia city limit. Without staying, water and emptying only during reception hours, 9:00-18:00. Check summer dates: an app listed a closure in July 2026.",
+    "de": "Privater Stellplatz mit 50 Plätzen, etwa 3 km vor der Stadtgrenze. Ohne Übernachtung Wasser und Entsorgung nur zur Rezeptionszeit, 9:00-18:00. Im Sommer Termine prüfen: laut App im Juli 2026 geschlossen.",
+    "it": "Area privata da 50 posti a circa 3 km dal confine di Valencia. Senza sosta notturna, acqua e scarico solo in orario di reception, 9:00-18:00. In estate verifica le date: secondo un'app ha chiuso a luglio 2026.",
+    "nl": "Particuliere camperplaats met 50 plekken, ongeveer 3 km van de stadsgrens. Zonder overnachting water en lozen alleen tijdens receptie-uren, 9:00-18:00. Check zomerdata: volgens een app dicht in juli 2026.",
+    "ru": "Частная стоянка на 50 мест примерно в 3 км от границы Валенсии. Без ночёвки вода и слив только в часы ресепшена, 9:00-18:00. Летом уточняйте даты: по данным приложения, в июле 2026 она закрывалась.",
+    "uk": "Приватна стоянка на 50 місць приблизно за 3 км від межі Валенсії. Без ночівлі вода і злив лише в години рецепції, 9:00-18:00. Влітку уточнюйте дати: за даними застосунку, у липні 2026 вона зачинялася."
+   }
+  },
+  {
+   "id": "nomadic-experience-motorhome-park",
+   "name": "Nomadic Experience – Motorhome Park Valencia",
+   "town": "Albalat dels Sorells",
+   "lat": 39.54841,
+   "lon": -0.34408,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": null,
+   "service": null,
+   "url": "https://campingnomadic.com/en/",
+   "sources": [
+    "https://campingnomadic.com/en/rates/",
+    "https://campingnomadic.com/en/",
+    "https://park4night.com/en/place/218837",
+    "https://www.openstreetmap.org/node/9307596275"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Parcelas para vehículos hasta 8 m (XL de 8 a 10 m), con duchas y wifi incluidos. Metro al centro de Valencia. Abierto todo el año; el precio cambia según parcela y temporada, se ve al reservar.",
+    "en": "Plots for vehicles up to 8 m (XL 8-10 m), showers and wifi included. Metro to central Valencia. Open all year; the price varies by plot and season and shows when you book.",
+    "de": "Parzellen für Fahrzeuge bis 8 m (XL 8-10 m), Duschen und WLAN inklusive. Metro ins Zentrum von Valencia. Ganzjährig geöffnet; Preis je nach Parzelle und Saison, sichtbar bei der Buchung.",
+    "it": "Piazzole per mezzi fino a 8 m (XL da 8 a 10 m), docce e wifi inclusi. Metro per il centro di Valencia. Aperto tutto l'anno; il prezzo cambia per piazzola e stagione, si vede prenotando.",
+    "nl": "Plaatsen voor voertuigen tot 8 m (XL 8-10 m), douches en wifi inbegrepen. Metro naar het centrum van Valencia. Het hele jaar open; de prijs hangt af van plaats en seizoen en zie je bij het boeken.",
+    "ru": "Участки для машин до 8 м (XL от 8 до 10 м), душ и wifi включены. До центра Валенсии ходит метро. Открыто круглый год; цена зависит от участка и сезона, её видно при бронировании.",
+    "uk": "Ділянки для авто до 8 м (XL від 8 до 10 м), душ і wifi включені. До центру Валенсії ходить метро. Працює цілий рік; ціна залежить від ділянки та сезону, її видно під час бронювання."
+   }
+  },
+  {
+   "id": "valencia-camper-park-betera",
+   "name": "Valencia Camper Park",
+   "town": "Bétera",
+   "lat": 39.5802,
+   "lon": -0.44547,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 14,
+   "service": 4,
+   "url": "https://valenciacamperpark.com/",
+   "sources": [
+    "https://valenciacamperpark.com/tariff",
+    "https://valenciacamperpark.com/",
+    "https://www.openstreetmap.org/way/545466919"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Abierto los 365 días, acceso de vehículos 8:30-22:00. Metro a 5 min a pie, unos 25 min al centro. Sin pernoctar: vaciado 4 € y unos 40 l de agua 0,50 €. Parcelas hasta 8,5 m o hasta 12 m.",
+    "en": "Open 365 days, vehicle access 8:30-22:00. Metro 5 min walk away, about 25 min to the centre. Without staying: emptying 4 € and about 40 l of water 0.50 €. Pitches up to 8.5 m or up to 12 m.",
+    "de": "365 Tage geöffnet, Zufahrt 8:30-22:00. Metro 5 Min. zu Fuß, etwa 25 Min. ins Zentrum. Ohne Übernachtung: Entsorgung 4 €, ca. 40 l Wasser 0,50 €. Plätze bis 8,5 m oder bis 12 m.",
+    "it": "Aperto 365 giorni, accesso veicoli 8:30-22:00. Metro a 5 min a piedi, circa 25 min per il centro. Senza sosta: scarico 4 € e circa 40 l d'acqua 0,50 €. Piazzole fino a 8,5 m o fino a 12 m.",
+    "nl": "365 dagen open, inrijden 8:30-22:00. Metro op 5 min lopen, ongeveer 25 min naar het centrum. Zonder overnachting: lozen 4 € en circa 40 l water 0,50 €. Plaatsen tot 8,5 m of tot 12 m.",
+    "ru": "Открыто 365 дней, въезд 8:30-22:00. До метро 5 минут пешком, до центра около 25 минут. Без ночёвки: слив 4 €, около 40 л воды 0,50 €. Участки до 8,5 м или до 12 м.",
+    "uk": "Працює 365 днів, в'їзд 8:30-22:00. До метро 5 хвилин пішки, до центру близько 25 хвилин. Без ночівлі: злив 4 €, близько 40 л води 0,50 €. Ділянки до 8,5 м або до 12 м."
+   }
+  },
+  {
+   "id": "area-pobla-de-farnals",
+   "name": "Área de autocaravanas Farnals Playa",
+   "town": "La Pobla de Farnals",
+   "lat": 39.56552,
+   "lon": -0.29237,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": null,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 6,
+   "service": null,
+   "url": "https://www.lapobladefarnals.es/es/noticia/pobla-farnals-inaugura-un-area-para-autocaravanas",
+   "sources": [
+    "https://www.lapobladefarnals.es/es/noticia/pobla-farnals-inaugura-un-area-para-autocaravanas",
+    "https://www.valenciaextra.com/es/c/horta-nord/pobla-de-farnals/area-autocaravanas-pobla-farnals-dejara-ser-gratis-contribuir-mantenimiento_558776_102.html",
+    "https://www.openstreetmap.org/way/1528009912"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Área municipal de 20 parcelas a 15 min a pie de la playa y el puerto deportivo, abierta todo el año. Los 6 € cubren toda la estancia, máximo 72 horas; se paga al agente municipal o por internet.",
+    "en": "Municipal area with 20 plots, 15 min walk to the beach and marina, open all year. The 6 € covers the whole stay, 72 hours maximum; pay the municipal officer on site or online.",
+    "de": "Kommunaler Stellplatz mit 20 Parzellen, 15 Min. zu Fuß zu Strand und Jachthafen, ganzjährig geöffnet. Die 6 € gelten für den ganzen Aufenthalt, maximal 72 Stunden; Zahlung vor Ort oder online.",
+    "it": "Area comunale con 20 piazzole a 15 min a piedi da spiaggia e porto turistico, aperta tutto l'anno. I 6 € coprono tutta la sosta, massimo 72 ore; si paga all'addetto comunale o online.",
+    "nl": "Gemeentelijke camperplaats met 20 plekken, 15 min lopen naar strand en jachthaven, het hele jaar open. De 6 € geldt voor het hele verblijf, maximaal 72 uur; betalen ter plaatse of online.",
+    "ru": "Муниципальная стоянка на 20 участков в 15 минутах пешком от пляжа и марины, открыта круглый год. 6 € платят за всю стоянку, максимум 72 часа; оплата сотруднику мэрии на месте или онлайн.",
+    "uk": "Муніципальна стоянка на 20 ділянок за 15 хвилин пішки від пляжу та марини, працює цілий рік. 6 € платять за все перебування, максимум 72 години; оплата працівнику мерії на місці або онлайн."
+   }
+  },
+  {
+   "id": "manises-service-point",
+   "name": "Manises motorhome service point",
+   "town": "Manises",
+   "lat": 39.49717,
+   "lon": -0.45974,
+   "kind": "service",
+   "water": false,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": null,
+   "night": null,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://park4night.com/es/place/381528",
+    "https://www.openstreetmap.org/node/12288486901"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Punto de servicio junto a una carretera con mucho tráfico, cerca del polideportivo. Según opiniones en apps (oct-dic 2026), el vaciado funciona pero el grifo de agua no. No es sitio para dormir.",
+    "en": "Roadside service point on a busy road near the sports grounds. App reviews (Oct-Dec 2026) say emptying works but the fresh-water tap does not. Not a place to sleep.",
+    "de": "Servicestelle an einer stark befahrenen Straße beim Sportgelände. Laut App-Bewertungen (Okt.-Dez. 2026) funktioniert die Entsorgung, der Wasserhahn aber nicht. Kein Platz zum Übernachten.",
+    "it": "Punto servizi lungo una strada trafficata, vicino agli impianti sportivi. Secondo le recensioni sulle app (ott-dic 2026) lo scarico funziona ma il rubinetto dell'acqua no. Non adatto per dormire.",
+    "nl": "Servicepunt langs een drukke weg bij de sportvelden. Volgens app-reviews (okt-dec 2026) werkt het lozen, maar de waterkraan niet. Geen plek om te overnachten.",
+    "ru": "Сервисная точка у оживлённой дороги, рядом со спорткомплексом. По отзывам в приложениях (октябрь-декабрь 2026), слив работает, а кран с водой нет. Для ночёвки место не подходит.",
+    "uk": "Сервісна точка біля жвавої дороги, поруч зі спорткомплексом. За відгуками в застосунках (жовтень-грудень 2026), злив працює, а кран з водою ні. Для ночівлі місце не підходить."
+   }
+  },
+  {
+   "id": "el-saler-beach-car-park",
+   "name": "El Saler beach car park (Devesa)",
+   "town": "València (El Saler)",
+   "lat": 39.376,
+   "lon": -0.32327,
+   "kind": "day_parking",
+   "water": null,
+   "grey": null,
+   "black": null,
+   "electricity": null,
+   "overnight": "day_only",
+   "night": null,
+   "service": null,
+   "url": null,
+   "sources": [
+    "https://www.elperiodic.com/valencia/valencia-pone-coto-caravanas-saler-estas-prohibiciones_959554",
+    "https://www.lavanguardia.com/local/valencia/20240514/9641778/valencia-pone-42-multas-semana-caravanistas-pernoctan-saler.html",
+    "https://www.openstreetmap.org/way/407800040"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Solo de día: prohibido aparcar de 1:30 a 8:00 (señalizado desde mayo de 2024), igual que en la playa de Los Ferros; en la zona de Sidi Saler, de 22:00 a 8:00. La policía multa.",
+    "en": "Daytime only: parking is banned 1:30-8:00 (signposted since May 2024), same at Los Ferros beach; around Sidi Saler the ban runs 22:00-8:00. Police do issue fines.",
+    "de": "Nur tagsüber: Parkverbot von 1:30 bis 8:00 (seit Mai 2024 beschildert), ebenso am Strand Los Ferros; im Bereich Sidi Saler von 22:00 bis 8:00. Die Polizei verteilt Bußgelder.",
+    "it": "Solo di giorno: divieto di sosta dalle 1:30 alle 8:00 (segnalato da maggio 2024), come alla spiaggia di Los Ferros; nella zona di Sidi Saler dalle 22:00 alle 8:00. La polizia multa.",
+    "nl": "Alleen overdag: parkeerverbod van 1:30 tot 8:00 (borden sinds mei 2024), ook bij strand Los Ferros; rond Sidi Saler van 22:00 tot 8:00. De politie deelt boetes uit.",
+    "ru": "Только днём: стоянка запрещена с 1:30 до 8:00 (знаки стоят с мая 2024), как и на пляже Лос-Феррос; в районе Сиди-Салер с 22:00 до 8:00. Полиция штрафует.",
+    "uk": "Лише вдень: стоянку заборонено з 1:30 до 8:00 (знаки стоять з травня 2024), як і на пляжі Лос-Феррос; у районі Сіді-Салер з 22:00 до 8:00. Поліція штрафує."
+   }
+  },
+  {
+   "id": "camping-san-pascual",
+   "name": "Camping San Pascual",
+   "town": "Sueca (El Perelló)",
+   "lat": 39.27448,
+   "lon": -0.27779,
+   "kind": "camping",
+   "water": true,
+   "grey": null,
+   "black": null,
+   "electricity": true,
+   "overnight": "yes",
+   "night": null,
+   "service": null,
+   "url": "https://campingsanpascual.com/",
+   "sources": [
+    "https://campingsanpascual.com/",
+    "https://www.openstreetmap.org/node/1644978664"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "C/ Sueca 16, El Perelló, cerca de la playa al sur de la Albufera. Anuncia una oferta de 10 €/noche para autocaravanas: confirma que sigue activa antes de ir.",
+    "en": "C/ Sueca 16, El Perelló, near the beach south of the Albufera. It advertises a 10 €/night motorhome offer: check that it is still running before you go.",
+    "de": "C/ Sueca 16, El Perelló, strandnah südlich der Albufera. Wirbt mit einem Wohnmobil-Angebot von 10 €/Nacht: vorher prüfen, ob es noch gilt.",
+    "it": "C/ Sueca 16, El Perelló, vicino alla spiaggia a sud dell'Albufera. Pubblicizza un'offerta camper a 10 €/notte: verifica che sia ancora valida prima di andare.",
+    "nl": "C/ Sueca 16, El Perelló, vlak bij het strand ten zuiden van de Albufera. Adverteert met een camperaanbieding van 10 €/nacht: check vooraf of die nog geldt.",
+    "ru": "C/ Sueca 16, Эль-Перельо, рядом с пляжем к югу от Альбуферы. Рекламирует предложение для автодомов за 10 €/ночь: перед поездкой уточните, действует ли оно.",
+    "uk": "C/ Sueca 16, Ель-Перельо, поруч із пляжем на південь від Альбуфери. Рекламує пропозицію для автодомів за 10 €/ніч: перед поїздкою уточніть, чи вона ще діє."
+   }
+  },
+  {
+   "id": "camping-car-la-finca",
+   "name": "Camping Car La Finca",
+   "town": "Tavernes de la Valldigna",
+   "lat": 39.08099,
+   "lon": -0.21305,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 12,
+   "service": null,
+   "url": "https://campingcarlafinca.com/",
+   "sources": [
+    "https://campingcarlafinca.com/tarifas",
+    "https://campingcarlafinca.com/",
+    "https://www.openstreetmap.org/way/439747381"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Solo autocaravanas, a unos 30 m de la playa por camino propio. 12 € en temporada baja (10 € desde 4 noches), 17 € en julio y agosto; luz 4 €/día. Salida antes de las 12:00.",
+    "en": "Motorhomes only, about 30 m from the beach by a private path. 12 € in low season (10 € from 4 nights), 17 € in July and August; electricity 4 €/day. Check-out by 12:00.",
+    "de": "Nur Wohnmobile, etwa 30 m zum Strand über einen eigenen Weg. 12 € in der Nebensaison (10 € ab 4 Nächten), 17 € im Juli und August; Strom 4 €/Tag. Abreise bis 12:00.",
+    "it": "Solo camper, a circa 30 m dalla spiaggia con sentiero privato. 12 € in bassa stagione (10 € da 4 notti), 17 € a luglio e agosto; corrente 4 €/giorno. Partenza entro le 12:00.",
+    "nl": "Alleen campers, ongeveer 30 m van het strand via een eigen pad. 12 € in het laagseizoen (10 € vanaf 4 nachten), 17 € in juli en augustus; stroom 4 €/dag. Vertrek voor 12:00.",
+    "ru": "Только для автодомов, до пляжа около 30 м по своей дорожке. 12 € в низкий сезон (10 € от 4 ночей), 17 € в июле и августе; электричество 4 €/сутки. Выезд до 12:00.",
+    "uk": "Лише для автодомів, до пляжу близько 30 м власною стежкою. 12 € у низький сезон (10 € від 4 ночей), 17 € у липні та серпні; електрика 4 €/добу. Виїзд до 12:00."
+   }
+  },
+  {
+   "id": "xeraco-campers",
+   "name": "Área Autocaravanas Xeraco Campers",
+   "town": "Xeraco",
+   "lat": 39.04561,
+   "lon": -0.19884,
+   "kind": "area",
+   "water": null,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 17,
+   "service": null,
+   "url": "https://www.xeracocampers.com/",
+   "sources": [
+    "https://www.openstreetmap.org/way/719970728",
+    "https://www.xeracocampers.com/"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Área privada de unas 35 plazas cerca de la playa de Xeraco. El precio (17-30 € todo incluido) y la apertura todo el año constan solo en OpenStreetMap: confirma en su web antes de ir.",
+    "en": "Private area with about 35 places near Xeraco beach. The price (17-30 € all included) and year-round opening come only from OpenStreetMap: confirm on their website before going.",
+    "de": "Privater Stellplatz mit etwa 35 Plätzen nahe dem Strand von Xeraco. Preis (17-30 € alles inklusive) und ganzjährige Öffnung stehen nur in OpenStreetMap: vorher auf der Website prüfen.",
+    "it": "Area privata da circa 35 posti vicino alla spiaggia di Xeraco. Prezzo (17-30 € tutto incluso) e apertura annuale risultano solo da OpenStreetMap: conferma sul loro sito prima di andare.",
+    "nl": "Particuliere camperplaats met circa 35 plekken bij het strand van Xeraco. Prijs (17-30 € alles inbegrepen) en opening het hele jaar staan alleen in OpenStreetMap: check hun website vooraf.",
+    "ru": "Частная стоянка примерно на 35 мест рядом с пляжем Херако. Цена (17-30 €, всё включено) и работа круглый год указаны только в OpenStreetMap: проверьте на их сайте перед поездкой.",
+    "uk": "Приватна стоянка приблизно на 35 місць поруч із пляжем Херако. Ціна (17-30 €, все включено) і робота цілий рік вказані лише в OpenStreetMap: перевірте на їхньому сайті перед поїздкою."
+   }
+  },
+  {
+   "id": "la-escalada-gandia",
+   "name": "Camping La Escalada",
+   "town": "Gandia (Marxuquera)",
+   "lat": 38.96322,
+   "lon": -0.22669,
+   "kind": "camping",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": null,
+   "service": null,
+   "url": "https://campinglaescaladagandia.com/",
+   "sources": [
+    "https://campinglaescaladagandia.com/",
+    "https://www.openstreetmap.org/way/1138085577"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Camping de interior en Marxuquera con zona de parada para autocaravanas. Recepción 9:00-23:00 de junio a septiembre y 9:00-20:00 el resto del año. Tarifas en un PDF de su web.",
+    "en": "Inland campsite in Marxuquera with a motorhome stopover zone. Reception 9:00-23:00 from June to September, 9:00-20:00 the rest of the year. Rates are in a PDF on their website.",
+    "de": "Campingplatz im Hinterland bei Marxuquera mit Stellplatzbereich für Wohnmobile. Rezeption 9:00-23:00 von Juni bis September, sonst 9:00-20:00. Preise als PDF auf der Website.",
+    "it": "Campeggio nell'entroterra a Marxuquera con zona sosta camper. Reception 9:00-23:00 da giugno a settembre, 9:00-20:00 nel resto dell'anno. Tariffe in un PDF sul loro sito.",
+    "nl": "Camping in het binnenland bij Marxuquera met een zone voor campers. Receptie 9:00-23:00 van juni tot september, de rest van het jaar 9:00-20:00. Tarieven in een pdf op hun website.",
+    "ru": "Кемпинг вдали от моря, в Маршукере, с зоной стоянки для автодомов. Ресепшен 9:00-23:00 с июня по сентябрь и 9:00-20:00 в остальное время. Тарифы в PDF на их сайте.",
+    "uk": "Кемпінг далі від моря, у Маршукері, із зоною стоянки для автодомів. Рецепція 9:00-23:00 з червня до вересня і 9:00-20:00 в інший час. Тарифи в PDF на їхньому сайті."
+   }
+  },
+  {
+   "id": "kikopark-camper-area",
+   "name": "KIKOPARK Camper Area",
+   "town": "Oliva",
+   "lat": 38.9328,
+   "lon": -0.09838,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": null,
+   "service": null,
+   "url": "http://kikopark.com/de/room/camper-area/",
+   "sources": [
+    "http://kikopark.com/de/room/camper-area/",
+    "https://www.openstreetmap.org/way/424136925",
+    "https://www.openstreetmap.org/node/14354367730"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Zona camper separada del camping de playa Kiko Park: parcelas de grava con desagüe, toma de 16 A y wifi. Según OpenStreetMap, el vaciado del WC es solo para clientes. No publica precios.",
+    "en": "Separate camper area of the Kiko Park beach campsite: gravel pitches with drainage, 16 A hook-up and wifi. Per OpenStreetMap the toilet emptying points are for customers only. Prices not shown.",
+    "de": "Eigener Camperbereich des Strandcampings Kiko Park: Kiesplätze mit Abfluss, 16-A-Anschluss und WLAN. Laut OpenStreetMap ist die WC-Entsorgung nur für Gäste. Preise nicht angegeben.",
+    "it": "Area camper separata del campeggio sul mare Kiko Park: piazzole in ghiaia con scarico, presa da 16 A e wifi. Secondo OpenStreetMap lo scarico WC è solo per i clienti. Prezzi non pubblicati.",
+    "nl": "Aparte camperzone van strandcamping Kiko Park: grindplaatsen met afvoer, 16 A-aansluiting en wifi. Volgens OpenStreetMap is het toiletloospunt alleen voor gasten. Prijzen niet vermeld.",
+    "ru": "Отдельная зона для кемперов при пляжном кемпинге Kiko Park: гравийные участки со сливом, розетка 16 А и wifi. По OpenStreetMap, слив туалета только для клиентов. Цены не указаны.",
+    "uk": "Окрема зона для кемперів при пляжному кемпінгу Kiko Park: гравійні ділянки зі зливом, розетка 16 А і wifi. За OpenStreetMap, злив туалету лише для клієнтів. Ціни не вказані."
+   }
+  },
+  {
+   "id": "area-bellus",
+   "name": "Àrea d'autocaravanes de Bellús",
+   "town": "Bellús",
+   "lat": 38.94097,
+   "lon": -0.48035,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 7,
+   "service": null,
+   "url": "https://bellus.es/turismo/donde-dormir/",
+   "sources": [
+    "https://bellus.es/turismo/donde-dormir/",
+    "https://www.openstreetmap.org/way/1109898276"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Área municipal junto a la piscina, al sur del pueblo y a pocos minutos de Xàtiva. 7 €/día con luz, 3 € sin luz; se paga en el Ayuntamiento, Plaza de la Iglesia 7.",
+    "en": "Municipal area next to the swimming pool south of the village, a few minutes from Xàtiva. 7 €/day with electricity, 3 € without; pay at the town hall, Plaza de la Iglesia 7.",
+    "de": "Kommunaler Stellplatz neben dem Schwimmbad südlich des Ortes, wenige Minuten von Xàtiva. 7 €/Tag mit Strom, 3 € ohne; Zahlung im Rathaus, Plaza de la Iglesia 7.",
+    "it": "Area comunale accanto alla piscina, a sud del paese e a pochi minuti da Xàtiva. 7 €/giorno con corrente, 3 € senza; si paga in municipio, Plaza de la Iglesia 7.",
+    "nl": "Gemeentelijke camperplaats naast het zwembad ten zuiden van het dorp, enkele minuten van Xàtiva. 7 €/dag met stroom, 3 € zonder; betalen op het gemeentehuis, Plaza de la Iglesia 7.",
+    "ru": "Муниципальная стоянка у бассейна на южном краю посёлка, в нескольких минутах от Хативы. 7 €/сутки с электричеством, 3 € без него; платить в мэрии, Plaza de la Iglesia 7.",
+    "uk": "Муніципальна стоянка біля басейну на південному краю селища, за кілька хвилин від Хативи. 7 €/добу з електрикою, 3 € без неї; платити в мерії, Plaza de la Iglesia 7."
+   }
+  },
+  {
+   "id": "vall-de-gallinera-el-safareig",
+   "name": "Espai Recreatiu El Safareig (Alpatró)",
+   "town": "La Vall de Gallinera",
+   "lat": 38.82047,
+   "lon": -0.26274,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": "https://www.lavalldegallinera.org/espai-recreatiu-de-caravanes-i-autocaravanes-el-safareig/",
+   "sources": [
+    "https://www.lavalldegallinera.org/espai-recreatiu-de-caravanes-i-autocaravanes-el-safareig/",
+    "https://www.openstreetmap.org/way/1173773134"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Área municipal en Alpatró, C/ Joan Fuster. Pernocta y vaciado gratis; agua (100 l) y luz (3 kWh) con fichas de 4 € que venden en Tenda Carmen, en el pueblo. Máximo 48 horas según OpenStreetMap.",
+    "en": "Municipal area in Alpatró, C/ Joan Fuster. Overnight and emptying are free; water (100 l) and power (3 kWh) need 4 € tokens sold at Tenda Carmen in the village. 48 hours maximum per OpenStreetMap.",
+    "de": "Kommunaler Stellplatz in Alpatró, C/ Joan Fuster. Übernachtung und Entsorgung gratis; Wasser (100 l) und Strom (3 kWh) per Wertmarke zu 4 €, erhältlich bei Tenda Carmen im Ort. Laut OpenStreetMap max. 48 Stunden.",
+    "it": "Area comunale ad Alpatró, C/ Joan Fuster. Sosta notturna e scarico gratis; acqua (100 l) e corrente (3 kWh) con gettoni da 4 € venduti da Tenda Carmen in paese. Massimo 48 ore secondo OpenStreetMap.",
+    "nl": "Gemeentelijke camperplaats in Alpatró, C/ Joan Fuster. Overnachten en lozen gratis; water (100 l) en stroom (3 kWh) met munten van 4 €, te koop bij Tenda Carmen in het dorp. Volgens OpenStreetMap max. 48 uur.",
+    "ru": "Муниципальная стоянка в Альпатро, C/ Joan Fuster. Ночёвка и слив бесплатно; вода (100 л) и электричество (3 кВт·ч) по жетонам за 4 €, их продают в магазине Tenda Carmen. Максимум 48 часов по OpenStreetMap.",
+    "uk": "Муніципальна стоянка в Альпатро, C/ Joan Fuster. Ночівля і злив безкоштовно; вода (100 л) та електрика (3 кВт·год) за жетонами по 4 €, їх продають у крамниці Tenda Carmen. Максимум 48 годин за OpenStreetMap."
+   }
+  },
+  {
+   "id": "area-pego",
+   "name": "Pego municipal motorhome area",
+   "town": "Pego",
+   "lat": 38.84373,
+   "lon": -0.11103,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/way/1044800560",
+    "https://www.openstreetmap.org/node/9613465109"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Seis plazas del Ayuntamiento de Pego con borne de servicio, al sur de Oliva. Todos los datos vienen solo de OpenStreetMap: confírmalos al llegar y ten otra opción cerca.",
+    "en": "Six places run by Pego town council with a service bollard, south of Oliva. All details come from OpenStreetMap only: confirm on arrival and keep another option nearby.",
+    "de": "Sechs Plätze der Gemeinde Pego mit Servicesäule, südlich von Oliva. Alle Angaben stammen nur aus OpenStreetMap: vor Ort prüfen und eine Alternative in der Nähe einplanen.",
+    "it": "Sei posti del Comune di Pego con colonnina servizi, a sud di Oliva. Tutti i dati vengono solo da OpenStreetMap: verifica all'arrivo e tieni un'alternativa vicina.",
+    "nl": "Zes plekken van de gemeente Pego met een servicezuil, ten zuiden van Oliva. Alle gegevens komen alleen uit OpenStreetMap: check ter plaatse en houd een alternatief in de buurt.",
+    "ru": "Шесть мест от мэрии Пего с сервисной колонкой, к югу от Оливы. Все данные только из OpenStreetMap: проверьте на месте и держите рядом запасной вариант.",
+    "uk": "Шість місць від мерії Пего із сервісною колонкою, на південь від Оліви. Усі дані лише з OpenStreetMap: перевірте на місці та майте поруч запасний варіант."
+   }
+  },
+  {
+   "id": "camperstop-bicorp",
+   "name": "Camperstop Bicorp",
+   "town": "Bicorp",
+   "lat": 39.13286,
+   "lon": -0.79067,
+   "kind": "area",
+   "water": null,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 5,
+   "service": null,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/way/304345878"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Parada de interior en la Canal de Navarrés, unas 20 plazas. El precio (5 €) y el punto de vaciado constan solo en OpenStreetMap: confírmalos al llegar.",
+    "en": "Inland stop in the Canal de Navarrés with about 20 places. The price (5 €) and the dump station come from OpenStreetMap only: confirm on arrival.",
+    "de": "Stellplatz im Hinterland der Canal de Navarrés mit etwa 20 Plätzen. Preis (5 €) und Entsorgungsstation stehen nur in OpenStreetMap: vor Ort prüfen.",
+    "it": "Sosta nell'entroterra, nella Canal de Navarrés, circa 20 posti. Prezzo (5 €) e punto di scarico risultano solo da OpenStreetMap: verifica all'arrivo.",
+    "nl": "Camperplaats in het binnenland, in de Canal de Navarrés, circa 20 plekken. Prijs (5 €) en loospunt staan alleen in OpenStreetMap: check ter plaatse.",
+    "ru": "Стоянка вдали от моря, в районе Каналь-де-Наваррес, около 20 мест. Цена (5 €) и точка слива указаны только в OpenStreetMap: проверьте на месте.",
+    "uk": "Стоянка далі від моря, у районі Каналь-де-Наваррес, близько 20 місць. Ціна (5 €) і точка зливу вказані лише в OpenStreetMap: перевірте на місці."
+   }
+  },
+  {
+   "id": "area-jalance",
+   "name": "Área de Jalance",
+   "town": "Jalance",
+   "lat": 39.18724,
+   "lon": -1.07629,
+   "kind": "area",
+   "water": null,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/way/560649165"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Parada de unas 12 plazas en el Valle de Ayora-Cofrentes. Que sea gratuita y tenga vaciado consta solo en OpenStreetMap: confírmalo al llegar.",
+    "en": "Stop with about 12 places in the Ayora-Cofrentes valley. That it is free and has a dump station comes from OpenStreetMap only: confirm on arrival.",
+    "de": "Stellplatz mit etwa 12 Plätzen im Tal von Ayora-Cofrentes. Dass er gratis ist und eine Entsorgung hat, steht nur in OpenStreetMap: vor Ort prüfen.",
+    "it": "Sosta da circa 12 posti nella Valle di Ayora-Cofrentes. Che sia gratuita e con scarico risulta solo da OpenStreetMap: verifica all'arrivo.",
+    "nl": "Camperplaats met circa 12 plekken in de vallei van Ayora-Cofrentes. Dat hij gratis is en een loospunt heeft, staat alleen in OpenStreetMap: check ter plaatse.",
+    "ru": "Стоянка примерно на 12 мест в долине Айора-Кофрентес. То, что она бесплатная и со сливом, указано только в OpenStreetMap: проверьте на месте.",
+    "uk": "Стоянка приблизно на 12 місць у долині Айора-Кофрентес. Те, що вона безкоштовна і зі зливом, вказано лише в OpenStreetMap: перевірте на місці."
+   }
+  },
+  {
+   "id": "camping-malvarrosa-de-corinto",
+   "name": "Camping Malvarrosa de Corinto",
+   "town": "Sagunt (Almardà)",
+   "lat": 39.71977,
+   "lon": -0.1928,
+   "kind": "camping",
+   "water": true,
+   "grey": null,
+   "black": null,
+   "electricity": true,
+   "overnight": "yes",
+   "night": null,
+   "service": null,
+   "url": "https://www.malvacorinto.com/",
+   "sources": [
+    "https://www.malvacorinto.com/",
+    "https://www.openstreetmap.org/node/26861016"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Camping de playa en Almardà, C/ del Cigne, abierto los 365 días. Las tarifas están en PDF en su web; no publica si quien no se aloja puede usar el punto de servicio.",
+    "en": "Beach campsite in Almardà, C/ del Cigne, open 365 days. Rates are in PDFs on their website; it does not say whether non-guests can use the service point.",
+    "de": "Strandcamping in Almardà, C/ del Cigne, 365 Tage geöffnet. Preise als PDF auf der Website; ob Nicht-Gäste die Servicestation nutzen dürfen, ist nicht angegeben.",
+    "it": "Campeggio sul mare ad Almardà, C/ del Cigne, aperto 365 giorni. Tariffe in PDF sul sito; non indica se chi non alloggia può usare il punto servizi.",
+    "nl": "Strandcamping in Almardà, C/ del Cigne, 365 dagen open. Tarieven staan in pdf's op de website; er staat niet of niet-gasten het servicepunt mogen gebruiken.",
+    "ru": "Пляжный кемпинг в Альмарде, C/ del Cigne, открыт 365 дней. Тарифы в PDF на сайте; пускают ли к сервисной точке без проживания, не указано.",
+    "uk": "Пляжний кемпінг в Альмарді, C/ del Cigne, працює 365 днів. Тарифи в PDF на сайті; чи пускають до сервісної точки без проживання, не вказано."
+   }
+  },
+  {
+   "id": "area-almenara-casablanca",
+   "name": "Almenara beach motorhome parking (Casablanca)",
+   "town": "Almenara",
+   "lat": 39.72694,
+   "lon": -0.18773,
+   "kind": "area",
+   "water": false,
+   "grey": false,
+   "black": false,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": null,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/way/169219616"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Aparcamiento municipal junto a la playa para unas 30 autocaravanas, sin ningún servicio. Gratis; el máximo de 72 horas consta solo en OpenStreetMap, mira la señal al llegar.",
+    "en": "Council-run beach parking for about 30 motorhomes, no services at all. Free; the 72-hour limit comes from OpenStreetMap only, so check the sign on arrival.",
+    "de": "Kommunaler Strandparkplatz für etwa 30 Wohnmobile, ganz ohne Service. Gratis; die Höchstdauer von 72 Stunden steht nur in OpenStreetMap, Schild vor Ort beachten.",
+    "it": "Parcheggio comunale sulla spiaggia per circa 30 camper, senza alcun servizio. Gratis; il limite di 72 ore risulta solo da OpenStreetMap, controlla il cartello all'arrivo.",
+    "nl": "Gemeentelijke strandparkeerplaats voor circa 30 campers, zonder voorzieningen. Gratis; de limiet van 72 uur staat alleen in OpenStreetMap, kijk ter plaatse op het bord.",
+    "ru": "Муниципальная парковка у пляжа примерно на 30 автодомов, без какого-либо сервиса. Бесплатно; срок 72 часа указан только в OpenStreetMap, смотрите знак на месте.",
+    "uk": "Муніципальна парковка біля пляжу приблизно на 30 автодомів, без жодного сервісу. Безкоштовно; строк 72 години вказано лише в OpenStreetMap, дивіться знак на місці."
+   }
+  },
+  {
+   "id": "xilxes-stopover",
+   "name": "Xilxes beach motorhome stopover",
+   "town": "Xilxes",
+   "lat": 39.76186,
+   "lon": -0.16263,
+   "kind": "area",
+   "water": false,
+   "grey": false,
+   "black": false,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": null,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/way/1242998769"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Pequeña parada junto a la playa para unas 4 autocaravanas, gratis y sin servicios. Datos solo de OpenStreetMap: llega con agua y con los depósitos vacíos.",
+    "en": "Small beach stopover for about 4 motorhomes, free and without services. Details from OpenStreetMap only: arrive with water on board and empty waste tanks.",
+    "de": "Kleiner Stellplatz am Strand für etwa 4 Wohnmobile, gratis und ohne Service. Angaben nur aus OpenStreetMap: mit Frischwasser und leeren Abwassertanks anreisen.",
+    "it": "Piccola sosta sulla spiaggia per circa 4 camper, gratis e senza servizi. Dati solo da OpenStreetMap: arriva con acqua a bordo e serbatoi di scarico vuoti.",
+    "nl": "Kleine camperplek bij het strand voor circa 4 campers, gratis en zonder voorzieningen. Gegevens alleen uit OpenStreetMap: kom met water aan boord en lege afvaltanks.",
+    "ru": "Небольшая стоянка у пляжа примерно на 4 автодома, бесплатная и без сервиса. Данные только из OpenStreetMap: приезжайте с водой и пустыми баками.",
+    "uk": "Невелика стоянка біля пляжу приблизно на 4 автодоми, безкоштовна і без сервісу. Дані лише з OpenStreetMap: приїжджайте з водою та порожніми баками."
+   }
+  },
+  {
+   "id": "area-moncofa",
+   "name": "Área de autocaravanas de Moncofa",
+   "town": "Moncofa",
+   "lat": 39.79603,
+   "lon": -0.14082,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://www.areasac.es/moncofa/castellon/moncofa_4528_1_ap.html",
+    "https://tempoparkings.com/parkings/area-de-moncofa",
+    "https://www.openstreetmap.org/way/1241985016",
+    "https://www.openstreetmap.org/node/9562860673"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Avinguda d'Espanya, a unos 700 m de la playa: 30 plazas sobre grava, abierta todo el año. Máximo 48 horas, con control policial. No se pueden sacar mesas, sillas ni otro material de acampada.",
+    "en": "Avinguda d'Espanya, about 700 m from the beach: 30 places on gravel, open all year. 48 hours maximum, checked by police. No tables, chairs or other camping gear outside the vehicle.",
+    "de": "Avinguda d'Espanya, etwa 700 m vom Strand: 30 Plätze auf Kies, ganzjährig geöffnet. Maximal 48 Stunden, von der Polizei kontrolliert. Keine Tische, Stühle oder andere Campingausrüstung draußen.",
+    "it": "Avinguda d'Espanya, a circa 700 m dalla spiaggia: 30 posti su ghiaia, aperta tutto l'anno. Massimo 48 ore, con controlli della polizia. Vietato mettere fuori tavoli, sedie o altra attrezzatura.",
+    "nl": "Avinguda d'Espanya, ongeveer 700 m van het strand: 30 plekken op grind, het hele jaar open. Maximaal 48 uur, de politie controleert. Geen tafels, stoelen of andere kampeerspullen buiten.",
+    "ru": "Avinguda d'Espanya, примерно в 700 м от пляжа: 30 мест на гравии, открыта круглый год. Максимум 48 часов, полиция проверяет. Столы, стулья и другое кемпинговое снаряжение выставлять нельзя.",
+    "uk": "Avinguda d'Espanya, приблизно за 700 м від пляжу: 30 місць на гравії, працює цілий рік. Максимум 48 годин, поліція перевіряє. Столи, стільці та інше кемпінгове спорядження виставляти не можна."
+   }
+  },
+  {
+   "id": "camping-los-naranjos-moncofa",
+   "name": "Camping Los Naranjos",
+   "town": "Moncofa",
+   "lat": 39.78035,
+   "lon": -0.1498,
+   "kind": "camping",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": null,
+   "service": null,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/way/766779495"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Camping grande (185 parcelas, sin tiendas) cerca de la playa de Moncofa. Abierto todo el año según OpenStreetMap; su antigua web redirige a una cadena, así que confirma precios antes de ir.",
+    "en": "Large campsite (185 pitches, no tents) near Moncofa beach. Open all year per OpenStreetMap; its old website now redirects to a chain site, so confirm prices before going.",
+    "de": "Großer Campingplatz (185 Stellplätze, keine Zelte) nahe dem Strand von Moncofa. Laut OpenStreetMap ganzjährig geöffnet; die alte Website leitet auf eine Kette um, Preise daher vorher klären.",
+    "it": "Campeggio grande (185 piazzole, niente tende) vicino alla spiaggia di Moncofa. Aperto tutto l'anno secondo OpenStreetMap; il vecchio sito rimanda a una catena, quindi verifica i prezzi prima.",
+    "nl": "Grote camping (185 plaatsen, geen tenten) bij het strand van Moncofa. Volgens OpenStreetMap het hele jaar open; de oude website verwijst door naar een keten, check de prijzen dus vooraf.",
+    "ru": "Большой кемпинг (185 участков, без палаток) рядом с пляжем Монкофы. По OpenStreetMap открыт круглый год; старый сайт перенаправляет на сайт сети, поэтому цены уточните заранее.",
+    "uk": "Великий кемпінг (185 ділянок, без наметів) поруч із пляжем Монкофи. За OpenStreetMap працює цілий рік; старий сайт перенаправляє на сайт мережі, тому ціни уточніть заздалегідь."
+   }
+  },
+  {
+   "id": "nules-stopover",
+   "name": "Nules motorhome stopover",
+   "town": "Nules",
+   "lat": 39.83327,
+   "lon": -0.10489,
+   "kind": "area",
+   "water": false,
+   "grey": false,
+   "black": false,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": null,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/node/11540413189"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Aparcamiento gratuito para unas 4 autocaravanas, sin servicios. Datos solo de OpenStreetMap: vale para una noche de paso si llegas con todo hecho.",
+    "en": "Free parking for about 4 motorhomes, no services. Details from OpenStreetMap only: fine for a night in transit if you arrive with tanks sorted.",
+    "de": "Kostenloser Parkplatz für etwa 4 Wohnmobile, ohne Service. Angaben nur aus OpenStreetMap: für eine Nacht auf der Durchreise geeignet, wenn die Tanks schon versorgt sind.",
+    "it": "Parcheggio gratuito per circa 4 camper, senza servizi. Dati solo da OpenStreetMap: va bene per una notte di passaggio se arrivi con i serbatoi a posto.",
+    "nl": "Gratis parkeerplaats voor circa 4 campers, zonder voorzieningen. Gegevens alleen uit OpenStreetMap: prima voor een nacht op doorreis als je tanks al in orde zijn.",
+    "ru": "Бесплатная парковка примерно на 4 автодома, без сервиса. Данные только из OpenStreetMap: подойдёт на одну ночь проездом, если вода набрана и баки слиты.",
+    "uk": "Безкоштовна парковка приблизно на 4 автодоми, без сервісу. Дані лише з OpenStreetMap: підійде на одну ніч проїздом, якщо вода набрана і баки злиті."
+   }
+  },
+  {
+   "id": "coves-de-sant-josep",
+   "name": "Coves de Sant Josep motorhome parking",
+   "town": "La Vall d'Uixó",
+   "lat": 39.82351,
+   "lon": -0.25021,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": "https://covesdesantjosep.es/",
+   "sources": [
+    "https://covesdesantjosep.es/",
+    "https://www.openstreetmap.org/node/11071059110",
+    "https://www.openstreetmap.org/node/10865498093"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Aparcamiento de las cuevas de Sant Josep, con zona para caravanas según su web oficial. El punto de agua y el vaciado gratuitos figuran en OpenStreetMap.",
+    "en": "Car park of the Sant Josep show caves, with a caravan zone listed on the official site. The free water point and dump station are mapped in OpenStreetMap.",
+    "de": "Parkplatz der Höhlen von Sant Josep, laut offizieller Website mit Bereich für Wohnwagen. Kostenlose Wasserstelle und Entsorgung sind in OpenStreetMap eingetragen.",
+    "it": "Parcheggio delle grotte di Sant Josep, con zona caravan indicata sul sito ufficiale. Il punto acqua e lo scarico gratuiti risultano da OpenStreetMap.",
+    "nl": "Parkeerplaats van de grotten van Sant Josep, met een caravanzone volgens de officiële website. Het gratis waterpunt en loospunt staan in OpenStreetMap.",
+    "ru": "Парковка у пещер Сан-Жозеп, на официальном сайте указана зона для караванов. Бесплатная точка с водой и слив отмечены в OpenStreetMap.",
+    "uk": "Парковка біля печер Сан-Жозеп, на офіційному сайті вказано зону для караванів. Безкоштовна точка з водою і злив позначені в OpenStreetMap."
+   }
+  },
+  {
+   "id": "area-burriana-ccp",
+   "name": "Área de autocaravanas de Burriana (Camping-Car Park)",
+   "town": "Burriana",
+   "lat": 39.85627,
+   "lon": -0.08719,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 10,
+   "service": 6,
+   "url": "https://www.campingcarpark.com/en_GB/motor-home/comunidad-valenciana/castellon/burriana",
+   "sources": [
+    "https://www.campingcarpark.com/en_GB/motor-home/comunidad-valenciana/castellon/burriana",
+    "https://www.openstreetmap.org/node/14275368008"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Camino Serratella, junto al mar: 15 plazas, vehículos hasta 9 m. Red Camping-Car Park, hace falta su tarjeta; acceso 24 h. La parada de servicio de 6 € dura 5 horas. 10 €/24 h hasta mayo de 2027.",
+    "en": "Camino Serratella, by the sea: 15 places, vehicles up to 9 m. Camping-Car Park network, membership card required; 24 h access. The 6 € service stop covers 5 hours. 10 €/24 h until May 2027.",
+    "de": "Camino Serratella, direkt am Meer: 15 Plätze, Fahrzeuge bis 9 m. Netz Camping-Car Park, Karte erforderlich; Zufahrt 24 h. Der Servicestopp für 6 € gilt 5 Stunden. 10 €/24 h bis Mai 2027.",
+    "it": "Camino Serratella, sul mare: 15 posti, mezzi fino a 9 m. Rete Camping-Car Park, serve la tessera; accesso 24 h. La sosta servizi da 6 € vale 5 ore. 10 €/24 h fino a maggio 2027.",
+    "nl": "Camino Serratella, aan zee: 15 plekken, voertuigen tot 9 m. Netwerk Camping-Car Park, pas vereist; 24 uur toegang. De servicestop van 6 € geldt 5 uur. 10 €/24 uur tot mei 2027.",
+    "ru": "Camino Serratella, у моря: 15 мест, машины до 9 м. Сеть Camping-Car Park, нужна её карта; въезд 24 ч. Сервисная остановка за 6 € рассчитана на 5 часов. 10 €/24 ч до мая 2027.",
+    "uk": "Camino Serratella, біля моря: 15 місць, авто до 9 м. Мережа Camping-Car Park, потрібна її картка; в'їзд 24 год. Сервісна зупинка за 6 € розрахована на 5 годин. 10 €/24 год до травня 2027."
+   }
+  },
+  {
+   "id": "area-onda-ccp",
+   "name": "Área de camping-car de Onda (Camping-Car Park)",
+   "town": "Onda",
+   "lat": 39.96807,
+   "lon": -0.27171,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 10,
+   "service": null,
+   "url": "https://www.campingcarpark.com/es_ES/estancia-autocaravanas/comunidad-valenciana/castellon/onda",
+   "sources": [
+    "https://www.campingcarpark.com/es_ES/estancia-autocaravanas/comunidad-valenciana/12-castellon/onda?areaType=area-de-etapa-autocaravanas",
+    "https://www.openstreetmap.org/way/1234966947"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "14 plazas en el pueblo, cerca del castillo de Onda, abierta 24 h. Red Camping-Car Park. Solo autocaravanas y furgonetas autónomas: no admiten campers sin WC.",
+    "en": "14 places in town near Onda castle, open 24 h. Camping-Car Park network. Motorhomes and self-contained vans only: vans without a toilet are not admitted.",
+    "de": "14 Plätze im Ort nahe der Burg von Onda, 24 h geöffnet. Netz Camping-Car Park. Nur Wohnmobile und autarke Vans: Fahrzeuge ohne WC werden nicht zugelassen.",
+    "it": "14 posti in paese vicino al castello di Onda, aperta 24 h. Rete Camping-Car Park. Solo camper e van autonomi: i van senza WC non sono ammessi.",
+    "nl": "14 plekken in het dorp bij het kasteel van Onda, 24 uur open. Netwerk Camping-Car Park. Alleen campers en zelfvoorzienende busjes: busjes zonder toilet worden niet toegelaten.",
+    "ru": "14 мест в городе рядом с замком Онды, открыта 24 ч. Сеть Camping-Car Park. Только автодома и автономные фургоны: кемперы без туалета не пускают.",
+    "uk": "14 місць у місті поруч із замком Онди, працює 24 год. Мережа Camping-Car Park. Лише автодоми та автономні фургони: кемпери без туалету не пускають."
+   }
+  },
+  {
+   "id": "castello-platja-del-pinar",
+   "name": "Àrea d'autocaravanes Platja del Pinar",
+   "town": "Castelló de la Plana (Grau)",
+   "lat": 39.98002,
+   "lon": 0.02233,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/way/471430174",
+    "https://www.openstreetmap.org/node/6001733775"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Aparcamiento junto a la playa para unas 47 autocaravanas. Que sea gratis y con máximo de 1 noche consta solo en OpenStreetMap; la web de turismo no lo confirma, mira las señales.",
+    "en": "Beach-side parking for about 47 motorhomes. Free use and the 1-night limit come from OpenStreetMap only; the tourism website does not confirm them, so check the signs.",
+    "de": "Parkplatz am Strand für etwa 47 Wohnmobile. Gratis und maximal 1 Nacht steht nur in OpenStreetMap; die Tourismus-Website bestätigt das nicht, Schilder beachten.",
+    "it": "Parcheggio sulla spiaggia per circa 47 camper. Gratuità e limite di 1 notte risultano solo da OpenStreetMap; il sito turistico non li conferma, controlla i cartelli.",
+    "nl": "Parkeerplaats bij het strand voor circa 47 campers. Gratis en maximaal 1 nacht staat alleen in OpenStreetMap; de toeristische website bevestigt het niet, let op de borden.",
+    "ru": "Парковка у пляжа примерно на 47 автодомов. То, что она бесплатная и что стоять можно 1 ночь, указано только в OpenStreetMap; туристический сайт этого не подтверждает, смотрите знаки.",
+    "uk": "Парковка біля пляжу приблизно на 47 автодомів. Те, що вона безкоштовна і що стояти можна 1 ніч, вказано лише в OpenStreetMap; туристичний сайт цього не підтверджує, дивіться знаки."
+   }
+  },
+  {
+   "id": "area-benicassim",
+   "name": "Area Benicàssim",
+   "town": "Benicàssim",
+   "lat": 40.05519,
+   "lon": 0.05958,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/way/469993863",
+    "https://www.openstreetmap.org/node/9767788720"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Parada señalizada para autocaravanas con punto de agua y vaciado. Que sea gratis y con máximo de 1 noche consta solo en OpenStreetMap: confírmalo en las señales al llegar.",
+    "en": "Designated motorhome stopover with water point and dump station. Free use and the 1-night limit come from OpenStreetMap only: confirm on the signs when you arrive.",
+    "de": "Ausgewiesener Wohnmobilstellplatz mit Wasserstelle und Entsorgung. Gratis und maximal 1 Nacht steht nur in OpenStreetMap: bei Ankunft an den Schildern prüfen.",
+    "it": "Sosta camper segnalata con punto acqua e scarico. Gratuità e limite di 1 notte risultano solo da OpenStreetMap: verifica sui cartelli all'arrivo.",
+    "nl": "Aangewezen camperplaats met waterpunt en loospunt. Gratis en maximaal 1 nacht staat alleen in OpenStreetMap: check de borden bij aankomst.",
+    "ru": "Обозначенная стоянка для автодомов с водой и сливом. То, что она бесплатная и что стоять можно 1 ночь, указано только в OpenStreetMap: проверьте по знакам на месте.",
+    "uk": "Позначена стоянка для автодомів з водою і зливом. Те, що вона безкоштовна і що стояти можна 1 ніч, вказано лише в OpenStreetMap: перевірте за знаками на місці."
+   }
+  },
+  {
+   "id": "area-geldo-ccp",
+   "name": "Área de autocaravanas de Geldo (Camping-Car Park)",
+   "town": "Geldo",
+   "lat": 39.83609,
+   "lon": -0.46391,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 8,
+   "service": null,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/way/1391359960"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "8 plazas para vehículos hasta 9 m, junto a Segorbe; toma de 6 A. Red Camping-Car Park. El precio (8 €) y los servicios constan solo en OpenStreetMap: confirma antes de ir.",
+    "en": "8 places for vehicles up to 9 m, next to Segorbe; 6 A power. Camping-Car Park network. The price (8 €) and services come from OpenStreetMap only: confirm before going.",
+    "de": "8 Plätze für Fahrzeuge bis 9 m, neben Segorbe; 6-A-Anschluss. Netz Camping-Car Park. Preis (8 €) und Service stehen nur in OpenStreetMap: vorher prüfen.",
+    "it": "8 posti per mezzi fino a 9 m, accanto a Segorbe; presa da 6 A. Rete Camping-Car Park. Prezzo (8 €) e servizi risultano solo da OpenStreetMap: conferma prima di andare.",
+    "nl": "8 plekken voor voertuigen tot 9 m, naast Segorbe; 6 A stroom. Netwerk Camping-Car Park. Prijs (8 €) en voorzieningen staan alleen in OpenStreetMap: check vooraf.",
+    "ru": "8 мест для машин до 9 м, рядом с Сегорбе; розетка 6 А. Сеть Camping-Car Park. Цена (8 €) и услуги указаны только в OpenStreetMap: уточните перед поездкой.",
+    "uk": "8 місць для авто до 9 м, поруч із Сегорбе; розетка 6 А. Мережа Camping-Car Park. Ціна (8 €) і послуги вказані лише в OpenStreetMap: уточніть перед поїздкою."
+   }
+  },
+  {
+   "id": "area-requena",
+   "name": "Área de autocaravanas de Requena",
+   "town": "Requena",
+   "lat": 39.48728,
+   "lon": -1.08879,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://www.areasac.es/requena/valencia/requena_7392_1_ap.html",
+    "https://onevan.es/rutas/area-requena-valencia/",
+    "https://www.openstreetmap.org/way/1377274757",
+    "https://www.openstreetmap.org/node/9392769864"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Calle Cuatro Caminos 5, unas 5 plazas junto a un merendero, abierta todo el año. Máximo 48 horas, sin toldos, mesas ni sillas. Mercadona y Lidl cerca.",
+    "en": "Calle Cuatro Caminos 5, about 5 places by a picnic area, open all year. 48 hours maximum, no awnings, tables or chairs. Mercadona and Lidl nearby.",
+    "de": "Calle Cuatro Caminos 5, etwa 5 Plätze an einem Picknickplatz, ganzjährig geöffnet. Maximal 48 Stunden, keine Markisen, Tische oder Stühle. Mercadona und Lidl in der Nähe.",
+    "it": "Calle Cuatro Caminos 5, circa 5 posti accanto a un'area picnic, aperta tutto l'anno. Massimo 48 ore, niente tendalini, tavoli o sedie. Mercadona e Lidl vicini.",
+    "nl": "Calle Cuatro Caminos 5, circa 5 plekken bij een picknickplaats, het hele jaar open. Maximaal 48 uur, geen luifels, tafels of stoelen. Mercadona en Lidl in de buurt.",
+    "ru": "Calle Cuatro Caminos 5, около 5 мест у зоны для пикника, открыта круглый год. Максимум 48 часов, без маркиз, столов и стульев. Рядом Mercadona и Lidl.",
+    "uk": "Calle Cuatro Caminos 5, близько 5 місць біля зони для пікніка, працює цілий рік. Максимум 48 годин, без маркіз, столів і стільців. Поруч Mercadona і Lidl."
+   }
+  },
+  {
+   "id": "area-utiel",
+   "name": "Área de servicio para autocaravanas de Utiel",
+   "town": "Utiel",
+   "lat": 39.56631,
+   "lon": -1.21409,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": "https://www.utiel.es/es/aviso-pagina/area-servicio-para-autocaravanas",
+   "sources": [
+    "https://www.utiel.es/es/aviso-pagina/area-servicio-para-autocaravanas",
+    "https://tempoparkings.com/parkings/parking-de-utiel",
+    "https://www.openstreetmap.org/node/5627944377"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Área municipal en C/ Milagro, junto al paseo, unas 11 plazas. Según opiniones en apps, el grifo de agua sale muy lento; el vaciado funciona bien.",
+    "en": "Municipal area on C/ Milagro beside the promenade, about 11 places. App reviews say the water tap runs very slowly; emptying works fine.",
+    "de": "Kommunaler Stellplatz an der C/ Milagro neben der Promenade, etwa 11 Plätze. Laut App-Bewertungen läuft der Wasserhahn sehr langsam; die Entsorgung funktioniert.",
+    "it": "Area comunale in C/ Milagro, accanto al viale, circa 11 posti. Secondo le recensioni sulle app il rubinetto dell'acqua è molto lento; lo scarico funziona.",
+    "nl": "Gemeentelijke camperplaats aan de C/ Milagro naast de promenade, circa 11 plekken. Volgens app-reviews loopt de waterkraan erg traag; lozen werkt goed.",
+    "ru": "Муниципальная стоянка на C/ Milagro, у бульвара, около 11 мест. По отзывам в приложениях, вода из крана идёт очень медленно; слив работает.",
+    "uk": "Муніципальна стоянка на C/ Milagro, біля бульвару, близько 11 місць. За відгуками в застосунках, вода з крана йде дуже повільно; злив працює."
+   }
+  },
+  {
+   "id": "chera-service-point",
+   "name": "Chera motorhome service point",
+   "town": "Chera",
+   "lat": 39.595,
+   "lon": -0.97243,
+   "kind": "service",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": null,
+   "night": null,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/node/10298254853",
+    "https://areascamper.com/ficha/area-camper-chera-valencia/"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Punto de servicio al final del pueblo, a unos 16 km de la salida 289 de la A-3. Es un punto para cargar agua y vaciar, no un área de pernocta.",
+    "en": "Service point at the end of the village, about 16 km from exit 289 of the A-3. It is a place to fill water and empty tanks, not an overnight area.",
+    "de": "Servicestelle am Ortsende, etwa 16 km von der Ausfahrt 289 der A-3. Ein Punkt zum Wasserfassen und Entsorgen, kein Übernachtungsplatz.",
+    "it": "Punto servizi alla fine del paese, a circa 16 km dall'uscita 289 della A-3. Serve per caricare acqua e scaricare, non è un'area di sosta notturna.",
+    "nl": "Servicepunt aan het eind van het dorp, ongeveer 16 km van afrit 289 van de A-3. Een punt om water te tanken en te lozen, geen overnachtingsplaats.",
+    "ru": "Сервисная точка на краю деревни, примерно в 16 км от съезда 289 с трассы A-3. Здесь набирают воду и сливают баки, это не стоянка для ночёвки.",
+    "uk": "Сервісна точка на краю села, приблизно за 16 км від з'їзду 289 з траси A-3. Тут набирають воду і зливають баки, це не стоянка для ночівлі."
+   }
+  },
+  {
+   "id": "area-benageber",
+   "name": "Área de autocaravanas de Benagéber",
+   "town": "Benagéber",
+   "lat": 39.70904,
+   "lon": -1.10168,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://marinacamper.com/blog/areas-de-autocaravana-en-la-comunidad-valenciana/",
+    "https://www.openstreetmap.org/way/472100869"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Aparcamiento de unas 50 plazas con zona de barbacoas, cerca del embalse de Benagéber. Máximo 72 horas.",
+    "en": "Parking with about 50 places and a barbecue area near the Benagéber reservoir. 72 hours maximum.",
+    "de": "Parkplatz mit etwa 50 Plätzen und Grillbereich nahe dem Stausee von Benagéber. Maximal 72 Stunden.",
+    "it": "Parcheggio da circa 50 posti con area barbecue, vicino al lago artificiale di Benagéber. Massimo 72 ore.",
+    "nl": "Parkeerplaats met circa 50 plekken en een barbecuezone bij het stuwmeer van Benagéber. Maximaal 72 uur.",
+    "ru": "Парковка примерно на 50 мест с зоной для барбекю, рядом с водохранилищем Бенахебер. Максимум 72 часа.",
+    "uk": "Парковка приблизно на 50 місць із зоною для барбекю, поруч із водосховищем Бенахебер. Максимум 72 години."
+   }
+  },
+  {
+   "id": "area-montan-montanejos",
+   "name": "Montán motorhome area (Montanejos)",
+   "town": "Montán",
+   "lat": 40.03276,
+   "lon": -0.55192,
+   "kind": "area",
+   "water": true,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://park4night.com/en/place/374420",
+    "https://www.openstreetmap.org/way/1273298483"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Unas 5 plazas en la explanada junto a la piscina de Montán, alternativa más tranquila a Montanejos. Según opiniones en apps (2026), agua y vaciado funcionan; los fines de semana puede haber ruido de noche.",
+    "en": "About 5 places on the esplanade by the Montán swimming pool, a quieter alternative to Montanejos. App reviews (2026) say water and emptying work; weekend nights can be noisy.",
+    "de": "Etwa 5 Plätze auf dem Platz am Schwimmbad von Montán, ruhigere Alternative zu Montanejos. Laut App-Bewertungen (2026) funktionieren Wasser und Entsorgung; am Wochenende nachts teils laut.",
+    "it": "Circa 5 posti sul piazzale accanto alla piscina di Montán, alternativa più tranquilla a Montanejos. Secondo le recensioni sulle app (2026) acqua e scarico funzionano; nei fine settimana può esserci rumore di notte.",
+    "nl": "Circa 5 plekken op het terrein bij het zwembad van Montán, een rustiger alternatief voor Montanejos. Volgens app-reviews (2026) werken water en lozen; in het weekend kan het 's nachts lawaaiig zijn.",
+    "ru": "Около 5 мест на площадке у бассейна в Монтане, более спокойная альтернатива Монтанехосу. По отзывам в приложениях (2026), вода и слив работают; в выходные ночью бывает шумно.",
+    "uk": "Близько 5 місць на майданчику біля басейну в Монтані, спокійніша альтернатива Монтанехосу. За відгуками в застосунках (2026), вода і злив працюють; у вихідні вночі буває шумно."
+   }
+  },
+  {
+   "id": "area-cirat",
+   "name": "Área de autocaravanas de Cirat",
+   "town": "Cirat",
+   "lat": 40.054,
+   "lon": -0.46765,
+   "kind": "area",
+   "water": null,
+   "grey": true,
+   "black": true,
+   "electricity": false,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/node/11770856669",
+    "https://www.openstreetmap.org/node/13791459530"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Parada en un pueblo del Alto Mijares. El vaciado gratuito, disponible 24 h, consta solo en OpenStreetMap, que no indica punto de agua: llega con el depósito lleno.",
+    "en": "Village stop in the Alto Mijares. The free dump station, open 24 h, comes from OpenStreetMap only, and no water point is listed there: arrive with a full tank.",
+    "de": "Stellplatz in einem Dorf im Alto Mijares. Die kostenlose Entsorgung (24 h) steht nur in OpenStreetMap, eine Wasserstelle ist dort nicht eingetragen: mit vollem Tank anreisen.",
+    "it": "Sosta in un paese dell'Alto Mijares. Lo scarico gratuito 24 h risulta solo da OpenStreetMap, che non indica un punto acqua: arriva con il serbatoio pieno.",
+    "nl": "Camperplek in een dorp in de Alto Mijares. Het gratis loospunt, 24 uur open, staat alleen in OpenStreetMap; een waterpunt staat er niet bij: kom met een volle tank.",
+    "ru": "Стоянка в деревне в районе Альто-Михарес. Бесплатный слив (24 ч) указан только в OpenStreetMap, точки с водой там нет: приезжайте с полным баком.",
+    "uk": "Стоянка в селі в районі Альто-Міхарес. Безкоштовний злив (24 год) вказано лише в OpenStreetMap, точки з водою там немає: приїжджайте з повним баком."
+   }
+  },
+  {
+   "id": "area-la-yesa",
+   "name": "Área La Rambla",
+   "town": "La Yesa",
+   "lat": 39.89176,
+   "lon": -0.95705,
+   "kind": "area",
+   "water": false,
+   "grey": true,
+   "black": true,
+   "electricity": true,
+   "overnight": "yes",
+   "night": 0,
+   "service": 0,
+   "url": null,
+   "sources": [
+    "https://www.openstreetmap.org/node/9383523171",
+    "https://www.openstreetmap.org/node/9383512137"
+   ],
+   "checked": "2026-12-04",
+   "note": {
+    "es": "Área municipal tranquila para 8 vehículos, sin punto de agua: llega con el depósito lleno. Los datos vienen solo de OpenStreetMap, confírmalos al llegar.",
+    "en": "Quiet municipal area for 8 vehicles with no water point: arrive with a full tank. Details come from OpenStreetMap only, so confirm on arrival.",
+    "de": "Ruhiger kommunaler Stellplatz für 8 Fahrzeuge ohne Wasserstelle: mit vollem Tank anreisen. Angaben nur aus OpenStreetMap, vor Ort prüfen.",
+    "it": "Area comunale tranquilla per 8 mezzi, senza punto acqua: arriva con il serbatoio pieno. Dati solo da OpenStreetMap, verifica all'arrivo.",
+    "nl": "Rustige gemeentelijke camperplaats voor 8 voertuigen zonder waterpunt: kom met een volle tank. Gegevens alleen uit OpenStreetMap, check ter plaatse.",
+    "ru": "Тихая муниципальная стоянка на 8 машин, точки с водой нет: приезжайте с полным баком. Данные только из OpenStreetMap, проверьте на месте.",
+    "uk": "Тиха муніципальна стоянка на 8 авто, точки з водою немає: приїжджайте з повним баком. Дані лише з OpenStreetMap, перевірте на місці."
+   }
+  }
+ ]
+}

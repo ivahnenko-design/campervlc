@@ -746,51 +746,320 @@
       }
     },
     "areas-autocaravanas-valencia": {
-      "metaTitle": "Wohnmobilstellplätze in Valencia: Karte, Wasser, Entsorgung",
-      "metaDescription": "Interaktive Karte mit 23 Wohnmobilstellplätzen im Umkreis von 45 km um Valencia, Entsorgungs- und Trinkwasserstellen sowie den Regeln für das Übernachten in der Stadt.",
-      "h1": "Wohnmobilstellplätze in Valencia: Karte mit Wasser und Entsorgung",
+      "metaTitle": "Wohnmobil-Stellplätze in Valencia: übernachten und parken",
+      "metaDescription": "40 geprüfte Plätze rund um Valencia: Wohnmobil-Stellplätze zum Übernachten, Strandparkplätze nur für tagsüber und die neue Regel von 2026.",
+      "h1": "Wohnmobil-Stellplätze in Valencia: wo du übernachten und wo du nur tagsüber parken darfst",
       "heroImage": "OWN-areas",
-      "intro": "Im Umkreis von 45 km um Valencia gibt es 23 Wohnmobilstellplätze, dazu Campingplätze und einzelne Servicepunkte. Die Karte zeigt, welche kostenlos sind, welche Entsorgung und Trinkwasser bieten, und öffnet die Navigation dorthin. Die Daten stammen von OpenStreetMap; prüfe Preise und Öffnungszeiten vor der Ankunft.",
+      "intro": "Wir haben 40 Plätze für Wohnmobile in Valencia und Umgebung zusammengetragen: Stellplätze, Campingplätze, Ver- und Entsorgungsstationen und Strandparkplätze. Jeden haben wir auf seiner eigenen Website, auf der Seite der Gemeinde oder in OpenStreetMap geprüft. Hier erfährst du, wo du schlafen darfst, wo nur tagsüber geparkt werden kann und was die Vorschriften sagen; die Einzelheiten zu jedem Platz stehen in der Liste unten.",
       "updated": "Dezember 2026",
       "sections": [
         {
-          "h2": "Wo man in Valencia im Wohnmobil übernachtet",
+          "h2": "Wo du mit dem Wohnmobil bei Valencia übernachten kannst",
           "paragraphs": [
-            "Direkt am Stadtzentrum gibt es keine öffentlichen Stellplätze: Die nächsten liegen im Großraum, 10-20 Minuten mit dem Auto oder öffentlichen Verkehrsmitteln von der Altstadt. Im Süden bieten die Albufera und die Strände von El Saler und Cullera ganzjährig geöffnete Campingplätze.",
-            "Wer vollen Service möchte (Strom, Duschen, Bewachung), filtert die Karte nach kostenpflichtigen Stellplätzen und Campingplätzen. Für eine Nacht auf der Durchreise reichen meist die kostenlosen Stellplätze der Orte im Hinterland."
+            "In der Stadt selbst gibt es keinen Wohnmobil-Stellplatz in Zentrumsnähe. Wer in Valencia mit dem Wohnmobil übernachten will, fährt am besten auf einen der privaten Stellplätze im Umland und nimmt von dort die Metro oder den Bus ins Zentrum.",
+            "Das sind die nächstgelegenen. In der Liste unten zeigt der Filter \"Übernachtung\" sie alle an, mit Preis und Ausstattung."
+          ],
+          "list": [
+            "Aldaia: Camper Park Aldaia, privater Stellplatz mit 50 Plätzen, etwa 3 km von der Stadtgrenze Valencias entfernt. 20 € pro Tag mit Strom, Wasser, Entsorgung und Duschen für 2 Personen.",
+            "Bétera: Valencia Camper Park, ganzjährig geöffnet, Zufahrt für Fahrzeuge von 8:30 bis 22:00 Uhr. Die Metro ist 5 Minuten zu Fuß entfernt und braucht etwa 25 Minuten ins Zentrum.",
+            "Albalat dels Sorells: Nomadic Experience, ganzjährig geöffnet, mit Metro ins Zentrum. Der Preis hängt von Parzelle und Saison ab.",
+            "La Pobla de Farnals: kommunaler Stellplatz mit 20 Parzellen, 15 Minuten zu Fuß vom Strand. 6 € pro Aufenthalt, höchstens 72 Stunden.",
+            "El Saler und Pinedo: Campingplätze im Naturpark Albufera, mit Bus nach Valencia."
           ]
         },
         {
-          "h2": "Die Regeln: Parken ist nicht Campen",
+          "h2": "Campingplätze in El Saler: schlafen direkt am Strand",
           "paragraphs": [
-            "In Spanien darf ein Wohnmobil überall parken, wo jedes andere Fahrzeug parken darf, und darin zu schlafen gilt nicht als Campen, solange man nicht mehr Platz belegt als das Fahrzeug selbst.",
-            "Campen heißt: Markise, Tisch oder Stühle aufstellen, Keile oder Stützen benutzen oder Flüssigkeiten ablassen. Das ist nur auf Campingplätzen und auf Stellplätzen erlaubt, die es zulassen. Jede Gemeinde kann außerdem die Parkdauer begrenzen; achte immer auf die Beschilderung."
+            "Wenn du Strand und Albufera willst: In El Saler liegen an der Carrera del Riu mehrere Campingplätze nebeneinander, ein weiterer in Pinedo. Camping Valencia El Saler hat ganzjährig geöffnet, die Haltestelle der EMT-Busse liegt direkt am Eingang, bis zur Stadt der Künste und Wissenschaften sind es etwa 15 Minuten.",
+            "Camping Park El Saler gibt Parzellen ab 45 € pro Nacht in der Hochsaison an. Die anderen nennen keine Preise für Wohnmobile, ruf also besser vorher an. Im Sommer solltest du reservieren oder früh da sein."
           ]
         },
         {
-          "h2": "Wasser und Entsorgung vor der Rückgabe",
+          "h2": "Wo du nur tagsüber parken darfst",
           "paragraphs": [
-            "Unser Abholort liegt in Camí del Ribàs, 23, im Süden von Valencia und ist auf der Karte eingezeichnet. Schalte die Ebenen Entsorgung und Wasser ein, um den nächsten Servicepunkt auf dem Rückweg zu finden.",
-            "Entleere Grauwasser und WC nur an ausgeschilderten Entsorgungsstellen; auf der Straße oder in der Natur wird das mit Bußgeld geahndet."
+            "Die Parkplätze am Strand von El Saler sind praktisch für einen Tagesausflug, aber nicht zum Schlafen. Seit Mai 2024 gilt von 1:30 bis 8:00 Uhr ein Parkverbot auf dem Strandparkplatz von El Saler und am Strand Los Ferros, im Bereich Sidi Saler von 22:00 bis 8:00 Uhr. Das ist ausgeschildert, und die Ortspolizei verteilt Strafzettel.",
+            "Außerdem gehört das alles zum Naturpark Albufera, und dessen Managementplan (Art. 45) verbietet wildes Campen, auch mit dem Wohnmobil.",
+            "In der Stadt Valencia darfst du das Wohnmobil parken wie jedes andere Fahrzeug. Was die Mobilitätsverordnung verbietet (Art. 77.2.b), ist, es auf der Straße als Wohnung zu nutzen: die Markise ausfahren, es auf Nivellierstützen stellen oder einen abgekuppelten Wohnwagen stehen lassen. Das gilt als schwerer Verstoß."
+          ]
+        },
+        {
+          "h2": "Parken ist nicht Campen: die Regel von 2026",
+          "paragraphs": [
+            "Seit dem 1. Oktober 2026 steht der Unterschied in der spanischen Straßenverkehrsordnung (Art. 92.4, RD 518/2026). Ein Wohnmobil parkt und campt nicht, wenn es drei Bedingungen erfüllt:"
+          ],
+          "list": [
+            "Nichts ragt über den Fahrzeugumriss hinaus: keine Markise, keine Tische, keine Stühle.",
+            "Es steht nur auf seinen Rädern. Unterlegkeile sind erlaubt, Stützfüße nicht.",
+            "Es läuft keine Flüssigkeit aus dem Wohnbereich aus: kein Grauwasser und nichts Ähnliches."
+          ]
+        },
+        {
+          "h2": "Was das in der Praxis heißt und die 48-Stunden-Regel",
+          "paragraphs": [
+            "Dass du im Fahrzeug schläfst, ändert nichts: Erfüllst du die drei Bedingungen, parkst du. Trotzdem gelten die Schilder der jeweiligen Gemeinde, die Zeiten, Fahrzeuggröße oder Zonen einschränken kann, so wie in El Saler.",
+            "Die Region Valencia hat dazu eine eigene Vorschrift (Decreto 10/2021). Auf Transit-Übernachtungsplätzen, die kostenpflichtig und nur für Wohnmobile und Campervans gedacht sind, darf der Aufenthalt 48 Stunden nicht überschreiten. Tisch und Stühle darfst du rausstellen, Markisen nicht. Wildes Campen ist in der ganzen Region verboten.",
+            "Kommunale Stellplätze fallen nicht in diese Kategorie, hier legt jede Gemeinde ihre Höchstdauer selbst fest. Deshalb findest du mal 48 Stunden und mal 72 Stunden."
+          ]
+        },
+        {
+          "h2": "Kostenlose Stellplätze weiter draußen und Tipps zur Anfahrt",
+          "paragraphs": [
+            "Die kostenlosen Stellplätze liegen außerhalb des Großraums Valencia. Richtung Norden an der Küste hat Moncofa 30 Plätze etwa 700 m vom Strand, mit Wasser und Entsorgung und höchstens 48 Stunden Aufenthalt. Im Landesinneren haben Requena und Utiel kostenlose Stellplätze mit Wasser und Entsorgung, und in Benagéber am Stausee darfst du bis zu 72 Stunden bleiben.",
+            "Das sind gute erste oder letzte Stopps einer Route, aber kein Standort für einen Besuch in Valencia."
+          ],
+          "list": [
+            "Komm im Sommer und an langen Wochenenden vor dem Mittag an: Stellplätze am Strand sind schnell voll.",
+            "Unser Wohnmobil ist 3,30 m hoch. Achte auf die Durchfahrtshöhe an der Einfahrt und meide Parkplätze mit Höhenbegrenzung.",
+            "Nimm Bargeld und Münzen mit: Auf manchen kommunalen Stellplätzen zahlst du bar vor Ort oder mit Wertmarken.",
+            "Stammt eine Angabe nur aus OpenStreetMap oder einer App, schreiben wir das in den Hinweis zum Platz. Hab immer einen Plan B in der Nähe."
           ]
         }
       ],
       "faq": [
         {
-          "q": "Gibt es kostenlose Wohnmobilstellplätze bei Valencia?",
-          "a": "Ja. Auf der Karte zeigen kostenlose Stellplätze diesen Hinweis, wenn du sie antippst. Die meisten liegen in Orten im Hinterland und an der Küste, nicht in der Stadt selbst."
+          "q": "Gibt es einen Wohnmobil-Stellplatz in der Stadt Valencia?",
+          "a": "In Zentrumsnähe nicht. Die nächsten liegen in Aldaia, Albalat dels Sorells und Bétera, die beiden letzten mit Metro ins Zentrum, dazu kommen die Campingplätze in El Saler mit Busanbindung."
         },
         {
-          "q": "Darf man in Valencia im Wohnmobil an der Straße schlafen?",
-          "a": "Man darf dort parken und darin schlafen, wo Parken erlaubt ist, ohne außerhalb des Fahrzeugs etwas aufzubauen. Beachte Beschilderung und Gemeindeverordnungen."
+          "q": "Darf man in Valencia im Wohnmobil auf der Straße schlafen?",
+          "a": "Wenn es ordentlich geparkt ist, ohne Markise, ohne Stützen und ohne etwas nach draußen zu stellen, gilt es als geparktes Fahrzeug. Es auf öffentlicher Straße als Wohnung zu nutzen, ist laut städtischer Verordnung ein schwerer Verstoß."
         },
         {
-          "q": "Wo kann ich in Valencia Grauwasser entleeren?",
-          "a": "Auf Stellplätzen und Campingplätzen mit Entsorgungsstation. Schalte die Ebene Entsorgung der Karte ein, um sie zu sehen."
+          "q": "Darf man am Strand von El Saler übernachten?",
+          "a": "Auf den Strandparkplätzen nicht: Parken ist von 1:30 bis 8:00 Uhr verboten, im Bereich Sidi Saler von 22:00 bis 8:00 Uhr. Zum Schlafen in Strandnähe gibt es die Campingplätze in El Saler."
+        },
+        {
+          "q": "Gibt es kostenlose Stellplätze in der Nähe von Valencia?",
+          "a": "In Stadtnähe kosten sie Geld. Kostenlose Plätze mit Ver- und Entsorgung beginnen weiter draußen: Moncofa an der Nordküste, Requena und Utiel im Landesinneren. In der Liste unten stehen sie mit ihrer Höchstaufenthaltsdauer."
+        },
+        {
+          "q": "Wie lange darf ich auf einem Stellplatz bleiben?",
+          "a": "Das hängt vom Platz ab. Auf Transit-Übernachtungsplätzen sind gesetzlich höchstens 48 Stunden erlaubt, kommunale Plätze legen ihre eigene Grenze fest, meist 48 oder 72 Stunden. In der Liste steht sie bei jedem Platz."
         }
       ],
       "cta": {
-        "text": "Noch kein Wohnmobil? Miete unseres in Valencia und fahr mit der Karte auf dem Handy los.",
+        "text": "Du hast noch kein Wohnmobil? Dann miete unseres in Valencia: Du fährst mit dieser Liste auf dem Handy los, und die Plätze sind schon geprüft.",
+        "button": "Termine und Preis ansehen"
+      }
+    },
+    "vaciar-aguas-autocaravana-valencia": {
+      "metaTitle": "Grauwasser und Toilettenkassette entsorgen in Valencia",
+      "metaDescription": "Wo du bei Valencia Grauwasser ablassen, Frischwasser tanken und die Toilettenkassette des Wohnmobils leeren kannst: 40 geprüfte Plätze, Preise, Schritte.",
+      "h1": "Grauwasser und Toilettenkassette entsorgen in Valencia und Frischwasser tanken",
+      "heroImage": "OWN-vaciado",
+      "intro": "Wasser tanken, Grauwasser ablassen und die Toilettenkassette leeren sind drei Aufgaben von je zehn Minuten, wenn du weißt, wo es geht. Hier erklären wir jede Schritt für Schritt und zeigen, wo es in Valencia und Umgebung eine Entsorgung für Wohnmobile gibt. In der Liste unten stehen alle 40 Plätze, jeder auf seiner eigenen Website, auf der Seite der Gemeinde oder in OpenStreetMap geprüft.",
+      "updated": "Dezember 2026",
+      "sections": [
+        {
+          "h2": "So tankst du Frischwasser",
+          "paragraphs": [
+            "Der Frischwassertank wird über den Einfüllstutzen außen befüllt, den mit dem abschließbaren Deckel. Nimm immer den Trinkwasserhahn der Ver- und Entsorgungsstation. Viele Stellplätze haben neben der Entsorgung einen zweiten Hahn zum Ausspülen der Kassette: Der ist nicht für den Tank gedacht.",
+            "Lass das Wasser ein paar Sekunden laufen, bevor du den Schlauch anschließt, und leg das Schlauchende nicht auf den Boden. An manchen Plätzen gibt es Wasser nur gegen Münzen oder Wertmarken, hab also Kleingeld dabei.",
+            "Wasser wiegt. Für eine Bergstrecke musst du nicht mit randvollem Tank losfahren, wenn du am selben Tag noch an einer anderen Wasserstelle vorbeikommst."
+          ]
+        },
+        {
+          "h2": "So lässt du das Grauwasser ab",
+          "paragraphs": [
+            "Grauwasser ist das Abwasser aus Spüle, Waschbecken und Dusche. Es läuft in einen Tank unter dem Fahrzeug, den du über ein Ventil entleerst.",
+            "Warte nicht, bis der Tank voll ist: Bei Hitze riecht er, und ein voller Tank ist unterwegs unnötiges Gewicht."
+          ],
+          "list": [
+            "Stell das Wohnmobil so hin, dass der Grauwasserablauf genau über dem Bodengitter der Entsorgungsstation liegt.",
+            "Öffne das Ventil und warte, bis kein Wasser mehr kommt.",
+            "Schließ das Ventil, bevor du das Fahrzeug bewegst.",
+            "Ist Wasser neben das Gitter gelaufen, spül es mit dem Schlauch der Station weg."
+          ]
+        },
+        {
+          "h2": "So leerst du die Toilettenkassette",
+          "paragraphs": [
+            "Das WC im Wohnmobil ist eine Kassettentoilette: ein herausnehmbarer Tank, den du durch eine Klappe außen entnimmst. Geleert wird er nur am Ausguss für Chemietoiletten auf einem Stellplatz oder Campingplatz, niemals über dem Grauwassergitter."
+          ],
+          "list": [
+            "Schließ den Schieber der Toilette von innen und zieh die Kassette durch die Außenklappe heraus.",
+            "Trag sie aufrecht zum Ausguss und dreh den Entleerungsstutzen nach außen.",
+            "Gieß langsam aus und halt dabei den Belüftungsknopf gedrückt, damit nichts spritzt.",
+            "Spül mit dem Hahn am Ausguss nach, schüttle und leere noch einmal, bis das Wasser sauber herauskommt.",
+            "Füll etwas Wasser und den Sanitärzusatz ein, verschließ die Kassette und schieb sie zurück, bis sie einrastet.",
+            "Wasch dir die Hände. Mit Einweghandschuhen geht es noch besser."
+          ]
+        },
+        {
+          "h2": "Nur an zugelassenen Stellen",
+          "paragraphs": [
+            "In einen Gully, in den Straßengraben oder in die Natur zu entleeren, ist verboten und kostet Bußgeld.",
+            "Seit dem 1. Oktober 2026 steht das auch im Verkehrsrecht (RD 518/2026): Ein Wohnmobil, das Flüssigkeiten aus dem Wohnbereich ablässt, gilt nicht mehr als geparkt. Fahr und park immer mit geschlossenem Grauwasserventil."
+          ]
+        },
+        {
+          "h2": "Wo du bei Valencia entsorgen und Wasser tanken kannst",
+          "paragraphs": [
+            "In Stadtnähe sind die verlässlichen Stationen kostenpflichtig und nehmen auch Fahrzeuge an, die nicht übernachten. In der Liste unten zeigen die Filter \"Trinkwasser\", \"Grauwasser\" und \"Toilettenkassette\" alle weiteren.",
+            "Die kostenlosen Stationen liegen weiter weg und passen gut auf die Route: Moncofa, Requena, Utiel, Chera, Benagéber, La Vall de Gallinera und die Coves de Sant Josep. In Utiel läuft der Wasserhahn laut Bewertungen in Apps sehr langsam; in La Vall de Gallinera ist die Entsorgung kostenlos, Wasser gibt es gegen Wertmarken."
+          ],
+          "list": [
+            "Aldaia, Camper Park Aldaia: 5 € für Wasser sowie Grauwasser- und WC-Entsorgung, nur zu den Rezeptionszeiten von 9:00 bis 18:00 Uhr.",
+            "Bétera, Valencia Camper Park: 4 € für Grauwasser- und WC-Entsorgung; etwa 40 Liter Wasser kosten 0,50 €. Zufahrt von 8:30 bis 22:00 Uhr.",
+            "Burriana, Stellplatz von Camping-Car Park: 6 € für den Servicestopp. Du brauchst die Karte des Netzwerks.",
+            "Manises: kostenlose Station, an der die Entsorgung funktioniert, der Wasserhahn laut Bewertungen von diesem Herbst aber nicht. Gut zum Entleeren, nicht zum Auffüllen."
+          ]
+        },
+        {
+          "h2": "Bevor du das Wohnmobil zurückgibst",
+          "paragraphs": [
+            "Der Vertrag verlangt bei der Rückgabe drei Dinge: Grauwasser abgelassen, Toilettenkassette leer und sauber, Frischwassertank voll. Unser Übergabepunkt liegt am Camí del Ribàs 23 im Süden von Valencia.",
+            "Am bequemsten ist Camper Park Aldaia, etwa 8 km Luftlinie entfernt: Für 5 € erledigst du alle drei Dinge bei einem Stopp, allerdings nur von 9:00 bis 18:00 Uhr. Kommst du außerhalb dieser Zeiten an, liegt Valencia Camper Park in Bétera etwa 18 km entfernt und hat bis 22:00 Uhr geöffnet.",
+            "Die Station in Manises, etwa 11 km entfernt, ist zum Entleeren kostenlos, aber verlass dich dort nicht aufs Wasser. Die Campingplätze in El Saler liegen etwa 5 km entfernt, geben aber nicht an, ob man ohne Übernachtung entsorgen darf: Frag an der Rezeption.",
+            "Kommst du über die Nordküste zurück, kannst du in Moncofa kostenlos entsorgen und gleich dort Wasser tanken. Plane für alles eine halbe Stunde ein und erledige es, bevor du nach Valencia hineinfährst, nicht erst, wenn die Rückgabezeit drängt."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wo kann ich in Valencia das Grauwasser des Wohnmobils entsorgen?",
+          "a": "Im Camper Park Aldaia (5 €, von 9:00 bis 18:00 Uhr) und im Valencia Camper Park in Bétera (4 €). In Manises gibt es eine kostenlose Station. Der Filter \"Grauwasser\" in der Liste unten zeigt alle an."
+        },
+        {
+          "q": "Wo kann ich die Toilettenkassette leeren?",
+          "a": "Nur am Ausguss für Chemietoiletten auf einem Stellplatz oder Campingplatz. Die Liste unten öffnet sich bereits mit dem Filter \"Toilettenkassette\", und du kannst sie nach Entfernung sortieren."
+        },
+        {
+          "q": "Darf ich die Toilettenkassette in einer öffentlichen Toilette oder in einem Gully leeren?",
+          "a": "In einen Gully niemals: Das ist verboten und wird bestraft. Auch öffentliche Toiletten sind tabu; der Inhalt enthält chemischen Zusatz und gehört in einen dafür vorgesehenen Ausguss."
+        },
+        {
+          "q": "Wo kann ich kostenlos Wasser für das Wohnmobil tanken?",
+          "a": "Auf kostenlosen Stellplätzen wie Moncofa, Requena oder Benagéber. In der Nähe von Valencia kostet Wasser Geld: In Aldaia ist es in den 5 € enthalten, in Bétera zahlst du 0,50 € für etwa 40 Liter."
+        },
+        {
+          "q": "Kann ich auf einem Campingplatz entsorgen, ohne dort zu übernachten?",
+          "a": "Das hängt vom Campingplatz ab. Die in El Saler geben es nicht an, frag also an der Rezeption, bevor du hineinfährst. Die Stellplätze in Aldaia, Bétera und Burriana haben einen Tarif nur für den Service."
+        }
+      ],
+      "cta": {
+        "text": "Bei der Übergabe zeigen wir dir, wo jedes Ventil sitzt und wie die Kassette herauskommt. Du fährst los und weißt, wie es geht.",
+        "button": "Termine und Preis ansehen"
+      }
+    },
+    "pernoctar-autocaravana-normas": {
+      "metaTitle": "Wildcampen in Spanien mit dem Wohnmobil: Regeln und Bußgelder 2026",
+      "metaDescription": "Wildcampen ist in Spanien tabu, im korrekt geparkten Wohnmobil an der Straße schlafen ist erlaubt. Was als Campen gilt, was geht und Bußgelder von 100 bis 500 €.",
+      "h1": "Wildcampen in Spanien mit dem Wohnmobil: wann du parkst und wann du campst",
+      "heroImage": "OWN-noche",
+      "intro": "In Spanien darfst du in einem korrekt geparkten Wohnmobil überall dort schlafen, wo Parken erlaubt ist. Geahndet wird nicht das Schlafen, sondern das Campen, also das, was man landläufig Wildcampen nennt: Sachen nach draußen stellen, das Fahrzeug auf mehr als den Rädern abstützen oder Wasser ablassen. Dieser Ratgeber erklärt, wo die Grenze seit dem 1. Oktober 2026 verläuft, welche Bußgelder drohen und was in der Stadt Valencia anders ist.",
+      "updated": "Dezember 2026",
+      "sections": [
+        {
+          "h2": "Darf man im Wohnmobil an der Straße schlafen? Die kurze Antwort",
+          "paragraphs": [
+            "Ja. Die Wohnmobil-Anweisung der spanischen Verkehrsbehörde DGT (PROT 2026/04) stellt es klar: Solange das Fahrzeug korrekt geparkt ist, spielt es keine Rolle, ob sich Personen darin aufhalten. Du kannst drinnen schlafen, kochen und zu Abend essen.",
+            "Hältst du die Bedingungen des Parkens nicht mehr ein, parkst du nicht mehr: Du übst eine Tätigkeit aus, das Campen (acampada). Das regelt das Tourismusgesetz der jeweiligen autonomen Region, und erlaubt ist es nur an dafür zugelassenen Orten.",
+            "Seit dem 1. Oktober 2026 stehen diese Bedingungen im Reglamento General de Circulación, der spanischen Straßenverkehrsordnung (Artikel 92.4, eingefügt durch das Real Decreto 518/2026). Es sind drei:"
+          ],
+          "list": [
+            "Keine fahrzeugeigenen Teile ausfahren, die über den Umriss des Fahrzeugs hinausragen, also über seine Silhouette von oben gesehen.",
+            "Nur auf den Reifen stehen. Unterlegkeile zur Sicherung sind zulässig.",
+            "Keine Flüssigkeiten aus dem Wohnraum ablassen."
+          ]
+        },
+        {
+          "h2": "Was du beim Parken an der Straße tun darfst",
+          "paragraphs": [
+            "Alles, was drinnen passiert und den Umriss des Fahrzeugs nicht verlässt, ist Parken. In der Praxis ist das erlaubt:"
+          ],
+          "list": [
+            "Drinnen schlafen, kochen, essen und sich aufhalten, solange die Beschilderung das Parken erlaubt.",
+            "Die Dachluken öffnen: Sie ragen nicht über die Grundfläche des Fahrzeugs hinaus.",
+            "Die Schiebefenster öffnen.",
+            "Unterlegkeile an die Räder legen, wenn die Straße Gefälle hat. In der Stadt Valencia besser nicht: Warum, erklären wir weiter unten.",
+            "Die Fahrräder fest auf dem eingeklappten Fahrradträger mitführen."
+          ]
+        },
+        {
+          "h2": "Was aus dem Parken Campen macht",
+          "paragraphs": [
+            "Der Maßstab der DGT passt in einen Satz: Das Wohnmobil darf nicht mehr Fläche belegen als im geschlossenen Zustand und weder Flüssigkeiten noch Lärm nach außen abgeben.",
+            "Der häufigste Fehler sind die Seitenfenster, denn bei Hitze möchte man sie öffnen. Nachts an der Straße lüftest du über die Dachluken. Das solltest du auf öffentlichen Straßen nicht tun:"
+          ],
+          "list": [
+            "Die Markise ausfahren, auch nicht ein Stück.",
+            "Die seitlichen Ausstellfenster öffnen. Die meisten Seitenfenster eines Wohnmobils öffnen nach außen und zählen als überstehendes Teil.",
+            "Die Trittstufe ausgefahren lassen.",
+            "Auffahrkeile benutzen oder die Stützen herunterkurbeln.",
+            "Stühle, Tisch, Teppich, Grill, Schuhe, Näpfe fürs Haustier oder vom Träger genommene Fahrräder nach draußen stellen.",
+            "Wäsche aufhängen.",
+            "Einen Generator laufen lassen oder Lärm machen, der draußen zu hören ist.",
+            "Irgendein Wasser oder das WC entleeren: weder Grauwasser noch Frischwasser noch die Kassette.",
+            "Mehr als einen Parkplatz belegen."
+          ]
+        },
+        {
+          "h2": "Wer regelt was",
+          "paragraphs": [
+            "Es gibt vier Ebenen, und man sollte sie nicht vermischen. Deshalb hat die Faustregel zwei Teile: Halte die drei Bedingungen ein und lies das Schild in der Straße, in der du parkst."
+          ],
+          "list": [
+            "Verkehrsrecht, landesweit: Es legt fest, was Parken ist. Es gilt in ganz Spanien gleich.",
+            "Tourismusgesetz der jeweiligen Region: Es regelt das Campen. In der Comunitat Valenciana (Decreto 10/2021) darf nur auf Campingplätzen und zugelassenen Stellplätzen gecampt werden, Wildcampen ist nicht erlaubt.",
+            "Gemeinden: Sie können Parkdauer und Parkzonen per Satzung und Beschilderung einschränken. Die Einschränkung muss begründet sein und für alle Fahrzeuge gelten, nicht nur für Wohnmobile.",
+            "Schutzgebiete und Küste: Hier gelten eigene Regeln. Der Managementplan des Naturparks Albufera verbietet das Wildcampen mit dem Wohnmobil, und am Strand und am Meeresufer gilt die Ley de Costas, das spanische Küstengesetz."
+          ]
+        },
+        {
+          "h2": "Bußgelder: was ein Fehler kostet",
+          "paragraphs": [
+            "Verkehrsverstöße sind im landesweiten Gesetz in drei Stufen eingeteilt: leicht, bis 100 €; schwer, 200 €; sehr schwer, 500 €. Zahlst du innerhalb der ersten 20 Tage, verringert sich das Bußgeld um 50 %.",
+            "An der Küste wird anders gerechnet. Auf dem öffentlichen Küstenstreifen (dominio público marítimo-terrestre), also Strand und Meeresufer, setzt die Ley de Costas für das Campen mindestens 40 € pro belegtem Quadratmeter und Tag an. Dort ohne Genehmigung zu parken oder zu fahren kostet zwischen 50 und 150 €.",
+            "Das nächstgelegene Beispiel ist El Saler. Seit Mai 2024 verbieten die Schilder das Parken von 1:30 bis 8:00 Uhr auf dem Strandparkplatz von El Saler und in Los Ferros sowie von 22:00 bis 8:00 Uhr im Bereich Sidi Saler. In der ersten Woche verhängte die Ortspolizei 42 Bußgelder."
+          ]
+        },
+        {
+          "h2": "Stadt Valencia: weder Keile noch Rampen",
+          "paragraphs": [
+            "In der Stadt Valencia kannst du das Wohnmobil wie jedes andere Fahrzeug parken und darin schlafen. Was die Ordenanza de Movilidad, die städtische Mobilitätsverordnung, verbietet (Artikel 77.2.b), ist das Abstellen von Wohnmobilen auf öffentlichen Straßen, wenn sie als Wohnstätte mit einer gewissen Absicht zu bleiben genutzt werden sollen.",
+            "Die Verordnung erkennt diese Absicht in drei Fällen: abgekuppelter Wohnwagen, ausgefahrene Markise oder ein Fahrzeug, das auf calzos de sujeción (Haltekeilen) oder ähnlichen Elementen steht. Das ist ein schwerer Verstoß, und er wird zum sehr schweren, wenn er die Sicherheit oder den Verkehr ernsthaft beeinträchtigt oder länger als einen Monat dauert. Die Bußgelder sind die des Verkehrsgesetzes.",
+            "Hier liegt die Feinheit. Der städtische Text ist älter als die landesweite Regel, die Unterlegkeile zur Sicherung sehr wohl zulässt, und er nennt die Keile ausdrücklich. Unser Rat: Verzichte in den Straßen von Valencia auf Keile und Rampen. Such dir eine ebene Straße und zieh die Handbremse an."
+          ]
+        },
+        {
+          "h2": "Wenn du bei uns mietest",
+          "paragraphs": [
+            "Bußgelder, die während der Mietzeit eintreffen, trägt der Mieter, ebenso die Kosten für Abschleppen und Verwahrung. Als Unternehmen sind wir verpflichtet, der Behörde den Fahrer zu nennen, der Bescheid geht also an dich.",
+            "Dazu kommt eine Bearbeitungsgebühr von 40 € pro Bußgeldvorgang. Sie steht in den Vertragsbedingungen.",
+            "Am einfachsten sparst du dir das alles, wenn du auf Stellplätzen und Campingplätzen übernachtest. Auf einem Durchgangsstellplatz für die Übernachtung darfst du Tisch und Stühle herausstellen, die Markise allerdings nicht, und die Höchstaufenthaltsdauer beträgt 48 Stunden. In unserem Ratgeber zu Wohnmobilstellplätzen in Valencia findest du die nächstgelegenen, mit Preis und Ausstattung.",
+            "Ein Hinweis für die Platzwahl: Unser McLouis Yearling 89G ist für 5 Personen ausgelegt und 3,30 m hoch, Parkplätze mit Höhenbegrenzung scheiden also aus."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Darf man im Wohnmobil an der Straße schlafen?",
+          "a": "Ja, wenn es korrekt an einem Ort geparkt ist, an dem Parken erlaubt ist. Für die DGT spielt es keine Rolle, ob sich Personen darin aufhalten. Du darfst nichts außerhalb des Umrisses abstellen, das Fahrzeug nicht auf etwas anderem als den Rädern abstützen und keine Flüssigkeiten ablassen."
+        },
+        {
+          "q": "Was ist der Unterschied zwischen Übernachten und Campen?",
+          "a": "Übernachten heißt, im geparkten Fahrzeug zu schlafen. Campen beginnt, wenn das Fahrzeug mehr Platz belegt als geschlossen, auf Stützen oder Rampen steht oder Flüssigkeiten oder Lärm abgibt: Markise, Stühle, offene Ausstellfenster, Generator."
+        },
+        {
+          "q": "Darf ich zum Schlafen die Fenster öffnen?",
+          "a": "Die Dachluken und die Schiebefenster ja. Seitenfenster, die nach außen öffnen, ragen über den Umriss hinaus und bleiben an der Straße deshalb zu."
+        },
+        {
+          "q": "Ist Wildcampen in Spanien erlaubt?",
+          "a": "Das Campen regelt das Tourismusgesetz der jeweiligen Region, und erlaubt ist es nur an zugelassenen Orten. In der Comunitat Valenciana darf außerhalb von Campingplätzen und zugelassenen Stellplätzen nicht gecampt werden. Im korrekt geparkten Wohnmobil zu schlafen ist kein Campen."
+        },
+        {
+          "q": "Welche Bußgelder gibt es für falsches Parken oder Campen?",
+          "a": "Das hängt davon ab, wer ahndet. Im Verkehrsrecht bis 100 € für den leichten, 200 € für den schweren und 500 € für den sehr schweren Verstoß, mit 50 % Nachlass, wenn du innerhalb von 20 Tagen zahlst. Am Strand beginnt die Ley de Costas bei 40 € pro Quadratmeter und Tag."
+        },
+        {
+          "q": "Darf ich in Valencia Unterlegkeile benutzen?",
+          "a": "Die landesweite Regel lässt Unterlegkeile zur Sicherung zu, die Verordnung von Valencia nennt die calzos de sujeción (Haltekeile) aber als Zeichen dafür, dass jemand bleiben will. In den Straßen der Stadt raten wir davon ab. Auf einem Stellplatz oder Campingplatz ist das kein Problem."
+        }
+      ],
+      "cta": {
+        "text": "Miete unser Wohnmobil in Valencia und fahr mit klaren Regeln los: Dieser Ratgeber und die Liste der geprüften Stellplätze sind auf dem Handy dabei.",
         "button": "Termine und Preis ansehen"
       }
     }

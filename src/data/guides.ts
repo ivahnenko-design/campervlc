@@ -69,6 +69,9 @@ export const GUIDES_DATE_MODIFIED = "2026-10-08";
 /** Guides reviewed after GUIDES_DATE_MODIFIED. */
 const GUIDE_DATE_MODIFIED: Record<string, string> = {
   "paises-autocaravana-alquiler": "2026-11-19",
+  "areas-autocaravanas-valencia": "2026-12-04",
+  "vaciar-aguas-autocaravana-valencia": "2026-12-04",
+  "pernoctar-autocaravana-normas": "2026-12-04",
 };
 
 export function guideDateModified(slug: string): string {

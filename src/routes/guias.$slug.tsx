@@ -1,4 +1,6 @@
 import { RouteMap, hasRouteMap } from "@/components/RouteMap";
+import { ServicePlaces } from "@/components/ServicePlaces";
+import type { PlaceFilter } from "@/data/service-places";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, ChevronLeft } from "lucide-react";
@@ -21,6 +23,13 @@ const SITE = "https://campervlc.com";
 const LOGO = "https://campervlc.com/logo.png";
 
 // Spanish at the bare path, the other languages at ?lang=xx (same scheme as the sitemap).
+// Guides that show the checked list of service points, with the filters on at opening.
+const PLACES_LIST: Record<string, PlaceFilter[]> = {
+  "areas-autocaravanas-valencia": [],
+  "vaciar-aguas-autocaravana-valencia": ["black"],
+  "pernoctar-autocaravana-normas": ["night"],
+};
+
 const urlFor = (slug: string, lang: LanguageCode) =>
   lang === DEFAULT_LANGUAGE
     ? `${SITE}/guias/${slug}`
@@ -177,6 +186,7 @@ function GuidePage() {
               <RouteMap slug={slug} lang={lang} area />
             </div>
           )}
+          {PLACES_LIST[slug] && <ServicePlaces lang={lang} initial={PLACES_LIST[slug]} />}
 
           {guide.sections.map((s) => {
             const photo = guidePhoto(s.image);

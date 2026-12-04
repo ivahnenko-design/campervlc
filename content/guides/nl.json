@@ -746,51 +746,320 @@
       }
     },
     "areas-autocaravanas-valencia": {
-      "metaTitle": "Camperplaatsen in Valencia: kaart, water en loospunten",
-      "metaDescription": "Interactieve kaart met 23 camperplaatsen binnen 45 km van Valencia, loospunten en drinkwaterpunten, en de regels voor overnachten in de stad.",
-      "h1": "Camperplaatsen in Valencia: kaart met water en loospunten",
+      "metaTitle": "Camperplaatsen in Valencia: waar overnachten en waar parkeren",
+      "metaDescription": "40 gecontroleerde plekken bij Valencia: camperplaatsen en parkings om te overnachten, stranden waar je alleen overdag mag staan en de regel van 2026.",
+      "h1": "Camperplaatsen in Valencia: waar je mag overnachten en waar je alleen overdag mag parkeren",
       "heroImage": "OWN-areas",
-      "intro": "Binnen 45 km van Valencia liggen 23 camperplaatsen, plus campings en losse servicepunten. De kaart laat zien welke gratis zijn, welke een loospunt en drinkwater hebben, en opent de navigatie ernaartoe. De gegevens komen van OpenStreetMap; controleer prijzen en openingstijden voordat je aankomt.",
+      "intro": "We hebben 40 plekken voor campers in en rond Valencia verzameld: camperplaatsen, campings, servicepunten en strandparkings. Elke plek is nagekeken op de eigen website, op die van de gemeente of in OpenStreetMap. Hier lees je waar je mag slapen, waar je alleen overdag mag parkeren en wat de regels zeggen; de details per plek staan in de lijst hieronder.",
       "updated": "december 2026",
       "sections": [
         {
-          "h2": "Waar je in Valencia in de camper slaapt",
+          "h2": "Waar slapen met de camper bij Valencia",
           "paragraphs": [
-            "Vlak bij het stadscentrum zijn geen openbare camperplaatsen: de dichtstbijzijnde liggen in de agglomeratie, op 10-20 minuten met de auto of het openbaar vervoer van de oude stad. In het zuiden hebben de Albufera en de stranden van El Saler en Cullera campings die het hele jaar open zijn.",
-            "Wil je volledige voorzieningen (stroom, douches, bewaking), filter de kaart dan op betaalde camperplaatsen en campings. Voor één nacht op doorreis zijn de gratis camperplaatsen in de dorpen in het binnenland meestal genoeg."
+            "In de stad zelf is er geen camperplaats vlak bij het centrum. Wil je met de camper in Valencia overnachten, dan is het handigst om naar een van de particuliere camperplaatsen in de randgemeenten te rijden en met de metro of de bus naar het centrum te gaan.",
+            "Dit zijn de dichtstbijzijnde. In de lijst hieronder toont het filter \"Overnachten\" ze allemaal, met prijs en voorzieningen."
+          ],
+          "list": [
+            "Aldaia: Camper Park Aldaia, particuliere camperplaats met 50 plaatsen op ongeveer 3 km van de stadsgrens van Valencia. 20 € per dag met stroom, water, lozen en douches voor 2 personen.",
+            "Bétera: Valencia Camper Park, het hele jaar open, voertuigen kunnen erin van 8:30 tot 22:00. De metro ligt op 5 minuten lopen en doet er ongeveer 25 minuten over naar het centrum.",
+            "Albalat dels Sorells: Nomadic Experience, het hele jaar open, met de metro naar het centrum. De prijs hangt af van de plaats en het seizoen.",
+            "La Pobla de Farnals: gemeentelijke camperplaats met 20 plaatsen op 15 minuten lopen van het strand. 6 € per verblijf, maximaal 72 uur.",
+            "El Saler en Pinedo: campings in het Natuurpark Albufera, met een bus naar Valencia."
           ]
         },
         {
-          "h2": "De regels: parkeren is niet kamperen",
+          "h2": "Campings van El Saler: slapen aan het strand",
           "paragraphs": [
-            "In Spanje mag een camper parkeren waar elk ander voertuig dat mag, en erin slapen geldt niet als kamperen zolang je niet meer ruimte inneemt dan het voertuig zelf.",
-            "Kamperen is: luifel, tafel of stoelen buiten zetten, oprijblokken of steunpoten gebruiken of vloeistoffen lozen. Dat mag alleen op campings en op camperplaatsen die het toestaan. Elke gemeente kan bovendien de parkeerduur beperken; let altijd op de borden."
+            "Wil je strand en Albufera, dan liggen er in El Saler een paar campings naast elkaar aan de Carrera del Riu, en nog een in Pinedo. Camping Valencia El Saler is het hele jaar open en heeft de halte van de EMT-bus bij de ingang, op ongeveer 15 minuten van de Stad van Kunsten en Wetenschappen.",
+            "Camping Park El Saler vermeldt plaatsen vanaf 45 € per nacht in het hoogseizoen. De andere publiceren geen prijzen voor campers, dus bel liever even vooraf. In de zomer kun je het best reserveren of vroeg komen."
           ]
         },
         {
-          "h2": "Water en lozen voordat je de camper terugbrengt",
+          "h2": "Waar je alleen overdag mag parkeren",
           "paragraphs": [
-            "Ons ophaalpunt ligt aan Camí del Ribàs, 23, ten zuiden van Valencia, en staat op de kaart. Zet de lagen lozen en water aan om het dichtstbijzijnde servicepunt op je terugweg te vinden.",
-            "Loos grijs water en het toilet alleen op aangegeven loospunten; op straat of in de natuur lozen wordt beboet."
+            "De parkings bij het strand van El Saler zijn handig voor een dagje, maar niet om te slapen. Sinds mei 2024 is parkeren verboden van 1:30 tot 8:00 op de strandparking van El Saler en bij het strand Los Ferros, en van 22:00 tot 8:00 in de zone Sidi Saler. Het staat op de borden en de lokale politie schrijft boetes uit.",
+            "Bovendien is dit allemaal Natuurpark Albufera, en het beheerplan daarvan (art. 45) verbiedt wildkamperen, ook met de camper.",
+            "In de stad Valencia mag je de camper parkeren zoals elk ander voertuig. Wat de mobiliteitsverordening verbiedt (art. 77.2.b) is hem op straat als woning gebruiken: de luifel uitdraaien, hem op nivelleersteunen zetten of een afgekoppelde caravan laten staan. Dat is een zware overtreding."
+          ]
+        },
+        {
+          "h2": "Parkeren is geen kamperen: de regel van 2026",
+          "paragraphs": [
+            "Sinds 1 oktober 2026 staat het verschil in het Spaanse verkeersreglement (art. 92.4, RD 518/2026). Een camper staat geparkeerd, en kampeert dus niet, als hij aan drie voorwaarden voldoet:"
+          ],
+          "list": [
+            "Er steekt niets buiten zijn omtrek uit: geen luifel, geen tafels, geen stoelen.",
+            "Hij staat alleen op zijn wielen. Wielkeggen mogen; steunpoten niet.",
+            "Hij loost geen vloeistoffen uit het woongedeelte: geen grijswater of iets dergelijks."
+          ]
+        },
+        {
+          "h2": "Wat dat in de praktijk betekent, en de regel van 48 uur",
+          "paragraphs": [
+            "Dat je binnen slaapt, verandert niets: voldoe je aan de drie voorwaarden, dan sta je geparkeerd. Toch gaan de borden van elke gemeente voor, want die mag uren, afmetingen of zones beperken, zoals in El Saler.",
+            "De regio Valencia heeft daarbovenop een eigen regel (Decreto 10/2021). Op doorreisplaatsen voor overnachting, die betaald zijn en alleen bedoeld voor campers en buscampers, mag je niet langer dan 48 uur blijven. Een tafel en stoelen mag je buiten zetten, een luifel niet. Wildkamperen is in de hele regio verboden.",
+            "Gemeentelijke camperplaatsen vallen niet in die categorie en elke gemeente bepaalt zelf de limiet. Daarom zie je op de ene plek 48 uur en op de andere 72 uur."
+          ]
+        },
+        {
+          "h2": "Gratis camperplaatsen verder weg en tips voor aankomst",
+          "paragraphs": [
+            "De gratis camperplaatsen liggen buiten de agglomeratie. Naar het noorden, langs de kust, heeft Moncofa 30 plaatsen op ongeveer 700 m van het strand, met water en een loospunt en een maximum van 48 uur. In het binnenland hebben Requena en Utiel een gratis camperplaats met water en een loospunt, en in Benagéber, bij het stuwmeer, mag je tot 72 uur blijven.",
+            "Het zijn prima eerste of laatste stops van een route, geen uitvalsbasis om Valencia te bezoeken."
+          ],
+          "list": [
+            "Kom in de zomer en in lange weekenden voor de middag aan: camperplaatsen bij het strand zitten snel vol.",
+            "Onze camper is 3,30 m hoog. Let op de doorrijhoogte bij de ingang en mijd parkings met een hoogtebalk.",
+            "Neem contant geld en munten mee: op sommige gemeentelijke camperplaatsen betaal je ter plaatse of met penningen.",
+            "Komt een gegeven alleen uit OpenStreetMap of uit een app, dan zetten we dat in de notitie bij de plek. Zorg altijd voor een plan B in de buurt."
           ]
         }
       ],
       "faq": [
         {
-          "q": "Zijn er gratis camperplaatsen bij Valencia?",
-          "a": "Ja. Op de kaart tonen gratis camperplaatsen dat label wanneer je erop tikt. De meeste liggen in plaatsen in het binnenland en aan de kust, niet in de stad zelf."
+          "q": "Is er een camperplaats in de stad Valencia zelf?",
+          "a": "Bij het centrum niet. De dichtstbijzijnde liggen in Aldaia, Albalat dels Sorells en Bétera, de laatste twee met de metro naar het centrum, en bij de campings van El Saler, waar een bus rijdt."
         },
         {
           "q": "Mag je in Valencia in de camper op straat slapen?",
-          "a": "Je mag parkeren en erin slapen waar parkeren is toegestaan, zonder iets buiten het voertuig op te stellen. Houd je aan de borden en de gemeentelijke regels."
+          "a": "Staat hij netjes geparkeerd, zonder luifel, zonder steunen en zonder iets buiten te zetten, dan telt hij als een geparkeerd voertuig. Hem op de openbare weg als woning gebruiken is volgens de gemeentelijke verordening een zware overtreding."
         },
         {
-          "q": "Waar kan ik in Valencia grijs water lozen?",
-          "a": "Op camperplaatsen en campings met een loospunt. Zet de laag Loospunten van de kaart aan om ze te zien."
+          "q": "Mag je overnachten bij het strand van El Saler?",
+          "a": "Op de strandparkings niet: parkeren is er verboden van 1:30 tot 8:00, en van 22:00 tot 8:00 in de zone Sidi Saler. Om bij dat strand te slapen zijn er de campings van El Saler."
+        },
+        {
+          "q": "Zijn er gratis camperplaatsen bij Valencia?",
+          "a": "Dicht bij de stad betaal je. De gratis plaatsen met voorzieningen beginnen verderop: Moncofa aan de noordkust, Requena en Utiel in het binnenland. In de lijst hieronder staan ze met hun maximale verblijfsduur."
+        },
+        {
+          "q": "Hoe lang mag ik op een camperplaats blijven?",
+          "a": "Dat hangt van de plek af. Op doorreisplaatsen voor overnachting is het wettelijke maximum 48 uur; gemeentelijke plaatsen stellen hun eigen limiet, meestal 48 of 72 uur. Je vindt het bij elke plek in de lijst."
         }
       ],
       "cta": {
-        "text": "Nog geen camper? Huur de onze in Valencia en vertrek met de kaart op je telefoon.",
+        "text": "Heb je nog geen camper? Huur dan de onze in Valencia: je vertrekt met deze lijst op je telefoon en de plekken zijn al gecontroleerd.",
+        "button": "Bekijk data en prijs"
+      }
+    },
+    "vaciar-aguas-autocaravana-valencia": {
+      "metaTitle": "Grijswater en toiletcassette lozen in Valencia",
+      "metaDescription": "Waar je bij Valencia grijswater loost, water tankt en de toiletcassette van de camper leegt: 40 gecontroleerde plekken, prijzen en stappen.",
+      "h1": "Grijswater en toiletcassette lozen in Valencia, en waar je water tankt",
+      "heroImage": "OWN-vaciado",
+      "intro": "Water tanken, grijswater lozen en de toiletcassette legen zijn drie klusjes van tien minuten als je weet waar het kan. Hier leggen we ze een voor een stap voor stap uit en lees je waar campers kunnen lozen in en rond Valencia. In de lijst hieronder staan alle 40 plekken, elk nagekeken op de eigen website, op die van de gemeente of in OpenStreetMap.",
+      "updated": "december 2026",
+      "sections": [
+        {
+          "h2": "Zo tank je water in de camper",
+          "paragraphs": [
+            "De schoonwatertank vul je via de vulopening aan de buitenkant, die met de afsluitbare dop. Gebruik altijd de drinkwaterkraan van het servicepunt. Veel camperplaatsen hebben naast het loospunt een tweede kraan om de cassette te spoelen: die gebruik je niet voor de tank.",
+            "Laat het water een paar seconden lopen voor je de slang aansluit en leg het uiteinde niet op de grond. Op sommige plekken werkt het water met munten of penningen, dus neem kleingeld mee.",
+            "Water weegt. Voor een bergroute hoef je niet met een tot de rand gevulde tank te vertrekken als je diezelfde dag nog langs een ander waterpunt komt."
+          ]
+        },
+        {
+          "h2": "Zo loos je het grijswater",
+          "paragraphs": [
+            "Grijswater is het afvalwater van de gootsteen, de wastafel en de douche. Het loopt naar een tank onder het voertuig, die je leegt door een afsluiter open te zetten.",
+            "Wacht niet tot de tank vol is: bij warm weer gaat hij stinken, en een volle tank is extra gewicht onderweg."
+          ],
+          "list": [
+            "Zet de camper met de grijswaterafvoer precies boven het rooster van het loospunt.",
+            "Zet de afsluiter open en wacht tot er geen water meer uitkomt.",
+            "Doe de afsluiter dicht voor je het voertuig verplaatst.",
+            "Is er water naast het rooster terechtgekomen, spoel het dan weg met de slang van het loospunt."
+          ]
+        },
+        {
+          "h2": "Zo leeg je de toiletcassette",
+          "paragraphs": [
+            "Het toilet van de camper is een cassettetoilet: een uitneembare tank die je via een luikje aan de buitenkant eruit haalt. Legen doe je alleen in de stortplaats voor chemische toiletten van een camperplaats of camping, nooit in het rooster voor grijswater."
+          ],
+          "list": [
+            "Sluit de schuif van het toilet van binnenuit en haal de cassette via het buitenluik eruit.",
+            "Draag hem rechtop naar de stortplaats en draai de uitgietbuis naar buiten.",
+            "Giet langzaam terwijl je de ontluchtingsknop indrukt, zodat het niet spat.",
+            "Spoel na met de kraan bij de stortplaats, schud en leeg opnieuw tot het water schoon is.",
+            "Doe er een beetje water en de toiletvloeistof in, sluit hem en schuif hem terug tot hij vastklikt.",
+            "Was je handen. Met wegwerphandschoenen is het nog beter."
+          ]
+        },
+        {
+          "h2": "Alleen op toegestane punten",
+          "paragraphs": [
+            "Lozen in een straatput, in een berm of in de natuur is verboden en levert een boete op.",
+            "Sinds 1 oktober 2026 staat het ook in de verkeersregels (RD 518/2026): een camper die vloeistoffen uit het woongedeelte laat weglopen, geldt niet meer als geparkeerd. Rijd en parkeer altijd met de grijswaterafsluiter dicht."
+          ]
+        },
+        {
+          "h2": "Waar lozen en water tanken bij Valencia",
+          "paragraphs": [
+            "Dicht bij de stad zijn de betrouwbare punten betaald, en je mag er ook terecht als je niet blijft overnachten. In de lijst hieronder tonen de filters \"Drinkwater\", \"Grijswater\" en \"Toiletcassette\" de rest.",
+            "De gratis punten liggen verder weg en komen onderweg van pas: Moncofa, Requena, Utiel, Chera, Benagéber, La Vall de Gallinera en de Coves de Sant Josep. In Utiel loopt de waterkraan volgens reviews in apps erg traag; in La Vall de Gallinera is lozen gratis en werkt het water met penningen."
+          ],
+          "list": [
+            "Aldaia, Camper Park Aldaia: 5 € voor water en het lozen van grijswater en toilet, alleen tijdens de openingsuren van de receptie, van 9:00 tot 18:00.",
+            "Bétera, Valencia Camper Park: 4 € voor het lozen van grijswater en toilet; ongeveer 40 liter water kost 0,50 €. Toegang van 8:30 tot 22:00.",
+            "Burriana, camperplaats van Camping-Car Park: 6 € voor een servicestop. Je hebt de kaart van het netwerk nodig.",
+            "Manises: gratis punt waar lozen wel werkt, maar de waterkraan niet, volgens reviews van dit najaar. Goed om te lozen, niet om te tanken."
+          ]
+        },
+        {
+          "h2": "Voordat je de camper inlevert",
+          "paragraphs": [
+            "Het contract vraagt bij het inleveren drie dingen: grijswater geloosd, toiletcassette leeg en schoon, en schoonwatertank vol. Ons inleverpunt ligt aan de Camí del Ribàs 23, ten zuiden van Valencia.",
+            "Het makkelijkst is Camper Park Aldaia, op ongeveer 8 km in vogelvlucht: voor 5 € doe je alle drie in een enkele stop, maar alleen van 9:00 tot 18:00. Kom je buiten die uren aan, dan ligt Valencia Camper Park in Bétera op ongeveer 18 km en is het open tot 22:00.",
+            "Het punt in Manises, op ongeveer 11 km, is gratis om te lozen, maar reken er niet op voor water. De campings van El Saler liggen op ongeveer 5 km, al vermelden ze niet of je er mag lozen zonder te overnachten: vraag het bij de receptie.",
+            "Kom je terug via de noordkust, dan kun je gratis lozen in Moncofa en daar meteen water tanken. Reken een half uur voor alles en doe het voor je Valencia binnenrijdt, niet met de inlevertijd in je nek."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Waar kan ik in Valencia het grijswater van de camper lozen?",
+          "a": "Bij Camper Park Aldaia (5 €, van 9:00 tot 18:00) en bij Valencia Camper Park in Bétera (4 €). In Manises is er een gratis punt. Het filter \"Grijswater\" in de lijst hieronder toont ze allemaal."
+        },
+        {
+          "q": "Waar kan ik de toiletcassette legen?",
+          "a": "Alleen in de stortplaats voor chemische toiletten van een camperplaats of camping. De lijst hieronder opent al gefilterd op \"Toiletcassette\", en je kunt hem sorteren op afstand."
+        },
+        {
+          "q": "Mag ik de toiletcassette legen in een openbaar toilet of in een straatput?",
+          "a": "In een straatput nooit: dat is verboden en je krijgt een boete. Gebruik ook geen openbare toiletten; de inhoud bevat een chemisch middel en hoort in een daarvoor bedoelde stortplaats."
+        },
+        {
+          "q": "Waar kan ik gratis water tanken met de camper?",
+          "a": "Op gratis camperplaatsen zoals Moncofa, Requena of Benagéber. Bij Valencia betaal je voor water: het zit in de 5 € van Aldaia of kost 0,50 € voor ongeveer 40 liter in Bétera."
+        },
+        {
+          "q": "Mag ik op een camping lozen zonder er te overnachten?",
+          "a": "Dat verschilt per camping. Die van El Saler vermelden het niet, dus vraag het bij de receptie voor je naar binnen rijdt. De camperplaatsen in Aldaia, Bétera en Burriana hebben wel een tarief voor alleen service."
+        }
+      ],
+      "cta": {
+        "text": "Bij het ophalen van de camper laten we je zien waar elke afsluiter zit en hoe je de cassette eruit haalt. Je vertrekt en weet hoe het moet.",
+        "button": "Bekijk data en prijs"
+      }
+    },
+    "pernoctar-autocaravana-normas": {
+      "metaTitle": "Overnachten in een camper in Spanje: regels en boetes 2026",
+      "metaDescription": "In Spanje mag je in een camper op straat slapen als hij goed geparkeerd staat. Wat telt als kamperen, wat wel mag en de boetes van 100 tot 500 €.",
+      "h1": "Overnachten in een camper in Spanje: parkeren of kamperen, waar ligt de grens",
+      "heroImage": "OWN-noche",
+      "intro": "In Spanje mag je slapen in een goed geparkeerde camper, overal waar parkeren is toegestaan. Niet het slapen wordt beboet, maar het kamperen: spullen buiten zetten, het voertuig op iets anders dan de wielen laten steunen of water lozen. In deze gids lees je waar de grens ligt sinds 1 oktober 2026, welke boetes er zijn en wat er in de stad Valencia anders is.",
+      "updated": "december 2026",
+      "sections": [
+        {
+          "h2": "Mag je in een camper op straat slapen? Het korte antwoord",
+          "paragraphs": [
+            "Ja. De camperinstructie van de DGT, de Spaanse verkeersdienst (PROT 2026/04), is daar duidelijk over: zolang het voertuig correct geparkeerd staat, doet het er niet toe of er mensen in zitten. Je mag binnen slapen, koken en eten.",
+            "Voldoe je niet meer aan de voorwaarden voor parkeren, dan sta je niet meer geparkeerd: je bent bezig met een activiteit, kamperen (acampada), en dat valt onder de toerismewet van elke autonome regio en mag alleen op plekken die daarvoor zijn aangewezen.",
+            "Sinds 1 oktober 2026 staan die voorwaarden in het Reglamento General de Circulación, het Spaanse verkeersreglement (artikel 92.4, toegevoegd door Real Decreto 518/2026). Het zijn er drie:"
+          ],
+          "list": [
+            "Geen eigen onderdelen uitzetten die buiten de omtrek van het voertuig steken, dus buiten het silhouet van bovenaf gezien.",
+            "Alleen op de banden staan. Wielkeggen voor de veiligheid zijn toegestaan.",
+            "Geen vloeistoffen uit het woongedeelte lozen."
+          ]
+        },
+        {
+          "h2": "Wat je mag doen als je op straat geparkeerd staat",
+          "paragraphs": [
+            "Alles wat binnen gebeurt en binnen de omtrek van het voertuig blijft, is parkeren. In de praktijk mag dit:"
+          ],
+          "list": [
+            "Slapen, koken, eten en binnen zitten, zolang de borden parkeren toestaan.",
+            "De dakluiken openzetten: die steken niet buiten het grondvlak van het voertuig.",
+            "De schuiframen openzetten.",
+            "Wielkeggen bij de wielen leggen als de straat helt. In de stad Valencia liever niet: verderop leggen we uit waarom.",
+            "De fietsen vastgemaakt meenemen op de ingeklapte fietsendrager."
+          ]
+        },
+        {
+          "h2": "Wat van parkeren kamperen maakt",
+          "paragraphs": [
+            "De maatstaf van de DGT past in één zin: de camper mag niet meer ruimte innemen dan wanneer hij dicht is en mag geen vloeistoffen of geluid naar buiten laten.",
+            "De meest gemaakte fout zijn de zijramen, want als het warm is wil je ze openzetten. Ventileer 's nachts op straat via de dakluiken. Dit moet je op de openbare weg niet doen:"
+          ],
+          "list": [
+            "De luifel uitdraaien, ook niet een klein stukje.",
+            "De uitzetramen aan de zijkant openen. De meeste zijramen van een camper gaan naar buiten open en tellen als uitstekend onderdeel.",
+            "Het opstapje uitgeklapt laten.",
+            "Oprijblokken gebruiken of de uitdraaisteunen laten zakken.",
+            "Stoelen, tafel, mat, barbecue, schoenen, voerbakjes van je huisdier of fietsen die van de drager zijn gehaald buiten zetten.",
+            "De was ophangen.",
+            "Een generator aanzetten of lawaai maken dat buiten te horen is.",
+            "Water of het toilet legen: geen grijs water, geen schoon water en ook de cassette niet.",
+            "Meer dan één parkeervak innemen."
+          ]
+        },
+        {
+          "h2": "Wie regelt wat",
+          "paragraphs": [
+            "Er zijn vier niveaus en je kunt ze beter niet door elkaar halen. Daarom is de vuistregel tweeledig: voldoe aan de drie voorwaarden en lees het bord in de straat waar je parkeert."
+          ],
+          "list": [
+            "Verkeersregels, landelijk: die bepalen wat parkeren is. Ze zijn in heel Spanje hetzelfde.",
+            "Toerismewet van elke regio: die regelt het kamperen. In de Comunitat Valenciana (Decreto 10/2021) mag je alleen kamperen op campings en erkende camperplaatsen, en wildkamperen is niet toegestaan.",
+            "Gemeenten: die mogen de parkeerduur en de parkeerzones beperken met verordeningen en borden. De beperking moet onderbouwd zijn en voor alle voertuigen gelden, niet alleen voor campers.",
+            "Beschermde gebieden en de kust: daar gelden eigen regels. Het beheerplan van het natuurpark Albufera verbiedt wildkamperen met de camper, en op het strand en langs de zee geldt de Ley de Costas, de Spaanse kustwet."
+          ]
+        },
+        {
+          "h2": "Boetes: wat een vergissing kost",
+          "paragraphs": [
+            "Verkeersovertredingen kennen in de landelijke wet drie trappen: licht, tot 100 €; zwaar, 200 €; zeer zwaar, 500 €. Betaal je binnen de eerste 20 dagen, dan gaat er 50 % van de boete af.",
+            "Aan de kust wordt anders gerekend. Op het publieke kustdomein (dominio público marítimo-terrestre), dus het strand en de oever van de zee, legt de Ley de Costas voor kamperen een minimum vast van 40 € per bezette vierkante meter per dag. Daar zonder vergunning parkeren of rijden kost tussen 50 en 150 €.",
+            "Het dichtstbijzijnde voorbeeld is El Saler. Sinds mei 2024 verbieden de borden parkeren van 1:30 tot 8:00 op de parkeerplaats van het strand van El Saler en bij Los Ferros, en van 22:00 tot 8:00 in de zone Sidi Saler. In de eerste week schreef de lokale politie 42 boetes uit."
+          ]
+        },
+        {
+          "h2": "Stad Valencia: geen keggen en geen oprijblokken",
+          "paragraphs": [
+            "In de stad Valencia mag je de camper parkeren zoals elk ander voertuig en erin slapen. Wat de Ordenanza de Movilidad, de gemeentelijke mobiliteitsverordening, verbiedt (artikel 77.2.b) is het parkeren op de openbare weg van campers die bedoeld zijn om als verblijfplaats te dienen met een zekere bedoeling om te blijven.",
+            "De verordening ziet die bedoeling in drie gevallen: een afgekoppelde caravan, een uitgedraaide luifel of een voertuig dat steunt op calzos de sujeción (keggen om het vast te zetten) of iets vergelijkbaars. Het is een zware overtreding, en ze wordt zeer zwaar als de veiligheid of het verkeer er ernstig onder lijdt of als het langer dan een maand duurt. De boetes zijn die van de verkeerswet.",
+            "En hier zit de nuance. De gemeentelijke tekst is ouder dan de landelijke regel, die wielkeggen voor de veiligheid wel toestaat, en noemt de keggen uitdrukkelijk. Ons advies: gebruik in de straten van Valencia geen keggen en geen oprijblokken. Zoek een vlakke straat en trek de handrem aan."
+          ]
+        },
+        {
+          "h2": "Als je bij ons huurt",
+          "paragraphs": [
+            "Boetes die tijdens de huurperiode binnenkomen zijn voor de huurder, net als de kosten van wegslepen en stalling. Als bedrijf zijn we verplicht de bestuurder bij de autoriteiten bekend te maken, dus de boete wordt naar jou gestuurd.",
+            "Daar komen administratiekosten bij van 40 € per boetedossier. Dat staat in de voorwaarden van het contract.",
+            "De makkelijkste manier om hier niet over na te hoeven denken is slapen op camperplaatsen en campings. Op een camperplaats voor overnachting op doorreis mag je tafel en stoelen buiten zetten, maar de luifel niet, en je mag er maximaal 48 uur blijven. In de gids over camperplaatsen in Valencia vind je de dichtstbijzijnde, met prijs en voorzieningen.",
+            "Nog een gegeven om een plek te kiezen: onze McLouis Yearling 89G heeft 5 plaatsen en is 3,30 m hoog, dus parkeerplaatsen met een hoogtebalk vallen af."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mag je in een camper op straat slapen?",
+          "a": "Ja, als hij correct geparkeerd staat op een plek waar parkeren mag. Voor de DGT doet het er niet toe of er mensen in zitten. Je mag niets buiten de omtrek zetten, hem niet op iets anders dan de wielen laten steunen en geen vloeistoffen lozen."
+        },
+        {
+          "q": "Wat is het verschil tussen overnachten en kamperen?",
+          "a": "Overnachten is slapen in het geparkeerde voertuig. Kamperen begint wanneer het voertuig meer ruimte inneemt dan in gesloten toestand, op steunen of oprijblokken staat of vloeistoffen of geluid afgeeft: luifel, stoelen, open uitzetramen, generator."
+        },
+        {
+          "q": "Mag ik de ramen openzetten om te slapen?",
+          "a": "De dakluiken en de schuiframen wel. Zijramen die naar buiten opengaan steken buiten de omtrek, dus op straat blijven ze dicht."
+        },
+        {
+          "q": "Is wildkamperen toegestaan in Spanje?",
+          "a": "Kamperen valt onder de toerismewet van elke regio en mag alleen op aangewezen plekken. In de Comunitat Valenciana mag je niet kamperen buiten campings en erkende camperplaatsen. Slapen in een goed geparkeerde camper is geen kamperen."
+        },
+        {
+          "q": "Welke boetes staan er op verkeerd parkeren of kamperen?",
+          "a": "Dat hangt af van wie de boete oplegt. In het verkeer tot 100 € voor een lichte, 200 € voor een zware en 500 € voor een zeer zware overtreding, met 50 % korting als je binnen 20 dagen betaalt. Op het strand begint de Ley de Costas bij 40 € per vierkante meter per dag."
+        },
+        {
+          "q": "Mag ik wielkeggen gebruiken in Valencia?",
+          "a": "De landelijke regel staat wielkeggen voor de veiligheid toe, maar de verordening van Valencia noemt calzos de sujeción (keggen om het voertuig vast te zetten) als teken dat je blijft staan. In de straten van de stad raden we aan ze niet te gebruiken. Op een camperplaats of camping is het geen probleem."
+        }
+      ],
+      "cta": {
+        "text": "Huur onze camper in Valencia en ga op pad met de regels helder op een rij: deze gids en de lijst met gecontroleerde camperplaatsen gaan mee op je telefoon.",
         "button": "Bekijk data en prijs"
       }
     }
