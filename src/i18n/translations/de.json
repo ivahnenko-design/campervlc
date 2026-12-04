@@ -83,7 +83,7 @@
       "seats": "5 Sitzplätze",
       "beds": "5 Schlafplätze",
       "allIncluded": "Im Preis enthalten",
-      "dims": "7,48 × 2,3 × 3,3 m",
+      "dims": "7,48 × 2,35 × 3,3 m",
       "dimsLabel": "Länge × Breite × Höhe"
     },
     "tech": {
@@ -99,7 +99,7 @@
       "freshWater": "Frischwassertank",
       "fridge": "Kühlschrank mit Gefrierfach",
       "sockets": "Steckdosen 230V / 12V",
-      "engineValue": "Renault 2.2 Diesel, 165 PS",
+      "engineValue": "Renault Master 2.3 dCi Diesel, 163 PS",
       "freshWaterValue": "120 L"
     },
     "equip": {
