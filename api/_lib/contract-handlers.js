@@ -642,6 +642,7 @@ export function createContractHandlers({
             basePdfHash,
             signatureHash: c.guestSignature.signatureHash,
             emailCode: c.guestSignature.emailCode !== false,
+            cardAuthorization: c.guestSignature.consents?.cardAuthorization !== false,
           },
         });
         const signed = markSigned(contractNow, {

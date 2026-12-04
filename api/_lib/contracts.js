@@ -439,11 +439,16 @@ export const CONSENT_KEYS = [
   "languageNotice",
 ];
 
+// cardAuthorization is optional (owner, 2026-12-04): a guest may refuse it; the
+// signed PDF then records the refusal and later charges go through the deposit/platform.
+export const OPTIONAL_CONSENTS = ["cardAuthorization"];
+
 export function requireConsents(input = {}) {
   for (const key of CONSENT_KEYS) {
+    if (OPTIONAL_CONSENTS.includes(key)) continue;
     if (input[key] !== true) throw new ContractError("consent_required", `Missing consent: ${key}`);
   }
-  return Object.fromEntries(CONSENT_KEYS.map((k) => [k, true]));
+  return Object.fromEntries(CONSENT_KEYS.map((k) => [k, input[k] === true]));
 }
 
 const MAX_SIGNATURE_BYTES = 400_000;

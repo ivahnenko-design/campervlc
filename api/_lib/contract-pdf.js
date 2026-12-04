@@ -604,7 +604,12 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
   text("Declaraciones del Arrendatario", { size: 10.5, f: bold });
   para("- Ha leido y acepta el contrato (version indicada) y ha recibido una copia.", { indent: 4 });
   para("- Acepta firmar electronicamente con la misma validez que la firma en papel (apdo. 16).", { indent: 4 });
-  para("- Autoriza el uso de la tarjeta aportada para los cargos posteriores del apdo. 5.6.", { indent: 4 });
+  para(
+    meta.cardAuthorization === false
+      ? "- NO autoriza cargos posteriores en su tarjeta (apdo. 5.6): los importes del apdo. 5.6 se reclaman por otra via (fianza, plataforma o pago directo)."
+      : "- Autoriza el uso de la tarjeta aportada para los cargos posteriores del apdo. 5.6.",
+    { indent: 4 },
+  );
   para(
     "- Acepta expresamente que, si la causa le es imputable a el o a sus conductores, paga la grua, el deposito y la recuperacion del vehiculo, los abogados y gastos judiciales, los danos durante el transporte en ferry y la indemnizacion por paralizacion (apdos. 5.5, 5.9, 7.4 y 11.7).",
     { indent: 4 },

@@ -120,6 +120,9 @@ test("v9: bilingual contract PDF for every camper and the language consent is re
   assert.ok(CONSENT_KEYS.includes("languageNotice"));
   assert.deepEqual(Object.keys(requireConsents(CONSENTS)).sort(), [...CONSENT_KEYS].sort());
   assert.throws(() => requireConsents({ ...CONSENTS, languageNotice: false }), (e) => e instanceof ContractError && e.code === "consent_required");
+  // The card authorisation (5.6) is optional: the refusal is recorded, signing goes on.
+  assert.equal(requireConsents({ ...CONSENTS, cardAuthorization: false }).cardAuthorization, false);
+  assert.equal(requireConsents(CONSENTS).cardAuthorization, true);
 });
 
 test("licence: number optional, issue and expiry dates required", () => {
@@ -350,7 +353,7 @@ test("in person: guest sends data, staff verify, guest signs on the staff device
   await h.guest({ method: "POST", headers: ADMIN, body: { token: kToken, action: "sign", code: "999999", consents: CONSENTS, signature: fakePng() } }, wrong);
   assert.equal(wrong.code, 400);
   const noConsent = res();
-  await h.guest({ method: "POST", headers: ADMIN, body: { token: kToken, action: "sign", code, consents: { ...CONSENTS, cardAuthorization: false }, signature: fakePng() } }, noConsent);
+  await h.guest({ method: "POST", headers: ADMIN, body: { token: kToken, action: "sign", code, consents: { ...CONSENTS, dataProtection: false }, signature: fakePng() } }, noConsent);
   assert.equal(noConsent.body.code, "consent_required");
 
   tick(5_000);

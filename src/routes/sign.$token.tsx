@@ -1220,7 +1220,6 @@ function SignPage() {
   const allConsents = [
     "readContract",
     "electronicSignature",
-    "cardAuthorization",
     "liabilityClauses",
     "dataProtection",
     "languageNotice",
@@ -1570,8 +1569,8 @@ function SignPage() {
           {Object.entries(t.consents).map(([k, label]) => (
             <label
               key={k}
-              className={`flex items-start gap-2 ${tried && !consents[k] ? "rounded-md text-destructive ring-1 ring-destructive" : ""}`}
-              data-missing={(tried && !consents[k]) || undefined}
+              className={`flex items-start gap-2 ${tried && !consents[k] && k !== "cardAuthorization" ? "rounded-md text-destructive ring-1 ring-destructive" : ""}`}
+              data-missing={(tried && !consents[k] && k !== "cardAuthorization") || undefined}
             >
               <input
                 type="checkbox"
