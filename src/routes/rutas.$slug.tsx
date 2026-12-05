@@ -12,6 +12,15 @@ import {
 } from "@/data/routes-content";
 import { RouteMap, hasRouteMap } from "@/components/RouteMap";
 import { DEFAULT_LANGUAGE, hrefWithLanguage, resolveLanguage } from "@/i18n/language";
+import { articleImages, articleSchema } from "../../shared/article-schema.js";
+import contentMeta from "@/data/content-meta.json";
+import { guidesUi } from "@/data/guides";
+
+// Publication / last-change dates per page (git) and photo sizes: scripts/content-meta.mjs.
+const META = contentMeta as {
+  routes: Record<string, { published: string; modified: string }>;
+  images: Record<string, { width: number; height: number } | undefined>;
+};
 
 // Anchor text of the link back to the home page: the rental query people search in each language.
 const HOME_ANCHOR: Record<Lang, string> = {
@@ -55,6 +64,9 @@ export const Route = createFileRoute("/rutas/$slug")({
     const metaTitle = route.metaTitle[lang] ?? route.metaTitle.es;
     const metaDescription = route.metaDescription[lang] ?? route.metaDescription.es;
     const heroTitle = route.heroTitle[lang] ?? route.heroTitle.es;
+    const homeUrl = lang === DEFAULT_LANGUAGE ? `${base}/` : `${base}/?lang=${lang}`;
+    const dates: { published: string; modified: string } | undefined = META.routes[params.slug];
+    const heroSize = route.heroImage ? META.images[route.heroImage] : undefined;
     return {
       meta: [
         { title: metaTitle },
@@ -64,8 +76,12 @@ export const Route = createFileRoute("/rutas/$slug")({
         { property: "og:type", content: "article" },
         { property: "og:url", content: ogUrl },
         { property: "og:image", content: ogImage },
-        { property: "og:image:width", content: "1920" },
-        { property: "og:image:height", content: "720" },
+        ...(heroSize
+          ? [
+              { property: "og:image:width", content: String(heroSize.width) },
+              { property: "og:image:height", content: String(heroSize.height) },
+            ]
+          : []),
         { property: "og:site_name", content: "Camper Retreat VLC" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: metaTitle },
@@ -88,28 +104,24 @@ export const Route = createFileRoute("/rutas/$slug")({
       scripts: [
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: heroTitle,
-            description: metaDescription,
-            author: {
-              "@type": "Organization",
-              name: "Camper Retreat VLC",
-              url: base,
-            },
-            dateModified: ROUTE_DATE_MODIFIED,
-            publisher: {
-              "@type": "Organization",
-              name: "Camper Retreat VLC",
-              logo: {
-                "@type": "ImageObject",
-                url: "https://campervlc.com/logo.png",
-              },
-            },
-            url: ogUrl,
-            inLanguage: lang,
-          }),
+          children: JSON.stringify(
+            articleSchema({
+              url: ogUrl,
+              headline: heroTitle,
+              description: metaDescription,
+              lang,
+              datePublished: dates?.published,
+              dateModified: dates?.modified ?? ROUTE_DATE_MODIFIED,
+              images: articleImages(
+                route.heroImage ? { src: route.heroImage, ...heroSize } : undefined,
+                route.days.flatMap((d) => (d.image ? [{ src: d.image, ...META.images[d.image] }] : [])),
+              ),
+              breadcrumb: [
+                { name: guidesUi(lang).breadcrumbHome, item: homeUrl },
+                { name: heroTitle, item: ogUrl },
+              ],
+            }),
+          ),
         },
       ],
     };

@@ -1,0 +1,376 @@
+{
+  "guides": {
+    "alquilar-autocaravana-valencia": {
+      "published": "2026-10-08",
+      "modified": "2026-12-05"
+    },
+    "mejor-epoca-autocaravana-valencia": {
+      "published": "2026-10-08",
+      "modified": "2026-12-04"
+    },
+    "autocaravana-5-plazas-valencia": {
+      "published": "2026-10-08",
+      "modified": "2026-12-04"
+    },
+    "paises-autocaravana-alquiler": {
+      "published": "2026-11-19",
+      "modified": "2026-11-19"
+    },
+    "alquiler-autocaravanas-alicante": {
+      "published": "2026-12-02",
+      "modified": "2026-12-04"
+    },
+    "areas-autocaravanas-valencia": {
+      "published": "2026-12-02",
+      "modified": "2026-12-04"
+    },
+    "vaciar-aguas-autocaravana-valencia": {
+      "published": "2026-12-04",
+      "modified": "2026-12-04"
+    },
+    "pernoctar-autocaravana-normas": {
+      "published": "2026-12-04",
+      "modified": "2026-12-04"
+    }
+  },
+  "routes": {
+    "costa-blanca": {
+      "published": "2026-08-11",
+      "modified": "2026-11-26"
+    },
+    "valencia-barcelona": {
+      "published": "2026-08-11",
+      "modified": "2026-11-26"
+    },
+    "pais-vasco": {
+      "published": "2026-08-12",
+      "modified": "2026-11-26"
+    },
+    "andalucia": {
+      "published": "2026-08-12",
+      "modified": "2026-11-26"
+    },
+    "costa-cantabrica": {
+      "published": "2026-11-23",
+      "modified": "2026-11-26"
+    },
+    "portugal-norte": {
+      "published": "2026-11-23",
+      "modified": "2026-12-02"
+    },
+    "portugal-sur": {
+      "published": "2026-11-23",
+      "modified": "2026-12-02"
+    },
+    "festivales-2027": {
+      "published": "2026-08-21",
+      "modified": "2026-11-27"
+    },
+    "andorra-francia": {
+      "published": "2026-12-01",
+      "modified": "2026-12-02"
+    }
+  },
+  "images": {
+    "/images/routes/andorra-dia-1-montblanc.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/andorra-dia-2-seu-urgell.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/andorra-dia-3-roc-del-quer.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/andorra-dia-4-foix.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/andorra-dia-5-carcassonne.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/andorra-dia-6-collioure.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/andorra-dia-7-tarragona.jpg": {
+      "width": 1300,
+      "height": 683
+    },
+    "/images/routes/andorra-hero.jpg": {
+      "width": 1920,
+      "height": 720
+    },
+    "/images/routes/arenal-sound-burriana.jpg": {
+      "width": 1400,
+      "height": 933
+    },
+    "/images/routes/cant-dia-1-bilbao.jpg": {
+      "width": 1125,
+      "height": 492
+    },
+    "/images/routes/cant-dia-2-gaztelugatxe.jpg": {
+      "width": 1125,
+      "height": 492
+    },
+    "/images/routes/cant-dia-3-santander.jpg": {
+      "width": 1125,
+      "height": 492
+    },
+    "/images/routes/cant-dia-4-costa-quebrada.jpg": {
+      "width": 1400,
+      "height": 613
+    },
+    "/images/routes/cant-dia-5-secuoyas.jpg": {
+      "width": 844,
+      "height": 369
+    },
+    "/images/routes/cant-dia-6-asturias.jpg": {
+      "width": 1125,
+      "height": 492
+    },
+    "/images/routes/cant-dia-7-galicia.jpg": {
+      "width": 1125,
+      "height": 492
+    },
+    "/images/routes/costa-blanca-hero.jpg": {
+      "width": 1200,
+      "height": 675
+    },
+    "/images/routes/costa-cantabrica-hero.jpg": {
+      "width": 1125,
+      "height": 422
+    },
+    "/images/routes/dia-1-cullera.jpg": {
+      "width": 1920,
+      "height": 1080
+    },
+    "/images/routes/dia-1-granada.jpg": {
+      "width": 1400,
+      "height": 788
+    },
+    "/images/routes/dia-1-teruel.jpg": {
+      "width": 1400,
+      "height": 937
+    },
+    "/images/routes/dia-1-via-verde.jpg": {
+      "width": 1600,
+      "height": 700
+    },
+    "/images/routes/dia-10-regreso.jpg": {
+      "width": 1400,
+      "height": 909
+    },
+    "/images/routes/dia-2-albarracin-zaragoza.jpg": {
+      "width": 1400,
+      "height": 1050
+    },
+    "/images/routes/dia-2-alhambra.jpg": {
+      "width": 1400,
+      "height": 932
+    },
+    "/images/routes/dia-2-delta-ebro.jpg": {
+      "width": 1400,
+      "height": 933
+    },
+    "/images/routes/dia-2-denia-javea.jpg": {
+      "width": 1920,
+      "height": 1080
+    },
+    "/images/routes/dia-3-alpujarra.jpg": {
+      "width": 1400,
+      "height": 1036
+    },
+    "/images/routes/dia-3-calpe-altea.jpg": {
+      "width": 1600,
+      "height": 1079
+    },
+    "/images/routes/dia-3-pamplona.jpg": {
+      "width": 1400,
+      "height": 1050
+    },
+    "/images/routes/dia-3-tarragona-sitges.jpg": {
+      "width": 1400,
+      "height": 1023
+    },
+    "/images/routes/dia-4-barcelona.jpg": {
+      "width": 1400,
+      "height": 1056
+    },
+    "/images/routes/dia-4-raco-villajoyosa.jpg": {
+      "width": 1920,
+      "height": 1080
+    },
+    "/images/routes/dia-4-ronda.jpg": {
+      "width": 1400,
+      "height": 1050
+    },
+    "/images/routes/dia-4-san-sebastian.jpg": {
+      "width": 1400,
+      "height": 623
+    },
+    "/images/routes/dia-5-alicante.jpg": {
+      "width": 1920,
+      "height": 1080
+    },
+    "/images/routes/dia-5-regreso.jpg": {
+      "width": 1400,
+      "height": 1050
+    },
+    "/images/routes/dia-5-setenil-malaga.jpg": {
+      "width": 1400,
+      "height": 788
+    },
+    "/images/routes/dia-6-cabo-de-gata.jpg": {
+      "width": 1400,
+      "height": 933
+    },
+    "/images/routes/dia-6-gaztelugatxe-bilbao.jpg": {
+      "width": 1400,
+      "height": 899
+    },
+    "/images/routes/dia-8-cartagena.jpg": {
+      "width": 1400,
+      "height": 1050
+    },
+    "/images/routes/dia-8-rioja.jpg": {
+      "width": 1400,
+      "height": 788
+    },
+    "/images/routes/dia-9-calblanque.jpg": {
+      "width": 1400,
+      "height": 1047
+    },
+    "/images/routes/dia-9-soria.jpg": {
+      "width": 1400,
+      "height": 1047
+    },
+    "/images/routes/festivales-2027-hero.jpg": {
+      "width": 960,
+      "height": 640
+    },
+    "/images/routes/fib-benicassim.jpg": {
+      "width": 1400,
+      "height": 891
+    },
+    "/images/routes/hero-andalucia.jpg": {
+      "width": 1920,
+      "height": 1327
+    },
+    "/images/routes/hero-pais-vasco.jpg": {
+      "width": 1920,
+      "height": 1280
+    },
+    "/images/routes/hero-valencia-barcelona.jpg": {
+      "width": 1920,
+      "height": 1440
+    },
+    "/images/routes/low-festival-torrevieja.jpg": {
+      "width": 1400,
+      "height": 930
+    },
+    "/images/routes/medusa-cullera.jpg": {
+      "width": 1400,
+      "height": 729
+    },
+    "/images/routes/monegros-fraga.jpg": {
+      "width": 1400,
+      "height": 773
+    },
+    "/images/routes/norte-dia-1-merida.jpg": {
+      "width": 1600,
+      "height": 911
+    },
+    "/images/routes/norte-dia-10-salamanca.jpg": {
+      "width": 1600,
+      "height": 1071
+    },
+    "/images/routes/norte-dia-11-regreso.jpg": {
+      "width": 1125,
+      "height": 492
+    },
+    "/images/routes/norte-dia-2-evora.jpg": {
+      "width": 1600,
+      "height": 1098
+    },
+    "/images/routes/norte-dia-3-lisboa.jpg": {
+      "width": 1600,
+      "height": 1169
+    },
+    "/images/routes/norte-dia-4-sintra.jpg": {
+      "width": 1400,
+      "height": 612
+    },
+    "/images/routes/norte-dia-5-nazare.jpg": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/routes/norte-dia-6-aveiro.jpg": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/routes/norte-dia-7-porto.jpg": {
+      "width": 1125,
+      "height": 492
+    },
+    "/images/routes/norte-dia-8-porto.jpg": {
+      "width": 1125,
+      "height": 492
+    },
+    "/images/routes/norte-dia-9-douro.jpg": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/routes/portugal-norte-hero.jpg": {
+      "width": 1125,
+      "height": 422
+    },
+    "/images/routes/portugal-sur-hero.jpg": {
+      "width": 1600,
+      "height": 1068
+    },
+    "/images/routes/rocanrola-alicante.jpg": {
+      "width": 1400,
+      "height": 933
+    },
+    "/images/routes/rototom-benicassim.jpg": {
+      "width": 1400,
+      "height": 934
+    },
+    "/images/routes/sur-dia-1-cordoba.jpg": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/routes/sur-dia-2-sevilla.jpg": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/routes/sur-dia-3-tavira.jpg": {
+      "width": 1600,
+      "height": 1080
+    },
+    "/images/routes/sur-dia-4-benagil.jpg": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/routes/sur-dia-5-lagos.jpg": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/routes/sur-dia-6-sagres.jpg": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/routes/sur-dia-7-evora.jpg": {
+      "width": 1600,
+      "height": 1098
+    },
+    "/images/routes/sur-dia-8-regreso.jpg": {
+      "width": 1600,
+      "height": 608
+    }
+  }
+}

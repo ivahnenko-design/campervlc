@@ -18,9 +18,11 @@ import {
   resolveLanguage,
   type LanguageCode,
 } from "@/i18n/language";
+import { SITE, articleImages, articleSchema } from "../../shared/article-schema.js";
+import contentMeta from "@/data/content-meta.json";
 
-const SITE = "https://campervlc.com";
-const LOGO = "https://campervlc.com/logo.png";
+// Publication / last-change dates per page (git): scripts/content-meta.mjs.
+const GUIDE_DATES = contentMeta.guides as Record<string, { published: string; modified: string } | undefined>;
 
 // Spanish at the bare path, the other languages at ?lang=xx (same scheme as the sitemap).
 // Guides that show the checked list of service points, with the filters on at opening.
@@ -44,6 +46,7 @@ export const Route = createFileRoute("/guias/$slug")({
     const url = urlFor(params.slug, lang);
     const hero = guidePhoto(guide.heroImage);
     const ogImage = hero ? `${SITE}${hero.src}` : `${SITE}/images/og-home.jpg`;
+    const dates = GUIDE_DATES[params.slug];
     return {
       meta: [
         { title: guide.metaTitle },
@@ -77,43 +80,41 @@ export const Route = createFileRoute("/guias/$slug")({
       scripts: [
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "Article",
-                headline: guide.h1,
-                description: guide.metaDescription,
-                inLanguage: lang,
-                dateModified: guideDateModified(params.slug),
-                ...(hero ? { image: ogImage } : {}),
-                url,
-                mainEntityOfPage: url,
-                author: { "@type": "Organization", name: "Camper Retreat VLC", url: SITE },
-                publisher: {
-                  "@type": "Organization",
-                  name: "Camper Retreat VLC",
-                  logo: { "@type": "ImageObject", url: LOGO },
+          children: JSON.stringify(
+            articleSchema({
+              url,
+              headline: guide.h1,
+              description: guide.metaDescription,
+              lang,
+              datePublished: dates?.published,
+              dateModified: dates?.modified ?? guideDateModified(params.slug),
+              images: articleImages(
+                hero ?? { src: "/images/og-home.jpg" },
+                guide.sections.flatMap((s) => {
+                  const p = guidePhoto(s.image);
+                  return p ? [p] : [];
+                }),
+              ),
+              breadcrumb: [
+                { name: ui.breadcrumbHome, item: lang === DEFAULT_LANGUAGE ? `${SITE}/` : `${SITE}/?${LANGUAGE_QUERY_PARAM}=${lang}` },
+                {
+                  name: ui.label,
+                  item: lang === DEFAULT_LANGUAGE ? `${SITE}/guias` : `${SITE}/guias?${LANGUAGE_QUERY_PARAM}=${lang}`,
                 },
-              },
-              {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                  { "@type": "ListItem", position: 1, name: ui.breadcrumbHome, item: `${SITE}/` },
-                  { "@type": "ListItem", position: 2, name: ui.label, item: `${SITE}/guias` },
-                  { "@type": "ListItem", position: 3, name: guide.h1, item: url },
-                ],
-              },
-              {
-                "@type": "FAQPage",
-                mainEntity: guide.faq.map((f) => ({
-                  "@type": "Question",
-                  name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
-                })),
-              },
-            ],
-          }),
+                { name: guide.h1, item: url },
+              ],
+              extra: [
+                {
+                  "@type": "FAQPage",
+                  mainEntity: guide.faq.map((f) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a },
+                  })),
+                },
+              ],
+            }),
+          ),
         },
       ],
     };

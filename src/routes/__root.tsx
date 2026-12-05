@@ -133,7 +133,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@graph": [
             {
-              "@type": ["LocalBusiness", "RentalCarDealer"],
+              "@type": ["LocalBusiness", "AutoRental"],
               "@id": "https://campervlc.com/#business",
               name: "Camper Retreat VLC",
               url: "https://campervlc.com/",
