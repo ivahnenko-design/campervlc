@@ -254,6 +254,7 @@ function RootComponent() {
 
 function RootHead() {
   const { t, i18n } = useTranslation();
+  const router = useRouter();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   // Existing visitors kept their choice in localStorage, which the server cannot
@@ -266,7 +267,14 @@ function RootHead() {
     );
     if (hasExplicitLang) return;
     const stored = readStoredLanguage();
-    if (stored && stored !== i18n.language) void i18n.changeLanguage(stored);
+    if (stored && stored !== i18n.language) {
+      // Page texts (guides, routes, conditions) come from the loaders in the page's
+      // language: reload them in the adopted one once its interface texts are in.
+      void i18n.changeLanguage(stored).then(() => {
+        document.documentElement.lang = stored;
+        void router.invalidate();
+      });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

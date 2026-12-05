@@ -3,27 +3,12 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, MapPin, Lightbulb, ChevronLeft, BadgeCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import {
-  ROUTE_PAGES,
-  getRouteBySlug,
-  ROUTE_BYLINE,
-  ROUTE_DATE_MODIFIED,
-  type Lang,
-  type RouteContent,
-} from "@/data/routes-content";
+import type { Lang } from "@/data/routes-content";
 import { RouteMap, hasRouteMap } from "@/components/RouteMap";
 import { Img } from "@/components/Img";
-import { DEFAULT_LANGUAGE, hrefWithLanguage, resolveLanguage } from "@/i18n/language";
-import { articleImages, articleSchema } from "../../shared/article-schema.js";
-import contentMeta from "@/data/content-meta.json";
-import { guidesUi } from "@/data/guides";
+import { hrefWithLanguage, resolveLanguage } from "@/i18n/language";
 import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
-
-// Publication / last-change dates per page (git) and photo sizes: scripts/content-meta.mjs.
-const META = contentMeta as {
-  routes: Record<string, { published: string; modified: string }>;
-  images: Record<string, { width: number; height: number } | undefined>;
-};
+import { fetchRoutePage, type RoutePageData } from "@/lib/content.functions";
 
 // Anchor text of the link back to the home page: the rental query people search in each language.
 const HOME_ANCHOR: Record<Lang, string> = {
@@ -53,87 +38,14 @@ const RELATED_GUIDE: Partial<Record<string, { path: string; text: Record<Lang, s
 };
 
 export const Route = createFileRoute("/rutas/$slug")({
-  head: ({ params }) => {
-    const route = getRouteBySlug(params.slug);
-    if (!route) return { meta: [{ title: "Ruta no encontrada" }] };
-    const base = "https://campervlc.com";
-    const langs: Lang[] = ["es", "en", "de", "it", "nl", "ru", "uk"];
-    // Rendered in the visitor's language on the server, with that language's own
-    // canonical (Spanish at the bare path, others at ?lang=xx) so every version can be indexed.
-    const lang = resolveLanguage() as Lang;
-    const urlFor = (l: Lang) => (l === DEFAULT_LANGUAGE ? `${base}/rutas/${params.slug}` : `${base}/rutas/${params.slug}?lang=${l}`);
-    const ogImage = route.heroImage ? `${base}${route.heroImage}` : `${base}/images/og-home.jpg`;
-    const ogUrl = urlFor(lang);
-    const metaTitle = route.metaTitle[lang] ?? route.metaTitle.es;
-    const metaDescription = route.metaDescription[lang] ?? route.metaDescription.es;
-    const heroTitle = route.heroTitle[lang] ?? route.heroTitle.es;
-    const homeUrl = lang === DEFAULT_LANGUAGE ? `${base}/` : `${base}/?lang=${lang}`;
-    const dates: { published: string; modified: string } | undefined = META.routes[params.slug];
-    const heroSize = route.heroImage ? META.images[route.heroImage] : undefined;
-    return {
-      meta: [
-        { title: metaTitle },
-        { name: "description", content: metaDescription },
-        { property: "og:title", content: metaTitle },
-        { property: "og:description", content: metaDescription },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: ogUrl },
-        { property: "og:image", content: ogImage },
-        ...(heroSize
-          ? [
-              { property: "og:image:width", content: String(heroSize.width) },
-              { property: "og:image:height", content: String(heroSize.height) },
-            ]
-          : []),
-        { property: "og:site_name", content: "Camper Retreat VLC" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: metaTitle },
-        { name: "twitter:description", content: metaDescription },
-        { name: "twitter:image", content: ogImage },
-        ...langs.filter((l) => l !== lang).map((l) => ({
-          property: "og:locale:alternate",
-          content: l,
-        })),
-      ],
-      links: [
-        { rel: "canonical", href: ogUrl },
-        { rel: "alternate", hrefLang: "x-default", href: urlFor(DEFAULT_LANGUAGE) },
-        ...langs.map((l) => ({
-          rel: "alternate",
-          hrefLang: l,
-          href: urlFor(l),
-        })),
-      ],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify(
-            articleSchema({
-              url: ogUrl,
-              headline: heroTitle,
-              description: metaDescription,
-              lang,
-              datePublished: dates?.published,
-              dateModified: dates?.modified ?? ROUTE_DATE_MODIFIED,
-              images: articleImages(
-                route.heroImage ? { src: route.heroImage, ...heroSize } : undefined,
-                route.days.flatMap((d) => (d.image ? [{ src: d.image, ...META.images[d.image] }] : [])),
-              ),
-              breadcrumb: [
-                { name: guidesUi(lang).breadcrumbHome, item: homeUrl },
-                { name: heroTitle, item: ogUrl },
-              ],
-            }),
-          ),
-        },
-      ],
-    };
+  // The route in the page's language, read on the server (src/lib/content.functions.ts);
+  // head() uses the title, canonical, hreflang and JSON-LD built there.
+  loader: async ({ params }) => {
+    const data = await fetchRoutePage({ data: { slug: params.slug, lang: resolveLanguage() } });
+    if (!data) throw notFound();
+    return data;
   },
-  loader: ({ params }) => {
-    const route = getRouteBySlug(params.slug);
-    if (!route) throw notFound();
-    return route;
-  },
+  head: ({ loaderData }) => loaderData?.head ?? { meta: [{ title: "Ruta no encontrada" }] },
   component: RoutePageComponent,
   notFoundComponent: () => (
     <div className="bg-background text-foreground min-h-screen flex items-center justify-center">
@@ -144,10 +56,9 @@ export const Route = createFileRoute("/rutas/$slug")({
 
 function RoutePageComponent() {
   const { i18n } = useTranslation();
-  // The loader throws notFound() when the slug is unknown, so by the time this
-  // renders the route is always present; the cast narrows it for TypeScript.
-  const route = Route.useLoaderData() as RouteContent;
-  const lang = (i18n.language?.slice(0, 2) as Lang) ?? "es";
+  // Texts come reduced to the page's language (`lang`); the loader throws
+  // notFound() for an unknown slug, so the route is always present here.
+  const { route, lang, byline, others } = Route.useLoaderData() as RoutePageData;
 
   const t = <T extends Record<Lang, string>>(field: T): string =>
     field[lang] ?? field.es;
@@ -179,7 +90,7 @@ function RoutePageComponent() {
 
           <p className="mt-5 flex items-start gap-1.5 text-xs text-muted-foreground/70">
             <BadgeCheck className="h-3.5 w-3.5 shrink-0 mt-px text-primary/60" aria-hidden="true" />
-            <span>{route.byline ? t(route.byline) : (ROUTE_BYLINE[lang] ?? ROUTE_BYLINE.es)}</span>
+            <span>{byline}</span>
           </p>
         </div>
       </section>
@@ -312,10 +223,10 @@ function RoutePageComponent() {
           <div>
             <h2 className="font-display text-xl text-foreground mb-4">{routesUi(lang).otherRoutes}</h2>
             <ul className="space-y-2 text-sm">
-              {ROUTE_PAGES.filter((r) => r.slug !== route.slug).map((r) => (
+              {others.map((r) => (
                 <li key={r.slug}>
                   <Link to="/rutas/$slug" params={{ slug: r.slug }} className="text-primary underline-offset-4 hover:underline">
-                    {r.heroTitle[lang] ?? r.heroTitle.es}
+                    {r.title}
                   </Link>
                 </li>
               ))}

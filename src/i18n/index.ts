@@ -1,18 +1,10 @@
-import i18n, { type i18n as I18nInstance } from "i18next";
+import i18n, { type i18n as I18nInstance, type BackendModule, type ResourceKey } from "i18next";
 import { initReactI18next } from "react-i18next";
-
-import es from "./translations/es.json";
-import en from "./translations/en.json";
-import uk from "./translations/uk.json";
-import ru from "./translations/ru.json";
-import de from "./translations/de.json";
-import it from "./translations/it.json";
-import nl from "./translations/nl.json";
 
 import {
   DEFAULT_LANGUAGE,
   LANGUAGE_CODES,
-  LANGUAGES,
+  normalizeLanguage,
   resolveLanguage,
   type LanguageCode,
 } from "./language";
@@ -31,14 +23,29 @@ export {
   type LanguageCode,
 } from "./language";
 
-const resources = {
-  es: { translation: es },
-  en: { translation: en },
-  uk: { translation: uk },
-  ru: { translation: ru },
-  de: { translation: de },
-  it: { translation: it },
-  nl: { translation: nl },
+type Translation = Record<string, ResourceKey>;
+
+// Interface texts, one JSON per language. The server bundles all of them (every request
+// may need another language). The browser gets only the page's language: the client
+// entry (src/client.tsx) loads it before hydration, and any other language is fetched
+// when i18next switches to it.
+const LAZY = import.meta.glob<Translation>("./translations/*.json", { import: "default" });
+const EAGER = import.meta.env.SSR
+  ? import.meta.glob<Translation>("./translations/*.json", { import: "default", eager: true })
+  : {};
+const file = (lang: string) => `./translations/${lang}.json`;
+
+const lazyBackend: BackendModule = {
+  type: "backend",
+  init() {},
+  read(lang, _ns, callback) {
+    const load = LAZY[file(normalizeLanguage(lang) ?? DEFAULT_LANGUAGE)];
+    if (!load) return callback(new Error(`no translation for ${lang}`), false);
+    load().then(
+      (data) => callback(null, data),
+      (error: Error) => callback(error, false),
+    );
+  },
 };
 
 // The browser language detector is deliberately NOT used: it only works on the
@@ -46,15 +53,45 @@ const resources = {
 // disagreed with it. The language is resolved from the request instead (see
 // ./language) and the detected value is handed to the client via <html lang>.
 if (!i18n.isInitialized) {
-  i18n.use(initReactI18next).init({
-    resources,
-    // On the server the per-request language comes from cloneInstance below, so
-    // this singleton just needs a valid default. Calling resolveLanguage() here
-    // would run outside a request context.
-    lng: typeof document !== "undefined" ? resolveLanguage() : DEFAULT_LANGUAGE,
+  const common = {
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: LANGUAGE_CODES,
     interpolation: { escapeValue: false },
+  };
+  if (import.meta.env.SSR) {
+    i18n.use(initReactI18next).init({
+      ...common,
+      resources: Object.fromEntries(
+        LANGUAGE_CODES.map((l) => [l, { translation: EAGER[file(l)] }]),
+      ),
+      // On the server the per-request language comes from cloneInstance below, so
+      // this singleton just needs a valid default. Calling resolveLanguage() here
+      // would run outside a request context.
+      lng: DEFAULT_LANGUAGE,
+    });
+  } else {
+    // Initialised by loadPageLanguage() in the client entry, with the page's
+    // language already loaded, before React hydrates.
+    i18n.use(lazyBackend).use(initReactI18next);
+  }
+}
+
+/**
+ * Client entry: load the page's language (and Spanish, the fallback for a missing
+ * key) and initialise i18next with it, so the first render matches the server HTML.
+ * Resolves only once those files are in.
+ */
+export async function loadPageLanguage(): Promise<void> {
+  if (i18n.isInitialized) return;
+  const lng = resolveLanguage();
+  await i18n.init({
+    fallbackLng: DEFAULT_LANGUAGE,
+    supportedLngs: LANGUAGE_CODES,
+    interpolation: { escapeValue: false },
+    lng,
+    // Spanish stays the fallback for a missing key, as on the server (i18next
+    // loads it next to a non-Spanish page language).
+    preload: [lng],
   });
 }
 

@@ -24,8 +24,9 @@ const MANIFEST = join(root, "src/data/image-variants.json");
 const WIDTHS = [480, 960, 1600];
 const WEBP = { quality: 72, effort: 5 };
 const AVIF = { quality: 48, effort: 4 };
-// Signed contracts render this one into PDFs; the og image is only ever fetched as JPG.
-const SKIP = [/^\/images\/acta\//, /^\/images\/og-home\.jpg$/];
+// Signed contracts render this one into PDFs; the og image is only ever fetched as JPG;
+// the home map snapshot (images/map/) ships its own AVIF/WebP at the exact size.
+const SKIP = [/^\/images\/acta\//, /^\/images\/og-home\.jpg$/, /^\/images\/map\//];
 
 const args = new Set(process.argv.slice(2));
 const CHECK = args.has("--check");
