@@ -67,6 +67,21 @@ const alternates = (urlFor: (l: LanguageCode) => string) => [
 
 const T = { es, en, de, it, nl, ru, uk } as const;
 
+/**
+ * Font of the hero title (the home page's LCP element), preloaded so the title
+ * paints in it without waiting for the stylesheet: Archivo for Latin scripts,
+ * Roboto Condensed for the Cyrillic title (Archivo has no Cyrillic). src/fonts.css.
+ */
+const HERO_FONT: Record<LanguageCode, string> = {
+  es: "/fonts/archivo-v25-latin-900.woff2",
+  en: "/fonts/archivo-v25-latin-900.woff2",
+  de: "/fonts/archivo-v25-latin-900.woff2",
+  it: "/fonts/archivo-v25-latin-900.woff2",
+  nl: "/fonts/archivo-v25-latin-900.woff2",
+  ru: "/fonts/roboto-condensed-v31-cyrillic-900.woff2",
+  uk: "/fonts/roboto-condensed-v31-cyrillic-900.woff2",
+};
+
 export const fetchHomeHead = createServerFn({ method: "GET" })
   .validator(validateLang)
   .handler(({ data: { lang } }): { lang: LanguageCode; head: PageHead } => {
@@ -97,6 +112,7 @@ export const fetchHomeHead = createServerFn({ method: "GET" })
         ],
         scripts: [{ type: "application/ld+json", children: JSON.stringify(faqSchema) }],
         links: [
+          { rel: "preload", as: "font", type: "font/woff2", href: HERO_FONT[lang], crossOrigin: "anonymous" },
           { rel: "canonical", href: url },
           ...alternates((l) => (l === DEFAULT_LANGUAGE ? `${SITE}/` : `${SITE}/?${LANGUAGE_QUERY_PARAM}=${l}`)),
         ],
