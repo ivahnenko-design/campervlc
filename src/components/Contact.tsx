@@ -2,6 +2,7 @@ import { track } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
 import { MapPin, Instagram, MessageCircle, Clock, Navigation, ExternalLink } from "lucide-react";
 import { SectionHeader } from "./Fleet";
+import { Img } from "./Img";
 import {
   buildWhatsAppLink,
   INSTAGRAM_URL,
@@ -76,8 +77,9 @@ export function Contact() {
               onClick={() => track("click_map", { action: "open" })}
               className="block"
             >
-              <img
+              <Img
                 src="/images/map-pickup.jpg"
+                sizes="(min-width: 1024px) 600px, 100vw"
                 alt={t("contact.map_alt")}
                 width={1200}
                 height={640}

@@ -10,6 +10,7 @@ import { type Camper } from "@/data/fleet";
 import { MULTI_CAMPER, useChosenCamper } from "@/lib/vehicle-choice";
 import { CitySwitch } from "./CitySwitch";
 import { Lightbox } from "./Lightbox";
+import { Img } from "./Img";
 import { buildWhatsAppLink } from "@/lib/constants";
 import { comingSoonVehicles } from "../../shared/vehicles.js";
 
@@ -56,7 +57,7 @@ function Showcase({ camper, onDetails, onPhoto }: { camper: Camper; onDetails: (
     <div className="mt-12">
       <div className="relative overflow-hidden rounded-3xl border border-border/60">
         <button type="button" onClick={() => onPhoto(0)} className="block w-full cursor-zoom-in" aria-label={t("fleet.showcase.photos", { n: photos.length })}>
-          <img src={camper.image} alt={camper.name} loading="lazy" className="h-[340px] w-full object-cover sm:h-[460px] lg:h-[520px]" />
+          <Img src={camper.image} alt={camper.name} loading="lazy" sizes="(min-width: 1280px) 1216px, 100vw" className="h-[340px] w-full object-cover sm:h-[460px] lg:h-[520px]" />
         </button>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/80 via-background/10 to-background/80" />
         <button
@@ -80,7 +81,7 @@ function Showcase({ camper, onDetails, onPhoto }: { camper: Camper; onDetails: (
       <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
         {tiles.map((tile) => (
           <figure key={tile.src} onClick={() => onPhoto(tile.at)} className="relative cursor-zoom-in overflow-hidden rounded-2xl border border-border/60">
-            <img src={tile.src} alt={tile.label} loading="lazy" className="aspect-square w-full object-cover sm:aspect-[16/10]" />
+            <Img src={tile.src} alt={tile.label} loading="lazy" sizes="(min-width: 1280px) 400px, 33vw" className="aspect-square w-full object-cover sm:aspect-[16/10]" />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-2 pt-6 text-xs font-semibold text-white sm:px-4 sm:pb-3 sm:pt-8 sm:text-sm">
               {tile.label}
             </figcaption>

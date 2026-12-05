@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Check, Gift, LayoutDashboard, Menu, X } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { guidesUi } from "@/data/guides";
+import { guidesUi } from "@/data/guides-ui";
 
 /** Guide with the season calendar and nightly prices, linked from the menu. */
 const PRICES_GUIDE = "mejor-epoca-autocaravana-valencia";

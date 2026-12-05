@@ -8,6 +8,12 @@ import { googleLook } from "@/lib/map-look";
  * Every route on one interactive map (the first screen of the home page). The parent
  * owns which route is selected: its cards and the lines on the map select the same one.
  * Data: src/data/routes-overview.json (scripts/route-overview.mjs).
+ *
+ * The first paint is a snapshot of this map (public/images/map/routes-overview-*.{avif,webp,jpg},
+ * a screenshot of the live map without its controls). MapLibre (~300 KB JS) and the tiles
+ * (1-2 MB) load only when the visitor reaches for the map (pointer, touch, focus, or a
+ * route card selected), or by themselves once the page is idle on a desktop with a mouse.
+ * Phones never pay for the live map until it is used.
  */
 
 interface Overview {
@@ -94,10 +100,39 @@ export function RoutesOverviewMap({
   pick.current = onActive;
   const [routes, setRoutes] = useState<Overview[]>([]);
   const [ready, setReady] = useState(false);
+  const [live, setLive] = useState(false);
+  const goLive = () => setLive(true);
+
+  // A route picked on the cards needs the live map to show it.
+  useEffect(() => {
+    if (active) setLive(true);
+  }, [active]);
+
+  // Desktop with a mouse and no data saver: load the live map when the page is idle.
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData || !window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) return;
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const schedule = () => {
+      timer = window.setTimeout(() => {
+        if (typeof window.requestIdleCallback === "function") {
+          idle = window.requestIdleCallback(() => setLive(true), { timeout: 3000 });
+        } else setLive(true);
+      }, 1500);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    return () => {
+      window.removeEventListener("load", schedule);
+      if (timer) window.clearTimeout(timer);
+      if (idle !== undefined) window.cancelIdleCallback?.(idle);
+    };
+  }, []);
 
   useEffect(() => {
     const el = box.current;
-    if (!el) return;
+    if (!el || !live) return;
     let dead = false;
     const io = new IntersectionObserver(
       (entries) => {
@@ -194,7 +229,7 @@ export function RoutesOverviewMap({
     };
     // Built once per language; the names only decide which routes are drawn.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang]);
+  }, [lang, live]);
 
   // Highlight the chosen route, fade the rest and frame it.
   useEffect(() => {
@@ -217,11 +252,35 @@ export function RoutesOverviewMap({
       className="relative overflow-hidden rounded-2xl border border-border/60 bg-surface"
       role="region"
       aria-label={tx.label}
+      onPointerEnter={goLive}
+      onPointerDown={goLive}
+      onTouchStart={goLive}
+      onFocus={goLive}
     >
       {!ready && (
-        <div className="absolute inset-0 flex items-center justify-center gap-2 bg-[#0d2146] text-sm text-white/60">
-          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-primary" />
-          {tx.label}
+        <div className="absolute inset-0 bg-[#0d2146]">
+          <picture className="contents">
+            <source media="(max-width: 639px)" type="image/avif" srcSet="/images/map/routes-overview-mobile.avif" />
+            <source media="(max-width: 639px)" type="image/webp" srcSet="/images/map/routes-overview-mobile.webp" />
+            <source media="(max-width: 639px)" srcSet="/images/map/routes-overview-mobile.jpg" />
+            <source type="image/avif" srcSet="/images/map/routes-overview-desktop.avif" />
+            <source type="image/webp" srcSet="/images/map/routes-overview-desktop.webp" />
+            <img
+              src="/images/map/routes-overview-desktop.jpg"
+              alt={tx.label}
+              width={1214}
+              height={560}
+              fetchPriority="high"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </picture>
+          {live && (
+            <span className="absolute left-3 top-3 flex items-center gap-2 rounded-full bg-background/80 px-3 py-1.5 text-xs text-foreground/80 backdrop-blur">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+              {tx.label}
+            </span>
+          )}
         </div>
       )}
       <div ref={box} className={`h-[420px] w-full sm:h-[560px] ${ready ? "" : "opacity-0"}`} />

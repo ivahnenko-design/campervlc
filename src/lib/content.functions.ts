@@ -1,0 +1,415 @@
+// Page texts (guides, routes, rental conditions, home meta) are read on the server only.
+// Each page's loader asks for its own page in its own language; the server render gets
+// it directly, a client-side navigation fetches just that page over the server-function
+// endpoint. So the browser never downloads all guides / routes / conditions in all 7
+// languages, which used to be preloaded on every page.
+//
+// The head (title, description, canonical, hreflang, JSON-LD) of these pages is built
+// here too, from the same data, and handed to head() through the loader data.
+import { createServerFn } from "@tanstack/react-start";
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGE_CODES,
+  LANGUAGE_QUERY_PARAM,
+  normalizeLanguage,
+  type LanguageCode,
+} from "@/i18n/language";
+import { GUIDE_SLUGS, getGuide, guideDateModified, guidesUi, type Guide, type GuidesUi } from "@/data/guides";
+import { guidePhoto } from "@/data/guide-photos";
+import {
+  ROUTE_PAGES,
+  ROUTE_BYLINE,
+  ROUTE_DATE_MODIFIED,
+  getRouteBySlug,
+  type Lang,
+  type RouteContent,
+} from "@/data/routes-content";
+import { CONDITIONS_META, CONDITIONS_PATH, conditionsText } from "@/data/conditions";
+import { FAQ_ITEMS } from "@/data/faq";
+import contentMeta from "@/data/content-meta.json";
+import { SITE, articleImages, articleSchema } from "../../shared/article-schema.js";
+
+import es from "@/i18n/translations/es.json";
+import en from "@/i18n/translations/en.json";
+import de from "@/i18n/translations/de.json";
+import it from "@/i18n/translations/it.json";
+import nl from "@/i18n/translations/nl.json";
+import ru from "@/i18n/translations/ru.json";
+import uk from "@/i18n/translations/uk.json";
+
+/** What a route's head() returns, built on the server. */
+export interface PageHead {
+  meta: Record<string, string>[];
+  links: Record<string, string>[];
+  scripts?: { type: string; children: string }[];
+}
+
+type LangInput = { lang?: string };
+type SlugInput = { slug?: string; lang?: string };
+
+const langOf = (v: unknown): LanguageCode =>
+  normalizeLanguage(typeof v === "string" ? v : null) ?? DEFAULT_LANGUAGE;
+const validateLang = (input: LangInput | undefined) => ({ lang: langOf(input?.lang) });
+const validateSlug = (input: SlugInput | undefined) => ({
+  slug: typeof input?.slug === "string" ? input.slug : "",
+  lang: langOf(input?.lang),
+});
+
+const withLang = (path: string, lang: LanguageCode) =>
+  lang === DEFAULT_LANGUAGE ? `${SITE}${path}` : `${SITE}${path}?${LANGUAGE_QUERY_PARAM}=${lang}`;
+
+const alternates = (urlFor: (l: LanguageCode) => string) => [
+  { rel: "alternate", hrefLang: "x-default", href: urlFor(DEFAULT_LANGUAGE) },
+  ...LANGUAGE_CODES.map((l) => ({ rel: "alternate", hrefLang: l, href: urlFor(l) })),
+];
+
+// ─── Home ────────────────────────────────────────────────────────────────────
+
+const T = { es, en, de, it, nl, ru, uk } as const;
+
+/**
+ * Font of the hero title (the home page's LCP element), preloaded so the title
+ * paints in it without waiting for the stylesheet: Archivo for Latin scripts,
+ * Roboto Condensed for the Cyrillic title (Archivo has no Cyrillic). src/fonts.css.
+ */
+const HERO_FONT: Record<LanguageCode, string> = {
+  es: "/fonts/archivo-v25-latin-900.woff2",
+  en: "/fonts/archivo-v25-latin-900.woff2",
+  de: "/fonts/archivo-v25-latin-900.woff2",
+  it: "/fonts/archivo-v25-latin-900.woff2",
+  nl: "/fonts/archivo-v25-latin-900.woff2",
+  ru: "/fonts/roboto-condensed-v31-cyrillic-900.woff2",
+  uk: "/fonts/roboto-condensed-v31-cyrillic-900.woff2",
+};
+
+export const fetchHomeHead = createServerFn({ method: "GET" })
+  .validator(validateLang)
+  .handler(({ data: { lang } }): { lang: LanguageCode; head: PageHead } => {
+    const { title, description } = T[lang].meta;
+    const url = lang === DEFAULT_LANGUAGE ? `${SITE}/` : `${SITE}/?${LANGUAGE_QUERY_PARAM}=${lang}`;
+    const faq = T[lang].faq as Record<string, string>;
+    // FAQPage data in the page's language: the same questions the FAQ section shows.
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQ_ITEMS.map((n) => ({
+        "@type": "Question",
+        name: faq[`q${n}`],
+        acceptedAnswer: { "@type": "Answer", text: faq[`a${n}`] },
+      })),
+    };
+    return {
+      lang,
+      head: {
+        meta: [
+          { title },
+          { name: "description", content: description },
+          { property: "og:title", content: title },
+          { property: "og:description", content: description },
+          { property: "og:url", content: url },
+          { name: "twitter:title", content: title },
+          { name: "twitter:description", content: description },
+        ],
+        scripts: [{ type: "application/ld+json", children: JSON.stringify(faqSchema) }],
+        links: [
+          { rel: "preload", as: "font", type: "font/woff2", href: HERO_FONT[lang], crossOrigin: "anonymous" },
+          { rel: "canonical", href: url },
+          ...alternates((l) => (l === DEFAULT_LANGUAGE ? `${SITE}/` : `${SITE}/?${LANGUAGE_QUERY_PARAM}=${l}`)),
+        ],
+      },
+    };
+  });
+
+// ─── Rental conditions ───────────────────────────────────────────────────────
+
+export const fetchConditionsPage = createServerFn({ method: "GET" })
+  .validator(validateLang)
+  .handler(({ data: { lang } }): { lang: LanguageCode; markdown: string; head: PageHead } => {
+    const meta = CONDITIONS_META[lang];
+    const url = withLang(CONDITIONS_PATH, lang);
+    return {
+      lang,
+      markdown: conditionsText(lang),
+      head: {
+        meta: [
+          { title: meta.title },
+          { name: "description", content: meta.description },
+          { property: "og:title", content: meta.title },
+          { property: "og:description", content: meta.description },
+          { property: "og:type", content: "website" },
+          { property: "og:url", content: url },
+          { property: "og:site_name", content: "Camper Retreat VLC" },
+          { property: "og:image", content: `${SITE}/images/og-home.jpg` },
+          { name: "twitter:card", content: "summary" },
+          { name: "twitter:title", content: meta.title },
+          { name: "twitter:description", content: meta.description },
+        ],
+        links: [{ rel: "canonical", href: url }, ...alternates((l) => withLang(CONDITIONS_PATH, l))],
+      },
+    };
+  });
+
+// ─── Guides ──────────────────────────────────────────────────────────────────
+
+// Publication / last-change dates per page (git): scripts/content-meta.mjs.
+const META = contentMeta as {
+  guides: Record<string, { published: string; modified: string } | undefined>;
+  routes: Record<string, { published: string; modified: string } | undefined>;
+  images: Record<string, { width: number; height: number } | undefined>;
+};
+
+export interface GuideLink {
+  slug: string;
+  h1: string;
+  metaDescription: string;
+}
+
+export interface GuidePageData {
+  lang: LanguageCode;
+  slug: string;
+  guide: Guide;
+  ui: GuidesUi;
+  /** The other guides, for "more guides". */
+  others: GuideLink[];
+  head: PageHead;
+}
+
+const guideLinks = (lang: LanguageCode): GuideLink[] =>
+  GUIDE_SLUGS.map((slug) => {
+    const g = getGuide(lang, slug)!;
+    return { slug, h1: g.h1, metaDescription: g.metaDescription };
+  });
+
+function guideHead(slug: string, lang: LanguageCode, guide: Guide, ui: GuidesUi): PageHead {
+  const url = withLang(`/guias/${slug}`, lang);
+  const hero = guidePhoto(guide.heroImage);
+  const ogImage = hero ? `${SITE}${hero.src}` : `${SITE}/images/og-home.jpg`;
+  const dates = META.guides[slug];
+  return {
+    meta: [
+      { title: guide.metaTitle },
+      { name: "description", content: guide.metaDescription },
+      { property: "og:title", content: guide.metaTitle },
+      { property: "og:description", content: guide.metaDescription },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: url },
+      { property: "og:image", content: ogImage },
+      ...(hero
+        ? [
+            { property: "og:image:width", content: String(hero.width) },
+            { property: "og:image:height", content: String(hero.height) },
+          ]
+        : []),
+      { property: "og:site_name", content: "Camper Retreat VLC" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: guide.metaTitle },
+      { name: "twitter:description", content: guide.metaDescription },
+      { name: "twitter:image", content: ogImage },
+    ],
+    links: [{ rel: "canonical", href: url }, ...alternates((l) => withLang(`/guias/${slug}`, l))],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          articleSchema({
+            url,
+            headline: guide.h1,
+            description: guide.metaDescription,
+            lang,
+            datePublished: dates?.published,
+            dateModified: dates?.modified ?? guideDateModified(slug),
+            images: articleImages(
+              hero ?? { src: "/images/og-home.jpg" },
+              guide.sections.flatMap((s) => {
+                const p = guidePhoto(s.image);
+                return p ? [p] : [];
+              }),
+            ),
+            breadcrumb: [
+              { name: ui.breadcrumbHome, item: lang === DEFAULT_LANGUAGE ? `${SITE}/` : `${SITE}/?${LANGUAGE_QUERY_PARAM}=${lang}` },
+              { name: ui.label, item: withLang("/guias", lang) },
+              { name: guide.h1, item: url },
+            ],
+            extra: [
+              {
+                "@type": "FAQPage",
+                mainEntity: guide.faq.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              },
+            ],
+          }),
+        ),
+      },
+    ],
+  };
+}
+
+/** One guide in one language; null when the slug does not exist. */
+export const fetchGuidePage = createServerFn({ method: "GET" })
+  .validator(validateSlug)
+  .handler(({ data: { slug, lang } }): GuidePageData | null => {
+    if (!GUIDE_SLUGS.includes(slug)) return null;
+    const guide = getGuide(lang, slug)!;
+    const ui = guidesUi(lang);
+    return {
+      lang,
+      slug,
+      guide,
+      ui,
+      others: guideLinks(lang).filter((g) => g.slug !== slug),
+      head: guideHead(slug, lang, guide, ui),
+    };
+  });
+
+/** Titles and descriptions of every guide in one language, for /guias. */
+export const fetchGuideList = createServerFn({ method: "GET" })
+  .validator(validateLang)
+  .handler(({ data: { lang } }): { lang: LanguageCode; guides: GuideLink[] } => ({
+    lang,
+    guides: guideLinks(lang),
+  }));
+
+// ─── Routes ──────────────────────────────────────────────────────────────────
+
+const LANG_KEYS = new Set<string>(LANGUAGE_CODES);
+
+/** A { es, en, … } text record: every key is a language and Spanish is there. */
+function isLangRecord(v: unknown): v is Record<string, string> {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return false;
+  const keys = Object.keys(v);
+  return keys.length > 0 && typeof (v as Record<string, unknown>).es === "string" && keys.every((k) => LANG_KEYS.has(k));
+}
+
+/**
+ * The same object with every { es, en, … } text reduced to the page's language
+ * ({ ru: "…" }, Spanish when that language is missing), so the page reads it with
+ * the usual `field[lang]` and only one language travels to the browser.
+ */
+function localize<T>(value: T, lang: LanguageCode): T {
+  if (Array.isArray(value)) return value.map((v) => localize(v, lang)) as T;
+  if (isLangRecord(value)) return { [lang]: value[lang] ?? value.es } as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, localize(v, lang)])) as T;
+  }
+  return value;
+}
+
+export interface RouteLink {
+  slug: string;
+  title: string;
+  metaDescription: string;
+}
+
+export interface RoutePageData {
+  lang: Lang;
+  /** Texts reduced to `lang` (see localize). */
+  route: RouteContent;
+  byline: string;
+  breadcrumbHome: string;
+  others: RouteLink[];
+  head: PageHead;
+}
+
+const routeLinks = (lang: Lang): RouteLink[] =>
+  ROUTE_PAGES.map((r) => ({
+    slug: r.slug,
+    title: r.heroTitle[lang] ?? r.heroTitle.es,
+    metaDescription: r.metaDescription[lang] ?? r.metaDescription.es,
+  }));
+
+function routeHead(route: RouteContent, lang: Lang): PageHead {
+  const slug = route.slug;
+  const langs: Lang[] = ["es", "en", "de", "it", "nl", "ru", "uk"];
+  // Rendered in the visitor's language on the server, with that language's own
+  // canonical (Spanish at the bare path, others at ?lang=xx) so every version can be indexed.
+  const urlFor = (l: Lang) => (l === DEFAULT_LANGUAGE ? `${SITE}/rutas/${slug}` : `${SITE}/rutas/${slug}?lang=${l}`);
+  const ogImage = route.heroImage ? `${SITE}${route.heroImage}` : `${SITE}/images/og-home.jpg`;
+  const ogUrl = urlFor(lang);
+  const metaTitle = route.metaTitle[lang] ?? route.metaTitle.es;
+  const metaDescription = route.metaDescription[lang] ?? route.metaDescription.es;
+  const heroTitle = route.heroTitle[lang] ?? route.heroTitle.es;
+  const homeUrl = lang === DEFAULT_LANGUAGE ? `${SITE}/` : `${SITE}/?lang=${lang}`;
+  const dates = META.routes[slug];
+  const heroSize = route.heroImage ? META.images[route.heroImage] : undefined;
+  return {
+    meta: [
+      { title: metaTitle },
+      { name: "description", content: metaDescription },
+      { property: "og:title", content: metaTitle },
+      { property: "og:description", content: metaDescription },
+      { property: "og:type", content: "article" },
+      { property: "og:url", content: ogUrl },
+      { property: "og:image", content: ogImage },
+      ...(heroSize
+        ? [
+            { property: "og:image:width", content: String(heroSize.width) },
+            { property: "og:image:height", content: String(heroSize.height) },
+          ]
+        : []),
+      { property: "og:site_name", content: "Camper Retreat VLC" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: metaTitle },
+      { name: "twitter:description", content: metaDescription },
+      { name: "twitter:image", content: ogImage },
+      ...langs.filter((l) => l !== lang).map((l) => ({
+        property: "og:locale:alternate",
+        content: l,
+      })),
+    ],
+    links: [
+      { rel: "canonical", href: ogUrl },
+      { rel: "alternate", hrefLang: "x-default", href: urlFor(DEFAULT_LANGUAGE) },
+      ...langs.map((l) => ({ rel: "alternate", hrefLang: l, href: urlFor(l) })),
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          articleSchema({
+            url: ogUrl,
+            headline: heroTitle,
+            description: metaDescription,
+            lang,
+            datePublished: dates?.published,
+            dateModified: dates?.modified ?? ROUTE_DATE_MODIFIED,
+            images: articleImages(
+              route.heroImage ? { src: route.heroImage, ...heroSize } : undefined,
+              route.days.flatMap((d) => (d.image ? [{ src: d.image, ...META.images[d.image] }] : [])),
+            ),
+            breadcrumb: [
+              { name: guidesUi(lang).breadcrumbHome, item: homeUrl },
+              { name: heroTitle, item: ogUrl },
+            ],
+          }),
+        ),
+      },
+    ],
+  };
+}
+
+/** One route in one language; null when the slug does not exist. */
+export const fetchRoutePage = createServerFn({ method: "GET" })
+  .validator(validateSlug)
+  .handler(({ data: { slug, lang } }): RoutePageData | null => {
+    const route = getRouteBySlug(slug);
+    if (!route) return null;
+    return {
+      lang,
+      route: localize(route, lang),
+      byline: route.byline ? (route.byline[lang] ?? route.byline.es) : (ROUTE_BYLINE[lang] ?? ROUTE_BYLINE.es),
+      breadcrumbHome: guidesUi(lang).breadcrumbHome,
+      others: routeLinks(lang).filter((r) => r.slug !== slug),
+      head: routeHead(route, lang),
+    };
+  });
+
+/** Titles and descriptions of every route in one language, for /rutas. */
+export const fetchRouteList = createServerFn({ method: "GET" })
+  .validator(validateLang)
+  .handler(({ data: { lang } }): { lang: LanguageCode; routes: RouteLink[] } => ({
+    lang,
+    routes: routeLinks(lang),
+  }));

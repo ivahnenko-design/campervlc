@@ -7,24 +7,11 @@ import { ArrowRight, ChevronLeft } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SeasonCalendar } from "@/components/SeasonCalendar";
-import { GUIDE_SLUGS, getGuide, guideDateModified, guidesUi } from "@/data/guides";
 import { guidePhoto } from "@/data/guide-photos";
-import {
-  DEFAULT_LANGUAGE,
-  LANGUAGE_CODES,
-  LANGUAGE_QUERY_PARAM,
-  hrefWithLanguage,
-  normalizeLanguage,
-  resolveLanguage,
-  type LanguageCode,
-} from "@/i18n/language";
-import { SITE, articleImages, articleSchema } from "../../shared/article-schema.js";
-import contentMeta from "@/data/content-meta.json";
+import { Img } from "@/components/Img";
+import { hrefWithLanguage, resolveLanguage } from "@/i18n/language";
+import { fetchGuidePage, type GuidePageData } from "@/lib/content.functions";
 
-// Publication / last-change dates per page (git): scripts/content-meta.mjs.
-const GUIDE_DATES = contentMeta.guides as Record<string, { published: string; modified: string } | undefined>;
-
-// Spanish at the bare path, the other languages at ?lang=xx (same scheme as the sitemap).
 // Guides that show the checked list of service points, with the filters on at opening.
 const PLACES_LIST: Record<string, PlaceFilter[]> = {
   "areas-autocaravanas-valencia": [],
@@ -32,97 +19,15 @@ const PLACES_LIST: Record<string, PlaceFilter[]> = {
   "pernoctar-autocaravana-normas": ["night"],
 };
 
-const urlFor = (slug: string, lang: LanguageCode) =>
-  lang === DEFAULT_LANGUAGE
-    ? `${SITE}/guias/${slug}`
-    : `${SITE}/guias/${slug}?${LANGUAGE_QUERY_PARAM}=${lang}`;
-
 export const Route = createFileRoute("/guias/$slug")({
-  head: ({ params }) => {
-    const lang = resolveLanguage();
-    const guide = getGuide(lang, params.slug);
-    if (!guide) return { meta: [{ title: "Guía no encontrada" }] };
-    const ui = guidesUi(lang);
-    const url = urlFor(params.slug, lang);
-    const hero = guidePhoto(guide.heroImage);
-    const ogImage = hero ? `${SITE}${hero.src}` : `${SITE}/images/og-home.jpg`;
-    const dates = GUIDE_DATES[params.slug];
-    return {
-      meta: [
-        { title: guide.metaTitle },
-        { name: "description", content: guide.metaDescription },
-        { property: "og:title", content: guide.metaTitle },
-        { property: "og:description", content: guide.metaDescription },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: url },
-        { property: "og:image", content: ogImage },
-        ...(hero
-          ? [
-              { property: "og:image:width", content: String(hero.width) },
-              { property: "og:image:height", content: String(hero.height) },
-            ]
-          : []),
-        { property: "og:site_name", content: "Camper Retreat VLC" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: guide.metaTitle },
-        { name: "twitter:description", content: guide.metaDescription },
-        { name: "twitter:image", content: ogImage },
-      ],
-      links: [
-        { rel: "canonical", href: url },
-        { rel: "alternate", hrefLang: "x-default", href: urlFor(params.slug, DEFAULT_LANGUAGE) },
-        ...LANGUAGE_CODES.map((l) => ({
-          rel: "alternate",
-          hrefLang: l,
-          href: urlFor(params.slug, l),
-        })),
-      ],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify(
-            articleSchema({
-              url,
-              headline: guide.h1,
-              description: guide.metaDescription,
-              lang,
-              datePublished: dates?.published,
-              dateModified: dates?.modified ?? guideDateModified(params.slug),
-              images: articleImages(
-                hero ?? { src: "/images/og-home.jpg" },
-                guide.sections.flatMap((s) => {
-                  const p = guidePhoto(s.image);
-                  return p ? [p] : [];
-                }),
-              ),
-              breadcrumb: [
-                { name: ui.breadcrumbHome, item: lang === DEFAULT_LANGUAGE ? `${SITE}/` : `${SITE}/?${LANGUAGE_QUERY_PARAM}=${lang}` },
-                {
-                  name: ui.label,
-                  item: lang === DEFAULT_LANGUAGE ? `${SITE}/guias` : `${SITE}/guias?${LANGUAGE_QUERY_PARAM}=${lang}`,
-                },
-                { name: guide.h1, item: url },
-              ],
-              extra: [
-                {
-                  "@type": "FAQPage",
-                  mainEntity: guide.faq.map((f) => ({
-                    "@type": "Question",
-                    name: f.q,
-                    acceptedAnswer: { "@type": "Answer", text: f.a },
-                  })),
-                },
-              ],
-            }),
-          ),
-        },
-      ],
-    };
+  // The guide in the page's language, read on the server (src/lib/content.functions.ts);
+  // head() uses the title, canonical, hreflang and JSON-LD built there.
+  loader: async ({ params }) => {
+    const data = await fetchGuidePage({ data: { slug: params.slug, lang: resolveLanguage() } });
+    if (!data) throw notFound();
+    return data;
   },
-  loader: ({ params }) => {
-    if (!GUIDE_SLUGS.includes(params.slug)) throw notFound();
-    return params.slug;
-  },
+  head: ({ loaderData }) => loaderData?.head ?? { meta: [{ title: "Guía no encontrada" }] },
   component: GuidePage,
   notFoundComponent: () => (
     <div className="bg-background text-foreground min-h-screen flex items-center justify-center">
@@ -133,11 +38,7 @@ export const Route = createFileRoute("/guias/$slug")({
 
 function GuidePage() {
   const { i18n } = useTranslation();
-  const slug = Route.useLoaderData() as string;
-  const lang = normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE;
-  const ui = guidesUi(lang);
-  const guide = getGuide(lang, slug)!;
-  const others = GUIDE_SLUGS.filter((s) => s !== slug);
+  const { slug, lang, ui, guide, others } = Route.useLoaderData() as GuidePageData;
   const hero = guidePhoto(guide.heroImage);
 
   return (
@@ -162,8 +63,9 @@ function GuidePage() {
           {hero && (
             <figure className="mt-8">
               <div className="w-full aspect-[16/9] overflow-hidden rounded-2xl border border-border/60">
-                <img
+                <Img
                   src={hero.src}
+                  sizes="(min-width: 768px) 768px, 100vw"
                   alt={guide.h1}
                   width={hero.width}
                   height={hero.height}
@@ -209,8 +111,9 @@ function GuidePage() {
                 {photo && (
                   <figure className="mt-6">
                     <div className="w-full aspect-[16/9] overflow-hidden rounded-2xl border border-border/60">
-                      <img
+                      <Img
                         src={photo.src}
+                        sizes="(min-width: 768px) 768px, 100vw"
                         alt={s.h2}
                         width={photo.width}
                         height={photo.height}
@@ -259,14 +162,14 @@ function GuidePage() {
             {ui.moreGuides}
           </h2>
           <ul className="space-y-2">
-            {others.map((s) => (
-              <li key={s}>
+            {others.map((g) => (
+              <li key={g.slug}>
                 <Link
                   to="/guias/$slug"
-                  params={{ slug: s }}
+                  params={{ slug: g.slug }}
                   className="text-primary hover:underline"
                 >
-                  {getGuide(lang, s)?.h1}
+                  {g.h1}
                 </Link>
               </li>
             ))}

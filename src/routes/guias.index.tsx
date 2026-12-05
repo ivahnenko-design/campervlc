@@ -1,14 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useTranslation } from "react-i18next";
 import { ChevronLeft } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { GUIDE_SLUGS, getGuide, guidesUi } from "@/data/guides";
+import { guidesUi } from "@/data/guides-ui";
+import { fetchGuideList } from "@/lib/content.functions";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGE_CODES,
   LANGUAGE_QUERY_PARAM,
-  normalizeLanguage,
   resolveLanguage,
   type LanguageCode,
 } from "@/i18n/language";
@@ -36,12 +35,13 @@ export const Route = createFileRoute("/guias/")({
       ],
     };
   },
+  // Titles and descriptions of the guides in the page's language, read on the server.
+  loader: () => fetchGuideList({ data: { lang: resolveLanguage() } }),
   component: GuidesIndex,
 });
 
 function GuidesIndex() {
-  const { i18n } = useTranslation();
-  const lang = normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE;
+  const { lang, guides } = Route.useLoaderData();
   const ui = guidesUi(lang);
   return (
     <div className="bg-background text-foreground min-h-screen">
@@ -54,13 +54,12 @@ function GuidesIndex() {
         <h1 className="font-display text-3xl sm:text-5xl text-foreground leading-tight text-balance">{ui.indexTitle}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{ui.indexDescription}</p>
         <ul className="mt-10 space-y-4">
-          {GUIDE_SLUGS.map((s) => {
-            const g = getGuide(lang, s)!;
+          {guides.map((g) => {
             return (
-              <li key={s}>
+              <li key={g.slug}>
                 <Link
                   to="/guias/$slug"
-                  params={{ slug: s }}
+                  params={{ slug: g.slug }}
                   className="block rounded-2xl border border-border/60 bg-surface p-6 transition hover:border-primary/50"
                 >
                   <h2 className="font-display text-xl text-foreground">{g.h1}</h2>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { MIN_NIGHTS, PRICES, getSeason, type Season } from "@/utils/pricing";
-import { guidesUi } from "@/data/guides";
+import { guidesUi } from "@/data/guides-ui";
 import type { LanguageCode } from "@/i18n/language";
 
 // Season colours (same as the Instagram calendar and the site's palette).

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
 import { MIN_NIGHTS, PRICES, type Season } from "@/utils/pricing";
-import { guidesUi } from "@/data/guides";
+import { guidesUi } from "@/data/guides-ui";
 import { DEFAULT_LANGUAGE, normalizeLanguage } from "@/i18n/language";
 
 const COLOR: Record<Season, string> = {

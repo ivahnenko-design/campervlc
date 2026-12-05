@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "sitemap": "node scripts/sitemap.mjs",
-    "content-meta": "node scripts/content-meta.mjs"
+    "content-meta": "node scripts/content-meta.mjs",
+    "images": "node scripts/images.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -98,6 +99,7 @@
     "globals": "^15.15.0",
     "nitro": "3.0.260603-beta",
     "prettier": "^3.7.3",
+    "sharp": "^0.35.6",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
     "vite": "^8.0.16"

@@ -7,7 +7,7 @@ import { INSTAGRAM_URL, buildWhatsAppLink } from "@/lib/constants";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { BrandMark } from "./BrandMark";
 import { SLOGAN } from "./Hero";
-import { guidesUi } from "@/data/guides";
+import { guidesUi } from "@/data/guides-ui";
 import { DEFAULT_LANGUAGE, normalizeLanguage } from "@/i18n/language";
 import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
 
