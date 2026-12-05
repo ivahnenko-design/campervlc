@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { GalleryPhoto } from "@/data/gallery";
+import { Img } from "./Img";
 
 /**
  * Full-screen photo viewer: big photo, arrows, keyboard (← → Esc), swipe,
@@ -48,13 +49,11 @@ export function Lightbox({
     stripRef.current
       ?.querySelector<HTMLElement>(`[data-i="${idx}"]`)
       ?.scrollIntoView({ inline: "center", block: "nearest" });
-    for (const j of [idx - 1, idx + 1]) {
-      const p = photos[(j + total) % total];
-      if (p) new Image().src = p.src;
-    }
-  }, [idx, photos, total]);
+  }, [idx]);
 
   const photo = photos[idx];
+  // The neighbours as hidden <img>: the browser fetches the same AVIF/WebP copy it will show.
+  const neighbours = total > 1 ? [...new Set([(idx + total - 1) % total, (idx + 1) % total])].map((j) => photos[j]) : [];
 
   return createPortal(
     <div
@@ -85,15 +84,21 @@ export function Lightbox({
       </div>
 
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-16" onClick={onClose}>
-        <img
+        <Img
           key={photo.src}
           src={photo.src}
+          sizes="100vw"
           width={photo.w}
           height={photo.h}
           alt={`${alt} — ${idx + 1}`}
           onClick={(e) => e.stopPropagation()}
           className="max-h-full max-w-full rounded-lg object-contain"
         />
+        <div hidden>
+          {neighbours.map((p) => (
+            <Img key={p.src} src={p.src} sizes="100vw" alt="" />
+          ))}
+        </div>
         <button
           onClick={(e) => { e.stopPropagation(); prev(); }}
           aria-label="Previous photo"
@@ -124,7 +129,7 @@ export function Lightbox({
               i === idx ? "border-primary opacity-100" : "border-transparent opacity-50 hover:opacity-90"
             }`}
           >
-            <img src={p.thumb} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <Img src={p.thumb} alt="" loading="lazy" sizes="96px" className="h-full w-full object-cover" />
           </button>
         ))}
       </div>

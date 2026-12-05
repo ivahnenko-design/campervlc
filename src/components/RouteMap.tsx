@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, ExternalLink, Navigation, Star, X } from "lucide-react";
 import type { Lang } from "@/data/routes-content";
 import { PLACES_TEXT } from "./service-places-text";
+import { Img } from "./Img";
 
 /**
  * Interactive map of a route article: the driving line, the stops of the article
@@ -930,10 +931,11 @@ export function RouteMap({
             <div className="absolute inset-x-3 bottom-3 overflow-hidden rounded-2xl border border-border/60 bg-background/95 shadow-2xl backdrop-blur sm:left-3 sm:right-auto sm:w-[360px]">
               {picked.img && (
                 <div className="relative h-32 w-full">
-                  <img
+                  <Img
                     src={picked.img}
                     alt={picked.name}
                     loading="lazy"
+                    sizes="360px"
                     className="h-full w-full object-cover"
                   />
                   {picked.cr && (
@@ -1071,10 +1073,11 @@ export function RouteMap({
                       >
                         {x.img ? (
                           <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
-                            <img
+                            <Img
                               src={x.img}
                               alt=""
                               loading="lazy"
+                              sizes="56px"
                               className="h-full w-full object-cover"
                             />
                             <span

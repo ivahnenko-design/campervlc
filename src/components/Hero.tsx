@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { Star, Users, Snowflake, Sun, PawPrint, ArrowRight, CalendarDays } from "lucide-react";
 import { EXTRAS, PRICES, longStayDiscountPct, withIva } from "@/utils/pricing";
 import { RoutesOverviewMap, ROUTE_COLOR } from "./RoutesOverviewMap";
+import { Img } from "./Img";
 import type { Lang } from "@/data/routes-content";
 
 export const SLOGAN = "Rent. Retreat. Repeat.";
@@ -293,10 +294,11 @@ export function Hero() {
                       on ? "border-primary" : "border-border/60 hover:border-border"
                     }`}
                   >
-                    <img
+                    <Img
                       src={CARD_PHOTO[r.id]}
                       alt=""
                       loading="lazy"
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/10" />

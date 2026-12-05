@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { SeasonCalendar } from "@/components/SeasonCalendar";
 import { GUIDE_SLUGS, getGuide, guideDateModified, guidesUi } from "@/data/guides";
 import { guidePhoto } from "@/data/guide-photos";
+import { Img } from "@/components/Img";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGE_CODES,
@@ -162,8 +163,9 @@ function GuidePage() {
           {hero && (
             <figure className="mt-8">
               <div className="w-full aspect-[16/9] overflow-hidden rounded-2xl border border-border/60">
-                <img
+                <Img
                   src={hero.src}
+                  sizes="(min-width: 768px) 768px, 100vw"
                   alt={guide.h1}
                   width={hero.width}
                   height={hero.height}
@@ -209,8 +211,9 @@ function GuidePage() {
                 {photo && (
                   <figure className="mt-6">
                     <div className="w-full aspect-[16/9] overflow-hidden rounded-2xl border border-border/60">
-                      <img
+                      <Img
                         src={photo.src}
+                        sizes="(min-width: 768px) 768px, 100vw"
                         alt={s.h2}
                         width={photo.width}
                         height={photo.height}

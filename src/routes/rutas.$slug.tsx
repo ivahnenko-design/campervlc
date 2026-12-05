@@ -12,6 +12,7 @@ import {
   type RouteContent,
 } from "@/data/routes-content";
 import { RouteMap, hasRouteMap } from "@/components/RouteMap";
+import { Img } from "@/components/Img";
 import { DEFAULT_LANGUAGE, hrefWithLanguage, resolveLanguage } from "@/i18n/language";
 import { articleImages, articleSchema } from "../../shared/article-schema.js";
 import contentMeta from "@/data/content-meta.json";
@@ -186,8 +187,9 @@ function RoutePageComponent() {
       {/* Hero photo */}
       {route.heroImage ? (
         <div className="relative w-full aspect-[16/6] overflow-hidden border-b border-border/40">
-          <img
+          <Img
             src={route.heroImage}
+            sizes="100vw"
             alt={t(route.heroTitle)}
             width={1920}
             height={720}
@@ -227,8 +229,9 @@ function RoutePageComponent() {
               {day.image ? (
                 <figure>
                   <div className="w-full aspect-[16/7] overflow-hidden rounded-2xl border border-border/60">
-                    <img
+                    <Img
                       src={day.image}
+                      sizes="(min-width: 896px) 832px, 100vw"
                       alt={day.altText ? t(day.altText) : t(day.title)}
                       width={1200}
                       height={525}
