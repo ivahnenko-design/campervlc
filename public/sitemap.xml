@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://campervlc.com/rutas</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/rutas"/>
@@ -116,7 +116,7 @@
   </url>
   <url>
     <loc>https://campervlc.com/rutas?lang=en</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/rutas"/>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://campervlc.com/rutas?lang=de</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/rutas"/>
@@ -144,7 +144,7 @@
   </url>
   <url>
     <loc>https://campervlc.com/rutas?lang=it</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/rutas"/>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://campervlc.com/rutas?lang=nl</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/rutas"/>
@@ -172,7 +172,7 @@
   </url>
   <url>
     <loc>https://campervlc.com/rutas?lang=ru</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/rutas"/>
@@ -186,7 +186,7 @@
   </url>
   <url>
     <loc>https://campervlc.com/rutas?lang=uk</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/rutas"/>
@@ -1961,6 +1961,202 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/pernoctar-autocaravana-normas?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/pernoctar-autocaravana-normas?lang=uk"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/pernoctar-autocaravana-normas"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/alquiler-autocaravana-espana</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/alquiler-autocaravana-espana?lang=en</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/alquiler-autocaravana-espana?lang=de</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/alquiler-autocaravana-espana?lang=it</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/alquiler-autocaravana-espana?lang=nl</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/alquiler-autocaravana-espana?lang=ru</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/alquiler-autocaravana-espana?lang=uk</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/alquiler-autocaravana-espana?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/alquiler-autocaravana-espana"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/carnet-autocaravana-permiso-b</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=en</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=de</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=it</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=nl</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=ru</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=uk</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
   </url>
   <url>
     <loc>https://campervlc.com/condiciones</loc>
