@@ -1,7 +1,6 @@
 import { blobStore } from "./_lib/blob.js";
 import { yescapaFeedUrl } from "./_lib/vehicles.js";
 import { DEFAULT_VEHICLE_ID, activeVehicles } from "../shared/vehicles.js";
-import { isIgnoredIcalUid } from "../shared/ical-ignore.js";
 
 function parseIcsDate(str) {
   // Handles VALUE=DATE (YYYYMMDD) and datetime (YYYYMMDDTHHmmssZ)
@@ -39,13 +38,12 @@ async function fetchYescapaDates(vehicleId) {
   let inEvent = false;
   let dtstart = null;
   let dtend = null;
-  let uid = null;
 
   for (const raw of lines) {
     const line = raw.trim();
-    if (line === "BEGIN:VEVENT") { inEvent = true; dtstart = null; dtend = null; uid = null; continue; }
+    if (line === "BEGIN:VEVENT") { inEvent = true; dtstart = null; dtend = null; continue; }
     if (line === "END:VEVENT" && inEvent) {
-      if (dtstart && dtend && !isIgnoredIcalUid(uid)) {
+      if (dtstart && dtend) {
         const expanded = expandRange(dtstart, dtend);
         for (const d of expanded) dates.push(d);
       }
@@ -53,7 +51,6 @@ async function fetchYescapaDates(vehicleId) {
       continue;
     }
     if (!inEvent) continue;
-    if (line.startsWith("UID:")) uid = line.slice(4);
     if (line.startsWith("DTSTART")) dtstart = parseIcsDate(line.split(":")[1]);
     if (line.startsWith("DTEND")) dtend = parseIcsDate(line.split(":")[1]);
   }

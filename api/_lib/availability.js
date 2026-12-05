@@ -5,7 +5,6 @@
 import { occupiedDays } from "../../shared/booking-changes.js";
 import { DEFAULT_VEHICLE_ID, vehicleOf } from "../../shared/vehicles.js";
 import { yescapaFeedUrl } from "./vehicles.js";
-import { isIgnoredIcalUid } from "../../shared/ical-ignore.js";
 
 function toIsoDay(yyyymmdd) {
   return `${yyyymmdd.slice(0, 4)}-${yyyymmdd.slice(4, 6)}-${yyyymmdd.slice(6, 8)}`;
@@ -33,7 +32,6 @@ export function parseIcs(text) {
   let start = null;
   let end = null;
   let endAllDay = false;
-  let uid = null;
 
   for (const line of lines) {
     if (line === "BEGIN:VEVENT") {
@@ -41,11 +39,10 @@ export function parseIcs(text) {
       start = null;
       end = null;
       endAllDay = false;
-      uid = null;
       continue;
     }
     if (line === "END:VEVENT") {
-      if (start && !isIgnoredIcalUid(uid)) {
+      if (start) {
         // All-day DTEND is exclusive; a timed DTEND (return at 20:00) occupies its day.
         const last = end ? (endAllDay ? addDaysIso(end, -1) : end) : start;
         let cursor = start;
@@ -58,8 +55,7 @@ export function parseIcs(text) {
       continue;
     }
     if (!inEvent) continue;
-    if (line.startsWith("UID:")) uid = line.slice(4);
-    else if (line.startsWith("DTSTART")) {
+    if (line.startsWith("DTSTART")) {
       const v = line.split(":")[1];
       if (v) start = parseIcsDate(v);
     } else if (line.startsWith("DTEND")) {

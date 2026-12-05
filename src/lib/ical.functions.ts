@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { DEFAULT_VEHICLE_ID, getVehicle } from "../../shared/vehicles.js";
-import { isIgnoredIcalUid } from "../../shared/ical-ignore.js";
 
 const DEFAULT_ICAL_URL = "https://www.yescapa.es/ical/xSqLp9AFgxkt4tuxKhsOkVE_dUttqO8l-4__qnei4Ki3kkmlB7plh-YL29aXUxqO/export/";
 
@@ -46,7 +45,6 @@ function parseIcs(text: string): string[] {
   let start: string | null = null;
   let end: string | null = null;
   let endAllDay = false;
-  let uid: string | null = null;
 
   for (const line of lines) {
     if (line === "BEGIN:VEVENT") {
@@ -54,11 +52,10 @@ function parseIcs(text: string): string[] {
       start = null;
       end = null;
       endAllDay = false;
-      uid = null;
       continue;
     }
     if (line === "END:VEVENT") {
-      if (start && !isIgnoredIcalUid(uid)) {
+      if (start) {
         // For all-day events (VALUE=DATE) DTEND is exclusive — subtract 1.
         // For timed events (DTEND has a time component, e.g. return at 20:00)
         // the end day IS occupied — keep as-is.
@@ -73,8 +70,7 @@ function parseIcs(text: string): string[] {
       continue;
     }
     if (!inEvent) continue;
-    if (line.startsWith("UID:")) uid = line.slice(4);
-    else if (line.startsWith("DTSTART")) {
+    if (line.startsWith("DTSTART")) {
       const v = line.split(":")[1];
       if (v) start = parseIcsDate(v);
     } else if (line.startsWith("DTEND")) {
