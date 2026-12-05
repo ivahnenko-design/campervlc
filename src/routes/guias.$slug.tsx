@@ -108,6 +108,21 @@ function GuidePage() {
                     ))}
                   </ul>
                 )}
+                {s.links && s.links.length > 0 && (
+                  <ul className="mt-4 space-y-1.5">
+                    {s.links.map((l) => (
+                      <li key={l.href}>
+                        <a
+                          href={hrefWithLanguage(l.href, lang)}
+                          className="inline-flex items-center gap-1.5 text-primary underline-offset-4 hover:underline"
+                        >
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                          {l.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {photo && (
                   <figure className="mt-6">
                     <div className="w-full aspect-[16/9] overflow-hidden rounded-2xl border border-border/60">
