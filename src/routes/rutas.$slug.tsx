@@ -29,13 +29,13 @@ const RELATED_GUIDE: Partial<Record<string, { path: string; text: Record<Lang, s
   "costa-blanca": {
     path: "/guias/alquiler-autocaravanas-alicante",
     text: {
-      es: "Si vas a empezar el viaje desde Alicante, lee cómo alquilar una autocaravana para la Costa Blanca.",
-      en: "If you are starting your trip from Alicante, read how to rent a motorhome for the Costa Blanca.",
-      de: "Wenn deine Reise in Alicante beginnt, lies, wie du ein Wohnmobil für die Costa Blanca mietest.",
-      it: "Se inizi il viaggio da Alicante, leggi come noleggiare un camper per la Costa Blanca.",
-      nl: "Begin je de reis in Alicante, lees dan hoe je een camper huurt voor de Costa Blanca.",
-      ru: "Если начнёте поездку из Аликанте, прочитайте, как арендовать автодом для Коста-Бланки.",
-      uk: "Якщо починаєте подорож з Аліканте, прочитайте, як орендувати автобудинок для Коста-Бланки.",
+      es: "¿Vives en Alicante o quieres empezar por allí? Lee cómo alquilar una autocaravana para Alicante y la Costa Blanca.",
+      en: "Do you live in Alicante or want to start your trip there? Read how to rent a motorhome for Alicante and the Costa Blanca.",
+      de: "Wohnst du in Alicante oder möchtest du dort starten? Lies, wie du ein Wohnmobil für Alicante und die Costa Blanca mietest.",
+      it: "Vivi ad Alicante o vuoi iniziare da lì? Leggi come noleggiare un camper per Alicante e la Costa Blanca.",
+      nl: "Woon je in Alicante of wil je daar beginnen? Lees hoe je een camper huurt voor Alicante en de Costa Blanca.",
+      ru: "Живёте в Аликанте или хотите начать поездку оттуда? Прочитайте, как арендовать автодом для Аликанте и Коста-Бланки.",
+      uk: "Живете в Аліканте або хочете почати подорож звідти? Прочитайте, як орендувати автобудинок для Аліканте та Коста-Бланки.",
     },
   },
 };
