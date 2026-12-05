@@ -22,12 +22,12 @@
   },
   "guides": {
     "alquilar-autocaravana-valencia": {
-      "metaTitle": "Noleggio camper a Valencia: requisiti, prezzi e cauzione",
-      "metaDescription": "Noleggio camper a Valencia: età, patente, prezzo a notte, cosa è incluso, cauzione di 900 €, chilometri e cancellazione. Tutto quello che serve sapere.",
-      "h1": "Noleggio camper a Valencia: requisiti, prezzi e cauzione",
+      "metaTitle": "Prezzo noleggio camper Valencia: quanto costa e cauzione",
+      "metaDescription": "Prezzo del noleggio di camper e autocaravan a Valencia: da 90 a 185 € a notte, esempi con IVA, cosa è incluso, cauzione di 900 €, chilometri e cancellazione.",
+      "h1": "Quanto costa noleggiare un camper a Valencia: prezzi, requisiti e cauzione",
       "heroImage": "OWN-alquilar",
-      "intro": "Se cerchi un camper o un'autocaravan a noleggio a Valencia, questa guida riassume cosa sapere prima di prenotare: chi può guidare, quanto costa ogni notte, cosa è compreso nel prezzo, come funziona la cauzione e cosa succede se cambi programma. I dati si riferiscono al nostro camper McLouis Yearling 89 per un massimo di 5 persone.",
-      "updated": "ottobre 2026",
+      "intro": "Noleggiare il nostro camper a Valencia costa da 90 a 185 € a notte più IVA, a seconda della stagione. Questa guida spiega da cosa dipende il prezzo, con esempi reali, e riassume cosa sapere prima di prenotare: chi può guidare, cosa è compreso nel prezzo, come funziona la cauzione e cosa succede se cambi programma. I dati si riferiscono al nostro camper McLouis Yearling 89 per un massimo di 5 persone.",
+      "updated": "dicembre 2026",
       "sections": [
         {
           "h2": "Cosa serve per noleggiare",
@@ -48,9 +48,10 @@
           ]
         },
         {
-          "h2": "Quanto costa noleggiare un camper a Valencia",
+          "h2": "Prezzo a notte in base alla stagione",
           "paragraphs": [
-            "Il prezzo dipende dalla stagione. Ecco i prezzi a notte, IVA esclusa (si aggiunge il 21 %), con il soggiorno minimo di ciascuna stagione:"
+            "Il prezzo dipende dalla stagione. Ecco i prezzi a notte, IVA esclusa (si aggiunge il 21 %), con il soggiorno minimo di ciascuna stagione:",
+            "Al prezzo delle notti si aggiunge una pulizia finale obbligatoria di 50 €. Le date esatte di ogni stagione si vedono nel calendario di prenotazione: agosto e Natale sono altissima stagione, giugno e luglio alta stagione, e la maggior parte di autunno e inverno è bassa stagione."
           ],
           "list": [
             "Bassa stagione: 90 € a notte, minimo 3 notti.",
@@ -71,10 +72,12 @@
           ]
         },
         {
-          "h2": "Due esempi reali",
+          "h2": "Quattro esempi di prezzo con IVA",
           "paragraphs": [
             "7 notti a febbraio 2027 (bassa stagione), pagando il 100 % alla prenotazione: 768 € IVA inclusa, circa 110 € a notte. Sono compresi la pulizia finale di 50 € e gli sconti del 5 % per la durata del soggiorno e del 2 % per il pagamento completo.",
-            "7 notti a luglio 2027 (alta stagione), pagando il 50 % alla prenotazione: 1.308 € IVA inclusa, di cui 654 € alla prenotazione e il resto al ritiro del camper. I totali esatti per le tue date compaiono nel calcolatore di prenotazione."
+            "7 notti a luglio 2027 (alta stagione), pagando il 50 % alla prenotazione: 1.308 € IVA inclusa, di cui 654 € alla prenotazione e il resto al ritiro del camper.",
+            "5 notti ad agosto 2027 (altissima stagione, il soggiorno minimo), pagando il 50 % alla prenotazione: 1.180 € IVA inclusa, 590 € alla prenotazione e 590 € al ritiro. Sono 925 € di notti e 50 € di pulizia, più IVA.",
+            "14 notti a maggio 2027 (media stagione) con il piano da 200 km a notte, pagando il 100 % alla prenotazione: 2.259 € IVA inclusa, circa 161 € a notte. Sono compresi lo sconto del 10 % per il soggiorno lungo, i 280 € del piano chilometri, la pulizia e il 2 % per il pagamento completo. I totali esatti per le tue date compaiono nel calcolatore di prenotazione."
           ]
         },
         {
@@ -126,6 +129,22 @@
         }
       ],
       "faq": [
+        {
+          "q": "Quanto costa noleggiare un camper per una settimana?",
+          "a": "Dipende dalla stagione. 7 notti in bassa stagione costano 768 € IVA inclusa se paghi tutto alla prenotazione, e in alta stagione 1.308 €. Entrambi i prezzi comprendono la pulizia di 50 € e lo sconto del 5 % per un soggiorno di 7 notti."
+        },
+        {
+          "q": "Il prezzo comprende IVA e assicurazione?",
+          "a": "I prezzi a notte sono mostrati IVA esclusa (21 %), e il calcolatore ti dà il totale con IVA prima di pagare. L'assicurazione kasko con franchigia di 900 € è inclusa, come 100 km a notte, il gas e le stoviglie."
+        },
+        {
+          "q": "Quanto costano i chilometri in più?",
+          "a": "Ogni notte comprende 100 km. Puoi aggiungere 200 km a notte per 20 € a notte oppure chilometraggio illimitato per 40 € a notte. Senza piano, ogni chilometro oltre quelli inclusi costa 0,30 €."
+        },
+        {
+          "q": "La cauzione si somma al prezzo?",
+          "a": "No. La cauzione di 900 € viene bloccata sulla carta prima della consegna e restituita entro un massimo di 14 giorni lavorativi se il camper torna nelle stesse condizioni."
+        },
         {
           "q": "Che patente serve per guidare il camper?",
           "a": "La normale patente B, conseguita da più di 2 anni, e un'età minima di 25 anni. Se non risiedi nell'UE, serve anche la patente internazionale. Il camper è alto 3,30 m, quindi conviene controllare l'altezza di parcheggi e gallerie."

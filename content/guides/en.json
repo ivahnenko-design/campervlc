@@ -22,12 +22,12 @@
   },
   "guides": {
     "alquilar-autocaravana-valencia": {
-      "metaTitle": "Motorhome Hire Valencia: Requirements, Price & Deposit",
-      "metaDescription": "Campervan rental in Valencia: age, licence, price per night, what's included, the €900 deposit, mileage and cancellation.",
-      "h1": "Motorhome hire in Valencia: requirements, price and deposit",
+      "metaTitle": "Motorhome hire price in Valencia: cost, requirements, deposit",
+      "metaDescription": "Motorhome and campervan hire price in Valencia: from €90 to €185 per night, examples including VAT, what is included, the €900 deposit, mileage and cancellation.",
+      "h1": "How much does it cost to rent a motorhome in Valencia: price, requirements and deposit",
       "heroImage": "OWN-alquilar",
-      "intro": "If you're looking for campervan or motorhome rental in Valencia, this guide sums up what you need to know before you book: who can drive, how much each night costs, what the price includes, how the security deposit works and what happens if your plans change. All details refer to our McLouis Yearling 89 motorhome for up to 5 people.",
-      "updated": "October 2026",
+      "intro": "Renting our motorhome in Valencia costs from €90 to €185 per night plus VAT, depending on the season. This guide explains what the price depends on, with real examples, and sums up what you need to know before you book: who can drive, what the price includes, how the security deposit works and what happens if your plans change. All details refer to our McLouis Yearling 89 motorhome for up to 5 people.",
+      "updated": "December 2026",
       "sections": [
         {
           "h2": "What you need to rent",
@@ -48,9 +48,10 @@
           ]
         },
         {
-          "h2": "How much does it cost to rent a motorhome in Valencia?",
+          "h2": "Price per night by season",
           "paragraphs": [
-            "The price depends on the season. These are the nightly rates excluding VAT (21% is added), with the minimum stay for each season:"
+            "The price depends on the season. These are the nightly rates excluding VAT (21% is added), with the minimum stay for each season:",
+            "A mandatory final cleaning fee of €50 is added to the nightly price. The exact dates of each season are shown in the booking calendar: August and Christmas are peak season, June and July high season, and most of autumn and winter is low season."
           ],
           "list": [
             "Low season: €90 per night, minimum 3 nights.",
@@ -71,10 +72,12 @@
           ]
         },
         {
-          "h2": "Two real examples",
+          "h2": "Four price examples including VAT",
           "paragraphs": [
             "7 nights in February 2027 (low season), paying 100% when booking: €768 including VAT, around €110 per night. This includes the €50 final cleaning fee and the 5% long-stay and 2% full-payment discounts.",
-            "7 nights in July 2027 (high season), paying 50% when booking: €1,308 including VAT, of which €654 is paid when you book and the rest when you pick up the motorhome. The exact totals for your dates are shown in the booking calculator."
+            "7 nights in July 2027 (high season), paying 50% when booking: €1,308 including VAT, of which €654 is paid when you book and the rest when you pick up the motorhome.",
+            "5 nights in August 2027 (peak season, the minimum stay), paying 50% when booking: €1,180 including VAT, €590 when you book and €590 at pick-up. That is €925 for the nights and €50 for cleaning, plus VAT.",
+            "14 nights in May 2027 (mid season) with the 200 km per night plan, paying 100% when booking: €2,259 including VAT, around €161 per night. This includes the 10% long-stay discount, the €280 for the mileage plan, the cleaning fee and the 2% full-payment discount. The exact totals for your dates are shown in the booking calculator."
           ]
         },
         {
@@ -126,6 +129,22 @@
         }
       ],
       "faq": [
+        {
+          "q": "How much does it cost to rent a motorhome for a week?",
+          "a": "It depends on the season. 7 nights in low season cost €768 including VAT if you pay everything when booking, and €1,308 in high season. Both prices include the €50 cleaning fee and the 5% discount for a 7-night stay."
+        },
+        {
+          "q": "Does the price include VAT and insurance?",
+          "a": "Nightly prices are shown excluding VAT (21%), and the calculator gives you the total including VAT before you pay. Fully comprehensive insurance with a €900 excess is included, as are 100 km per night, gas and kitchenware."
+        },
+        {
+          "q": "How much do extra kilometres cost?",
+          "a": "Each night includes 100 km. You can add 200 km per night for €20 per night or unlimited mileage for €40 per night. Without a plan, every kilometre above what is included costs €0.30."
+        },
+        {
+          "q": "Is the deposit added to the price?",
+          "a": "No. The €900 deposit is held on your card before pick-up and refunded within a maximum of 14 working days if the motorhome comes back in the same condition."
+        },
         {
           "q": "What licence do I need to drive the motorhome?",
           "a": "A standard category B car licence, held for more than 2 years, and a minimum age of 25. If you live outside the EU, you also need an International Driving Permit. The motorhome is 3.30 m high, so check the height limits of car parks and tunnels."

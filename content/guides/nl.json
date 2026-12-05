@@ -22,12 +22,12 @@
   },
   "guides": {
     "alquilar-autocaravana-valencia": {
-      "metaTitle": "Camper huren in Valencia: voorwaarden, prijs en borg",
-      "metaDescription": "Camper huren in Valencia: leeftijd, rijbewijs, prijs per nacht, wat inbegrepen is, borg van € 900, kilometers en annulering. Alles op een rij.",
-      "h1": "Camper huren in Valencia: voorwaarden, prijs en borg",
+      "metaTitle": "Camper huren prijs Valencia: wat het kost en borg",
+      "metaDescription": "Prijs voor camper huren in Valencia: van € 90 tot € 185 per nacht, voorbeelden inclusief btw, wat inbegrepen is, borg van € 900, kilometers en annulering.",
+      "h1": "Wat kost een camper huren in Valencia: prijs, voorwaarden en borg",
       "heroImage": "OWN-alquilar",
-      "intro": "Wil je een camper huren in Valencia? Deze gids zet op een rij wat je moet weten voordat je boekt: wie mag rijden, wat een nacht kost, wat er bij de prijs inbegrepen is, hoe de borg werkt en wat er gebeurt als je plannen veranderen. De gegevens gelden voor onze camper, een McLouis Yearling 89 voor maximaal 5 personen.",
-      "updated": "oktober 2026",
+      "intro": "Onze camper huren in Valencia kost € 90 tot € 185 per nacht plus btw, afhankelijk van het seizoen. Deze gids legt met echte voorbeelden uit waar de prijs van afhangt en zet op een rij wat je moet weten voordat je boekt: wie mag rijden, wat er bij de prijs inbegrepen is, hoe de borg werkt en wat er gebeurt als je plannen veranderen. De gegevens gelden voor onze camper, een McLouis Yearling 89 voor maximaal 5 personen.",
+      "updated": "december 2026",
       "sections": [
         {
           "h2": "Wat heb je nodig om een camper te huren",
@@ -48,9 +48,10 @@
           ]
         },
         {
-          "h2": "Wat kost een camper huren in Valencia",
+          "h2": "Prijs per nacht per seizoen",
           "paragraphs": [
-            "De prijs hangt af van het seizoen. Dit zijn de prijzen per nacht, exclusief btw (daar komt 21% bij), met de minimale huurperiode per seizoen:"
+            "De prijs hangt af van het seizoen. Dit zijn de prijzen per nacht, exclusief btw (daar komt 21% bij), met de minimale huurperiode per seizoen:",
+            "Bij de prijs per nacht komt een verplichte eindschoonmaak van € 50. De exacte data van elk seizoen zie je in de boekingskalender: augustus en kerst zijn piekseizoen, juni en juli hoogseizoen, en het grootste deel van herfst en winter is laagseizoen."
           ],
           "list": [
             "Laagseizoen: € 90 per nacht, minimaal 3 nachten.",
@@ -71,10 +72,12 @@
           ]
         },
         {
-          "h2": "Twee echte voorbeelden",
+          "h2": "Vier prijsvoorbeelden inclusief btw",
           "paragraphs": [
             "7 nachten in februari 2027 (laagseizoen), met 100% betaling bij het boeken: € 768 inclusief btw, ongeveer € 110 per nacht. Inclusief de eindschoonmaak van € 50 en de kortingen van 5% voor de huurduur en 2% voor volledige betaling.",
-            "7 nachten in juli 2027 (hoogseizoen), met 50% betaling bij het boeken: € 1.308 inclusief btw, waarvan je € 654 betaalt bij het boeken en de rest bij het ophalen van de camper. De exacte totalen voor jouw data zie je in de boekingscalculator."
+            "7 nachten in juli 2027 (hoogseizoen), met 50% betaling bij het boeken: € 1.308 inclusief btw, waarvan je € 654 betaalt bij het boeken en de rest bij het ophalen van de camper.",
+            "5 nachten in augustus 2027 (piekseizoen, de minimale huurperiode), met 50% betaling bij het boeken: € 1.180 inclusief btw, € 590 bij het boeken en € 590 bij het ophalen. Dat is € 925 voor de nachten en € 50 voor schoonmaak, plus btw.",
+            "14 nachten in mei 2027 (middenseizoen) met het pakket van 200 km per nacht, met 100% betaling bij het boeken: € 2.259 inclusief btw, ongeveer € 161 per nacht. Inclusief de korting van 10% voor een lange huurperiode, de € 280 voor het kilometerpakket, de schoonmaak en de 2% voor volledige betaling. De exacte totalen voor jouw data zie je in de boekingscalculator."
           ]
         },
         {
@@ -126,6 +129,22 @@
         }
       ],
       "faq": [
+        {
+          "q": "Wat kost het om een camper voor een week te huren?",
+          "a": "Dat hangt af van het seizoen. 7 nachten in laagseizoen kosten € 768 inclusief btw als je alles bij het boeken betaalt, en in hoogseizoen € 1.308. Beide prijzen zijn inclusief de schoonmaak van € 50 en de korting van 5% voor een verblijf van 7 nachten."
+        },
+        {
+          "q": "Zijn btw en verzekering inbegrepen in de prijs?",
+          "a": "De prijzen per nacht worden getoond exclusief btw (21%), en de calculator geeft je vóór het betalen het totaal inclusief btw. De allriskverzekering met een eigen risico van € 900 is inbegrepen, evenals 100 km per nacht, gas en keukengerei."
+        },
+        {
+          "q": "Wat kosten extra kilometers?",
+          "a": "Elke nacht bevat 100 km. Je kunt 200 km per nacht bijboeken voor € 20 per nacht of onbeperkte kilometers voor € 40 per nacht. Zonder pakket kost elke kilometer boven het inbegrepen aantal € 0,30."
+        },
+        {
+          "q": "Komt de borg bovenop de prijs?",
+          "a": "Nee. De borg van € 900 wordt vóór de overdracht op je kaart geblokkeerd en binnen maximaal 14 werkdagen teruggegeven als de camper in dezelfde staat terugkomt."
+        },
         {
           "q": "Welk rijbewijs heb ik nodig om de camper te besturen?",
           "a": "Een gewoon rijbewijs B dat je langer dan 2 jaar hebt, en je moet minimaal 25 jaar oud zijn. Woon je buiten de EU, dan ook een internationaal rijbewijs. De camper is 3,30 m hoog, dus let op de doorrijhoogte van parkeergarages en tunnels."

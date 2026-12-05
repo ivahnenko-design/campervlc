@@ -24,6 +24,22 @@ const HOME_ANCHOR: Record<Lang, string> = {
   uk: "Оренда автодома у Валенсії",
 };
 
+// Extra link to a related guide, shown next to the home link on selected routes.
+const RELATED_GUIDE: Partial<Record<string, { path: string; text: Record<Lang, string> }>> = {
+  "costa-blanca": {
+    path: "/guias/alquiler-autocaravanas-alicante",
+    text: {
+      es: "Si vas a empezar el viaje desde Alicante, lee cómo alquilar una autocaravana para la Costa Blanca.",
+      en: "If you are starting your trip from Alicante, read how to rent a motorhome for the Costa Blanca.",
+      de: "Wenn deine Reise in Alicante beginnt, lies, wie du ein Wohnmobil für die Costa Blanca mietest.",
+      it: "Se inizi il viaggio da Alicante, leggi come noleggiare un camper per la Costa Blanca.",
+      nl: "Begin je de reis in Alicante, lees dan hoe je een camper huurt voor de Costa Blanca.",
+      ru: "Если начнёте поездку из Аликанте, прочитайте, как арендовать автодом для Коста-Бланки.",
+      uk: "Якщо починаєте подорож з Аліканте, прочитайте, як орендувати автобудинок для Коста-Бланки.",
+    },
+  },
+};
+
 export const Route = createFileRoute("/rutas/$slug")({
   head: ({ params }) => {
     const route = getRouteBySlug(params.slug);
@@ -256,6 +272,16 @@ function RoutePageComponent() {
               {HOME_ANCHOR[lang] ?? HOME_ANCHOR.es}
             </a>
           </p>
+          {RELATED_GUIDE[route.slug] && (
+            <p className="mb-8 text-sm">
+              <a
+                href={hrefWithLanguage(RELATED_GUIDE[route.slug]!.path, i18n.language)}
+                className="text-primary underline underline-offset-4 hover:brightness-110"
+              >
+                {RELATED_GUIDE[route.slug]!.text[lang] ?? RELATED_GUIDE[route.slug]!.text.es}
+              </a>
+            </p>
+          )}
           <a
             href={hrefWithLanguage("/#booking", i18n.language)}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground glow-amber hover:brightness-110 transition"

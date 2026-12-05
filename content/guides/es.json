@@ -22,12 +22,12 @@
   },
   "guides": {
     "alquilar-autocaravana-valencia": {
-      "metaTitle": "Alquiler autocaravana Valencia: requisitos, precio y fianza",
-      "metaDescription": "Alquiler de autocaravanas, campers y caravanas con motor en Valencia: edad, carnet, precio por noche, qué incluye, fianza de 900 €, kilómetros y cancelación.",
-      "h1": "Alquilar una autocaravana en Valencia: requisitos, precio y fianza",
+      "metaTitle": "Precio alquiler autocaravana Valencia: cuánto cuesta y fianza",
+      "metaDescription": "Precio del alquiler de autocaravanas y caravanas con motor en Valencia: de 90 a 185 € por noche, ejemplos con IVA, qué incluye, fianza de 900 €, kilómetros y cancelación.",
+      "h1": "Cuánto cuesta alquilar una autocaravana en Valencia: precio, requisitos y fianza",
       "heroImage": "OWN-alquilar",
-      "intro": "Si buscas alquilar una camper o autocaravana en Valencia, esta guía resume lo que necesitas saber antes de reservar: quién puede conducir, cuánto cuesta cada noche, qué incluye el precio, cómo funciona la fianza y qué pasa si cambias de planes. Los datos son los de nuestra autocaravana McLouis Yearling 89 para hasta 5 personas.",
-      "updated": "octubre de 2026",
+      "intro": "Alquilar nuestra autocaravana en Valencia cuesta de 90 a 185 € por noche más IVA, según la temporada. Esta guía explica de qué depende el precio, con ejemplos reales, y resume lo que necesitas saber antes de reservar: quién puede conducir, qué incluye el precio, cómo funciona la fianza y qué pasa si cambias de planes. Los datos son los de nuestra autocaravana McLouis Yearling 89 para hasta 5 personas.",
+      "updated": "diciembre de 2026",
       "sections": [
         {
           "h2": "Qué necesitas para alquilar",
@@ -48,9 +48,10 @@
           ]
         },
         {
-          "h2": "Cuánto cuesta alquilar una autocaravana en Valencia",
+          "h2": "Precio por noche según la temporada",
           "paragraphs": [
-            "El precio depende de la temporada. Estos son los precios por noche, sin IVA (se suma el 21 %), con la estancia mínima de cada temporada:"
+            "El precio depende de la temporada. Estos son los precios por noche, sin IVA (se suma el 21 %), con la estancia mínima de cada temporada:",
+            "Al precio de las noches se suma una limpieza final obligatoria de 50 €. Las fechas exactas de cada temporada se ven en el calendario de reserva: agosto y Navidad son temporada superalta, junio y julio alta, y la mayor parte del otoño y del invierno, baja."
           ],
           "list": [
             "Temporada baja: 90 € por noche, mínimo 3 noches.",
@@ -71,10 +72,12 @@
           ]
         },
         {
-          "h2": "Dos ejemplos reales",
+          "h2": "Cuatro ejemplos de precio con IVA",
           "paragraphs": [
             "7 noches en febrero de 2027 (temporada baja), pagando el 100 % al reservar: 768 € con IVA incluido, unos 110 € por noche. Incluye la limpieza final de 50 € y los descuentos del 5 % por estancia y del 2 % por pago completo.",
-            "7 noches en julio de 2027 (temporada alta), pagando el 50 % al reservar: 1.308 € con IVA incluido, de los cuales 654 € se pagan al reservar y el resto al recoger la autocaravana. Los totales exactos para tus fechas aparecen en el calculador de reserva."
+            "7 noches en julio de 2027 (temporada alta), pagando el 50 % al reservar: 1.308 € con IVA incluido, de los cuales 654 € se pagan al reservar y el resto al recoger la autocaravana.",
+            "5 noches en agosto de 2027 (temporada superalta, la estancia mínima), pagando el 50 % al reservar: 1.180 € con IVA incluido, 590 € al reservar y 590 € al recoger. Son 925 € de noches y 50 € de limpieza, más IVA.",
+            "14 noches en mayo de 2027 (temporada media) con el plan de 200 km por noche, pagando el 100 % al reservar: 2.259 € con IVA incluido, unos 161 € por noche. Incluye el 10 % de descuento por estancia larga, los 280 € del plan de kilómetros, la limpieza y el 2 % por pago completo. Los totales exactos para tus fechas aparecen en el calculador de reserva."
           ]
         },
         {
@@ -126,6 +129,22 @@
         }
       ],
       "faq": [
+        {
+          "q": "¿Cuánto cuesta alquilar una autocaravana por una semana?",
+          "a": "Depende de la temporada. 7 noches en temporada baja salen por 768 € con IVA si pagas todo al reservar, y en temporada alta por 1.308 €. Ambos precios incluyen la limpieza de 50 € y el 5 % de descuento por estancia de 7 noches."
+        },
+        {
+          "q": "¿El precio incluye el IVA y el seguro?",
+          "a": "Los precios por noche se muestran sin IVA (21 %), y el calculador te da el total con IVA antes de pagar. El seguro a todo riesgo con franquicia de 900 € va incluido, igual que 100 km por noche, el gas y el menaje."
+        },
+        {
+          "q": "¿Cuánto cuestan los kilómetros de más?",
+          "a": "Cada noche incluye 100 km. Puedes contratar 200 km por noche por 20 € por noche o kilometraje ilimitado por 40 € por noche. Sin plan, cada kilómetro por encima de lo incluido cuesta 0,30 €."
+        },
+        {
+          "q": "¿La fianza se suma al precio?",
+          "a": "No. La fianza de 900 € se bloquea en la tarjeta antes de la entrega y se devuelve en un máximo de 14 días hábiles si la autocaravana vuelve en las mismas condiciones."
+        },
         {
           "q": "¿Qué carnet necesito para conducir la autocaravana?",
           "a": "El permiso B normal, con más de 2 años de antigüedad y una edad mínima de 25 años. Si no resides en la UE, también el permiso internacional. La autocaravana mide 3,30 m de altura, así que conviene revisar la altura de parkings y túneles."
