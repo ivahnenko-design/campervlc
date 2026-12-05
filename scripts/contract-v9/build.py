@@ -32,6 +32,9 @@ SRC = HERE / "contrato-v8.html"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 src = SRC.read_text()
+# Owner, 2026-12-05: the deposit is released within 7 working days (v8 said 14).
+src = src.replace("plazo máximo de 14 días hábiles", "plazo máximo de 7 días hábiles").replace(
+    "within a maximum of 14 working days", "within a maximum of 7 working days")
 img = re.search(r'<img src="(data:image[^"]+)" alt="Vehículo', src).group(1)
 
 
