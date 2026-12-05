@@ -4,7 +4,7 @@ Contract blank v9: the v8 text, laid out like a notarial document.
 
   python3 scripts/contract-v9/build.py
 
-Reads scripts/contract-v9/contrato-v8.html (the v8 source, text unchanged) and writes
+Reads scripts/contract-v9/contrato-v8.html (the v8 source; only the deposit period in 5.3 changes, see below) and writes
   scripts/contract-v9/contrato-v9.html      the blank, for the record
   public/contracts/contrato-v9.pdf          the blank every v9 contract is signed on
   public/contracts/v9/page-NN.webp          page images for the signing page
