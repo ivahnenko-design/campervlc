@@ -4,6 +4,7 @@ import { ArrowRight, MapPin, Lightbulb, ChevronLeft, BadgeCheck } from "lucide-r
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import {
+  ROUTE_PAGES,
   getRouteBySlug,
   ROUTE_BYLINE,
   ROUTE_DATE_MODIFIED,
@@ -15,6 +16,7 @@ import { DEFAULT_LANGUAGE, hrefWithLanguage, resolveLanguage } from "@/i18n/lang
 import { articleImages, articleSchema } from "../../shared/article-schema.js";
 import contentMeta from "@/data/content-meta.json";
 import { guidesUi } from "@/data/guides";
+import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
 
 // Publication / last-change dates per page (git) and photo sizes: scripts/content-meta.mjs.
 const META = contentMeta as {
@@ -301,6 +303,39 @@ function RoutePageComponent() {
             {t(route.ctaButton)} <ArrowRight className="h-4 w-4" />
           </a>
         </div>
+
+        {/* Links to the other routes and the practical guides: no route page depends on the home page alone. */}
+        <nav className="mt-16 grid gap-10 sm:grid-cols-2">
+          <div>
+            <h2 className="font-display text-xl text-foreground mb-4">{routesUi(lang).otherRoutes}</h2>
+            <ul className="space-y-2 text-sm">
+              {ROUTE_PAGES.filter((r) => r.slug !== route.slug).map((r) => (
+                <li key={r.slug}>
+                  <Link to="/rutas/$slug" params={{ slug: r.slug }} className="text-primary underline-offset-4 hover:underline">
+                    {r.heroTitle[lang] ?? r.heroTitle.es}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/rutas" className="text-muted-foreground underline-offset-4 hover:underline">
+                  {routesUi(lang).allRoutes} →
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-display text-xl text-foreground mb-4">{routesUi(lang).beforeYouGo}</h2>
+            <ul className="space-y-2 text-sm">
+              {PRACTICAL_GUIDES.map((g) => (
+                <li key={g.slug}>
+                  <Link to="/guias/$slug" params={{ slug: g.slug }} className="text-primary underline-offset-4 hover:underline">
+                    {g.text[lang] ?? g.text.es}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
       </main>
 
       <Footer />

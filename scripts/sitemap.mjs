@@ -21,6 +21,7 @@ const guides = JSON.parse(readFileSync(join(root, "content/guides/es.json"), "ut
 // Path, source files whose last commit is the page's lastmod, priority.
 const PAGES = [
   { path: "/", sources: ["src/i18n/translations", "src/components"], priority: "1.0", freq: "weekly" },
+  { path: "/rutas", sources: ["src/data/routes-content.ts", "src/data/routes-index-ui.ts"], priority: "0.7", freq: "monthly" },
   ...ROUTE_PAGES.map((r) => ({ path: `/rutas/${r.slug}`, sources: ["src/data/routes-content.ts"], priority: "0.8", freq: "monthly" })),
   { path: "/guias", sources: ["content/guides"], priority: "0.7", freq: "monthly" },
   ...Object.keys(guides).map((slug) => ({ path: `/guias/${slug}`, sources: ["content/guides"], priority: "0.8", freq: "monthly" })),

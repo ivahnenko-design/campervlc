@@ -21,6 +21,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AdminContratosRouteImport } from './routes/admin.contratos'
 import { Route as GuiasIndexRouteImport } from './routes/guias.index'
 import { Route as GuiasSlugRouteImport } from './routes/guias.$slug'
+import { Route as RutasIndexRouteImport } from './routes/rutas.index'
 import { Route as RutasSlugRouteImport } from './routes/rutas.$slug'
 import { Route as SignTokenRouteImport } from './routes/sign.$token'
 
@@ -84,6 +85,11 @@ const GuiasSlugRoute = GuiasSlugRouteImport.update({
   path: '/guias/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RutasIndexRoute = RutasIndexRouteImport.update({
+  id: '/rutas/',
+  path: '/rutas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RutasSlugRoute = RutasSlugRouteImport.update({
   id: '/rutas/$slug',
   path: '/rutas/$slug',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/rutas/$slug': typeof RutasSlugRoute
   '/sign/$token': typeof SignTokenRoute
   '/guias/': typeof GuiasIndexRoute
+  '/rutas/': typeof RutasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/rutas/$slug': typeof RutasSlugRoute
   '/sign/$token': typeof SignTokenRoute
   '/guias': typeof GuiasIndexRoute
+  '/rutas': typeof RutasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/rutas/$slug': typeof RutasSlugRoute
   '/sign/$token': typeof SignTokenRoute
   '/guias/': typeof GuiasIndexRoute
+  '/rutas/': typeof RutasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/rutas/$slug'
     | '/sign/$token'
     | '/guias/'
+    | '/rutas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/rutas/$slug'
     | '/sign/$token'
     | '/guias'
+    | '/rutas'
   id:
     | '__root__'
     | '/'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/rutas/$slug'
     | '/sign/$token'
     | '/guias/'
+    | '/rutas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   RutasSlugRoute: typeof RutasSlugRoute
   SignTokenRoute: typeof SignTokenRoute
   GuiasIndexRoute: typeof GuiasIndexRoute
+  RutasIndexRoute: typeof RutasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuiasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rutas/': {
+      id: '/rutas/'
+      path: '/rutas'
+      fullPath: '/rutas/'
+      preLoaderRoute: typeof RutasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rutas/$slug': {
       id: '/rutas/$slug'
       path: '/rutas/$slug'
@@ -330,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   RutasSlugRoute: RutasSlugRoute,
   SignTokenRoute: SignTokenRoute,
   GuiasIndexRoute: GuiasIndexRoute,
+  RutasIndexRoute: RutasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

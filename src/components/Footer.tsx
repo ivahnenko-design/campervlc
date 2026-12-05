@@ -9,10 +9,12 @@ import { BrandMark } from "./BrandMark";
 import { SLOGAN } from "./Hero";
 import { guidesUi } from "@/data/guides";
 import { DEFAULT_LANGUAGE, normalizeLanguage } from "@/i18n/language";
+import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
 
 export function Footer() {
   const { t, i18n } = useTranslation();
-  const guidesLabel = guidesUi(normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE).label;
+  const lang = normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE;
+  const guidesLabel = guidesUi(lang).label;
   return (
     <footer className="border-t border-border/60 bg-background py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -26,7 +28,13 @@ export function Footer() {
             <p className="mt-1 text-sm text-muted-foreground max-w-xs">{t("footer.tagline")}</p>
           </div>
           <ul className="text-sm text-muted-foreground space-y-2 md:justify-self-center">
+            <li><Link to="/rutas" className="hover:text-foreground transition-colors">{routesUi(lang).label}</Link></li>
             <li><Link to="/guias" className="hover:text-foreground transition-colors">{guidesLabel}</Link></li>
+            {PRACTICAL_GUIDES.map((g) => (
+              <li key={g.slug} className="pl-3">
+                <Link to="/guias/$slug" params={{ slug: g.slug }} className="hover:text-foreground transition-colors">{g.text[lang] ?? g.text.es}</Link>
+              </li>
+            ))}
             <li><Link to="/privacy" className="hover:text-foreground transition-colors">{t("footer.privacy")}</Link></li>
             <li><Link to="/terms" className="hover:text-foreground transition-colors">{t("footer.terms")}</Link></li>
             <li><Link to="/cookies" className="hover:text-foreground transition-colors">{t("footer.cookies")}</Link></li>
