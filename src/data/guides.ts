@@ -14,6 +14,8 @@ export interface GuideSection {
   list?: string[];
   /** Photo code from src/data/guide-photos.ts, shown after the section text. */
   image?: string;
+  /** Internal links shown after the section text: site path (e.g. "/rutas/andalucia") and anchor text. */
+  links?: { href: string; text: string }[];
 }
 export interface Guide {
   metaTitle: string;
