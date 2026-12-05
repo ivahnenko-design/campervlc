@@ -1,7 +1,9 @@
 // What the "payment succeeded" page tells Google about a paid booking.
 // One place for both events so the browser page and the tests agree.
 //
-// - GA4 `purchase` (property G-83QK16R5R5).
+// - GA4 `purchase` (stream G-RQ04WD7B4G, account "Camper Retreat VLC" under the
+//   owner's main Google login, created 2026-12-05; the old G-83QK16R5R5 was in
+//   an account nobody could find).
 // - Google Ads conversion "Покупка" (account 241-125-4841 "Camper Retreat VLC",
 //   created 2026-11-30). Without this event the Ads account sees clicks and
 //   spend but no bookings.

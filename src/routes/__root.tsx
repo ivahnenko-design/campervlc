@@ -116,10 +116,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // them in the cookie banner (CookieBanner.tsx, stored in localStorage).
       {
         children:
-          "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} var cc = null; try { cc = localStorage.getItem('cookieConsent'); } catch (e) {} gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 }); if (cc === 'granted') gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); gtag('js', new Date()); gtag('config', 'G-83QK16R5R5');",
+          "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} var cc = null; try { cc = localStorage.getItem('cookieConsent'); } catch (e) {} gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 }); if (cc === 'granted') gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); gtag('js', new Date()); gtag('config', 'G-RQ04WD7B4G');",
       },
       {
-        src: "https://www.googletagmanager.com/gtag/js?id=G-83QK16R5R5",
+        src: "https://www.googletagmanager.com/gtag/js?id=G-RQ04WD7B4G",
         async: true,
       },
       // Google Ads tag (account 241-125-4841 "Camper Retreat VLC"), same dataLayer.
