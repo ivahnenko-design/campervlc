@@ -6,6 +6,7 @@ import {
   buildWhatsAppLink,
   INSTAGRAM_URL,
   INSTAGRAM_HANDLE,
+  BUSINESS_ADDRESS,
   PICKUP_ADDRESS,
   MAPS_OPEN_URL,
   MAPS_ROUTE_URL,
@@ -23,6 +24,13 @@ export function Contact() {
         <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
           <div className="rounded-2xl border border-border/60 bg-surface p-7 sm:p-9">
             <ul className="space-y-5">
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-5 w-5 text-primary" />
+                <span className="text-foreground">
+                  <span className="block text-xs uppercase tracking-wider text-muted-foreground">{t("contact.address")}</span>
+                  <span className="font-mono-num">{BUSINESS_ADDRESS}</span>
+                </span>
+              </li>
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 text-primary" />
                 <span className="text-foreground">

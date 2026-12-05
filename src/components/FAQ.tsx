@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
 import { SectionHeader } from "./Fleet";
 import { FAQ_ITEMS } from "@/data/faq";
@@ -22,6 +21,8 @@ export function FAQ() {
               <div key={n}>
                 <button
                   onClick={() => setOpenIdx(open ? null : i)}
+                  aria-expanded={open}
+                  aria-controls={`faq-a${n}`}
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                 >
                   <span className="font-display text-base sm:text-lg text-foreground">{t(`faq.q${n}`)}</span>
@@ -29,19 +30,16 @@ export function FAQ() {
                     {open ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
                   </span>
                 </button>
-                <AnimatePresence initial={false}>
-                  {open && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="px-5 pb-5 text-sm text-muted-foreground leading-relaxed">{t(`faq.a${n}`)}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* The answer is always in the HTML (search engines and the FAQPage schema need it);
+                    closed answers are only collapsed with CSS. */}
+                <div
+                  id={`faq-a${n}`}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                >
+                  <div className="overflow-hidden" inert={!open || undefined}>
+                    <p className="px-5 pb-5 text-sm text-muted-foreground leading-relaxed">{t(`faq.a${n}`)}</p>
+                  </div>
+                </div>
               </div>
             );
           })}

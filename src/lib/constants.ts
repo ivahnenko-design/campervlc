@@ -7,6 +7,10 @@ export function buildWhatsAppLink(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+// Business address as on the Google Business Profile (owner's decision 2026-12-05: keep the
+// Maps listing address; the site and the LocalBusiness schema use the same one).
+export const BUSINESS_ADDRESS = "Carrer de Nino Bravo, 3, 46013 València";
+
 // Pickup and return point (same as the rental conditions); coordinates from Google Maps.
 export const PICKUP_ADDRESS = "Camí del Ribàs, 23, 46026 València";
 export const PICKUP_LAT = 39.4324;

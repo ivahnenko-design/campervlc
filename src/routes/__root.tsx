@@ -144,16 +144,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               telephone: "+34624038085",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Camí del Ribàs, 23",
-                postalCode: "46026",
+                // Same as the Google Business Profile (BUSINESS_ADDRESS in src/lib/constants.ts).
+                streetAddress: "Carrer de Nino Bravo, 3",
+                postalCode: "46013",
                 addressLocality: "Valencia",
                 addressRegion: "Comunitat Valenciana",
                 addressCountry: "ES",
               },
               geo: {
                 "@type": "GeoCoordinates",
-                latitude: 39.4324,
-                longitude: -0.35992,
+                latitude: 39.4572,
+                longitude: -0.35837,
               },
               sameAs: ["https://www.instagram.com/camper.retreat.vlc"],
               // Google Business Profile of this place (CID from the Maps share link).
@@ -167,7 +168,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               openingHoursSpecification: {
                 "@type": "OpeningHoursSpecification",
                 dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                opens: "08:00",
+                opens: "09:00",
                 closes: "21:00",
               },
               priceRange: "€€",
