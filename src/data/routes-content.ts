@@ -807,13 +807,13 @@ const paisVasco: RouteContent = {
   tips: [
     {
       tip: {
-        es: "Presupuesto: para 10 noches se aplica un descuento del 10% por larga duración. Recomendamos la opción de kilometraje ilimitado: con 1600 km de circuito, la tranquilidad que da merece la pena.",
-        en: "Budget: a 10% long-stay discount applies for 10 nights. We recommend the unlimited-mileage option: with 1,600 km to cover, the peace of mind is worth it.",
-        de: "Budget: Für 10 Nächte gilt ein Langzeitrabatt von 10 %. Wir empfehlen die Kilometer-Flatrate: bei 1.600 km Rundkurs lohnt sie sich schon allein wegen der Entspannung.",
-        it: "Budget: per 10 notti si applica uno sconto del 10% per lunga durata. Consigliamo l'opzione chilometraggio illimitato: con 1.600 km da percorrere, la tranquillità che offre vale il costo.",
-        nl: "Budget: voor 10 nachten geldt een langverblijfkorting van 10%. We raden de onbeperkte-kilometers-optie aan: met 1.600 km te rijden is de gemoedsrust het waard.",
-        ru: "Бюджет: на 10 ночей действует скидка 10% за длительную аренду. Рекомендуем опцию безлимитного пробега — на кольце в 1600 км она окупается спокойствием.",
-        uk: "Бюджет: на 10 ночей діє знижка 10% за тривалу оренду. Рекомендуємо опцію безлімітного пробігу — на кільці в 1600 км вона окупається спокоєм.",
+        es: "Presupuesto: con 10 noches tienes un 5% de descuento por larga duración (desde 7 noches); desde 14 noches, el 10%. Recomendamos la opción de kilometraje ilimitado: con 1600 km de circuito, la tranquilidad que da merece la pena.",
+        en: "Budget: 10 nights get a 5% long-stay discount (from 7 nights); from 14 nights it is 10%. We recommend the unlimited-mileage option: with 1,600 km to cover, the peace of mind is worth it.",
+        de: "Budget: Für 10 Nächte gibt es 5 % Langzeitrabatt (ab 7 Nächten), ab 14 Nächten 10 %. Wir empfehlen die Kilometer-Flatrate: bei 1.600 km Rundkurs lohnt sie sich schon allein wegen der Entspannung.",
+        it: "Budget: con 10 notti hai lo sconto lunga durata del 5% (da 7 notti); da 14 notti è del 10%. Consigliamo l'opzione chilometraggio illimitato: con 1.600 km da percorrere, la tranquillità che offre vale il costo.",
+        nl: "Budget: bij 10 nachten krijg je 5% langverblijfkorting (vanaf 7 nachten); vanaf 14 nachten is het 10%. We raden de onbeperkte-kilometers-optie aan: met 1.600 km te rijden is de gemoedsrust het waard.",
+        ru: "Бюджет: на 10 ночей действует скидка 5% за длительную аренду (от 7 ночей), от 14 ночей — 10%. Рекомендуем опцию безлимитного пробега — на кольце в 1600 км она окупается спокойствием.",
+        uk: "Бюджет: на 10 ночей діє знижка 5% за тривалу оренду (від 7 ночей), від 14 ночей — 10%. Рекомендуємо опцію безлімітного пробігу — на кільці в 1600 км вона окупається спокоєм.",
       },
     },
     {
@@ -1110,13 +1110,13 @@ const andalucia: RouteContent = {
   tips: [
     {
       tip: {
-        es: "Presupuesto: para 10 o más noches se aplica descuento del 10%. Gasolina para 1400 km: unos 180 euros. Las áreas del sur son principalmente de pago (8-15 euros), los campings 25-40 euros.",
-        en: "Budget: a 10% discount applies for 10 or more nights. Fuel for 1,400 km: around 180 euros. Southern stopovers are mostly paid (8-15 euros), campsites 25-40 euros.",
-        de: "Budget: Ab 10 Nächten gilt ein Rabatt von 10 %. Kraftstoff für 1.400 km: rund 180 Euro. Stellplätze im Süden sind meist kostenpflichtig (8-15 Euro), Campingplätze 25-40 Euro.",
-        it: "Budget: per 10 o più notti si applica uno sconto del 10%. Carburante per 1.400 km: circa 180 euro. Le aree del sud sono principalmente a pagamento (8-15 euro), i campeggi 25-40 euro.",
-        nl: "Budget: bij 10 of meer nachten geldt een korting van 10%. Brandstof voor 1.400 km: circa 180 euro. Camperplaatsen in het zuiden zijn grotendeels betaald (8-15 euro), campings 25-40 euro.",
-        ru: "Бюджет: на 10+ ночей действует скидка 10%. Топливо на 1400 км — около 180 евро. Площадки юга в основном платные (8-15 евро), кемпинги 25-40 евро.",
-        uk: "Бюджет: на 10+ ночей діє знижка 10%. Паливо на 1400 км — близько 180 євро. Майданчики півдня в основному платні (8-15 євро), кемпінги 25-40 євро.",
+        es: "Presupuesto: desde 7 noches hay un 5% de descuento y desde 14 noches, un 10%. Gasolina para 1400 km: unos 180 euros. Las áreas del sur son principalmente de pago (8-15 euros), los campings 25-40 euros.",
+        en: "Budget: there is a 5% discount from 7 nights and 10% from 14 nights. Fuel for 1,400 km: around 180 euros. Southern stopovers are mostly paid (8-15 euros), campsites 25-40 euros.",
+        de: "Budget: Ab 7 Nächten gibt es 5 % Rabatt, ab 14 Nächten 10 %. Kraftstoff für 1.400 km: rund 180 Euro. Stellplätze im Süden sind meist kostenpflichtig (8-15 Euro), Campingplätze 25-40 Euro.",
+        it: "Budget: da 7 notti c'è uno sconto del 5%, da 14 notti del 10%. Carburante per 1.400 km: circa 180 euro. Le aree del sud sono principalmente a pagamento (8-15 euro), i campeggi 25-40 euro.",
+        nl: "Budget: vanaf 7 nachten krijg je 5% korting, vanaf 14 nachten 10%. Brandstof voor 1.400 km: circa 180 euro. Camperplaatsen in het zuiden zijn grotendeels betaald (8-15 euro), campings 25-40 euro.",
+        ru: "Бюджет: от 7 ночей скидка 5%, от 14 ночей — 10%. Топливо на 1400 км — около 180 евро. Площадки юга в основном платные (8-15 евро), кемпинги 25-40 евро.",
+        uk: "Бюджет: від 7 ночей знижка 5%, від 14 ночей — 10%. Паливо на 1400 км — близько 180 євро. Майданчики півдня в основному платні (8-15 євро), кемпінги 25-40 євро.",
       },
     },
     {
