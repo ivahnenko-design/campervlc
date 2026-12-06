@@ -16,6 +16,7 @@ import { releaseHold } from "./_lib/holds.js";
 import { occupiedDays } from "../shared/booking-changes.js";
 import { cityName, vehicleLabel, vehicleOf } from "../shared/vehicles.js";
 import { ownerTo } from "./_lib/vehicles.js";
+import { CONFIRMATION_LINE, reviewLang } from "../shared/review-texts.js";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
   apiVersion: "2025-06-30.basil",
@@ -235,6 +236,7 @@ async function sendGuestEmail(booking) {
       <p><strong>Change dates or add extras:</strong> <a href="${siteUrl}/manage-booking?ref=${encodeURIComponent(bookingRef)}">manage your booking</a> with your booking reference and this email address (online changes close 48 hours before pickup).</p>
       <p>Need to cancel? Visit <a href="${siteUrl}/cancel-booking">${siteUrl}/cancel-booking</a> with your booking reference and this email address — we'll email you a code to confirm. See the <a href="${siteUrl}/condiciones#cancelacion">cancellation terms</a> for refund details.</p>
       <p>Your booking is subject to our <a href="${siteUrl}/condiciones">rental conditions and rates</a>, which you accepted when booking.</p>
+      <p>${esc(CONFIRMATION_LINE[reviewLang(booking.language)])}</p>
       <hr />
       <p>We'll be in touch to confirm pickup details. Questions? Reply to this email or WhatsApp us.</p>
       <p>— Camper Retreat VLC team</p>
