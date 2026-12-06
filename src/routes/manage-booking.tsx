@@ -7,7 +7,7 @@ import { GOOGLE_REVIEW_URL } from "@/lib/constants";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Field, inputCls } from "@/components/GuestForm";
-import { EXCLUSIVE_EXTRA_GROUPS, EXTRAS, TIME_OPTIONS } from "@/utils/pricing";
+import { EXCLUSIVE_EXTRA_GROUPS, EXTRAS, TIME_OPTIONS, extrasFor } from "@/utils/pricing";
 
 export const Route = createFileRoute("/manage-booking")({
   validateSearch: (s: Record<string, unknown>): { ref?: string; change?: string } => ({
@@ -35,6 +35,8 @@ interface BookingView {
   returnTime: string;
   nights: number;
   extraIds: string[];
+  /** Camper of the booking: its own extras (no 200 km plan when 200 km/night are included). */
+  vehicleId?: string;
   totalWithIva: number;
   amountPaid: number;
   balanceDue: number;
@@ -331,7 +333,7 @@ function ManageBookingPage() {
                   <h3 className="mb-1 text-sm font-medium">{t("manage.extras_title")}</h3>
                   <p className="mb-2 text-xs text-muted-foreground">{t("manage.extras_note")}</p>
                   <div className="space-y-1.5">
-                    {OPTIONAL_EXTRAS.map((e) => {
+                    {OPTIONAL_EXTRAS.filter((e) => extrasFor(booking?.vehicleId).some((x) => x.id === e.id)).map((e) => {
                       const active = form.extraIds.includes(e.id);
                       return (
                         <label key={e.id} className={`flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm ${active ? "border-primary/60 bg-primary/10" : "border-border/40 bg-background/40 text-muted-foreground"}`}>

@@ -2,7 +2,8 @@ import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { Star, Users, Snowflake, Sun, PawPrint, ArrowRight, CalendarDays } from "lucide-react";
-import { EXTRAS, MIN_NIGHTS, PRICES, longStayDiscountPct, withIva } from "@/utils/pricing";
+import { EXTRAS, MIN_NIGHTS, longStayDiscountPct, lowestLowPrice, withIva } from "@/utils/pricing";
+import { activeVehicles } from "../../shared/vehicles.js";
 import { RoutesOverviewMap, ROUTE_COLOR } from "./RoutesOverviewMap";
 import { Img } from "./Img";
 import type { Lang } from "@/data/routes-content";
@@ -173,15 +174,21 @@ const groupThousands = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,
 
 const CLEANING = EXTRAS.find((e) => e.id === "cleaning_fee")?.price ?? 0;
 
+/**
+ * Cheapest low-season night (before IVA) among the campers that can be booked
+ * now: a "coming soon" camper does not set the "from" price.
+ */
+const LOW_NIGHT = lowestLowPrice(activeVehicles().map((v) => v.id));
+
 /** Whole trip at the low-season rate: nights, long-stay discount, cleaning, IVA. */
 function tripPrice(nights: number) {
-  const subtotal = PRICES.low * nights;
+  const subtotal = LOW_NIGHT * nights;
   const discounted = subtotal - Math.round(subtotal * (longStayDiscountPct(nights) / 100));
   return withIva(discounted + CLEANING);
 }
 
-/** "desde 109 € la noche, IVA incluido · mínimo 3 noches": low-season night with IVA, rounded to the euro. */
-const FROM_NIGHT = { price: withIva(PRICES.low), n: MIN_NIGHTS.low };
+/** "desde 120 € la noche, IVA incluido · mínimo 3 noches": low-season night with IVA, rounded to the euro. */
+const FROM_NIGHT = { price: withIva(LOW_NIGHT), n: MIN_NIGHTS.low };
 
 /** Photo of each route card (the hero photo of its article). */
 const CARD_PHOTO: Record<HeroRoute["id"], string> = {

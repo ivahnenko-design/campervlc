@@ -235,7 +235,7 @@
   "extras": {
     "title": "Extras opcionales",
     "mileage": "Kilometraje",
-    "km_100": "100 km/noche",
+    "km_100": "{{km}} km/noche",
     "perBooking": "/ reserva",
     "perNight": "/ noche",
     "included": "Incluido",

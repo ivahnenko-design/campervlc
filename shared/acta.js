@@ -5,7 +5,7 @@
 // Types for TypeScript callers are in ./acta.d.ts next to this file.
 //
 // Tariffs: content/condiciones-web-es.md, "Tarifas y suplementos" and 3.4, 3.7, 3.8, 6.3.
-import { differenceInCalendarDays, getPriceForDate, parseIsoDate, withIva } from "./pricing.js";
+import { differenceInCalendarDays, getPriceForDate, kmPerNightFor, parseIsoDate, withIva } from "./pricing.js";
 import { DEFAULT_VEHICLE_ID } from "./vehicles.js";
 
 export const ACTA_KINDS = ["checkin", "checkout"];
@@ -148,10 +148,11 @@ export function rentalNights(startDate, endDate) {
   return a && b ? Math.max(0, differenceInCalendarDays(b, a)) : 0;
 }
 
-/** Included km for the rental, or null = unlimited. */
-export function kmAllowance(nights, plan = "100") {
+/** Included km for the rental, or null = unlimited. The base allowance is the camper's own (shared/pricing.js). */
+export function kmAllowance(nights, plan = "100", vehicleId) {
   if (plan === "unlimited") return null;
-  const perNight = plan === "200" ? TARIFFS.kmPlan200PerNight : TARIFFS.kmIncludedPerNight;
+  const base = vehicleId ? kmPerNightFor(vehicleId) : TARIFFS.kmIncludedPerNight;
+  const perNight = plan === "200" ? Math.max(base, TARIFFS.kmPlan200PerNight) : base;
   return Math.max(0, nights) * perNight;
 }
 
@@ -184,7 +185,7 @@ export function compareActas(checkin, checkout, rental = {}) {
   const list = checklistFor(vehicleId);
   const nights = rentalNights(rental.startDate, rental.endDate);
   const plan = rental.kmPlan || checkout?.kmPlan || kmPlanFromExtras(rental.extras);
-  const included = kmAllowance(nights, plan);
+  const included = kmAllowance(nights, plan, vehicleId);
   const kmIn = checkin?.odometerKm;
   const kmOut = checkout?.odometerKm;
   const kmDriven = Number.isInteger(kmIn) && Number.isInteger(kmOut) ? kmOut - kmIn : null;
@@ -226,9 +227,9 @@ export function compareActas(checkin, checkout, rental = {}) {
 }
 
 /** Rental day price incl. IVA on the return date (for the late-return cap). */
-export function dayRateFor(endDate) {
+export function dayRateFor(endDate, vehicleId) {
   const d = parseIsoDate(endDate);
-  return d ? withIva(getPriceForDate(d)) : null;
+  return d ? withIva(getPriceForDate(d, vehicleId)) : null;
 }
 
 const round2 = (n) => Math.round(n * 100) / 100;

@@ -25,7 +25,9 @@ import {
   calculateQuote,
   getSeason,
   getMinNights,
+  extrasFor,
   getPriceForDate,
+  kmPerNightFor,
   BOOKING_MAX_DATE,
   DEFAULT_PICKUP_TIME,
   DEFAULT_RETURN_TIME,
@@ -165,8 +167,10 @@ export function BookingCalendar() {
       promoPct: appliedPromoPct,
       prepaymentOption,
       member: !!auth.user?.discountAvailable && !memberRefused,
+      vehicleId: camper.id,
     });
   }, [
+    camper.id,
     range,
     pickupTime,
     returnTime,
@@ -214,9 +218,13 @@ export function BookingCalendar() {
 
   const seasonLabel = range.start ? t(`booking.season_${getSeason(range.start)}` as const) : null;
 
-  const perNightRate = range.start ? getPriceForDate(range.start) : 0;
+  const perNightRate = range.start ? getPriceForDate(range.start, camper.id) : 0;
 
-  const mileagePlan = MILEAGE_PLANS.find((e) => selectedExtras.has(e.id))?.id ?? null;
+  // This camper's mileage plans and free km (the Knaus includes 200 km/night, so no 200 km plan).
+  const camperExtraIds = new Set(extrasFor(camper.id).map((e) => e.id));
+  const mileagePlans = MILEAGE_PLANS.filter((e) => camperExtraIds.has(e.id));
+  const kmPerNight = kmPerNightFor(camper.id);
+  const mileagePlan = mileagePlans.find((e) => selectedExtras.has(e.id))?.id ?? null;
   const setMileage = (id: ExtraId | null) => {
     setSelectedExtras((prev) => {
       const next = new Set(prev);
@@ -708,7 +716,7 @@ export function BookingCalendar() {
               </div>
             </div>
 
-            {/* Mileage: one plan at a time, 100 km/night is the default */}
+            {/* Mileage: one plan at a time, the camper's free km/night (100 or 200) is the default */}
             <div className="mt-4">
               <div className="mb-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 {t("extras.mileage")}
@@ -718,10 +726,10 @@ export function BookingCalendar() {
                   radio
                   active={!mileagePlan}
                   onClick={() => setMileage(null)}
-                  label={t("extras.km_100")}
+                  label={t("extras.km_100", { km: kmPerNight })}
                   price={t("extras.included")}
                 />
-                {MILEAGE_PLANS.map((e) => (
+                {mileagePlans.map((e) => (
                   <OptionRow
                     key={e.id}
                     radio
@@ -750,7 +758,7 @@ function Legend({ color, label }: { color: string; label: string }) {
   );
 }
 
-// The mileage plans are an exclusive group with a free default (100 km/night),
+// The mileage plans are an exclusive group with a free default (the camper's km/night),
 // so they are rendered as radios in their own block rather than as checkboxes.
 const MILEAGE_PLANS = EXTRAS.filter((e) => EXCLUSIVE_EXTRA_GROUPS.some((g) => g.includes(e.id)));
 const isMileage = (id: ExtraId) => MILEAGE_PLANS.some((e) => e.id === id);

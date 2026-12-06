@@ -5,12 +5,24 @@ export const IVA_RATE: number;
 export function withIva(amount: number): number;
 
 export type Season = "low" | "mid" | "high" | "super";
+/** Nightly rates of vehicle 1 (McLouis). Prefer pricesFor(vehicleId). */
 export const PRICES: Record<Season, number>;
+export const DEFAULT_PRICING_VEHICLE_ID: string;
+export interface VehiclePricing {
+  prices: Record<Season, number>;
+  kmPerNight: number;
+  previous?: { until: string; prices: Record<Season, number> }[];
+}
+export const VEHICLE_PRICING: Record<string, VehiclePricing>;
+export function pricingFor(vehicleId?: string | null): VehiclePricing;
+export function pricesFor(vehicleId?: string | null, pricedAtMs?: number): Record<Season, number>;
+export function kmPerNightFor(vehicleId?: string | null): number;
+export function lowestLowPrice(vehicleIds?: readonly string[]): number;
 export const MIN_NIGHTS: Record<Season, number>;
 export const BOOKING_MAX_DATE: Date;
 
 export function getSeason(date: Date): Season;
-export function getPriceForDate(date: Date): number;
+export function getPriceForDate(date: Date, vehicleId?: string | null, pricedAtMs?: number): number;
 export function getMinNights(date: Date): number;
 export function getMinNightsForRange(start: Date): number;
 
@@ -54,7 +66,8 @@ export const PREPAYMENT_DISCOUNT_ENDED_AT: string;
 export const PREPAYMENT_DISCOUNT_RESTARTED_AT: string;
 export function prepaymentPctFor(createdAtMs: number): number;
 export const DEPOSIT_SHARE: number;
-export function normalizeExtraIds(extraIds: unknown): ExtraId[];
+export function extrasFor(vehicleId?: string | null): ExtraItem[];
+export function normalizeExtraIds(extraIds: unknown, vehicleId?: string | null): ExtraId[];
 export function longStayDiscountPct(nights: number): number;
 
 export interface PriceBreakdown {
@@ -76,6 +89,8 @@ export function calculatePrice(
   end: Date,
   pickupTime?: string,
   returnTime?: string,
+  vehicleId?: string | null,
+  pricedAtMs?: number,
 ): PriceBreakdown;
 
 export type PrepaymentOption = "deposit" | "full";
@@ -92,6 +107,10 @@ export interface QuoteInput {
   promoPct?: number;
   member?: boolean;
   prepaymentDiscountPct?: number;
+  /** Camper id (shared/vehicles.js); unknown or missing = McLouis prices. */
+  vehicleId?: string | null;
+  /** When the booking was made (ms): a booking from before a price change keeps its grid. */
+  pricedAtMs?: number;
 }
 
 export interface Quote extends PriceBreakdown {
@@ -110,6 +129,8 @@ export interface Quote extends PriceBreakdown {
   finalTotalWithIva: number;
   depositAmount: number;
   remainingAmount: number;
+  /** Free kilometres per night of the camper quoted. */
+  kmPerNight: number;
 }
 
 export function calculateQuote(input: QuoteInput): Quote;

@@ -1,6 +1,7 @@
 // The campers Camper Retreat S.L. rents out: one registry for the server (api/)
-// and the browser (src/). Prices, seasons, minimum nights and extras are the
-// same for every camper and stay in ./pricing.js.
+// and the browser (src/). Prices and free km per night are per camper
+// (VEHICLE_PRICING in ./pricing.js); seasons, minimum nights and extras are
+// the same for every camper.
 //
 // Adding a camper = filling in its entry here (+ photos and texts in
 // src/data/fleet.ts) and setting `active: true`. While only one camper is

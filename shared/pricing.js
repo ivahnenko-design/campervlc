@@ -10,13 +10,68 @@ export function withIva(amount) {
   return Math.round(amount * (1 + IVA_RATE));
 }
 
-/** Nightly rate per season, in euros (before IVA). */
-export const PRICES = {
-  low: 90,    // Baja
-  mid: 125,   // Medio
-  high: 155,  // Alta
-  super: 185, // Super Alta
+// ── Per-camper prices ───────────────────────────────────────────────────────
+// Every camper has its own nightly rates (before IVA) and its own free
+// kilometres per night. Seasons, minimum nights, extras, cleaning and
+// discounts are the same for all campers. A camper missing here (or an
+// unknown / empty id) is priced as the McLouis, vehicle 1.
+
+/** Vehicle 1 (McLouis Yearling 89G, Valencia): the default for any unknown id. */
+export const DEFAULT_PRICING_VEHICLE_ID = "vlc-yearling";
+
+export const VEHICLE_PRICING = {
+  // McLouis Yearling 89G, Valencia (owner, 2026-12-06: low season 90 -> 99).
+  "vlc-yearling": {
+    prices: { low: 99, mid: 125, high: 155, super: 185 },
+    kmPerNight: 100,
+    // Earlier grids, oldest first. A booking paid before `until` keeps its
+    // grid when the guest changes dates or extras later (like the prepayment
+    // percent), so adding towels does not reprice nights already paid.
+    // `until` = when the new grid went live: set it to the deploy moment.
+    previous: [{ until: "2026-12-07T00:00:00Z", prices: { low: 90, mid: 125, high: 155, super: 185 } }],
+  },
+  // Knaus Boxlife 600 DQ, Alicante (owner, 2026-12-06): own grid, 200 km/night included.
+  "alc-partner": {
+    prices: { low: 90, mid: 120, high: 135, super: 155 },
+    kmPerNight: 200,
+  },
 };
+
+/** Prices, km and mileage plans of a camper; unknown ids get the McLouis. */
+export function pricingFor(vehicleId) {
+  const own = typeof vehicleId === "string" ? VEHICLE_PRICING[vehicleId] : undefined;
+  return own || VEHICLE_PRICING[DEFAULT_PRICING_VEHICLE_ID];
+}
+
+/**
+ * Nightly rate per season of a camper, in euros (before IVA). With
+ * `pricedAtMs` (when the booking was made) a booking from before a price
+ * change gets the grid it was sold with.
+ */
+export function pricesFor(vehicleId, pricedAtMs) {
+  const p = pricingFor(vehicleId);
+  if (Number.isFinite(pricedAtMs)) {
+    for (const old of p.previous || []) if (pricedAtMs < Date.parse(old.until)) return old.prices;
+  }
+  return p.prices;
+}
+
+/** Kilometres per night included in the base price of a camper. */
+export function kmPerNightFor(vehicleId) {
+  return pricingFor(vehicleId).kmPerNight;
+}
+
+/** Nightly rate per season of vehicle 1 (McLouis), in euros (before IVA). */
+export const PRICES = VEHICLE_PRICING[DEFAULT_PRICING_VEHICLE_ID].prices;
+
+/**
+ * Cheapest low-season night (before IVA) among the given campers, for "from
+ * X €" lines. Pass the bookable campers; with none, the McLouis rate.
+ */
+export function lowestLowPrice(vehicleIds = []) {
+  const ids = vehicleIds.length ? vehicleIds : [DEFAULT_PRICING_VEHICLE_ID];
+  return Math.min(...ids.map((id) => pricesFor(id).low));
+}
 
 export const MIN_NIGHTS = {
   low: 3,   // Baja
@@ -126,8 +181,8 @@ export function getSeason(date) {
   return "low";
 }
 
-export function getPriceForDate(date) {
-  return PRICES[getSeason(date)];
+export function getPriceForDate(date, vehicleId, pricedAtMs) {
+  return pricesFor(vehicleId, pricedAtMs)[getSeason(date)];
 }
 
 export function getMinNights(date) {
@@ -230,6 +285,15 @@ export const EXCLUSIVE_EXTRA_GROUPS = [
   ["km_200", "km_unlimited"],
 ];
 
+/**
+ * Extras a camper offers. The "200 km per night" plan only makes sense when
+ * the camper includes fewer than 200 km per night (the Knaus already has 200).
+ */
+export function extrasFor(vehicleId) {
+  const km = kmPerNightFor(vehicleId);
+  return EXTRAS.filter((e) => !(e.id === "km_200" && km >= 200));
+}
+
 // Promo codes live in shared/promo-codes.js, which only the server imports:
 // this file is part of the public bundle. calculateQuote takes the percent a
 // code is worth (resolved by the server, or by the browser through the API).
@@ -260,8 +324,8 @@ export const DEPOSIT_SHARE = 0.5;
  * Drops unknown ids and resolves exclusive groups by keeping the last member
  * of each group (the broader mileage plan wins when both arrive).
  */
-export function normalizeExtraIds(extraIds) {
-  const known = new Set(EXTRAS.map((e) => e.id));
+export function normalizeExtraIds(extraIds, vehicleId) {
+  const known = new Set(extrasFor(vehicleId).map((e) => e.id));
   let ids = Array.isArray(extraIds) ? extraIds.filter((id) => known.has(id)) : [];
   ids = Array.from(new Set(ids));
   for (const group of EXCLUSIVE_EXTRA_GROUPS) {
@@ -286,16 +350,23 @@ export function longStayDiscountPct(nights) {
  * Nights × nightly rate plus the late-return surcharge, then the long-stay
  * discount on that subtotal. The surcharge uses the RETURN date's season.
  */
-export function calculatePrice(start, end, pickupTime = DEFAULT_PICKUP_TIME, returnTime = DEFAULT_RETURN_TIME) {
+export function calculatePrice(
+  start,
+  end,
+  pickupTime = DEFAULT_PICKUP_TIME,
+  returnTime = DEFAULT_RETURN_TIME,
+  vehicleId = DEFAULT_PRICING_VEHICLE_ID,
+  pricedAtMs = undefined,
+) {
   const nights = Math.max(0, differenceInCalendarDays(end, start));
   let nightsSubtotal = 0;
   for (let i = 0; i < nights; i++) {
-    nightsSubtotal += getPriceForDate(addDays(start, i));
+    nightsSubtotal += getPriceForDate(addDays(start, i), vehicleId, pricedAtMs);
   }
 
   const hours = nights > 0 ? excessHours(pickupTime, returnTime) : 0;
   const surchargePct = lateReturnSurchargePct(hours);
-  const surcharge = Math.round(getPriceForDate(end) * (surchargePct / 100));
+  const surcharge = Math.round(getPriceForDate(end, vehicleId, pricedAtMs) * (surchargePct / 100));
 
   const subtotal = nightsSubtotal + surcharge;
   const discountPct = longStayDiscountPct(nights);
@@ -332,10 +403,12 @@ export function calculateQuote({
   prepaymentOption = "deposit",
   member = false,
   prepaymentDiscountPct = PREPAYMENT_DISCOUNT_PCT,
+  vehicleId = DEFAULT_PRICING_VEHICLE_ID,
+  pricedAtMs = undefined,
 }) {
-  const price = calculatePrice(start, end, pickupTime, returnTime);
+  const price = calculatePrice(start, end, pickupTime, returnTime, vehicleId, pricedAtMs);
   const nights = price.nights;
-  const cleanExtraIds = normalizeExtraIds(extraIds);
+  const cleanExtraIds = normalizeExtraIds(extraIds, vehicleId);
   const selected = new Set(cleanExtraIds);
 
   const extrasTotal = EXTRAS.filter((e) => selected.has(e.id) && !e.mandatory).reduce(
@@ -390,5 +463,6 @@ export function calculateQuote({
     finalTotalWithIva,
     depositAmount,
     remainingAmount,
+    kmPerNight: kmPerNightFor(vehicleId),
   };
 }

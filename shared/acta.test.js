@@ -170,3 +170,16 @@ test("check-out of the Knaus: failed rows and charges use the Knaus labels", () 
   assert.equal(compareActas(checkin, { ...out, vehicleId: "alc-partner" }, rental).vehicleId, "alc-partner");
   assert.equal(compareActas(checkin, out, rental).vehicleId, "vlc-yearling");
 });
+
+test("per-camper km: the Knaus includes 200 km/night, the McLouis 100 (shared/pricing.js)", () => {
+  const out = { odometerKm: 50_900, fuel: 4, checklist: okList, marks: [] };
+  // 4 nights: McLouis 400 km included -> 500 extra; Knaus 800 km -> 100 extra.
+  assert.equal(compareActas(checkin, out, rental).kmIncluded, 400);
+  assert.equal(compareActas(checkin, out, rental).kmExtra, 500);
+  const knaus = compareActas(checkin, out, { ...rental, vehicleId: "alc-partner" });
+  assert.equal(knaus.kmIncluded, 800);
+  assert.equal(knaus.kmExtra, 100);
+  // The 200 km plan never lowers the Knaus allowance.
+  assert.equal(kmAllowance(4, "200", "alc-partner"), 800);
+  assert.equal(kmAllowance(4, "100", "alc-partner"), 800);
+});
