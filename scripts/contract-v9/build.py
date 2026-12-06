@@ -57,8 +57,12 @@ if VER not in ("v9", "v10", "v10-knaus"):
 KNAUS = VER == "v10-knaus"
 if VER in ("v10", "v10-knaus"):
     # Owner, 2026-12-06: 1 hour of courtesy on the return time (v9 said 30 minutes).
+    # Owner, 2026-12-06: the pet supplement is 50 € + IVA (60,50 €), as the booking calculator
+    # charges it (shared/pricing.js EXTRAS adds IVA on top); "50 €" read as IVA included (3.1).
     for a, b in (("margen de cortesía de 30 minutos", "margen de cortesía de 60 minutos"),
-                 ("grace period of 30 minutes", "grace period of 60 minutes")):
+                 ("grace period of 30 minutes", "grace period of 60 minutes"),
+                 ("con un suplemento de 50 € por reserva", "con un suplemento de 50 € + IVA (60,50 €) por reserva"),
+                 ("for a supplement of 50 € per booking", "for a supplement of 50 € + VAT (60.50 €) per booking")):
         assert src.count(a) == 1, a
         src = src.replace(a, b)
 img = re.search(r'<img src="(data:image[^"]+)" alt="Vehículo', src).group(1)

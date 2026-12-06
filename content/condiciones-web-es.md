@@ -24,9 +24,9 @@ Estas son las condiciones del contrato que firmarás al recoger la autocaravana.
 | Concepto | Importe |
 |---|---|
 | Fianza (preautorización o cobro en tarjeta) | 900 € |
-| Opción 200 km por noche | 20 € / noche |
-| Opción kilometraje ilimitado | 40 € / noche |
-| Mascota | 50 € / reserva |
+| Opción 200 km por noche | 20 € + IVA (24,20 €) / noche |
+| Opción kilometraje ilimitado | 40 € + IVA (48,40 €) / noche |
+| Mascota | 50 € + IVA (60,50 €) / reserva |
 | Kilómetros por encima de lo incluido | 0,30 € / km |
 | Devolución posterior a la hora de recogida, hasta 6 h | 50 % de una jornada |
 | Devolución posterior a la hora de recogida, más de 6 h | una jornada completa |
@@ -40,7 +40,7 @@ Estas son las condiciones del contrato que firmarás al recoger la autocaravana.
 | Pérdida de llaves | coste real, máx. 250 € |
 | Servicio de gestión y acompañamiento (siniestro con daños o multa) | 40 € / expediente (IVA incluido) |
 
-Las opciones (bicicleta, SUP, barbacoa, conductor adicional, etc.) y sus precios se muestran en el calculador de reserva.
+Las opciones (bicicleta, SUP, barbacoa, conductor adicional, etc.) y sus precios se muestran en el calculador de reserva; a esos precios se suma el IVA (21 %).
 
 ## Condiciones generales
 
@@ -147,7 +147,7 @@ Cancelación gratuita en 24 horas: la reserva puede cancelarse sin coste alguno 
 
 6.2. El Arrendatario cuidará el vehículo con diligencia, lo cerrará con llave y controlará periódicamente niveles de agua y aceite y la presión de los neumáticos, comprobando que la autocaravana está en condiciones de circular con seguridad.
 
-6.3. Está prohibido fumar en el vehículo. Se admiten animales de compañía con un suplemento de 50 € por reserva, bajo la responsabilidad del Arrendatario, que responderá de los daños que causen. Si a la devolución se aprecia olor a tabaco, pelo u olor de animales, o suciedad que requiera tratamiento especial, el Arrendatario abonará el coste real y acreditado de la limpieza u ozonización necesaria, con un máximo de 300 €, más el lucro cesante acreditado si el vehículo no pudiera alquilarse por este motivo (máximo 3 jornadas de alquiler).
+6.3. Está prohibido fumar en el vehículo. Se admiten animales de compañía con un suplemento de 50 € + IVA (60,50 €) por reserva, bajo la responsabilidad del Arrendatario, que responderá de los daños que causen. Si a la devolución se aprecia olor a tabaco, pelo u olor de animales, o suciedad que requiera tratamiento especial, el Arrendatario abonará el coste real y acreditado de la limpieza u ozonización necesaria, con un máximo de 300 €, más el lucro cesante acreditado si el vehículo no pudiera alquilarse por este motivo (máximo 3 jornadas de alquiler).
 
 6.4. Límite de velocidad: 110 km/h, o el inferior que indique la señalización. No circular por pasos de altura inferior a 3,30 m y tener en cuenta la longitud del vehículo en giros y maniobras.
 

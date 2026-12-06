@@ -51,7 +51,7 @@
           "h2": "Price per night by season",
           "paragraphs": [
             "The price depends on the season. These are the nightly rates excluding VAT (21% is added), with the minimum stay for each season:",
-            "A mandatory final cleaning fee of €50 is added to the nightly price. The exact dates of each season are shown in the booking calendar: August and Christmas are peak season, June and July high season, and low season runs from late October to early December and from January to mid-March."
+            "A mandatory final cleaning fee of €50 + VAT (€60.50) is added to the nightly price. The exact dates of each season are shown in the booking calendar: August and Christmas are peak season, June and July high season, and low season runs from late October to early December and from January to mid-March."
           ],
           "list": [
             "Low season: €99 per night, minimum 3 nights.",
@@ -97,9 +97,9 @@
         {
           "h2": "Mileage, fuel and extras",
           "paragraphs": [
-            "Each night includes 100 km. If you plan to drive more, you can add 200 km per night (€20 per night) or unlimited mileage (€40 per night). Any kilometres beyond your allowance cost €0.30 each.",
+            "Each night includes 100 km. If you plan to drive more, you can add 200 km per night (€20 + VAT = €24.20 per night) or unlimited mileage (€40 + VAT = €48.40 per night). Any kilometres beyond your allowance cost €0.30 each.",
             "The motorhome is handed over with a full tank and must be returned the same way. It should also be returned clean inside, with the grey water and toilet cassette emptied and the fresh water tank full.",
-            "In the calculator you can add per-booking extras: bike (€90), SUP board (€90), additional driver (€50), bed linen (€20), towels (€15) and barbecue (€15)."
+            "In the calculator you can add per-booking extras: bike (€90 + VAT = €108.90), SUP board (€90 + VAT = €108.90), additional driver (€50 + VAT = €60.50), bed linen (€20 + VAT = €24.20), towels (€15 + VAT = €18.15) and barbecue (€15 + VAT = €18.15)."
           ]
         },
         {
@@ -139,7 +139,7 @@
         },
         {
           "q": "How much do extra kilometres cost?",
-          "a": "Each night includes 100 km. You can add 200 km per night for €20 per night or unlimited mileage for €40 per night. Without a plan, every kilometre above what is included costs €0.30."
+          "a": "Each night includes 100 km. You can add 200 km per night for €20 + VAT (€24.20) per night or unlimited mileage for €40 + VAT (€48.40) per night. Without a plan, every kilometre above what is included costs €0.30."
         },
         {
           "q": "Is the deposit added to the price?",
@@ -155,7 +155,7 @@
         },
         {
           "q": "Can I bring my dog?",
-          "a": "Yes. Pets travel for a 50 € supplement per booking. If on return there is a smell of tobacco or animals that requires special treatment, the actual cost is charged, up to a maximum of €300."
+          "a": "Yes. Pets travel for a supplement of 50 € + VAT (60.50 €) per booking. If on return there is a smell of tobacco or animals that requires special treatment, the actual cost is charged, up to a maximum of €300."
         },
         {
           "q": "What happens if I return the motorhome later?",
@@ -293,7 +293,7 @@
         {
           "h2": "Sleeping",
           "paragraphs": [
-            "Pillows and blankets are included. If you'd like bed linen, you can add it to your booking for €20 (bath towels, €15)."
+            "Pillows and blankets are included. If you'd like bed linen, you can add it to your booking for €20 + VAT (€24.20), and bath towels for €15 + VAT (€18.15)."
           ]
         },
         {
@@ -311,7 +311,7 @@
         {
           "h2": "Pet friendly and family travel",
           "paragraphs": [
-            "Pets travel for a 50 € supplement per booking. A free child seat is available on request for travelling with children."
+            "Pets travel for a supplement of 50 € + VAT (60.50 €) per booking. A free child seat is available on request for travelling with children."
           ]
         },
         {
@@ -336,7 +336,7 @@
         },
         {
           "q": "Is it pet friendly?",
-          "a": "Yes. Pets are welcome, for a 50 € supplement per booking."
+          "a": "Yes. Pets are welcome, for a supplement of 50 € + VAT (60.50 €) per booking."
         }
       ],
       "cta": {
@@ -1146,15 +1146,15 @@
         {
           "h2": "Included mileage, and when a plan pays off",
           "paragraphs": [
-            "Every night of hire includes 100 km, so a 14-night trip comes with 1,400 km. For long routes you can add 200 km per night (€20 a night) or unlimited mileage (€40 a night). Without a plan, each extra kilometre costs €0.30.",
-            "The 200 km plan is worth it if you expect to go over by more than about 67 km a night. Take the Andalusia route: 12 nights give you 1,200 km and you would be 377 km over. Paid per kilometre that is about €113; the 200 km plan would cost €240."
+            "Every night of hire includes 100 km, so a 14-night trip comes with 1,400 km. For long routes you can add 200 km per night (€20 + VAT = €24.20 a night) or unlimited mileage (€40 + VAT = €48.40 a night). Without a plan, each extra kilometre costs €0.30.",
+            "The 200 km plan is worth it if you expect to go over by more than about 81 km a night. Take the Andalusia route: 12 nights give you 1,200 km and you would be 377 km over. Paid per kilometre that is about €113; the 200 km plan would cost €240 + VAT (€290.40)."
           ]
         },
         {
           "h2": "The motorhome and what the price includes",
           "paragraphs": [
             "It is a 2024 McLouis Yearling 89G on a Renault Master 2.3 dCi with 163 hp, diesel, with a manual gearbox. It has 5 travelling seats and 5 berths and measures 7.48 m long, 2.35 m wide and 3.30 m high. It has heating, air conditioning, a shower, a toilet and a kitchen.",
-            "Final cleaning costs €50 and is compulsory. If you are flying in with light luggage, add bed linen (€20) and towels (€15) in the booking calculator. The price includes:"
+            "Final cleaning costs €50 + VAT (€60.50) and is compulsory. If you are flying in with light luggage, add bed linen (€20 + VAT = €24.20) and towels (€15 + VAT = €18.15) in the booking calculator. The price includes:"
           ],
           "list": [
             "Comprehensive insurance with a €900 excess per damage item.",

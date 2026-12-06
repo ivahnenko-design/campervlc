@@ -53,7 +53,7 @@
       "autonomy": "Autarkie",
       "kitchen": "Küche",
       "exterior": "Außen",
-      "note": "Festivalzuschlag 150 €. Übergabe mit ausführlicher Einweisung.",
+      "note": "Festivalzuschlag 150 € + MwSt. (181,50 €). Übergabe mit ausführlicher Einweisung.",
       "driving": "Fahren"
     },
     "features": {
@@ -115,7 +115,7 @@
       "water": "Warmwasser, Dusche und WC",
       "tv": "Smart TV 24 Zoll",
       "child": "Kindersitz (kostenlos, auf Anfrage)",
-      "pet": "Haustiere: 50 € pro Buchung",
+      "pet": "Haustiere: 50 € + MwSt. (60,50 €) pro Buchung",
       "kitchenItems": "Teller, Gläser, Kaffeetassen, Löffel, Kaffeelöffel, Gabeln, Tafelmesser, Küchen- und Sägemesser, Schneidebrett aus Holz, Küchenwender, 3 Pfannen, ein mittlerer Stieltopf, ein Topf mit Glasdeckel, eine Salatschüssel, ein Korkenzieher und eine italienische Espressokanne.",
       "bedKit": "Bett-Set",
       "bedKitItems": "Kissen und Decken"
@@ -320,9 +320,9 @@
     "q4": "Wo Abholung und Rückgabe?",
     "a4": "Abholung und Rückgabe: Camí del Ribàs, 23, 46026 Valencia.",
     "q5": "Sind Haustiere erlaubt?",
-    "a5": "Ja, Haustiere sind gegen einen Zuschlag von 50 € pro Buchung willkommen. Du haftest für Schäden, die sie verursachen; im Fahrzeug darf nicht geraucht werden.",
+    "a5": "Ja, Haustiere sind gegen einen Zuschlag von 50 € + MwSt. (60,50 €) pro Buchung willkommen. Du haftest für Schäden, die sie verursachen; im Fahrzeug darf nicht geraucht werden.",
     "q6": "Wie viele Kilometer sind inkl.?",
-    "a6": "100 km pro Mietnacht sind inklusive. Du kannst auf bis zu 200 km/Nacht (20 €/Nacht) oder unbegrenzte Kilometer (40 €/Nacht) erweitern. Kilometer über dem Inklusivkontingent kosten 0,30 €/km.",
+    "a6": "100 km pro Mietnacht sind inklusive. Du kannst auf 200 km/Nacht für 20 € + MwSt. (24,20 €) pro Nacht oder auf unbegrenzte Kilometer für 40 € + MwSt. (48,40 €) pro Nacht erweitern. Kilometer über dem Inklusivkontingent kosten 0,30 €/km.",
     "q7": "Mindestaufenthalt?",
     "a7": "Neben- und Zwischensaison: 3 Nächte. Hauptsaison: 4 Nächte. Spitzensaison (August und Weihnachten): 5 Nächte. Der Rechner zeigt das Minimum für deine Daten.",
     "q8": "Kann ich mit Karte zahlen?",

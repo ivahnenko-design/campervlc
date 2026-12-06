@@ -112,7 +112,9 @@ export const TARIFFS = {
   cleaningMax: 150, // real cost, max
   smellMax: 300, // real cost, max (tobacco / animals, ozone)
   keysMax: 250, // real cost, max
-  pet: 50, // per booking, when pets travelled without the option
+  // Per booking, when pets travelled without the option: the price of the "pet" extra with IVA,
+  // 50 € + IVA = 60,50 € (shared/pricing.js EXTRAS adds IVA on top; owner, 2026-12-06).
+  pet: 60.5,
   lateHour: 50, // € per started hour of unagreed delay, counted after the grace
   lateMaxDaysPerDay: 3, // max 3 rental days per day of delay
   lateGraceMin: 60, // minutes of courtesy after the agreed return time (contract 3.4 from v10; owner, 2026-12-06)
@@ -274,7 +276,7 @@ export function suggestedCharges(cmp, { dayRate = null } = {}) {
       null,
     );
   }
-  if (cmp.petsWithoutOption) add("pet", "Mascota sin opción contratada", "Питомец без заказанной опции", T.pet);
+  if (cmp.petsWithoutOption) add("pet", "Mascota sin opción contratada: 50 € + IVA", "Питомец без заказанной опции: 50 € + НДС", T.pet);
   if (cmp.lateMinutes != null && cmp.lateMinutes > T.lateGraceMin) {
     // Hours start counting AFTER the courtesy: 61-120 min late = 1 h, 121-180 = 2 h (owner, 2026-12-06).
     const hours = Math.ceil((cmp.lateMinutes - T.lateGraceMin) / 60);

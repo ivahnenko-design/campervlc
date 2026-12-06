@@ -53,7 +53,7 @@
       "autonomy": "Autonomía",
       "kitchen": "Cocina",
       "exterior": "Exterior",
-      "note": "Suplemento festivales 150 €. Entrega con explicación completa.",
+      "note": "Suplemento festivales 150 € + IVA (181,50 €). Entrega con explicación completa.",
       "driving": "Conducción"
     },
     "features": {
@@ -115,7 +115,7 @@
       "water": "Agua caliente, ducha y WC",
       "tv": "Smart TV 24 pulgadas",
       "child": "Silla infantil (gratis, bajo petición)",
-      "pet": "Mascotas: 50 € por reserva",
+      "pet": "Mascotas: 50 € + IVA (60,50 €) por reserva",
       "kitchenItems": "Platos, vasos, tazas de café, cucharas, cucharillas, tenedores, cuchillos de mesa, cuchillos de cocina y de sierra, tabla de cortar de madera, espátulas de cocina, 3 sartenes, cazo mediano, olla con tapa de cristal, ensaladera, sacacorchos y cafetera italiana.",
       "bedKit": "Kit de cama",
       "bedKitItems": "Almohadas y mantas"
@@ -320,9 +320,9 @@
     "q4": "¿Dónde se recoge y entrega la autocaravana?",
     "a4": "La recogida y la devolución son en Camí del Ribàs, 23, 46026 Valencia.",
     "q5": "¿Puedo llevar mascotas?",
-    "a5": "Sí, las mascotas son bienvenidas con un suplemento de 50 € por reserva. Respondes de los daños que causen y no se puede fumar en el vehículo.",
+    "a5": "Sí, las mascotas son bienvenidas con un suplemento de 50 € + IVA (60,50 €) por reserva. Respondes de los daños que causen y no se puede fumar en el vehículo.",
     "q6": "¿Cuántos kilómetros están incluidos?",
-    "a6": "Incluye 100 km por noche de alquiler. Puedes ampliarlos hasta 200 km/noche (20 €/noche) o kilometraje ilimitado (40 €/noche). Los kilómetros por encima de lo incluido cuestan 0,30 €/km.",
+    "a6": "Incluye 100 km por noche de alquiler. Puedes ampliarlos hasta 200 km/noche por 20 € + IVA (24,20 €) la noche o a kilometraje ilimitado por 40 € + IVA (48,40 €) la noche. Los kilómetros por encima de lo incluido cuestan 0,30 €/km.",
     "q7": "¿Cuál es la estancia mínima?",
     "a7": "Temporada baja y media: 3 noches. Temporada alta: 4 noches. Temporada súper alta (agosto y Navidad): 5 noches. El calculador muestra el mínimo para tus fechas.",
     "q8": "¿Puedo pagar con tarjeta?",

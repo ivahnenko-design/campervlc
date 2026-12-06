@@ -51,7 +51,7 @@
           "h2": "Prezzo a notte in base alla stagione",
           "paragraphs": [
             "Il prezzo dipende dalla stagione. Ecco i prezzi a notte, IVA esclusa (si aggiunge il 21 %), con il soggiorno minimo di ciascuna stagione:",
-            "Al prezzo delle notti si aggiunge una pulizia finale obbligatoria di 50 €. Le date esatte di ogni stagione si vedono nel calendario di prenotazione: agosto e Natale sono altissima stagione, giugno e luglio alta stagione, e la bassa stagione va da fine ottobre a inizio dicembre e da gennaio a metà marzo."
+            "Al prezzo delle notti si aggiunge una pulizia finale obbligatoria di 50 € + IVA (60,50 €). Le date esatte di ogni stagione si vedono nel calendario di prenotazione: agosto e Natale sono altissima stagione, giugno e luglio alta stagione, e la bassa stagione va da fine ottobre a inizio dicembre e da gennaio a metà marzo."
           ],
           "list": [
             "Bassa stagione: 99 € a notte, minimo 3 notti.",
@@ -97,9 +97,9 @@
         {
           "h2": "Chilometri, carburante e extra",
           "paragraphs": [
-            "Ogni notte include 100 km. Se pensi di percorrerne di più, puoi aggiungere 200 km a notte (20 € a notte) oppure il chilometraggio illimitato (40 € a notte). I chilometri oltre quelli previsti costano 0,30 € l'uno.",
+            "Ogni notte include 100 km. Se pensi di percorrerne di più, puoi aggiungere 200 km a notte (20 € + IVA = 24,20 € a notte) oppure il chilometraggio illimitato (40 € + IVA = 48,40 € a notte). I chilometri oltre quelli previsti costano 0,30 € l'uno.",
             "Il camper viene consegnato con il pieno e va riconsegnato allo stesso modo. Va riconsegnato anche pulito all'interno, con acque grigie e cassetta del WC svuotate e il serbatoio dell'acqua pulita pieno.",
-            "Nel calcolatore puoi aggiungere extra per prenotazione: bicicletta (90 €), tavola SUP (90 €), conducente aggiuntivo (50 €), biancheria da letto (20 €), asciugamani (15 €) e barbecue (15 €)."
+            "Nel calcolatore puoi aggiungere extra per prenotazione: bicicletta (90 € + IVA = 108,90 €), tavola SUP (90 € + IVA = 108,90 €), conducente aggiuntivo (50 € + IVA = 60,50 €), biancheria da letto (20 € + IVA = 24,20 €), asciugamani (15 € + IVA = 18,15 €) e barbecue (15 € + IVA = 18,15 €)."
           ]
         },
         {
@@ -139,7 +139,7 @@
         },
         {
           "q": "Quanto costano i chilometri in più?",
-          "a": "Ogni notte comprende 100 km. Puoi aggiungere 200 km a notte per 20 € a notte oppure chilometraggio illimitato per 40 € a notte. Senza piano, ogni chilometro oltre quelli inclusi costa 0,30 €."
+          "a": "Ogni notte comprende 100 km. Puoi aggiungere 200 km a notte per 20 € + IVA (24,20 €) a notte oppure chilometraggio illimitato per 40 € + IVA (48,40 €) a notte. Senza piano, ogni chilometro oltre quelli inclusi costa 0,30 €."
         },
         {
           "q": "La cauzione si somma al prezzo?",
@@ -155,7 +155,7 @@
         },
         {
           "q": "Posso viaggiare con il mio cane?",
-          "a": "Sì. Gli animali domestici viaggiano con un supplemento di 50 € a prenotazione. Se alla riconsegna c'è odore di fumo o di animali che richiede un trattamento speciale, viene addebitato il costo effettivo, fino a un massimo di 300 €."
+          "a": "Sì. Gli animali domestici viaggiano con un supplemento di 50 € + IVA (60,50 €) a prenotazione. Se alla riconsegna c'è odore di fumo o di animali che richiede un trattamento speciale, viene addebitato il costo effettivo, fino a un massimo di 300 €."
         },
         {
           "q": "Cosa succede se riconsegno il camper più tardi?",
@@ -293,7 +293,7 @@
         {
           "h2": "Per dormire",
           "paragraphs": [
-            "Cuscini e coperte inclusi. Se preferisci la biancheria da letto, puoi aggiungerla alla prenotazione per 20 € (asciugamani da bagno, 15 €)."
+            "Cuscini e coperte inclusi. Se preferisci la biancheria da letto, puoi aggiungerla alla prenotazione per 20 € + IVA (24,20 €); gli asciugamani da bagno per 15 € + IVA (18,15 €)."
           ]
         },
         {
@@ -311,7 +311,7 @@
         {
           "h2": "Pet friendly e viaggi in famiglia",
           "paragraphs": [
-            "Gli animali domestici viaggiano con un supplemento di 50 € a prenotazione. Su richiesta mettiamo a disposizione gratuitamente un seggiolino per bambini."
+            "Gli animali domestici viaggiano con un supplemento di 50 € + IVA (60,50 €) a prenotazione. Su richiesta mettiamo a disposizione gratuitamente un seggiolino per bambini."
           ]
         },
         {
@@ -336,7 +336,7 @@
         },
         {
           "q": "È pet friendly?",
-          "a": "Sì. Gli animali domestici sono i benvenuti, con un supplemento di 50 € a prenotazione."
+          "a": "Sì. Gli animali domestici sono i benvenuti, con un supplemento di 50 € + IVA (60,50 €) a prenotazione."
         }
       ],
       "cta": {
@@ -1146,15 +1146,15 @@
         {
           "h2": "Chilometri inclusi e quando conviene un pacchetto",
           "paragraphs": [
-            "Ogni notte di noleggio include 100 km: un viaggio di 14 notti ne porta 1.400. Per i percorsi lunghi puoi aggiungere 200 km a notte (20 € a notte) o chilometraggio illimitato (40 € a notte). Senza pacchetto, ogni chilometro in più costa 0,30 €.",
-            "Il pacchetto da 200 km conviene se pensi di sforare di più di circa 67 km a notte. Un esempio con l'itinerario in Andalusia: in 12 notti hai 1.200 km inclusi e ne fai 377 in più. Pagati a parte sono circa 113 €, mentre il pacchetto da 200 km costerebbe 240 €."
+            "Ogni notte di noleggio include 100 km: un viaggio di 14 notti ne porta 1.400. Per i percorsi lunghi puoi aggiungere 200 km a notte (20 € + IVA = 24,20 € a notte) o chilometraggio illimitato (40 € + IVA = 48,40 € a notte). Senza pacchetto, ogni chilometro in più costa 0,30 €.",
+            "Il pacchetto da 200 km conviene se pensi di sforare di più di circa 81 km a notte. Un esempio con l'itinerario in Andalusia: in 12 notti hai 1.200 km inclusi e ne fai 377 in più. Pagati a parte sono circa 113 €, mentre il pacchetto da 200 km costerebbe 240 € + IVA (290,40 €)."
           ]
         },
         {
           "h2": "Il camper e cosa comprende il prezzo",
           "paragraphs": [
             "È un McLouis Yearling 89G del 2024 su Renault Master 2.3 dCi da 163 CV, diesel e con cambio manuale. Ha 5 posti per viaggiare e 5 per dormire ed è lungo 7,48 m, largo 2,35 m e alto 3,30 m. A bordo ci sono riscaldamento, aria condizionata, doccia, WC e cucina.",
-            "La pulizia finale costa 50 € ed è obbligatoria. Se arrivi in aereo con poco bagaglio, nel calcolatore puoi aggiungere biancheria da letto (20 €) e asciugamani (15 €). Il prezzo comprende:"
+            "La pulizia finale costa 50 € + IVA (60,50 €) ed è obbligatoria. Se arrivi in aereo con poco bagaglio, nel calcolatore puoi aggiungere biancheria da letto (20 € + IVA = 24,20 €) e asciugamani (15 € + IVA = 18,15 €). Il prezzo comprende:"
           ],
           "list": [
             "Assicurazione kasko con franchigia di 900 € per ogni danno.",

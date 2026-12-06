@@ -51,7 +51,7 @@
           "h2": "Prijs per nacht per seizoen",
           "paragraphs": [
             "De prijs hangt af van het seizoen. Dit zijn de prijzen per nacht, exclusief btw (daar komt 21% bij), met de minimale huurperiode per seizoen:",
-            "Bij de prijs per nacht komt een verplichte eindschoonmaak van € 50. De exacte data van elk seizoen zie je in de boekingskalender: augustus en kerst zijn piekseizoen, juni en juli hoogseizoen, en het laagseizoen loopt van eind oktober tot begin december en van januari tot half maart."
+            "Bij de prijs per nacht komt een verplichte eindschoonmaak van € 50 + btw (€ 60,50). De exacte data van elk seizoen zie je in de boekingskalender: augustus en kerst zijn piekseizoen, juni en juli hoogseizoen, en het laagseizoen loopt van eind oktober tot begin december en van januari tot half maart."
           ],
           "list": [
             "Laagseizoen: € 99 per nacht, minimaal 3 nachten.",
@@ -97,9 +97,9 @@
         {
           "h2": "Kilometers, brandstof en extra opties",
           "paragraphs": [
-            "Elke nacht is inclusief 100 km. Ga je verder, dan kun je 200 km per nacht bijboeken (€ 20 per nacht) of onbeperkt kilometers (€ 40 per nacht). Kilometers boven het geboekte aantal kosten € 0,30 per km.",
+            "Elke nacht is inclusief 100 km. Ga je verder, dan kun je 200 km per nacht bijboeken (€ 20 + btw = € 24,20 per nacht) of onbeperkt kilometers (€ 40 + btw = € 48,40 per nacht). Kilometers boven het geboekte aantal kosten € 0,30 per km.",
             "Je krijgt de camper met een volle tank mee en levert hem ook zo weer in. Je brengt hem verder schoon van binnen terug, met de grijswatertank en de toiletcassette geleegd en de schoonwatertank gevuld.",
-            "In de calculator kun je per boeking opties toevoegen: fiets (€ 90), SUP-board (€ 90), extra bestuurder (€ 50), beddengoed (€ 20), handdoeken (€ 15) en barbecue (€ 15)."
+            "In de calculator kun je per boeking opties toevoegen: fiets (€ 90 + btw = € 108,90), SUP-board (€ 90 + btw = € 108,90), extra bestuurder (€ 50 + btw = € 60,50), beddengoed (€ 20 + btw = € 24,20), handdoeken (€ 15 + btw = € 18,15) en barbecue (€ 15 + btw = € 18,15)."
           ]
         },
         {
@@ -139,7 +139,7 @@
         },
         {
           "q": "Wat kosten extra kilometers?",
-          "a": "Elke nacht bevat 100 km. Je kunt 200 km per nacht bijboeken voor € 20 per nacht of onbeperkte kilometers voor € 40 per nacht. Zonder pakket kost elke kilometer boven het inbegrepen aantal € 0,30."
+          "a": "Elke nacht bevat 100 km. Je kunt 200 km per nacht bijboeken voor € 20 + btw (€ 24,20) per nacht of onbeperkte kilometers voor € 40 + btw (€ 48,40) per nacht. Zonder pakket kost elke kilometer boven het inbegrepen aantal € 0,30."
         },
         {
           "q": "Komt de borg bovenop de prijs?",
@@ -155,7 +155,7 @@
         },
         {
           "q": "Mag mijn hond mee?",
-          "a": "Ja. Huisdieren reizen mee tegen een toeslag van 50 € per boeking. Ruikt de camper bij het terugbrengen naar tabak of dieren en is een speciale behandeling nodig, dan rekenen we de werkelijke kosten, tot maximaal € 300."
+          "a": "Ja. Huisdieren reizen mee tegen een toeslag van 50 € + btw (60,50 €) per boeking. Ruikt de camper bij het terugbrengen naar tabak of dieren en is een speciale behandeling nodig, dan rekenen we de werkelijke kosten, tot maximaal € 300."
         },
         {
           "q": "Wat gebeurt er als ik de camper later terugbreng?",
@@ -293,7 +293,7 @@
         {
           "h2": "Slapen",
           "paragraphs": [
-            "Kussens en dekens zijn inbegrepen. Wil je liever beddengoed, dan kun je dat voor € 20 aan je boeking toevoegen (badhanddoeken € 15)."
+            "Kussens en dekens zijn inbegrepen. Wil je liever beddengoed, dan kun je dat voor € 20 + btw (€ 24,20) aan je boeking toevoegen, badhanddoeken voor € 15 + btw (€ 18,15)."
           ]
         },
         {
@@ -311,7 +311,7 @@
         {
           "h2": "Huisdieren welkom en reizen met het gezin",
           "paragraphs": [
-            "Huisdieren reizen mee tegen een toeslag van 50 € per boeking. Op aanvraag hebben we gratis een kinderzitje, zodat je ook met kinderen kunt reizen."
+            "Huisdieren reizen mee tegen een toeslag van 50 € + btw (60,50 €) per boeking. Op aanvraag hebben we gratis een kinderzitje, zodat je ook met kinderen kunt reizen."
           ]
         },
         {
@@ -336,7 +336,7 @@
         },
         {
           "q": "Zijn huisdieren welkom?",
-          "a": "Ja. Huisdieren zijn welkom, tegen een toeslag van 50 € per boeking."
+          "a": "Ja. Huisdieren zijn welkom, tegen een toeslag van 50 € + btw (60,50 €) per boeking."
         }
       ],
       "cta": {
@@ -1146,15 +1146,15 @@
         {
           "h2": "Inbegrepen kilometers en wanneer een pakket loont",
           "paragraphs": [
-            "Elke huurnacht bevat 100 km: een reis van 14 nachten geeft je 1.400 km. Voor lange routes kun je 200 km per nacht (€ 20 per nacht) of onbeperkt kilometers (€ 40 per nacht) bijboeken. Zonder pakket kost elke extra kilometer € 0,30.",
-            "Het pakket van 200 km loont als je per nacht meer dan ongeveer 67 km over het tegoed gaat. Neem de Andalusië-route: in 12 nachten heb je 1.200 km inbegrepen en rijd je er 377 meer. Los betaald is dat ongeveer € 113, het pakket van 200 km zou € 240 kosten."
+            "Elke huurnacht bevat 100 km: een reis van 14 nachten geeft je 1.400 km. Voor lange routes kun je 200 km per nacht (€ 20 + btw = € 24,20 per nacht) of onbeperkt kilometers (€ 40 + btw = € 48,40 per nacht) bijboeken. Zonder pakket kost elke extra kilometer € 0,30.",
+            "Het pakket van 200 km loont als je per nacht meer dan ongeveer 81 km over het tegoed gaat. Neem de Andalusië-route: in 12 nachten heb je 1.200 km inbegrepen en rijd je er 377 meer. Los betaald is dat ongeveer € 113, het pakket van 200 km zou € 240 + btw (€ 290,40) kosten."
           ]
         },
         {
           "h2": "De camper en wat er bij de prijs zit",
           "paragraphs": [
             "Het is een McLouis Yearling 89G uit 2024 op een Renault Master 2.3 dCi van 163 pk, diesel en met handgeschakelde versnellingsbak. Hij heeft 5 zitplaatsen en 5 slaapplaatsen en is 7,48 m lang, 2,35 m breed en 3,30 m hoog. Aan boord: verwarming, airco, douche, toilet en keuken.",
-            "De eindschoonmaak kost € 50 en is verplicht. Vlieg je met weinig bagage, voeg dan in de calculator beddengoed (€ 20) en handdoeken (€ 15) toe. In de prijs zit:"
+            "De eindschoonmaak kost € 50 + btw (€ 60,50) en is verplicht. Vlieg je met weinig bagage, voeg dan in de calculator beddengoed (€ 20 + btw = € 24,20) en handdoeken (€ 15 + btw = € 18,15) toe. In de prijs zit:"
           ],
           "list": [
             "Allriskverzekering met € 900 eigen risico per schadepost.",

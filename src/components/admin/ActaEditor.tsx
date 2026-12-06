@@ -117,7 +117,8 @@ const fmtTs = (ms: number) =>
     hour: "2-digit",
     minute: "2-digit",
   });
-const eur = (n: number) => `${n.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} €`;
+const eur = (n: number) =>
+  `${n.toLocaleString("ru-RU", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })} €`;
 const fuelText = (n: number | null | undefined) => (n == null ? "—" : FUEL[n]);
 const newId = () => Math.random().toString(36).slice(2, 10);
 

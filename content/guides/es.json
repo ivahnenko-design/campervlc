@@ -51,7 +51,7 @@
           "h2": "Precio por noche según la temporada",
           "paragraphs": [
             "El precio depende de la temporada. Estos son los precios por noche, sin IVA (se suma el 21 %), con la estancia mínima de cada temporada:",
-            "Al precio de las noches se suma una limpieza final obligatoria de 50 €. Las fechas exactas de cada temporada se ven en el calendario de reserva: agosto y Navidad son temporada superalta, junio y julio alta, y de finales de octubre a principios de diciembre y de enero a mediados de marzo, baja."
+            "Al precio de las noches se suma una limpieza final obligatoria de 50 € + IVA (60,50 €). Las fechas exactas de cada temporada se ven en el calendario de reserva: agosto y Navidad son temporada superalta, junio y julio alta, y de finales de octubre a principios de diciembre y de enero a mediados de marzo, baja."
           ],
           "list": [
             "Temporada baja: 99 € por noche, mínimo 3 noches.",
@@ -97,9 +97,9 @@
         {
           "h2": "Kilómetros, combustible y opciones",
           "paragraphs": [
-            "Cada noche incluye 100 km. Si vas a hacer más, puedes añadir 200 km por noche (20 € por noche) o kilometraje ilimitado (40 € por noche). Los kilómetros por encima de lo contratado cuestan 0,30 € cada uno.",
+            "Cada noche incluye 100 km. Si vas a hacer más, puedes añadir 200 km por noche (20 € + IVA = 24,20 € por noche) o kilometraje ilimitado (40 € + IVA = 48,40 € por noche). Los kilómetros por encima de lo contratado cuestan 0,30 € cada uno.",
             "La autocaravana se entrega con el depósito lleno y se devuelve igual. También se devuelve limpia por dentro, con las aguas grises y el casete del WC vaciados y el depósito de agua limpia lleno.",
-            "En el calculador puedes añadir opciones por reserva: bicicleta (90 €), tabla SUP (90 €), conductor adicional (50 €), ropa de cama (20 €), toallas (15 €) y barbacoa (15 €)."
+            "En el calculador puedes añadir opciones por reserva: bicicleta (90 € + IVA = 108,90 €), tabla SUP (90 € + IVA = 108,90 €), conductor adicional (50 € + IVA = 60,50 €), ropa de cama (20 € + IVA = 24,20 €), toallas (15 € + IVA = 18,15 €) y barbacoa (15 € + IVA = 18,15 €)."
           ]
         },
         {
@@ -139,7 +139,7 @@
         },
         {
           "q": "¿Cuánto cuestan los kilómetros de más?",
-          "a": "Cada noche incluye 100 km. Puedes contratar 200 km por noche por 20 € por noche o kilometraje ilimitado por 40 € por noche. Sin plan, cada kilómetro por encima de lo incluido cuesta 0,30 €."
+          "a": "Cada noche incluye 100 km. Puedes contratar 200 km por noche por 20 € + IVA (24,20 €) por noche o kilometraje ilimitado por 40 € + IVA (48,40 €) por noche. Sin plan, cada kilómetro por encima de lo incluido cuesta 0,30 €."
         },
         {
           "q": "¿La fianza se suma al precio?",
@@ -155,7 +155,7 @@
         },
         {
           "q": "¿Puedo viajar con mi perro?",
-          "a": "Sí. Las mascotas viajan con un suplemento de 50 € por reserva. Si a la devolución hay olor a tabaco o a animales que requiera un tratamiento especial, se factura el coste real, con un máximo de 300 €."
+          "a": "Sí. Las mascotas viajan con un suplemento de 50 € + IVA (60,50 €) por reserva. Si a la devolución hay olor a tabaco o a animales que requiera un tratamiento especial, se factura el coste real, con un máximo de 300 €."
         },
         {
           "q": "¿Qué pasa si devuelvo la autocaravana más tarde?",
@@ -293,7 +293,7 @@
         {
           "h2": "Dormir",
           "paragraphs": [
-            "Almohadas y mantas incluidas. Si prefieres ropa de cama, puedes añadirla a la reserva por 20 € (toallas de baño, 15 €)."
+            "Almohadas y mantas incluidas. Si prefieres ropa de cama, puedes añadirla a la reserva por 20 € + IVA (24,20 €); las toallas de baño, por 15 € + IVA (18,15 €)."
           ]
         },
         {
@@ -311,7 +311,7 @@
         {
           "h2": "Pet friendly y viajes en familia",
           "paragraphs": [
-            "Las mascotas viajan con un suplemento de 50 € por reserva. Disponemos de silla infantil gratuita, bajo petición, para viajar con niños."
+            "Las mascotas viajan con un suplemento de 50 € + IVA (60,50 €) por reserva. Disponemos de silla infantil gratuita, bajo petición, para viajar con niños."
           ]
         },
         {
@@ -336,7 +336,7 @@
         },
         {
           "q": "¿Es pet friendly?",
-          "a": "Sí. Las mascotas son bienvenidas, con un suplemento de 50 € por reserva."
+          "a": "Sí. Las mascotas son bienvenidas, con un suplemento de 50 € + IVA (60,50 €) por reserva."
         }
       ],
       "cta": {
@@ -1146,15 +1146,15 @@
         {
           "h2": "Kilómetros incluidos y cuándo compensa un plan",
           "paragraphs": [
-            "Cada noche de alquiler incluye 100 km: un viaje de 14 noches trae 1.400 km. Para rutas largas puedes añadir 200 km por noche (20 € por noche) o kilometraje ilimitado (40 € por noche). Sin plan, cada kilómetro de más cuesta 0,30 €.",
-            "El plan de 200 km sale a cuenta si te vas a pasar en más de unos 67 km por noche. Un ejemplo con la ruta de Andalucía: en 12 noches tienes 1.200 km incluidos y te sobran 377 km. Pagados sueltos son unos 113 €; el plan de 200 km costaría 240 €."
+            "Cada noche de alquiler incluye 100 km: un viaje de 14 noches trae 1.400 km. Para rutas largas puedes añadir 200 km por noche (20 € + IVA = 24,20 € por noche) o kilometraje ilimitado (40 € + IVA = 48,40 € por noche). Sin plan, cada kilómetro de más cuesta 0,30 €.",
+            "El plan de 200 km sale a cuenta si te vas a pasar en más de unos 81 km por noche. Un ejemplo con la ruta de Andalucía: en 12 noches tienes 1.200 km incluidos y te sobran 377 km. Pagados sueltos son unos 113 €; el plan de 200 km costaría 240 € + IVA (290,40 €)."
           ]
         },
         {
           "h2": "La autocaravana y lo que incluye el precio",
           "paragraphs": [
             "Es una McLouis Yearling 89G de 2024 sobre Renault Master 2.3 dCi de 163 CV, diésel y con cambio manual. Tiene 5 plazas para viajar y 5 para dormir y mide 7,48 m de largo, 2,35 m de ancho y 3,30 m de alto. Lleva calefacción, aire acondicionado, ducha, WC y cocina.",
-            "La limpieza final de 50 € es obligatoria y se suma al total. La ropa de cama (20 €) y las toallas (15 €) se añaden en el calculador si vienes en avión con poco equipaje. El precio incluye:"
+            "La limpieza final de 50 € + IVA (60,50 €) es obligatoria y se suma al total. La ropa de cama (20 € + IVA = 24,20 €) y las toallas (15 € + IVA = 18,15 €) se añaden en el calculador si vienes en avión con poco equipaje. El precio incluye:"
           ],
           "list": [
             "Seguro a todo riesgo con franquicia de 900 € por parte de siniestro.",

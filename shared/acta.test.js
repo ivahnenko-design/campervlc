@@ -16,6 +16,7 @@ import {
   suggestedCharges,
   wallMinutes,
 } from "./acta.js";
+import { EXTRAS, IVA_RATE } from "./pricing.js";
 
 const rental = { startDate: "2027-03-01", endDate: "2027-03-05", returnTime: "10:00", extras: [] };
 const okList = { freshWater: true, greyWater: true, cassette: true, interiorClean: true, keys: true };
@@ -97,9 +98,13 @@ test("real-cost items have no amount but carry the contract maximum", () => {
   assert.equal(total, 0);
 });
 
-test("pets without the option: 50 EUR; with the option: nothing", () => {
+test("pets without the option: 50 EUR + IVA = 60.50 (the calculator price); with the option: nothing", () => {
   const out = { odometerKm: 50_100, fuel: 4, checklist: okList, marks: [], petsOnBoard: true };
-  assert.equal(suggestedCharges(compareActas(checkin, out, rental)).items[0]?.key, "pet");
+  const pet = suggestedCharges(compareActas(checkin, out, rental)).items[0];
+  assert.equal(pet?.key, "pet");
+  assert.equal(pet.amount, 60.5);
+  const petExtra = EXTRAS.find((e) => e.id === "pet");
+  assert.equal(pet.amount, Math.round(petExtra.price * (1 + IVA_RATE) * 100) / 100);
   assert.deepEqual(suggestedCharges(compareActas(checkin, out, { ...rental, extras: ["pet"] })).items, []);
 });
 

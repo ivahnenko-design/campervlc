@@ -53,7 +53,7 @@
       "autonomy": "Autonomia",
       "kitchen": "Cucina",
       "exterior": "Esterno",
-      "note": "Supplemento festival 150 €. Consegna con spiegazione completa.",
+      "note": "Supplemento festival 150 € + IVA (181,50 €). Consegna con spiegazione completa.",
       "driving": "Guida"
     },
     "features": {
@@ -115,7 +115,7 @@
       "water": "Acqua calda, doccia e WC",
       "tv": "Smart TV da 24 pollici",
       "child": "Seggiolino per bambini (gratuito, su richiesta)",
-      "pet": "Animali: 50 € a prenotazione",
+      "pet": "Animali: 50 € + IVA (60,50 €) a prenotazione",
       "kitchenItems": "Piatti, bicchieri, tazzine da caffè, cucchiai, cucchiaini, forchette, coltelli da tavola, coltelli da cucina e seghettati, tagliere di legno, spatole da cucina, 3 padelle, un pentolino medio, una pentola con coperchio di vetro, un'insalatiera, un cavatappi e una moka.",
       "bedKit": "Kit letto",
       "bedKitItems": "Cuscini e coperte"
@@ -320,9 +320,9 @@
     "q4": "Dove si ritira e riconsegna?",
     "a4": "Ritiro e riconsegna in Camí del Ribàs, 23, 46026 Valencia.",
     "q5": "Posso portare animali?",
-    "a5": "Sì, gli animali sono i benvenuti con un supplemento di 50 € a prenotazione. Rispondi dei danni che causano e nel veicolo non si può fumare.",
+    "a5": "Sì, gli animali sono i benvenuti con un supplemento di 50 € + IVA (60,50 €) a prenotazione. Rispondi dei danni che causano e nel veicolo non si può fumare.",
     "q6": "Quanti km sono inclusi?",
-    "a6": "Sono inclusi 100 km per ogni notte di noleggio. Puoi estenderli fino a 200 km/notte (20 €/notte) o chilometraggio illimitato (40 €/notte). I chilometri oltre il limite costano 0,30 €/km.",
+    "a6": "Sono inclusi 100 km per ogni notte di noleggio. Puoi estenderli a 200 km/notte per 20 € + IVA (24,20 €) a notte o al chilometraggio illimitato per 40 € + IVA (48,40 €) a notte. I chilometri oltre il limite costano 0,30 €/km.",
     "q7": "Soggiorno minimo?",
     "a7": "Bassa e media stagione: 3 notti. Alta stagione: 4 notti. Altissima stagione (agosto e Natale): 5 notti. Il calcolatore mostra il minimo per le tue date.",
     "q8": "Posso pagare con carta?",

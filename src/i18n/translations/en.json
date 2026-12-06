@@ -53,7 +53,7 @@
       "autonomy": "Autonomy",
       "kitchen": "Kitchen",
       "exterior": "Exterior",
-      "note": "Festival surcharge €150. Handover with full walk-through.",
+      "note": "Festival surcharge €150 + VAT (€181.50). Handover with full walk-through.",
       "driving": "Driving"
     },
     "features": {
@@ -115,7 +115,7 @@
       "water": "Hot water, shower and toilet",
       "tv": "24-inch Smart TV",
       "child": "Child seat (free, on request)",
-      "pet": "Pets: 50 € per booking",
+      "pet": "Pets: 50 € + VAT (60.50 €) per booking",
       "kitchenItems": "Plates, glasses, coffee cups, spoons, coffee spoons, forks, table knives, kitchen and serrated knives, wooden chopping board, kitchen spatulas, 3 frying pans, a medium saucepan, a pot with a glass lid, a salad bowl, a corkscrew and an Italian coffee maker.",
       "bedKit": "Bed kit",
       "bedKitItems": "Pillows and blankets"
@@ -320,9 +320,9 @@
     "q4": "Where is the motorhome picked up and returned?",
     "a4": "Pick-up and return are at Camí del Ribàs, 23, 46026 Valencia.",
     "q5": "Can I bring pets?",
-    "a5": "Yes, pets are welcome for a 50 € supplement per booking. You are responsible for any damage they cause, and smoking is not allowed in the vehicle.",
+    "a5": "Yes, pets are welcome for a supplement of 50 € + VAT (60.50 €) per booking. You are responsible for any damage they cause, and smoking is not allowed in the vehicle.",
     "q6": "How many kilometers are included?",
-    "a6": "100 km per rental night are included. You can extend it with up to 200 km/night (20 €/night) or unlimited mileage (40 €/night). Kilometres above the allowance cost 0.30 €/km.",
+    "a6": "100 km per rental night are included. You can extend it to 200 km/night for 20 € + VAT (24.20 €) a night or to unlimited mileage for 40 € + VAT (48.40 €) a night. Kilometres above the allowance cost 0.30 €/km.",
     "q7": "What's the minimum stay?",
     "a7": "Low and mid season: 3 nights. High season: 4 nights. Peak season (August and Christmas): 5 nights. The calculator shows the minimum for your dates.",
     "q8": "Can I pay by card?",

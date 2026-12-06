@@ -51,7 +51,7 @@
           "h2": "Preis pro Nacht nach Saison",
           "paragraphs": [
             "Der Preis hängt von der Saison ab. Das sind die Preise pro Nacht ohne MwSt. (zzgl. 21 %) mit der jeweiligen Mindestmietdauer:",
-            "Zum Nachtpreis kommt eine verpflichtende Endreinigung von 50 € hinzu. Die genauen Daten jeder Saison siehst du im Buchungskalender: August und Weihnachten sind Spitzensaison, Juni und Juli Hauptsaison, die Nebensaison reicht von Ende Oktober bis Anfang Dezember und von Januar bis Mitte März."
+            "Zum Nachtpreis kommt eine verpflichtende Endreinigung von 50 € + MwSt. (60,50 €) hinzu. Die genauen Daten jeder Saison siehst du im Buchungskalender: August und Weihnachten sind Spitzensaison, Juni und Juli Hauptsaison, die Nebensaison reicht von Ende Oktober bis Anfang Dezember und von Januar bis Mitte März."
           ],
           "list": [
             "Nebensaison: 99 € pro Nacht, mindestens 3 Nächte.",
@@ -97,9 +97,9 @@
         {
           "h2": "Kilometer, Kraftstoff und Extras",
           "paragraphs": [
-            "Pro Nacht sind 100 km inklusive. Wenn du mehr fahren möchtest, kannst du 200 km pro Nacht (20 € pro Nacht) oder unbegrenzte Kilometer (40 € pro Nacht) dazubuchen. Jeder Kilometer über dem gebuchten Kontingent kostet 0,30 €.",
+            "Pro Nacht sind 100 km inklusive. Wenn du mehr fahren möchtest, kannst du 200 km pro Nacht (20 € + MwSt. = 24,20 € pro Nacht) oder unbegrenzte Kilometer (40 € + MwSt. = 48,40 € pro Nacht) dazubuchen. Jeder Kilometer über dem gebuchten Kontingent kostet 0,30 €.",
             "Das Wohnmobil wird vollgetankt übergeben und genauso zurückgegeben. Außerdem gibst du es innen sauber zurück, mit geleertem Grauwassertank und geleerter Toilettenkassette sowie vollem Frischwassertank.",
-            "Im Preisrechner kannst du Extras pro Buchung hinzufügen: Fahrrad (90 €), SUP-Board (90 €), zusätzlicher Fahrer (50 €), Bettwäsche (20 €), Handtücher (15 €) und Grill (15 €)."
+            "Im Preisrechner kannst du Extras pro Buchung hinzufügen: Fahrrad (90 € + MwSt. = 108,90 €), SUP-Board (90 € + MwSt. = 108,90 €), zusätzlicher Fahrer (50 € + MwSt. = 60,50 €), Bettwäsche (20 € + MwSt. = 24,20 €), Handtücher (15 € + MwSt. = 18,15 €) und Grill (15 € + MwSt. = 18,15 €)."
           ]
         },
         {
@@ -139,7 +139,7 @@
         },
         {
           "q": "Was kosten zusätzliche Kilometer?",
-          "a": "Jede Nacht enthält 100 km. Du kannst 200 km pro Nacht für 20 € pro Nacht oder unbegrenzte Kilometer für 40 € pro Nacht dazubuchen. Ohne Paket kostet jeder Kilometer über dem Inklusivumfang 0,30 €."
+          "a": "Jede Nacht enthält 100 km. Du kannst 200 km pro Nacht für 20 € + MwSt. (24,20 €) pro Nacht oder unbegrenzte Kilometer für 40 € + MwSt. (48,40 €) pro Nacht dazubuchen. Ohne Paket kostet jeder Kilometer über dem Inklusivumfang 0,30 €."
         },
         {
           "q": "Wird die Kaution zum Preis addiert?",
@@ -155,7 +155,7 @@
         },
         {
           "q": "Darf ich meinen Hund mitnehmen?",
-          "a": "Ja. Haustiere reisen gegen einen Zuschlag von 50 € pro Buchung mit. Riecht das Wohnmobil bei der Rückgabe so stark nach Rauch oder Tieren, dass eine Spezialbehandlung nötig ist, berechnen wir die tatsächlichen Kosten, höchstens 300 €."
+          "a": "Ja. Haustiere reisen gegen einen Zuschlag von 50 € + MwSt. (60,50 €) pro Buchung mit. Riecht das Wohnmobil bei der Rückgabe so stark nach Rauch oder Tieren, dass eine Spezialbehandlung nötig ist, berechnen wir die tatsächlichen Kosten, höchstens 300 €."
         },
         {
           "q": "Was passiert, wenn ich das Wohnmobil später zurückgebe?",
@@ -293,7 +293,7 @@
         {
           "h2": "Schlafen",
           "paragraphs": [
-            "Kissen und Decken sind inklusive. Wenn du Bettwäsche möchtest, kannst du sie für 20 € zur Buchung hinzufügen (Badetücher 15 €)."
+            "Kissen und Decken sind inklusive. Wenn du Bettwäsche möchtest, kannst du sie für 20 € + MwSt. (24,20 €) zur Buchung hinzufügen, Badetücher für 15 € + MwSt. (18,15 €)."
           ]
         },
         {
@@ -311,7 +311,7 @@
         {
           "h2": "Haustierfreundlich und ideal für Familien",
           "paragraphs": [
-            "Haustiere reisen gegen einen Zuschlag von 50 € pro Buchung mit. Für Reisen mit Kindern stellen wir auf Anfrage kostenlos einen Kindersitz bereit."
+            "Haustiere reisen gegen einen Zuschlag von 50 € + MwSt. (60,50 €) pro Buchung mit. Für Reisen mit Kindern stellen wir auf Anfrage kostenlos einen Kindersitz bereit."
           ]
         },
         {
@@ -336,7 +336,7 @@
         },
         {
           "q": "Sind Haustiere erlaubt?",
-          "a": "Ja. Haustiere sind gegen einen Zuschlag von 50 € pro Buchung herzlich willkommen."
+          "a": "Ja. Haustiere sind gegen einen Zuschlag von 50 € + MwSt. (60,50 €) pro Buchung herzlich willkommen."
         }
       ],
       "cta": {
@@ -1146,15 +1146,15 @@
         {
           "h2": "Inklusive Kilometer und wann sich ein Paket lohnt",
           "paragraphs": [
-            "Jede Mietnacht enthält 100 km, eine Reise mit 14 Nächten also 1.400 km. Für lange Routen kannst du 200 km pro Nacht (20 € pro Nacht) oder unbegrenzte Kilometer (40 € pro Nacht) dazubuchen. Ohne Paket kostet jeder Mehrkilometer 0,30 €.",
-            "Das 200-km-Paket lohnt sich, wenn du pro Nacht mehr als etwa 67 km über dem Inklusivwert liegst. Beispiel Andalusien-Route: Bei 12 Nächten hast du 1.200 km inklusive und fährst 377 km mehr. Einzeln bezahlt sind das etwa 113 €, das 200-km-Paket würde 240 € kosten."
+            "Jede Mietnacht enthält 100 km, eine Reise mit 14 Nächten also 1.400 km. Für lange Routen kannst du 200 km pro Nacht (20 € + MwSt. = 24,20 € pro Nacht) oder unbegrenzte Kilometer (40 € + MwSt. = 48,40 € pro Nacht) dazubuchen. Ohne Paket kostet jeder Mehrkilometer 0,30 €.",
+            "Das 200-km-Paket lohnt sich, wenn du pro Nacht mehr als etwa 81 km über dem Inklusivwert liegst. Beispiel Andalusien-Route: Bei 12 Nächten hast du 1.200 km inklusive und fährst 377 km mehr. Einzeln bezahlt sind das etwa 113 €, das 200-km-Paket würde 240 € + MwSt. (290,40 €) kosten."
           ]
         },
         {
           "h2": "Das Wohnmobil und was im Preis enthalten ist",
           "paragraphs": [
             "Es ist ein McLouis Yearling 89G von 2024 auf Renault Master 2.3 dCi mit 163 PS, Diesel, mit Schaltgetriebe. Es hat 5 Sitzplätze und 5 Schlafplätze und misst 7,48 m in der Länge, 2,35 m in der Breite und 3,30 m in der Höhe. An Bord sind Heizung, Klimaanlage, Dusche, WC und Küche.",
-            "Die Endreinigung kostet 50 € und ist Pflicht. Wenn du mit leichtem Gepäck fliegst, buchst du im Rechner Bettwäsche (20 €) und Handtücher (15 €) dazu. Im Preis enthalten sind:"
+            "Die Endreinigung kostet 50 € + MwSt. (60,50 €) und ist Pflicht. Wenn du mit leichtem Gepäck fliegst, buchst du im Rechner Bettwäsche (20 € + MwSt. = 24,20 €) und Handtücher (15 € + MwSt. = 18,15 €) dazu. Im Preis enthalten sind:"
           ],
           "list": [
             "Vollkaskoversicherung mit 900 € Selbstbeteiligung pro Schadensposition.",
