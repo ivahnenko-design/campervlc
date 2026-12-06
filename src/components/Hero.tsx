@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { Star, Users, Snowflake, Sun, PawPrint, ArrowRight, CalendarDays } from "lucide-react";
-import { EXTRAS, PRICES, longStayDiscountPct, withIva } from "@/utils/pricing";
+import { EXTRAS, MIN_NIGHTS, PRICES, longStayDiscountPct, withIva } from "@/utils/pricing";
 import { RoutesOverviewMap, ROUTE_COLOR } from "./RoutesOverviewMap";
 import { Img } from "./Img";
 import type { Lang } from "@/data/routes-content";
@@ -180,6 +180,9 @@ function tripPrice(nights: number) {
   return withIva(discounted + CLEANING);
 }
 
+/** "desde 109 € la noche, IVA incluido · mínimo 3 noches": low-season night with IVA, rounded to the euro. */
+const FROM_NIGHT = { price: withIva(PRICES.low), n: MIN_NIGHTS.low };
+
 /** Photo of each route card (the hero photo of its article). */
 const CARD_PHOTO: Record<HeroRoute["id"], string> = {
   r1: "/images/routes/costa-blanca-hero.jpg",
@@ -236,12 +239,17 @@ export function Hero() {
               {t("hero.routesSub")}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <a
-                href="#booking"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground glow-amber"
-              >
-                <CalendarDays className="h-4 w-4" /> {t("hero.chooseDates")}
-              </a>
+              <div className="flex flex-col items-start gap-1.5">
+                <a
+                  href="#booking"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground glow-amber"
+                >
+                  <CalendarDays className="h-4 w-4" /> {t("hero.chooseDates")}
+                </a>
+                <p className="pl-1 text-xs text-foreground/80 sm:text-sm">
+                  {t("hero.fromNight", FROM_NIGHT)}
+                </p>
+              </div>
               <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
                 <Badge icon={<Star className="h-3.5 w-3.5 fill-primary text-primary" />}>
                   {t("hero.badges.rating")}

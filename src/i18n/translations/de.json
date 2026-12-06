@@ -33,6 +33,7 @@
     "tripNote": "Nächte: {{n}} · Nebensaison · inkl. Reinigung und MwSt.",
     "festNote": "7 Festivals · 3 Nächte + 150 € Zuschlag, zzgl. MwSt.",
     "chooseDates": "Termine wählen",
+    "fromNight": "ab {{price}} € pro Nacht inkl. MwSt. · mindestens {{n}} Nächte",
     "viewRoute": "Route Tag für Tag",
     "sea": "Mittelmeer",
     "mapLabel": "Routenkarte ab Valencia"

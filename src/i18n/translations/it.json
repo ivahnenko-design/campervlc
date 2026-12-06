@@ -33,6 +33,7 @@
     "tripNote": "Notti: {{n}} · bassa stagione · pulizia e IVA incluse",
     "festNote": "7 festival · 3 notti + supplemento 150 €, IVA esclusa",
     "chooseDates": "Scegli le date",
+    "fromNight": "da {{price}} € a notte, IVA inclusa · minimo {{n}} notti",
     "viewRoute": "Itinerario giorno per giorno",
     "sea": "Mar Mediterraneo",
     "mapLabel": "Mappa degli itinerari da Valencia"

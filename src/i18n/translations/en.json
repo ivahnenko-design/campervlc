@@ -33,6 +33,7 @@
     "tripNote": "Nights: {{n}} · low season · cleaning and VAT included",
     "festNote": "7 festivals · 3 nights + €150 fee, VAT extra",
     "chooseDates": "Choose dates",
+    "fromNight": "from €{{price}} a night, VAT included · minimum {{n}} nights",
     "viewRoute": "Day-by-day route",
     "sea": "Mediterranean Sea",
     "mapLabel": "Route map from Valencia"
