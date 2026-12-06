@@ -1,9 +1,13 @@
-// Daily cron (see vercel.json): asks guests for a Google review after the trip
-// and reminds guests who have not signed their rental contract yet.
-// Vercel sends "Authorization: Bearer $CRON_SECRET" on cron invocations.
+// Daily cron (see vercel.json): asks guests to rate the trip (0-10) and leave
+// a Google review, and reminds guests who have not signed their contract yet.
+// Vercel sends "Authorization: Bearer $CRON_SECRET" on cron invocations (GET).
+// POST is the guest's answer from the /review page (signed token, no login):
+// one function for both, the Vercel Hobby plan allows 12 in total.
 import { createBlobStore } from "./_lib/store.js";
 import { postToResend } from "./_lib/email.js";
-import { runReviewRequests } from "./_lib/review.js";
+import { buildCommentEmail, createReviewAnswerHandler, runReviewRequests } from "./_lib/review.js";
+import { ownerTo } from "./_lib/vehicles.js";
+import { vehicleOf } from "../shared/vehicles.js";
 import { createContractStore, runDocsPurge } from "./_lib/contracts.js";
 import { runSesChecks, sesClientFromEnv } from "./_lib/ses.js";
 import { sendSesProblemEmail } from "./_lib/contract-email.js";
@@ -11,7 +15,15 @@ import { getSigningProvider } from "./_lib/signing-provider.js";
 import { runContractReminders } from "./_lib/contract-auto.js";
 import { sendUnsignedSoonEmail, schedulePickupAlert } from "./_lib/contract-email.js";
 
+const reviewAnswer = createReviewAnswerHandler({
+  store: createBlobStore(),
+  secret: process.env.MANAGE_BOOKING_SECRET,
+  sendOwner: (booking, nps, opts = {}) =>
+    postToResend(buildCommentEmail(booking, nps, { ...opts, to: ownerTo(vehicleOf(booking), process.env.OWNER_EMAIL) })),
+});
+
 export default async function handler(req, res) {
+  if (req.method === "POST") return reviewAnswer(req, res);
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.authorization !== `Bearer ${secret}`) {
     return res.status(401).json({ error: "unauthorized" });
@@ -23,6 +35,8 @@ export default async function handler(req, res) {
       nowMs: Date.now(),
       mode: process.env.REVIEW_EMAILS_MODE || "off",
       testTo: process.env.REVIEW_TEST_TO,
+      testLang: process.env.REVIEW_TEST_LANG || "ru",
+      secret: process.env.MANAGE_BOOKING_SECRET,
       excludeEmails: (process.env.REVIEW_EXCLUDE_EMAILS || "").split(","),
     });
     console.log("review-requests:", JSON.stringify(result));

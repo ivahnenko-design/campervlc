@@ -17,6 +17,7 @@ import { Route as CondicionesRouteImport } from './routes/condiciones'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as ManageBookingRouteImport } from './routes/manage-booking'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReviewRouteImport } from './routes/review'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AdminContratosRouteImport } from './routes/admin.contratos'
 import { Route as GuiasIndexRouteImport } from './routes/guias.index'
@@ -65,6 +66,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewRoute = ReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/manage-booking': typeof ManageBookingRoute
   '/privacy': typeof PrivacyRoute
+  '/review': typeof ReviewRoute
   '/terms': typeof TermsRoute
   '/admin/contratos': typeof AdminContratosRoute
   '/guias/$slug': typeof GuiasSlugRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/manage-booking': typeof ManageBookingRoute
   '/privacy': typeof PrivacyRoute
+  '/review': typeof ReviewRoute
   '/terms': typeof TermsRoute
   '/admin/contratos': typeof AdminContratosRoute
   '/guias/$slug': typeof GuiasSlugRoute
@@ -145,6 +153,7 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/manage-booking': typeof ManageBookingRoute
   '/privacy': typeof PrivacyRoute
+  '/review': typeof ReviewRoute
   '/terms': typeof TermsRoute
   '/admin/contratos': typeof AdminContratosRoute
   '/guias/$slug': typeof GuiasSlugRoute
@@ -164,6 +173,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/manage-booking'
     | '/privacy'
+    | '/review'
     | '/terms'
     | '/admin/contratos'
     | '/guias/$slug'
@@ -181,6 +191,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/manage-booking'
     | '/privacy'
+    | '/review'
     | '/terms'
     | '/admin/contratos'
     | '/guias/$slug'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/manage-booking'
     | '/privacy'
+    | '/review'
     | '/terms'
     | '/admin/contratos'
     | '/guias/$slug'
@@ -216,6 +228,7 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   ManageBookingRoute: typeof ManageBookingRoute
   PrivacyRoute: typeof PrivacyRoute
+  ReviewRoute: typeof ReviewRoute
   TermsRoute: typeof TermsRoute
   AdminContratosRoute: typeof AdminContratosRoute
   GuiasSlugRoute: typeof GuiasSlugRoute
@@ -283,6 +296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/review': {
+      id: '/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof ReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -344,6 +364,7 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   ManageBookingRoute: ManageBookingRoute,
   PrivacyRoute: PrivacyRoute,
+  ReviewRoute: ReviewRoute,
   TermsRoute: TermsRoute,
   AdminContratosRoute: AdminContratosRoute,
   GuiasSlugRoute: GuiasSlugRoute,
