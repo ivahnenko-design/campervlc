@@ -45,6 +45,7 @@ import { activeVehicles, getVehicle, vehicleLabel, vehicleOf } from "../../share
 import { signRuleProblems } from "../../shared/sign-rules.js";
 import { sesSendContract, sesCheckContract } from "./ses.js";
 import { registerRow } from "../../shared/ses-register.js";
+import { reviewRows } from "./review.js";
 
 function reply(res, status, body) {
   return res.status(status).json(body);
@@ -286,6 +287,10 @@ export function createContractHandlers({
         if (req.query?.view === "bookings") {
           const rows = visibleTo(staff, await listBookings(), vehicleOf).map(bookingRow).sort((a, b) => (a.startDate < b.startDate ? -1 : 1));
           return reply(res, 200, { bookings: rows });
+        }
+        // Guests' answers to the post-trip email: score 0-10 and "what to improve".
+        if (req.query?.view === "reviews") {
+          return reply(res, 200, { reviews: reviewRows(visibleTo(staff, await listBookings(), vehicleOf)) });
         }
         // Rental register (Real Decreto 933/2021, art. 5): one row per signed contract.
         if (req.query?.view === "register") {
