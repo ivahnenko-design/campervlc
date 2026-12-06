@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RentalRegister } from "@/components/admin/RentalRegister";
+import { GuestReviews } from "@/components/admin/GuestReviews";
 import { createFileRoute } from "@tanstack/react-router";
 import { ActaEditor } from "@/components/admin/ActaEditor";
 import { DocPhotos, OwnerSignature } from "@/components/admin/OwnerSignature";
@@ -377,6 +378,7 @@ function Admin() {
   // The open order page: a contract id, or "b:<booking id>" for a booking without a contract.
   const [order, setOrder] = useState<string | null>(null);
   const [registerOpen, setRegisterOpen] = useState(false);
+  const [reviewsOpen, setReviewsOpen] = useState(false);
   // The pickup wizard (full screen) of one contract.
   const [wizard, setWizard] = useState<string | null>(null);
   const [actaOpen, setActaOpen] = useState<{
@@ -1073,6 +1075,9 @@ function Admin() {
   }
 
   // ── main ──
+  if (reviewsOpen) {
+    return <GuestReviews api={api} onBack={() => setReviewsOpen(false)} />;
+  }
   if (registerOpen) {
     return <RentalRegister api={api} onBack={() => setRegisterOpen(false)} />;
   }
@@ -1448,6 +1453,19 @@ function Admin() {
           <span className="font-semibold">Журнал аренд (МВД)</span>
           <span className="block text-xs text-muted-foreground">
             Для полиции: все подписанные договоры, скачать для Excel
+          </span>
+        </span>
+        <ChevronRight className="h-5 w-5 text-muted-foreground" />
+      </button>
+
+      <button
+        onClick={() => setReviewsOpen(true)}
+        className="mt-3 flex w-full items-center justify-between rounded-xl border border-border px-4 py-3 text-left text-sm"
+      >
+        <span>
+          <span className="font-semibold">Оценки гостей</span>
+          <span className="block text-xs text-muted-foreground">
+            Ответы на письмо после поездки: оценка 0–10 и что улучшить
           </span>
         </span>
         <ChevronRight className="h-5 w-5 text-muted-foreground" />

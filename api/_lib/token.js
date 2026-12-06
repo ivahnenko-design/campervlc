@@ -16,9 +16,10 @@ function sign(payload, secret) {
 
 // `purpose` keeps tokens apart: a manage token (reference + email) can not be
 // used to cancel, which also needs the code emailed to the guest.
-export function issueToken(bookingId, nowMs, secret, purpose = "manage") {
+// `ttlMs`: links that sit in an email (the post-trip rating) live longer.
+export function issueToken(bookingId, nowMs, secret, purpose = "manage", ttlMs = TOKEN_TTL_MS) {
   if (!secret) throw new Error("MANAGE_BOOKING_SECRET is not set");
-  const payload = b64url(JSON.stringify({ b: bookingId, exp: nowMs + TOKEN_TTL_MS, p: purpose }));
+  const payload = b64url(JSON.stringify({ b: bookingId, exp: nowMs + ttlMs, p: purpose }));
   return `${payload}.${sign(payload, secret)}`;
 }
 
