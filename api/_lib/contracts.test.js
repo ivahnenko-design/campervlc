@@ -11,6 +11,7 @@ import {
   OTP_MAX_ATTEMPTS,
   checkOtp,
   contractPdfPathOf,
+  contractPreviewOf,
   contractNumber,
   uniqueContractNumber,
   validateSignData,
@@ -113,9 +114,9 @@ test("validateInvite cleans fields and rejects bad input", () => {
   assert.throws(() => validateInvite({ ...INVITE, guestName: "" }), (e) => e.code === "guest_name_required");
 });
 
-test("v9: bilingual contract PDF for every camper and the language consent is required", () => {
-  assert.equal(CONTRACT_VERSION, "2026-12-v9");
-  assert.equal(CONTRACT_PDF_PATH, "/contracts/contrato-v9.pdf");
+test("v10: bilingual contract PDF for every camper and the language consent is required", () => {
+  assert.equal(CONTRACT_VERSION, "2026-12-v10");
+  assert.equal(CONTRACT_PDF_PATH, "/contracts/contrato-v10.pdf");
   for (const v of VEHICLES) assert.equal(v.contractPdfPath, CONTRACT_PDF_PATH, v.id);
   assert.ok(CONSENT_KEYS.includes("languageNotice"));
   assert.deepEqual(Object.keys(requireConsents(CONSENTS)).sort(), [...CONSENT_KEYS].sort());
@@ -155,6 +156,11 @@ test("human contract number: pickup date + surname(s)", () => {
 test("a contract keeps the blank of the version it was created with", () => {
   assert.equal(contractPdfPathOf({ version: "2026-11-v7", vehicleId: VEHICLES[0].id }), "/contracts/contrato-v7.pdf");
   assert.equal(contractPdfPathOf({ version: "2026-11-v8", vehicleId: VEHICLES[0].id }), "/contracts/contrato-v8.pdf");
+  // v10 (60-minute grace in 3.4) does not touch contracts created on v9 (30 minutes).
+  assert.equal(contractPdfPathOf({ version: "2026-12-v9", vehicleId: VEHICLES[0].id }), "/contracts/contrato-v9.pdf");
+  assert.equal(contractPdfPathOf({ version: "2026-12-v10", vehicleId: VEHICLES[0].id }), "/contracts/contrato-v10.pdf");
+  assert.equal(contractPreviewOf({ version: "2026-12-v9" }).base, "/contracts/v9/page-");
+  assert.equal(contractPreviewOf({ version: "2026-12-v10" }).base, "/contracts/v10/page-");
 });
 
 test("token authenticates the contract and carries its id", () => {

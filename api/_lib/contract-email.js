@@ -4,6 +4,7 @@ import { postToResend, siteUrl } from "./email.js";
 import { vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
 import { vehicleView } from "./contracts.js";
 import { ownerRecipients } from "./vehicles.js";
+import { translationPdfPath } from "../../shared/contract-fill-v9.js";
 
 const FROM = "Camper Retreat VLC <info@campervlc.com>";
 const REPLY_TO = "info@campervlc.com";
@@ -311,9 +312,9 @@ const TRANSLATION_NOTE = {
   nl: "In de bijlage vind je ook een informatieve vertaling van het contract in het Nederlands. Het ondertekende contract is rechtsgeldig; bij verschillen geldt de Spaanse tekst (art. 17).",
 };
 /** The informative translation PDF for the guest's language, or null (es/en: the contract is already in their language). */
-async function loadTranslation(lang) {
+async function loadTranslation(lang, version) {
   if (!TRANSLATED_LANGS.includes(lang)) return null;
-  const res = await fetch(`${siteUrl()}/contracts/v8/traduccion-${lang}.pdf`);
+  const res = await fetch(`${siteUrl()}${translationPdfPath(version, lang)}`);
   return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
 }
 
@@ -382,9 +383,9 @@ export async function sendSignedEmails(contract, pdfBytes, deps = {}) {
     content: Buffer.from(pdfBytes).toString("base64"),
   };
   // Guests in another language also get the informative translation of the clauses
-  // (public/contracts/v8/traduccion-<lang>.pdf); the Spanish text prevails (clause 17).
+  // of the contract's version (public/contracts/v10/ or v8/traduccion-<lang>.pdf); the Spanish text prevails (clause 17).
   const guestFiles = [attachment];
-  const translation = await (deps.loadTranslation || loadTranslation)(contract.language).catch(
+  const translation = await (deps.loadTranslation || loadTranslation)(contract.language, contract.version).catch(
     () => null,
   );
   if (translation)

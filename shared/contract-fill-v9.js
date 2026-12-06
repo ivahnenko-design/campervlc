@@ -10,6 +10,21 @@ import { territoryText } from "./countries-abroad.js";
 
 export const LAYOUT_V9 = layout;
 export const V9_PDF_PATH = "/contracts/contrato-v9.pdf";
+/**
+ * Contract versions printed with this layout. v10 (2026-12-06) is the v9 blank with one
+ * figure changed in 3.4 (grace 60 minutes instead of 30); scripts/contract-v9/build.py v10
+ * checks that every slot and box stays where v9 has it.
+ */
+export const V9_LAYOUT_VERSIONS = ["2026-12-v9", "2026-12-v10"];
+export const V9_LAYOUT_PDF_PATHS = [V9_PDF_PATH, "/contracts/contrato-v10.pdf"];
+/** True when the contract (by version) is filled in with LAYOUT_V9. */
+export const usesLayoutV9 = (version) => V9_LAYOUT_VERSIONS.includes(version);
+/**
+ * Informative translation of the clauses (scripts/conditions-pdf.mjs) for ru/uk/de/it/nl
+ * guests: v10 contracts get public/contracts/v10/, older ones the v8 set.
+ */
+export const translationPdfPath = (version, lang) =>
+  `/contracts/${version === "2026-12-v10" ? "v10" : "v8"}/traduccion-${lang}.pdf`;
 
 const dmy = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join("/") : iso || "");
 /** "2026-11-27T14:05" -> "27/11/2026 14:05". */

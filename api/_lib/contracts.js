@@ -11,22 +11,29 @@ import { EXTRA_FIELDS, EXTRA_KEYS, hasExtraDriver, missingExtra } from "../../sh
 import { parseCountries } from "../../shared/countries-abroad.js";
 
 export const CONTRACT_PREFIX = process.env.CONTRACTS_BLOB_PREFIX || "campervlc-contracts/";
-// The terms text is TERMS_VERSION in create-checkout.js (2026-11-v8); v9 keeps that text word for word
+// The terms text is TERMS_VERSION in create-checkout.js (2026-12-v10 since the 60-minute grace);
+// v9 kept the v8 text word for word except the deposit period in 5.3
 // (v7: Spanish | English side by side; clause 17: the Spanish version prevails).
 // v9 (2026-12-02): the v8 text, laid out like a notarial document (scripts/contract-v9/build.py).
-export const CONTRACT_VERSION = "2026-12-v9";
-export const CONTRACT_PDF_PATH = "/contracts/contrato-v9.pdf";
+// v10 (2026-12-06): v9 with a 60-minute grace on the return time in 3.4 (v9: 30 minutes); same
+// layout as v9 (scripts/contract-v9/build.py v10). New contracts get v10; a contract created
+// earlier keeps its version and is signed (and closed at check-out) on its own blank, so a
+// v9 contract keeps its 30 minutes.
+export const CONTRACT_VERSION = "2026-12-v10";
+export const CONTRACT_PDF_PATH = "/contracts/contrato-v10.pdf";
 // A contract is always signed on the blank of the version it was created with.
 const PDF_BY_VERSION = {
   "2026-11-v7": "/contracts/contrato-v7.pdf",
   "2026-11-v8": "/contracts/contrato-v8.pdf",
   "2026-12-v9": "/contracts/contrato-v9.pdf",
+  "2026-12-v10": "/contracts/contrato-v10.pdf",
 };
 // Page images of the blank, shown on the signing page so the guest reads the
 // contract before filling in anything (public/contracts/v8/page-01.webp ...).
 const PREVIEW_BY_VERSION = {
   "2026-11-v8": { base: "/contracts/v8/page-", pages: 15 },
   "2026-12-v9": { base: "/contracts/v9/page-", pages: 18 },
+  "2026-12-v10": { base: "/contracts/v10/page-", pages: 18 },
 };
 export const contractPreviewOf = (contract) => PREVIEW_BY_VERSION[contract?.version] || null;
 

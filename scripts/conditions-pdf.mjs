@@ -1,8 +1,10 @@
 // Builds the informative translations of the rental contract (clauses 1–17 of
-// contract v8) for guests whose language is not Spanish or English:
-// public/contracts/v8/traduccion-<lang>.pdf, attached to the signed-contract email.
+// contract v10) for guests whose language is not Spanish or English:
+// public/contracts/v10/traduccion-<lang>.pdf, attached to the signed-contract email
+// of v10 contracts (shared/contract-fill-v9.js translationPdfPath). The v8 set in
+// public/contracts/v8/ stays as it was for contracts created before v10.
 // Source: content/condiciones-web-<lang>.md (same clauses as the contract, checked
-// against contract v8 on 2026-12-01). Run: node scripts/conditions-pdf.mjs
+// against contract v8 on 2026-12-01; 5.3 of v9 and 3.4 of v10 updated since). Run: node scripts/conditions-pdf.mjs
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -15,23 +17,23 @@ export const TRANSLATED = ["ru", "uk", "de", "it", "nl"];
 const HEAD = {
   ru: {
     title: "Договор аренды автодома без водителя — информационный перевод",
-    note: "Информационный перевод договора аренды Camper Retreat S.L. (версия 2026-11-v8). Юридическую силу имеет подписанный договор; при любом расхождении действует испанский текст (п. 17). Цены, даты и данные сторон — в подписанном договоре.",
+    note: "Информационный перевод договора аренды Camper Retreat S.L. (версия 2026-12-v10). Юридическую силу имеет подписанный договор; при любом расхождении действует испанский текст (п. 17). Цены, даты и данные сторон — в подписанном договоре.",
   },
   uk: {
     title: "Договір оренди автобудинку без водія — інформаційний переклад",
-    note: "Інформаційний переклад договору оренди Camper Retreat S.L. (версія 2026-11-v8). Юридичну силу має підписаний договір; у разі будь-якої розбіжності діє іспанський текст (п. 17). Ціни, дати й дані сторін — у підписаному договорі.",
+    note: "Інформаційний переклад договору оренди Camper Retreat S.L. (версія 2026-12-v10). Юридичну силу має підписаний договір; у разі будь-якої розбіжності діє іспанський текст (п. 17). Ціни, дати й дані сторін — у підписаному договорі.",
   },
   de: {
     title: "Mietvertrag für ein Wohnmobil ohne Fahrer — informative Übersetzung",
-    note: "Informative Übersetzung des Mietvertrags der Camper Retreat S.L. (Version 2026-11-v8). Rechtlich gilt der unterschriebene Vertrag; bei Abweichungen gilt der spanische Text (Ziff. 17). Preise, Daten und Angaben der Parteien stehen im unterschriebenen Vertrag.",
+    note: "Informative Übersetzung des Mietvertrags der Camper Retreat S.L. (Version 2026-12-v10). Rechtlich gilt der unterschriebene Vertrag; bei Abweichungen gilt der spanische Text (Ziff. 17). Preise, Daten und Angaben der Parteien stehen im unterschriebenen Vertrag.",
   },
   it: {
     title: "Contratto di noleggio di camper senza conducente — traduzione informativa",
-    note: "Traduzione informativa del contratto di noleggio di Camper Retreat S.L. (versione 2026-11-v8). Fa fede il contratto firmato; in caso di discrepanza prevale il testo spagnolo (punto 17). Prezzi, date e dati delle parti sono nel contratto firmato.",
+    note: "Traduzione informativa del contratto di noleggio di Camper Retreat S.L. (versione 2026-12-v10). Fa fede il contratto firmato; in caso di discrepanza prevale il testo spagnolo (punto 17). Prezzi, date e dati delle parti sono nel contratto firmato.",
   },
   nl: {
     title: "Huurcontract voor een camper zonder chauffeur — informatieve vertaling",
-    note: "Informatieve vertaling van het huurcontract van Camper Retreat S.L. (versie 2026-11-v8). Het ondertekende contract is rechtsgeldig; bij verschillen geldt de Spaanse tekst (art. 17). Prijzen, data en gegevens van de partijen staan in het ondertekende contract.",
+    note: "Informatieve vertaling van het huurcontract van Camper Retreat S.L. (versie 2026-12-v10). Het ondertekende contract is rechtsgeldig; bij verschillen geldt de Spaanse tekst (art. 17). Prijzen, data en gegevens van de partijen staan in het ondertekende contract.",
   },
 };
 
@@ -112,7 +114,7 @@ const tmp = mkdtempSync(join(tmpdir(), "cond-pdf-"));
 for (const lang of TRANSLATED) {
   const html = join(tmp, `${lang}.html`);
   writeFileSync(html, page(lang));
-  const out = join(root, "public", "contracts", "v8", `traduccion-${lang}.pdf`);
+  const out = join(root, "public", "contracts", "v10", `traduccion-${lang}.pdf`);
   execFileSync(
     CHROME,
     [

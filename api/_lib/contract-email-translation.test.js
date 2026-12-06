@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { translationPdfPath } from "../../shared/contract-fill-v9.js";
 import assert from "node:assert/strict";
 import { sendSignedEmails } from "./contract-email.js";
 
@@ -56,4 +57,16 @@ test("signed email: es/en guests and a failed fetch get only the contract", asyn
     const guest = sent.find((m) => [].concat(m.to).includes("g@x.com"));
     assert.equal(guest.attachments.length, 1, language);
   }
+});
+
+test("signed email: the translation of the contract's own version (v10: 60-minute grace)", async () => {
+  process.env.RESEND_API_KEY = "k";
+  const asked = [];
+  capture();
+  await sendSignedEmails({ ...base, language: "ru", version: "2026-12-v10" }, new Uint8Array([1]), {
+    loadTranslation: async (lang, version) => (asked.push([lang, version]), new Uint8Array([2])),
+  });
+  assert.deepEqual(asked, [["ru", "2026-12-v10"]]);
+  assert.equal(translationPdfPath("2026-12-v10", "ru"), "/contracts/v10/traduccion-ru.pdf");
+  assert.equal(translationPdfPath("2026-12-v9", "ru"), "/contracts/v8/traduccion-ru.pdf");
 });

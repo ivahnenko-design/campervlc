@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PDFDocument } from "pdf-lib";
-import { LAYOUT_V9, cardText, piecesV9 } from "../../shared/contract-fill-v9.js";
+import { LAYOUT_V9, cardText, piecesV9, usesLayoutV9 } from "../../shared/contract-fill-v9.js";
 import { CHECKLIST } from "../../shared/acta.js";
 import { buildContractWithReturn, buildDraftPdf, buildSignedPdf } from "./contract-pdf.js";
 
@@ -80,4 +80,18 @@ test("v9: empty cells of the signed contract are crossed out, not in drafts", ()
   assert.ok(signed.some((s) => s.page === LAYOUT_V9.slots.extraDriverName.page && s.top === cell[1]));
   assert.ok(!signed.some((s) => s.top === LAYOUT_V9.slots.fullName.cell[1] && s.page === LAYOUT_V9.slots.fullName.page));
   assert.equal(strikes({ draft: true }).length, 0);
+});
+
+test("v10 = v9 blank with 60 minutes of grace in 3.4, filled in with the v9 layout", async () => {
+  const v10 = readFileSync(new URL("public/contracts/contrato-v10.pdf", root));
+  const c10 = { ...contract, version: "2026-12-v10" };
+  const draft = await PDFDocument.load(await buildDraftPdf({ basePdfBytes: v10, contract: c10, data, acta: checkin }));
+  assert.equal(draft.getPageCount(), LAYOUT_V9.pages);
+  assert.ok(usesLayoutV9("2026-12-v9") && usesLayoutV9("2026-12-v10") && !usesLayoutV9("2026-11-v8"));
+  // The HTML record of each blank: v9 keeps 30 minutes, v10 says 60.
+  const html = (v) => readFileSync(new URL(`scripts/contract-v9/contrato-${v}.html`, root), "utf8");
+  assert.match(html("v9"), /margen de cortesía de 30 minutos/);
+  assert.match(html("v10"), /margen de cortesía de 60 minutos/);
+  assert.match(html("v10"), /grace period of 60 minutes/);
+  assert.doesNotMatch(html("v10"), /de 30 minutos sobre la hora de devolución/);
 });

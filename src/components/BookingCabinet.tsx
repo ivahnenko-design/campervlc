@@ -8,6 +8,7 @@ import {
   Phone,
   ShieldCheck,
 } from "lucide-react";
+import { translationPdfPath } from "../../shared/contract-fill-v9";
 
 // The guest's booking page. After signing, the link from the email opens this
 // page instead of the form: the booking, the signed copy, what to bring and
@@ -39,6 +40,8 @@ export interface CabinetContract {
   emailHint: string;
   extras?: string[];
   signedAt?: number | null;
+  /** Contract version ("2026-12-v10"): which informative translation to link. */
+  version?: string;
   signerName?: string | null;
   vehicle?: {
     name: string;
@@ -586,7 +589,7 @@ export function BookingCabinet({
       </a>
       {lang in TRANSLATION_LABEL && (
         <a
-          href={`/contracts/v8/traduccion-${lang}.pdf`}
+          href={translationPdfPath(contract.version, lang)}
           target="_blank"
           rel="noreferrer"
           className="mt-2 flex items-center justify-center gap-1.5 text-sm text-primary underline underline-offset-2"

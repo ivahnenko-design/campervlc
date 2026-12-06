@@ -6,7 +6,7 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 const hexRgb = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 import { contractPdfPathOf, numberWithDate, vehicleView } from "./contracts.js";
-import { LAYOUT_V9, SIGNATURE_AREAS_V9, V9_PDF_PATH, piecesV9 } from "../../shared/contract-fill-v9.js";
+import { LAYOUT_V9, SIGNATURE_AREAS_V9, V9_LAYOUT_PDF_PATHS, piecesV9 } from "../../shared/contract-fill-v9.js";
 import { BLANKS_V8, DOC_LABEL, blankValues as sharedBlankValues, kmTotalText, rowRules } from "../../shared/contract-blanks.js";
 import { CHECKLIST_PRINTED, DAMAGE_TYPES, damageColor, EXTRA_LABELS, kmPlanFromExtras, newDamageMarks, rentalNights } from "../../shared/acta.js";
 
@@ -392,7 +392,8 @@ const fmtTime = (ms) => new Date(ms).toISOString().replace("T", " ").replace(/\.
  */
 // ── blank v9 (scripts/contract-v9/build.py): cells, tick boxes, signature boxes ──
 
-const isV9 = (contract) => contractPdfPathOf(contract) === V9_PDF_PATH;
+// v9 and v10 share the layout (v10 = v9 with the 60-minute grace in 3.4).
+const isV9 = (contract) => V9_LAYOUT_PDF_PATHS.includes(contractPdfPathOf(contract));
 
 /** Draw the pieces of shared/contract-fill-v9.js on the pages of the blank. */
 function drawPiecesV9(pdf, font, regular, pieces) {

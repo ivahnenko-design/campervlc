@@ -117,7 +117,8 @@ test("late return: grace, hourly rate and the 3-days-per-day cap", () => {
   const late = (datetime, dayRate) =>
     suggestedCharges(compareActas(checkin, { odometerKm: 50_001, fuel: 4, checklist: okList, marks: [], datetime }, rental), { dayRate }).items.find((i) => i.key === "late");
   assert.equal(late("2027-03-05T10:15", 100), undefined); // within the grace
-  assert.equal(late("2027-03-05T10:16", 100).amount, 50);
+  assert.equal(late("2027-03-05T11:00", 100), undefined); // 1 hour of courtesy (3.4)
+  assert.equal(late("2027-03-05T11:01", 100).amount, 100); // 61 min = 2 started hours
   assert.equal(late("2027-03-05T20:00", 200).amount, 500); // 10 h, under the cap of 3 x 200
   assert.equal(late("2027-03-06T09:00", 100).amount, 300); // 23 h but capped at 3 days of 100
   assert.equal(late("2027-03-04T18:00", 100), undefined); // early

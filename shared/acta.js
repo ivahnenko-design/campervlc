@@ -78,7 +78,7 @@ export const TARIFFS = {
   pet: 50, // per booking, when pets travelled without the option
   lateHour: 50, // € per hour of unagreed delay
   lateMaxDaysPerDay: 3, // max 3 rental days per day of delay
-  lateGraceMin: 15, // minutes tolerated before suggesting anything
+  lateGraceMin: 60, // minutes of courtesy after the agreed return time (contract 3.4 from v10; owner, 2026-12-06)
   excess: 900, // insurance excess per claim
 };
 

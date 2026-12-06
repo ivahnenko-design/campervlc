@@ -32,7 +32,7 @@ These are the terms of the contract you will sign when you collect the motorhome
 | Kilometres beyond the included allowance | 0.30 € / km |
 | Return later than the collection time, up to 6 h | 50 % of one rental day |
 | Return later than the collection time, more than 6 h | one full rental day |
-| Late return not agreed in advance | 50 € / hour |
+| Late return not agreed in advance, after the 60-minute grace period | 50 € / hour |
 | Fuel tank not full | 25 € per gauge mark + 10 € |
 | Grey water not emptied | 20 € |
 | Toilet cassette not emptied or not cleaned | 90 € |
@@ -74,7 +74,7 @@ The options (bicycle, SUP, barbecue, additional driver, etc.) and their prices a
 
 3.3. On return, the Return Report (Check-Out) shall be signed. The Lessee may request a joint inspection of the vehicle; if the Lessee does not request it or is not present at the inspection for reasons attributable to them (keys left in a drop box, failure to attend), the Lessor shall document the condition of the vehicle with photographs dated the same day and shall notify the Lessee of any damage found within a maximum of 48 hours, and the Lessee shall be entitled to submit representations. If the Lessee returns the vehicle without the Lessor's staff being present, the Lessee remains responsible for the vehicle until the Lessor collects or accesses it, and at the latest until 10:00 on the working day following the return.
 
-3.4. Return time and late return. A return later than the collection time agreed in the booking is invoiced as a supplement: up to 6 hours over, 50 % of one rental day; more than 6 hours, one full rental day. This supplement is paid at the time of booking when the return time is chosen in the booking. Late return not agreed in advance shall be penalised at 50 € per hour, up to a maximum, for each day of delay, of the amount corresponding to 3 rental days; the Lessee must report any delay immediately and shall also be liable for the proven damage caused to the Lessor in relation to other customers. After 4 hours of delay without notice or justified cause, the Lessor may terminate the contract and report the failure to return the vehicle to the competent authorities, in addition to activating the GPS tracker (sec. 12.4). A grace period of 30 minutes after the agreed return time is granted, during which no supplement or penalty applies.
+3.4. Return time and late return. A return later than the collection time agreed in the booking is invoiced as a supplement: up to 6 hours over, 50 % of one rental day; more than 6 hours, one full rental day. This supplement is paid at the time of booking when the return time is chosen in the booking. Late return not agreed in advance shall be penalised at 50 € per hour, up to a maximum, for each day of delay, of the amount corresponding to 3 rental days; the Lessee must report any delay immediately and shall also be liable for the proven damage caused to the Lessor in relation to other customers. After 4 hours of delay without notice or justified cause, the Lessor may terminate the contract and report the failure to return the vehicle to the competent authorities, in addition to activating the GPS tracker (sec. 12.4). A grace period of 60 minutes after the agreed return time is granted, during which no supplement or penalty applies.
 
 3.5. Early return at the Lessee's own decision does not entitle the Lessee to a refund of the price, except as provided in sections 9 and 10 in the event of a breakdown not attributable to the Lessee.
 

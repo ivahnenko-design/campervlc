@@ -8,7 +8,7 @@ import { CheckCircle, Loader2 } from "lucide-react";
 import { BookingCabinet, type CabinetContract } from "@/components/BookingCabinet";
 import { ContractPreview } from "@/components/ContractPreview";
 import { blankPieces } from "../../shared/contract-blanks";
-import { previewPiecesV9 } from "../../shared/contract-fill-v9";
+import { previewPiecesV9, usesLayoutV9 } from "../../shared/contract-fill-v9";
 import { CHECK_TEXT } from "@/components/sign-check-text";
 import { readMrz } from "@/components/mrz-reader";
 import { signRuleProblems } from "../../shared/sign-rules.js";
@@ -145,7 +145,7 @@ interface ContractView {
   signedAt?: number | null;
   signerName?: string | null;
   vehicle?: CabinetContract["vehicle"];
-  /** Contract version ("2026-12-v9"): which blank and layout. */
+  /** Contract version ("2026-12-v10"): which blank and layout. */
   version?: string;
   /** Staff logged in on this device (kiosk): the lessor signs right after the guest. */
   lessor?: { owner: boolean; name: string; storedSignature: boolean } | null;
@@ -1517,7 +1517,7 @@ function SignPage() {
                 .trim();
               const opts = { at: Date.now(), city: contract.vehicle?.city, place };
               // v9: the whole contract, annex I-A included, from one layout.
-              return contract.version === "2026-12-v9"
+              return usesLayoutV9(contract.version)
                 ? previewPiecesV9({
                     ...opts,
                     contract: contract as unknown as Record<string, unknown>,
@@ -1532,7 +1532,7 @@ function SignPage() {
                   );
             })()}
             pageSlots={
-              contract.acta && contract.version !== "2026-12-v9"
+              contract.acta && !usesLayoutV9(contract.version)
                 ? {
                     13: (
                       <AnnexPreview
