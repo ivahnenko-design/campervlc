@@ -59,7 +59,7 @@ test("extra km, fuel, waters and late return are priced from the tariffs", () =>
     fuel: 1, // 3 quarters missing
     checklist: { ...okList, greyWater: false, cassette: false, freshWater: false },
     marks: [],
-    datetime: "2027-03-05T12:20", // 2 h 20 late -> 3 h
+    datetime: "2027-03-05T12:20", // 2 h 20 late -> 1 h 20 after the grace -> 2 h
   };
   const cmp = compareActas(checkin, out, rental);
   assert.equal(cmp.kmExtra, 120);
@@ -71,8 +71,8 @@ test("extra km, fuel, waters and late return are priced from the tariffs", () =>
   assert.equal(by.greyWater, 20);
   assert.equal(by.cassette, 90);
   assert.equal(by.freshWater, 20);
-  assert.equal(by.late, 150);
-  assert.equal(total, 36 + 85 + 20 + 90 + 20 + 150);
+  assert.equal(by.late, 100);
+  assert.equal(total, 36 + 85 + 20 + 90 + 20 + 100);
   assert.equal(open, false);
 });
 
@@ -123,8 +123,13 @@ test("late return: grace, hourly rate and the 3-days-per-day cap", () => {
     suggestedCharges(compareActas(checkin, { odometerKm: 50_001, fuel: 4, checklist: okList, marks: [], datetime }, rental), { dayRate }).items.find((i) => i.key === "late");
   assert.equal(late("2027-03-05T10:15", 100), undefined); // within the grace
   assert.equal(late("2027-03-05T11:00", 100), undefined); // 1 hour of courtesy (3.4)
-  assert.equal(late("2027-03-05T11:01", 100).amount, 100); // 61 min = 2 started hours
-  assert.equal(late("2027-03-05T20:00", 200).amount, 500); // 10 h, under the cap of 3 x 200
+  assert.equal(late("2027-03-05T11:01", 100).amount, 50); // 61 min = 1 started hour after the grace
+  assert.match(late("2027-03-05T11:01", 100).es, /1 h × 50 € pasados los 60 min de cortesía/);
+  assert.equal(late("2027-03-05T12:00", 100).amount, 50); // 120 min: still 1 hour
+  assert.equal(late("2027-03-05T12:01", 100).amount, 100); // 121 min: 2 hours
+  assert.equal(late("2027-03-05T13:00", 1000).amount, 100); // 180 min: 2 hours
+  assert.equal(late("2027-03-05T13:01", 1000).amount, 150); // 181 min: 3 hours
+  assert.equal(late("2027-03-05T20:00", 200).amount, 450); // 10 h late = 9 h after the grace, under the cap of 3 x 200
   assert.equal(late("2027-03-06T09:00", 100).amount, 300); // 23 h but capped at 3 days of 100
   assert.equal(late("2027-03-04T18:00", 100), undefined); // early
 });
