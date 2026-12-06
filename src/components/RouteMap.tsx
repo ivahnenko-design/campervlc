@@ -890,14 +890,23 @@ export function RouteMap({
         : COLOR[picked.kind];
 
   return (
-    <section className={`mb-16 ${wide ? "lg:-mx-12 xl:-mx-36" : ""}`} aria-label={title}>
+    <section
+      className={`mb-16 ${
+        wide
+          ? "lg:-mx-12 xl:-mx-36"
+          : // Guide pages sit in a 768px text column: on desktop the area map breaks out
+            // to 70 % of the window, centred (owner, 2026-12-06).
+            "lg:relative lg:left-1/2 lg:w-[70vw] lg:max-w-[1600px] lg:-translate-x-1/2"
+      }`}
+      aria-label={title}
+    >
       <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">{title}</h2>
       <p className="text-sm text-muted-foreground mb-5 max-w-3xl">{tx.lead}</p>
       <div
         className={`grid gap-4 ${data?.picks?.length ? "lg:grid-cols-[minmax(0,1fr)_320px]" : "lg:grid-cols-[minmax(0,1fr)_250px]"}`}
       >
         <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-surface">
-          <div ref={box} className="h-[460px] w-full sm:h-[600px] lg:h-full lg:min-h-[600px]" />
+          <div ref={box} className={`h-[460px] w-full sm:h-[600px] lg:h-full ${wide ? "lg:min-h-[600px]" : "lg:min-h-[680px]"}`} />
           {ready && (
             <div
               role="radiogroup"
