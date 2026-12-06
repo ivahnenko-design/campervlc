@@ -28,7 +28,7 @@ export const VEHICLE_PRICING = {
     // grid when the guest changes dates or extras later (like the prepayment
     // percent), so adding towels does not reprice nights already paid.
     // `until` = when the new grid went live: set it to the deploy moment.
-    previous: [{ until: "2026-12-07T00:00:00Z", prices: { low: 90, mid: 125, high: 155, super: 185 } }],
+    previous: [{ until: "2026-12-06T18:27:00Z", prices: { low: 90, mid: 125, high: 155, super: 185 } }],
   },
   // Knaus Boxlife 600 DQ, Alicante (owner, 2026-12-06): own grid, 200 km/night included.
   "alc-partner": {

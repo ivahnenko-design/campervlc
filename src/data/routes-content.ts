@@ -2477,9 +2477,9 @@ const festivales2027: RouteContent = {
   },
 
   metaDescription: {
-    es: "Festivales en autocaravana cerca de Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low y Monegros. Desde 585 € (3 noches + suplemento + IVA).",
+    es: "Festivales en autocaravana cerca de Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low y Monegros. Desde 585 € (3 noches + suplemento, IVA aparte).",
     en: "Festivals by campervan from Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. 2027 dates. From 585 € (3 nights + fee, VAT extra).",
-    de: "Festivals im Wohnmobil ab Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Termine 2027. Ab 585 € (3 Nächte + Zuschlag + MwSt.).",
+    de: "Festivals im Wohnmobil ab Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Termine 2027. Ab 585 € (3 Nächte + Zuschlag, zzgl. MwSt.).",
     it: "Festival in camper da Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low e Monegros. Date 2027. Da 585 € (3 notti + supplemento, IVA esclusa).",
     nl: "Festivals met de camper vanuit Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Vanaf €585 (3 nachten + toeslag, excl. btw).",
     ru: "Фестивали в автодоме из Валенсии: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low и Monegros. Даты 2027. От 585 € (3 ночи и сбор, НДС отдельно).",
