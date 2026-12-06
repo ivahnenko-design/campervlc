@@ -891,13 +891,9 @@ export function RouteMap({
 
   return (
     <section
-      className={`mb-16 ${
-        wide
-          ? "lg:-mx-12 xl:-mx-36"
-          : // Guide pages sit in a 768px text column: on desktop the area map breaks out
-            // to 70 % of the window, centred (owner, 2026-12-06).
-            "lg:relative lg:left-1/2 lg:w-[70vw] lg:max-w-[1600px] lg:-translate-x-1/2"
-      }`}
+      // Route and guide pages sit in a narrow text column: on desktop the map block
+      // breaks out to 80 % of the window, centred on the page (owner, 2026-12-06).
+      className="mb-16 lg:relative lg:left-1/2 lg:w-[80vw] lg:max-w-[1600px] lg:-translate-x-1/2"
       aria-label={title}
     >
       <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">{title}</h2>
