@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { Star, Users, Snowflake, Sun, PawPrint, ArrowRight, CalendarDays } from "lucide-react";
-import { EXTRAS, MIN_NIGHTS, longStayDiscountPct, lowestLowPrice, withIva } from "@/utils/pricing";
+import { EXTRAS, MIN_NIGHTS, calculateQuote, longStayDiscountPct, lowestLowPrice, parseIsoDate, pricesFor, withIva } from "@/utils/pricing";
 import { activeVehicles } from "../../shared/vehicles.js";
 import { RoutesOverviewMap, ROUTE_COLOR } from "./RoutesOverviewMap";
 import { Img } from "./Img";
@@ -178,7 +178,10 @@ const CLEANING = EXTRAS.find((e) => e.id === "cleaning_fee")?.price ?? 0;
  * Cheapest low-season night (before IVA) among the campers that can be booked
  * now: a "coming soon" camper does not set the "from" price.
  */
-const LOW_NIGHT = lowestLowPrice(activeVehicles().map((v) => v.id));
+const BOOKABLE_IDS = activeVehicles().map((v) => v.id);
+const LOW_NIGHT = lowestLowPrice(BOOKABLE_IDS);
+/** That camper (the McLouis today), for the festival card. */
+const CHEAPEST_ID = BOOKABLE_IDS.find((id) => pricesFor(id).low === LOW_NIGHT);
 
 /** Whole trip at the low-season rate: nights, long-stay discount, cleaning, IVA. */
 function tripPrice(nights: number) {
@@ -186,6 +189,18 @@ function tripPrice(nights: number) {
   const discounted = subtotal - Math.round(subtotal * (longStayDiscountPct(nights) / 100));
   return withIva(discounted + CLEANING);
 }
+
+/**
+ * Festival card: the cheapest festival stay of the guide, 3 nights around
+ * Rocanrola (Apr 28 - May 1, 2027) with the festival pack, cleaning and IVA,
+ * priced by the calculator itself.
+ */
+const FESTIVAL_FROM = calculateQuote({
+  start: parseIsoDate("2027-04-28")!,
+  end: parseIsoDate("2027-05-01")!,
+  extraIds: ["festival"],
+  vehicleId: CHEAPEST_ID,
+}).finalTotalWithIva;
 
 /** "desde 120 € la noche, IVA incluido · mínimo 3 noches": low-season night with IVA, rounded to the euro. */
 const FROM_NIGHT = { price: withIva(LOW_NIGHT), n: MIN_NIGHTS.low };
@@ -338,7 +353,7 @@ export function Hero() {
                         <span className="font-poster text-lg text-primary [word-spacing:0.18em]">
                           {r.nights
                             ? t("hero.tripFrom", { price: groupThousands(tripPrice(r.nights)) })
-                            : t("hero.tripFrom", { price: "420" })}
+                            : t("hero.tripFrom", { price: groupThousands(FESTIVAL_FROM) })}
                         </span>
                         <ArrowRight className="h-4 w-4 text-foreground/70 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
                       </span>

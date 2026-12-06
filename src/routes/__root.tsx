@@ -13,6 +13,7 @@ import { useEffect, useMemo, type ReactNode } from "react";
 import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
+import { PRICES } from "../../shared/pricing.js";
 import { LanguageSuggestion } from "../components/LanguageSuggestion";
 import { CookieBanner } from "../components/CookieBanner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -99,14 +100,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Alquiler de Autocaravana en Valencia | Camper Retreat VLC" },
-      { name: "description", content: "Alquiler de autocaravanas en Valencia desde 90€/noche. McLouis Yearling 89G para hasta 5 personas. Menaje, gas y seguro a todo riesgo incluidos. Reserva online en minutos." },
+      { name: "description", content: "Alquiler de autocaravanas en Valencia desde 99 €/noche. McLouis Yearling 89G para hasta 5 personas. Menaje, gas y seguro a todo riesgo incluidos. Reserva online en minutos." },
       { name: "author", content: "Camper Retreat VLC" },
       { property: "og:title", content: "Alquiler de Autocaravana en Valencia | Camper Retreat VLC" },
-      { property: "og:description", content: "Alquila nuestra autocaravana McLouis para hasta 5 personas desde 90€/noche. Menaje, gas y seguro a todo riesgo incluidos. Reserva online en minutos. Valencia, España." },
+      { property: "og:description", content: "Alquila nuestra autocaravana McLouis para hasta 5 personas desde 99 €/noche. Menaje, gas y seguro a todo riesgo incluidos. Reserva online en minutos. Valencia, España." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Alquiler de Autocaravana en Valencia | Camper Retreat VLC" },
-      { name: "twitter:description", content: "Alquila nuestra autocaravana McLouis para hasta 5 personas desde 90€/noche. Menaje, gas y seguro a todo riesgo incluidos. Reserva online en minutos. Valencia, España." },
+      { name: "twitter:description", content: "Alquila nuestra autocaravana McLouis para hasta 5 personas desde 99 €/noche. Menaje, gas y seguro a todo riesgo incluidos. Reserva online en minutos. Valencia, España." },
       { property: "og:image", content: "https://campervlc.com/images/og-home.jpg" },
       { name: "twitter:image", content: "https://campervlc.com/images/og-home.jpg" },
       { name: "theme-color", content: "#0f1b2d" },
@@ -185,8 +186,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               offers: {
                 "@type": "AggregateOffer",
                 priceCurrency: "EUR",
-                lowPrice: "90",
-                highPrice: "185",
+                // McLouis nightly rates before IVA, from shared/pricing.js.
+                lowPrice: String(PRICES.low),
+                highPrice: String(PRICES.super),
                 offerCount: "4",
                 availability: "https://schema.org/InStock",
               },
