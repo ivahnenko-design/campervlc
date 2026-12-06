@@ -557,9 +557,31 @@ function Admin() {
     setOrder(id);
     if (row.status === "guest_signed") setWizard(id);
     // From the "pickup in one hour" email: straight into the pickup wizard.
-    const start = new URLSearchParams(window.location.search).get("start") === "1";
+    const params = new URLSearchParams(window.location.search);
+    const start = params.get("start") === "1";
     if (start && ["pending", "submitted", "verified"].includes(row.status)) setWizard(id);
+    // From the manager's page (/gestor): straight into a handover report.
+    const acta = params.get("acta");
+    if (acta === "checkin" || acta === "checkout") setActaOpen({ contractId: id, kind: acta });
   }, [rows]);
+
+  // From /gestor: a site booking without a contract yet (?booking=<booking id>).
+  const openedBooking = useRef(false);
+  useEffect(() => {
+    if (openedBooking.current || !bookings.length) return;
+    const bid = new URLSearchParams(window.location.search).get("booking");
+    openedBooking.current = true;
+    if (bid && bookings.some((b) => b.id === bid)) setOrder(`b:${bid}`);
+  }, [bookings]);
+
+  /** Opened from the manager's simple page: "back" goes there, not to the full list. */
+  const gestorBack = useMemo(() => {
+    if (typeof window === "undefined") return null;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("from") !== "gestor") return null;
+    const lang = params.get("lang");
+    return `/gestor${lang ? `?lang=${encodeURIComponent(lang)}` : ""}`;
+  }, []);
 
   function loginWithToken(e: React.FormEvent) {
     e.preventDefault();
@@ -1125,7 +1147,7 @@ function Admin() {
         row={r}
         booking={openOrder.booking}
         vehicle={showVehicle ? vehicleName(openOrder.vehicleId) : ""}
-        onBack={() => setOrder(null)}
+        onBack={() => (gestorBack ? window.location.assign(gestorBack) : setOrder(null))}
         onWizard={() => r && setWizard(r.id)}
         onActa={(kind) => r && setActaOpen({ contractId: r.id, kind })}
         onPdf={() => r && void pdf(r.id)}
@@ -1166,6 +1188,14 @@ function Admin() {
               {me.role === "owner"
                 ? "владелец"
                 : `менеджер: ${myVehicles.map((v) => v.city).join(", ") || "—"}`}
+              {me.role === "manager" && (
+                <>
+                  {" · "}
+                  <a href="/gestor" className="underline">
+                    простой вид
+                  </a>
+                </>
+              )}
             </p>
           )}
         </div>
