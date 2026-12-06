@@ -25,7 +25,7 @@
     "nights": "nights",
     "estimated": "Estimated",
     "cta": "Check availability",
-    "priceFrom": "from €90/night",
+    "priceFrom": "from €99/night",
     "h1Keyword": "Campervan & motorhome hire in Valencia",
     "question": "Where to from Valencia?",
     "routesSub": "Pick a route to see the free dates and the price of the whole trip in our McLouis Yearling 89G, for up to 5 people.",
@@ -235,7 +235,7 @@
   "extras": {
     "title": "Optional extras",
     "mileage": "Mileage",
-    "km_100": "100 km/night",
+    "km_100": "{{km}} km/night",
     "perBooking": "/ booking",
     "perNight": "/ night",
     "included": "Included",
@@ -347,7 +347,7 @@
   },
   "meta": {
     "title": "Campervan & Motorhome Hire in Spain, from Valencia | Camper Retreat VLC",
-    "description": "Rent our McLouis Yearling 89G motorhome in Valencia for up to 5 people from €90/night. Kitchenware, gas and comprehensive insurance included. Book online."
+    "description": "Rent our McLouis Yearling 89G motorhome in Valencia for up to 5 people from €99/night. Kitchenware, gas and comprehensive insurance included. Book online."
   },
   "footer": {
     "tagline": "Motorhome rental in Valencia. Pick-up at Camí del Ribàs, 23.",

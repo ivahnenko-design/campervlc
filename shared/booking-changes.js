@@ -22,6 +22,7 @@ import {
 import { RETENTION_SCALE, retentionPct, isFreeWindow, retentionStartDate } from "./cancellation.js";
 import { promoPctAt } from "./promo-codes.js";
 import { BUSINESS_TIME_ZONE, daysUntil, hoursUntil } from "./dates.js";
+import { vehicleOf } from "./vehicles.js";
 
 // One scale and one set of date helpers for the whole site (see cancellation.js / dates.js).
 export { RETENTION_SCALE, retentionPct } from "./cancellation.js";
@@ -96,6 +97,9 @@ function quoteFor(booking, { startDate, endDate, pickupTime, returnTime, extraId
     member: booking.memberDiscount === true,
     prepaymentOption: booking.prepaymentOption === "full" ? "full" : "deposit",
     prepaymentDiscountPct: prepaymentPctFor(Date.parse(booking.createdAt)),
+    // The camper's own rates, and the grid in force when the booking was made.
+    vehicleId: vehicleOf(booking),
+    pricedAtMs: Date.parse(booking.createdAt),
   });
 }
 
@@ -143,7 +147,8 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
   }
 
   const mandatoryIds = EXTRAS.filter((e) => e.mandatory).map((e) => e.id);
-  const oldExtraIds = normalizeExtraIds([...(booking.extraIds || []), ...mandatoryIds]);
+  const vehicleId = vehicleOf(booking);
+  const oldExtraIds = normalizeExtraIds([...(booking.extraIds || []), ...mandatoryIds], vehicleId);
 
   const before = {
     startDate: booking.startDate,
@@ -158,7 +163,7 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
     endDate: request.endDate ?? before.endDate,
     pickupTime: request.pickupTime ?? before.pickupTime,
     returnTime: request.returnTime ?? before.returnTime,
-    extraIds: normalizeExtraIds([...(request.extraIds ?? oldExtraIds), ...mandatoryIds]),
+    extraIds: normalizeExtraIds([...(request.extraIds ?? oldExtraIds), ...mandatoryIds], vehicleId),
   };
 
   const start = parseIsoDate(next.startDate);

@@ -102,7 +102,7 @@ export async function signActa({ actas, loadDiagram = async () => null, contract
       staffSignature,
       guestSignature,
       photos: thumbs,
-      dayRate: dayRateFor(contract.endDate),
+      dayRate: dayRateFor(contract.endDate, vehicleOf(contract)),
     });
     const hash = sha256(pdfBytes);
     // Files first under names unique to this PDF, then the record with the etag
@@ -219,7 +219,7 @@ export function createActaHandler({
       checkin: actaView(checkin?.acta) || null,
       checkout: actaView(checkout?.acta) || null,
       prefill: checkin && checkout ? null : await prefill(contract),
-      dayRate: dayRateFor(contract.endDate),
+      dayRate: dayRateFor(contract.endDate, vehicleOf(contract)),
     });
   }
 

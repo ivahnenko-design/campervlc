@@ -5,7 +5,7 @@
 // Types for TypeScript callers are in ./acta.d.ts next to this file.
 //
 // Tariffs: content/condiciones-web-es.md, "Tarifas y suplementos" and 3.4, 3.7, 3.8, 6.3.
-import { differenceInCalendarDays, getPriceForDate, parseIsoDate, withIva } from "./pricing.js";
+import { differenceInCalendarDays, getPriceForDate, kmPerNightFor, parseIsoDate, withIva } from "./pricing.js";
 import { DEFAULT_VEHICLE_ID } from "./vehicles.js";
 
 export const ACTA_KINDS = ["checkin", "checkout"];
@@ -135,18 +135,15 @@ export function fuelLabel(marks, lang = "es") {
 // ── mileage ────────────────────────────────────────────────────────────────
 
 /**
- * Km included per night without any mileage option, by camper. Owner, 2026-12-06: the
- * Knaus (alc-partner) includes 200 km per night, the McLouis 100. Kept here (not in
- * pricing.js) because the handover report and the contract blank need it.
+ * "100" | "200" | "unlimited" from the booked extras. With `vehicleId`, no mileage option
+ * means the camper's own allowance (shared/pricing.js kmPerNightFor): "200" for the Knaus
+ * (200 km per night included, owner 2026-12-06), "100" for the McLouis.
  */
-export const KM_BASE_PLAN = { "alc-partner": "200" };
-
-/** "100" | "200" | "unlimited" from the booked extras (and the camper's base allowance). */
 export function kmPlanFromExtras(extraIds, vehicleId) {
   const ids = Array.isArray(extraIds) ? extraIds : [];
   if (ids.includes("km_unlimited")) return "unlimited";
   if (ids.includes("km_200")) return "200";
-  return KM_BASE_PLAN[vehicleId] || "100";
+  return vehicleId && kmPerNightFor(vehicleId) >= 200 ? "200" : "100";
 }
 
 export function rentalNights(startDate, endDate) {
@@ -155,10 +152,11 @@ export function rentalNights(startDate, endDate) {
   return a && b ? Math.max(0, differenceInCalendarDays(b, a)) : 0;
 }
 
-/** Included km for the rental, or null = unlimited. */
-export function kmAllowance(nights, plan = "100") {
+/** Included km for the rental, or null = unlimited. The base allowance is the camper's own (shared/pricing.js). */
+export function kmAllowance(nights, plan = "100", vehicleId) {
   if (plan === "unlimited") return null;
-  const perNight = plan === "200" ? TARIFFS.kmPlan200PerNight : TARIFFS.kmIncludedPerNight;
+  const base = vehicleId ? kmPerNightFor(vehicleId) : TARIFFS.kmIncludedPerNight;
+  const perNight = plan === "200" ? Math.max(base, TARIFFS.kmPlan200PerNight) : base;
   return Math.max(0, nights) * perNight;
 }
 
@@ -191,7 +189,7 @@ export function compareActas(checkin, checkout, rental = {}) {
   const list = checklistFor(vehicleId);
   const nights = rentalNights(rental.startDate, rental.endDate);
   const plan = rental.kmPlan || checkout?.kmPlan || kmPlanFromExtras(rental.extras, vehicleId);
-  const included = kmAllowance(nights, plan);
+  const included = kmAllowance(nights, plan, vehicleId);
   const kmIn = checkin?.odometerKm;
   const kmOut = checkout?.odometerKm;
   const kmDriven = Number.isInteger(kmIn) && Number.isInteger(kmOut) ? kmOut - kmIn : null;
@@ -233,9 +231,9 @@ export function compareActas(checkin, checkout, rental = {}) {
 }
 
 /** Rental day price incl. IVA on the return date (for the late-return cap). */
-export function dayRateFor(endDate) {
+export function dayRateFor(endDate, vehicleId) {
   const d = parseIsoDate(endDate);
-  return d ? withIva(getPriceForDate(d)) : null;
+  return d ? withIva(getPriceForDate(d, vehicleId)) : null;
 }
 
 const round2 = (n) => Math.round(n * 100) / 100;

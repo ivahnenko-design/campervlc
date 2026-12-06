@@ -53,7 +53,7 @@ const costaBlanca: RouteContent = {
   },
 
   metaDescription: {
-    es: "Costa Blanca en autocaravana en 5 días desde Valencia: Cullera, Gandía, Dénia, Jávea, Calpe, Altea y Alicante. Áreas y consejos. Alquiler desde 90 €/noche.",
+    es: "Costa Blanca en autocaravana en 5 días desde Valencia: Cullera, Gandía, Dénia, Jávea, Calpe, Altea y Alicante. Áreas y consejos. Alquiler desde 99 €/noche.",
     en: "Costa Blanca by campervan in 5 days from Valencia: Cullera, Gandía, Dénia, Jávea, Calpe, Altea and Alicante. Full guide with stopovers and practical tips.",
     de: "Costa Blanca mit dem Wohnmobil in 5 Tagen ab Valencia: Cullera, Gandía, Dénia, Jávea, Calpe, Altea und Alicante. Guide mit Stellplätzen und Tipps.",
     it: "Costa Blanca in camper in 5 giorni da Valencia: Cullera, Gandía, Dénia, Jávea, Calpe, Altea e Alicante. Guida completa con aree di sosta e consigli.",
@@ -347,10 +347,10 @@ const valenciaBarcalona: RouteContent = {
   },
 
   metaDescription: {
-    es: "Valencia–Barcelona en autocaravana en 4-5 días: Peñíscola, delta del Ebro, Tarragona, Sitges y Barcelona. Guía con áreas de servicio. Desde 90 €/noche.",
-    en: "Valencia–Barcelona by campervan in 4-5 days: Peñíscola, Ebro Delta, Tarragona, Sitges and Barcelona. Stopovers, tips and budget, hire from 90 EUR/night.",
+    es: "Valencia–Barcelona en autocaravana en 4-5 días: Peñíscola, delta del Ebro, Tarragona, Sitges y Barcelona. Guía con áreas de servicio. Desde 99 €/noche.",
+    en: "Valencia–Barcelona by campervan in 4-5 days: Peñíscola, Ebro Delta, Tarragona, Sitges and Barcelona. Stopovers, tips and budget, hire from 99 EUR/night.",
     de: "Valencia–Barcelona mit dem Wohnmobil in 4-5 Tagen: Peñíscola, Ebro-Delta, Tarragona, Sitges und Barcelona. Stellplätze, Tipps und Kostenübersicht.",
-    it: "Valencia–Barcellona in camper in 4-5 giorni: Peñíscola, Delta dell'Ebro, Tarragona, Sitges e Barcellona. Aree di sosta, consigli e noleggio da 90 euro.",
+    it: "Valencia–Barcellona in camper in 4-5 giorni: Peñíscola, Delta dell'Ebro, Tarragona, Sitges e Barcellona. Aree di sosta, consigli e noleggio da 99 euro.",
     nl: "Camperroute Valencia–Barcelona in 4-5 dagen: Peñíscola, Ebrodelta, Tarragona, Sitges en Barcelona. Complete gids met camperplaatsen, tips en budget.",
     ru: "Маршрут на автодоме из Валенсии в Барселону за 4-5 дней: Пеньискола, дельта Эбро, Таррагона, Ситжес и Барселона. Полный гид с площадками и советами.",
     uk: "Маршрут на автодімі з Валенсії до Барселони за 4-5 днів: Пеньіскола, дельта Ебро, Таррагона, Сітжес та Барселона. Повний гід з майданчиками та порадами.",
@@ -502,13 +502,13 @@ const valenciaBarcalona: RouteContent = {
   tips: [
     {
       tip: {
-        es: "Presupuesto: alquiler desde 90 €/noche + combustible ~90 € para 700 km + áreas ~60 €. Sale por debajo de un hotel más coche de alquiler, y decides tú dónde amaneces.",
-        en: "Budget: hire from 90 EUR/night + fuel approx. 90 EUR for 700 km + stopovers approx. 60 EUR. That comes in under a hotel plus a rental car, and you decide where you wake up.",
-        de: "Budget: Miete ab 90 Euro pro Nacht + Kraftstoff ca. 90 Euro für 700 km + Stellplätze ca. 60 Euro. Das liegt unter Hotel plus Mietwagen, und du entscheidest, wo du aufwachst.",
-        it: "Budget: noleggio da 90 euro a notte + carburante circa 90 euro per 700 km + aree di sosta circa 60 euro. Costa meno di hotel più auto a noleggio, e decidete voi dove svegliarvi.",
-        nl: "Budget: huur vanaf 90 euro per nacht + brandstof ca. 90 euro voor 700 km + camperplaatsen ca. 60 euro. Dat blijft onder hotel plus huurauto, en jij bepaalt waar je wakker wordt.",
-        ru: "Бюджет: аренда от 90 €/ночь + топливо ~90 € на 700 км + площадки ~60 €. Выходит дешевле, чем отель плюс аренда машины, и вы сами решаете, где просыпаться.",
-        uk: "Бюджет: оренда від 90 €/ніч + паливо ~90 € на 700 км + майданчики ~60 €. Виходить дешевше, ніж готель плюс оренда авто, і ви самі вирішуєте, де прокидатись.",
+        es: "Presupuesto: alquiler desde 99 €/noche + combustible ~90 € para 700 km + áreas ~60 €. Sale por debajo de un hotel más coche de alquiler, y decides tú dónde amaneces.",
+        en: "Budget: hire from 99 EUR/night + fuel approx. 90 EUR for 700 km + stopovers approx. 60 EUR. That comes in under a hotel plus a rental car, and you decide where you wake up.",
+        de: "Budget: Miete ab 99 Euro pro Nacht + Kraftstoff ca. 90 Euro für 700 km + Stellplätze ca. 60 Euro. Das liegt unter Hotel plus Mietwagen, und du entscheidest, wo du aufwachst.",
+        it: "Budget: noleggio da 99 euro a notte + carburante circa 90 euro per 700 km + aree di sosta circa 60 euro. Costa meno di hotel più auto a noleggio, e decidete voi dove svegliarvi.",
+        nl: "Budget: huur vanaf 99 euro per nacht + brandstof ca. 90 euro voor 700 km + camperplaatsen ca. 60 euro. Dat blijft onder hotel plus huurauto, en jij bepaalt waar je wakker wordt.",
+        ru: "Бюджет: аренда от 99 €/ночь + топливо ~90 € на 700 км + площадки ~60 €. Выходит дешевле, чем отель плюс аренда машины, и вы сами решаете, где просыпаться.",
+        uk: "Бюджет: оренда від 99 €/ніч + паливо ~90 € на 700 км + майданчики ~60 €. Виходить дешевше, ніж готель плюс оренда авто, і ви самі вирішуєте, де прокидатись.",
       },
     },
     {
@@ -2477,13 +2477,13 @@ const festivales2027: RouteContent = {
   },
 
   metaDescription: {
-    es: "Festivales en autocaravana cerca de Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low y Monegros. Desde 420 € (3 noches + suplemento + IVA).",
-    en: "Festivals by campervan from Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. 2027 dates. From 420 € (3 nights + fee, VAT extra).",
-    de: "Festivals im Wohnmobil ab Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Termine 2027. Ab 420 € (3 Nächte + Zuschlag + MwSt.).",
-    it: "Festival in camper da Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low e Monegros. Date 2027. Da 420 € (3 notti + supplemento, IVA esclusa).",
-    nl: "Festivals met de camper vanuit Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Vanaf €420 (3 nachten + toeslag, excl. btw).",
-    ru: "Фестивали в автодоме из Валенсии: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low и Monegros. Даты 2027. От 420 € (3 ночи и сбор, НДС отдельно).",
-    uk: "Фестивалі в автодомі з Валенсії: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low і Monegros. Дати 2027. Від 420 € (3 ночі та збір, ПДВ окремо).",
+    es: "Festivales en autocaravana cerca de Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low y Monegros. Desde 585 € (3 noches + suplemento, IVA aparte).",
+    en: "Festivals by campervan from Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. 2027 dates. From 585 € (3 nights + fee, VAT extra).",
+    de: "Festivals im Wohnmobil ab Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Termine 2027. Ab 585 € (3 Nächte + Zuschlag, zzgl. MwSt.).",
+    it: "Festival in camper da Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low e Monegros. Date 2027. Da 585 € (3 notti + supplemento, IVA esclusa).",
+    nl: "Festivals met de camper vanuit Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Vanaf €585 (3 nachten + toeslag, excl. btw).",
+    ru: "Фестивали в автодоме из Валенсии: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low и Monegros. Даты 2027. От 585 € (3 ночи и сбор, НДС отдельно).",
+    uk: "Фестивалі в автодомі з Валенсії: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low і Monegros. Дати 2027. Від 585 € (3 ночі та збір, ПДВ окремо).",
   },
 
   heroTitle: {
@@ -2754,13 +2754,13 @@ const festivales2027: RouteContent = {
   ],
 
   ctaText: {
-    es: "Nuestro McLouis Yearling 89G encaja en este formato: hasta cinco plazas para dormir, ducha y aseo dentro, nevera con congelador y panel solar para las jornadas autónomas. A finales de abril, cuando se celebra Rocanrola, un festival en autocaravana sale desde 420 €: 3 noches más el suplemento de festival, IVA aparte.",
-    en: "Our McLouis Yearling 89G fits this format: up to five sleeping places, shower and toilet inside, a fridge with freezer and a solar panel for self-sufficient days. At the end of April, when Rocanrola takes place, a festival in the campervan starts at 420 €: 3 nights plus the festival fee, VAT extra.",
-    de: "Unser McLouis Yearling 89G passt zu diesem Format: bis zu fünf Schlafplätze, Dusche und WC innen, Kühlschrank mit Gefrierfach und Solarpanel für autarke Tage. Ende April, wenn Rocanrola stattfindet, kostet ein Festival im Wohnmobil ab 420 €: 3 Nächte plus Festivalzuschlag, zzgl. MwSt.",
-    it: "Il nostro McLouis Yearling 89G si adatta a questo formato: fino a cinque posti letto, doccia e servizi interni, frigo con congelatore e pannello solare per le giornate in autonomia. A fine aprile, quando si tiene Rocanrola, un festival in camper parte da 420 €: 3 notti più il supplemento festival, IVA esclusa.",
-    nl: "Onze McLouis Yearling 89G past bij dit format: tot vijf slaapplaatsen, douche en toilet binnen, koelkast met vriesvak en zonnepaneel voor autonome dagen. Eind april, wanneer Rocanrola plaatsvindt, kost een festival met de camper vanaf €420: 3 nachten plus de festivaltoeslag, excl. btw.",
-    ru: "Наш McLouis Yearling 89G подходит для этого формата: до пяти спальных мест, душ и туалет внутри, холодильник с морозилкой и солнечная панель для автономных суток. В конце апреля, когда проходит Rocanrola, фестиваль в автодоме стоит от 420 €: 3 ночи плюс фестивальный сбор, НДС отдельно.",
-    uk: "Наш McLouis Yearling 89G підходить для цього формату: до п'яти спальних місць, душ і туалет усередині, холодильник з морозилкою і сонячна панель для автономної доби. Наприкінці квітня, коли проходить Rocanrola, фестиваль в автодомі коштує від 420 €: 3 ночі плюс фестивальний збір, ПДВ окремо.",
+    es: "Nuestro McLouis Yearling 89G encaja en este formato: hasta cinco plazas para dormir, ducha y aseo dentro, nevera con congelador y panel solar para las jornadas autónomas. A finales de abril, cuando se celebra Rocanrola, un festival en autocaravana sale desde 585 €: 3 noches más el suplemento de festival, IVA aparte.",
+    en: "Our McLouis Yearling 89G fits this format: up to five sleeping places, shower and toilet inside, a fridge with freezer and a solar panel for self-sufficient days. At the end of April, when Rocanrola takes place, a festival in the campervan starts at 585 €: 3 nights plus the festival fee, VAT extra.",
+    de: "Unser McLouis Yearling 89G passt zu diesem Format: bis zu fünf Schlafplätze, Dusche und WC innen, Kühlschrank mit Gefrierfach und Solarpanel für autarke Tage. Ende April, wenn Rocanrola stattfindet, kostet ein Festival im Wohnmobil ab 585 €: 3 Nächte plus Festivalzuschlag, zzgl. MwSt.",
+    it: "Il nostro McLouis Yearling 89G si adatta a questo formato: fino a cinque posti letto, doccia e servizi interni, frigo con congelatore e pannello solare per le giornate in autonomia. A fine aprile, quando si tiene Rocanrola, un festival in camper parte da 585 €: 3 notti più il supplemento festival, IVA esclusa.",
+    nl: "Onze McLouis Yearling 89G past bij dit format: tot vijf slaapplaatsen, douche en toilet binnen, koelkast met vriesvak en zonnepaneel voor autonome dagen. Eind april, wanneer Rocanrola plaatsvindt, kost een festival met de camper vanaf €585: 3 nachten plus de festivaltoeslag, excl. btw.",
+    ru: "Наш McLouis Yearling 89G подходит для этого формата: до пяти спальных мест, душ и туалет внутри, холодильник с морозилкой и солнечная панель для автономных суток. В конце апреля, когда проходит Rocanrola, фестиваль в автодоме стоит от 585 €: 3 ночи плюс фестивальный сбор, НДС отдельно.",
+    uk: "Наш McLouis Yearling 89G підходить для цього формату: до п'яти спальних місць, душ і туалет усередині, холодильник з морозилкою і сонячна панель для автономної доби. Наприкінці квітня, коли проходить Rocanrola, фестиваль в автодомі коштує від 585 €: 3 ночі плюс фестивальний збір, ПДВ окремо.",
   },
   ctaButton: {
     es: "Reservar fechas",

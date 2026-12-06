@@ -75,10 +75,9 @@ export const EXTRA_LABELS: Record<string, { es: string; ru: string }>;
 export const TARIFFS: Record<string, number>;
 
 export function fuelLabel(eighths: number | null | undefined, lang?: string): string;
-export const KM_BASE_PLAN: Record<string, KmPlan>;
 export function kmPlanFromExtras(extraIds: unknown, vehicleId?: string): KmPlan;
 export function rentalNights(startDate: string, endDate: string): number;
-export function kmAllowance(nights: number, plan?: KmPlan): number | null;
+export function kmAllowance(nights: number, plan?: KmPlan, vehicleId?: string | null): number | null;
 export function wallMinutes(value: unknown): number | null;
 export function newDamageMarks(checkinMarks?: DamageMark[], checkoutMarks?: DamageMark[]): DamageMark[];
 export function compareActas(
@@ -86,7 +85,7 @@ export function compareActas(
   checkout: ActaLike,
   rental?: { startDate?: string; endDate?: string; returnTime?: string; kmPlan?: KmPlan; extras?: string[]; vehicleId?: string },
 ): Comparison;
-export function dayRateFor(endDate: string): number | null;
+export function dayRateFor(endDate: string, vehicleId?: string | null): number | null;
 export function suggestedCharges(
   cmp: Comparison,
   opts?: { dayRate?: number | null },

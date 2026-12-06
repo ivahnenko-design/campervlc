@@ -44,6 +44,8 @@ function makeBooking(overrides) {
     promoPct: promoPctAt(b.promoCode),
     prepaymentOption: b.prepaymentOption,
     prepaymentDiscountPct: prepaymentPctFor(Date.parse(b.createdAt)),
+    // The grid in force when the booking was made (90 € low season before 2026-12-07).
+    pricedAtMs: Date.parse(b.createdAt),
   });
   return {
     ...b,
@@ -65,6 +67,8 @@ function quoteOf(b, dates) {
     promoPct: promoPctAt(b.promoCode),
     prepaymentOption: b.prepaymentOption,
     prepaymentDiscountPct: prepaymentPctFor(Date.parse(b.createdAt)),
+    // The grid in force when the booking was made (90 € low season before 2026-12-07).
+    pricedAtMs: Date.parse(b.createdAt),
   });
 }
 
@@ -164,6 +168,33 @@ test("SCENARIO 4: add an extra", () => {
   assert.equal(r.plan.settlement.type, "charge");
   const next = quoteOf(b, { extraIds: ["cleaning_fee", "bbq"] });
   assert.equal(r.plan.settlement.amount, next.finalTotalWithIva - b.totalWithIva);
+});
+
+test("price change: a booking made at 90 € keeps its nights when an extra is added; a new one pays 99 €", () => {
+  // Low season 2027 (Jan 25 – Mar 14), 5 nights, 100% paid.
+  const dates = { startDate: "2027-02-01", endDate: "2027-02-06", prepaymentOption: "full" };
+  const old = makeBooking({ ...dates, createdAt: "2026-11-20T10:00:00.000Z" });
+  const r = planChange({ booking: old, request: { extraIds: ["cleaning_fee", "bbq"] }, nowMs: NOW });
+  assert.equal(r.ok, true, JSON.stringify(r.errors));
+  assert.equal(r.plan.after.quote.nightsSubtotal, 5 * 90, "old booking keeps the 90 € grid");
+  // Only the barbecue (15 € + IVA, minus the 5% prepayment discount of that time) is charged.
+  assert.equal(r.plan.settlement.type, "charge");
+  assert.ok(r.plan.settlement.amount < 20, `charged ${r.plan.settlement.amount}`);
+
+  const fresh = makeBooking({ ...dates, createdAt: "2026-12-07T10:00:00.000Z" });
+  const r2 = planChange({ booking: fresh, request: { extraIds: ["cleaning_fee", "bbq"] }, nowMs: NOW });
+  assert.equal(r2.plan.after.quote.nightsSubtotal, 5 * 99, "new booking: 99 € a night");
+});
+
+test("booking changes price the booking's own camper (Knaus grid, no 200 km plan)", () => {
+  const b = makeBooking({ startDate: "2027-02-01", endDate: "2027-02-06", createdAt: "2026-12-07T10:00:00.000Z", vehicleId: "alc-partner" });
+  const r = planChange({ booking: b, request: { extraIds: ["cleaning_fee", "km_200"] }, nowMs: NOW });
+  // km_200 is not offered for the Knaus (200 km/night included): nothing to change.
+  assert.equal(r.ok, false);
+  assert.equal(r.errors[0].code, "no_changes");
+  const r2 = planChange({ booking: b, request: { extraIds: ["cleaning_fee", "km_unlimited"] }, nowMs: NOW });
+  assert.equal(r2.ok, true, JSON.stringify(r2.errors));
+  assert.equal(r2.plan.after.quote.nightsSubtotal, 5 * 90, "Knaus low season: 90 € a night");
 });
 
 test("moving dates without shortening keeps no retention", () => {

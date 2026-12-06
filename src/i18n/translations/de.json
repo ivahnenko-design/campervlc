@@ -25,7 +25,7 @@
     "nights": "Nächte",
     "estimated": "Geschätzt",
     "cta": "Verfügbarkeit prüfen",
-    "priceFrom": "ab 90 €/Nacht",
+    "priceFrom": "ab 99 €/Nacht",
     "h1Keyword": "Wohnmobil mieten in Valencia",
     "question": "Wohin geht's ab Valencia?",
     "routesSub": "Wähle eine Route, und wir zeigen freie Termine und den Preis der ganzen Reise in unserem McLouis Yearling 89G für bis zu 5 Personen.",
@@ -235,7 +235,7 @@
   "extras": {
     "title": "Optionale Extras",
     "mileage": "Kilometer",
-    "km_100": "100 km/Nacht",
+    "km_100": "{{km}} km/Nacht",
     "perBooking": "/ Buchung",
     "perNight": "/ Nacht",
     "included": "Inklusive",
@@ -347,7 +347,7 @@
   },
   "meta": {
     "title": "Camper & Wohnmobil mieten in Spanien, ab Valencia | Camper Retreat VLC",
-    "description": "Miete unser Wohnmobil McLouis Yearling 89G in Valencia für bis zu 5 Personen ab 90 €/Nacht. Geschirr, Gas und Vollkasko inklusive. Online buchen."
+    "description": "Miete unser Wohnmobil McLouis Yearling 89G in Valencia für bis zu 5 Personen ab 99 €/Nacht. Geschirr, Gas und Vollkasko inklusive. Online buchen."
   },
   "footer": {
     "tagline": "Wohnmobilvermietung in Valencia. Abholung am Camí del Ribàs, 23.",

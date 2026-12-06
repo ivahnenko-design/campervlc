@@ -118,7 +118,8 @@ export default async function handler(req, res) {
       });
     }
 
-    // Every amount is recalculated here from the shared pricing rules; the
+    // Every amount is recalculated here from the shared pricing rules and the
+    // validated camper id above (its own nightly rates and km); the
     // client total is only compared, never charged. normalizeExtraIds (inside
     // calculateQuote) also drops unknown ids and keeps only one mileage plan.
     // The discount for logged-in guests comes from the signed session cookie, never from the request body.
@@ -136,7 +137,7 @@ export default async function handler(req, res) {
     }
     const promoPct = promoPctAt(promoCode);
     const quoteWith = (m) =>
-      calculateQuote({ start, end, pickupTime, returnTime, extraIds, promoCode, promoPct, prepaymentOption, member: m });
+      calculateQuote({ start, end, pickupTime, returnTime, extraIds, promoCode, promoPct, prepaymentOption, member: m, vehicleId });
 
     // The first-booking discount is per person, not per account: refuse it when
     // this name, phone or email already had it (or is mid-checkout elsewhere).

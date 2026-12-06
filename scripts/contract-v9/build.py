@@ -65,7 +65,14 @@ img = re.search(r'<img src="(data:image[^"]+)" alt="Vehículo', src).group(1)
 
 # A fill-in line inside a paragraph (plate of the Knaus): filled from shared/vehicles.js, or by hand.
 LINE = '<span class="slot inl ul" data-k="{}"></span>'
+KM = 100
 if KNAUS:
+    # Km included per night of the Knaus, from shared/pricing.js (kmPerNightFor), not typed here.
+    KM = int(subprocess.run(
+        ["node", "--input-type=module", "-e", 'import { kmPerNightFor } from "./shared/pricing.js"; console.log(kmPerNightFor("alc-partner"))'],
+        cwd=ROOT, check=True, capture_output=True, text=True).stdout)
+    # The blank has a "KM km included" box and an unlimited option, no paid 200 km option.
+    assert KM >= 200, KM
     for a, b in (
         # Section II
         ("Marca y modelo: Renault Master — McLouis Yearling 89 (año 2024) — Matrícula: 1022 MPG. Plazas autorizadas para viajar / dormir: 5 / 5. Combustible: diésel. Altura superior a 3,30 m: no circular por pasos con gálibo inferior.",
@@ -78,9 +85,9 @@ if KNAUS:
          "Maximum permitted load (passengers and luggage included): as resulting from the technical data sheet (maximum authorised mass minus the mass in running order)."),
         # 3.1: 200 km per night included (owner, 2026-12-06); van conversion, not a chassis-cab; gas only if the camper uses it.
         ("kilometraje de 100 km por noche de alquiler (exceso a 0,30 €/km), ampliable mediante las opciones de kilometraje contratadas en la reserva (200 km por noche o kilometraje ilimitado)",
-         "kilometraje de 200 km por noche de alquiler (exceso a 0,30 €/km), ampliable mediante las opciones de kilometraje contratadas en la reserva"),
+         f"kilometraje de {KM} km por noche de alquiler (exceso a 0,30 €/km), ampliable mediante las opciones de kilometraje contratadas en la reserva"),
         ("mileage of 100 km per rental night (excess charged at 0.30 €/km), which may be increased through the mileage options purchased when booking (200 km per night or unlimited mileage)",
-         "mileage of 200 km per rental night (excess charged at 0.30 €/km), which may be increased through the mileage options purchased when booking"),
+         f"mileage of {KM} km per rental night (excess charged at 0.30 €/km), which may be increased through the mileage options purchased when booking"),
         ("garantía de movilidad del fabricante del chasis-cabina; dos bombonas de gas;",
          "garantía de movilidad del fabricante del vehículo base; el gas del equipamiento a bordo, en su caso;"),
         ("the chassis-cab manufacturer's mobility guarantee; two gas bottles;",
@@ -295,7 +302,7 @@ def pc_row(es_, en_):
                f'<br>Reserva n.º · <i style="display:inline">Booking no.</i>: {slot("bookingRef", "slot inl")}')
         return f'<tr>{th}<td colspan="2">{val}</td></tr>'
     if le.startswith("Kilometraje incluido") and KNAUS:
-        val = (f'{box("km_200")}200 km/noche · <i style="display:inline">night</i> (incluidos · <i style="display:inline">included</i>) &nbsp; '
+        val = (f'{box("km_200")}{KM} km/noche · <i style="display:inline">night</i> (incluidos · <i style="display:inline">included</i>) &nbsp; '
                f'{box("km_unlimited")}ilimitado · <i style="display:inline">unlimited</i> (opción · <i style="display:inline">option</i>)'
                f'<br>Total km incluidos · <i style="display:inline">Total km included</i>: {slot("kmTotal", "slot inl")}')
         return f'<tr>{th}<td colspan="2">{val}</td></tr>'

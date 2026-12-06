@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { MIN_NIGHTS, PRICES, getSeason, type Season } from "@/utils/pricing";
+import { MIN_NIGHTS, getSeason, pricesFor, type Season } from "@/utils/pricing";
 import { guidesUi } from "@/data/guides-ui";
 import type { LanguageCode } from "@/i18n/language";
 
@@ -17,7 +17,8 @@ const ORDER: Season[] = ["low", "mid", "high", "super"];
  * getSeason() the booking calculator uses, so it never disagrees with the price
  * a guest is charged. Text, not an image: indexable, translatable, scalable.
  */
-export function SeasonCalendar({ year = 2027, lang }: { year?: number; lang: LanguageCode }) {
+export function SeasonCalendar({ year = 2027, lang, vehicleId }: { year?: number; lang: LanguageCode; vehicleId?: string }) {
+  const PRICES = pricesFor(vehicleId); // the camper's own rates; default vehicle 1 (McLouis)
   const ui = guidesUi(lang);
   // "m-d" of the day whose price tooltip is open (hover on desktop, tap on touch).
   const [open, setOpen] = useState<string | null>(null);

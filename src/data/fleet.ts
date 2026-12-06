@@ -2,6 +2,7 @@
 // (city, plate, model, contract...) live in shared/vehicles.js; this file only
 // adds what the page needs: photos, interior tiles, price label.
 import { VEHICLES, type Vehicle } from "../../shared/vehicles.js";
+import { pricesFor } from "../../shared/pricing.js";
 import { GALLERY, type GalleryPhoto } from "./gallery";
 
 export interface Camper {
@@ -20,13 +21,14 @@ export interface Camper {
    * the "fleet.*" texts of vehicle 1.
    */
   textKey?: string;
+  /** Low-season night before IVA, from shared/pricing.js (pricesFor). */
   priceFrom: number;
   available: boolean;
   vehicle: Vehicle;
 }
 
 /** Page-only data per vehicle id. Add an entry when a new camper gets photos. */
-const UI: Record<string, Omit<Camper, "id" | "name" | "location" | "capacity" | "vehicle">> = {
+const UI: Record<string, Omit<Camper, "id" | "name" | "location" | "capacity" | "vehicle" | "priceFrom">> = {
   "vlc-yearling": {
     image: "/images/fleet/yearling-main.jpg",
     photos: GALLERY,
@@ -35,7 +37,6 @@ const UI: Record<string, Omit<Camper, "id" | "name" | "location" | "capacity" | 
       { src: "/images/tiles/bedroom.jpg", labelKey: "bedroom", at: 11 },
       { src: "/images/tiles/outside.jpg", labelKey: "outside", at: 8 },
     ],
-    priceFrom: 90,
     available: true,
   },
   // "alc-partner": {
@@ -43,7 +44,6 @@ const UI: Record<string, Omit<Camper, "id" | "name" | "location" | "capacity" | 
   //   photos: GALLERY_ALC,            // e.g. src/data/gallery-alicante.ts, files in public/images/alicante/
   //   tiles: [ { src: "/images/alicante/tiles/kitchen.jpg", labelKey: "kitchen", at: 0 }, ... ],
   //   textKey: "fleetAlc",            // texts in src/i18n/translations/*.json under "fleetAlc"
-  //   priceFrom: 90,
   //   available: true,
   // },
 };
@@ -51,7 +51,7 @@ const UI: Record<string, Omit<Camper, "id" | "name" | "location" | "capacity" | 
 function toCamper(v: Vehicle): Camper | null {
   const ui = UI[v.id];
   if (!ui) return null;
-  return { id: v.id, name: v.name, location: v.city.es, capacity: v.capacity, vehicle: v, ...ui };
+  return { id: v.id, name: v.name, location: v.city.es, capacity: v.capacity, vehicle: v, priceFrom: pricesFor(v.id).low, ...ui };
 }
 
 /** Active campers that have page data, vehicle 1 first. */

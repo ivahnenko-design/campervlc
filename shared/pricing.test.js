@@ -7,6 +7,10 @@ import {
   excessHours,
   getPriceForDate,
   isValidTimeOption,
+  kmPerNightFor,
+  lowestLowPrice,
+  pricesFor,
+  withIva,
   lateReturnSurchargePct,
   normalizeExtraIds,
   parseIsoDate,
@@ -69,9 +73,9 @@ test("long-stay discount applies to subtotal including the surcharge", () => {
   const end = new Date(2026, 10, 9);    // 7 nights → 5%
   const p = calculatePrice(start, end, "10:00", "12:00");
   assert.equal(p.nights, 7);
-  assert.equal(p.surcharge, Math.round(90 * 0.5));
+  assert.equal(p.surcharge, Math.round(99 * 0.5));
   assert.equal(p.discountPct, 5);
-  assert.equal(p.discountAmount, Math.round((90 * 7 + 50) * 0.05));
+  assert.equal(p.discountAmount, Math.round((99 * 7 + 50) * 0.05));
 });
 
 test("quote: promo and prepayment discounts run after extras, on the surcharged total", () => {
@@ -166,4 +170,58 @@ test("prepaymentPctFor: 5% before the cut-off, nothing in the gap, 2% since the 
   assert.equal(prepaymentPctFor(Date.parse("2027-03-01T10:00:00Z")), 2);
   // a booking with no known date proves no entitlement
   assert.equal(prepaymentPctFor(NaN), 0);
+});
+
+// ── Per-camper prices (owner, 2026-12-06) ───────────────────────────────────
+const feb1 = new Date(2027, 1, 1);   // low season 2027 (Jan 25 – Mar 14)
+const feb6 = new Date(2027, 1, 6);
+const aug3 = new Date(2027, 7, 3);   // super (August)
+
+test("McLouis: low season 99 € + IVA a night, the rest unchanged, 100 km/night", () => {
+  assert.deepEqual(pricesFor("vlc-yearling"), { low: 99, mid: 125, high: 155, super: 185 });
+  assert.equal(getPriceForDate(feb1, "vlc-yearling"), 99);
+  assert.equal(getPriceForDate(feb1), 99, "no camper = McLouis");
+  assert.equal(withIva(99), 120);
+  assert.equal(kmPerNightFor("vlc-yearling"), 100);
+  const q = calculateQuote({ start: feb1, end: feb6, vehicleId: "vlc-yearling" });
+  assert.equal(q.nightsSubtotal, 5 * 99);
+  assert.equal(q.finalTotalWithIva, withIva(5 * 99 + 50));
+  assert.equal(q.kmPerNight, 100);
+});
+
+test("Knaus: own grid 90 / 120 / 135 / 155 and 200 km/night included", () => {
+  assert.deepEqual(pricesFor("alc-partner"), { low: 90, mid: 120, high: 135, super: 155 });
+  assert.equal(getPriceForDate(feb1, "alc-partner"), 90);
+  assert.equal(getPriceForDate(oct7, "alc-partner"), 120);
+  assert.equal(getPriceForDate(oct12, "alc-partner"), 135);
+  assert.equal(getPriceForDate(aug3, "alc-partner"), 155);
+  assert.equal(kmPerNightFor("alc-partner"), 200);
+  const q = calculateQuote({ start: feb1, end: feb6, vehicleId: "alc-partner", extraIds: ["km_200", "bbq"] });
+  assert.equal(q.nightsSubtotal, 5 * 90);
+  assert.equal(q.kmPerNight, 200);
+  assert.deepEqual(q.cleanExtraIds, ["bbq"], "no paid 200 km plan when 200 km are included");
+  // Same late-return surcharge rule, on the Knaus rate of the return day.
+  assert.equal(calculatePrice(feb1, feb6, "10:00", "12:00", "alc-partner").surcharge, 45);
+  // Unlimited mileage stays available.
+  assert.deepEqual(normalizeExtraIds(["km_unlimited"], "alc-partner"), ["km_unlimited"]);
+});
+
+test("unknown or missing camper falls back to the McLouis grid and km", () => {
+  for (const id of [undefined, null, "", "nope", 42]) {
+    assert.equal(getPriceForDate(feb1, id), 99);
+    assert.equal(kmPerNightFor(id), 100);
+  }
+  assert.equal(calculateQuote({ start: feb1, end: feb6, vehicleId: "nope" }).nightsSubtotal, 5 * 99);
+});
+
+test("a booking made before the price change keeps the old McLouis grid", () => {
+  assert.equal(getPriceForDate(feb1, "vlc-yearling", Date.parse("2026-12-01T10:00:00Z")), 90);
+  assert.equal(getPriceForDate(feb1, "vlc-yearling", Date.parse("2026-12-07T10:00:00Z")), 99);
+  assert.equal(getPriceForDate(feb1, "alc-partner", Date.parse("2026-12-01T10:00:00Z")), 90);
+});
+
+test("'from' price: cheapest low season among the given campers, McLouis by default", () => {
+  assert.equal(lowestLowPrice(["vlc-yearling"]), 99);
+  assert.equal(lowestLowPrice([]), 99);
+  assert.equal(lowestLowPrice(["vlc-yearling", "alc-partner"]), 90);
 });

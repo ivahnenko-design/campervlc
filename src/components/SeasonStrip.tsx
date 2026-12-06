@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
-import { MIN_NIGHTS, PRICES, type Season } from "@/utils/pricing";
+import { MIN_NIGHTS, pricesFor, type Season } from "@/utils/pricing";
+import { useChosenCamper } from "@/lib/vehicle-choice";
 import { guidesUi } from "@/data/guides-ui";
 import { DEFAULT_LANGUAGE, normalizeLanguage } from "@/i18n/language";
 
@@ -18,6 +19,8 @@ export function SeasonStrip() {
   const { i18n } = useTranslation();
   const ui = guidesUi(normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE);
   const names: Record<Season, string> = { low: ui.calLow, mid: ui.calMid, high: ui.calHigh, super: ui.calPeak };
+  // Rates of the camper chosen in the booking section (each camper has its own).
+  const prices = pricesFor(useChosenCamper().id);
 
   return (
     <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 lg:px-8" aria-label={ui.calTitle}>
@@ -29,7 +32,7 @@ export function SeasonStrip() {
               <span className="season-dot h-5 w-5 shrink-0" style={{ ["--c" as string]: COLOR[s] }} aria-hidden="true" />
               <span className="text-sm">
                 <span className="block font-semibold text-foreground">
-                  {names[s]} · {PRICES[s]} €
+                  {names[s]} · {prices[s]} €
                 </span>
                 <span className="block text-xs text-muted-foreground">
                   {ui.calPerNight} · {ui.calMin.replace("{{n}}", String(MIN_NIGHTS[s]))}
