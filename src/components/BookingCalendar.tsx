@@ -38,6 +38,7 @@ import { openLogin, useAuth } from "@/lib/auth";
 import { fetchYescapaBookedDates } from "@/lib/ical.functions";
 import { useQuery } from "@tanstack/react-query";
 import { GuestForm, type GuestData } from "./GuestForm";
+import { YescapaRating } from "./YescapaRating";
 
 function isoDay(d: Date) {
   return format(d, "yyyy-MM-dd");
@@ -315,6 +316,7 @@ export function BookingCalendar() {
           title={t("booking.title")}
           subtitle={t("booking.subtitle")}
         />
+        <YescapaRating vehicleId={camper.id} className="mt-3" />
         <CitySwitch className="mt-6" />
 
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.3fr_1fr] lg:items-start">
