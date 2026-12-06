@@ -7,7 +7,7 @@
 //                   camper owners/managers: only the listed campers (ids from shared/vehicles.js)
 // The old shared ADMIN_TOKEN (header x-admin-token) still gives full access.
 import { timingSafeEqual } from "node:crypto";
-import { VEHICLES, activeVehicles, getVehicle } from "../../shared/vehicles.js";
+import { VEHICLES, activeVehicles, getVehicle, vehicleOf } from "../../shared/vehicles.js";
 import { normEmail, sessionFromRequest } from "./auth.js";
 
 /** Company mailbox: the default owner address in contract-email.js too. */
@@ -77,9 +77,23 @@ export function visibleTo(staff, rows, vehicleOfRow) {
   return rows.filter((r) => canSee(staff, vehicleOfRow(r)));
 }
 
-/** Active campers this staff member works with (for the admin's camper select). */
+/**
+ * Campers this staff member works with (the admin's camper select, the /gestor page).
+ * Owner: the active campers. Manager: the campers listed for him in MANAGER_EMAILS, also
+ * before they go live (the partner sees his Knaus while it is "coming soon"); creating a
+ * contract still needs an active camper (contracts.js validateInvite).
+ */
 export function staffVehicles(staff) {
-  return activeVehicles().filter((v) => canSee(staff, v.id));
+  if (!staff) return [];
+  if (staff.all) return activeVehicles();
+  return staff.vehicleIds.map(getVehicle).filter(Boolean);
+}
+
+/** The site booking of a contract: same reference AND same camper (never another camper's booking). */
+export function bookingOfContract(contract, bookings) {
+  const ref = String(contract?.bookingRef || "").trim();
+  if (!ref) return null;
+  return (bookings || []).find((b) => b && b.bookingRef === ref && vehicleOf(b) === vehicleOf(contract)) || null;
 }
 
 function tokenOk(req, adminToken) {

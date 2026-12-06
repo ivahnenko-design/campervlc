@@ -40,7 +40,7 @@ import { signActa } from "./acta-handlers.js";
 import { signingLink } from "./contract-email.js";
 import { calendarFeedUrl } from "./calendar-key.js";
 import { siteUrl } from "./email.js";
-import { adminAccess, adminConfigured, canSee, staffConfig, staffVehicles, visibleTo } from "./staff.js";
+import { adminAccess, adminConfigured, bookingOfContract, canSee, staffConfig, staffVehicles, visibleTo } from "./staff.js";
 import { activeVehicles, getVehicle, vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
 import { signRuleProblems } from "../../shared/sign-rules.js";
 import { sesSendContract, sesCheckContract } from "./ses.js";
@@ -301,7 +301,8 @@ export function createContractHandlers({
           // Card used for site bookings (annex II asks the card type, number and expiry): last 4 digits only.
           const cards = {};
           if (cardOf) {
-            const ids = [...new Set(signed.map((c) => bookings.find((b) => c.bookingRef && b.bookingRef === c.bookingRef)?.paymentIntentId).filter(Boolean))];
+            // Matched by reference AND camper: a manager's contract never shows another camper's booking or card.
+            const ids = [...new Set(signed.map((c) => bookingOfContract(c, bookings)?.paymentIntentId).filter(Boolean))];
             await Promise.all(ids.map(async (pi) => (cards[pi] = await cardOf(pi).catch(() => null))));
           }
           const history = owner ? await store.getRegisterHistory?.().catch(() => []) || [] : [];
@@ -312,9 +313,9 @@ export function createContractHandlers({
                 vehicle: getVehicle(vehicleOf(c)),
                 kmPickup: c.history ? c.kmPickup ?? null : km(c.id, "checkin"),
                 kmReturn: c.history ? c.kmReturn ?? null : km(c.id, "checkout"),
-                booking: c.history ? { paidAt: c.paidAt || null } : c.bookingRef ? bookings.find((b) => b.bookingRef === c.bookingRef) || null : null,
+                booking: c.history ? { paidAt: c.paidAt || null } : bookingOfContract(c, bookings),
                 card: (() => {
-                  const b = !c.history && c.bookingRef ? bookings.find((x) => x.bookingRef === c.bookingRef) : null;
+                  const b = c.history ? null : bookingOfContract(c, bookings);
                   return b?.paymentIntentId ? cards[b.paymentIntentId] || null : null;
                 })(),
               }),
@@ -394,6 +395,13 @@ export function createContractHandlers({
         if (imports && typeof body.importId === "string" && body.importId) {
           draft = await imports.get(body.importId).catch(() => null);
           if (draft && !canSee(staff, draftVehicle(draft.draft))) return forbidden(res);
+        }
+        // A manager may not tie his contract to another camper's site booking (its card and
+        // payment would then show on his contract and in his register).
+        if (!owner && typeof body.bookingRef === "string" && body.bookingRef.trim()) {
+          const ref = body.bookingRef.trim().toUpperCase();
+          const other = (await listBookings().catch(() => [])).find((b) => String(b?.bookingRef || "").toUpperCase() === ref);
+          if (other && !canSee(staff, vehicleOf(other))) return forbidden(res);
         }
         const { contract, token } = createContract({ ...body, vehicleId }, { now: now(), provider: provider.name, others: await store.list() });
         contract.tokenSeal = sealToken(token, secret);
@@ -639,7 +647,7 @@ export function createContractHandlers({
         let card = "";
         if (cardOf && c.bookingRef) {
           try {
-            const b = (await listBookings()).find((x) => x.bookingRef === c.bookingRef);
+            const b = bookingOfContract(c, await listBookings());
             if (b?.paymentIntentId) card = cardText(await cardOf(b.paymentIntentId));
           } catch (err) {
             console.error("card lookup failed:", err.message);
