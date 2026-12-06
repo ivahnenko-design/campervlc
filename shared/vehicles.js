@@ -84,7 +84,7 @@ export const VEHICLES = [
     comingSoon: { from: "2026-12" },
     ownerKey: "partner",
     yescapaIcalEnv: "YESCAPA_ICS_URL_ALC",
-    contractPdfPath: "/contracts/contrato-v10.pdf",
+    contractPdfPath: "/contracts/contrato-v10-knaus.pdf", // own blank: Knaus header, 200 km, Alicante (build.py v10-knaus)
     diagram: null,
   },
 ];

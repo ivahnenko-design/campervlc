@@ -64,9 +64,9 @@ test("signed email: the translation of the contract's own version (v10: 60-minut
   const asked = [];
   capture();
   await sendSignedEmails({ ...base, language: "ru", version: "2026-12-v10" }, new Uint8Array([1]), {
-    loadTranslation: async (lang, version) => (asked.push([lang, version]), new Uint8Array([2])),
+    loadTranslation: async (lang, version, vehicleId) => (asked.push([lang, version, vehicleId]), new Uint8Array([2])),
   });
-  assert.deepEqual(asked, [["ru", "2026-12-v10"]]);
+  assert.deepEqual(asked, [["ru", "2026-12-v10", base.vehicleId || "vlc-yearling"]]);
   assert.equal(translationPdfPath("2026-12-v10", "ru"), "/contracts/v10/traduccion-ru.pdf");
   assert.equal(translationPdfPath("2026-12-v9", "ru"), "/contracts/v9/traduccion-ru.pdf");
   assert.equal(translationPdfPath("2026-11-v8", "ru"), "/contracts/v8/traduccion-ru.pdf");

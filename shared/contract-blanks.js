@@ -128,9 +128,9 @@ export const BLANKS_V8 = {
 const dmy = (iso) =>
   /^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join("/") : iso || "";
 
-/** "300 km" (100 or 200 per night) or "ilimitado / unlimited". */
+/** "300 km" (100 or 200 per night; the Knaus includes 200) or "ilimitado / unlimited". */
 export function kmTotalText(contract) {
-  const plan = kmPlanFromExtras(contract.extras);
+  const plan = kmPlanFromExtras(contract.extras, contract.vehicleId);
   if (plan === "unlimited") return "ilimitado / unlimited";
   return `${Number(plan) * rentalNights(contract.startDate, contract.endDate)} km`;
 }

@@ -4,19 +4,54 @@
 // preview on the signing page, so the guest sees exactly what will be signed.
 // Piece kinds: text (in a cell), tick (X in a box), mark (damage on the drawing).
 import layout from "./contract-layout-v9.js";
+import layoutKnaus from "./contract-layout-v10-knaus.js";
 import { blankValues, DOC_LABEL } from "./contract-blanks.js";
-import { checklistFor, DAMAGE_TYPES } from "./acta.js";
+import { checklistFor, DAMAGE_TYPES, kmPlanFromExtras } from "./acta.js";
 import { territoryText } from "./countries-abroad.js";
+import { getVehicle, vehicleOf } from "./vehicles.js";
 
 export const LAYOUT_V9 = layout;
+export const LAYOUT_V10_KNAUS = layoutKnaus;
 export const V9_PDF_PATH = "/contracts/contrato-v9.pdf";
+
+/**
+ * Blanks of another camper, by vehicle id and contract version (scripts/contract-v9/build.py
+ * v10-knaus). Same legal text and lessor as the McLouis blank of that version; only the
+ * camper's description, the km allowance, the place of handover and the annex rows differ.
+ * Every other contract (all McLouis ones) keeps the McLouis blank of its version.
+ */
+export const VEHICLE_BLANKS = {
+  "alc-partner": {
+    "2026-12-v10": {
+      pdf: "/contracts/contrato-v10-knaus.pdf",
+      layout: layoutKnaus,
+      preview: { base: "/contracts/v10-knaus/page-", pages: layoutKnaus.pages },
+      translations: "v10-knaus",
+    },
+  },
+};
+
+/** The camper of a contract record or of its public view (`vehicle.id` on the signing page). */
+const vehicleIdOf = (contract) => (contract?.vehicleId ? vehicleOf(contract) : contract?.vehicle?.id || vehicleOf(contract));
+
+/** The camper-specific blank of this contract, or null (McLouis: the blank of its version). */
+export function vehicleBlankOf(contract) {
+  return VEHICLE_BLANKS[vehicleIdOf(contract)]?.[contract?.version] || null;
+}
+
+/** Fill layout of the contract: the camper's own blank, else the v9/v10 layout. */
+export const layoutOf = (contract) => vehicleBlankOf(contract)?.layout || layout;
 /**
  * Contract versions printed with this layout. v10 (2026-12-06) is the v9 blank with one
  * figure changed in 3.4 (grace 60 minutes instead of 30); scripts/contract-v9/build.py v10
  * checks that every slot and box stays where v9 has it.
  */
 export const V9_LAYOUT_VERSIONS = ["2026-12-v9", "2026-12-v10"];
-export const V9_LAYOUT_PDF_PATHS = [V9_PDF_PATH, "/contracts/contrato-v10.pdf"];
+export const V9_LAYOUT_PDF_PATHS = [
+  V9_PDF_PATH,
+  "/contracts/contrato-v10.pdf",
+  ...Object.values(VEHICLE_BLANKS).flatMap((byVersion) => Object.values(byVersion).map((b) => b.pdf)),
+];
 /** True when the contract (by version) is filled in with LAYOUT_V9. */
 export const usesLayoutV9 = (version) => V9_LAYOUT_VERSIONS.includes(version);
 /**
@@ -25,8 +60,9 @@ export const usesLayoutV9 = (version) => V9_LAYOUT_VERSIONS.includes(version);
  * public/contracts/v9/ (7 working days in 5.3, 30 min in 3.4), older ones the v8 set (14 days).
  */
 const TRANSLATION_DIR = { "2026-12-v10": "v10", "2026-12-v9": "v9" };
-export const translationPdfPath = (version, lang) =>
-  `/contracts/${TRANSLATION_DIR[version] || "v8"}/traduccion-${lang}.pdf`;
+/** `vehicleId` (optional): the Knaus has its own set (200 km in 3.1, height in 6.4). */
+export const translationPdfPath = (version, lang, vehicleId = null) =>
+  `/contracts/${VEHICLE_BLANKS[vehicleId]?.[version]?.translations || TRANSLATION_DIR[version] || "v8"}/traduccion-${lang}.pdf`;
 
 const dmy = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join("/") : iso || "");
 /** "2026-11-27T14:05" -> "27/11/2026 14:05". */
@@ -85,7 +121,9 @@ function damageRows(acta, { checkinMarks = null } = {}) {
  */
 export function piecesV9(o) {
   const { contract, data = {}, at = Date.now(), city = "Valencia", place = "", checkin = null, checkout = null } = o;
-  const L = layout;
+  const L = layoutOf(contract);
+  const vehicleId = vehicleIdOf(contract);
+  const vehicle = getVehicle(vehicleId);
   const out = [];
   const text = (k, value, opts = {}) => {
     const s = L.slots[k];
@@ -126,8 +164,8 @@ export function piecesV9(o) {
   text("pickup", v.pickup);
   text("return", v.return);
   text("price", v.price);
-  const plan = (contract.extras || []).includes("km_unlimited") ? "unlimited" : (contract.extras || []).includes("km_200") ? "200" : "100";
-  tick(`km_${plan}`);
+  // The Knaus includes 200 km per night (its blank has no 100 km box).
+  tick(`km_${kmPlanFromExtras(contract.extras, vehicleId)}`);
   text("kmTotal", v.kmTotal);
   const kmOut = Number.isInteger(checkin?.odometerKm) ? `${checkin.odometerKm.toLocaleString("es-ES")} km` : "";
   const kmIn = Number.isInteger(checkout?.odometerKm) ? `${checkout.odometerKm.toLocaleString("es-ES")} km` : "";
@@ -150,6 +188,13 @@ export function piecesV9(o) {
     text("damage1", ls[0]);
     text("damage2", ls.length > 2 ? `${ls[1]} …` : ls[1]);
   }
+
+  // Camper-specific blanks (Knaus): plate and place of handover from shared/vehicles.js.
+  // Not known yet: the line stays empty on the blank and is filled in by hand.
+  text("vehPlate", vehicle?.plateDisplay);
+  text("a1_plate", vehicle?.plateDisplay);
+  text("a2_plate", vehicle?.plateDisplay);
+  text("pickupPlace", vehicle?.pickupAddress);
 
   // Signatures page
   text("sigLessorName", o.lessorName || "");
@@ -239,8 +284,9 @@ export function piecesV9(o) {
     const annexPages = new Set(Object.values(L.annexPages || {}));
     const filled = new Set(out.filter((x) => x.kind === "text").map((x) => `${x.page}:${x.top}:${x.x}`));
     const cells = new Map();
-    for (const s of Object.values(L.slots)) {
-      if (!s.cell || annexPages.has(s.page)) continue;
+    for (const [key, s] of Object.entries(L.slots)) {
+      // The camper's own lines (place of handover) are left to fill in by hand while unknown.
+      if (!s.cell || annexPages.has(s.page) || KEEP_OPEN.has(key)) continue;
       const id = `${s.page}:${s.cell.join(",")}`;
       const has = filled.has(`${s.page}:${s.top}:${s.x0}`);
       const c = cells.get(id) || { page: s.page, cell: s.cell, has: false };
@@ -254,6 +300,9 @@ export function piecesV9(o) {
   return out;
 }
 
+/** Slots never crossed out when empty. */
+const KEEP_OPEN = new Set(["vehPlate", "pickupPlace", "a1_plate", "a2_plate"]);
+
 /** "VISA **** 4242 · Juan Perez" from the Stripe card of the booking (shared with the rental register). */
 export function cardText(card) {
   if (!card?.last4) return "";
@@ -262,11 +311,14 @@ export function cardText(card) {
 }
 
 /** Where the signatures go: { key: area } for the PDF code. */
-export const SIGNATURE_AREAS_V9 = {
-  contract: { lessor: layout.areas.sigLessor, lessee: layout.areas.sigLessee },
-  checkin: { lessor: layout.areas.a1_sigLessor, lessee: layout.areas.a1_sigLessee },
-  checkout: { lessor: layout.areas.a2_sigLessor, lessee: layout.areas.a2_sigLessee },
-};
+const signatureAreas = (l) => ({
+  contract: { lessor: l.areas.sigLessor, lessee: l.areas.sigLessee },
+  checkin: { lessor: l.areas.a1_sigLessor, lessee: l.areas.a1_sigLessee },
+  checkout: { lessor: l.areas.a2_sigLessor, lessee: l.areas.a2_sigLessee },
+});
+export const SIGNATURE_AREAS_V9 = signatureAreas(layout);
+/** Signature boxes of the contract's own blank (McLouis v9/v10 or Knaus). */
+export const signatureAreasOf = (contract) => signatureAreas(layoutOf(contract));
 
 /**
  * The same pieces for the page images of the signing page (ContractPreview):

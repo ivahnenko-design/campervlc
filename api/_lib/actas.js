@@ -46,7 +46,7 @@ export function newActa(contract, kind, { vehicleId, extras = [], staffEmail = n
     checklist: Object.fromEntries(checklistKeysFor(vehicleId).map((k) => [k, null])),
     smell: null,
     petsOnBoard: null,
-    kmPlan: kmPlanFromExtras(ex),
+    kmPlan: kmPlanFromExtras(ex, vehicleId),
     extras: ex,
     marks: [],
     photos: [],

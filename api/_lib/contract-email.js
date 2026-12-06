@@ -312,9 +312,9 @@ const TRANSLATION_NOTE = {
   nl: "In de bijlage vind je ook een informatieve vertaling van het contract in het Nederlands. Het ondertekende contract is rechtsgeldig; bij verschillen geldt de Spaanse tekst (art. 17).",
 };
 /** The informative translation PDF for the guest's language, or null (es/en: the contract is already in their language). */
-async function loadTranslation(lang, version) {
+async function loadTranslation(lang, version, vehicleId = null) {
   if (!TRANSLATED_LANGS.includes(lang)) return null;
-  const res = await fetch(`${siteUrl()}${translationPdfPath(version, lang)}`);
+  const res = await fetch(`${siteUrl()}${translationPdfPath(version, lang, vehicleId)}`);
   return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
 }
 
@@ -385,7 +385,7 @@ export async function sendSignedEmails(contract, pdfBytes, deps = {}) {
   // Guests in another language also get the informative translation of the clauses
   // of the contract's version (public/contracts/v10/, v9/ or v8/traduccion-<lang>.pdf); the Spanish text prevails (clause 17).
   const guestFiles = [attachment];
-  const translation = await (deps.loadTranslation || loadTranslation)(contract.language, contract.version).catch(
+  const translation = await (deps.loadTranslation || loadTranslation)(contract.language, contract.version, vehicleOf(contract)).catch(
     () => null,
   );
   if (translation)

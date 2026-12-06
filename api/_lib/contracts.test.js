@@ -117,7 +117,8 @@ test("validateInvite cleans fields and rejects bad input", () => {
 test("v10: bilingual contract PDF for every camper and the language consent is required", () => {
   assert.equal(CONTRACT_VERSION, "2026-12-v10");
   assert.equal(CONTRACT_PDF_PATH, "/contracts/contrato-v10.pdf");
-  for (const v of VEHICLES) assert.equal(v.contractPdfPath, CONTRACT_PDF_PATH, v.id);
+  // The Knaus has its own v10 blank (contract-knaus.test.js); the McLouis the company one.
+  for (const v of VEHICLES) assert.equal(v.contractPdfPath, v.id === "alc-partner" ? "/contracts/contrato-v10-knaus.pdf" : CONTRACT_PDF_PATH, v.id);
   assert.ok(CONSENT_KEYS.includes("languageNotice"));
   assert.deepEqual(Object.keys(requireConsents(CONSENTS)).sort(), [...CONSENT_KEYS].sort());
   assert.throws(() => requireConsents({ ...CONSENTS, languageNotice: false }), (e) => e instanceof ContractError && e.code === "consent_required");

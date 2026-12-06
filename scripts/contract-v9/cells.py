@@ -2,14 +2,16 @@
 ("cell": [x0, top, x1, bottom]), read from the cell borders of
 public/contracts/contrato-v9.pdf. Used to cross out cells left empty in the signed
 contract (owner, 2026-12-04). The blank PDF is not changed.
-Run: python3 scripts/contract-v9/cells.py"""
-import json, re, pymupdf
+Run: python3 scripts/contract-v9/cells.py            (v9 / v10 layout)
+     python3 scripts/contract-v9/cells.py v10-knaus  (shared/contract-layout-v10-knaus.js)"""
+import json, re, sys, pymupdf
 
-LAYOUT = "shared/contract-layout-v9.js"
+VER = sys.argv[1] if len(sys.argv) > 1 else "v9"
+LAYOUT = f"shared/contract-layout-{VER}.js"
 src = open(LAYOUT).read()
 head, body = src.split("export default ", 1)
 data = json.loads(body.rstrip().rstrip(";"))
-doc = pymupdf.open("public/contracts/contrato-v9.pdf")
+doc = pymupdf.open(f"public/contracts/contrato-{VER}.pdf")
 
 lines = {}
 for pno in range(doc.page_count):

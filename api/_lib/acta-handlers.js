@@ -154,7 +154,7 @@ export function createActaHandler({
     const extras = Array.isArray(contract.extras) && contract.extras.length
       ? contract.extras
       : (booking?.extraIds || []).filter((id) => id !== "cleaning_fee");
-    return { extras, kmPlan: kmPlanFromExtras(extras), bookingRef: booking?.bookingRef || null };
+    return { extras, kmPlan: kmPlanFromExtras(extras, vehicleOf(contract)), bookingRef: booking?.bookingRef || null };
   }
 
   /** get -> change -> save with the etag; retried when someone saved in between. */

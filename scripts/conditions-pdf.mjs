@@ -2,6 +2,8 @@
 // guests whose language is not Spanish or English: public/contracts/<v>/traduccion-<lang>.pdf,
 // attached to the signed-contract email (shared/contract-fill-v9.js translationPdfPath).
 //   node scripts/conditions-pdf.mjs        -> v10 (default): content/condiciones-web-<lang>.md as it is now
+//   node scripts/conditions-pdf.mjs v10-knaus -> v10 for the Knaus (alc-partner): 200 km per night in 3.1,
+//                                             height from the technical sheet in 6.4 (KNAUS below)
 //   node scripts/conditions-pdf.mjs v9     -> v9: the same files as they were right before v10
 //                                             (git b798090^: 5.3 = 7 working days, 3.4 = 30 minutes)
 // The v8 set in public/contracts/v8/ (14 days in 5.3) is kept for contracts created before v9.
@@ -20,10 +22,53 @@ export const TRANSLATED = ["ru", "uk", "de", "it", "nl"];
 const SOURCES = {
   v10: { version: "2026-12-v10", rev: null },
   v9: { version: "2026-12-v9", rev: "b798090^" },
+  "v10-knaus": { version: "2026-12-v10", rev: null, knaus: true },
+};
+
+// The Knaus blank (scripts/contract-v9/build.py v10-knaus) differs from the McLouis one in what
+// describes the camper. In the clauses translated here: 3.1 (200 km per night included; the
+// options are not listed; base vehicle instead of chassis-cab; gas only if used), 6.4 (height)
+// and 12.5 (equipment: the one listed in annex I-A).
+const KNAUS = {
+  ru: [
+    ["кемпинговый стол и стулья, три пляжных стула, пляжный зонт, маркиза, Smart TV, кухонная утварь, подушки и одеяла.", "перечисленное в Акте передачи (Приложение I-A)."],
+    ["гарантия мобильности производителя шасси с кабиной; два газовых баллона;", "гарантия мобильности производителя базового автомобиля; газ для оборудования на борту, если оно его использует;"],
+    ["пробег 100 км за каждую ночь аренды", "пробег 200 км за каждую ночь аренды"],
+    [" (200 км за ночь или безлимитный пробег)", ""],
+    ["под сооружениями высотой менее 3,30 м", "под сооружениями ниже высоты транспортного средства, указанной в его техническом паспорте,"],
+  ],
+  uk: [
+    ["кемпінговий стіл і стільці, три пляжні крісла, пляжна парасолька, маркіза, Smart TV, кухонне приладдя, подушки та ковдри.", "перелічене в Акті передачі (Додаток I-A)."],
+    ["гарантію мобільності від виробника шасі з кабіною; два газові балони;", "гарантію мобільності від виробника базового автомобіля; газ для обладнання на борту, якщо воно його використовує;"],
+    ["пробіг 100 км за кожну ніч оренди", "пробіг 200 км за кожну ніч оренди"],
+    [" (200 км за ніч або необмежений пробіг)", ""],
+    ["під спорудами висотою менше 3,30 м", "під спорудами, нижчими за висоту транспортного засобу, зазначену в його технічному паспорті,"],
+  ],
+  de: [
+    ["Campingtisch und Campingstühle, drei Strandstühle, Sonnenschirm, Markise, Smart-TV, Küchenutensilien, Kopfkissen und Decken.", "die im Übergabeprotokoll (Anlage I-A) aufgeführte."],
+    ["Mobilitätsgarantie des Herstellers des Fahrgestells mit Fahrerhaus; zwei Gasflaschen;", "Mobilitätsgarantie des Herstellers des Basisfahrzeugs; gegebenenfalls das Gas für die Ausstattung an Bord;"],
+    ["100 km pro Mietnacht", "200 km pro Mietnacht"],
+    [" (200 km pro Nacht oder unbegrenzte Kilometer)", ""],
+    ["Durchfahrten mit einer Höhe von weniger als 3,30 m", "Durchfahrten, die niedriger als die im Datenblatt angegebene Fahrzeughöhe sind,"],
+  ],
+  it: [
+    ["tavolo e sedie da campeggio, tre sedie da spiaggia, ombrellone, tendalino, Smart TV, stoviglie e utensili da cucina, cuscini e coperte.", "quella elencata nel Verbale di consegna (Allegato I-A)."],
+    ["garanzia di mobilità del costruttore del telaio cabinato; due bombole di gas;", "garanzia di mobilità del costruttore del veicolo base; il gas per le dotazioni di bordo, ove previsto;"],
+    ["chilometraggio di 100 km per notte", "chilometraggio di 200 km per notte"],
+    [" (200 km per notte o chilometraggio illimitato)", ""],
+    ["passaggi di altezza inferiore a 3,30 m", "passaggi di altezza inferiore a quella del veicolo indicata nella sua scheda tecnica"],
+  ],
+  nl: [
+    ["campingtafel en -stoelen, drie strandstoelen, parasol, luifel, smart-tv, keukengerei, kussens en dekens.", "de uitrusting vermeld in het overdrachtsrapport (bijlage I-A)."],
+    ["mobiliteitsgarantie van de fabrikant van het chassis-cabine; twee gasflessen;", "mobiliteitsgarantie van de fabrikant van het basisvoertuig; in voorkomend geval het gas voor de uitrusting aan boord;"],
+    ["100 km per huurnacht", "200 km per huurnacht"],
+    [" (200 km per nacht of onbeperkt aantal kilometers)", ""],
+    ["met een hoogte van minder dan 3,30 m", "die lager zijn dan de voertuighoogte op het technische gegevensblad"],
+  ],
 };
 const SET = process.argv[2] || "v10";
 if (!SOURCES[SET]) throw new Error(`unknown set ${SET}; use ${Object.keys(SOURCES).join(" or ")}`);
-const { version: VERSION, rev: REV } = SOURCES[SET];
+const { version: VERSION, rev: REV, knaus: IS_KNAUS = false } = SOURCES[SET];
 
 const HEAD = {
   ru: {
@@ -103,6 +148,17 @@ function page(lang) {
   const md = REV
     ? execFileSync("git", ["show", `${REV}:${file}`], { cwd: root, encoding: "utf8" })
     : readFileSync(join(root, file), "utf8");
+  let text = md;
+  if (IS_KNAUS) {
+    // Only in the clauses (the price tables above them are not printed).
+    const at = md.search(/^###\s+1\./m);
+    let clauses = md.slice(at);
+    for (const [a, b] of KNAUS[lang]) {
+      if (clauses.split(a).length !== 2) throw new Error(`${lang}: "${a}" must occur once in the clauses`);
+      clauses = clauses.replace(a, b);
+    }
+    text = md.slice(0, at) + clauses;
+  }
   const h = HEAD[lang];
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(h.title)}</title>
 <style>
@@ -120,7 +176,7 @@ li { margin: 0 0 2pt; }
 <h1>${esc(h.title)}</h1>
 <p class="org">CAMPER RETREAT S.L. · CIF B56742075 · Calle Donoso Cortés 26, 5.º izq., 03012 Alicante · campervlc.com</p>
 <div class="note">${esc(h.note)}</div>
-${clausesHtml(md)}
+${clausesHtml(text)}
 </body></html>`;
 }
 

@@ -9,6 +9,7 @@ import { DEFAULT_VEHICLE_ID, getVehicle, isActiveVehicleId, vehicleOf } from "..
 import { EXTRA_LABELS } from "../../shared/acta.js";
 import { EXTRA_FIELDS, EXTRA_KEYS, hasExtraDriver, missingExtra } from "../../shared/extra-driver.js";
 import { parseCountries } from "../../shared/countries-abroad.js";
+import { vehicleBlankOf } from "../../shared/contract-fill-v9.js";
 
 export const CONTRACT_PREFIX = process.env.CONTRACTS_BLOB_PREFIX || "campervlc-contracts/";
 // The terms text is TERMS_VERSION in create-checkout.js (2026-12-v10 since the 60-minute grace);
@@ -35,11 +36,20 @@ const PREVIEW_BY_VERSION = {
   "2026-12-v9": { base: "/contracts/v9/page-", pages: 18 },
   "2026-12-v10": { base: "/contracts/v10/page-", pages: 18 },
 };
-export const contractPreviewOf = (contract) => PREVIEW_BY_VERSION[contract?.version] || null;
+export const contractPreviewOf = (contract) => vehicleBlankOf(contract)?.preview || PREVIEW_BY_VERSION[contract?.version] || null;
 
-/** Blank contract of the camper (shared/vehicles.js contractPdfPath); vehicle 1: CONTRACT_PDF_PATH. */
+/**
+ * The blank a contract is signed on, keyed by version AND camper: the Knaus (alc-partner)
+ * has its own v10 blank (shared/contract-fill-v9.js VEHICLE_BLANKS); every McLouis contract
+ * keeps the blank of its version. Unknown version: the camper's contractPdfPath (vehicles.js).
+ */
 export function contractPdfPathOf(contract) {
-  return PDF_BY_VERSION[contract?.version] || getVehicle(vehicleOf(contract))?.contractPdfPath || CONTRACT_PDF_PATH;
+  return (
+    vehicleBlankOf(contract)?.pdf ||
+    PDF_BY_VERSION[contract?.version] ||
+    getVehicle(vehicleOf(contract))?.contractPdfPath ||
+    CONTRACT_PDF_PATH
+  );
 }
 
 export const OTP_TTL_MS = 10 * 60_000;

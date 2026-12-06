@@ -44,6 +44,7 @@ export interface CabinetContract {
   version?: string;
   signerName?: string | null;
   vehicle?: {
+    id?: string;
     name: string;
     plate: string;
     city: string;
@@ -589,7 +590,7 @@ export function BookingCabinet({
       </a>
       {lang in TRANSLATION_LABEL && (
         <a
-          href={translationPdfPath(contract.version, lang)}
+          href={translationPdfPath(contract.version, lang, contract.vehicle?.id)}
           target="_blank"
           rel="noreferrer"
           className="mt-2 flex items-center justify-center gap-1.5 text-sm text-primary underline underline-offset-2"

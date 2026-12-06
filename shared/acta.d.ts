@@ -75,7 +75,8 @@ export const EXTRA_LABELS: Record<string, { es: string; ru: string }>;
 export const TARIFFS: Record<string, number>;
 
 export function fuelLabel(eighths: number | null | undefined, lang?: string): string;
-export function kmPlanFromExtras(extraIds: unknown): KmPlan;
+export const KM_BASE_PLAN: Record<string, KmPlan>;
+export function kmPlanFromExtras(extraIds: unknown, vehicleId?: string): KmPlan;
 export function rentalNights(startDate: string, endDate: string): number;
 export function kmAllowance(nights: number, plan?: KmPlan): number | null;
 export function wallMinutes(value: unknown): number | null;

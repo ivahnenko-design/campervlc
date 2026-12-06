@@ -134,12 +134,19 @@ export function fuelLabel(marks, lang = "es") {
 
 // ── mileage ────────────────────────────────────────────────────────────────
 
-/** "100" | "200" | "unlimited" from the booked extras. */
-export function kmPlanFromExtras(extraIds) {
+/**
+ * Km included per night without any mileage option, by camper. Owner, 2026-12-06: the
+ * Knaus (alc-partner) includes 200 km per night, the McLouis 100. Kept here (not in
+ * pricing.js) because the handover report and the contract blank need it.
+ */
+export const KM_BASE_PLAN = { "alc-partner": "200" };
+
+/** "100" | "200" | "unlimited" from the booked extras (and the camper's base allowance). */
+export function kmPlanFromExtras(extraIds, vehicleId) {
   const ids = Array.isArray(extraIds) ? extraIds : [];
   if (ids.includes("km_unlimited")) return "unlimited";
   if (ids.includes("km_200")) return "200";
-  return "100";
+  return KM_BASE_PLAN[vehicleId] || "100";
 }
 
 export function rentalNights(startDate, endDate) {
@@ -183,7 +190,7 @@ export function compareActas(checkin, checkout, rental = {}) {
   const vehicleId = rental.vehicleId || checkout?.vehicleId || checkin?.vehicleId || DEFAULT_VEHICLE_ID;
   const list = checklistFor(vehicleId);
   const nights = rentalNights(rental.startDate, rental.endDate);
-  const plan = rental.kmPlan || checkout?.kmPlan || kmPlanFromExtras(rental.extras);
+  const plan = rental.kmPlan || checkout?.kmPlan || kmPlanFromExtras(rental.extras, vehicleId);
   const included = kmAllowance(nights, plan);
   const kmIn = checkin?.odometerKm;
   const kmOut = checkout?.odometerKm;

@@ -4,6 +4,16 @@ Contract blank v9: the v8 text, laid out like a notarial document.
 
   python3 scripts/contract-v9/build.py          v9 (do not rebuild: contracts are signed on it)
   python3 scripts/contract-v9/build.py v10      v10: v9 + the 60-minute grace in 3.4
+  python3 scripts/contract-v9/build.py v10-knaus  v10 for the Knaus Boxlife 600 DQ (alc-partner, Alicante)
+
+v10-knaus (owner, 2026-12-06): the same legal text and lessor as v10; only what describes
+the camper changes: section II (make and model, 4 / 4 seats, plate as a fill-in line,
+height and load from the technical sheet), 3.1 (200 km per night included, base vehicle,
+gas), 6.4 (height from the technical sheet), the place of handover (a fill-in line, filled
+from shared/vehicles.js), the mileage boxes (200 km included / unlimited option) and annexes
+I-A / I-B (Knaus header, no McLouis drawing, checklist rows = CHECKLIST_KNAUS of
+shared/acta.js). Its layout is its own (shared/contract-layout-v10-knaus.js): the script
+checks that it has every slot, box and signature area the fill code uses.
 
 v10 (owner, 2026-12-06): the courtesy margin on the return time in 3.4 is 60 minutes
 (v9: 30). Same words otherwise, so v10 must come out with exactly the v9 layout
@@ -42,15 +52,55 @@ src = SRC.read_text()
 src = src.replace("plazo máximo de 14 días hábiles", "plazo máximo de 7 días hábiles").replace(
     "within a maximum of 14 working days", "within a maximum of 7 working days")
 VER = sys.argv[1] if len(sys.argv) > 1 else "v9"
-if VER not in ("v9", "v10"):
+if VER not in ("v9", "v10", "v10-knaus"):
     sys.exit(f"unknown version {VER}")
-if VER == "v10":
+KNAUS = VER == "v10-knaus"
+if VER in ("v10", "v10-knaus"):
     # Owner, 2026-12-06: 1 hour of courtesy on the return time (v9 said 30 minutes).
     for a, b in (("margen de cortesía de 30 minutos", "margen de cortesía de 60 minutos"),
                  ("grace period of 30 minutes", "grace period of 60 minutes")):
         assert src.count(a) == 1, a
         src = src.replace(a, b)
 img = re.search(r'<img src="(data:image[^"]+)" alt="Vehículo', src).group(1)
+
+# A fill-in line inside a paragraph (plate of the Knaus): filled from shared/vehicles.js, or by hand.
+LINE = '<span class="slot inl ul" data-k="{}"></span>'
+if KNAUS:
+    for a, b in (
+        # Section II
+        ("Marca y modelo: Renault Master — McLouis Yearling 89 (año 2024) — Matrícula: 1022 MPG. Plazas autorizadas para viajar / dormir: 5 / 5. Combustible: diésel. Altura superior a 3,30 m: no circular por pasos con gálibo inferior.",
+         "Marca y modelo: Knaus Boxlife 600 DQ Platinum Selection — Matrícula: " + LINE.format("vehPlate") + ". Plazas autorizadas para viajar / dormir: 4 / 4. Combustible: diésel. Altura: la indicada en la ficha técnica; no circular por pasos con gálibo inferior."),
+        ("Make and model: Renault Master — McLouis Yearling 89 (year 2024) — Registration: 1022 MPG. Authorised travel seats / berths: 5 / 5. Fuel: diesel. Height over 3.30 m: do not drive through passages with a lower clearance.",
+         "Make and model: Knaus Boxlife 600 DQ Platinum Selection — Registration: see the Spanish column. Authorised travel seats / berths: 4 / 4. Fuel: diesel. Height: as stated in the technical data sheet; do not drive through passages with a lower clearance."),
+        ("Carga máxima admisible (pasajeros y equipaje incluidos): 500 kg.",
+         "Carga máxima admisible (pasajeros y equipaje incluidos): la que resulta de la ficha técnica (Masa Máxima Autorizada menos la masa en orden de marcha)."),
+        ("Maximum permitted load (passengers and luggage included): 500 kg.",
+         "Maximum permitted load (passengers and luggage included): as resulting from the technical data sheet (maximum authorised mass minus the mass in running order)."),
+        # 3.1: 200 km per night included (owner, 2026-12-06); van conversion, not a chassis-cab; gas only if the camper uses it.
+        ("kilometraje de 100 km por noche de alquiler (exceso a 0,30 €/km), ampliable mediante las opciones de kilometraje contratadas en la reserva (200 km por noche o kilometraje ilimitado)",
+         "kilometraje de 200 km por noche de alquiler (exceso a 0,30 €/km), ampliable mediante las opciones de kilometraje contratadas en la reserva"),
+        ("mileage of 100 km per rental night (excess charged at 0.30 €/km), which may be increased through the mileage options purchased when booking (200 km per night or unlimited mileage)",
+         "mileage of 200 km per rental night (excess charged at 0.30 €/km), which may be increased through the mileage options purchased when booking"),
+        ("garantía de movilidad del fabricante del chasis-cabina; dos bombonas de gas;",
+         "garantía de movilidad del fabricante del vehículo base; el gas del equipamiento a bordo, en su caso;"),
+        ("the chassis-cab manufacturer's mobility guarantee; two gas bottles;",
+         "the base vehicle manufacturer's mobility guarantee; the gas for the on-board equipment, where applicable;"),
+        # 6.4
+        ("No circular por pasos de altura inferior a 3,30 m y tener",
+         "No circular por pasos de altura inferior a la del vehículo indicada en su ficha técnica y tener"),
+        ("Do not drive through underpasses or passages lower than 3.30 m, and take",
+         "Do not drive through underpasses or passages lower than the vehicle height stated in its technical data sheet, and take"),
+        # 12.5: the McLouis list (beach chairs, awning, Smart TV) is not the Knaus one; the annex lists it.
+        ("12.5. Equipamiento incluido en el precio: mesa y sillas de camping, tres sillas de playa, sombrilla, toldo, Smart TV, menaje de cocina, almohadas y mantas.",
+         "12.5. Equipamiento incluido en el precio: el relacionado en el Acta de Entrega (Anexo I-A)."),
+        ("12.5. Equipment included in the price: camping table and chairs, three beach chairs, beach umbrella, awning, Smart TV, kitchenware, pillows and blankets.",
+         "12.5. Equipment included in the price: the items listed in the Handover Report (Annex I-A)."),
+        # Place of handover: a fill-in line (Alicante address from shared/vehicles.js).
+        ("Lugar de entrega: Camí del Ribàs, 23, 46026 Valencia.", "Lugar de entrega: ................"),
+        ("Place of handover: Camí del Ribàs, 23, 46026 Valencia.", "Place of handover: ................"),
+    ):
+        assert src.count(a) == 1, a
+        src = src.replace(a, b)
 
 
 def esc(s):
@@ -244,6 +294,11 @@ def pc_row(es_, en_):
         val = (f'{box("src_web")}campervlc.com &nbsp; {box("src_yescapa")}Yescapa &nbsp; {box("src_other")}otro · <i style="display:inline">other</i>'
                f'<br>Reserva n.º · <i style="display:inline">Booking no.</i>: {slot("bookingRef", "slot inl")}')
         return f'<tr>{th}<td colspan="2">{val}</td></tr>'
+    if le.startswith("Kilometraje incluido") and KNAUS:
+        val = (f'{box("km_200")}200 km/noche · <i style="display:inline">night</i> (incluidos · <i style="display:inline">included</i>) &nbsp; '
+               f'{box("km_unlimited")}ilimitado · <i style="display:inline">unlimited</i> (opción · <i style="display:inline">option</i>)'
+               f'<br>Total km incluidos · <i style="display:inline">Total km included</i>: {slot("kmTotal", "slot inl")}')
+        return f'<tr>{th}<td colspan="2">{val}</td></tr>'
     if le.startswith("Kilometraje incluido"):
         val = (f'{box("km_100")}100 km/noche · <i style="display:inline">night</i> &nbsp; {box("km_200")}200 km/noche · <i style="display:inline">night</i> (opción · <i style="display:inline">option</i>) &nbsp; '
                f'{box("km_unlimited")}ilimitado · <i style="display:inline">unlimited</i> (opción · <i style="display:inline">option</i>)'
@@ -254,7 +309,7 @@ def pc_row(es_, en_):
                "Precio total del alquiler (IVA incluido)": "price", "Kilómetros — salida / llegada": "odometer",
                "Combustible (diésel) — salida / llegada": "fuelLevels", "Territorio autorizado (apdo. 7.2)": "territory",
                "Forma de pago del alquiler y de la fianza (apdo. 5.1)": "payment",
-               "Tarjeta utilizada (titular y últimos 4 dígitos)": "card"}[le]
+               "Tarjeta utilizada (titular y últimos 4 dígitos)": "card", "Lugar de entrega": "pickupPlace"}[le]
         return f'<tr>{th}<td colspan="2" class="v" style="font-weight:bold">{slot(key)}</td></tr>'
     return f"<tr>{th}<td>{re_}</td><td>{rn}</td></tr>"
 
@@ -292,6 +347,44 @@ CHECK_EQUIPO = [("campingTable", "Mesa y sillas de camping", "Camping table and 
                 ("cableHose", "Cable eléctrico y manguera", "Power cable and water hose")]
 
 
+# Knaus rows: the Spanish text and the order come from CHECKLIST_KNAUS (shared/acta.js).
+EN_KNAUS = {"freshWater": "Fresh water tank full (102 l)", "greyWater": "Grey water tank empty",
+            "cassette": "Toilet cassette empty and clean", "gas": "Gas bottles (to be confirmed)",
+            "interiorClean": "Interior properly clean", "tyresLights": "Tyres and lights OK",
+            "documents": "Vehicle documents on board (certified copies)", "keys": "Keys (1 set)",
+            "campingTable": "Camping table and 4 chairs", "beachChairs": "Beach chairs · parasol (to be confirmed)",
+            "kitchenware": "Kitchenware for 4 people", "bedding": "Pillows and blankets for 4 people",
+            "bookedExtras": "Options booked", "cableHose": "Power cable and water hose"}
+if KNAUS:
+    knaus_rows = json.loads(subprocess.run(
+        ["node", "--input-type=module", "-e", 'import { CHECKLIST_KNAUS } from "./shared/acta.js"; console.log(JSON.stringify(CHECKLIST_KNAUS))'],
+        cwd=ROOT, check=True, capture_output=True, text=True).stdout)
+    assert {c["key"] for c in knaus_rows} == set(EN_KNAUS), "EN_KNAUS must name every CHECKLIST_KNAUS row"
+    CHECK_ESTADO = [(c["key"], c["es"], EN_KNAUS[c["key"]]) for c in knaus_rows if c["group"] == "estado"]
+    CHECK_EQUIPO = [(c["key"], c["es"], EN_KNAUS[c["key"]]) for c in knaus_rows if c["group"] == "equipo"]
+    assert len(CHECK_ESTADO) + len(CHECK_EQUIPO) == len(knaus_rows)
+
+# Annex header and drawing of each camper.
+if KNAUS:
+    AX_VEHICLE = lambda p: f'Knaus Boxlife 600 DQ · {LINE.format(p + "plate")}'  # noqa: E731
+    AX_DIMS = 'según la ficha técnica · <i style="display:inline">see the technical data sheet</i>'
+else:
+    AX_VEHICLE = lambda p: "McLouis Yearling 89 · 1022 MPG"  # noqa: E731
+    AX_DIMS = 'ancho · <i style="display:inline">width</i> 2,30 m · alto · <i style="display:inline">height</i> 3,30 m · largo · <i style="display:inline">length</i> 7,48 m'
+
+
+MARK_HINT = ('Marque los daños en el recuadro · <i style="display:inline">Mark any damage in the frame</i>.' if KNAUS
+             else 'Marque los daños sobre la foto · <i style="display:inline">Mark any damage on the photo</i>.')
+
+
+def drawing(p):
+    if KNAUS:
+        # No outline drawing of the Knaus yet: an empty frame to sketch by hand; damage goes in the table below.
+        return ('<div class="imgw" style="height:262pt"><p class="small" style="margin:2pt 0 0">Sin esquema del vehículo: describa los daños en la tabla inferior y en las fotografías fechadas; puede dibujarlos aquí a mano. · '
+                '<i style="display:inline">No vehicle drawing: describe any damage in the table below and in the dated photographs; it may be sketched here by hand.</i></p></div>')
+    return f'<div class="imgw"><img src="{img}" alt="Vehículo · Vehicle">{area(p + "drawing")}</div>'
+
+
 def annex(p, co):
     code, es_, en_ = ("I-B", "ACTA DE DEVOLUCIÓN (CHECK-OUT)", "RETURN REPORT (CHECK-OUT)") if co else ("I-A", "ACTA DE ENTREGA (CHECK-IN)", "HANDOVER REPORT (CHECK-IN)")
 
@@ -306,11 +399,11 @@ def annex(p, co):
     rows = "".join(f'<tr><td class="n">{slot(p + "dn" + str(i))}</td><td class="t">{slot(p + "dt" + str(i))}</td><td>{slot(p + "dd" + str(i))}</td></tr>' for i in range(1, 4))
     h = f"""<div class="ax">
 <div class="ax-title"><div><b>ANEXO {code}. {es_}</b><span class="en">ANNEX {code}. {en_}</span></div><div>Contrato n.º · <i style="display:inline">Agreement no.</i> {slot(p + "number", "slot inl")}</div></div>
-<table><tr><td class="k">Vehículo<i>Vehicle</i></td><td class="v">McLouis Yearling 89 · 1022 MPG</td><td class="k">Reserva n.º<i>Booking no.</i></td><td class="v">{slot(p + "booking")}</td></tr>
-<tr><td class="k">Fecha y hora<i>Date and time</i></td><td class="v">{slot(p + "when")}</td><td class="k">Dimensiones<i>Dimensions</i></td><td>ancho · <i style="display:inline">width</i> 2,30 m · alto · <i style="display:inline">height</i> 3,30 m · largo · <i style="display:inline">length</i> 7,48 m</td></tr></table>
-<div class="ax-grid"><div><div class="pic"><div class="cap">Estado exterior · <i>Exterior condition</i></div><div class="imgw"><img src="{img}" alt="Vehículo · Vehicle">{area(p + "drawing")}</div></div>
+<table><tr><td class="k">Vehículo<i>Vehicle</i></td><td class="v">{AX_VEHICLE(p)}</td><td class="k">Reserva n.º<i>Booking no.</i></td><td class="v">{slot(p + "booking")}</td></tr>
+<tr><td class="k">Fecha y hora<i>Date and time</i></td><td class="v">{slot(p + "when")}</td><td class="k">Dimensiones<i>Dimensions</i></td><td>{AX_DIMS}</td></tr></table>
+<div class="ax-grid"><div><div class="pic"><div class="cap">Estado exterior · <i>Exterior condition</i></div>{drawing(p)}</div>
 <table class="legend"><tr><td><b>X</b> golpe / abolladura<i>dent</i></td><td><b>/</b> arañazo<i>scratch</i></td><td><b>O</b> rotura / fisura<i>break / crack</i></td><td><b>●</b> falta pieza<i>missing part</i></td></tr></table>
-<p class="small">Marque los daños sobre la foto · <i style="display:inline">Mark any damage on the photo</i>.</p></div>
+<p class="small">{MARK_HINT}</p></div>
 <div><table><tr><td class="k">Kilómetros<i>Mileage</i></td><td class="v" colspan="4">{slot(p + "km")}</td></tr>
 <tr><td class="k">Combustible<i>Fuel</i></td>{fuel}</tr></table>
 <table class="chk">{checks("Estado", "Condition", CHECK_ESTADO)}{checks("Equipamiento", "Equipment", CHECK_EQUIPO)}</table></div></div>
@@ -346,6 +439,11 @@ BLANK = f"""<!doctype html>
 </body></html>
 """
 
+if KNAUS:
+    _txt = BLANK.replace(img, "")
+    for w in ("McLouis", "Yearling", "1022", "Ribàs", "3,30", "500 kg", "Renault"):
+        assert w not in _txt, f"McLouis data left in the Knaus blank: {w}"
+
 PROBE_CSS = """
 .slot { position: relative; }
 .slot::before { content: "QQ" attr(data-k) "QQ"; font-size: 3pt; line-height: 3pt; position: absolute; left: 0; top: 4pt; }
@@ -354,7 +452,8 @@ PROBE_CSS = """
 .area .tl::before { content: "TL" attr(data-k) "TL"; font-size: 3pt; line-height: 3pt; }
 .area .br::before { content: "BR" attr(data-k) "BR"; font-size: 3pt; line-height: 3pt; }
 """
-BLANK = BLANK.replace(".slot { display: block; height: 11.8pt; position: relative; }", ".slot { display: block; height: 11.8pt; position: relative; }\n.slot.inl { display: inline-block; min-width: 120pt; vertical-align: bottom; }")
+BLANK = BLANK.replace(".slot { display: block; height: 11.8pt; position: relative; }", ".slot { display: block; height: 11.8pt; position: relative; }\n.slot.inl { display: inline-block; min-width: 120pt; vertical-align: bottom; }" + (
+    "\n.slot.ul { border-bottom: 0.6pt solid #000; min-width: 90pt; }" if KNAUS else ""))
 
 
 def render(html_text, out_pdf):
@@ -441,7 +540,29 @@ layout = {
     "initials": initials,
 }
 layout_file = ROOT / "shared" / "contract-layout-v9.js"
-if VER == "v9":
+if KNAUS:
+    # Its own layout. It must have every place the fill code (shared/contract-fill-v9.js) uses on
+    # the McLouis blank, less the 100 km box and the drawing, plus the Knaus fill-in lines.
+    v9 = json.loads(re.search(r"export default (.*);\s*$", layout_file.read_text(), re.S).group(1))
+    want = {
+        "slots": set(v9["slots"]) | {"vehPlate", "pickupPlace", "a1_plate", "a2_plate"},
+        "boxes": set(v9["boxes"]) - {"km_100"},
+        "areas": set(v9["areas"]) - {"a1_drawing", "a2_drawing"},
+    }
+    bad = [f"{k}: missing {sorted(want[k] - set(layout[k]))} extra {sorted(set(layout[k]) - want[k])}" for k in want if want[k] != set(layout[k])]
+    rows = [k for k, *_ in CHECK_ESTADO + CHECK_EQUIPO]
+    bad += [f"no box {pfx}{k}" for k in rows for pfx in ("a1_y_", "a1_n_", "a2_y_", "a2_n_") if pfx + k not in layout["boxes"]]
+    if None in initials:
+        bad.append("a page without Initials:")
+    if bad:
+        sys.exit(f"{VER}: layout check failed: {'; '.join(bad)}; nothing written")
+    (ROOT / "shared" / "contract-layout-v10-knaus.js").write_text(
+        "// Generated by scripts/contract-v9/build.py v10-knaus: where each value goes on\n"
+        "// public/contracts/contrato-v10-knaus.pdf (top-left origin, points). Do not edit by hand;\n"
+        "// \"cell\" is added by scripts/contract-v9/cells.py v10-knaus.\n"
+        "export default " + json.dumps(layout, ensure_ascii=False, indent=1) + ";\n"
+    )
+elif VER == "v9":
     layout_file.write_text(
         "// Generated by scripts/contract-v9/build.py: where each value goes on public/contracts/contrato-v9.pdf\n"
         "// (top-left origin, points). Do not edit by hand.\n"
