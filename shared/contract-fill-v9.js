@@ -21,10 +21,12 @@ export const V9_LAYOUT_PDF_PATHS = [V9_PDF_PATH, "/contracts/contrato-v10.pdf"];
 export const usesLayoutV9 = (version) => V9_LAYOUT_VERSIONS.includes(version);
 /**
  * Informative translation of the clauses (scripts/conditions-pdf.mjs) for ru/uk/de/it/nl
- * guests: v10 contracts get public/contracts/v10/, older ones the v8 set.
+ * guests, by contract version: v10 -> public/contracts/v10/ (60 min in 3.4), v9 ->
+ * public/contracts/v9/ (7 working days in 5.3, 30 min in 3.4), older ones the v8 set (14 days).
  */
+const TRANSLATION_DIR = { "2026-12-v10": "v10", "2026-12-v9": "v9" };
 export const translationPdfPath = (version, lang) =>
-  `/contracts/${version === "2026-12-v10" ? "v10" : "v8"}/traduccion-${lang}.pdf`;
+  `/contracts/${TRANSLATION_DIR[version] || "v8"}/traduccion-${lang}.pdf`;
 
 const dmy = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || "") ? iso.split("-").reverse().join("/") : iso || "");
 /** "2026-11-27T14:05" -> "27/11/2026 14:05". */

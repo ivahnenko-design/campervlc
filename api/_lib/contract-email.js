@@ -383,7 +383,7 @@ export async function sendSignedEmails(contract, pdfBytes, deps = {}) {
     content: Buffer.from(pdfBytes).toString("base64"),
   };
   // Guests in another language also get the informative translation of the clauses
-  // of the contract's version (public/contracts/v10/ or v8/traduccion-<lang>.pdf); the Spanish text prevails (clause 17).
+  // of the contract's version (public/contracts/v10/, v9/ or v8/traduccion-<lang>.pdf); the Spanish text prevails (clause 17).
   const guestFiles = [attachment];
   const translation = await (deps.loadTranslation || loadTranslation)(contract.language, contract.version).catch(
     () => null,

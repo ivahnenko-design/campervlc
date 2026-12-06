@@ -1,10 +1,12 @@
-// Builds the informative translations of the rental contract (clauses 1–17 of
-// contract v10) for guests whose language is not Spanish or English:
-// public/contracts/v10/traduccion-<lang>.pdf, attached to the signed-contract email
-// of v10 contracts (shared/contract-fill-v9.js translationPdfPath). The v8 set in
-// public/contracts/v8/ stays as it was for contracts created before v10.
+// Builds the informative translations of the rental contract (clauses 1–17) for
+// guests whose language is not Spanish or English: public/contracts/<v>/traduccion-<lang>.pdf,
+// attached to the signed-contract email (shared/contract-fill-v9.js translationPdfPath).
+//   node scripts/conditions-pdf.mjs        -> v10 (default): content/condiciones-web-<lang>.md as it is now
+//   node scripts/conditions-pdf.mjs v9     -> v9: the same files as they were right before v10
+//                                             (git b798090^: 5.3 = 7 working days, 3.4 = 30 minutes)
+// The v8 set in public/contracts/v8/ (14 days in 5.3) is kept for contracts created before v9.
 // Source: content/condiciones-web-<lang>.md (same clauses as the contract, checked
-// against contract v8 on 2026-12-01; 5.3 of v9 and 3.4 of v10 updated since). Run: node scripts/conditions-pdf.mjs
+// against contract v8 on 2026-12-01; 5.3 of v9 and 3.4 of v10 updated since).
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -14,26 +16,35 @@ const root = new URL("..", import.meta.url).pathname;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 export const TRANSLATED = ["ru", "uk", "de", "it", "nl"];
 
+// Which text each set is built from: null = the working tree, else a git revision.
+const SOURCES = {
+  v10: { version: "2026-12-v10", rev: null },
+  v9: { version: "2026-12-v9", rev: "b798090^" },
+};
+const SET = process.argv[2] || "v10";
+if (!SOURCES[SET]) throw new Error(`unknown set ${SET}; use ${Object.keys(SOURCES).join(" or ")}`);
+const { version: VERSION, rev: REV } = SOURCES[SET];
+
 const HEAD = {
   ru: {
     title: "Договор аренды автодома без водителя — информационный перевод",
-    note: "Информационный перевод договора аренды Camper Retreat S.L. (версия 2026-12-v10). Юридическую силу имеет подписанный договор; при любом расхождении действует испанский текст (п. 17). Цены, даты и данные сторон — в подписанном договоре.",
+    note: `Информационный перевод договора аренды Camper Retreat S.L. (версия ${VERSION}). Юридическую силу имеет подписанный договор; при любом расхождении действует испанский текст (п. 17). Цены, даты и данные сторон — в подписанном договоре.`,
   },
   uk: {
     title: "Договір оренди автобудинку без водія — інформаційний переклад",
-    note: "Інформаційний переклад договору оренди Camper Retreat S.L. (версія 2026-12-v10). Юридичну силу має підписаний договір; у разі будь-якої розбіжності діє іспанський текст (п. 17). Ціни, дати й дані сторін — у підписаному договорі.",
+    note: `Інформаційний переклад договору оренди Camper Retreat S.L. (версія ${VERSION}). Юридичну силу має підписаний договір; у разі будь-якої розбіжності діє іспанський текст (п. 17). Ціни, дати й дані сторін — у підписаному договорі.`,
   },
   de: {
     title: "Mietvertrag für ein Wohnmobil ohne Fahrer — informative Übersetzung",
-    note: "Informative Übersetzung des Mietvertrags der Camper Retreat S.L. (Version 2026-12-v10). Rechtlich gilt der unterschriebene Vertrag; bei Abweichungen gilt der spanische Text (Ziff. 17). Preise, Daten und Angaben der Parteien stehen im unterschriebenen Vertrag.",
+    note: `Informative Übersetzung des Mietvertrags der Camper Retreat S.L. (Version ${VERSION}). Rechtlich gilt der unterschriebene Vertrag; bei Abweichungen gilt der spanische Text (Ziff. 17). Preise, Daten und Angaben der Parteien stehen im unterschriebenen Vertrag.`,
   },
   it: {
     title: "Contratto di noleggio di camper senza conducente — traduzione informativa",
-    note: "Traduzione informativa del contratto di noleggio di Camper Retreat S.L. (versione 2026-12-v10). Fa fede il contratto firmato; in caso di discrepanza prevale il testo spagnolo (punto 17). Prezzi, date e dati delle parti sono nel contratto firmato.",
+    note: `Traduzione informativa del contratto di noleggio di Camper Retreat S.L. (versione ${VERSION}). Fa fede il contratto firmato; in caso di discrepanza prevale il testo spagnolo (punto 17). Prezzi, date e dati delle parti sono nel contratto firmato.`,
   },
   nl: {
     title: "Huurcontract voor een camper zonder chauffeur — informatieve vertaling",
-    note: "Informatieve vertaling van het huurcontract van Camper Retreat S.L. (versie 2026-12-v10). Het ondertekende contract is rechtsgeldig; bij verschillen geldt de Spaanse tekst (art. 17). Prijzen, data en gegevens van de partijen staan in het ondertekende contract.",
+    note: `Informatieve vertaling van het huurcontract van Camper Retreat S.L. (versie ${VERSION}). Het ondertekende contract is rechtsgeldig; bij verschillen geldt de Spaanse tekst (art. 17). Prijzen, data en gegevens van de partijen staan in het ondertekende contract.`,
   },
 };
 
@@ -88,7 +99,10 @@ function clausesHtml(md) {
 }
 
 function page(lang) {
-  const md = readFileSync(join(root, "content", `condiciones-web-${lang}.md`), "utf8");
+  const file = `content/condiciones-web-${lang}.md`;
+  const md = REV
+    ? execFileSync("git", ["show", `${REV}:${file}`], { cwd: root, encoding: "utf8" })
+    : readFileSync(join(root, file), "utf8");
   const h = HEAD[lang];
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(h.title)}</title>
 <style>
@@ -114,7 +128,7 @@ const tmp = mkdtempSync(join(tmpdir(), "cond-pdf-"));
 for (const lang of TRANSLATED) {
   const html = join(tmp, `${lang}.html`);
   writeFileSync(html, page(lang));
-  const out = join(root, "public", "contracts", "v10", `traduccion-${lang}.pdf`);
+  const out = join(root, "public", "contracts", SET, `traduccion-${lang}.pdf`);
   execFileSync(
     CHROME,
     [
