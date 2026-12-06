@@ -226,7 +226,7 @@ export function createActaHandler({
   async function sign(body, staff, contract, kind) {
     const staffSignature = decodeSignaturePng(body.staffSignature);
     const guestSignature = decodeSignaturePng(body.guestSignature);
-    const patch = body.acta ? validateActaPatch(body.acta) : {};
+    const patch = body.acta ? validateActaPatch(body.acta, { vehicleId: vehicleOf(contract) }) : {};
     const out = await signActa({ actas, loadDiagram, contract, kind, by: staff.email, patch, staffSignature, guestSignature, now });
     return { ...out, staffSignature, guestSignature };
   }
@@ -274,7 +274,7 @@ export function createActaHandler({
     }
 
     if (body.action === "save") {
-      const patch = validateActaPatch(body.acta || {});
+      const patch = validateActaPatch(body.acta || {}, { vehicleId: vehicleOf(contract) });
       const acta = await mutate(contract, kind, staff, (a) => applyPatch(a, patch, { by: staff.email, now: t }));
       return reply(res, 200, { acta: actaView(acta) });
     }

@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { VEHICLES } from "./vehicles.js";
 import {
+  CHECKLIST,
+  CHECKLISTS,
+  CHECKLIST_KNAUS,
+  checklistFor,
   compareActas,
   dayRateFor,
   fuelLabel,
@@ -135,4 +140,33 @@ test("no check-in: no km, fuel compared with a full tank", () => {
 test("day rate on the return date includes IVA", () => {
   assert.equal(dayRateFor("2027-08-10"), Math.round(185 * 1.21));
   assert.equal(dayRateFor("x"), null);
+});
+
+test("checklist per camper: McLouis list unchanged, Knaus its own (draft), unknown id = vehicle 1", () => {
+  assert.equal(checklistFor("vlc-yearling"), CHECKLIST);
+  assert.deepEqual(CHECKLIST.map((c) => c.key), ["freshWater", "greyWater", "cassette", "gas", "interiorClean", "tyresLights", "documents", "keys", "campingTable", "beachChairs", "kitchenware", "bedding", "bookedExtras", "cableHose"]);
+  assert.equal(CHECKLIST.find((c) => c.key === "beachChairs").es, "3 sillas de playa · sombrilla");
+  assert.equal(checklistFor("nope"), CHECKLIST);
+  assert.equal(checklistFor(undefined), CHECKLIST);
+  for (const v of VEHICLES) assert.ok(CHECKLISTS[v.id], `checklist for ${v.id}`);
+  const knaus = checklistFor("alc-partner");
+  assert.equal(knaus, CHECKLIST_KNAUS);
+  assert.notEqual(knaus, CHECKLIST);
+  assert.match(knaus.find((c) => c.key === "freshWater").es, /102 l/);
+  assert.match(knaus.find((c) => c.key === "kitchenware").es, /4 personas/);
+  assert.match(knaus.find((c) => c.key === "gas").es, /por confirmar/);
+  assert.equal(new Set(knaus.map((c) => c.key)).size, knaus.length);
+  for (const c of knaus) assert.ok(["estado", "equipo"].includes(c.group) && c.es && c.ru, c.key);
+});
+
+test("check-out of the Knaus: failed rows and charges use the Knaus labels", () => {
+  const out = { odometerKm: 50_001, fuel: 4, checklist: { ...okList, kitchenware: false }, marks: [] };
+  const cmp = compareActas(checkin, out, { ...rental, vehicleId: "alc-partner" });
+  assert.equal(cmp.vehicleId, "alc-partner");
+  assert.deepEqual(cmp.failedItems, ["kitchenware"]);
+  const eq = suggestedCharges(cmp).items.find((i) => i.key === "equipment");
+  assert.match(eq.es, /Menaje de cocina para 4 personas/);
+  // The report's own vehicleId counts when the rental does not say.
+  assert.equal(compareActas(checkin, { ...out, vehicleId: "alc-partner" }, rental).vehicleId, "alc-partner");
+  assert.equal(compareActas(checkin, out, rental).vehicleId, "vlc-yearling");
 });

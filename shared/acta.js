@@ -6,11 +6,13 @@
 //
 // Tariffs: content/condiciones-web-es.md, "Tarifas y suplementos" and 3.4, 3.7, 3.8, 6.3.
 import { differenceInCalendarDays, getPriceForDate, parseIsoDate, withIva } from "./pricing.js";
+import { DEFAULT_VEHICLE_ID } from "./vehicles.js";
 
 export const ACTA_KINDS = ["checkin", "checkout"];
 
 /**
- * Every row printed on paper annex I-A / I-B, same order: the PDF ticks rows by position.
+ * McLouis Yearling 89G (vlc-yearling). Every row printed on paper annex I-A / I-B of the
+ * contract blanks (v8 to v10, all McLouis), same order: the PDF ticks rows by position.
  * `group`: estado (state) or equipo (equipment). `retired`: printed on the blank but no
  * longer checked (the vehicle papers are not handed to the guest); the PDF blanks the row.
  */
@@ -31,9 +33,44 @@ export const CHECKLIST_PRINTED = [
   { key: "bookedExtras", group: "equipo", es: "Opciones contratadas", ru: "Заказанные опции" },
   { key: "cableHose", group: "equipo", es: "Cable eléctrico y manguera", ru: "Электрокабель и шланг" },
 ];
-/** Rows the staff actually check. */
+/** Rows the staff actually check on the McLouis (vehicle 1). */
 export const CHECKLIST = CHECKLIST_PRINTED.filter((c) => !c.retired);
 export const CHECKLIST_KEYS = CHECKLIST.map((c) => c.key);
+
+/**
+ * Knaus Boxlife 600 DQ (alc-partner, the partner's camper in Alicante).
+ * DRAFT, to be checked with the partner before the camper goes live (owner, 2026-12-06).
+ * What we know: 4 seats/berths, Truma diesel heater, 84 l compressor fridge, 102 l fresh water.
+ * Same keys as the McLouis rows wherever the item is the same thing, so reports and charges
+ * read alike. "(por confirmar)" marks what we do not know yet:
+ * - gas: heating and fridge do not use gas; whether the hob runs on gas bottles is unknown.
+ * - beach chairs and parasol: the McLouis has them, the Knaus may not.
+ */
+export const CHECKLIST_KNAUS = [
+  { key: "freshWater", group: "estado", es: "Depósito de agua limpia lleno (102 l)", ru: "Бак чистой воды полный (102 л)" },
+  { key: "greyWater", group: "estado", es: "Aguas grises vacías", ru: "Серая вода слита" },
+  { key: "cassette", group: "estado", es: "Casete del WC vacío y limpio", ru: "Кассета туалета пустая и чистая" },
+  { key: "gas", group: "estado", es: "Bombonas de gas (por confirmar)", ru: "Газовые баллоны (уточнить)" },
+  { key: "interiorClean", group: "estado", es: "Limpieza interior correcta", ru: "Салон чистый" },
+  { key: "tyresLights", group: "estado", es: "Neumáticos y luces OK", ru: "Шины и фары в порядке" },
+  { key: "documents", group: "estado", es: "Documentación del vehículo a bordo (copias compulsadas)", ru: "Документы на автодом в машине (заверенные копии)" },
+  { key: "keys", group: "estado", es: "Llaves (1 juego)", ru: "Ключи (1 комплект)" },
+  { key: "campingTable", group: "equipo", es: "Mesa y 4 sillas de camping", ru: "Кемпинговый стол и 4 стула" },
+  { key: "beachChairs", group: "equipo", es: "Sillas de playa · sombrilla (por confirmar)", ru: "Пляжные стулья и зонт (уточнить)" },
+  { key: "kitchenware", group: "equipo", es: "Menaje de cocina para 4 personas", ru: "Кухонная посуда на 4 человек" },
+  { key: "bedding", group: "equipo", es: "Almohadas y mantas para 4 personas", ru: "Подушки и одеяла на 4 человек" },
+  { key: "bookedExtras", group: "equipo", es: "Opciones contratadas", ru: "Заказанные опции" },
+  { key: "cableHose", group: "equipo", es: "Cable eléctrico y manguera", ru: "Электрокабель и шланг" },
+];
+
+/** Checklist of each camper (shared/vehicles.js ids). */
+export const CHECKLISTS = { "vlc-yearling": CHECKLIST, "alc-partner": CHECKLIST_KNAUS };
+
+/** The rows staff check on this camper; unknown or missing id: vehicle 1 (like vehicleOf). */
+export function checklistFor(vehicleId) {
+  return CHECKLISTS[vehicleId] || CHECKLISTS[DEFAULT_VEHICLE_ID];
+}
+export const checklistKeysFor = (vehicleId) => checklistFor(vehicleId).map((c) => c.key);
 
 /** Damage marks; `symbol` is the paper annex legend. */
 /** `color`: the mark of this type on the drawing (editor, previews, PDFs); damage already
@@ -140,9 +177,11 @@ export function newDamageMarks(checkinMarks = [], checkoutMarks = []) {
  * Check-in vs check-out. Missing values give null fields, never a guess.
  * @param {object|null} checkin acta (may be null: no check-in recorded)
  * @param {object} checkout acta
- * @param {object} rental { startDate, endDate, returnTime, kmPlan, extras }
+ * @param {object} rental { startDate, endDate, returnTime, kmPlan, extras, vehicleId }
  */
 export function compareActas(checkin, checkout, rental = {}) {
+  const vehicleId = rental.vehicleId || checkout?.vehicleId || checkin?.vehicleId || DEFAULT_VEHICLE_ID;
+  const list = checklistFor(vehicleId);
   const nights = rentalNights(rental.startDate, rental.endDate);
   const plan = rental.kmPlan || checkout?.kmPlan || kmPlanFromExtras(rental.extras);
   const included = kmAllowance(nights, plan);
@@ -156,7 +195,7 @@ export function compareActas(checkin, checkout, rental = {}) {
   const fuelOut = Number.isInteger(checkout?.fuel) ? checkout.fuel : null;
   const fuelDiff = fuelOut == null ? null : fuelOut - fuelIn;
 
-  const failedItems = CHECKLIST.filter((c) => checkout?.checklist?.[c.key] === false).map((c) => c.key);
+  const failedItems = list.filter((c) => checkout?.checklist?.[c.key] === false).map((c) => c.key);
   const newMarks = newDamageMarks(checkin?.marks || [], checkout?.marks || []);
 
   const due = wallMinutes(rental.endDate && `${rental.endDate}T${rental.returnTime || "10:00"}`);
@@ -167,6 +206,7 @@ export function compareActas(checkin, checkout, rental = {}) {
   const pets = checkout?.petsOnBoard === true || checkin?.petsOnBoard === true;
 
   return {
+    vehicleId,
     nights,
     kmPlan: plan,
     kmIn: Number.isInteger(kmIn) ? kmIn : null,
@@ -219,7 +259,7 @@ export function suggestedCharges(cmp, { dayRate = null } = {}) {
   }
   if (cmp.smell) add("smell", "Olor a tabaco o animales, ozonización (coste real)", "Запах табака/животных, озонирование (по факту)", null, { max: T.smellMax });
   if (failed.has("keys")) add("keys", "Pérdida de llaves (coste real)", "Потеря ключей (по факту)", null, { max: T.keysMax });
-  const missing = CHECKLIST.filter((c) => c.group === "equipo" || c.key === "gas" || c.key === "documents")
+  const missing = checklistFor(cmp.vehicleId).filter((c) => c.group === "equipo" || c.key === "gas" || c.key === "documents")
     .filter((c) => failed.has(c.key));
   if (missing.length) {
     add(

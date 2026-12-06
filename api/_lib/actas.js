@@ -4,7 +4,7 @@
 import { randomBytes } from "node:crypto";
 import { blobStore, list, removeByPrefix } from "./blob.js";
 import { ContractError } from "./contracts.js";
-import { ACTA_KINDS, CHECKLIST_KEYS, DAMAGE_TYPE_KEYS, kmPlanFromExtras } from "../../shared/acta.js";
+import { ACTA_KINDS, DAMAGE_TYPE_KEYS, checklistKeysFor, kmPlanFromExtras } from "../../shared/acta.js";
 import { EXTRAS } from "../../shared/pricing.js";
 
 export const ACTA_PREFIX = process.env.ACTAS_BLOB_PREFIX || "campervlc-actas/";
@@ -43,7 +43,7 @@ export function newActa(contract, kind, { vehicleId, extras = [], staffEmail = n
     datetime: null, // wall-clock "YYYY-MM-DDTHH:mm" (Spain)
     odometerKm: null,
     fuel: null, // quarters 0..4 (the gauge has 4 marks)
-    checklist: Object.fromEntries(CHECKLIST_KEYS.map((k) => [k, null])),
+    checklist: Object.fromEntries(checklistKeysFor(vehicleId).map((k) => [k, null])),
     smell: null,
     petsOnBoard: null,
     kmPlan: kmPlanFromExtras(ex),
@@ -74,8 +74,9 @@ function validMark(m, i) {
 /**
  * Cleans the fields a draft save may change. Only keys present in `input` are
  * returned (partial updates). Photos, signatures and status are server-managed.
+ * The checklist keeps the rows of the report's camper (shared/acta.js checklistFor).
  */
-export function validateActaPatch(input = {}) {
+export function validateActaPatch(input = {}, { vehicleId } = {}) {
   if (!input || typeof input !== "object") throw new ContractError("acta_invalid");
   const out = {};
   const has = (k) => Object.prototype.hasOwnProperty.call(input, k);
@@ -104,7 +105,7 @@ export function validateActaPatch(input = {}) {
   }
   if (has("checklist")) {
     const c = input.checklist && typeof input.checklist === "object" ? input.checklist : {};
-    out.checklist = Object.fromEntries(CHECKLIST_KEYS.map((k) => [k, triBool(c[k])]));
+    out.checklist = Object.fromEntries(checklistKeysFor(vehicleId).map((k) => [k, triBool(c[k])]));
   }
   if (has("smell")) out.smell = triBool(input.smell);
   if (has("petsOnBoard")) out.petsOnBoard = triBool(input.petsOnBoard);

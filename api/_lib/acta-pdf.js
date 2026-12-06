@@ -4,7 +4,7 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 const hexRgb = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 import { pdfText } from "./contract-pdf.js";
-import { CHECKLIST, DAMAGE_TYPES, damageColor, EXTRA_LABELS, compareActas, fuelLabel, newDamageMarks, suggestedCharges } from "../../shared/acta.js";
+import { checklistFor, DAMAGE_TYPES, damageColor, EXTRA_LABELS, compareActas, fuelLabel, newDamageMarks, suggestedCharges } from "../../shared/acta.js";
 
 const A4 = [595.28, 841.89];
 const M = 40;
@@ -148,9 +148,11 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
   // ── checklist in two columns ──
   heading("Estado y equipamiento");
   const colW = W / 2;
+  // The rows of this report's camper (McLouis, Knaus...).
+  const checklist = checklistFor(acta.vehicleId || contract?.vehicleId);
   const groups = [
-    ["Estado", CHECKLIST.filter((c) => c.group === "estado")],
-    ["Equipamiento", CHECKLIST.filter((c) => c.group === "equipo")],
+    ["Estado", checklist.filter((c) => c.group === "estado")],
+    ["Equipamiento", checklist.filter((c) => c.group === "equipo")],
   ];
   const rowsN = Math.max(...groups.map(([, items]) => items.length)) + 1;
   ensure(rowsN * 12 + 4);
@@ -241,6 +243,7 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
       returnTime: contract.returnTime,
       kmPlan: acta.kmPlan,
       extras: acta.extras,
+      vehicleId: acta.vehicleId || contract?.vehicleId,
     });
     heading("Comparación con el acta de entrega");
     if (!checkin) para("No hay acta de entrega firmada: kilómetros sin comparar, combustible comparado con depósito lleno.", { size: 8.5, color: GREY });
@@ -248,7 +251,7 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
     row("Incluidos", cmp.kmIncluded == null ? "ilimitado" : `${cmp.kmIncluded} km (${cmp.nights} noches)`);
     row("Exceso", `${cmp.kmExtra} km`);
     row("Combustible", `${fuelLabel(cmp.fuelIn)} -> ${fuelLabel(cmp.fuelOut)} (${cmp.fuelDiff == null ? "-" : `${cmp.fuelDiff > 0 ? "+" : ""}${cmp.fuelDiff}/4`})`);
-    row("Puntos no conformes", cmp.failedItems.map((key) => CHECKLIST.find((c) => c.key === key)?.es).join(", ") || "ninguno");
+    row("Puntos no conformes", cmp.failedItems.map((key) => checklist.find((c) => c.key === key)?.es).join(", ") || "ninguno");
     row("Daños nuevos", cmp.newMarks.length ? String(cmp.newMarks.length) : "ninguno");
     row("Retraso", cmp.lateMinutes ? `${Math.floor(cmp.lateMinutes / 60)} h ${cmp.lateMinutes % 60} min` : "no");
 

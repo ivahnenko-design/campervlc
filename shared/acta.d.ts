@@ -21,6 +21,7 @@ export interface DamageMark {
 }
 
 export interface ActaLike {
+  vehicleId?: string;
   datetime?: string | null;
   odometerKm?: number | null;
   fuel?: number | null;
@@ -33,6 +34,7 @@ export interface ActaLike {
 }
 
 export interface Comparison {
+  vehicleId: string;
   nights: number;
   kmPlan: KmPlan;
   kmIn: number | null;
@@ -62,6 +64,10 @@ export const ACTA_KINDS: readonly ActaKind[];
 export const CHECKLIST: readonly ChecklistItem[];
 export const CHECKLIST_PRINTED: readonly (ChecklistItem & { retired?: boolean })[];
 export const CHECKLIST_KEYS: readonly string[];
+export const CHECKLIST_KNAUS: readonly ChecklistItem[];
+export const CHECKLISTS: Record<string, readonly ChecklistItem[]>;
+export function checklistFor(vehicleId: string | null | undefined): readonly ChecklistItem[];
+export function checklistKeysFor(vehicleId: string | null | undefined): string[];
 export const DAMAGE_TYPES: Record<DamageType, { symbol: string; es: string; ru: string; color: string }>;
 export function damageColor(type: string): string;
 export const DAMAGE_TYPE_KEYS: readonly DamageType[];
@@ -77,7 +83,7 @@ export function newDamageMarks(checkinMarks?: DamageMark[], checkoutMarks?: Dama
 export function compareActas(
   checkin: ActaLike | null,
   checkout: ActaLike,
-  rental?: { startDate?: string; endDate?: string; returnTime?: string; kmPlan?: KmPlan; extras?: string[] },
+  rental?: { startDate?: string; endDate?: string; returnTime?: string; kmPlan?: KmPlan; extras?: string[]; vehicleId?: string },
 ): Comparison;
 export function dayRateFor(endDate: string): number | null;
 export function suggestedCharges(

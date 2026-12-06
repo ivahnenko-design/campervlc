@@ -5,7 +5,7 @@
 // Piece kinds: text (in a cell), tick (X in a box), mark (damage on the drawing).
 import layout from "./contract-layout-v9.js";
 import { blankValues, DOC_LABEL } from "./contract-blanks.js";
-import { CHECKLIST, DAMAGE_TYPES } from "./acta.js";
+import { checklistFor, DAMAGE_TYPES } from "./acta.js";
 import { territoryText } from "./countries-abroad.js";
 
 export const LAYOUT_V9 = layout;
@@ -163,7 +163,9 @@ export function piecesV9(o) {
     text(p + "when", wall(acta.datetime) || (kind === "checkin" ? `${dmy(contract.startDate)} ${contract.pickupTime || ""}` : ""));
     if (Number.isInteger(acta.odometerKm)) text(p + "km", `${acta.odometerKm.toLocaleString("es-ES")} km`);
     if (Number.isInteger(acta.fuel) && acta.fuel > 0) tick(p + "fuel" + acta.fuel);
-    for (const c of CHECKLIST) {
+    // The rows printed on the v9/v10 annex are the McLouis ones; another camper's
+    // report ticks only the rows the blank has (tick() skips unknown boxes).
+    for (const c of checklistFor(contract.vehicleId)) {
       const val = acta.checklist?.[c.key];
       if (val === true) tick(p + "y_" + c.key);
       else if (val === false) tick(p + "n_" + c.key);

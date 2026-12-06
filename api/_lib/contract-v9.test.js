@@ -95,3 +95,10 @@ test("v10 = v9 blank with 60 minutes of grace in 3.4, filled in with the v9 layo
   assert.match(html("v10"), /grace period of 60 minutes/);
   assert.doesNotMatch(html("v10"), /de 30 minutos sobre la hora de devolución/);
 });
+
+test("v9 annex: a Knaus report ticks its rows on the blank (same keys as the printed rows)", () => {
+  const at = Date.parse("2026-12-27T09:00:00Z");
+  const p = piecesV9({ contract: { ...contract, vehicleId: "alc-partner" }, data, at, checkin: { ...checkin, checklist: { kitchenware: true, gas: false } } });
+  const ticked = (k) => p.some((x) => x.kind === "tick" && x.cx === LAYOUT_V9.boxes[k].cx && x.cy === LAYOUT_V9.boxes[k].cy);
+  assert.ok(ticked("a1_y_kitchenware") && ticked("a1_n_gas"));
+});

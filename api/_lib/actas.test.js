@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { PDFDocument } from "pdf-lib";
 import { applyPatch, createMemoryActaStore, decodeJpeg, newActa, requireSignable, validateActaPatch } from "./actas.js";
+import { CHECKLIST_KEYS, checklistKeysFor } from "../../shared/acta.js";
 import { bookingForContract, createActaHandler } from "./acta-handlers.js";
 import { guestActaEmail, sendActaEmails } from "./acta-email.js";
 import { createMemoryContractStore } from "./contracts.js";
@@ -241,4 +242,16 @@ test("photo deletion and the photo limit on drafts", async () => {
   assert.equal(d.body.acta.photos.length, 0);
   const bad = await call("token", "POST", { body: { action: "photo", contractId: "aaaaaaaaaaaa", kind: "checkout", data: pngUrl, thumb: jpgUrl } });
   assert.equal(bad.code, 400);
+});
+
+test("each camper's report gets its own checklist (McLouis unchanged, Knaus draft)", () => {
+  const vlc = newActa(CONTRACTS[0], "checkin", { vehicleId: "vlc-yearling", now: 1 });
+  const alc = newActa(CONTRACTS[1], "checkin", { vehicleId: "alc-partner", now: 1 });
+  assert.deepEqual(Object.keys(vlc.checklist), [...CHECKLIST_KEYS]);
+  assert.deepEqual(Object.keys(alc.checklist), checklistKeysFor("alc-partner"));
+  // A save keeps only the rows of the report's camper.
+  const knausOnly = { ...Object.fromEntries(checklistKeysFor("alc-partner").map((k) => [k, true])), hacker: true };
+  const saved = validateActaPatch({ checklist: knausOnly }, { vehicleId: "alc-partner" }).checklist;
+  assert.deepEqual(Object.keys(saved), checklistKeysFor("alc-partner"));
+  assert.equal("hacker" in saved, false);
 });

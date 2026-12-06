@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Camera, Check, Download, Loader2, Mail, Trash2, X } from "lucide-react";
 import {
-  CHECKLIST,
+  checklistFor,
   DAMAGE_TYPES,
   EXTRA_LABELS,
   compareActas,
@@ -134,7 +134,8 @@ function fieldsFrom(a: Acta | null, data: Loaded): Fields {
     datetime: a?.datetime || localNow(),
     odometerKm: a?.odometerKm != null ? String(a.odometerKm) : "",
     fuel: a?.fuel ?? null,
-    checklist: a?.checklist || Object.fromEntries(CHECKLIST.map((c) => [c.key, null])),
+    checklist:
+      a?.checklist || Object.fromEntries(checklistFor(data.vehicle.id).map((c) => [c.key, null])),
     smell: a?.smell ?? null,
     petsOnBoard: a?.petsOnBoard ?? null,
     kmPlan: a?.kmPlan || data.prefill?.kmPlan || "100",
@@ -512,6 +513,7 @@ export function ActaEditor({
       returnTime: data.contract.returnTime,
       kmPlan: f.kmPlan,
       extras: f.extras,
+      vehicleId: data.vehicle.id,
     });
     return { cmp, charges: suggestedCharges(cmp, { dayRate: data.dayRate }) };
   }, [kind, f, data, checkin]);
@@ -657,6 +659,8 @@ export function ActaEditor({
   }
 
   const diagram = data.vehicle.diagram;
+  // Rows of this camper (McLouis, Knaus...): shared/acta.js checklistFor.
+  const checklist = checklistFor(data.vehicle.id);
   const before = kind === "checkout" ? checkin?.marks || [] : [];
   const freshIds = new Set(
     kind === "checkout"
@@ -783,7 +787,7 @@ export function ActaEditor({
                 onClick={() =>
                   set({
                     checklist: Object.fromEntries(
-                      CHECKLIST.map((c) => [c.key, f.checklist[c.key] ?? true]),
+                      checklist.map((c) => [c.key, f.checklist[c.key] ?? true]),
                     ),
                   })
                 }
@@ -798,7 +802,7 @@ export function ActaEditor({
                 {g === "estado" ? "Состояние" : "Оснащение"}
               </p>
               <ul className="divide-y divide-border">
-                {CHECKLIST.filter((c) => c.group === g).map((c) => (
+                {checklist.filter((c) => c.group === g).map((c) => (
                   <li key={c.key} className="flex items-center justify-between gap-3 py-2">
                     <span className="text-sm">
                       {c.ru}
@@ -1176,7 +1180,7 @@ export function ActaEditor({
               <dt className="text-muted-foreground">Не в порядке</dt>
               <dd>
                 {summary.cmp.failedItems
-                  .map((k) => CHECKLIST.find((c) => c.key === k)?.ru)
+                  .map((k) => checklist.find((c) => c.key === k)?.ru)
                   .join(", ") || "—"}
               </dd>
               <dt className="text-muted-foreground">Новые повреждения</dt>
