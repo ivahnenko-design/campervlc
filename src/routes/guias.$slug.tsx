@@ -44,7 +44,7 @@ function GuidePage() {
   return (
     <div className="bg-background text-foreground min-h-screen">
       <Navbar />
-      <main className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pt-28 pb-20 sm:pt-36">
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-28 pb-20 sm:pt-36">
         <Link
           to="/guias"
           className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"

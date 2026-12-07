@@ -891,9 +891,9 @@ export function RouteMap({
 
   return (
     <section
-      // Route and guide pages sit in a narrow text column: on desktop the map block
-      // breaks out to 80 % of the window, centred on the page (owner, 2026-12-06).
-      className="mb-16 lg:relative lg:left-1/2 lg:w-[80vw] lg:max-w-[1600px] lg:-translate-x-1/2"
+      // Same width as the article column (route and guide pages use max-w-6xl), so map and
+      // text share one edge (owner, 2026-12-07).
+      className="mb-16"
       aria-label={title}
     >
       <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">{title}</h2>
