@@ -5,6 +5,7 @@
 //   pois  - motorhome areas, campsites, dump stations and water points within
 //           CORRIDOR_KM of the line, from OpenStreetMap (ODbL, credited on the map)
 // Run: node scripts/route-map.mjs [slug ...]   (network: Nominatim, OSRM demo, Overpass)
+// Then: node scripts/route-map-sights.mjs [slug ...] keeps only the best known sights per stop.
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
