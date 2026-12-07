@@ -863,9 +863,15 @@ export function RouteMap({
           className={`h-[22px] w-[22px] shrink-0 ${off[id] ? "opacity-40" : ""}`}
         />
       )}
-      <span className={off[id] ? "text-muted-foreground" : ""}>{label}</span>
+      {/* Long one-word labels (ru "Достопримечательности", de, nl) wrap with a hyphen
+          inside the column instead of pushing the count out of the box (owner, 2026-12-07). */}
+      <span
+        className={`min-w-0 flex-1 hyphens-auto break-words ${off[id] ? "text-muted-foreground" : ""}`}
+      >
+        {label}
+      </span>
       {n !== undefined && (
-        <span className="ml-auto text-xs tabular-nums text-muted-foreground">{n}</span>
+        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{n}</span>
       )}
     </label>
   );
