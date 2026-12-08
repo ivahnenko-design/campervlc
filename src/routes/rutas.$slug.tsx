@@ -69,7 +69,7 @@ function RoutePageComponent() {
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 border-b border-border/40">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full px-4 sm:px-6 lg:w-[90%] lg:px-0">
           <Link
             to="/"
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
@@ -119,7 +119,7 @@ function RoutePageComponent() {
         </div>
       )}
 
-      <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <main className="mx-auto w-full px-4 sm:px-6 lg:w-[90%] lg:px-0 py-16 sm:py-24">
 
         {/* Intro */}
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-16 max-w-3xl">

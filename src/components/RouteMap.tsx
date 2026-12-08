@@ -493,7 +493,6 @@ export function RouteMap({
   const tx = TEXT[lang] ?? TEXT.es;
   // A map of an area (no route line) sits inside a guide column and has its own title.
   const title = area ? tx.areaTitle : tx.title;
-  const wide = !area;
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
   const [data, setData] = useState<RouteMapData | null>(null);
@@ -907,53 +906,12 @@ export function RouteMap({
         ? SIGHT
         : COLOR[picked.kind];
 
-  return (
-    <section
-      // Same width as the article column (route and guide pages use max-w-6xl), so map and
-      // text share one edge (owner, 2026-12-07).
-      className="mb-16"
-      aria-label={title}
-    >
-      <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">{title}</h2>
-      <p className="text-sm text-muted-foreground mb-5 max-w-3xl">{tx.lead}</p>
-      <div
-        className={`grid gap-4 ${data?.picks?.length ? "lg:grid-cols-[minmax(0,1fr)_320px]" : "lg:grid-cols-[minmax(0,1fr)_250px]"}`}
-      >
-        <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-surface">
-          <div ref={box} className={`h-[460px] w-full sm:h-[600px] lg:h-full ${wide ? "lg:min-h-[600px]" : "lg:min-h-[680px]"}`} />
-          {ready && (
-            <div
-              role="radiogroup"
-              aria-label={`${tx.viewMap} / ${tx.viewSat}`}
-              className="absolute left-3 top-3 inline-flex rounded-full border border-border/60 bg-background/90 p-0.5 text-xs font-medium shadow-lg backdrop-blur"
-            >
-              {[false, true].map((v) => (
-                <button
-                  key={String(v)}
-                  type="button"
-                  role="radio"
-                  aria-checked={sat === v}
-                  onClick={() => {
-                    setSat(v);
-                    if (mapRef.current) setSatellite(mapRef.current, v);
-                  }}
-                  className={`rounded-full px-3 py-1.5 transition ${sat === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
-                >
-                  {v ? tx.viewSat : tx.viewMap}
-                </button>
-              ))}
-            </div>
-          )}
-          {!ready && (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-              <Navigation className="h-4 w-4 animate-pulse text-primary" />
-              {tx.loading}
-            </div>
-          )}
-          {picked && (
-            <div className="absolute inset-x-3 bottom-3 overflow-hidden rounded-2xl border border-border/60 bg-background/95 shadow-2xl backdrop-blur sm:left-3 sm:right-auto sm:w-[360px]">
+  const gmaps = picked && picked.name && picked.kind !== "stop" ? `https://www.google.com/maps/search/${encodeURIComponent(picked.name)}/@${picked.at[1]},${picked.at[0]},16z` : null;
+  const card = (cls: string) =>
+    picked && (
+            <div className={cls}>
               {picked.img && (
-                <div className="relative h-32 w-full">
+                <div className="relative h-40 w-full">
                   <Img
                     src={picked.img}
                     alt={picked.name}
@@ -1028,24 +986,24 @@ export function RouteMap({
                   </p>
                 )}
                 <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <a
-                    href={`https://www.google.com/maps/dir/?api=1&destination=${picked.at[1]},${picked.at[0]}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:brightness-110"
-                  >
-                    <Navigation className="h-3.5 w-3.5" /> {tx.go}
-                  </a>
-                  {picked.name && picked.kind !== "stop" && (
+                  {gmaps && (
                     <a
-                      href={`https://www.google.com/maps/search/${encodeURIComponent(picked.name)}/@${picked.at[1]},${picked.at[0]},16z`}
+                      href={gmaps}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:brightness-110"
                     >
                       <Star className="h-3.5 w-3.5" /> {tx.reviews}
                     </a>
                   )}
+                  <a
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${picked.at[1]},${picked.at[0]}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={gmaps ? "inline-flex items-center gap-1 text-xs text-primary hover:underline" : "inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:brightness-110"}
+                  >
+                    <Navigation className="h-3.5 w-3.5" /> {tx.go}
+                  </a>
                   {p?.u && (
                     <a
                       href={p.u}
@@ -1062,15 +1020,65 @@ export function RouteMap({
                 </div>
               </div>
             </div>
+    );
+
+  return (
+    <section
+      // Same width as the article column (route and guide pages use max-w-6xl), so map and
+      // text share one edge (owner, 2026-12-07).
+      className="mb-16"
+      aria-label={title}
+    >
+      <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">{title}</h2>
+      <p className="text-sm text-muted-foreground mb-5 max-w-3xl">{tx.lead}</p>
+      <div
+        className={`grid gap-4 lg:h-[calc(100svh-9rem)] lg:min-h-[560px] ${data?.picks?.length ? "lg:grid-cols-[minmax(0,1fr)_320px]" : "lg:grid-cols-[minmax(0,1fr)_250px]"}`}
+      >
+        <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-surface">
+          <div ref={box} className={`h-[460px] w-full sm:h-[600px] lg:h-full`} />
+          {ready && (
+            <div
+              role="radiogroup"
+              aria-label={`${tx.viewMap} / ${tx.viewSat}`}
+              className="absolute left-3 top-3 inline-flex rounded-full border border-border/60 bg-background/90 p-0.5 text-xs font-medium shadow-lg backdrop-blur"
+            >
+              {[false, true].map((v) => (
+                <button
+                  key={String(v)}
+                  type="button"
+                  role="radio"
+                  aria-checked={sat === v}
+                  onClick={() => {
+                    setSat(v);
+                    if (mapRef.current) setSatellite(mapRef.current, v);
+                  }}
+                  className={`rounded-full px-3 py-1.5 transition ${sat === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                >
+                  {v ? tx.viewSat : tx.viewMap}
+                </button>
+              ))}
+            </div>
           )}
+          {!ready && (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+              <Navigation className="h-4 w-4 animate-pulse text-primary" />
+              {tx.loading}
+            </div>
+          )}
+          {picked && <div className="lg:hidden">{card("absolute inset-x-3 bottom-3 overflow-hidden rounded-2xl border border-border/60 bg-background/95 shadow-2xl backdrop-blur sm:left-3 sm:right-auto sm:w-[360px]")}</div>}
         </div>
-        <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex min-h-0 min-w-0 flex-col gap-4">
+          {picked && (
+            <div className="hidden lg:block">
+              {card("relative overflow-hidden rounded-2xl border border-border/60 bg-surface")}
+            </div>
+          )}
           {data?.picks?.length ? (
-            <div className="rounded-2xl border border-border/60 bg-surface p-2">
+            <div className={`flex min-h-0 flex-col rounded-2xl border border-border/60 bg-surface p-2 ${picked ? "lg:hidden" : ""}`}>
               <p className="px-2 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {tx.picksTitle}
               </p>
-              <ul className="max-h-[340px] overflow-y-auto lg:max-h-[330px]">
+              <ul className="max-h-[340px] overflow-y-auto lg:max-h-none lg:min-h-0 lg:flex-1">
                 {data.picks.map((x) => {
                   const pk = pickKind(x);
                   const c = pk === "sight" ? SIGHT : COLOR[pk];
@@ -1132,7 +1140,7 @@ export function RouteMap({
               </ul>
             </div>
           ) : null}
-          <fieldset className="h-fit rounded-2xl border border-border/60 bg-surface p-3">
+          <fieldset className="h-fit shrink-0 rounded-2xl border border-border/60 bg-surface p-3">
             <legend className="sr-only">{tx.show}</legend>
             <p className="px-2 pb-1 pt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {tx.show}
