@@ -17,6 +17,10 @@ import { Img } from "./Img";
 // car park where motorhomes are allowed. In the data a free stopover is an "area" with f = 0.
 type Kind = "free" | "area" | "day" | "sight" | "camping" | "dump" | "water";
 const kindOf = (p: { k: Kind; f?: 0 | 1 }): Kind => (p.k === "area" && p.f === 0 ? "free" : p.k);
+// "Waste disposal" lists every place where a motorhome can empty its tanks and cassette:
+// the stand-alone service points and the areas and campsites with one (owner, 2026-12-08:
+// the filter showed 2 points while the list under the map named 30).
+const canDump = (p: { k: Kind; d?: 1 | number }): boolean => p.k === "dump" || !!p.d;
 interface Poi {
   k: Kind;
   n: string;
@@ -520,7 +524,10 @@ export function RouteMap({
       dump: 0,
       water: 0,
     };
-    data?.pois.forEach((p) => c[kindOf(p)]++);
+    data?.pois.forEach((p) => {
+      if (p.k !== "dump") c[kindOf(p)]++;
+      if (canDump(p)) c.dump++;
+    });
     return c;
   }, [data]);
 
@@ -599,7 +606,7 @@ export function RouteMap({
                 data: {
                   type: "FeatureCollection",
                   features: d.pois
-                    .filter((p) => kindOf(p) === k)
+                    .filter((p) => (k === "dump" ? canDump(p) : kindOf(p) === k))
                     .map((p) => ({
                       type: "Feature" as const,
                       properties: { ...p, p: undefined },
@@ -790,7 +797,12 @@ export function RouteMap({
                 setPicked({ kind: "stop", at, name: String(pr.n), index: String(pr.i) });
               else
                 setPicked({
-                  kind: hit.layer.id.slice(3) as Kind,
+                  // An area or campsite shown by the waste-disposal filter keeps its own name
+                  // ("Paid stopover"); its card lists the disposal among the services.
+                  kind:
+                    hit.layer.id === "rm-dump" && pr.k !== "dump"
+                      ? kindOf({ k: pr.k as Kind, f: pr.f as 0 | 1 | undefined })
+                      : (hit.layer.id.slice(3) as Kind),
                   at,
                   name: String(pr.n || ""),
                   poi: pr as Partial<Poi>,
