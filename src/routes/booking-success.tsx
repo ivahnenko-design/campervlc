@@ -1,4 +1,5 @@
 import { track } from "@/lib/analytics";
+import { clearDraft } from "@/lib/booking-draft";
 import { purchaseEvents } from "../../shared/purchase-events.js";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -41,6 +42,7 @@ function reportPurchase(sessionId: string, b: BookingSession) {
     // storage blocked: report anyway
   }
   for (const event of purchaseEvents(sessionId, b)) track(event.name, event.params);
+  clearDraft();
 }
 
 function useBookingSession() {
