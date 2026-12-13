@@ -606,6 +606,7 @@ export function BookingCalendar() {
               </div>
               <div className="flex gap-2">
                 <input
+                  name="promo"
                   value={promoInput}
                   onChange={(e) => {
                     setPromoInput(e.target.value);

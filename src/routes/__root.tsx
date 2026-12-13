@@ -1,10 +1,10 @@
+import { Head } from "@/components/Head";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
-  HeadContent,
   Scripts,
   useRouterState,
   retainSearchParams,
@@ -222,7 +222,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang={lang}>
       <head>
-        <HeadContent />
+        <Head />
       </head>
       <body>
         {children}

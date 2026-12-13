@@ -33,7 +33,7 @@
   --color-coral: var(--coral);
   --color-surface: var(--surface);
   --font-display: "Playfair Display", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Inter", "Inter Fallback", sans-serif;
   --font-mono: "DM Mono", monospace;
   --font-poster: "Archivo", "Roboto Condensed", "Inter", sans-serif;
 }

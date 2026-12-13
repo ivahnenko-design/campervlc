@@ -100,7 +100,8 @@ function RoutePageComponent() {
         <div className="relative w-full aspect-[16/6] overflow-hidden border-b border-border/40">
           <Img
             src={route.heroImage}
-            sizes="100vw"
+            // Phones: a 3x screen takes the 960px copy, not the 1600px one.
+            sizes="(min-width: 640px) 100vw, 300px"
             alt={t(route.heroTitle)}
             width={1920}
             height={720}

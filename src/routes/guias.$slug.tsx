@@ -65,7 +65,8 @@ function GuidePage() {
               <div className="w-full aspect-[16/9] overflow-hidden rounded-2xl border border-border/60">
                 <Img
                   src={hero.src}
-                  sizes="(min-width: 768px) 768px, 100vw"
+                  // The photo spans the 90% column; phones take the 960px copy.
+                  sizes="(min-width: 1024px) 90vw, (min-width: 480px) 100vw, 300px"
                   alt={guide.h1}
                   width={hero.width}
                   height={hero.height}
