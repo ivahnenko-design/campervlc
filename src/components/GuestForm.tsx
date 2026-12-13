@@ -72,14 +72,14 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label={t("booking.form_first")} error={errors.firstName?.message}>
+        <Field label={t("booking.form_first")} error={errors.firstName && t("booking.err_required")}>
           <input
             {...register("firstName")}
             placeholder={t("booking.form_first")}
             className={inputCls(!!errors.firstName)}
           />
         </Field>
-        <Field label={t("booking.form_last")} error={errors.lastName?.message}>
+        <Field label={t("booking.form_last")} error={errors.lastName && t("booking.err_required")}>
           <input
             {...register("lastName")}
             placeholder={t("booking.form_last")}
@@ -88,7 +88,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
         </Field>
       </div>
 
-      <Field label={t("booking.form_email")} error={errors.email?.message}>
+      <Field label={t("booking.form_email")} error={errors.email && t("booking.err_email")}>
         <input
           {...register("email")}
           type="email"
@@ -97,7 +97,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
         />
       </Field>
 
-      <Field label={t("booking.form_phone")} error={errors.phone?.message}>
+      <Field label={t("booking.form_phone")} error={errors.phone && t("booking.err_phone")}>
         <input
           {...register("phone")}
           type="tel"
@@ -107,7 +107,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
       </Field>
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label={t("booking.form_adults")} error={errors.adults?.message}>
+        <Field label={t("booking.form_adults")} error={errors.adults && t("booking.form_max_capacity")}>
           <select
             {...register("adults", { valueAsNumber: true })}
             className={inputCls(!!errors.adults)}
@@ -117,7 +117,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
             ))}
           </select>
         </Field>
-        <Field label={t("booking.form_children")} error={errors.children?.message}>
+        <Field label={t("booking.form_children")} error={errors.children && t("booking.form_max_capacity")}>
           <select
             {...register("children", { valueAsNumber: true })}
             className={inputCls(!!errors.children)}

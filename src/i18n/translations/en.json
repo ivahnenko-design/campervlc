@@ -167,6 +167,13 @@
     "step3_desc": "Pick up the camper in Valencia with a full walk-through and start your trip"
   },
   "booking": {
+    "pay_today": "You pay today",
+    "pay_at_pickup": "At pickup",
+    "security_deposit": "Security deposit before pickup (refundable)",
+    "free_cancel_24h": "Free cancellation for 24 hours after booking.",
+    "err_required": "Please fill in this field",
+    "err_email": "Check your email address",
+    "err_phone": "Enter your full phone number",
     "title": "Book your trip",
     "subtitle": "Pick your dates, add options and pay online. Confirmation arrives by email.",
     "eyebrow": "Booking",

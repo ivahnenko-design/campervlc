@@ -41,6 +41,8 @@ import { fetchYescapaBookedDates } from "@/lib/ical.functions";
 import { useQuery } from "@tanstack/react-query";
 import { GuestForm, type GuestData } from "./GuestForm";
 import { YescapaRating } from "./YescapaRating";
+import { daysUntil } from "../../shared/dates.js";
+import { FREE_CANCELLATION_MIN_DAYS } from "../../shared/cancellation.js";
 
 function isoDay(d: Date) {
   return format(d, "yyyy-MM-dd");
@@ -616,12 +618,38 @@ export function BookingCalendar() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Deposit note */}
-            <p className="mt-3 text-center text-xs text-muted-foreground">
-              {prepaymentOption === "full"
-                ? t("booking.full_payment_note")
-                : t("booking.deposit_note")}
-            </p>
+            {/* What is paid when, the security deposit and cancellation: next to the pay button. */}
+            {price && canSubmit ? (
+              <div className="mt-3 space-y-1 text-sm">
+                <div className="flex justify-between gap-3 font-semibold text-foreground">
+                  <span>{t("booking.pay_today")}</span>
+                  <span className="font-mono-num">{price.depositAmount} €</span>
+                </div>
+                {price.remainingAmount > 0 && (
+                  <Row label={t("booking.pay_at_pickup")} value={`${price.remainingAmount} €`} />
+                )}
+                <Row label={t("booking.security_deposit")} value="900 €" />
+                <p className="pt-1 text-xs text-muted-foreground">
+                  {daysUntil(format(range.start!, "yyyy-MM-dd"), Date.now()) >
+                    FREE_CANCELLATION_MIN_DAYS && <>{t("booking.free_cancel_24h")} </>}
+                  <Link
+                    to="/condiciones"
+                    hash="cancelacion"
+                    target="_blank"
+                    rel="noopener"
+                    className="underline underline-offset-2 hover:text-primary"
+                  >
+                    {t("booking.see_cancellation_policy")}
+                  </Link>
+                </p>
+              </div>
+            ) : (
+              <p className="mt-3 text-center text-xs text-muted-foreground">
+                {prepaymentOption === "full"
+                  ? t("booking.full_payment_note")
+                  : t("booking.deposit_note")}
+              </p>
+            )}
 
             {/* Rental conditions (required) with the pay button beside them */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -680,6 +708,7 @@ export function BookingCalendar() {
                   {prepaymentOption === "full"
                     ? t("booking.cta_full_payment")
                     : t("booking.cta_deposit")}
+                  {price && canSubmit ? ` · ${price.depositAmount} €` : ""}
                 </button>
               )}
             </div>
@@ -853,9 +882,9 @@ function Row({
   iva?: string;
 }) {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between gap-3">
       <span className="text-muted-foreground">{label}</span>
-      <span className={`font-mono-num ${accent ? "text-coral" : "text-foreground"}`}>
+      <span className={`font-mono-num shrink-0 whitespace-nowrap ${accent ? "text-coral" : "text-foreground"}`}>
         {value}
         {iva && <span className="ml-1 text-xs text-muted-foreground">{iva}</span>}
       </span>
