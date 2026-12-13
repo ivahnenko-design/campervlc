@@ -328,7 +328,9 @@ export function Hero() {
                       src={CARD_PHOTO[r.id]}
                       alt=""
                       loading="lazy"
-                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                      // Phones: ask for less than the full width so a 3x screen takes the 960px copy,
+                      // not the 1200-1600px one; the photo sits under a dark gradient.
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 300px"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/10" />

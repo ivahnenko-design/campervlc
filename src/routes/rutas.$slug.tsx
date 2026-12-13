@@ -88,7 +88,7 @@ function RoutePageComponent() {
           </h1>
           <p className="mt-5 text-lg text-muted-foreground">{t(route.heroSubtitle)}</p>
 
-          <p className="mt-5 flex items-start gap-1.5 text-xs text-muted-foreground/70">
+          <p className="mt-5 flex items-start gap-1.5 text-xs text-muted-foreground">
             <BadgeCheck className="h-3.5 w-3.5 shrink-0 mt-px text-primary/60" aria-hidden="true" />
             <span>{byline}</span>
           </p>

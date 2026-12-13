@@ -1154,7 +1154,7 @@ export function RouteMap({
                 row(k, tx.kinds[k], COLOR[k], data ? counts[k] : undefined),
               )}
             </div>
-            <p className="mt-2 border-t border-border/40 px-2 pt-3 text-xs leading-relaxed text-muted-foreground/70">
+            <p className="mt-2 border-t border-border/40 px-2 pt-3 text-xs leading-relaxed text-muted-foreground">
               {/* Area maps draw the checked list (service-places.json), not raw OpenStreetMap. */}
               {area ? PLACES_TEXT[lang].warn : tx.source}
             </p>

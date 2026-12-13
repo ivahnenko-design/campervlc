@@ -694,7 +694,7 @@ export function BookingCalendar() {
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <span className="text-sm text-muted-foreground">{t("booking.total")}</span>
                   <span className="flex flex-wrap items-baseline justify-end gap-x-3">
-                    <span className="font-mono-num text-sm text-muted-foreground/70">
+                    <span className="font-mono-num text-sm text-muted-foreground">
                       {finalTotal} € {t("booking.iva")}
                     </span>
                     <span className="font-mono-num text-3xl font-bold text-primary drop-shadow-[0_0_14px_rgba(251,191,36,0.35)]">
