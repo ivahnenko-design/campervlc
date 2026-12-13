@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, MapPin, Lightbulb, ChevronLeft, BadgeCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { StickyBookButton } from "@/components/StickyBookButton";
 import type { Lang } from "@/data/routes-content";
 import { RouteMap, hasRouteMap } from "@/components/RouteMap";
 import { Img } from "@/components/Img";
@@ -254,6 +255,7 @@ function RoutePageComponent() {
       </main>
 
       <Footer />
+      <StickyBookButton />
     </div>
   );
 }

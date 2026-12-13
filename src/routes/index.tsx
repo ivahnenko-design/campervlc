@@ -10,6 +10,7 @@ import { Reviews } from "@/components/Reviews";
 import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { StickyBookButton } from "@/components/StickyBookButton";
 
 export const Route = createFileRoute("/")({
   // Rendered per language on the server so Google sees a matching title,
@@ -34,6 +35,7 @@ function Index() {
         <Contact />
       </main>
       <Footer />
+      <StickyBookButton />
     </div>
   );
 }
