@@ -34,8 +34,8 @@ export function StickyBookButton() {
     };
   }, [pathname]);
 
-  // Staff screens and the signing kiosk have nothing to sell.
-  if (!show || /^\/(admin|gestor|sign)\b/.test(pathname)) return null;
+  // No button on staff screens, nor over the forms of an existing booking or a review.
+  if (!show || /^\/(admin|gestor|sign|manage-booking|cancel-booking|review)\b/.test(pathname)) return null;
 
   return (
     <a
