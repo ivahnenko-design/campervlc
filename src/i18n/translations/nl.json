@@ -167,6 +167,13 @@
     "step3_desc": "Haal de camper op in Valencia met volledige uitleg en vertrek"
   },
   "booking": {
+    "pay_today": "Vandaag betaal je",
+    "pay_at_pickup": "Bij het ophalen",
+    "security_deposit": "Borg vóór de overdracht (krijg je terug)",
+    "free_cancel_24h": "Gratis annuleren tot 24 uur na het boeken.",
+    "err_required": "Vul dit veld in",
+    "err_email": "Controleer je e-mailadres",
+    "err_phone": "Vul je volledige telefoonnummer in",
     "title": "Boek je reis",
     "subtitle": "Kies je data, voeg opties toe en betaal online. De bevestiging komt per e-mail.",
     "eyebrow": "Boeking",

@@ -167,6 +167,13 @@
     "step3_desc": "Recoge la camper en Valencia con explicación completa y empieza tu viaje"
   },
   "booking": {
+    "pay_today": "Hoy pagas",
+    "pay_at_pickup": "Al recoger",
+    "security_deposit": "Fianza antes de la entrega (se devuelve)",
+    "free_cancel_24h": "Cancelación gratuita durante 24 h tras reservar.",
+    "err_required": "Rellena este campo",
+    "err_email": "Revisa tu correo electrónico",
+    "err_phone": "Escribe tu número de teléfono completo",
     "title": "Reserva tu viaje",
     "subtitle": "Elige las fechas, añade opciones y paga online; recibirás la confirmación por email.",
     "eyebrow": "Reserva",

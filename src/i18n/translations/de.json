@@ -167,6 +167,13 @@
     "step3_desc": "Hol den Camper in Valencia mit vollständiger Einweisung ab und los geht's"
   },
   "booking": {
+    "pay_today": "Heute zahlst du",
+    "pay_at_pickup": "Bei der Abholung",
+    "security_deposit": "Kaution vor der Übergabe (wird erstattet)",
+    "free_cancel_24h": "Kostenlose Stornierung bis 24 Stunden nach der Buchung.",
+    "err_required": "Bitte fülle dieses Feld aus",
+    "err_email": "Prüfe deine E-Mail-Adresse",
+    "err_phone": "Gib deine vollständige Telefonnummer ein",
     "title": "Buche deine Reise",
     "subtitle": "Wähle deine Daten, füge Optionen hinzu und zahle online. Die Bestätigung kommt per E-Mail.",
     "eyebrow": "Buchung",

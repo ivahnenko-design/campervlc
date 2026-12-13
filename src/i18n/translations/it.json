@@ -167,6 +167,13 @@
     "step3_desc": "Ritira il camper a Valencia con consegna completa e parti"
   },
   "booking": {
+    "pay_today": "Paghi oggi",
+    "pay_at_pickup": "Al ritiro",
+    "security_deposit": "Cauzione prima della consegna (rimborsabile)",
+    "free_cancel_24h": "Cancellazione gratuita entro 24 ore dalla prenotazione.",
+    "err_required": "Compila questo campo",
+    "err_email": "Controlla il tuo indirizzo email",
+    "err_phone": "Inserisci il numero di telefono completo",
     "title": "Prenota il tuo viaggio",
     "subtitle": "Scegli le date, aggiungi le opzioni e paga online: la conferma arriva via email.",
     "eyebrow": "Prenotazione",

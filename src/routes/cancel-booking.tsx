@@ -222,7 +222,7 @@ function CancelBookingPage() {
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 placeholder="000000"
-                className={inputCls(false) + " tracking-[0.4em] text-center text-lg"}
+                className={inputCls(false) + " tracking-[0.4em] text-center text-lg sm:text-lg"}
               />
             </Field>
             {errKey && <p className="text-sm text-rose-500">{t(errKey)}</p>}

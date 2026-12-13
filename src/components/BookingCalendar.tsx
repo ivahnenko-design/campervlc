@@ -13,8 +13,7 @@ import {
   isSameDay,
   isWithinInterval,
   startOfMonth,
-  startOfDay,
-} from "date-fns";
+  startOfDay, parseISO } from "date-fns";
 import { ChevronLeft, ChevronRight, CreditCard, Sparkles, Tag } from "lucide-react";
 import { SectionHeader } from "./Fleet";
 import { EXCLUSIVE_EXTRA_GROUPS, EXTRAS, type ExtraId } from "@/data/fleet";
@@ -41,6 +40,9 @@ import { fetchYescapaBookedDates } from "@/lib/ical.functions";
 import { useQuery } from "@tanstack/react-query";
 import { GuestForm, type GuestData } from "./GuestForm";
 import { YescapaRating } from "./YescapaRating";
+import { readDraft, saveDraft } from "@/lib/booking-draft";
+import { daysUntil } from "../../shared/dates.js";
+import { FREE_CANCELLATION_MIN_DAYS } from "../../shared/cancellation.js";
 
 function isoDay(d: Date) {
   return format(d, "yyyy-MM-dd");
@@ -79,6 +81,19 @@ function useBookedSet(vehicleId: string) {
     for (const d of own?.dates ?? []) set.add(d);
     return set;
   }, [data, own]);
+}
+
+interface BookingDraft {
+  vehicleId: string;
+  start: string | null;
+  end: string | null;
+  pickupTime: string;
+  returnTime: string;
+  extraIds: ExtraId[];
+  prepaymentOption: PrepaymentOption;
+  promoCode: string | null;
+  acceptedTerms: boolean;
+  showForm: boolean;
 }
 
 interface Range {
@@ -265,6 +280,80 @@ export function BookingCalendar() {
   const canPay = Boolean(canSubmit && acceptedTerms);
 
   const [showForm, setShowForm] = useState(false);
+
+  // Coming back from the payment page: put the choice back, then keep it up to date.
+  const [draftRead, setDraftRead] = useState(false);
+  useEffect(() => {
+    const d = readDraft<BookingDraft>();
+    if (d.vehicleId === camper.id && d.start && d.end) {
+      const start = parseISO(d.start);
+      const end = parseISO(d.end);
+      if (!isBefore(start, today)) {
+        setRange({ start, end });
+        setMonthBase(startOfMonth(start));
+        if (d.pickupTime) setPickupTime(d.pickupTime);
+        if (d.returnTime) setReturnTime(d.returnTime);
+        if (d.extraIds) setSelectedExtras(new Set(d.extraIds));
+        if (d.prepaymentOption) setPrepaymentOption(d.prepaymentOption);
+        // Ask the server again: a code can expire while the guest is away.
+        if (d.promoCode) {
+          const code = d.promoCode;
+          setPromoInput(code);
+          fetch(`/api/contract?scope=promo&code=${encodeURIComponent(code)}`)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              const pct = Number(data?.pct) || 0;
+              if (pct <= 0) return;
+              setAppliedPromoCode(code);
+              setAppliedPromoPct(pct);
+              setPromoStatus("valid");
+            })
+            .catch(() => {});
+        }
+        setAcceptedTerms(!!d.acceptedTerms);
+        setShowForm(!!d.showForm);
+      }
+    }
+    setDraftRead(true);
+    // Only once, on the first load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!draftRead) return;
+    saveDraft({
+      vehicleId: camper.id,
+      start: range.start ? isoDay(range.start) : null,
+      end: range.end ? isoDay(range.end) : null,
+      pickupTime,
+      returnTime,
+      extraIds: Array.from(selectedExtras),
+      prepaymentOption,
+      promoCode: appliedPromoCode,
+      acceptedTerms,
+      showForm,
+    } satisfies BookingDraft);
+  }, [
+    draftRead,
+    camper.id,
+    range,
+    pickupTime,
+    returnTime,
+    selectedExtras,
+    prepaymentOption,
+    appliedPromoCode,
+    acceptedTerms,
+    showForm,
+  ]);
+  // A restored (or long open) choice can be taken by someone else meanwhile.
+  useEffect(() => {
+    if (!range.start || !range.end) return;
+    for (let day = range.start; !isBefore(range.end, day); day = addDays(day, 1)) {
+      if (booked.has(isoDay(day))) {
+        setRange({ start: null, end: null });
+        return;
+      }
+    }
+  }, [booked, range]);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
@@ -327,7 +416,7 @@ export function BookingCalendar() {
         <YescapaRating vehicleId={camper.id} className="mt-3" />
         <CitySwitch className="mt-6" />
 
-        <div className="mt-6 grid gap-4 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+        <div className="mt-6 grid gap-4 lg:grid-cols-[1.3fr_1fr] lg:grid-rows-[auto_1fr] lg:items-start">
           {/* Calendar + pickup/return time */}
           <div className="rounded-2xl border border-border/60 bg-surface p-5 sm:p-7 lg:p-5">
             <div className="flex items-center justify-between">
@@ -411,8 +500,9 @@ export function BookingCalendar() {
             </p>
           </div>
 
-          {/* Summary: last on phones so the extras come before the pay button */}
-          <div className="order-last rounded-2xl border border-border/60 bg-surface p-5 sm:p-7 lg:order-none lg:p-5">
+          {/* Summary: last on phones so the extras come before the pay button; on wide screens
+              it stands beside the calendar and the extras */}
+          <div className="order-last rounded-2xl border border-border/60 bg-surface p-5 sm:p-7 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:p-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary/80">
                 <Sparkles className="h-3.5 w-3.5" />
@@ -616,12 +706,40 @@ export function BookingCalendar() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Deposit note */}
-            <p className="mt-3 text-center text-xs text-muted-foreground">
-              {prepaymentOption === "full"
-                ? t("booking.full_payment_note")
-                : t("booking.deposit_note")}
-            </p>
+            {/* What is paid when, the security deposit and cancellation: next to the pay button. */}
+            {price && canSubmit ? (
+              <div className="mt-3 space-y-1 text-sm">
+                <div className="flex justify-between gap-3 font-semibold text-foreground">
+                  <span>{t("booking.pay_today")}</span>
+                  <span className="font-mono-num">{price.depositAmount} €</span>
+                </div>
+                {price.remainingAmount > 0 && (
+                  <Row label={t("booking.pay_at_pickup")} value={`${price.remainingAmount} €`} />
+                )}
+                <Row label={t("booking.security_deposit")} value="900 €" />
+                <p className="pt-1 text-xs text-muted-foreground">
+                  {/* One day of margin: the conditions count the days left at the moment
+                      of cancelling, which can be the day after booking. */}
+                  {daysUntil(format(range.start!, "yyyy-MM-dd"), Date.now()) >
+                    FREE_CANCELLATION_MIN_DAYS + 1 && <>{t("booking.free_cancel_24h")} </>}
+                  <Link
+                    to="/condiciones"
+                    hash="cancelacion"
+                    target="_blank"
+                    rel="noopener"
+                    className="underline underline-offset-2 hover:text-primary"
+                  >
+                    {t("booking.see_cancellation_policy")}
+                  </Link>
+                </p>
+              </div>
+            ) : (
+              <p className="mt-3 text-center text-xs text-muted-foreground">
+                {prepaymentOption === "full"
+                  ? t("booking.full_payment_note")
+                  : t("booking.deposit_note")}
+              </p>
+            )}
 
             {/* Rental conditions (required) with the pay button beside them */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -680,6 +798,7 @@ export function BookingCalendar() {
                   {prepaymentOption === "full"
                     ? t("booking.cta_full_payment")
                     : t("booking.cta_deposit")}
+                  {price && canSubmit ? ` · ${price.depositAmount} €` : ""}
                 </button>
               )}
             </div>
@@ -696,13 +815,13 @@ export function BookingCalendar() {
           </div>
 
           {/* Options: full width under the calendar and the summary */}
-          <div className="rounded-2xl border border-border/60 bg-surface p-5 sm:p-7 lg:col-span-2 lg:p-5">
+          <div className="rounded-2xl border border-border/60 bg-surface p-5 sm:p-7 lg:col-start-1 lg:p-5">
             {/* Extras */}
             <div>
               <div className="mb-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 {t("extras.title")}
               </div>
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-2 sm:grid-cols-2">
                 {EXTRAS.filter((e) => !e.mandatory && !isMileage(e.id)).map((e) => (
                   <OptionRow
                     key={e.id}
@@ -721,7 +840,7 @@ export function BookingCalendar() {
               <div className="mb-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 {t("extras.mileage")}
               </div>
-              <div className="grid gap-2 sm:grid-cols-3">
+              <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
                 <OptionRow
                   radio
                   active={!mileagePlan}
@@ -853,9 +972,9 @@ function Row({
   iva?: string;
 }) {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between gap-3">
       <span className="text-muted-foreground">{label}</span>
-      <span className={`font-mono-num ${accent ? "text-coral" : "text-foreground"}`}>
+      <span className={`font-mono-num shrink-0 whitespace-nowrap ${accent ? "text-coral" : "text-foreground"}`}>
         {value}
         {iva && <span className="ml-1 text-xs text-muted-foreground">{iva}</span>}
       </span>

@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
+import { readDraft, saveDraft } from "@/lib/booking-draft";
 
 const MAX_CAPACITY = 5;
 
@@ -39,8 +40,14 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
     formState: { errors },
   } = useForm<GuestData>({
     resolver: zodResolver(schema),
-    defaultValues: { adults: 2, children: 0 },
+    // What was already typed, if the guest comes back from the payment page.
+    defaultValues: { adults: 2, children: 0, ...readDraft<{ guest: GuestData }>().guest },
   });
+
+  useEffect(() => {
+    const sub = watch((guest) => saveDraft({ guest }));
+    return () => sub.unsubscribe();
+  }, [watch]);
 
   const adultsValue = watch("adults");
   const childrenValue = watch("children");
@@ -72,34 +79,38 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label={t("booking.form_first")} error={errors.firstName?.message}>
+        <Field label={t("booking.form_first")} error={errors.firstName && t("booking.err_required")}>
           <input
             {...register("firstName")}
+            autoComplete="given-name"
             placeholder={t("booking.form_first")}
             className={inputCls(!!errors.firstName)}
           />
         </Field>
-        <Field label={t("booking.form_last")} error={errors.lastName?.message}>
+        <Field label={t("booking.form_last")} error={errors.lastName && t("booking.err_required")}>
           <input
             {...register("lastName")}
+            autoComplete="family-name"
             placeholder={t("booking.form_last")}
             className={inputCls(!!errors.lastName)}
           />
         </Field>
       </div>
 
-      <Field label={t("booking.form_email")} error={errors.email?.message}>
+      <Field label={t("booking.form_email")} error={errors.email && t("booking.err_email")}>
         <input
           {...register("email")}
+          autoComplete="email"
           type="email"
           placeholder="you@example.com"
           className={inputCls(!!errors.email)}
         />
       </Field>
 
-      <Field label={t("booking.form_phone")} error={errors.phone?.message}>
+      <Field label={t("booking.form_phone")} error={errors.phone && t("booking.err_phone")}>
         <input
           {...register("phone")}
+          autoComplete="tel"
           type="tel"
           placeholder="+34 600 000 000"
           className={inputCls(!!errors.phone)}
@@ -107,7 +118,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
       </Field>
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label={t("booking.form_adults")} error={errors.adults?.message}>
+        <Field label={t("booking.form_adults")} error={errors.adults && t("booking.form_max_capacity")}>
           <select
             {...register("adults", { valueAsNumber: true })}
             className={inputCls(!!errors.adults)}
@@ -117,7 +128,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
             ))}
           </select>
         </Field>
-        <Field label={t("booking.form_children")} error={errors.children?.message}>
+        <Field label={t("booking.form_children")} error={errors.children && t("booking.form_max_capacity")}>
           <select
             {...register("children", { valueAsNumber: true })}
             className={inputCls(!!errors.children)}
@@ -152,7 +163,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
 }
 
 export function inputCls(hasError: boolean) {
-  return `w-full rounded-lg border px-3 py-2 text-sm bg-background/60 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary ${
+  return `w-full rounded-lg border px-3 py-2 text-base sm:text-sm bg-background/60 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary ${
     hasError ? "border-rose-500" : "border-border/60"
   }`;
 }

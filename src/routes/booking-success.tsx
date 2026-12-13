@@ -1,4 +1,5 @@
 import { track } from "@/lib/analytics";
+import { clearDraft } from "@/lib/booking-draft";
 import { purchaseEvents } from "../../shared/purchase-events.js";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -53,6 +54,9 @@ function useBookingSession() {
       setLoading(false);
       return;
     }
+
+    // Paid: the draft is not needed even if loading the booking fails.
+    clearDraft();
 
     let cancelled = false;
     let attempt = 0;
