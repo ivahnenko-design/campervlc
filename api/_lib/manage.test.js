@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { planChange } from "../../shared/booking-changes.js";
 import assert from "node:assert/strict";
 import { calculateQuote, parseIsoDate } from "../../shared/pricing.js";
 import { createMemoryStore } from "./store.js";
@@ -16,7 +17,7 @@ function makeBooking(o = {}) {
     startDate: "2026-11-16", endDate: "2026-11-23", pickupTime: "10:00", returnTime: "10:00",
     extraIds: ["cleaning_fee"], prepaymentOption: "full", promoCode: null,
     paymentIntentId: "pi_original", guestEmail: "Guest@Example.com", guestFirstName: "Ana", guestLastName: "Gil",
-    guestPhone: "+34600", adults: 2, children: 0, ...o,
+    guestPhone: "+34600", adults: 2, children: 0, mountainTrip: false, ...o,
   };
   const q = calculateQuote({ start: parseIsoDate(b.startDate), end: parseIsoDate(b.endDate), pickupTime: b.pickupTime, returnTime: b.returnTime, extraIds: b.extraIds, prepaymentOption: b.prepaymentOption });
   return { ...b, nights: q.nights, totalWithIva: q.finalTotalWithIva, depositAmount: q.depositAmount, remainingAmount: q.remainingAmount };
@@ -264,4 +265,13 @@ test("charge change: pending-payment save survives a write conflict", async () =
   const r = await change(h, "cs_test_1", { action: "apply", changeId: "chg_abcdefgh7", change: req, expectedNewTotal: plan.newTotal, confirm: true });
   assert.equal(r.json.result, "checkout");
   assert.equal((await base.store.getBooking("cs_test_1")).booking.pendingChange.changeId, "chg_abcdefgh7");
+});
+
+test("winter dates: an unanswered booking is asked; yes adds the chains", () => {
+  const b = makeBooking({ mountainTrip: null });
+  const nowMs = Date.parse("2026-10-07T10:00:00Z");
+  const asked = planChange({ booking: b, request: { endDate: "2026-11-24" }, nowMs });
+  assert.ok(asked.errors.some((e) => e.code === "mountain_trip_required"));
+  const yes = planChange({ booking: b, request: { endDate: "2026-11-24", mountainTrip: true }, nowMs });
+  assert.ok(yes.ok && yes.plan.addedExtraIds.includes("snow_chains"));
 });

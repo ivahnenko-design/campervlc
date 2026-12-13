@@ -31,6 +31,7 @@ function makeBooking(overrides) {
     promoCode: null,
     paymentIntentId: "pi_original",
     guestEmail: "guest@example.com",
+    mountainTrip: false,
     ...overrides,
   };
   // Store the amounts the original checkout would have produced.

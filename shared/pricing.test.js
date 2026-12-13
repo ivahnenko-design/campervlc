@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   calculatePrice,
   calculateQuote,
+  isSnowSeason,
+  asksMountainTrip,
   prepaymentPctFor,
   excessHours,
   getPriceForDate,
@@ -224,4 +226,22 @@ test("'from' price: cheapest low season among the given campers, McLouis by defa
   assert.equal(lowestLowPrice(["vlc-yearling"]), 99);
   assert.equal(lowestLowPrice([]), 99);
   assert.equal(lowestLowPrice(["vlc-yearling", "alc-partner"]), 90);
+});
+
+test("winter trip to France or Andorra requires snow chains", () => {
+  const winter = { start: new Date(2027, 0, 11), end: new Date(2027, 0, 15), vehicleId: "vlc-yearling" };
+  const without = calculateQuote(winter);
+  const required = calculateQuote({ ...winter, mountainTrip: true });
+  assert.ok(required.cleanExtraIds.includes("snow_chains"));
+  assert.equal(required.extrasTotal - without.extrasTotal, 40);
+  assert.ok(!calculateQuote({ ...winter, mountainTrip: false }).cleanExtraIds.includes("snow_chains"));
+  // Summer: the answer changes nothing, chains stay a free choice.
+  const summer = { start: new Date(2027, 5, 7), end: new Date(2027, 5, 12), mountainTrip: true };
+  assert.deepEqual(calculateQuote(summer).cleanExtraIds, []);
+  // Season edges: one day inside counts.
+  assert.ok(isSnowSeason(new Date(2027, 9, 28), new Date(2027, 10, 1)));
+  assert.ok(isSnowSeason(new Date(2027, 2, 31), new Date(2027, 3, 5)));
+  assert.ok(!isSnowSeason(new Date(2027, 3, 1), new Date(2027, 9, 31)));
+  // The Knaus carries no chains, so nothing is asked or added.
+  assert.ok(!asksMountainTrip(winter.start, winter.end, "alc-partner"));
 });

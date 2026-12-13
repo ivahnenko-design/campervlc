@@ -7,7 +7,7 @@ import { GOOGLE_REVIEW_URL } from "@/lib/constants";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Field, inputCls } from "@/components/GuestForm";
-import { EXCLUSIVE_EXTRA_GROUPS, EXTRAS, TIME_OPTIONS, extrasFor } from "@/utils/pricing";
+import { EXCLUSIVE_EXTRA_GROUPS, EXTRAS, TIME_OPTIONS, extrasFor, asksMountainTrip, parseIsoDate } from "@/utils/pricing";
 
 export const Route = createFileRoute("/manage-booking")({
   validateSearch: (s: Record<string, unknown>): { ref?: string; change?: string } => ({
@@ -26,6 +26,7 @@ export const Route = createFileRoute("/manage-booking")({
 interface BookingView {
   bookingRef: string;
   status: string;
+  mountainTrip: boolean | null;
   guestFirstName: string;
   adults: number;
   children: number;
@@ -72,9 +73,17 @@ interface Form {
   pickupTime: string;
   returnTime: string;
   extraIds: string[];
+  mountainTrip: boolean | null;
 }
 
 const OPTIONAL_EXTRAS = EXTRAS.filter((e) => !e.mandatory);
+
+/** Whether the dates in the form need the France / Andorra answer. */
+function asksFor(form: Form, vehicleId: string | undefined) {
+  const start = parseIsoDate(form.startDate);
+  const end = parseIsoDate(form.endDate);
+  return !!start && !!end && asksMountainTrip(start, end, vehicleId);
+}
 
 async function post(url: string, body: unknown) {
   const res = await fetch(url, {
@@ -115,6 +124,7 @@ function ManageBookingPage() {
       case "invalid_dates":
       case "invalid_time": return t("manage.e_invalid");
       case "no_changes": return t("manage.e_no_changes");
+      case "mountain_trip_required": return t("manage.e_mountain");
       case "pending_payment": return t("manage.pending");
       case "cancelled": return t("manage.cancelled");
       case "cutoff_passed": return t("manage.closed", { phone: e.whatsapp ?? "+34 624 038 085" });
@@ -141,6 +151,7 @@ function ManageBookingPage() {
     pickupTime: b.pickupTime,
     returnTime: b.returnTime,
     extraIds: b.extraIds.filter((id) => OPTIONAL_EXTRAS.some((e) => e.id === id)),
+    mountainTrip: b.mountainTrip,
   });
 
   const onLookup = async (e: React.FormEvent) => {
@@ -329,17 +340,34 @@ function ManageBookingPage() {
                   </Field>
                 </div>
 
+                {asksFor(form, booking.vehicleId) && (
+                  <fieldset className="rounded-lg border border-primary/50 bg-primary/10 px-3 py-2.5 text-sm">
+                    <legend className="sr-only">{t("booking.mountain_question")}</legend>
+                    <p className="font-medium" aria-hidden="true">{t("booking.mountain_question")}</p>
+                    <div className="mt-2 flex gap-4">
+                      {[true, false].map((answer) => (
+                        <label key={String(answer)} className="flex cursor-pointer items-center gap-2">
+                          <input type="radio" name="mountain-trip" checked={form.mountainTrip === answer} onChange={() => { setForm({ ...form, mountainTrip: answer }); setPlan(null); }} className="h-4 w-4 accent-primary" />
+                          {t(answer ? "booking.mountain_yes" : "booking.mountain_no")}
+                        </label>
+                      ))}
+                    </div>
+                    <p className="mt-1.5 text-xs text-muted-foreground">{t("booking.mountain_note")}</p>
+                  </fieldset>
+                )}
+
                 <div>
                   <h3 className="mb-1 text-sm font-medium">{t("manage.extras_title")}</h3>
                   <p className="mb-2 text-xs text-muted-foreground">{t("manage.extras_note")}</p>
                   <div className="space-y-1.5">
                     {OPTIONAL_EXTRAS.filter((e) => extrasFor(booking?.vehicleId).some((x) => x.id === e.id)).map((e) => {
-                      const active = form.extraIds.includes(e.id);
+                      const required = e.id === "snow_chains" && form.mountainTrip === true && asksFor(form, booking.vehicleId);
+                      const active = required || form.extraIds.includes(e.id);
                       return (
                         <label key={e.id} className={`flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-sm ${active ? "border-primary/60 bg-primary/10" : "border-border/40 bg-background/40 text-muted-foreground"}`}>
                           <span className="flex items-center gap-2">
-                            <input type="checkbox" checked={active} onChange={() => toggleExtra(e.id)} className="h-4 w-4 accent-primary" />
-                            {extraName(e.id)}
+                            <input type="checkbox" checked={active} disabled={required} onChange={() => toggleExtra(e.id)} className="h-4 w-4 accent-primary" />
+                            {extraName(e.id)}{required ? ` · ${t("extras.required")}` : ""}
                           </span>
                           <span className="font-mono-num text-xs">{e.price} €{e.perNight ? ` ${t("extras.perNight")}` : ""}</span>
                         </label>

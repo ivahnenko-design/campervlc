@@ -102,6 +102,7 @@ const EXTRA_CHOICES = [
   "festival",
   "extra_driver",
   "pet",
+  "snow_chains",
 ];
 const STAFF_NAME_KEY = "campervlcActaStaffName";
 

@@ -237,7 +237,14 @@
     "promo_discount_row": "Kortingscode ({{code}})",
     "terms_accept": "Ik heb de <terms>huurvoorwaarden</terms> gelezen",
     "terms_required": "Bevestig dat je de huurvoorwaarden hebt gelezen om verder te gaan.",
-    "member_discount_used": "De korting voor de eerste boeking is al gebruikt voor deze naam, dit telefoonnummer of e-mailadres. De prijs is zonder korting herberekend. Controleer het totaal en klik opnieuw op Betalen."
+    "member_discount_used": "De korting voor de eerste boeking is al gebruikt voor deze naam, dit telefoonnummer of e-mailadres. De prijs is zonder korting herberekend. Controleer het totaal en klik opnieuw op Betalen.",
+    "mountain_question": "Ga je naar Frankrijk of Andorra?",
+    "mountain_yes": "Ja",
+    "mountain_no": "Nee",
+    "mountain_note": "Van 1 november tot en met 31 maart zijn kettingen voor deze landen verplicht: € 40 + btw per reis. Voor een rit buiten Spanje heb je vooraf onze schriftelijke toestemming nodig.",
+    "portugal_question": "Ga je naar Portugal?",
+    "portugal_note": "Daar wordt op veel wegen de tol elektronisch via het kenteken geïnd. Bij de overdracht blokkeren we samen met de borg nog € {{amount}} op je kaart en geven we dat vrij zodra je de betaling laat zien.",
+    "portugal_hold": "Blokkering voor Portugal bij overdracht"
   },
   "extras": {
     "title": "Optionele extra's",
@@ -266,7 +273,9 @@
     "km_200": "Tot 200 km/nacht in plaats van 100",
     "km_unlimited": "Onbeperkte kilometers",
     "sup_board": "SUP-board",
-    "pet": "Huisdier"
+    "pet": "Huisdier",
+    "snow_chains": "Michelin Easy Grip Evolution 13 sneeuwkettingen",
+    "required": "verplicht"
   },
   "routes": {
     "title": "Populaire routes vanuit Valencia",
@@ -548,7 +557,8 @@
     "e_no_changes": "Je hebt nog niets gewijzigd.",
     "e_availability": "We konden de beschikbaarheid nu niet controleren. Probeer het zo meteen opnieuw.",
     "cancel_btn": "Deze boeking annuleren",
-    "cancel_link": "Liever annuleren?"
+    "cancel_link": "Liever annuleren?",
+    "e_mountain": "Je reis valt in de winter: geef aan of je naar Frankrijk of Andorra gaat."
   },
   "auth": {
     "banner_text": "Log in en krijg {{pct}} % korting op je eerste boeking",

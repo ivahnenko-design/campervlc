@@ -95,6 +95,7 @@ export const EXTRA_LABELS = {
   festival: { es: "Pack festival", ru: "Фестивальный пакет" },
   extra_driver: { es: "Conductor adicional", ru: "Доп. водитель" },
   pet: { es: "Mascota", ru: "Питомец" },
+  snow_chains: { es: "Cadenas de nieve", ru: "Цепи противоскольжения" },
   km_200: { es: "200 km por noche", ru: "200 км в сутки" },
   km_unlimited: { es: "Kilometraje ilimitado", ru: "Безлимитный пробег" },
 };

@@ -1,3 +1,4 @@
+import { PORTUGAL_HOLD_EUR } from "../shared/pricing.js";
 import { autoCreateContract } from "./_lib/contract-auto.js";
 import { createContractStore } from "./_lib/contracts.js";
 import { getSigningProvider } from "./_lib/signing-provider.js";
@@ -289,7 +290,7 @@ async function sendOwnerEmail(booking) {
       <p><strong>Dates:</strong> ${formatDateRange(booking)} (${nights} nights)</p>
       ${lateReturnLine}
       <p><strong>Adults:</strong> ${esc(adults)} · <strong>Children:</strong> ${esc(children)}</p>
-      <p><strong>Extras:</strong> ${esc((extraIds || []).join(", ")) || "none"}</p>
+      <p><strong>Extras:</strong> ${esc((extraIds || []).join(", ")) || "none"}</p>${booking.portugalTrip ? `<p><strong>Portugal:</strong> block €${PORTUGAL_HOLD_EUR} on the card at handover</p>` : ""}
       <p><strong>Message:</strong> ${esc(message) || "—"}</p>
       <hr />
       <p><strong>Payment option:</strong> ${isFullPayment ? "100% paid now" : "50% deposit"}</p>
@@ -386,6 +387,8 @@ export default async function handler(req, res) {
       lateReturnHours: m.lateReturnHours ? Number(m.lateReturnHours) : 0,
       lateReturnSurcharge: m.lateReturnSurcharge ? Number(m.lateReturnSurcharge) : 0,
       extraIds: m.extraIds ? m.extraIds.split(",").filter(Boolean) : [],
+      portugalTrip: m.portugalTrip === "true",
+      mountainTrip: m.mountainTrip === "true" ? true : m.mountainTrip === "false" ? false : null,
       totalWithIva: Number(m.totalWithIva),
       depositAmount: Number(m.depositAmount),
       remainingAmount: Number(m.remainingAmount),

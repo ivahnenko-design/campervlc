@@ -21,7 +21,10 @@ import { useChosenCamper } from "@/lib/vehicle-choice";
 import { CitySwitch } from "./CitySwitch";
 import { DEFAULT_VEHICLE_ID } from "../../shared/vehicles.js";
 import {
+  asksMountainTrip,
+  PORTUGAL_HOLD_EUR,
   calculateQuote,
+  requiredExtraIds,
   getSeason,
   getMinNights,
   extrasFor,
@@ -92,6 +95,8 @@ interface BookingDraft {
   extraIds: ExtraId[];
   prepaymentOption: PrepaymentOption;
   promoCode: string | null;
+  mountainTrip: boolean | null;
+  portugalTrip: boolean | null;
   acceptedTerms: boolean;
   showForm: boolean;
 }
@@ -120,6 +125,10 @@ export function BookingCalendar() {
     () => new Set(EXTRAS.filter((e) => e.mandatory).map((e) => e.id)),
   );
   const [prepaymentOption, setPrepaymentOption] = useState<PrepaymentOption>("deposit");
+  // Winter only: is the guest going to France or Andorra (null = not answered).
+  const [mountainTrip, setMountainTrip] = useState<boolean | null>(null);
+  // Portugal means an extra card hold at handover (tolls).
+  const [portugalTrip, setPortugalTrip] = useState<boolean | null>(null);
   const [promoInput, setPromoInput] = useState("");
   const [promoStatus, setPromoStatus] = useState<"idle" | "valid" | "invalid">("idle");
   const [appliedPromoCode, setAppliedPromoCode] = useState<string | null>(null);
@@ -183,6 +192,7 @@ export function BookingCalendar() {
       prepaymentOption,
       member: !!auth.user?.discountAvailable && !memberRefused,
       vehicleId: camper.id,
+      mountainTrip,
     });
   }, [
     camper.id,
@@ -195,6 +205,7 @@ export function BookingCalendar() {
     prepaymentOption,
     auth.user,
     memberRefused,
+    mountainTrip,
   ]);
 
   const minNights = range.start ? getMinNights(range.start) : null;
@@ -274,7 +285,15 @@ export function BookingCalendar() {
   const fmtDate = (d: Date) =>
     d.toLocaleDateString(dateLocale, { day: "2-digit", month: "short", year: "numeric" });
 
-  const canSubmit = range.start && range.end && meetsMin;
+  const askMountain = !!range.start && !!range.end && asksMountainTrip(range.start, range.end, camper.id);
+  const requiredIds =
+    range.start && range.end
+      ? requiredExtraIds({ start: range.start, end: range.end, mountainTrip, vehicleId: camper.id })
+      : [];
+  const camperExtras = EXTRAS.filter((e) => camperExtraIds.has(e.id));
+
+  const canSubmit =
+    range.start && range.end && meetsMin && (!askMountain || mountainTrip !== null) && portugalTrip !== null;
   // Paying needs the rental conditions ticked; the WhatsApp link does not.
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const canPay = Boolean(canSubmit && acceptedTerms);
@@ -295,6 +314,8 @@ export function BookingCalendar() {
         if (d.returnTime) setReturnTime(d.returnTime);
         if (d.extraIds) setSelectedExtras(new Set(d.extraIds));
         if (d.prepaymentOption) setPrepaymentOption(d.prepaymentOption);
+        setMountainTrip(d.mountainTrip ?? null);
+        setPortugalTrip(d.portugalTrip ?? null);
         // Ask the server again: a code can expire while the guest is away.
         if (d.promoCode) {
           const code = d.promoCode;
@@ -329,6 +350,8 @@ export function BookingCalendar() {
       extraIds: Array.from(selectedExtras),
       prepaymentOption,
       promoCode: appliedPromoCode,
+      mountainTrip,
+      portugalTrip,
       acceptedTerms,
       showForm,
     } satisfies BookingDraft);
@@ -341,6 +364,8 @@ export function BookingCalendar() {
     selectedExtras,
     prepaymentOption,
     appliedPromoCode,
+    mountainTrip,
+    portugalTrip,
     acceptedTerms,
     showForm,
   ]);
@@ -375,7 +400,9 @@ export function BookingCalendar() {
           pickupTime,
           returnTime,
           nights,
-          extraIds: EXTRAS.filter((e) => selectedExtras.has(e.id)).map((e) => e.id),
+          extraIds: EXTRAS.filter((e) => selectedExtras.has(e.id) || requiredIds.includes(e.id)).map((e) => e.id),
+          mountainTrip,
+          portugalTrip,
           totalWithIva: finalTotalWithIva,
           guest,
           prepaymentOption,
@@ -718,6 +745,9 @@ export function BookingCalendar() {
                   <Row label={t("booking.pay_at_pickup")} value={`${price.remainingAmount} €`} />
                 )}
                 <Row label={t("booking.security_deposit")} value="900 €" />
+                {portugalTrip && (
+                  <Row label={t("booking.portugal_hold")} value={`${PORTUGAL_HOLD_EUR} €`} />
+                )}
                 <p className="pt-1 text-xs text-muted-foreground">
                   {/* One day of margin: the conditions count the days left at the moment
                       of cancelling, which can be the day after booking. */}
@@ -740,6 +770,26 @@ export function BookingCalendar() {
                   ? t("booking.full_payment_note")
                   : t("booking.deposit_note")}
               </p>
+            )}
+
+            {/* Where the trip goes: chains in winter, an extra card hold for Portugal */}
+            {askMountain && (
+              <TripQuestion
+                name="mountain-trip"
+                question={t("booking.mountain_question")}
+                note={t("booking.mountain_note")}
+                value={mountainTrip}
+                onChange={setMountainTrip}
+              />
+            )}
+            {range.start && range.end && (
+              <TripQuestion
+                name="portugal-trip"
+                question={t("booking.portugal_question")}
+                note={t("booking.portugal_note", { amount: PORTUGAL_HOLD_EUR })}
+                value={portugalTrip}
+                onChange={setPortugalTrip}
+              />
             )}
 
             {/* Rental conditions (required) with the pay button beside them */}
@@ -823,12 +873,16 @@ export function BookingCalendar() {
                 {t("extras.title")}
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
-                {EXTRAS.filter((e) => !e.mandatory && !isMileage(e.id)).map((e) => (
+                {camperExtras.filter((e) => !e.mandatory && !isMileage(e.id)).map((e) => (
                   <OptionRow
                     key={e.id}
-                    active={selectedExtras.has(e.id)}
-                    onClick={() => toggleExtra(e.id)}
-                    label={t(`extras.${e.id}`)}
+                    active={selectedExtras.has(e.id) || requiredIds.includes(e.id)}
+                    onClick={() => !requiredIds.includes(e.id) && toggleExtra(e.id)}
+                    label={
+                      requiredIds.includes(e.id)
+                        ? `${t(`extras.${e.id}`)} · ${t("extras.required")}`
+                        : t(`extras.${e.id}`)
+                    }
                     price={e.price > 0 ? `${e.price} €` : null}
                     unit={e.perNight ? t("extras.perNight") : undefined}
                   />
@@ -866,6 +920,45 @@ export function BookingCalendar() {
         </div>
       </div>
     </section>
+  );
+}
+
+function TripQuestion({
+  name,
+  question,
+  note,
+  value,
+  onChange,
+}: {
+  name: string;
+  question: string;
+  note: string;
+  value: boolean | null;
+  onChange: (answer: boolean) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <fieldset className="mt-4 rounded-lg border border-primary/50 bg-primary/10 px-3 py-2.5">
+      <legend className="sr-only">{question}</legend>
+      <p className="text-sm font-medium text-foreground" aria-hidden="true">
+        {question}
+      </p>
+      <div className="mt-2 flex gap-4 text-sm text-foreground">
+        {[true, false].map((answer) => (
+          <label key={String(answer)} className="flex cursor-pointer items-center gap-2">
+            <input
+              type="radio"
+              name={name}
+              checked={value === answer}
+              onChange={() => onChange(answer)}
+              className="h-4 w-4 cursor-pointer accent-primary"
+            />
+            {t(answer ? "booking.mountain_yes" : "booking.mountain_no")}
+          </label>
+        ))}
+      </div>
+      <p className="mt-1.5 text-xs text-muted-foreground">{note}</p>
+    </fieldset>
   );
 }
 

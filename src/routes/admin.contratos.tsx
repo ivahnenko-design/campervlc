@@ -164,6 +164,7 @@ const OPTION_KEYS = [
   "festival",
   "extra_driver",
   "pet",
+  "snow_chains",
 ];
 
 const STATUS_LABEL: Record<Status, string> = {

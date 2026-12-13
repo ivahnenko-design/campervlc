@@ -237,7 +237,14 @@
     "promo_discount_row": "Codice promozionale ({{code}})",
     "terms_accept": "Ho letto le <terms>condizioni di noleggio</terms>",
     "terms_required": "Conferma di aver letto le condizioni di noleggio per continuare.",
-    "member_discount_used": "Lo sconto sulla prima prenotazione è già stato usato con questo nome, telefono o email. Il prezzo è stato ricalcolato senza: controlla il totale e premi di nuovo Paga."
+    "member_discount_used": "Lo sconto sulla prima prenotazione è già stato usato con questo nome, telefono o email. Il prezzo è stato ricalcolato senza: controlla il totale e premi di nuovo Paga.",
+    "mountain_question": "Vai in Francia o ad Andorra?",
+    "mountain_yes": "Sì",
+    "mountain_no": "No",
+    "mountain_note": "Dal 1° novembre al 31 marzo per questi Paesi le catene sono obbligatorie: 40 € + IVA a viaggio. Per uscire dalla Spagna serve prima la nostra autorizzazione scritta.",
+    "portugal_question": "Vai in Portogallo?",
+    "portugal_note": "Lì su molte strade il pedaggio si paga elettronicamente tramite la targa. Alla consegna, insieme alla cauzione, blocchiamo altri {{amount}} € sulla tua carta e li sblocchiamo quando ci mostri il pagamento.",
+    "portugal_hold": "Blocco per il Portogallo alla consegna"
   },
   "extras": {
     "title": "Extra opzionali",
@@ -266,7 +273,9 @@
     "km_200": "Fino a 200 km/notte invece di 100",
     "km_unlimited": "Chilometri illimitati",
     "sup_board": "Tavola SUP",
-    "pet": "Animale domestico"
+    "pet": "Animale domestico",
+    "snow_chains": "Catene da neve Michelin Easy Grip Evolution 13",
+    "required": "obbligatorio"
   },
   "routes": {
     "title": "Itinerari popolari da Valencia",
@@ -548,7 +557,8 @@
     "e_no_changes": "Non hai ancora cambiato nulla.",
     "e_availability": "Non siamo riusciti a verificare la disponibilità. Riprova tra un momento.",
     "cancel_btn": "Annulla questa prenotazione",
-    "cancel_link": "Preferisci annullare?"
+    "cancel_link": "Preferisci annullare?",
+    "e_mountain": "Le date cadono in inverno: indica se vai in Francia o ad Andorra."
   },
   "auth": {
     "banner_text": "Accedi e ottieni il {{pct}} % di sconto sulla tua prima prenotazione",

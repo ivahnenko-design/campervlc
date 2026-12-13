@@ -237,7 +237,14 @@
     "promo_discount_row": "Gutscheincode ({{code}})",
     "terms_accept": "Ich habe die <terms>Mietbedingungen</terms> gelesen",
     "terms_required": "Bitte bestätige, dass du die Mietbedingungen gelesen hast, um fortzufahren.",
-    "member_discount_used": "Der Rabatt für die erste Buchung wurde für diesen Namen, diese Telefonnummer oder E-Mail bereits genutzt. Der Preis wurde ohne ihn neu berechnet. Prüfe den Betrag und tippe erneut auf Bezahlen."
+    "member_discount_used": "Der Rabatt für die erste Buchung wurde für diesen Namen, diese Telefonnummer oder E-Mail bereits genutzt. Der Preis wurde ohne ihn neu berechnet. Prüfe den Betrag und tippe erneut auf Bezahlen.",
+    "mountain_question": "Fährst du nach Frankreich oder Andorra?",
+    "mountain_yes": "Ja",
+    "mountain_no": "Nein",
+    "mountain_note": "Vom 1. November bis 31. März sind für diese Länder Schneeketten Pflicht: 40 € + MwSt. pro Reise. Für die Fahrt ins Ausland brauchst du vorher unsere schriftliche Erlaubnis.",
+    "portugal_question": "Fährst du nach Portugal?",
+    "portugal_note": "Dort wird die Maut auf vielen Straßen elektronisch über das Kennzeichen erhoben. Bei der Übergabe blockieren wir zusammen mit der Kaution weitere {{amount}} € auf deiner Karte und geben sie frei, sobald du die Zahlung nachweist.",
+    "portugal_hold": "Portugal-Blockung bei der Übergabe"
   },
   "extras": {
     "title": "Optionale Extras",
@@ -266,7 +273,9 @@
     "km_200": "Bis zu 200 km/Nacht statt 100",
     "km_unlimited": "Unbegrenzte Kilometer",
     "sup_board": "SUP-Board",
-    "pet": "Haustier"
+    "pet": "Haustier",
+    "snow_chains": "Schneeketten Michelin Easy Grip Evolution 13",
+    "required": "Pflicht"
   },
   "routes": {
     "title": "Beliebte Routen ab Valencia",
@@ -548,7 +557,8 @@
     "e_no_changes": "Du hast noch nichts geändert.",
     "e_availability": "Die Verfügbarkeit konnte gerade nicht geprüft werden. Bitte versuche es gleich noch einmal.",
     "cancel_btn": "Diese Buchung stornieren",
-    "cancel_link": "Stattdessen stornieren?"
+    "cancel_link": "Stattdessen stornieren?",
+    "e_mountain": "Deine Reise liegt im Winter: Bitte gib an, ob du nach Frankreich oder Andorra fährst."
   },
   "auth": {
     "banner_text": "Melde dich an und erhalte {{pct}} % Rabatt auf deine erste Buchung",

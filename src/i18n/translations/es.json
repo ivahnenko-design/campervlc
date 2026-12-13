@@ -237,7 +237,14 @@
     "promo_discount_row": "Código promocional ({{code}})",
     "terms_accept": "He leído las <terms>condiciones de alquiler</terms>",
     "terms_required": "Confirma que has leído las condiciones de alquiler para continuar.",
-    "member_discount_used": "El descuento de primera reserva ya se ha usado con este nombre, teléfono o email. Hemos recalculado el precio sin él: revisa el total y pulsa Pagar de nuevo."
+    "member_discount_used": "El descuento de primera reserva ya se ha usado con este nombre, teléfono o email. Hemos recalculado el precio sin él: revisa el total y pulsa Pagar de nuevo.",
+    "mountain_question": "¿Vas a Francia o Andorra?",
+    "mountain_yes": "Sí",
+    "mountain_no": "No",
+    "mountain_note": "Del 1 de noviembre al 31 de marzo las cadenas son obligatorias para estos países: 40 € + IVA por viaje. Para salir de España necesitas nuestra autorización previa por escrito.",
+    "portugal_question": "¿Vas a Portugal?",
+    "portugal_note": "Allí muchas autopistas cobran el peaje de forma electrónica por la matrícula. En la entrega, junto con la fianza, retenemos {{amount}} € más en tu tarjeta y los liberamos cuando nos enseñes el pago.",
+    "portugal_hold": "Retención por Portugal en la entrega"
   },
   "extras": {
     "title": "Extras opcionales",
@@ -266,7 +273,9 @@
     "km_200": "Hasta 200 km/noche en lugar de 100",
     "km_unlimited": "Kilómetros ilimitados",
     "sup_board": "Tabla SUP",
-    "pet": "Mascota"
+    "pet": "Mascota",
+    "snow_chains": "Cadenas de nieve Michelin Easy Grip Evolution 13",
+    "required": "obligatorio"
   },
   "routes": {
     "title": "Rutas Populares desde Valencia",
@@ -548,7 +557,8 @@
     "e_no_changes": "Todavía no has cambiado nada.",
     "e_availability": "No hemos podido comprobar la disponibilidad ahora. Inténtalo de nuevo en un momento.",
     "cancel_btn": "Cancelar esta reserva",
-    "cancel_link": "¿Prefieres cancelar?"
+    "cancel_link": "¿Prefieres cancelar?",
+    "e_mountain": "Las fechas caen en invierno: indica si vas a Francia o Andorra."
   },
   "auth": {
     "banner_text": "Inicia sesión y obtén un {{pct}} % de descuento en tu primera reserva",

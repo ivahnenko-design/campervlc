@@ -94,6 +94,15 @@ const OPTION: Record<string, Record<Lang, string>> = {
     it: "Tavola SUP",
     nl: "SUP-board",
   },
+  snow_chains: {
+    en: "Snow chains",
+    es: "Cadenas de nieve",
+    ru: "Цепи противоскольжения",
+    uk: "Ланцюги на колеса",
+    de: "Schneeketten",
+    it: "Catene da neve",
+    nl: "Sneeuwkettingen",
+  },
   bbq: {
     en: "Barbecue",
     es: "Barbacoa",

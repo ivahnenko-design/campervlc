@@ -11,6 +11,7 @@ import {
   Phone,
 } from "lucide-react";
 import { EXTRA_LABELS } from "../../../shared/acta.js";
+import { PORTUGAL_HOLD_EUR } from "../../../shared/pricing.js";
 
 // One order = one page: the client, the contract at whatever stage it is, both
 // handover reports and the booking itself, all reachable at any time.
@@ -55,6 +56,7 @@ export interface OrderBooking {
   adults: number;
   children: number;
   extraIds: string[];
+  portugalTrip?: boolean;
   message: string;
   paymentIntentId: string | null;
 }
@@ -676,6 +678,14 @@ export function OrderView({
                     ? "оплачено полностью"
                     : `предоплата ${booking.depositAmount} €, остаток ${booking.remainingAmount} € при выдаче`}
                 </dd>
+                {booking.portugalTrip && (
+                  <>
+                    <dt className="text-muted-foreground">Португалия</dt>
+                    <dd className="font-semibold">
+                      при выдаче заблокировать на карте ещё {PORTUGAL_HOLD_EUR} €
+                    </dd>
+                  </>
+                )}
                 <dt className="text-muted-foreground">Гости</dt>
                 <dd>
                   {booking.adults} взр.{booking.children ? ` + ${booking.children} дет.` : ""}

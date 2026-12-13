@@ -237,7 +237,14 @@
     "promo_discount_row": "Promo code ({{code}})",
     "terms_accept": "I have read the <terms>rental conditions</terms>",
     "terms_required": "Please confirm that you have read the rental conditions to continue.",
-    "member_discount_used": "The first-booking discount has already been used for this name, phone or email. The price has been recalculated without it. Check the total and press Pay again."
+    "member_discount_used": "The first-booking discount has already been used for this name, phone or email. The price has been recalculated without it. Check the total and press Pay again.",
+    "mountain_question": "Are you going to France or Andorra?",
+    "mountain_yes": "Yes",
+    "mountain_no": "No",
+    "mountain_note": "From 1 November to 31 March chains are required for these countries: €40 + VAT per trip. You also need our written permission before leaving Spain.",
+    "portugal_question": "Are you going to Portugal?",
+    "portugal_note": "Many roads there charge tolls electronically by number plate. At handover, together with the deposit, we hold another €{{amount}} on your card and release it once you show the tolls are paid.",
+    "portugal_hold": "Portugal hold at handover"
   },
   "extras": {
     "title": "Optional extras",
@@ -266,7 +273,9 @@
     "km_200": "Up to 200 km/night instead of 100",
     "km_unlimited": "Unlimited mileage",
     "sup_board": "SUP board",
-    "pet": "Pet"
+    "pet": "Pet",
+    "snow_chains": "Michelin Easy Grip Evolution 13 snow chains",
+    "required": "required"
   },
   "routes": {
     "title": "Popular Routes from Valencia",
@@ -548,7 +557,8 @@
     "e_no_changes": "Nothing has changed yet.",
     "e_availability": "We could not check availability right now. Please try again in a moment.",
     "cancel_btn": "Cancel this booking",
-    "cancel_link": "Need to cancel instead?"
+    "cancel_link": "Need to cancel instead?",
+    "e_mountain": "Your dates are in winter: please say whether you are going to France or Andorra."
   },
   "auth": {
     "banner_text": "Log in and get {{pct}}% off your first booking",

@@ -11,6 +11,7 @@ export const DEFAULT_PRICING_VEHICLE_ID: string;
 export interface VehiclePricing {
   prices: Record<Season, number>;
   kmPerNight: number;
+  snowChains?: boolean;
   previous?: { until: string; prices: Record<Season, number> }[];
 }
 export const VEHICLE_PRICING: Record<string, VehiclePricing>;
@@ -47,7 +48,8 @@ export type ExtraId =
   | "km_200"
   | "km_unlimited"
   | "sup_board"
-  | "pet";
+  | "pet"
+  | "snow_chains";
 
 export interface ExtraItem {
   id: ExtraId;
@@ -69,6 +71,11 @@ export const DEPOSIT_SHARE: number;
 export function extrasFor(vehicleId?: string | null): ExtraItem[];
 export function normalizeExtraIds(extraIds: unknown, vehicleId?: string | null): ExtraId[];
 export function longStayDiscountPct(nights: number): number;
+
+export const PORTUGAL_HOLD_EUR: number;
+export function isSnowSeason(start: Date, end?: Date): boolean;
+export function asksMountainTrip(start: Date, end: Date, vehicleId?: string | null): boolean;
+export function requiredExtraIds(input: { start: Date; end: Date; mountainTrip?: boolean | null; vehicleId?: string | null }): ExtraId[];
 
 export interface PriceBreakdown {
   nights: number;
@@ -111,6 +118,8 @@ export interface QuoteInput {
   vehicleId?: string | null;
   /** When the booking was made (ms): a booking from before a price change keeps its grid. */
   pricedAtMs?: number;
+  /** Guest goes to France or Andorra: adds the required chains in winter. */
+  mountainTrip?: boolean | null;
 }
 
 export interface Quote extends PriceBreakdown {

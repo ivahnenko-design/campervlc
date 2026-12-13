@@ -29,7 +29,7 @@ function makeBooking(o = {}) {
   const b = {
     id: "cs_test_1", bookingRef: "CVLC-ABCD", status: "confirmed", createdAt: "2026-09-01T10:00:00.000Z",
     startDate: "2026-11-16", endDate: "2026-11-23", pickupTime: "10:00", returnTime: "10:00",
-    extraIds: ["cleaning_fee"], prepaymentOption: "full", promoCode: null,
+    extraIds: ["cleaning_fee"], prepaymentOption: "full", promoCode: null, mountainTrip: false,
     paymentIntentId: "pi_original", guestEmail: "guest@example.com", guestFirstName: "Ana", guestLastName: "Gil",
     guestPhone: "+34600111222", adults: 2, children: 0, ...o,
   };

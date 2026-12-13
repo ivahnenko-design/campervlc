@@ -66,6 +66,7 @@ export function bookingView(b, nowMs) {
     nights: b.nights,
     extraIds: normalizeExtraIds([...(b.extraIds || []), ...MANDATORY_IDS], vehicleOf(b)),
     vehicleId: vehicleOf(b),
+    mountainTrip: b.mountainTrip ?? null,
     totalWithIva: Number(b.totalWithIva) || 0,
     amountPaid: amountPaidOf(b),
     balanceDue: Number(b.remainingAmount) || 0,
@@ -94,6 +95,7 @@ function sanitizeRequest(change) {
     if (typeof c[key] === "string") out[key] = c[key];
   }
   if (Array.isArray(c.extraIds)) out.extraIds = c.extraIds.filter((id) => typeof id === "string");
+  if (typeof c.mountainTrip === "boolean") out.mountainTrip = c.mountainTrip;
   return out;
 }
 

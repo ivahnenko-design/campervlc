@@ -13,6 +13,7 @@ import {
   BOOKING_MAX_DATE,
   DEFAULT_PICKUP_TIME,
   DEFAULT_RETURN_TIME,
+  asksMountainTrip,
   calculateQuote,
   getMinNights,
   isValidTimeOption,
@@ -21,7 +22,7 @@ import {
 
 // Version of the rental conditions the guest ticks "I have read" for
 // (content/condiciones-web-*.md). Bump it when the contract text changes.
-const TERMS_VERSION = "2026-12-v10";
+const TERMS_VERSION = "2026-12-v10-web2"; // web2: 7.2 Portugal card hold, snow chains
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
   apiVersion: "2025-06-30.basil",
@@ -45,6 +46,8 @@ export default async function handler(req, res) {
       promoCode,
       acceptedTerms,
       vehicleId: requestedVehicleId,
+      mountainTrip,
+      portugalTrip,
     } = req.body;
 
     // Which camper: old clients send nothing and book vehicle 1.
@@ -118,6 +121,21 @@ export default async function handler(req, res) {
       });
     }
 
+    // A winter rental needs the answer: it decides whether chains are required.
+    if (asksMountainTrip(start, end, vehicleId) && typeof mountainTrip !== "boolean") {
+      return res.status(400).json({
+        error: "Please tell us whether you are going to France or Andorra. Refresh the page if you do not see the question.",
+        code: "mountain_trip_required",
+      });
+    }
+
+    if (typeof portugalTrip !== "boolean") {
+      return res.status(400).json({
+        error: "Please tell us whether you are going to Portugal. Refresh the page if you do not see the question.",
+        code: "portugal_trip_required",
+      });
+    }
+
     // Every amount is recalculated here from the shared pricing rules and the
     // validated camper id above (its own nightly rates and km); the
     // client total is only compared, never charged. normalizeExtraIds (inside
@@ -137,7 +155,7 @@ export default async function handler(req, res) {
     }
     const promoPct = promoPctAt(promoCode);
     const quoteWith = (m) =>
-      calculateQuote({ start, end, pickupTime, returnTime, extraIds, promoCode, promoPct, prepaymentOption, member: m, vehicleId });
+      calculateQuote({ start, end, pickupTime, returnTime, extraIds, mountainTrip, promoCode, promoPct, prepaymentOption, member: m, vehicleId });
 
     // The first-booking discount is per person, not per account: refuse it when
     // this name, phone or email already had it (or is mid-checkout elsewhere).
@@ -252,6 +270,8 @@ export default async function handler(req, res) {
         lateReturnHours: String(excessHours),
         lateReturnSurcharge: String(surcharge),
         extraIds: cleanExtraIds.join(","),
+        portugalTrip: String(portugalTrip),
+        mountainTrip: asksMountainTrip(start, end, vehicleId) ? String(mountainTrip) : "",
         totalWithIva: String(totalWithIva),
         depositAmount: String(depositAmount),
         remainingAmount: String(remainingAmount),

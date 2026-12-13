@@ -24,6 +24,8 @@ export const VEHICLE_PRICING = {
   "vlc-yearling": {
     prices: { low: 99, mid: 125, high: 155, super: 185 },
     kmPerNight: 100,
+    // Carries a set of snow chains for rent (owner, 2026-12-13).
+    snowChains: true,
     // Earlier grids, oldest first. A booking paid before `until` keeps its
     // grid when the guest changes dates or extras later (like the prepayment
     // percent), so adding towels does not reprice nights already paid.
@@ -273,6 +275,9 @@ export const EXTRAS = [
   { id: "festival",              price: 150                  },
   { id: "extra_driver",          price: 50                   },
   { id: "pet",                   price: 50                   },
+  // Michelin Easy Grip Evolution 13, per trip. Required in winter for France
+  // and Andorra: see requiredExtraIds.
+  { id: "snow_chains",           price: 40                   },
   { id: "km_200",                price: 20, perNight: true   },
   { id: "km_unlimited",          price: 40, perNight: true   },
 ];
@@ -290,8 +295,35 @@ export const EXCLUSIVE_EXTRA_GROUPS = [
  * the camper includes fewer than 200 km per night (the Knaus already has 200).
  */
 export function extrasFor(vehicleId) {
-  const km = kmPerNightFor(vehicleId);
-  return EXTRAS.filter((e) => !(e.id === "km_200" && km >= 200));
+  const { kmPerNight: km, snowChains } = pricingFor(vehicleId);
+  return EXTRAS.filter((e) => !(e.id === "km_200" && km >= 200) && !(e.id === "snow_chains" && !snowChains));
+}
+
+// Extra card hold for a trip to Portugal (electronic tolls), taken at handover
+// together with the deposit; never charged online. Owner, 2026-12-13.
+export const PORTUGAL_HOLD_EUR = 100;
+
+// ── Winter trips to France and Andorra ──────────────────────────────────────
+// 1 November to 31 March, the period of the French mountain winter-equipment
+// rule. A rental with any day inside it counts.
+
+export function isSnowSeason(start, end = start) {
+  if (!isValidDate(start) || !isValidDate(end)) return false;
+  for (let d = start; d <= end; d = addDays(d, 1)) {
+    const mmdd = toMMDD(d);
+    if (mmdd >= 1101 || mmdd <= 331) return true;
+  }
+  return false;
+}
+
+/** Whether the guest must be asked about France / Andorra for this rental. */
+export function asksMountainTrip(start, end, vehicleId) {
+  return isSnowSeason(start, end) && extrasFor(vehicleId).some((e) => e.id === "snow_chains");
+}
+
+/** Extras the guest can not drop: chains for a winter trip to France or Andorra. */
+export function requiredExtraIds({ start, end, mountainTrip, vehicleId }) {
+  return mountainTrip === true && asksMountainTrip(start, end, vehicleId) ? ["snow_chains"] : [];
 }
 
 // Promo codes live in shared/promo-codes.js, which only the server imports:
@@ -405,10 +437,12 @@ export function calculateQuote({
   prepaymentDiscountPct = PREPAYMENT_DISCOUNT_PCT,
   vehicleId = DEFAULT_PRICING_VEHICLE_ID,
   pricedAtMs = undefined,
+  mountainTrip = null,
 }) {
   const price = calculatePrice(start, end, pickupTime, returnTime, vehicleId, pricedAtMs);
   const nights = price.nights;
-  const cleanExtraIds = normalizeExtraIds(extraIds, vehicleId);
+  const required = requiredExtraIds({ start, end, mountainTrip, vehicleId });
+  const cleanExtraIds = normalizeExtraIds([...(Array.isArray(extraIds) ? extraIds : []), ...required], vehicleId);
   const selected = new Set(cleanExtraIds);
 
   const extrasTotal = EXTRAS.filter((e) => selected.has(e.id) && !e.mandatory).reduce(

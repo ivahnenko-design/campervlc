@@ -11,7 +11,9 @@ import {
   EXCLUSIVE_EXTRA_GROUPS,
   EXTRAS,
   prepaymentPctFor,
+  asksMountainTrip,
   calculateQuote,
+  requiredExtraIds,
   differenceInCalendarDays,
   getMinNights,
   isValidTimeOption,
@@ -171,6 +173,12 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
   if (!start || !end || end <= start) {
     return { ok: false, errors: [{ code: "invalid_dates" }] };
   }
+  // Winter trip to France / Andorra: the answer given now or with the booking.
+  next.mountainTrip = typeof request.mountainTrip === "boolean" ? request.mountainTrip : (booking.mountainTrip ?? null);
+  next.extraIds = normalizeExtraIds(
+    [...next.extraIds, ...requiredExtraIds({ start, end, mountainTrip: next.mountainTrip, vehicleId })],
+    vehicleId,
+  );
   if (!isValidTimeOption(next.pickupTime) || !isValidTimeOption(next.returnTime)) {
     return { ok: false, errors: [{ code: "invalid_time" }] };
   }
@@ -187,6 +195,10 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
   }
 
   if (datesChanged) {
+    // Moved into winter and never asked: the answer decides about the chains.
+    if (next.mountainTrip === null && asksMountainTrip(start, end, vehicleId)) {
+      errors.push({ code: "mountain_trip_required" });
+    }
     if (hoursUntil(next.startDate, next.pickupTime, nowMs) < SELF_SERVICE_CUTOFF_HOURS) {
       errors.push({ code: "too_soon", hours: SELF_SERVICE_CUTOFF_HOURS });
     }
@@ -324,6 +336,7 @@ export function applyPlanToBooking(booking, plan, { changeId, nowIso, payment = 
     lateReturnHours: after.quote.excessHours,
     lateReturnSurcharge: after.quote.surcharge,
     extraIds: after.extraIds,
+    mountainTrip: after.mountainTrip,
     totalWithIva: plan.newTotal,
     retainedTotal: plan.previousRetention + plan.retention,
     amountPaid,
