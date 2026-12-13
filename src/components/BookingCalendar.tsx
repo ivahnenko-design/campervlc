@@ -92,7 +92,6 @@ interface BookingDraft {
   extraIds: ExtraId[];
   prepaymentOption: PrepaymentOption;
   promoCode: string | null;
-  promoPct: number;
   acceptedTerms: boolean;
   showForm: boolean;
 }
@@ -296,11 +295,20 @@ export function BookingCalendar() {
         if (d.returnTime) setReturnTime(d.returnTime);
         if (d.extraIds) setSelectedExtras(new Set(d.extraIds));
         if (d.prepaymentOption) setPrepaymentOption(d.prepaymentOption);
-        if (d.promoCode && d.promoPct) {
-          setPromoInput(d.promoCode);
-          setAppliedPromoCode(d.promoCode);
-          setAppliedPromoPct(d.promoPct);
-          setPromoStatus("valid");
+        // Ask the server again: a code can expire while the guest is away.
+        if (d.promoCode) {
+          const code = d.promoCode;
+          setPromoInput(code);
+          fetch(`/api/contract?scope=promo&code=${encodeURIComponent(code)}`)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              const pct = Number(data?.pct) || 0;
+              if (pct <= 0) return;
+              setAppliedPromoCode(code);
+              setAppliedPromoPct(pct);
+              setPromoStatus("valid");
+            })
+            .catch(() => {});
         }
         setAcceptedTerms(!!d.acceptedTerms);
         setShowForm(!!d.showForm);
@@ -321,7 +329,6 @@ export function BookingCalendar() {
       extraIds: Array.from(selectedExtras),
       prepaymentOption,
       promoCode: appliedPromoCode,
-      promoPct: appliedPromoPct,
       acceptedTerms,
       showForm,
     } satisfies BookingDraft);
@@ -334,7 +341,6 @@ export function BookingCalendar() {
     selectedExtras,
     prepaymentOption,
     appliedPromoCode,
-    appliedPromoPct,
     acceptedTerms,
     showForm,
   ]);
@@ -712,8 +718,10 @@ export function BookingCalendar() {
                 )}
                 <Row label={t("booking.security_deposit")} value="900 €" />
                 <p className="pt-1 text-xs text-muted-foreground">
+                  {/* One day of margin: the conditions count the days left at the moment
+                      of cancelling, which can be the day after booking. */}
                   {daysUntil(format(range.start!, "yyyy-MM-dd"), Date.now()) >
-                    FREE_CANCELLATION_MIN_DAYS && <>{t("booking.free_cancel_24h")} </>}
+                    FREE_CANCELLATION_MIN_DAYS + 1 && <>{t("booking.free_cancel_24h")} </>}
                   <Link
                     to="/condiciones"
                     hash="cancelacion"

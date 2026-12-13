@@ -42,7 +42,6 @@ function reportPurchase(sessionId: string, b: BookingSession) {
     // storage blocked: report anyway
   }
   for (const event of purchaseEvents(sessionId, b)) track(event.name, event.params);
-  clearDraft();
 }
 
 function useBookingSession() {
@@ -55,6 +54,9 @@ function useBookingSession() {
       setLoading(false);
       return;
     }
+
+    // Paid: the draft is not needed even if loading the booking fails.
+    clearDraft();
 
     let cancelled = false;
     let attempt = 0;
