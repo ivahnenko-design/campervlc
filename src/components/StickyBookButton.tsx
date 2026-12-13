@@ -34,7 +34,8 @@ export function StickyBookButton() {
     };
   }, [pathname]);
 
-  if (!show) return null;
+  // Staff screens and the signing kiosk have nothing to sell.
+  if (!show || /^\/(admin|gestor|sign)\b/.test(pathname)) return null;
 
   return (
     <a

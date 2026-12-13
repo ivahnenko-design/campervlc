@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, ChevronLeft } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { StickyBookButton } from "@/components/StickyBookButton";
 import { SeasonCalendar } from "@/components/SeasonCalendar";
 import { guidePhoto } from "@/data/guide-photos";
 import { Img } from "@/components/Img";
@@ -203,7 +202,6 @@ function GuidePage() {
         </nav>
       </main>
       <Footer />
-      <StickyBookButton />
     </div>
   );
 }

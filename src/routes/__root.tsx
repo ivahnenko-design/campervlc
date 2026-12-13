@@ -15,6 +15,7 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 import appCss from "../styles.css?url";
 import { PRICES } from "../../shared/pricing.js";
 import { LanguageSuggestion } from "../components/LanguageSuggestion";
+import { StickyBookButton } from "@/components/StickyBookButton";
 import { CookieBanner } from "../components/CookieBanner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import {
@@ -244,6 +245,7 @@ function RootComponent() {
         <RootHead />
         <Outlet />
         <LanguageSuggestion />
+        <StickyBookButton />
         <CookieBanner />
       </QueryClientProvider>
     </I18nextProvider>
