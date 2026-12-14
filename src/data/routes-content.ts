@@ -313,13 +313,13 @@ const costaBlanca: RouteContent = {
   ],
 
   ctaText: {
-    es: "Nuestro McLouis Yearling 89G encaja bien en esta ruta autocaravana Costa Blanca: compacto para las carreteras costeras, con aire acondicionado y 3 sillas de playa para las tardes junto al mar.",
-    en: "Our McLouis Yearling 89G fits this route well: compact enough for coastal roads, air-conditioned, with 3 beach chairs for the evenings by the sea.",
-    de: "Unser McLouis Yearling 89G passt gut zu dieser Route: kompakt genug für Küstenstraßen, klimatisiert, mit 3 Strandstühlen für die Abende am Meer.",
-    it: "Il nostro McLouis Yearling 89G si adatta bene a questo itinerario: compatto per le strade costiere, con aria condizionata e 3 sedie da spiaggia per le serate in riva al mare.",
-    nl: "Onze McLouis Yearling 89G past goed bij deze route: compact genoeg voor kustroutes, met airconditioning en 3 strandstoelen voor de avonden aan zee.",
-    ru: "Наш McLouis Yearling 89G подходит для этого маршрута: компактный для прибрежных дорог, с кондиционером и 3 пляжными креслами для вечеров у моря.",
-    uk: "Наш McLouis Yearling 89G підходить для цього маршруту: компактний для прибережних доріг, з кондиціонером і 3 пляжними кріслами для вечорів біля моря.",
+    es: "Nuestro McLouis Yearling 89G encaja bien en esta ruta autocaravana Costa Blanca: compacto para las carreteras costeras, con aire acondicionado (enchufado a 230 V) y 3 sillas de playa para las tardes junto al mar.",
+    en: "Our McLouis Yearling 89G fits this route well: compact enough for coastal roads, with air conditioning (on a 230 V hook-up) and 3 beach chairs for the evenings by the sea.",
+    de: "Unser McLouis Yearling 89G passt gut zu dieser Route: kompakt genug für Küstenstraßen, mit Klimaanlage (am 230-V-Anschluss) und 3 Strandstühlen für die Abende am Meer.",
+    it: "Il nostro McLouis Yearling 89G si adatta bene a questo itinerario: compatto per le strade costiere, con aria condizionata (con allaccio a 230 V) e 3 sedie da spiaggia per le serate in riva al mare.",
+    nl: "Onze McLouis Yearling 89G past goed bij deze route: compact genoeg voor kustroutes, met airconditioning (op 230 V) en 3 strandstoelen voor de avonden aan zee.",
+    ru: "Наш McLouis Yearling 89G подходит для этого маршрута: компактный для прибрежных дорог, с кондиционером (от сети 230 В) и 3 пляжными креслами для вечеров у моря.",
+    uk: "Наш McLouis Yearling 89G підходить для цього маршруту: компактний для прибережних доріг, з кондиціонером (від мережі 230 В) і 3 пляжними кріслами для вечорів біля моря.",
   },
   ctaButton: {
     es: "Reservar fechas",
@@ -560,13 +560,13 @@ const valenciaBarcalona: RouteContent = {
   ],
 
   ctaText: {
-    es: "Nuestro McLouis Yearling 89G encaja en esta ruta autocaravana Valencia Barcelona: diésel eficiente para los traslados, aire acondicionado, una cocina completa para preparar arroz del delta del Ebro junto a los arrozales y cenar bajo las estrellas.",
-    en: "Our McLouis Yearling 89G fits a campervan route like this one: efficient diesel for the longer hauls, air conditioning, a full kitchen to cook Ebro Delta rice right beside the rice paddies and eat under the stars.",
-    de: "Unser McLouis Yearling 89G passt zu einer Wohnmobil-Route wie dieser: sparsamer Diesel für die langen Strecken, Klimaanlage, eine vollständige Küche, um Ebro-Delta-Reis direkt an den Reisfeldern zuzubereiten und unter dem Sternenhimmel zu essen.",
-    it: "Il nostro McLouis Yearling 89G si adatta a un itinerario in camper come questo: diesel efficiente per i trasferimenti, aria condizionata, una cucina completa per cucinare il riso del Delta dell'Ebro proprio in mezzo alle risaie e cenare sotto le stelle.",
-    nl: "Onze McLouis Yearling 89G past bij een camperroute als deze: zuinige diesel voor de langere ritten, airconditioning, een volledige keuken om Ebrorijst pal naast de rijstvelden te koken en onder de sterren te eten.",
-    ru: "Наш McLouis Yearling 89G подходит под такой маршрут на автодоме: экономичный дизель для перегонов, кондиционер, полноценная кухня, чтобы готовить рис из дельты Эбро прямо у рисовых полей и ужинать под звёздами.",
-    uk: "Наш McLouis Yearling 89G підходить під такий маршрут на автодімі: економічний дизель для переїздів, кондиціонер, повноцінна кухня, щоб готувати рис з дельти Ебро прямо біля рисових полів і вечеряти під зорями.",
+    es: "Nuestro McLouis Yearling 89G encaja en esta ruta autocaravana Valencia Barcelona: diésel eficiente para los traslados, aire acondicionado (enchufado a 230 V), una cocina completa para preparar arroz del delta del Ebro junto a los arrozales y cenar bajo las estrellas.",
+    en: "Our McLouis Yearling 89G fits a campervan route like this one: efficient diesel for the longer hauls, air conditioning (on a 230 V hook-up), a full kitchen to cook Ebro Delta rice right beside the rice paddies and eat under the stars.",
+    de: "Unser McLouis Yearling 89G passt zu einer Wohnmobil-Route wie dieser: sparsamer Diesel für die langen Strecken, Klimaanlage (am 230-V-Anschluss), eine vollständige Küche, um Ebro-Delta-Reis direkt an den Reisfeldern zuzubereiten und unter dem Sternenhimmel zu essen.",
+    it: "Il nostro McLouis Yearling 89G si adatta a un itinerario in camper come questo: diesel efficiente per i trasferimenti, aria condizionata (con allaccio a 230 V), una cucina completa per cucinare il riso del Delta dell'Ebro proprio in mezzo alle risaie e cenare sotto le stelle.",
+    nl: "Onze McLouis Yearling 89G past bij een camperroute als deze: zuinige diesel voor de langere ritten, airconditioning (op 230 V), een volledige keuken om Ebrorijst pal naast de rijstvelden te koken en onder de sterren te eten.",
+    ru: "Наш McLouis Yearling 89G подходит под такой маршрут на автодоме: экономичный дизель для перегонов, кондиционер (от сети 230 В), полноценная кухня, чтобы готовить рис из дельты Эбро прямо у рисовых полей и ужинать под звёздами.",
+    uk: "Наш McLouis Yearling 89G підходить під такий маршрут на автодімі: економічний дизель для переїздів, кондиціонер (від мережі 230 В), повноцінна кухня, щоб готувати рис з дельти Ебро прямо біля рисових полів і вечеряти під зорями.",
   },
 
   ctaButton: {
@@ -1178,13 +1178,13 @@ const andalucia: RouteContent = {
     },
   ],
   ctaText: {
-    es: "Nuestro McLouis Yearling 89G va bien equipado para Andalucía: aire acondicionado para el verano del sur, panel solar para las noches autónomas en Cabo de Gata, 7,48 metros compactos para los pueblos de montaña y 3 sillas de playa para las calas salvajes.",
-    en: "Our McLouis Yearling 89G is well equipped for Andalusia: air conditioning for the southern summer, a solar panel for self-sufficient nights in Cabo de Gata, a compact 7.48 metres for mountain villages and 3 beach chairs for wild coves.",
-    de: "Unser McLouis Yearling 89G ist gut ausgerüstet für Andalusien: Klimaanlage für den südlichen Sommer, Solarpanel für autonome Nächte in Cabo de Gata, kompakte 7,48 Meter für die Bergdörfer und 3 Strandsessel für wilde Buchten.",
-    it: "Il nostro McLouis Yearling 89G è ben attrezzato per l'Andalusia: aria condizionata per l'estate del sud, pannello solare per le notti autonome a Cabo de Gata, 7,48 metri compatti per i borghi di montagna e 3 sedie da spiaggia per le calette selvagge.",
-    nl: "Onze McLouis Yearling 89G is goed uitgerust voor Andalusië: airconditioning voor de zuidelijke zomer, zonnepaneel voor autonome nachten in Cabo de Gata, compacte 7,48 meter voor bergdorpen en 3 strandstoelen voor wilde baaien.",
-    ru: "Наш McLouis Yearling 89G хорошо подходит для Андалусии: кондиционер для южного лета, солнечная панель для автономных ночёвок в Cabo de Gata, компактные 7,48 метра для горных деревень и 3 пляжных кресла для диких бухт.",
-    uk: "Наш McLouis Yearling 89G добре підходить для Андалусії: кондиціонер для південного літа, сонячна панель для автономних ночівель у Cabo de Gata, компактні 7,48 метра для гірських сіл і 3 пляжні крісла для диких бухт.",
+    es: "Nuestro McLouis Yearling 89G va bien equipado para Andalucía: aire acondicionado (enchufado a 230 V) para el verano del sur, panel solar para las noches autónomas en Cabo de Gata, 7,48 metros compactos para los pueblos de montaña y 3 sillas de playa para las calas salvajes.",
+    en: "Our McLouis Yearling 89G is well equipped for Andalusia: air conditioning (on a 230 V hook-up) for the southern summer, a solar panel for self-sufficient nights in Cabo de Gata, a compact 7.48 metres for mountain villages and 3 beach chairs for wild coves.",
+    de: "Unser McLouis Yearling 89G ist gut ausgerüstet für Andalusien: Klimaanlage (am 230-V-Anschluss) für den südlichen Sommer, Solarpanel für autonome Nächte in Cabo de Gata, kompakte 7,48 Meter für die Bergdörfer und 3 Strandsessel für wilde Buchten.",
+    it: "Il nostro McLouis Yearling 89G è ben attrezzato per l'Andalusia: aria condizionata (con allaccio a 230 V) per l'estate del sud, pannello solare per le notti autonome a Cabo de Gata, 7,48 metri compatti per i borghi di montagna e 3 sedie da spiaggia per le calette selvagge.",
+    nl: "Onze McLouis Yearling 89G is goed uitgerust voor Andalusië: airconditioning (op 230 V) voor de zuidelijke zomer, zonnepaneel voor autonome nachten in Cabo de Gata, compacte 7,48 meter voor bergdorpen en 3 strandstoelen voor wilde baaien.",
+    ru: "Наш McLouis Yearling 89G хорошо подходит для Андалусии: кондиционер (от сети 230 В) для южного лета, солнечная панель для автономных ночёвок в Cabo de Gata, компактные 7,48 метра для горных деревень и 3 пляжных кресла для диких бухт.",
+    uk: "Наш McLouis Yearling 89G добре підходить для Андалусії: кондиціонер (від мережі 230 В) для південного літа, сонячна панель для автономних ночівель у Cabo de Gata, компактні 7,48 метра для гірських сіл і 3 пляжні крісла для диких бухт.",
   },
   ctaButton: {
     es: "Reservar fechas",
@@ -2027,13 +2027,13 @@ const portugalNorte: RouteContent = {
   ],
 
   ctaText: {
-    es: "Nuestra McLouis Yearling 89G hizo este circuito sin problemas: diésel económico para los días largos de autovía, aire acondicionado para el calor del interior y cocina completa para las noches en el camping.",
-    en: "Our McLouis Yearling 89G did this loop without trouble: diesel economy for the long motorway days, air conditioning for the inland heat and a full kitchen for the evenings at the campsite.",
-    de: "Unser McLouis Yearling 89G hat diese Runde problemlos geschafft: sparsamer Diesel für die langen Autobahntage, Klimaanlage für die Hitze im Landesinneren und eine voll ausgestattete Küche für die Abende auf dem Campingplatz.",
-    it: "Il nostro McLouis Yearling 89G ha fatto questo anello senza problemi: diesel parco nei consumi per le lunghe giornate in autostrada, aria condizionata per il caldo dell'interno e cucina completa per le serate in campeggio.",
-    nl: "Onze McLouis Yearling 89G reed deze lus zonder problemen: zuinige diesel voor de lange snelwegdagen, airco voor de hitte in het binnenland en een volledige keuken voor de avonden op de camping.",
-    ru: "Наш McLouis Yearling 89G прошёл это кольцо без проблем: экономичный дизель для длинных дней на трассе, кондиционер для жары во внутренних районах и полноценная кухня для вечеров в кемпинге.",
-    uk: "Наш McLouis Yearling 89G пройшов це коло без проблем: економний дизель для довгих днів на трасі, кондиціонер для спеки у внутрішніх районах і повноцінна кухня для вечорів у кемпінгу.",
+    es: "Nuestra McLouis Yearling 89G hizo este circuito sin problemas: diésel económico para los días largos de autovía, aire acondicionado (enchufado a 230 V) para el calor del interior y cocina completa para las noches en el camping.",
+    en: "Our McLouis Yearling 89G did this loop without trouble: diesel economy for the long motorway days, air conditioning (on a 230 V hook-up) for the inland heat and a full kitchen for the evenings at the campsite.",
+    de: "Unser McLouis Yearling 89G hat diese Runde problemlos geschafft: sparsamer Diesel für die langen Autobahntage, Klimaanlage (am 230-V-Anschluss) für die Hitze im Landesinneren und eine voll ausgestattete Küche für die Abende auf dem Campingplatz.",
+    it: "Il nostro McLouis Yearling 89G ha fatto questo anello senza problemi: diesel parco nei consumi per le lunghe giornate in autostrada, aria condizionata (con allaccio a 230 V) per il caldo dell'interno e cucina completa per le serate in campeggio.",
+    nl: "Onze McLouis Yearling 89G reed deze lus zonder problemen: zuinige diesel voor de lange snelwegdagen, airco (op 230 V) voor de hitte in het binnenland en een volledige keuken voor de avonden op de camping.",
+    ru: "Наш McLouis Yearling 89G прошёл это кольцо без проблем: экономичный дизель для длинных дней на трассе, кондиционер (от сети 230 В) для жары во внутренних районах и полноценная кухня для вечеров в кемпинге.",
+    uk: "Наш McLouis Yearling 89G пройшов це коло без проблем: економний дизель для довгих днів на трасі, кондиціонер (від мережі 230 В) для спеки у внутрішніх районах і повноцінна кухня для вечорів у кемпінгу.",
   },
 
   ctaButton: {
@@ -2141,13 +2141,13 @@ const portugalSur: RouteContent = {
         uk: "День 1: Валенсія → Кордова (520 км)",
       },
       text: {
-        es: "Autovía por Albacete y Jaén, unas 5 horas. Paseo al atardecer alrededor de la Mezquita y del puente romano; el área municipal de autocaravanas está junto al casco antiguo.",
-        en: "Motorway via Albacete and Jaén, about 5 hours. Evening walk around the Mezquita and the Roman bridge; the municipal motorhome area is next to the old town.",
-        de: "Autobahn über Albacete und Jaén, etwa 5 Stunden. Abendspaziergang rund um die Mezquita und die Römerbrücke; der städtische Wohnmobilstellplatz liegt direkt an der Altstadt.",
-        it: "Autostrada via Albacete e Jaén, circa 5 ore. Passeggiata serale intorno alla Mezquita e al ponte romano; l'area camper comunale è accanto al centro storico.",
-        nl: "Snelweg via Albacete en Jaén, ongeveer 5 uur. Avondwandeling rond de Mezquita en de Romeinse brug; de gemeentelijke camperplaats ligt naast de oude stad.",
-        ru: "Автомагистраль через Альбасете и Хаэн, около 5 часов. Вечерняя прогулка вокруг Мескиты и римского моста; муниципальная площадка для автодомов находится рядом со старым городом.",
-        uk: "Автомагістраль через Альбасете і Хаен, близько 5 годин. Вечірня прогулянка навколо Мескіти і римського мосту; муніципальний майданчик для автодімів розташований поруч зі старим містом.",
+        es: "Autovía por Albacete y Bailén, unas 6 horas. Noche: área de autocaravanas de la avenida del Corregidor, al otro lado del Guadalquivir, a unos 15 minutos a pie de la Mezquita. Al atardecer, paseo por el Puente Romano. No entres en el casco histórico con la autocaravana: es zona de bajas emisiones, solo para etiquetas Cero y ECO.",
+        en: "Motorway via Albacete and Bailén, about 6 hours. Overnight: the motorhome area on Avenida del Corregidor, across the Guadalquivir, about 15 minutes on foot from the Mezquita. At sunset, walk over the Roman Bridge. Do not drive the campervan into the old town: it is a low-emission zone for Cero and ECO labels only.",
+        de: "Autobahn über Albacete und Bailén, etwa 6 Stunden. Übernachtung: der Wohnmobilstellplatz an der Avenida del Corregidor, auf der anderen Seite des Guadalquivir, etwa 15 Gehminuten von der Mezquita. Bei Sonnenuntergang ein Spaziergang über die Römerbrücke. Fahr nicht mit dem Wohnmobil in die Altstadt: Sie ist Umweltzone nur für die Plaketten Cero und ECO.",
+        it: "Autostrada via Albacete e Bailén, circa 6 ore. Notte: l'area camper di avenida del Corregidor, oltre il Guadalquivir, a circa 15 minuti a piedi dalla Mezquita. Al tramonto, passeggiata sul Ponte Romano. Non entrare nel centro storico con il camper: è zona a basse emissioni solo per i bollini Cero ed ECO.",
+        nl: "Snelweg via Albacete en Bailén, ongeveer 6 uur. Overnachten: de camperplaats aan de Avenida del Corregidor, aan de overkant van de Guadalquivir, ongeveer 15 minuten lopen van de Mezquita. Bij zonsondergang een wandeling over de Romeinse brug. Rijd niet met de camper de oude stad in: het is een milieuzone, alleen voor de stickers Cero en ECO.",
+        ru: "Автомагистраль через Альбасете и Байлен, около 6 часов. Ночёвка: стоянка для автодомов на авеню Коррехидор, на другом берегу Гвадалквивира, около 15 минут пешком до Мескиты. На закате прогуляйтесь по Римскому мосту. В старый город на автодоме не заезжайте: это зона низких выбросов, только для наклеек Cero и ECO.",
+        uk: "Автомагістраль через Альбасете та Байлен, близько 6 годин. Ночівля: стоянка для автодомів на проспекті Коррехідор, на іншому березі Гвадалквівіру, близько 15 хвилин пішки до Мескіти. На заході сонця прогуляйтеся Римським мостом. У старе місто на автодомі не заїжджайте: це зона низьких викидів, лише для наліпок Cero та ECO.",
       },
     },
     {
@@ -2442,13 +2442,13 @@ const portugalSur: RouteContent = {
   ],
 
   ctaText: {
-    es: "Nuestra McLouis Yearling 89G es cómoda para esta semana: aire acondicionado para Andalucía, ducha exterior para los días de playa y 3 sillas de playa para la puesta de sol en Sagres.",
-    en: "Our McLouis Yearling 89G is comfortable for this week: air conditioning for Andalusia, outdoor shower for the beach days and 3 beach chairs for the sunset at Sagres.",
-    de: "Unser McLouis Yearling 89G ist für diese Woche bequem: Klimaanlage für Andalusien, Außendusche für die Strandtage und 3 Strandstühle für den Sonnenuntergang in Sagres.",
-    it: "Il nostro McLouis Yearling 89G è comodo per questa settimana: aria condizionata per l'Andalusia, doccia esterna per i giorni di spiaggia e 3 sedie da spiaggia per il tramonto a Sagres.",
-    nl: "Onze McLouis Yearling 89G is comfortabel voor deze week: airco voor Andalusië, een buitendouche voor de stranddagen en 3 strandstoelen voor de zonsondergang in Sagres.",
-    ru: "Наш McLouis Yearling 89G удобен для этой недели: кондиционер для Андалусии, наружный душ для пляжных дней и 3 пляжных стула для заката в Сагреше.",
-    uk: "Наш McLouis Yearling 89G зручний для цього тижня: кондиціонер для Андалусії, зовнішній душ для пляжних днів і 3 пляжні стільці для заходу сонця в Сагреші.",
+    es: "Nuestra McLouis Yearling 89G es cómoda para esta semana: aire acondicionado (enchufado a 230 V) para Andalucía, ducha exterior para los días de playa y 3 sillas de playa para la puesta de sol en Sagres.",
+    en: "Our McLouis Yearling 89G is comfortable for this week: air conditioning (on a 230 V hook-up) for Andalusia, outdoor shower for the beach days and 3 beach chairs for the sunset at Sagres.",
+    de: "Unser McLouis Yearling 89G ist für diese Woche bequem: Klimaanlage (am 230-V-Anschluss) für Andalusien, Außendusche für die Strandtage und 3 Strandstühle für den Sonnenuntergang in Sagres.",
+    it: "Il nostro McLouis Yearling 89G è comodo per questa settimana: aria condizionata (con allaccio a 230 V) per l'Andalusia, doccia esterna per i giorni di spiaggia e 3 sedie da spiaggia per il tramonto a Sagres.",
+    nl: "Onze McLouis Yearling 89G is comfortabel voor deze week: airco (op 230 V) voor Andalusië, een buitendouche voor de stranddagen en 3 strandstoelen voor de zonsondergang in Sagres.",
+    ru: "Наш McLouis Yearling 89G удобен для этой недели: кондиционер (от сети 230 В) для Андалусии, наружный душ для пляжных дней и 3 пляжных стула для заката в Сагреше.",
+    uk: "Наш McLouis Yearling 89G зручний для цього тижня: кондиціонер (від мережі 230 В) для Андалусії, зовнішній душ для пляжних днів і 3 пляжні стільці для заходу сонця в Сагреші.",
   },
 
   ctaButton: {
