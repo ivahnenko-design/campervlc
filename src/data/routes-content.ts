@@ -56,7 +56,7 @@ const costaBlanca: RouteContent = {
     it: "Costa Blanca in camper: Valencia–Alicante in 3-5 giorni",
     nl: "Costa Blanca met de camper: Valencia–Alicante in 3-5 dagen",
     ru: "Коста-Бланка на автодоме: из Валенсии в Аликанте за 3-5 дней",
-    uk: "Коста-Бланка на автодімі: з Валенсії до Аліканте за 3-5 днів",
+    uk: "Коста-Бланка на автодомі: з Валенсії до Аліканте за 3-5 днів",
   },
 
   metaDescription: {
@@ -66,7 +66,7 @@ const costaBlanca: RouteContent = {
     it: "Costa Blanca in camper in 5 giorni da Valencia: Cullera, Gandía, Dénia, Jávea, Calpe, Altea e Alicante. Guida completa con aree di sosta e consigli.",
     nl: "Costa Blanca met de camper in 5 dagen vanuit Valencia: Cullera, Gandía, Dénia, Jávea, Calpe, Altea en Alicante. Gids met camperplaatsen en tips.",
     ru: "Маршрут на автодоме по Коста-Бланке за 5 дней из Валенсии: Кульера, Гандия, Дения, Хавеа, Кальпе, Альтеа и Аликанте. Полный гид с площадками и советами.",
-    uk: "Маршрут на автодімі по Коста-Бланці за 5 днів з Валенсії: Кульєра, Гандія, Денія, Хавеа, Кальпе, Альтеа та Аліканте. Повний гід з майданчиками та порадами.",
+    uk: "Маршрут на автодомі по Коста-Бланці за 5 днів з Валенсії: Кульєра, Гандія, Денія, Хавеа, Кальпе, Альтеа та Аліканте. Повний гід з майданчиками та порадами.",
   },
 
   heroTitle: {
@@ -76,7 +76,7 @@ const costaBlanca: RouteContent = {
     it: "Itinerario Camper Costa Blanca: Da Valencia ad Alicante in 3-5 Giorni",
     nl: "Camperroute Costa Blanca: Van Valencia naar Alicante in 3-5 Dagen",
     ru: "Маршрут на автодоме по Коста-Бланке: из Валенсии в Аликанте за 3-5 дней",
-    uk: "Маршрут на автодімі по Коста-Бланці: з Валенсії до Аліканте за 3-5 днів",
+    uk: "Маршрут на автодомі по Коста-Бланці: з Валенсії до Аліканте за 3-5 днів",
   },
 
   heroImage: "/images/routes/costa-blanca-hero.jpg",
@@ -88,7 +88,7 @@ const costaBlanca: RouteContent = {
     it: "Un itinerario costiero per il primo viaggio in camper: calette nascoste e borghi bianchi con il mercato del pesce al porto.",
     nl: "Een kustroute voor de eerste camperreis: verborgen baaien en witte dorpjes met een vismarkt bij de haven.",
     ru: "Прибрежный маршрут для первого путешествия на автодоме: укромные бухты и белые городки с рыбным рынком у причала.",
-    uk: "Прибережний маршрут для першої подорожі на автодімі: приховані бухти і білі містечка з рибним ринком біля пристані.",
+    uk: "Прибережний маршрут для першої подорожі на автодомі: приховані бухти і білі містечка з рибним ринком біля пристані.",
   },
 
   intro: {
@@ -98,7 +98,7 @@ const costaBlanca: RouteContent = {
     it: "La Costa Blanca è la meta più pratica per un viaggio in camper da Valencia. In 200 chilometri di costa si trovano spiagge urbane con ogni infrastruttura e calette dove si vive l'alba da soli con il mare, più aree di sosta, campeggi aperti tutto l'anno e punti d'acqua ogni pochi chilometri. L'itinerario in camper è pensato per 3-5 giorni rilassati: nessuna tappa supera l'ora di guida, quindi non serve puntare la sveglia. Funziona con i bambini a bordo come al primo noleggio di un camper. Distanza totale: ~380 km andata e ritorno. Periodo migliore: tutto l'anno. Abbiamo percorso questo itinerario a luglio 2026: ogni dettaglio è verificato di persona.",
     nl: "De Costa Blanca is de meest praktische bestemming voor een camperreis vanuit Valencia. In 200 kilometer kustlijn vind je stadsstranden met alle faciliteiten en wilde baaien waar je de zonsopkomst alleen met de zee beleeft, plus camperplaatsen, het hele jaar geopende campings en waterpunten elke paar kilometer. De camperroute is opgezet voor 3-5 ontspannen dagen: geen etappe duurt langer dan een uur rijden, dus niemand hoeft vroeg op. Het werkt met kinderen aan boord net zo goed als op je eerste camperreis. Totale afstand: ~380 km heen en terug. Beste reistijd: het hele jaar. We reden deze route zelf in juli 2026; elk detail is persoonlijk gecontroleerd.",
     ru: "Коста-Бланка — самый практичный старт для путешествия на автодоме из Валенсии. На 200 километрах побережья умещаются городские пляжи со всей инфраструктурой и дикие бухты, где рассвет встречаешь один на один с морем, а площадки для автодомов, кемпинги и точки набора воды попадаются каждые несколько километров. Маршрут рассчитан на 3-5 спокойных дней: ни один участок не превышает часа за рулём, так что вставать до рассвета не придётся. С детьми на борту он работает так же, как и при первой аренде автодома. Дистанция: ~380 км туда-обратно. Лучшее время: круглый год. Мы прошли этот маршрут в июле 2026 — все детали проверены лично.",
-    uk: "Коста-Бланка — найпрактичніший старт для подорожі на автодімі з Валенсії. На 200 кілометрах узбережжя вміщуються міські пляжі з повною інфраструктурою і дикі бухти, де світанок зустрічаєш сам на сам з морем, а майданчики для автодімів, кемпінги і точки набору води трапляються кожні кілька кілометрів. Маршрут розрахований на 3-5 спокійних днів: жодна ділянка не перевищує години за кермом, тож вставати вдосвіта не доведеться. З дітьми на борту він працює так само, як і при першій оренді автодома. Відстань: ~380 км туди-назад. Найкращий час: цілий рік. Ми пройшли цей маршрут у липні 2026 — усі деталі перевірені особисто.",
+    uk: "Коста-Бланка — найпрактичніший старт для подорожі на автодомі з Валенсії. На 200 кілометрах узбережжя вміщуються міські пляжі з повною інфраструктурою і дикі бухти, де світанок зустрічаєш сам на сам з морем, а майданчики для автодомів, кемпінги і точки набору води трапляються кожні кілька кілометрів. Маршрут розрахований на 3-5 спокійних днів: жодна ділянка не перевищує години за кермом, тож вставати вдосвіта не доведеться. З дітьми на борту він працює так само, як і при першій оренді автодома. Відстань: ~380 км туди-назад. Найкращий час: цілий рік. Ми пройшли цей маршрут у липні 2026 — усі деталі перевірені особисто.",
   },
 
   days: [
@@ -130,7 +130,7 @@ const costaBlanca: RouteContent = {
         it: "Partiamo da Valencia in direzione sud lungo la V-31. Prima tappa: Cullera, a soli 40 minuti. Salite al faro di Cullera: la torre bianca sul Mediterraneo rende al meglio con la luce del mattino. La spiaggia del Racó va bene per il primo bagno, con sabbia fine e acqua calma, e sul lungomare si prende il primo caffè di viaggio. Nel pomeriggio ci spostiamo a Gandía. L'area camper di Gandía dispone di tutti i servizi: acqua, scarico e corrente elettrica. Opzione famiglia: Camping La Naranja. A cena, fideuá dove è nata: Gandía è la culla di questo piatto, chiedete nei ristoranti del porto.",
         nl: "We vertrekken vanuit Valencia richting het zuiden via de V-31. Eerste stop: Cullera, slechts 40 minuten rijden. Klim naar de vuurtoren van Cullera: de witte toren met de Middellandse Zee erachter komt in het ochtendlicht het best tot zijn recht. Strand Racó is prima voor de eerste duik, met fijn zand en kalm water, en op de boulevard haal je de eerste koffie onderweg. 's Middags rijden we naar Gandía. De camperplaats in Gandía heeft alle voorzieningen: water, afvoer en elektriciteit. Gezinsoptie: Camping La Naranja. Voor het avondeten: fideuá waar het gerecht is bedacht: Gandía is de bakermat van fideuá, vraag in de restaurants bij de haven.",
         ru: "Выезжаем из Валенсии по трассе V-31 на юг. Первая остановка — Кульера, всего 40 минут пути. Поднимитесь к маяку Кульеры: белая башня на фоне Средиземного моря лучше всего смотрится в утреннем свете. Пляж Racó годится для первого купания — мелкий песок и спокойная вода, а на набережной найдётся первый дорожный кофе. Во второй половине дня едем в Гандию. Площадка для автодомов в Гандии имеет все сервисы: вода, слив, электричество. Семейный вариант — Camping La Naranja. На ужин фидеуа там, где её придумали: Гандия — родина этого блюда, спрашивайте в ресторанах у порта.",
-        uk: "Виїжджаємо з Валенсії по трасі V-31 на південь. Перша зупинка — Кульєра, всього 40 хвилин шляху. Піднімайтесь до маяка Кульєри: біла вежа на тлі Середземного моря найкраще виглядає в ранковому світлі. Пляж Racó годиться для першого купання — дрібний пісок і спокійна вода, а на набережній знайдеться перша дорожня кава. У другій половині дня їдемо до Гандії. Майданчик для автодімів у Гандії має всі сервіси: вода, злив, електрика. Сімейний варіант — Camping La Naranja. На вечерю фідеуа там, де її придумали: Гандія — колиска цієї страви, запитуйте в ресторанах біля порту.",
+        uk: "Виїжджаємо з Валенсії по трасі V-31 на південь. Перша зупинка — Кульєра, всього 40 хвилин шляху. Піднімайтесь до маяка Кульєри: біла вежа на тлі Середземного моря найкраще виглядає в ранковому світлі. Пляж Racó годиться для першого купання — дрібний пісок і спокійна вода, а на набережній знайдеться перша дорожня кава. У другій половині дня їдемо до Гандії. Майданчик для автодомів у Гандії має всі сервіси: вода, злив, електрика. Сімейний варіант — Camping La Naranja. На вечерю фідеуа там, де її придумали: Гандія — колиска цієї страви, запитуйте в ресторанах біля порту.",
       },
     },
     {
@@ -161,7 +161,7 @@ const costaBlanca: RouteContent = {
         it: "Breve spostamento mattutino verso Dénia lungo la N-332, la strada che segue la costa. Il castello di Dénia domina la città e il quartiere peschereccio Baix la Mar conserva la sua anima marinara; al mercato comunale si trovano i gamberoni rossi di Dénia. Dopo pranzo, 15 minuti fino a Jávea. Noi ci fermiamo sempre al Wecamp Jávea — un buon campeggio a un prezzo onesto. Prenotate su reservations.wecamp.net. Nota pratica: le prenotazioni online in alta stagione richiedono almeno 3 notti, ma alla reception si puo' chiedere per 1-2 notti se ci sono posti liberi — telefonate al +34 936 268 900 per verificare. Al tramonto, salite al belvedere del Cap de Sant Antoni — scogliere di 160 metri sul mare. Consiglio locale: Cala Moraig e Cala Granadella compaiono in tutte le guide, ma NON le raccomandiamo con il camper — gli accessi sono stretti con curve strette, e in alta stagione è impossibile parcheggiare o fare inversione.",
         nl: "Een korte ochtendrit naar Dénia via de N-332, de weg die de kust volgt. Het kasteel van Dénia domineert de stad en de vissersbuurt Baix la Mar houdt zijn maritieme karakter; op de gemeentemarkt vind je de rode garnaal uit Dénia. Na de lunch, 15 minuten naar Jávea. Wij stoppen altijd bij Wecamp Jávea — een goede camping voor een eerlijke prijs. Boeken via reservations.wecamp.net. Let op: online boeken in het hoogseizoen vereist minimaal 3 nachten, maar aan de receptie kan het ook voor 1-2 nachten als er plek is — bel +34 936 268 900 om te checken. Bij zonsondergang is het uitkijkpunt Cap de Sant Antoni de moeite waard — kliffen van 160 meter boven de zee. Lokale tip: Cala Moraig en Cala Granadella staan in alle reisgidsen, maar we raden ze NIET aan voor een camper — de toegangswegen zijn smal met scherpe bochten, en in het hoogseizoen is parkeren of keren onmogelijk.",
         ru: "Утром — короткий переезд в Дению по N-332, дороге, которая идёт вдоль самого берега. Замок Дении возвышается над городом, рыбацкий квартал Baix la Mar хранит морской дух, а на муниципальном рынке продают красную креветку из Дении. После обеда — 15 минут до Хавеи. Мы всегда останавливаемся в Wecamp Jávea — кемпинг с разумными ценами. Бронирование: reservations.wecamp.net. Лайфхак: онлайн-бронирование в высокий сезон требует минимум 3 ночи, но на ресепшн можно заселиться на 1-2 ночи при наличии мест — звоните +34 936 268 900 для уточнения. На закате поднимитесь на смотровую Cap de Sant Antoni — 160-метровые обрывы над морем. Совет от местных: Cala Moraig и Cala Granadella есть во всех путеводителях, но мы НЕ рекомендуем их на автодоме — подъезды узкие, с крутыми поворотами, в высокий сезон невозможно припарковаться или развернуться.",
-        uk: "Вранці — короткий переїзд до Денії по N-332, дорозі, що йде вздовж самого берега. Замок Денії височіє над містом, рибальський квартал Baix la Mar зберігає морський дух, а на муніципальному ринку продають червону креветку з Денії. Після обіду — 15 хвилин до Хавеї. Ми завжди зупиняємось у Wecamp Jávea — кемпінг з розумними цінами. Бронювання: reservations.wecamp.net. Лайфхак: онлайн-бронювання у високий сезон вимагає мінімум 3 ночі, але на ресепшн можна заселитись на 1-2 ночі за наявності місць — дзвоніть +34 936 268 900 для уточнення. На заході сонця піднімайтесь на оглядовий майданчик Cap de Sant Antoni — 160-метрові обриви над морем. Порада від місцевих: Cala Moraig і Cala Granadella є в усіх путівниках, але ми НЕ рекомендуємо їх на автодімі — під'їзди вузькі, з крутими поворотами, у високий сезон неможливо припаркуватись або розвернутись.",
+        uk: "Вранці — короткий переїзд до Денії по N-332, дорозі, що йде вздовж самого берега. Замок Денії височіє над містом, рибальський квартал Baix la Mar зберігає морський дух, а на муніципальному ринку продають червону креветку з Денії. Після обіду — 15 хвилин до Хавеї. Ми завжди зупиняємось у Wecamp Jávea — кемпінг з розумними цінами. Бронювання: reservations.wecamp.net. Лайфхак: онлайн-бронювання у високий сезон вимагає мінімум 3 ночі, але на ресепшн можна заселитись на 1-2 ночі за наявності місць — дзвоніть +34 936 268 900 для уточнення. На заході сонця піднімайтесь на оглядовий майданчик Cap de Sant Antoni — 160-метрові обриви над морем. Порада від місцевих: Cala Moraig і Cala Granadella є в усіх путівниках, але ми НЕ рекомендуємо їх на автодомі — під'їзди вузькі, з крутими поворотами, у високий сезон неможливо припаркуватись або розвернутись.",
       },
     },
     {
@@ -442,7 +442,7 @@ const valenciaBarcalona: RouteContent = {
     it: "Valencia–Barcellona in camper: costa nord in 4-5 giorni",
     nl: "Valencia–Barcelona met de camper: noordkust in 4-5 dagen",
     ru: "Валенсия–Барселона на автодоме: побережье за 4-5 дней",
-    uk: "Валенсія–Барселона на автодімі: узбережжя за 4-5 днів",
+    uk: "Валенсія–Барселона на автодомі: узбережжя за 4-5 днів",
   },
 
   metaDescription: {
@@ -452,7 +452,7 @@ const valenciaBarcalona: RouteContent = {
     it: "Valencia–Barcellona in camper in 4-5 giorni: Peñíscola, Delta dell'Ebro, Tarragona, Sitges e Barcellona. Aree di sosta, consigli e noleggio da 99 euro.",
     nl: "Camperroute Valencia–Barcelona in 4-5 dagen: Peñíscola, Ebrodelta, Tarragona, Sitges en Barcelona. Complete gids met camperplaatsen, tips en budget.",
     ru: "Маршрут на автодоме из Валенсии в Барселону за 4-5 дней: Пеньискола, дельта Эбро, Таррагона, Ситжес и Барселона. Полный гид с площадками и советами.",
-    uk: "Маршрут на автодімі з Валенсії до Барселони за 4-5 днів: Пеньіскола, дельта Ебро, Таррагона, Сітжес та Барселона. Повний гід з майданчиками та порадами.",
+    uk: "Маршрут на автодомі з Валенсії до Барселони за 4-5 днів: Пеньіскола, дельта Ебро, Таррагона, Сітжес та Барселона. Повний гід з майданчиками та порадами.",
   },
 
   heroTitle: {
@@ -462,7 +462,7 @@ const valenciaBarcalona: RouteContent = {
     it: "Itinerario Camper Valencia–Barcellona: Costa Nord in 4-5 Giorni",
     nl: "Camperroute Valencia–Barcelona: Noordkust in 4-5 Dagen",
     ru: "Путешествие на автодоме из Валенсии в Барселону: северное побережье за 4-5 дней",
-    uk: "Подорож на автодімі з Валенсії до Барселони: північне узбережжя за 4-5 днів",
+    uk: "Подорож на автодомі з Валенсії до Барселони: північне узбережжя за 4-5 днів",
   },
 
   heroSubtitle: {
@@ -482,7 +482,7 @@ const valenciaBarcalona: RouteContent = {
     it: "La strada verso nord da Valencia cambia paesaggio ogni poche ore. In 4-5 giorni vedrete una città medievale arroccata su una roccia, la più grande zona di produzione del riso in Spagna, il Delta dell'Ebro con i suoi fenicotteri, e chiuderete il viaggio a Barcellona. Questo itinerario in camper è pensato perché la tappa di ritorno si percorra in una sola mattinata sull'AP-7, ora gratuita. Costa anche poco: quasi tutte le notti stanno in aree di sosta municipali gratuite o a basso costo. Distanza: circa 700 km. Periodo migliore: aprile-giugno e settembre-ottobre.",
     nl: "De weg naar het noorden vanuit Valencia wisselt om de paar uur van landschap. In 4-5 dagen zie je een middeleeuwse stad op een rots, Spanje's grootste rijstgebied, de Ebrodelta met zijn flamingo's, en sluit je de reis af in Barcelona. Deze camperroute is zo opgezet dat de etappe terug een ochtend kost over de inmiddels tolvrije AP-7. Hij is ook goedkoop: bijna alle overnachtingen passen op gratis of goedkope gemeentelijke camperplaatsen. Afstand: ca. 700 km. Beste reistijd: april-juni en september-oktober.",
     ru: "Дорога на север из Валенсии меняет пейзаж каждые пару часов. За 4-5 дней вы увидите средневековый город на скале, крупнейший рисовый регион Испании, дельту реки Эбро с фламинго — и завершите путешествие в Барселоне. Маршрут на автодоме построен так, что финальный перегон обратно занимает одно утро по бесплатной AP-7. Ещё он недорогой: почти все ночёвки возможны на бесплатных или дешёвых муниципальных площадках. Дистанция: ~700 км. Лучшее время: апрель-июнь и сентябрь-октябрь.",
-    uk: "Дорога на північ з Валенсії змінює пейзаж кожні кілька годин. За 4-5 днів ви побачите середньовічне місто на скелі, найбільший рисовий регіон Іспанії, дельту ріки Ебро з фламінго — і завершите подорож у Барселоні. Маршрут на автодімі побудований так, що фінальний переїзд назад займає один ранок по безкоштовному AP-7. Ще він недорогий: майже всі ночівлі можливі на безкоштовних або дешевих муніципальних майданчиках. Відстань: ~700 км. Найкращий час: квітень-червень та вересень-жовтень.",
+    uk: "Дорога на північ з Валенсії змінює пейзаж кожні кілька годин. За 4-5 днів ви побачите середньовічне місто на скелі, найбільший рисовий регіон Іспанії, дельту ріки Ебро з фламінго — і завершите подорож у Барселоні. Маршрут на автодомі побудований так, що фінальний переїзд назад займає один ранок по безкоштовному AP-7. Ще він недорогий: майже всі ночівлі можливі на безкоштовних або дешевих муніципальних майданчиках. Відстань: ~700 км. Найкращий час: квітень-червень та вересень-жовтень.",
   },
 
   days: [
@@ -629,7 +629,7 @@ const valenciaBarcalona: RouteContent = {
         it: "App: Park4Night copre quasi tutto quello che serve viaggiando in camper in Spagna. Tutte le aree di questo itinerario sono censite lì, con recensioni aggiornate.",
         nl: "Apps: Park4Night dekt bijna alles wat je nodig hebt als camperaar in Spanje. Alle plaatsen op deze route staan erin, met actuele beoordelingen.",
         ru: "Приложения: Park4Night закрывает почти все вопросы в путешествии на автодоме по Испании. Все площадки маршрута там есть, с актуальными отзывами.",
-        uk: "Застосунки: Park4Night закриває майже всі питання в подорожі на автодімі по Іспанії. Усі майданчики маршруту там є, з актуальними відгуками.",
+        uk: "Застосунки: Park4Night закриває майже всі питання в подорожі на автодомі по Іспанії. Усі майданчики маршруту там є, з актуальними відгуками.",
       },
     },
     {
@@ -663,7 +663,7 @@ const valenciaBarcalona: RouteContent = {
     it: "Il nostro McLouis Yearling 89G si adatta a un itinerario in camper come questo: diesel efficiente per i trasferimenti, aria condizionata (con allaccio a 230 V), una cucina completa per cucinare il riso del Delta dell'Ebro proprio in mezzo alle risaie e cenare sotto le stelle.",
     nl: "Onze McLouis Yearling 89G past bij een camperroute als deze: zuinige diesel voor de langere ritten, airconditioning (op 230 V), een volledige keuken om Ebrorijst pal naast de rijstvelden te koken en onder de sterren te eten.",
     ru: "Наш McLouis Yearling 89G подходит под такой маршрут на автодоме: экономичный дизель для перегонов, кондиционер (от сети 230 В), полноценная кухня, чтобы готовить рис из дельты Эбро прямо у рисовых полей и ужинать под звёздами.",
-    uk: "Наш McLouis Yearling 89G підходить під такий маршрут на автодімі: економічний дизель для переїздів, кондиціонер (від мережі 230 В), повноцінна кухня, щоб готувати рис з дельти Ебро прямо біля рисових полів і вечеряти під зорями.",
+    uk: "Наш McLouis Yearling 89G підходить під такий маршрут на автодомі: економічний дизель для переїздів, кондиціонер (від мережі 230 В), повноцінна кухня, щоб готувати рис з дельти Ебро прямо біля рисових полів і вечеряти під зорями.",
   },
 
   ctaButton: {
@@ -687,7 +687,7 @@ const paisVasco: RouteContent = {
     it: "Paesi Baschi in camper da Valencia in 10-12 giorni",
     nl: "Baskenland met de camper vanuit Valencia in 10-12 dagen",
     ru: "Страна Басков на автодоме из Валенсии: маршрут на 10-12 дней",
-    uk: "Країна Басків на автодімі з Валенсії: маршрут на 10-12 днів",
+    uk: "Країна Басків на автодомі з Валенсії: маршрут на 10-12 днів",
   },
   metaDescription: {
     es: "País Vasco en autocaravana desde Valencia en 10-12 días: Teruel, Zaragoza, Pamplona, San Sebastián, Gaztelugatxe, Bilbao y La Rioja. Desde 99 euros/noche.",
@@ -696,7 +696,7 @@ const paisVasco: RouteContent = {
     it: "Paesi Baschi in camper da Valencia in 10-12 giorni: Teruel, Saragozza, Pamplona, San Sebastián, Gaztelugatxe, Bilbao e La Rioja. Da 99 euro/notte.",
     nl: "Baskenland met de camper vanuit Valencia in 10-12 dagen: Teruel, Zaragoza, Pamplona, San Sebastián, Gaztelugatxe, Bilbao en La Rioja. Vanaf 99 euro/nacht.",
     ru: "Страна Басков на автодоме из Валенсии за 10-12 дней: Теруэль, Сарагоса, Памплона, Сан-Себастьян, Гастелугаче, Бильбао и Риоха. От 99 евро/ночь.",
-    uk: "Країна Басків на автодімі з Валенсії за 10-12 днів: Теруель, Сарагоса, Памплона, Сан-Себастьян, Гастелугаче, Більбао та Ріоха. Від 99 євро/ніч.",
+    uk: "Країна Басків на автодомі з Валенсії за 10-12 днів: Теруель, Сарагоса, Памплона, Сан-Себастьян, Гастелугаче, Більбао та Ріоха. Від 99 євро/ніч.",
   },
   heroTitle: {
     es: "Ruta en autocaravana por el norte de España: de Valencia al País Vasco en 10-12 días",
@@ -705,7 +705,7 @@ const paisVasco: RouteContent = {
     it: "Spagna del Nord in Camper: da Valencia ai Paesi Baschi in 10-12 Giorni",
     nl: "Noord-Spanje per Camper: Van Valencia naar het Baskenland in 10-12 Dagen",
     ru: "Большое путешествие на автодоме: из Валенсии в Страну Басков за 10-12 дней",
-    uk: "Велика подорож на автодімі: з Валенсії до Країни Басків за 10-12 днів",
+    uk: "Велика подорож на автодомі: з Валенсії до Країни Басків за 10-12 днів",
   },
   heroSubtitle: {
     es: "Acantilados atlánticos en lugar de calas mediterráneas, pintxos en lugar de paella: una ruta para los que quieren ver la otra España.",
@@ -723,7 +723,7 @@ const paisVasco: RouteContent = {
     it: "Da Valencia verso nord cambia tutto: il clima, il paesaggio, la cucina. In una settimana e mezza attraverserete i paesaggi dell'Aragona, città medievali e i vigneti della Rioja, per arrivare sulla costa Atlantica, dove le colline verdi si interrompono sopra l'oceano. Nei Paesi Baschi si va per mangiare, e questo motivo da solo copre i 600 chilometri fino alla costa. L'itinerario camper è circolare: a nord via Teruel e Saragozza, di ritorno lungo la Rioja. In totale sono circa 1.700 km: con il piano da 200 km a notte vi avanzano chilometri. Periodo migliore: maggio-settembre. Abbiamo percorso questo itinerario ad agosto 2024. Le tre soste che abbiamo aggiunto (il Cañón Rojo, le Bardenas Reales e il Monasterio de Piedra) le abbiamo verificate a dicembre 2026 sui siti ufficiali.",
     nl: "Rijd vanuit Valencia naar het noorden en alles verandert: het weer, het landschap, het eten. In anderhalve week rijd je door de landschappen van Aragón, middeleeuwse steden en de wijngaarden van La Rioja, en kom je uit aan de Atlantische kust, waar groene heuvels boven de oceaan afbreken. Naar het Baskenland ga je voor het eten, en die reden alleen dekt de 600 kilometer naar de kust. Deze camperroute is een lus: naar het noorden via Teruel en Zaragoza, terug langs La Rioja. In totaal is het circa 1.700 km: met het pakket van 200 km per nacht houd je kilometers over. Beste reistijd: mei tot september. We reden deze route zelf in augustus 2024. De drie stops die we hebben toegevoegd (de Cañón Rojo, de Bardenas Reales en het Monasterio de Piedra) hebben we in december 2026 gecontroleerd op hun officiële websites.",
     ru: "От Валенсии на север меняется всё: климат, пейзаж, еда. За полторы недели вы проедете пейзажи Арагона, средневековые города, виноградники Риохи и окажетесь на побережье Атлантики, где зелёные холмы обрываются в океан. В Страну Басков едут ради еды, и одной этой причины хватает на 600 километров до побережья. Маршрут на автодоме кольцевой: на север через Теруэль и Сарагосу, обратно — вдоль Риохи. Общий пробег около 1700 км: с опцией 200 км за ночь километров хватает с запасом. Лучшее время: май-сентябрь. Мы прошли этот маршрут в августе 2024. Три остановки, которые мы добавили (Cañón Rojo, Bardenas Reales и Monasterio de Piedra), мы проверили в декабре 2026 по их официальным сайтам.",
-    uk: "Від Валенсії на північ змінюється все: клімат, пейзаж, їжа. За півтора тижні ви проїдете пейзажі Арагону, середньовічні міста, виноградники Ріохи та опинитесь на узбережжі Атлантики, де зелені пагорби обриваються в океан. До Країни Басків їдуть заради їжі, і однієї цієї причини вистачає на 600 кілометрів до узбережжя. Маршрут на автодімі кільцевий: на північ через Теруель та Сарагосу, назад — вздовж Ріохи. Загальний пробіг близько 1700 км: з опцією 200 км за ніч кілометрів вистачає із запасом. Найкращий час: травень-вересень. Ми пройшли цей маршрут у серпні 2024. Три зупинки, які ми додали (Cañón Rojo, Bardenas Reales і Monasterio de Piedra), ми перевірили в грудні 2026 за їхніми офіційними сайтами.",
+    uk: "Від Валенсії на північ змінюється все: клімат, пейзаж, їжа. За півтора тижні ви проїдете пейзажі Арагону, середньовічні міста, виноградники Ріохи та опинитесь на узбережжі Атлантики, де зелені пагорби обриваються в океан. До Країни Басків їдуть заради їжі, і однієї цієї причини вистачає на 600 кілометрів до узбережжя. Маршрут на автодомі кільцевий: на північ через Теруель та Сарагосу, назад — вздовж Ріохи. Загальний пробіг близько 1700 км: з опцією 200 км за ніч кілометрів вистачає із запасом. Найкращий час: травень-вересень. Ми пройшли цей маршрут у серпні 2024. Три зупинки, які ми додали (Cañón Rojo, Bardenas Reales і Monasterio de Piedra), ми перевірили в грудні 2026 за їхніми офіційними сайтами.",
   },
   days: [
     {
@@ -855,7 +855,7 @@ const paisVasco: RouteContent = {
         it: "Un'ora e mezza a sud: i vigneti della Rioja, la capitale del vino della Spagna. Base: Haro o la medievale Laguardia sulla collina (le autocaravan non possono entrare nel centro storico; parcheggiate vicino alle mura; il paese è attraversato dalle cantine vinicole). Cantine con tour: Marqués de Riscal (anche questo edificio è di Gehry), López de Heredia a Haro, o piccole cantine familiari, dove la degustazione è più tranquilla ed economica. Importante: la degustazione è per i passeggeri; il conducente degusta la sera all'area. Pernottamento: area Haro o Laguardia.",
         nl: "Anderhalf uur naar het zuiden: de wijngaarden van La Rioja, Spanje's wijnhoofdstad. Uitvalsbasis: Haro of het middeleeuwse Laguardia op zijn heuvel (campers mogen de oude stad niet in; parkeren bij de muren; het dorp is doorkruist door wijnkelders). Wijnhuizen met rondleidingen: Marqués de Riscal (het gebouw is ook van Gehry), López de Heredia in Haro, of kleine familiebodega's, waar de proeverij rustiger en goedkoper is. Belangrijk: de proeverij is voor de passagiers; de chauffeur proeft 's avonds op de camperplaats. Overnachting: area Haro of Laguardia.",
         ru: "Полтора часа на юг — и виноградники Риохи, винной столицы Испании. База — Haro или средневековая Laguardia на холме (въезд в старый город на автодоме запрещён, парковка у стен, деревня прорыта винными погребами насквозь). Винодельни с турами: Marqués de Riscal (здание того же Гери), López de Heredia в Haro, или маленькие семейные бодеги — там дегустация душевнее и дешевле. Важно: дегустация — для пассажиров, водитель дегустирует вечером на площадке. Ночёвка: area Haro или Laguardia.",
-        uk: "Півтори години на південь — і виноградники Ріохи, винної столиці Іспанії. База — Haro або середньовічна Laguardia на пагорбі (в'їзд до старого міста на автодімі заборонений, парковка біля стін, село пронизане винними льохами). Винарні з турами: Marqués de Riscal (будівля того самого Гері), López de Heredia в Haro, або маленькі сімейні бодеги — там дегустація душевніша і дешевша. Важливо: дегустація — для пасажирів, водій дегустує ввечері на майданчику. Ночівля: area Haro або Laguardia.",
+        uk: "Півтори години на південь — і виноградники Ріохи, винної столиці Іспанії. База — Haro або середньовічна Laguardia на пагорбі (в'їзд до старого міста на автодомі заборонений, парковка біля стін, село пронизане винними льохами). Винарні з турами: Marqués de Riscal (будівля того самого Гері), López de Heredia в Haro, або маленькі сімейні бодеги — там дегустація душевніша і дешевша. Важливо: дегустація — для пасажирів, водій дегустує ввечері на майданчику. Ночівля: area Haro або Laguardia.",
       },
     },
     {
@@ -923,7 +923,7 @@ const paisVasco: RouteContent = {
         it: "Clima: la Spagna del nord non è la Costa Blanca. Anche in agosto, le serate sono di 15-18 gradi e può piovere. Il camper ha il riscaldamento; portate voi i vestiti caldi.",
         nl: "Klimaat: Noord-Spanje is niet de Costa Blanca. Zelfs in augustus zijn de avonden 15-18 graden en kan het regenen. De camper heeft verwarming; warme kleding breng je zelf mee.",
         ru: "Погода: север Испании — не Коста-Бланка. Даже в августе вечером +15-18 C, бывают дожди. Отопление в автодоме есть, тёплые вещи берите свои.",
-        uk: "Погода: північ Іспанії — не Коста-Бланка. Навіть у серпні ввечері +15-18 C, бувають дощі. Опалення в автодімі є, теплі речі беріть свої.",
+        uk: "Погода: північ Іспанії — не Коста-Бланка. Навіть у серпні ввечері +15-18 C, бувають дощі. Опалення в автодомі є, теплі речі беріть свої.",
       },
     },
     {
@@ -945,7 +945,7 @@ const paisVasco: RouteContent = {
         it: "Dimensioni: non entrare con il camper ad Albarracín, Laguardia o nel centro storico di San Sebastián — in tutti e tre ci sono parcheggi vicino alle mura.",
         nl: "Afmetingen: rijd niet met de camper Albarracín, Laguardia of de oude stad van San Sebastián in — bij alle drie zijn er parkeerplaatsen bij de muren.",
         ru: "Габариты: в Альбаррасин, Laguardia и старый Сан-Себастьян на автодоме не заезжайте — везде есть парковки у стен.",
-        uk: "Габарити: в Альбаррасін, Laguardia і старий Сан-Себастьян на автодімі не заїжджайте — скрізь є парковки біля стін.",
+        uk: "Габарити: в Альбаррасін, Laguardia і старий Сан-Себастьян на автодомі не заїжджайте — скрізь є парковки біля стін.",
       },
     },
     {
@@ -1082,7 +1082,7 @@ const andalucia: RouteContent = {
     it: "Andalusia in camper da Valencia: itinerario di 10-12 giorni",
     nl: "Andalusië met de camper vanuit Valencia in 10-12 dagen",
     ru: "Андалусия на автодоме из Валенсии: маршрут на 10-12 дней",
-    uk: "Андалусія на автодімі з Валенсії: маршрут на 10-12 днів",
+    uk: "Андалусія на автодомі з Валенсії: маршрут на 10-12 днів",
   },
   metaDescription: {
     es: "Andalucía en autocaravana desde Valencia en 10-12 días: Granada, la Alhambra, la Alpujarra, Ronda, Cabo de Gata y Cartagena. Desde 99 euros/noche.",
@@ -1091,7 +1091,7 @@ const andalucia: RouteContent = {
     it: "Andalusia in camper da Valencia in 10-12 giorni: Granada, Alhambra, Alpujarra, Ronda, Cabo de Gata e Cartagena. Guida completa. Da 99 euro/notte.",
     nl: "Andalusië met de camper vanuit Valencia in 10-12 dagen: Granada, Alhambra, Alpujarra, Ronda, Cabo de Gata en Cartagena. Complete gids. Vanaf 99 euro/nacht.",
     ru: "Андалусия на автодоме из Валенсии за 10-12 дней: Гранада, Альгамбра, Альпухарра, Ронда, Кабо-де-Гата и Картахена. Полный гид. От 99 евро/ночь.",
-    uk: "Маршрут на автодімі Андалусією з Валенсії: Гранада, Альгамбра, Альпухарра, Ронда, Кабо-де-Гата та Картахена за 10-12 днів. Повний гід. Від 99 євро/ніч.",
+    uk: "Маршрут на автодомі Андалусією з Валенсії: Гранада, Альгамбра, Альпухарра, Ронда, Кабо-де-Гата та Картахена за 10-12 днів. Повний гід. Від 99 євро/ніч.",
   },
   heroTitle: {
     es: "Ruta autocaravana Andalucía: de Valencia al sur de España en 10-12 días",
@@ -1100,7 +1100,7 @@ const andalucia: RouteContent = {
     it: "Percorso Camper in Andalusia: da Valencia al Sud della Spagna in 10-12 Giorni",
     nl: "Camperroute door Andalusië: Van Valencia naar Zuid-Spanje in 10-12 Dagen",
     ru: "Большой южный маршрут на автодоме: из Валенсии по Андалусии за 10-12 дней",
-    uk: "Великий південний маршрут на автодімі: з Валенсії Андалусією за 10-12 днів",
+    uk: "Великий південний маршрут на автодомі: з Валенсії Андалусією за 10-12 днів",
   },
   heroSubtitle: {
     es: "La Alhambra al amanecer, pueblos blancos en los acantilados, el único desierto de Europa y calas a las que se llega en autocaravana. El sur de España se recorre mejor con la casa a cuestas.",
@@ -1109,7 +1109,7 @@ const andalucia: RouteContent = {
     it: "L'Alhambra all'alba, borghi bianchi sulle scogliere, l'unico deserto d'Europa e calette che si raggiungono in camper. Il sud della Spagna si gira meglio con la casa al seguito.",
     nl: "De Alhambra bij het ochtendgloren, witte dorpen op de kliffen, de enige woestijn van Europa en baaien die je met de camper bereikt. Zuid-Spanje zie je het best met je huis achter je aan.",
     ru: "Альгамбра на рассвете, белые деревни на скалах, единственная пустыня Европы и бухты, до которых доезжают на автодоме. Юг Испании удобнее смотреть со своим домом на колёсах.",
-    uk: "Альгамбра на світанку, білі села на скелях, єдина пустеля Європи і бухти, до яких доїжджають на автодімі. Південь Іспанії зручніше дивитися зі своїм будинком на колесах.",
+    uk: "Альгамбра на світанку, білі села на скелях, єдина пустеля Європи і бухти, до яких доїжджають на автодомі. Південь Іспанії зручніше дивитися зі своїм будинком на колесах.",
   },
   intro: {
     es: "Andalucía son palacios moros, gargantas con casas blancas y sol casi todo el año. Los circuitos en autobús cubren Granada y Sevilla; la autocaravana llega además a las calas del Cabo de Gata, a los serpentines de la Alpujarra y a los pueblos pesqueros de la costa. Esta ruta autocaravana discurre en circuito por Granada, Ronda, la costa de Málaga y de vuelta a lo largo del mar por Almería y Cartagena: unos 1400 km a ritmo tranquilo, con días de descanso en playas. Viajar en autocaravana por andalucía da acceso a la otra cara del sur. Mejor época: abril-junio y septiembre-octubre; en verano los días calurosos del circuito se pasan junto al mar. Recorrimos esta ruta en diciembre de 2025; cada detalle está comprobado personalmente.",
@@ -1118,7 +1118,7 @@ const andalucia: RouteContent = {
     it: "L'Andalusia sono palazzi moreschi, gole con case bianche e sole quasi tutto l'anno. I tour in pullman coprono Granada e Siviglia; il camper raggiunge inoltre le calette del Cabo de Gata, i tornanti delle Alpujarras e i villaggi di pescatori sulla costa. Questo itinerario camper si svolge in circolo attraverso Granada, Ronda, la costa di Málaga e di ritorno lungo il mare via Almería e Cartagena: circa 1.400 km a ritmo rilassato, con giorni di riposo sulle spiagge. Viaggiare in camper in Andalusia apre l'altra faccia del sud. Periodo migliore: aprile-giugno e settembre-ottobre; d'estate le giornate calde dell'entroterra si trascorrono in riva al mare. Abbiamo percorso questo itinerario a dicembre 2025: ogni dettaglio è verificato di persona.",
     nl: "Andalusië is Moorse paleizen, kloven met witte huizen en zon bijna het hele jaar. Bustouren doen Granada en Sevilla aan; een camper bereikt bovendien de baaien van Cabo de Gata, de bergwegen van de Alpujarra en de vissersdorpen aan de kust. Deze camperroute loopt in een lus door Granada, Ronda, de kust van Málaga en langs de zee terug via Almería en Cartagena: ongeveer 1.400 km in een rustig tempo, met rustdagen op stranden. Met de camper door Andalusië reizen opent de andere kant van het zuiden. Beste tijd: april tot juni en september tot oktober; in de zomer brengt men de hete dagen in het binnenland door aan de kust. We reden deze route zelf in december 2025; elk detail is persoonlijk gecontroleerd.",
     ru: "Андалусия — это мавританские дворцы, ущелья с белыми домами и почти круглогодичное солнце. Автобусные туры охватывают Гранаду и Севилью; автодом доезжает ещё и до бухт Cabo de Gata, горных серпантинов Альпухарры и рыбацких деревень на побережье. Маршрут на автодоме построен кольцом через Гранаду, Ронду, побережье Малаги и обратно вдоль моря через Альмерию и Картахену: около 1400 км в спокойном темпе, с днёвками на пляжах. Путешествие на автодоме по Андалусии открывает другую сторону юга. Лучшее время: апрель-июнь и сентябрь-октябрь; летом жаркие дни маршрут проводит у моря. Мы прошли этот маршрут в декабре 2025 — все детали проверены лично.",
-    uk: "Андалусія — це мавританські палаци, ущелини з білими будинками і майже цілорічне сонце. Автобусні тури охоплюють Гранаду та Севілью; автодім доїжджає ще й до бухт Cabo de Gata, гірських серпантинів Альпухарри і рибальських сіл на узбережжі. Маршрут на автодімі побудований кільцем через Гранаду, Ронду, узбережжя Малаги і назад уздовж моря через Альмерію та Картахену: близько 1400 км у спокійному темпі, з денними зупинками на пляжах. Подорож на автодімі Андалусією відкриває інший бік півдня. Найкращий час: квітень-червень і вересень-жовтень; влітку спекотні дні маршрут проводить біля моря. Ми пройшли цей маршрут у грудні 2025 — усі деталі перевірені особисто.",
+    uk: "Андалусія — це мавританські палаци, ущелини з білими будинками і майже цілорічне сонце. Автобусні тури охоплюють Гранаду та Севілью; автодім доїжджає ще й до бухт Cabo de Gata, гірських серпантинів Альпухарри і рибальських сіл на узбережжі. Маршрут на автодомі побудований кільцем через Гранаду, Ронду, узбережжя Малаги і назад уздовж моря через Альмерію та Картахену: близько 1400 км у спокійному темпі, з денними зупинками на пляжах. Подорож на автодомі Андалусією відкриває інший бік півдня. Найкращий час: квітень-червень і вересень-жовтень; влітку спекотні дні маршрут проводить біля моря. Ми пройшли цей маршрут у грудні 2025 — усі деталі перевірені особисто.",
   },
   days: [
     {
@@ -1410,7 +1410,7 @@ const costaCantabrica: RouteContent = {
     it: "Nord della Spagna in camper in 7 giorni da Valencia: Bilbao, Gaztelugatxe, Santander, Costa Quebrada e Oviedo. Pedaggi, aree e consigli dal nostro viaggio.",
     nl: "Noord-Spanje met de camper in 7 dagen vanuit Valencia: Bilbao, Santander, Costa Quebrada en Oviedo. Tol, camperplaatsen en tips van onze reis.",
     ru: "Север Испании на автодоме за 7 дней из Валенсии: Бильбао, Гастелугаче, Сантандер, Коста-Кебрада и Овьедо. Платные дороги, стоянки и советы из поездки.",
-    uk: "Північ Іспанії на автодімі за 7 днів з Валенсії: Більбао, Гастелугаче, Сантандер, Коста-Кебрада і Ов'єдо. Платні дороги, стоянки та поради з поїздки.",
+    uk: "Північ Іспанії на автодомі за 7 днів з Валенсії: Більбао, Гастелугаче, Сантандер, Коста-Кебрада і Ов'єдо. Платні дороги, стоянки та поради з поїздки.",
   },
 
   heroTitle: {
@@ -1420,7 +1420,7 @@ const costaCantabrica: RouteContent = {
     it: "Cantabria e Asturie in camper: Bilbao, Santander e Oviedo in 7 giorni",
     nl: "Cantabrië en Asturië met de camper: Bilbao, Santander en Oviedo in 7 dagen",
     ru: "Кантабрия и Астурия на автодоме: Бильбао, Сантандер и Овьедо за 7 дней",
-    uk: "Кантабрія та Астурія на автодімі: Більбао, Сантандер і Ов'єдо за 7 днів",
+    uk: "Кантабрія та Астурія на автодомі: Більбао, Сантандер і Ов'єдо за 7 днів",
   },
 
   heroSubtitle: {
@@ -1440,7 +1440,7 @@ const costaCantabrica: RouteContent = {
     it: "Il nord della Spagna in camper è la fuga estiva dal caldo: prati verdi, spiagge tra le scogliere e notti fresche mentre a Valencia non si riesce a dormire. Abbiamo percorso questo itinerario nel luglio 2024 con il nostro camper, da Bilbao a Oviedo lungo la costa cantabrica. Distanza totale: ~1.900 km andata e ritorno da Valencia. Periodo migliore: giugno–settembre; il nord è verde perché piove, e può piovere in qualsiasi mese, ma l'estate è mite. Da Oviedo noi abbiamo proseguito attraverso la Galizia fino a Porto: se avete più giorni, questo itinerario si combina con la nostra guida del Portogallo del Nord.",
     nl: "Noord-Spanje met de camper is de zomerse vlucht voor de hitte: groene weiden, stranden tussen kliffen en koele nachten terwijl Valencia puft. We reden deze route in juli 2024 met onze eigen camper, van Bilbao naar Oviedo langs de Cantabrische kust. Totale afstand: ~1.900 km heen en terug vanuit Valencia. Beste periode: juni–september; het noorden is groen omdat het regent, en regen kan in elke maand vallen, maar de zomer is mild. Vanaf Oviedo reden wij door Galicië verder naar Porto: heb je meer dagen, dan combineer je deze route met onze gids voor Noord-Portugal.",
     ru: "Север Испании на автодоме: летний побег от жары. Зелёные луга, пляжи между скалами и прохладные ночи, пока в Валенсии невозможно уснуть. Мы проехали этот маршрут в июле 2024 года на своём автодоме, от Бильбао до Овьедо вдоль Кантабрийского побережья. Общее расстояние: ~1900 км туда и обратно из Валенсии. Лучшее время: июнь–сентябрь; север зелёный, потому что здесь идут дожди, и дождь возможен в любой месяц, но лето мягкое. Из Овьедо мы поехали дальше через Галисию в Порту: если у вас больше дней, этот маршрут хорошо сочетается с нашим путеводителем по Северной Португалии.",
-    uk: "Північ Іспанії на автодімі: літня втеча від спеки. Зелені луки, пляжі між скелями і прохолодні ночі, поки у Валенсії неможливо заснути. Ми проїхали цей маршрут у липні 2024 року на власному автодомі, від Більбао до Ов'єдо вздовж Кантабрійського узбережжя. Загальна відстань: ~1900 км туди й назад з Валенсії. Найкращий час: червень–вересень; північ зелена, бо тут ідуть дощі, і дощ можливий у будь-який місяць, але літо м'яке. З Ов'єдо ми поїхали далі через Галісію до Порту: якщо у вас більше днів, цей маршрут добре поєднується з нашим путівником Північною Португалією.",
+    uk: "Північ Іспанії на автодомі: літня втеча від спеки. Зелені луки, пляжі між скелями і прохолодні ночі, поки у Валенсії неможливо заснути. Ми проїхали цей маршрут у липні 2024 року на власному автодомі, від Більбао до Ов'єдо вздовж Кантабрійського узбережжя. Загальна відстань: ~1900 км туди й назад з Валенсії. Найкращий час: червень–вересень; північ зелена, бо тут ідуть дощі, і дощ можливий у будь-який місяць, але літо м'яке. З Ов'єдо ми поїхали далі через Галісію до Порту: якщо у вас більше днів, цей маршрут добре поєднується з нашим путівником Північною Португалією.",
   },
 
   days: [
@@ -1472,7 +1472,7 @@ const costaCantabrica: RouteContent = {
         it: "Una lunga giornata di autostrada: via Teruel e Saragozza, poi la AP-68 fino a Bilbao, circa 7 ore con le soste. Siamo arrivati in serata e abbiamo passeggiato lungo la ría: il Guggenheim, l'arco rosso del ponte de La Salve e la passerella Pedro Arrupe. Per dormire consigliamo l'area camper ufficiale di Kobetamendi, sul monte Kobeta sopra la città, con autobus per il centro. Niente ricerca di un posto in strade strette, e al mattino avete Bilbao ai vostri piedi.",
         nl: "Een lange snelwegdag: via Teruel en Zaragoza en dan de AP-68 naar Bilbao, ongeveer 7 uur met stops. We kwamen 's avonds aan en wandelden langs de ría: het Guggenheim, de rode boog van de brug La Salve en de voetgangersbrug Pedro Arrupe. Voor de nacht raden we de officiële camperplaats Kobetamendi aan, op de berg Kobeta boven de stad, met een bus naar het centrum. Geen gezoek naar een plek in smalle straten, en 's ochtends ligt Bilbao aan je voeten.",
         ru: "Долгий день по автомагистрали: через Теруэль и Сарагосу, затем по AP-68 до Бильбао, около 7 часов с остановками. Мы приехали вечером и пошли гулять вдоль реки: музей Гуггенхайма, красная арка моста Ла-Сальве и пешеходный мост Педро Арупе. Для ночёвки советуем официальную площадку для автодомов Кобетаменди на горе Кобета над городом, оттуда в центр ходит автобус. Не придётся искать место на узких улицах, а утром весь Бильбао у ваших ног.",
-        uk: "Довгий день автомагістраллю: через Теруель і Сарагосу, потім AP-68 до Більбао, близько 7 годин із зупинками. Ми приїхали ввечері й пішли гуляти вздовж річки: музей Гуггенгайма, червона арка мосту Ла-Сальве і пішохідний міст Педро Арупе. Для ночівлі радимо офіційний майданчик для автодімів Кобетаменді на горі Кобета над містом, звідти до центру ходить автобус. Не доведеться шукати місце на вузьких вулицях, а вранці весь Більбао біля ваших ніг.",
+        uk: "Довгий день автомагістраллю: через Теруель і Сарагосу, потім AP-68 до Більбао, близько 7 годин із зупинками. Ми приїхали ввечері й пішли гуляти вздовж річки: музей Гуггенгайма, червона арка мосту Ла-Сальве і пішохідний міст Педро Арупе. Для ночівлі радимо офіційний майданчик для автодомів Кобетаменді на горі Кобета над містом, звідти до центру ходить автобус. Не доведеться шукати місце на вузьких вулицях, а вранці весь Більбао біля ваших ніг.",
       },
     },
     {
@@ -1694,7 +1694,7 @@ const costaCantabrica: RouteContent = {
         it: "Città: non entrate mai in camper nei centri storici di Bilbao, Santander o Oviedo. Strade strette, salite ripide e zone a basse emissioni: dormite nelle aree camper ed entrate in autobus.",
         nl: "Steden: rijd nooit met de camper de oude centra van Bilbao, Santander of Oviedo in. Smalle straten, steile hellingen en milieuzones: overnacht op camperplaatsen en neem de bus naar binnen.",
         ru: "Города: никогда не заезжайте на автодоме в старые кварталы Бильбао, Сантандера или Овьедо. Узкие улицы, крутые подъёмы и зоны с ограничением выбросов: ночуйте на площадках для автодомов, а в центр езжайте на автобусе.",
-        uk: "Міста: ніколи не заїжджайте автодомом у старі квартали Більбао, Сантандера чи Ов'єдо. Вузькі вулиці, круті підйоми та зони з обмеженням викидів: ночуйте на майданчиках для автодімів, а до центру їдьте автобусом.",
+        uk: "Міста: ніколи не заїжджайте автодомом у старі квартали Більбао, Сантандера чи Ов'єдо. Вузькі вулиці, круті підйоми та зони з обмеженням викидів: ночуйте на майданчиках для автодомів, а до центру їдьте автобусом.",
       },
     },
     {
@@ -1839,7 +1839,7 @@ const portugalNorte: RouteContent = {
     it: "Portogallo in camper: Lisbona, Porto e il Douro in 11 giorni",
     nl: "Portugal met de camper: Lissabon, Porto en Douro in 11 dagen",
     ru: "Португалия на автодоме: Лиссабон, Порту и Дору за 11 дней",
-    uk: "Португалія на автодімі: Лісабон, Порту і Дору за 11 днів",
+    uk: "Португалія на автодомі: Лісабон, Порту і Дору за 11 днів",
   },
 
   metaDescription: {
@@ -1849,7 +1849,7 @@ const portugalNorte: RouteContent = {
     it: "Portogallo in camper in 11 giorni da Valencia: Salamanca, valle del Douro, Porto, Aveiro, Nazaré, Lisbona, Sintra ed Évora. Pedaggi, campeggi e consigli.",
     nl: "Portugal met de camper in 11 dagen vanuit Valencia: Salamanca, de Dourovallei, Porto, Aveiro, Nazaré, Lissabon, Sintra en Évora. Tol, campings en tips.",
     ru: "Португалия на автодоме за 11 дней из Валенсии: Саламанка, долина Дору, Порту, Авейру, Назаре, Лиссабон, Синтра и Эвора. Платные дороги, кемпинги, советы.",
-    uk: "Португалія на автодімі за 11 днів з Валенсії: Саламанка, долина Дору, Порту, Авейру, Назаре, Лісабон, Сінтра і Евора. Платні дороги, кемпінги та поради.",
+    uk: "Португалія на автодомі за 11 днів з Валенсії: Саламанка, долина Дору, Порту, Авейру, Назаре, Лісабон, Сінтра і Евора. Платні дороги, кемпінги та поради.",
   },
 
   heroTitle: {
@@ -1859,7 +1859,7 @@ const portugalNorte: RouteContent = {
     it: "Portogallo in camper da Valencia: Lisbona, Porto e il Douro in 11 giorni",
     nl: "Portugal met de camper vanuit Valencia: Lissabon, Porto en de Douro in 11 dagen",
     ru: "Португалия на автодоме из Валенсии: Лиссабон, Порту и Дору за 11 дней",
-    uk: "Португалія на автодімі з Валенсії: Лісабон, Порту і Дору за 11 днів",
+    uk: "Португалія на автодомі з Валенсії: Лісабон, Порту і Дору за 11 днів",
   },
 
   heroSubtitle: {
@@ -1895,7 +1895,7 @@ const portugalNorte: RouteContent = {
         it: "Plaza Mayor di Salamanca al tramonto, itinerario camper Portogallo",
         nl: "Plaza Mayor van Salamanca in het avondlicht, camperroute Portugal",
         ru: "Пласа-Майор в Саламанке в вечернем свете, маршрут на автодоме в Португалию",
-        uk: "Пласа-Майор у Саламанці у вечірньому світлі, маршрут на автодімі до Португалії",
+        uk: "Пласа-Майор у Саламанці у вечірньому світлі, маршрут на автодомі до Португалії",
       },
       title: {
         es: "Día 1: Valencia → Salamanca (570 km)",
@@ -1913,7 +1913,7 @@ const portugalNorte: RouteContent = {
         it: "Il primo lungo trasferimento, in autostrada via Madrid e Ávila, circa 6 ore con le soste. Partite presto e arrivate a Salamanca nella luce dorata della sera: la Plaza Mayor e la facciata dell'università con la sua rana nascosta. L'area camper comunale sul fiume Tormes è a pochi passi dal centro storico.",
         nl: "De eerste lange rit, snelweg via Madrid en Ávila, ongeveer 6 uur met stops. Vertrek vroeg en bereik Salamanca in het gouden avondlicht: de Plaza Mayor en de gevel van de universiteit met de verstopte kikker. De gemeentelijke camperplaats aan de Tormes ligt op loopafstand van de oude stad.",
         ru: "Первый длинный перегон, по автомагистрали через Мадрид и Авилу, около 6 часов с остановками. Выезжайте рано и приезжайте в Саламанку в золотом вечернем свете: Пласа-Майор и фасад университета со спрятанной лягушкой. Муниципальная площадка для автодомов у реки Тормес в нескольких минутах ходьбы от старого города.",
-        uk: "Перший довгий перегін, автомагістраллю через Мадрид і Авілу, близько 6 годин із зупинками. Виїжджайте рано і приїжджайте до Саламанки в золотому вечірньому світлі: Пласа-Майор і фасад університету з захованою жабою. Муніципальний майданчик для автодімів біля річки Тормес за кілька хвилин пішки від старого міста.",
+        uk: "Перший довгий перегін, автомагістраллю через Мадрид і Авілу, близько 6 годин із зупинками. Виїжджайте рано і приїжджайте до Саламанки в золотому вечірньому світлі: Пласа-Майор і фасад університету з захованою жабою. Муніципальний майданчик для автодомів біля річки Тормес за кілька хвилин пішки від старого міста.",
       },
     },
     {
@@ -1928,7 +1928,7 @@ const portugalNorte: RouteContent = {
         it: "Vigneti a terrazze nella valle del Douro vicino a Pinhão, itinerario camper Portogallo",
         nl: "Wijnterrassen in de Dourovallei bij Pinhão, camperroute Portugal",
         ru: "Виноградники на террасах долины Дору у Пиньяна, маршрут на автодоме по Португалии",
-        uk: "Виноградники на терасах долини Дору біля Піньяна, маршрут на автодімі Португалією",
+        uk: "Виноградники на терасах долини Дору біля Піньяна, маршрут на автодомі Португалією",
       },
       title: {
         es: "Día 2: Salamanca → valle del Duero (Pinhão) (240 km)",
@@ -2023,7 +2023,7 @@ const portugalNorte: RouteContent = {
         it: "Casette di legno a righe a Costa Nova, Aveiro, itinerario camper Portogallo",
         nl: "Gestreepte houten huizen in Costa Nova bij Aveiro, camperroute Portugal",
         ru: "Полосатые деревянные домики Кошта-Нова у Авейру, маршрут на автодоме по Португалии",
-        uk: "Смугасті дерев'яні будиночки Кошта-Нова біля Авейру, маршрут на автодімі Португалією",
+        uk: "Смугасті дерев'яні будиночки Кошта-Нова біля Авейру, маршрут на автодомі Португалією",
       },
       title: {
         es: "Día 5: Oporto → Aveiro / Costa Nova (75 km)",
@@ -2056,7 +2056,7 @@ const portugalNorte: RouteContent = {
         it: "Spiaggia di Nazaré dal belvedere del Sítio, itinerario camper Portogallo",
         nl: "Strand van Nazaré vanaf het uitzichtpunt Sítio, camperroute Portugal",
         ru: "Пляж Назаре со смотровой площадки Ситиу, маршрут на автодоме по Португалии",
-        uk: "Пляж Назаре з оглядового майданчика Сітіу, маршрут на автодімі Португалією",
+        uk: "Пляж Назаре з оглядового майданчика Сітіу, маршрут на автодомі Португалією",
       },
       title: {
         es: "Día 6: Aveiro → Batalha → Nazaré (180 km)",
@@ -2089,7 +2089,7 @@ const portugalNorte: RouteContent = {
         it: "Torre di Belém a Lisbona, itinerario camper Portogallo",
         nl: "Toren van Belém in Lissabon, camperroute Portugal",
         ru: "Башня Белен в Лиссабоне, маршрут на автодоме по Португалии",
-        uk: "Вежа Белен у Лісабоні, маршрут на автодімі Португалією",
+        uk: "Вежа Белен у Лісабоні, маршрут на автодомі Португалією",
       },
       title: {
         es: "Día 7: Nazaré → Óbidos → Lisboa (120 km)",
@@ -2153,7 +2153,7 @@ const portugalNorte: RouteContent = {
         it: "Tempio romano di Évora, itinerario camper Portogallo",
         nl: "Romeinse tempel van Évora, camperroute Portugal",
         ru: "Римский храм в Эворе, маршрут на автодоме по Португалии",
-        uk: "Римський храм в Еворі, маршрут на автодімі Португалією",
+        uk: "Римський храм в Еворі, маршрут на автодомі Португалією",
       },
       title: {
         es: "Día 9: Lisboa → Évora (135 km)",
@@ -2186,7 +2186,7 @@ const portugalNorte: RouteContent = {
         it: "Teatro romano di Mérida illuminato di notte, itinerario camper Portogallo",
         nl: "Romeins theater van Mérida 's nachts verlicht, camperroute Portugal",
         ru: "Римский театр Мериды в ночной подсветке, маршрут на автодоме в Португалию",
-        uk: "Римський театр Меріди в нічному підсвічуванні, маршрут на автодімі до Португалії",
+        uk: "Римський театр Меріди в нічному підсвічуванні, маршрут на автодомі до Португалії",
       },
       title: {
         es: "Día 10: Évora → Mérida (155 km)",
@@ -2204,7 +2204,7 @@ const portugalNorte: RouteContent = {
         it: "Si rientra in Spagna da Elvas–Caia e Badajoz, dove il gasolio di solito costa meno: buon momento per fare il pieno. Pomeriggio a Mérida: il teatro e l'anfiteatro romani, poi il ponte romano sul Guadiana. Di notte il Teatro romano si illumina e d'estate ospita il festival di teatro classico. Si dorme nell'area camper comunale sul fiume Guadiana, a pochi passi dal ponte romano.",
         nl: "Via Elvas–Caia en Badajoz rijd je Spanje weer in, waar diesel meestal goedkoper is: een goed moment om vol te tanken. Middag in Mérida: het Romeinse theater en amfitheater, daarna de Romeinse brug over de Guadiana. 's Nachts wordt het Romeinse theater verlicht, en in de zomer is het het podium van het festival voor klassiek theater. Overnachten op de gemeentelijke camperplaats aan de Guadiana, op loopafstand van de Romeinse brug.",
         ru: "Возвращаемся в Испанию через Элваш–Кайя и Бадахос, где дизель обычно дешевле: хороший момент заправить полный бак. Вторая половина дня в Мериде: римские театр и амфитеатр, затем римский мост через Гвадиану. Ночью Римский театр подсвечен, а летом в нём проходит фестиваль классического театра. Ночёвка на муниципальной площадке для автодомов у Гвадианы, в нескольких минутах пешком от римского моста.",
-        uk: "Повертаємося до Іспанії через Елваш–Кайя і Бадахос, де дизель зазвичай дешевший: слушний момент заправити повний бак. Друга половина дня в Меріді: римські театр і амфітеатр, потім римський міст через Гвадіану. Уночі Римський театр підсвічений, а влітку в ньому проходить фестиваль класичного театру. Ночівля на муніципальному майданчику для автодімів біля Гвадіани, за кілька хвилин пішки від римського мосту.",
+        uk: "Повертаємося до Іспанії через Елваш–Кайя і Бадахос, де дизель зазвичай дешевший: слушний момент заправити повний бак. Друга половина дня в Меріді: римські театр і амфітеатр, потім римський міст через Гвадіану. Уночі Римський театр підсвічений, а влітку в ньому проходить фестиваль класичного театру. Ночівля на муніципальному майданчику для автодомів біля Гвадіани, за кілька хвилин пішки від римського мосту.",
       },
     },
     {
@@ -2282,7 +2282,7 @@ const portugalNorte: RouteContent = {
         it: "Carburante e gas: il gasolio di solito costa meno in Spagna; fate il pieno a Ciudad Rodrigo prima di passare il confine e di nuovo a Badajoz al ritorno. Molte stazioni di servizio delle autostrade portoghesi hanno un punto di carico e scarico per camper.",
         nl: "Brandstof en gas: diesel is in Spanje meestal goedkoper; tank vol in Ciudad Rodrigo voordat je de grens oversteekt en op de terugweg nog eens in Badajoz. Veel Portugese snelwegstations hebben een serviceplek voor campers.",
         ru: "Топливо и газ: дизель в Испании обычно дешевле, заправьте полный бак в Сьюдад-Родриго перед границей и ещё раз в Бадахосе на обратном пути. На многих португальских заправках на автомагистралях есть сервисные точки для автодомов.",
-        uk: "Пальне і газ: дизель в Іспанії зазвичай дешевший, заправте повний бак у Сьюдад-Родріго перед кордоном і ще раз у Бадахосі на зворотному шляху. На багатьох португальських заправках на автомагістралях є сервісні точки для автодімів.",
+        uk: "Пальне і газ: дизель в Іспанії зазвичай дешевший, заправте повний бак у Сьюдад-Родріго перед кордоном і ще раз у Бадахосі на зворотному шляху. На багатьох португальських заправках на автомагістралях є сервісні точки для автодомів.",
       },
     },
     {
@@ -2345,7 +2345,7 @@ const portugalSur: RouteContent = {
     it: "Algarve in camper da Valencia via Siviglia in 8 giorni",
     nl: "Algarve met de camper vanuit Valencia via Sevilla in 8 dagen",
     ru: "Алгарве на автодоме из Валенсии через Севилью за 8 дней",
-    uk: "Алгарве на автодімі з Валенсії через Севілью за 8 днів",
+    uk: "Алгарве на автодомі з Валенсії через Севілью за 8 днів",
   },
 
   metaDescription: {
@@ -2355,7 +2355,7 @@ const portugalSur: RouteContent = {
     it: "Algarve in camper in 8 giorni da Valencia: Cordova, Siviglia, Tavira, le grotte di Benagil, Lagos e Sagres. Pedaggi, aree di sosta e consigli pratici.",
     nl: "Algarve met de camper in 8 dagen vanuit Valencia: Córdoba, Sevilla, Tavira, de grotten van Benagil, Lagos en Sagres. Tol, camperplaatsen en tips.",
     ru: "Алгарве на автодоме за 8 дней из Валенсии: Кордова, Севилья, Тавира, пещеры Бенажил, Лагуш и Сагреш. Платные дороги, стоянки и практические советы.",
-    uk: "Алгарве на автодімі за 8 днів з Валенсії: Кордова, Севілья, Тавіра, печери Бенажил, Лагуш і Сагреш. Платні дороги, стоянки та практичні поради.",
+    uk: "Алгарве на автодомі за 8 днів з Валенсії: Кордова, Севілья, Тавіра, печери Бенажил, Лагуш і Сагреш. Платні дороги, стоянки та практичні поради.",
   },
 
   heroTitle: {
@@ -2365,7 +2365,7 @@ const portugalSur: RouteContent = {
     it: "L'Algarve in camper da Valencia: Siviglia e il sud del Portogallo in 8 giorni",
     nl: "De Algarve met de camper vanuit Valencia: Sevilla en Zuid-Portugal in 8 dagen",
     ru: "Алгарве на автодоме из Валенсии: Севилья и юг Португалии за 8 дней",
-    uk: "Алгарве на автодімі з Валенсії: Севілья і південь Португалії за 8 днів",
+    uk: "Алгарве на автодомі з Валенсії: Севілья і південь Португалії за 8 днів",
   },
 
   heroSubtitle: {
@@ -2385,7 +2385,7 @@ const portugalSur: RouteContent = {
     it: "Se avete una settimana e non due, il sud del Portogallo è il viaggio atlantico più breve. L'Andalusia è sulla strada, quindi le prime tappe sono Cordova e Siviglia; poi l'Algarve: cittadine di laguna, scogliere e alcune delle spiagge più belle d'Europa, con aree camper e campeggi lungo tutta la costa. Distanza totale: ~2.100 km. Periodo migliore: marzo–giugno e settembre–novembre; l'Algarve è mite anche d'inverno. I giorni di guida si alternano ai giorni di spiaggia, così la settimana resta rilassata nonostante la distanza.",
     nl: "Heb je één week in plaats van twee, dan is het zuiden van Portugal de kortere Atlantische reis. Andalusië ligt op de route, dus de eerste stops zijn Córdoba en Sevilla; daarna de Algarve: lagunestadjes, kliffen en enkele van de mooiste stranden van Europa, met camperplaatsen en campings langs de hele kust. Totale afstand: ~2.100 km. Beste periode: maart–juni en september–november; de Algarve is zelfs in de winter mild. Rijdagen wisselen af met stranddagen, dus het blijft ondanks de afstand een ontspannen week.",
     ru: "Если у вас одна неделя, а не две, юг Португалии станет более коротким путешествием к Атлантике. Андалусия по пути, поэтому первые остановки: Кордова и Севилья; затем Алгарве, городки на лагунах, скалы и одни из лучших пляжей Европы, с площадками для автодомов и кемпингами вдоль всего побережья. Общее расстояние: ~2100 км. Лучшее время: март–июнь и сентябрь–ноябрь; в Алгарве мягко даже зимой. Дни за рулём чередуются с пляжными днями, так что неделя получается спокойной, несмотря на расстояние.",
-    uk: "Якщо у вас один тиждень, а не два, південь Португалії стане коротшою подорожжю до Атлантики. Андалусія по дорозі, тож перші зупинки: Кордова і Севілья; далі Алгарве, містечка на лагунах, скелі та одні з найкращих пляжів Європи, з майданчиками для автодімів і кемпінгами вздовж усього узбережжя. Загальна відстань: ~2100 км. Найкращий час: березень–червень і вересень–листопад; в Алгарве м'яко навіть узимку. Дні за кермом чергуються з пляжними днями, тож тиждень виходить спокійним, попри відстань.",
+    uk: "Якщо у вас один тиждень, а не два, південь Португалії стане коротшою подорожжю до Атлантики. Андалусія по дорозі, тож перші зупинки: Кордова і Севілья; далі Алгарве, містечка на лагунах, скелі та одні з найкращих пляжів Європи, з майданчиками для автодомів і кемпінгами вздовж усього узбережжя. Загальна відстань: ~2100 км. Найкращий час: березень–червень і вересень–листопад; в Алгарве м'яко навіть узимку. Дні за кермом чергуються з пляжними днями, тож тиждень виходить спокійним, попри відстань.",
   },
 
   days: [
@@ -2401,7 +2401,7 @@ const portugalSur: RouteContent = {
         it: "Ponte romano e Mezquita di Cordova al tramonto, itinerario camper Algarve",
         nl: "Romeinse brug en Mezquita van Córdoba bij schemering, camperroute Algarve",
         ru: "Римский мост и Мескита Кордовы в сумерках, маршрут на автодоме в Алгарве",
-        uk: "Римський міст і Мескіта Кордови в сутінках, маршрут на автодімі до Алгарве",
+        uk: "Римський міст і Мескіта Кордови в сутінках, маршрут на автодомі до Алгарве",
       },
       title: {
         es: "Día 1: Valencia → Córdoba (520 km)",
@@ -2434,7 +2434,7 @@ const portugalSur: RouteContent = {
         it: "Plaza de España a Siviglia, itinerario camper Algarve",
         nl: "Plaza de España in Sevilla, camperroute Algarve",
         ru: "Площадь Испании в Севилье, маршрут на автодоме в Алгарве",
-        uk: "Площа Іспанії в Севільї, маршрут на автодімі до Алгарве",
+        uk: "Площа Іспанії в Севільї, маршрут на автодомі до Алгарве",
       },
       title: {
         es: "Día 2: Córdoba → Sevilla (140 km)",
@@ -2467,7 +2467,7 @@ const portugalSur: RouteContent = {
         it: "Ponte romano sul fiume a Tavira, itinerario camper Algarve",
         nl: "Romeinse brug over de rivier in Tavira, camperroute Algarve",
         ru: "Римский мост через реку в Тавире, маршрут на автодоме в Алгарве",
-        uk: "Римський міст через річку в Тавірі, маршрут на автодімі до Алгарве",
+        uk: "Римський міст через річку в Тавірі, маршрут на автодомі до Алгарве",
       },
       title: {
         es: "Día 3: Sevilla → Tavira (190 km)",
@@ -2500,7 +2500,7 @@ const portugalSur: RouteContent = {
         it: "Grotta di Benagil con il foro rotondo nella volta, itinerario camper Algarve",
         nl: "Grot van Benagil met het ronde gat in het dak, camperroute Algarve",
         ru: "Пещера Бенажил с круглым отверстием в своде, маршрут на автодоме в Алгарве",
-        uk: "Печера Бенажил з круглим отвором у склепінні, маршрут на автодімі до Алгарве",
+        uk: "Печера Бенажил з круглим отвором у склепінні, маршрут на автодомі до Алгарве",
       },
       title: {
         es: "Día 4: Tavira → Benagil y Carvoeiro (90 km)",
@@ -2533,7 +2533,7 @@ const portugalSur: RouteContent = {
         it: "Archi di roccia di Ponta da Piedade a Lagos, itinerario camper Algarve",
         nl: "Rotsbogen van Ponta da Piedade bij Lagos, camperroute Algarve",
         ru: "Скальные арки Понта-да-Пьедаде в Лагуше, маршрут на автодоме в Алгарве",
-        uk: "Скельні арки Понта-да-П'єдаде в Лагуші, маршрут на автодімі до Алгарве",
+        uk: "Скельні арки Понта-да-П'єдаде в Лагуші, маршрут на автодомі до Алгарве",
       },
       title: {
         es: "Día 5: Lagos y Ponta da Piedade (35 km)",
@@ -2566,7 +2566,7 @@ const portugalSur: RouteContent = {
         it: "Faro di Capo São Vicente al tramonto, itinerario camper Algarve",
         nl: "Vuurtoren van Kaap São Vicente bij zonsondergang, camperroute Algarve",
         ru: "Маяк на мысе Сан-Висенти на закате, маршрут на автодоме в Алгарве",
-        uk: "Маяк на мисі Сан-Вісенте на заході сонця, маршрут на автодімі до Алгарве",
+        uk: "Маяк на мисі Сан-Вісенте на заході сонця, маршрут на автодомі до Алгарве",
       },
       title: {
         es: "Día 6: Sagres y Cabo de São Vicente (35 km)",
@@ -2599,7 +2599,7 @@ const portugalSur: RouteContent = {
         it: "Querce da sughero nelle pianure dell'Alentejo verso Évora, itinerario camper Algarve",
         nl: "Kurkeiken op de vlakten van de Alentejo op weg naar Évora, camperroute Algarve",
         ru: "Пробковые дубы на равнинах Алентежу по дороге в Эвору, маршрут на автодоме в Алгарве",
-        uk: "Коркові дуби на рівнинах Алентежу дорогою до Евори, маршрут на автодімі до Алгарве",
+        uk: "Коркові дуби на рівнинах Алентежу дорогою до Евори, маршрут на автодомі до Алгарве",
       },
       title: {
         es: "Día 7: Sagres → Évora (250 km)",
@@ -2632,7 +2632,7 @@ const portugalSur: RouteContent = {
         it: "Camper in autostrada verso Valencia, itinerario camper Algarve",
         nl: "Camper op de snelweg terug naar Valencia, camperroute Algarve",
         ru: "Автодом на трассе по пути домой в Валенсию, маршрут на автодоме в Алгарве",
-        uk: "Автодім на трасі дорогою додому до Валенсії, маршрут на автодімі до Алгарве",
+        uk: "Автодім на трасі дорогою додому до Валенсії, маршрут на автодомі до Алгарве",
       },
       title: {
         es: "Día 8: Évora → Valencia (700 km, o en dos etapas con noche en Mérida)",
