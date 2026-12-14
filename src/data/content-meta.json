@@ -2,43 +2,43 @@
   "guides": {
     "alquilar-autocaravana-valencia": {
       "published": "2026-10-08",
-      "modified": "2026-12-06"
+      "modified": "2026-12-07"
     },
     "mejor-epoca-autocaravana-valencia": {
       "published": "2026-10-08",
-      "modified": "2026-12-06"
+      "modified": "2026-12-07"
     },
     "autocaravana-5-plazas-valencia": {
       "published": "2026-10-08",
-      "modified": "2026-12-06"
+      "modified": "2026-12-07"
     },
     "paises-autocaravana-alquiler": {
       "published": "2026-11-19",
-      "modified": "2026-11-19"
+      "modified": "2026-12-07"
     },
     "alquiler-autocaravanas-alicante": {
       "published": "2026-12-02",
-      "modified": "2026-12-06"
+      "modified": "2026-12-07"
     },
     "areas-autocaravanas-valencia": {
       "published": "2026-12-02",
-      "modified": "2026-12-04"
+      "modified": "2026-12-07"
     },
     "vaciar-aguas-autocaravana-valencia": {
       "published": "2026-12-04",
-      "modified": "2026-12-04"
+      "modified": "2026-12-07"
     },
     "pernoctar-autocaravana-normas": {
       "published": "2026-12-04",
-      "modified": "2026-12-04"
+      "modified": "2026-12-07"
     },
     "alquiler-autocaravana-espana": {
       "published": "2026-12-05",
-      "modified": "2026-12-06"
+      "modified": "2026-12-07"
     },
     "carnet-autocaravana-permiso-b": {
       "published": "2026-12-05",
-      "modified": "2026-12-05"
+      "modified": "2026-12-07"
     }
   },
   "routes": {
@@ -77,6 +77,10 @@
     "andorra-francia": {
       "published": "2026-12-01",
       "modified": "2026-12-02"
+    },
+    "valencia-madrid": {
+      "published": "2026-12-14",
+      "modified": "2026-12-14"
     }
   },
   "images": {
@@ -280,6 +284,26 @@
       "width": 1400,
       "height": 930
     },
+    "/images/routes/madrid-dia-1-cuenca.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/madrid-dia-2-palacio-real.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/madrid-dia-3-plaza-mayor.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/madrid-dia-4-toledo.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/madrid-dia-5-consuegra.jpg": {
+      "width": 1300,
+      "height": 731
+    },
     "/images/routes/medusa-cullera.jpg": {
       "width": 1400,
       "height": 729
@@ -379,6 +403,10 @@
     "/images/routes/sur-dia-8-regreso.jpg": {
       "width": 1600,
       "height": 608
+    },
+    "/images/routes/valencia-madrid-hero.jpg": {
+      "width": 1920,
+      "height": 912
     }
   }
 }
