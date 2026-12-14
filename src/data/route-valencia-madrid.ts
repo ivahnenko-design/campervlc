@@ -152,8 +152,8 @@ export const valenciaMadrid: RouteContent = {
     {
       photoSlot: "madrid-dia-4-toledo",
       image: "/images/routes/madrid-dia-4-toledo.jpg",
-      imageCredit: "Diliff · CC BY 2.5 · Wikimedia Commons",
-      imageCreditUrl: WIKI(1584823),
+      imageCredit: "Misburg3014 · CC BY-SA 3.0 · Wikimedia Commons",
+      imageCreditUrl: WIKI(132293980),
       title: {
         es: "Día 4: Madrid → Toledo (85 km)",
         en: "Day 4: Madrid → Toledo (85 km)",
