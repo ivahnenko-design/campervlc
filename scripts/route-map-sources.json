@@ -390,6 +390,11 @@
     "q": "Zaragoza, España"
    },
    {
+    "name": "Bardenas Reales",
+    "lon": -1.53333,
+    "lat": 42.17969
+   },
+   {
     "name": "Pamplona",
     "q": "Pamplona, Navarra"
    },
@@ -416,6 +421,11 @@
    {
     "name": "Calatayud",
     "q": "Calatayud, Zaragoza"
+   },
+   {
+    "name": "Monasterio de Piedra",
+    "lon": -1.78234,
+    "lat": 41.19326
    },
    {
     "name": "Valencia",
@@ -647,6 +657,11 @@
    {
     "name": "Cuenca",
     "q": "Cuenca, España"
+   },
+   {
+    "name": "La Ciudad Encantada",
+    "lon": -2.00608,
+    "lat": 40.20649
    },
    {
     "name": "Madrid",
