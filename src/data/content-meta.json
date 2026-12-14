@@ -85,6 +85,10 @@
     "cordoba-sevilla-granada": {
       "published": "2026-12-14",
       "modified": "2026-12-14"
+    },
+    "toledo-avila-segovia": {
+      "published": "2026-12-14",
+      "modified": "2026-12-14"
     }
   },
   "images": {
@@ -435,6 +439,34 @@
     "/images/routes/sur-dia-8-regreso.jpg": {
       "width": 1600,
       "height": 608
+    },
+    "/images/routes/tas-dia-1-toledo.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/tas-dia-2-san-juan.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/tas-dia-3-avila.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/tas-dia-4-acueducto.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/tas-dia-5-pedraza.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/tas-dia-6-siguenza.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/toledo-avila-segovia-hero.jpg": {
+      "width": 1920,
+      "height": 912
     },
     "/images/routes/valencia-madrid-hero.jpg": {
       "width": 1920,
