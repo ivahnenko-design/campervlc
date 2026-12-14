@@ -13,7 +13,7 @@ export const SLOGAN = "Rent. Retreat. Repeat.";
 /** dy: vertical label nudge in map px, for stops that sit almost on top of each other. */
 type Stop = { name: string; lat: number; lng: number; side?: "l" | "r"; dy?: number };
 type HeroRoute = {
-  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10";
+  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10" | "r11";
   slug: string;
   /** Nights used for the "whole trip from" price; null = no fixed trip (festivals). */
   nights: number | null;
@@ -88,6 +88,20 @@ const ROUTES: HeroRoute[] = [
       { name: "San Sebastián", lat: 43.32, lng: -1.98 },
       { name: "Bilbao", lat: 43.26, lng: -2.93 },
       { name: "La Rioja", lat: 42.47, lng: -2.45 },
+    ],
+  },
+  {
+    id: "r11",
+    slug: "cordoba-sevilla-granada",
+    nights: 6,
+    path: true,
+    photo: "/images/routes/cordoba-sevilla-granada-hero-map.jpg",
+    photoCredit: "Øyvind Holmstad · CC BY-SA 4.0",
+    stops: [
+      { name: "Córdoba", lat: 37.89, lng: -4.78 },
+      { name: "Sevilla", lat: 37.39, lng: -5.98, side: "l" },
+      { name: "Granada", lat: 37.18, lng: -3.6 },
+      { name: "Sierra Nevada", lat: 37.09, lng: -3.4 },
     ],
   },
   {
@@ -231,6 +245,7 @@ const CARD_PHOTO: Record<HeroRoute["id"], string> = {
   r8: "/images/routes/costa-cantabrica-hero.jpg",
   r9: "/images/routes/andorra-hero.jpg",
   r10: "/images/routes/valencia-madrid-hero.jpg",
+  r11: "/images/routes/cordoba-sevilla-granada-hero.jpg",
 };
 
 export function Hero() {

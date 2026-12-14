@@ -63,7 +63,7 @@ test("article: dateModified never before datePublished", () => {
 
 test("content-meta.json: every guide and route has ISO dates in order", () => {
   const guides = Object.keys(JSON.parse(readFileSync(new URL("../content/guides/es.json", import.meta.url), "utf8")).guides);
-  const routeSrc = ["../src/data/routes-content.ts", "../src/data/route-andorra-francia.ts", "../src/data/route-valencia-madrid.ts"]
+  const routeSrc = ["../src/data/routes-content.ts", "../src/data/route-andorra-francia.ts", "../src/data/route-valencia-madrid.ts", "../src/data/route-cordoba-sevilla-granada.ts"]
     .map((f) => readFileSync(new URL(f, import.meta.url), "utf8"))
     .join("\n");
   const routes = [...routeSrc.matchAll(/slug: "([a-z0-9-]+)",/g)].map((m) => m[1]);

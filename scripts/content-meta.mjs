@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
 const GUIDE_FILES = LANGS.map((l) => `content/guides/${l}.json`);
-const ROUTE_FILES = ["src/data/routes-content.ts", "src/data/route-andorra-francia.ts", "src/data/route-valencia-madrid.ts"];
+const ROUTE_FILES = ["src/data/routes-content.ts", "src/data/route-andorra-francia.ts", "src/data/route-valencia-madrid.ts", "src/data/route-cordoba-sevilla-granada.ts"];
 
 const git = (...args) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] });

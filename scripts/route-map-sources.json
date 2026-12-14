@@ -666,5 +666,38 @@
     "type": "end"
    }
   ]
+ },
+ "cordoba-sevilla-granada": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "q": "Valencia, España"
+   },
+   {
+    "name": "Córdoba",
+    "q": "Córdoba, España"
+   },
+   {
+    "name": "Sevilla",
+    "q": "Sevilla, España"
+   },
+   {
+    "name": "Granada",
+    "q": "Granada, España"
+   },
+   {
+    "name": "Sierra Nevada",
+    "q": "Pradollano, Monachil"
+   },
+   {
+    "name": "Granada",
+    "q": "Granada, España"
+   },
+   {
+    "name": "Valencia",
+    "q": "Valencia, España",
+    "type": "end"
+   }
+  ]
  }
 }

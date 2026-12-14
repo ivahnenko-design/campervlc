@@ -34,6 +34,7 @@ export const ROUTE_COLOR: Record<string, string> = {
   "portugal-norte": "#facc15",
   "portugal-sur": "#2dd4bf",
   "andorra-francia": "#38bdf8",
+  "cordoba-sevilla-granada": "#fb923c",
 };
 
 const TEXT: Record<Lang, { all: string; open: string; places: string; label: string }> = {
