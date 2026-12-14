@@ -1394,13 +1394,13 @@ const costaCantabrica: RouteContent = {
   heroImage: "/images/routes/costa-cantabrica-hero.jpg",
 
   metaTitle: {
-    es: "Cantabria y Asturias en autocaravana: de Bilbao a Oviedo en 7 días",
-    en: "Cantabria and Asturias by motorhome: Bilbao to Oviedo in 7 days",
-    de: "Kantabrien und Asturien mit dem Wohnmobil: Bilbao bis Oviedo in 7 Tagen",
-    it: "Cantabria e Asturie in camper: da Bilbao a Oviedo in 7 giorni",
-    nl: "Cantabrië en Asturië met de camper: Bilbao tot Oviedo in 7 dagen",
-    ru: "Кантабрия и Астурия на автодоме: от Бильбао до Овьедо за 7 дней",
-    uk: "Кантабрія та Астурія на автодімі: від Більбао до Ов'єдо за 7 днів",
+    es: "Cantabria y Asturias en autocaravana: ruta de 7 días",
+    en: "Cantabria and Asturias by motorhome: a 7-day route",
+    de: "Kantabrien und Asturien im Wohnmobil: Route in 7 Tagen",
+    it: "Cantabria e Asturie in camper: itinerario di 7 giorni",
+    nl: "Cantabrië en Asturië met de camper: route van 7 dagen",
+    ru: "Кантабрия и Астурия на автодоме: маршрут на 7 дней",
+    uk: "Кантабрія та Астурія на автодомі: маршрут на 7 днів",
   },
 
   metaDescription: {
