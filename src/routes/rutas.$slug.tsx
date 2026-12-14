@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, MapPin, Lightbulb, ChevronLeft, BadgeCheck } from "lucide-react";
+import { ArrowRight, MapPin, Lightbulb, ChevronLeft, BadgeCheck, ClipboardCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import type { Lang } from "@/data/routes-content";
@@ -35,6 +35,26 @@ const RELATED_GUIDE: Partial<Record<string, { path: string; text: Record<Lang, s
       uk: "Живете в Аліканте або хочете почати подорож звідти? Прочитайте, як орендувати автобудинок для Аліканте та Коста-Бланки.",
     },
   },
+};
+
+// Headings of the "check before you go" block and the questions block (only routes that have them).
+const CHECK_BEFORE_TITLE: Record<Lang, string> = {
+  es: "Qué comprobar antes de salir",
+  en: "What to check before you go",
+  de: "Was du vor der Abfahrt prüfen solltest",
+  it: "Cosa controllare prima di partire",
+  nl: "Wat je voor vertrek moet controleren",
+  ru: "Что проверить перед поездкой",
+  uk: "Що перевірити перед поїздкою",
+};
+const FAQ_TITLE: Record<Lang, string> = {
+  es: "Preguntas frecuentes",
+  en: "Frequently asked questions",
+  de: "Häufige Fragen",
+  it: "Domande frequenti",
+  nl: "Veelgestelde vragen",
+  ru: "Частые вопросы",
+  uk: "Часті запитання",
 };
 
 export const Route = createFileRoute("/rutas/$slug")({
@@ -182,6 +202,37 @@ function RoutePageComponent() {
                 </li>
               ))}
             </ul>
+          </section>
+        )}
+
+        {/* What to check before leaving (bookings, opening hours, overnight bans) */}
+        {route.checkBefore && (
+          <section className="mt-20">
+            <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-6 flex items-center gap-2">
+              <ClipboardCheck className="h-6 w-6 text-primary" />
+              {CHECK_BEFORE_TITLE[lang] ?? CHECK_BEFORE_TITLE.es}
+            </h2>
+            <p className="rounded-xl border border-border/60 bg-surface p-4 text-sm text-muted-foreground leading-relaxed">
+              {t(route.checkBefore)}
+            </p>
+          </section>
+        )}
+
+        {/* Frequently asked questions. Plain HTML, no JS: every answer is in the page source.
+            The same questions go into the FAQPage JSON-LD (routeHead in src/lib/content.functions.ts). */}
+        {route.faq && route.faq.length > 0 && (
+          <section className="mt-20">
+            <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-6">
+              {FAQ_TITLE[lang] ?? FAQ_TITLE.es}
+            </h2>
+            <div className="divide-y divide-border/50 rounded-2xl border border-border/60 bg-surface">
+              {route.faq.map((item, i) => (
+                <div key={i} className="px-5 py-4">
+                  <h3 className="font-display text-base sm:text-lg text-foreground">{t(item.q)}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t(item.a)}</p>
+                </div>
+              ))}
+            </div>
           </section>
         )}
 

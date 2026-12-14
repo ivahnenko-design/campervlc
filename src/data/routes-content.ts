@@ -36,6 +36,10 @@ export interface RouteContent {
   intro: Record<Lang, string>;
   days: RouteDay[];
   tips: RouteTip[];
+  /** "Qué comprobar antes de salir": 1-3 lines (bookings, hours, overnight bans). Shown after the tips. */
+  checkBefore?: Record<Lang, string>;
+  /** Frequently asked questions, 3-5. Shown after checkBefore and marked up as FAQPage. */
+  faq?: { q: Record<Lang, string>; a: Record<Lang, string> }[];
   ctaText: Record<Lang, string>;
   ctaButton: Record<Lang, string>;
 }
@@ -66,7 +70,7 @@ const costaBlanca: RouteContent = {
   },
 
   heroTitle: {
-    es: "Ruta autocaravana Costa Blanca: de Valencia a Alicante en 3-5 días",
+    es: "Ruta en autocaravana por la Costa Blanca: de Valencia a Alicante en 3-5 días",
     en: "Costa Blanca Campervan Route: Valencia to Alicante in 3-5 Days",
     de: "Wohnmobil-Route Costa Blanca: Von Valencia nach Alicante in 3-5 Tagen",
     it: "Itinerario Camper Costa Blanca: Da Valencia ad Alicante in 3-5 Giorni",
@@ -88,7 +92,7 @@ const costaBlanca: RouteContent = {
   },
 
   intro: {
-    es: "La Costa Blanca es el destino más práctico para el alquiler autocaravana desde Valencia. En apenas 200 kilómetros de litoral caben playas urbanas con toda la infraestructura y calas donde amanecer a solas con el mar, con áreas de servicio, campings abiertos todo el año y puntos de agua cada pocos kilómetros. Esta ruta autocaravana Costa Blanca está pensada para 3-5 días tranquilos: ningún tramo supera la hora de conducción, así que no hacen falta madrugones. Funciona igual con niños a bordo que si es tu primera vez en autocaravana. Distancia total: ~380 km ida y vuelta. Mejor época: todo el año. Recorrimos esta ruta en julio de 2026; cada detalle está comprobado personalmente.",
+    es: "La Costa Blanca es el destino más práctico si alquilas una autocaravana en Valencia. En apenas 200 kilómetros de litoral caben playas urbanas con toda la infraestructura y calas donde amanecer a solas con el mar, con áreas de servicio, campings abiertos todo el año y puntos de agua cada pocos kilómetros. Esta ruta está pensada para 3-5 días tranquilos: ningún tramo supera la hora de conducción, así que no hacen falta madrugones. Funciona igual con niños a bordo que si es tu primera vez en autocaravana. Distancia total: ~380 km ida y vuelta. Mejor época: todo el año. Recorrimos esta ruta en julio de 2026; cada detalle está comprobado personalmente.",
     en: "The Costa Blanca is the most practical base for a campervan trip from Valencia. In 200 kilometres of coastline you get urban beaches with full facilities and wild coves where you can watch the sunrise alone, plus motorhome stopovers, year-round campsites and water points every few kilometres. This campervan route is built for 3-5 relaxed days: no stage exceeds one hour behind the wheel, so nobody has to set an early alarm. It works as well with children on board as it does on a first campervan trip. Total distance: ~380 km return. Best time to go: year-round. We drove this route ourselves in July 2026, and every detail here is checked first-hand.",
     de: "Die Costa Blanca ist der praktischste Ausgangspunkt für eine Wohnmobilreise ab Valencia. Auf 200 Küstenkilometern gibt es Stadtstrände mit vollständiger Infrastruktur und wilde Buchten, in denen man den Sonnenaufgang allein am Meer erlebt, dazu Stellplätze, ganzjährig geöffnete Campingplätze und Wasserpunkte alle paar Kilometer. Die Wohnmobil-Route ist auf 3-5 entspannte Tage ausgelegt: keine Etappe überschreitet eine Stunde Fahrzeit, früh aufstehen muss niemand. Sie funktioniert mit Kindern an Bord genauso wie bei der ersten Wohnmobilreise. Gesamtstrecke: ~380 km Hin- und Rückfahrt. Beste Reisezeit: ganzjährig. Wir sind diese Route im Juli 2026 selbst gefahren; jedes Detail ist persönlich geprüft.",
     it: "La Costa Blanca è la meta più pratica per un viaggio in camper da Valencia. In 200 chilometri di costa si trovano spiagge urbane con ogni infrastruttura e calette dove si vive l'alba da soli con il mare, più aree di sosta, campeggi aperti tutto l'anno e punti d'acqua ogni pochi chilometri. L'itinerario in camper è pensato per 3-5 giorni rilassati: nessuna tappa supera l'ora di guida, quindi non serve puntare la sveglia. Funziona con i bambini a bordo come al primo noleggio di un camper. Distanza totale: ~380 km andata e ritorno. Periodo migliore: tutto l'anno. Abbiamo percorso questo itinerario a luglio 2026: ogni dettaglio è verificato di persona.",
@@ -102,13 +106,13 @@ const costaBlanca: RouteContent = {
       photoSlot: "dia-1-cullera",
       image: "/images/routes/dia-1-cullera.jpg",
       altText: {
-        es: "Faro de Cullera al amanecer — ruta autocaravana Costa Blanca",
-        en: "Cullera lighthouse at sunrise — Costa Blanca campervan route",
-        de: "Leuchtturm von Cullera im Morgenlicht — Wohnmobil-Route Costa Blanca",
-        it: "Faro di Cullera all'alba — itinerario camper Costa Blanca",
-        nl: "Vuurtoren van Cullera bij zonsopgang — camperroute Costa Blanca",
-        ru: "Маяк Кульеры на рассвете — маршрут на автодоме по Коста-Бланке",
-        uk: "Маяк Кульєри на світанку — маршрут на автодімі по Коста-Бланці",
+        es: "Faro de Cullera al amanecer",
+        en: "Cullera lighthouse at sunrise",
+        de: "Leuchtturm von Cullera im Morgenlicht",
+        it: "Faro di Cullera all'alba",
+        nl: "Vuurtoren van Cullera bij zonsopgang",
+        ru: "Маяк Кульеры на рассвете",
+        uk: "Маяк Кульєри на світанку",
       },
       title: {
         es: "Día 1: Valencia → Cullera → Gandía (60 km)",
@@ -133,13 +137,13 @@ const costaBlanca: RouteContent = {
       photoSlot: "dia-2-denia-javea",
       image: "/images/routes/dia-2-denia-javea.jpg",
       altText: {
-        es: "Cabo de Sant Antoni, Jávea — ruta autocaravana Costa Blanca",
-        en: "Cape Sant Antoni, Javea — Costa Blanca campervan route",
-        de: "Kap Sant Antoni, Javea — Wohnmobil-Route Costa Blanca",
-        it: "Capo Sant Antoni, Javea — itinerario camper Costa Blanca",
-        nl: "Kaap Sant Antoni, Javea — camperroute Costa Blanca",
-        ru: "Мыс Сант-Антони, Хавеа — маршрут на автодоме по Коста-Бланке",
-        uk: "Мис Сант-Антоні, Хавея — маршрут на автодімі по Коста-Бланці",
+        es: "Cabo de Sant Antoni, Jávea",
+        en: "Cape Sant Antoni, Javea",
+        de: "Kap Sant Antoni, Javea",
+        it: "Capo Sant Antoni, Javea",
+        nl: "Kaap Sant Antoni, Javea",
+        ru: "Мыс Сант-Антони, Хавеа",
+        uk: "Мис Сант-Антоні, Хавея",
       },
       title: {
         es: "Día 2: Gandía → Dénia → Jávea (50 km)",
@@ -164,13 +168,13 @@ const costaBlanca: RouteContent = {
       photoSlot: "dia-3-calpe-altea",
       image: "/images/routes/dia-3-calpe-altea.jpg",
       altText: {
-        es: "Peñón de Ifach, Calpe — ruta autocaravana Costa Blanca",
-        en: "Penon de Ifach rising from the sea, Calpe — Costa Blanca campervan route",
-        de: "Penon de Ifach, Calpe — Wohnmobil-Route Costa Blanca",
-        it: "Penon de Ifach, Calpe — itinerario camper Costa Blanca",
-        nl: "Penon de Ifach, Calpe — camperroute Costa Blanca",
-        ru: "Пеньон-де-Ифач, Кальпе — маршрут на автодоме по Коста-Бланке",
-        uk: "Пеньон-де-Іфач, Кальпе — маршрут на автодімі по Коста-Бланці",
+        es: "Peñón de Ifach, Calpe",
+        en: "Penon de Ifach rising from the sea, Calpe",
+        de: "Penon de Ifach, Calpe",
+        it: "Penon de Ifach, Calpe",
+        nl: "Penon de Ifach, Calpe",
+        ru: "Пеньон-де-Ифач, Кальпе",
+        uk: "Пеньон-де-Іфач, Кальпе",
       },
       title: {
         es: "Día 3: Jávea → Calpe → Altea (40 km)",
@@ -195,13 +199,13 @@ const costaBlanca: RouteContent = {
       photoSlot: "dia-4-raco-villajoyosa",
       image: "/images/routes/dia-4-raco-villajoyosa.jpg",
       altText: {
-        es: "Casas de colores de Villajoyosa junto al mar — ruta autocaravana Costa Blanca",
-        en: "Colourful seafront houses, Villajoyosa — Costa Blanca campervan route",
-        de: "Bunte Haeuser am Meer, Villajoyosa — Wohnmobil-Route Costa Blanca",
-        it: "Case colorate sul mare, Villajoyosa — itinerario camper Costa Blanca",
-        nl: "Kleurrijke huizen aan zee, Villajoyosa — camperroute Costa Blanca",
-        ru: "Разноцветные дома у моря в Вильяхойосе — маршрут на автодоме по Коста-Бланке",
-        uk: "Різнобарвні будинки біля моря у Вільяхойосі — маршрут на автодімі по Коста-Бланці",
+        es: "Casas de colores de Villajoyosa junto al mar",
+        en: "Colourful seafront houses, Villajoyosa",
+        de: "Bunte Haeuser am Meer, Villajoyosa",
+        it: "Case colorate sul mare, Villajoyosa",
+        nl: "Kleurrijke huizen aan zee, Villajoyosa",
+        ru: "Разноцветные дома у моря в Вильяхойосе",
+        uk: "Різнобарвні будинки біля моря у Вільяхойосі",
       },
       title: {
         es: "Día 4: Altea → Racó de Conill → Villajoyosa (25 km)",
@@ -226,13 +230,13 @@ const costaBlanca: RouteContent = {
       photoSlot: "dia-5-alicante",
       image: "/images/routes/dia-5-alicante.jpg",
       altText: {
-        es: "Castillo de Santa Bárbara sobre Alicante — ruta autocaravana Costa Blanca",
-        en: "Santa Barbara castle over Alicante bay — Costa Blanca campervan route",
-        de: "Burg Santa Barbara ueber Alicante — Wohnmobil-Route Costa Blanca",
-        it: "Castello di Santa Barbara su Alicante — itinerario camper Costa Blanca",
-        nl: "Kasteel Santa Barbara boven Alicante — camperroute Costa Blanca",
-        ru: "Замок Санта-Барбара над Аликанте — маршрут на автодоме по Коста-Бланке",
-        uk: "Замок Санта-Барбара над Аліканте — маршрут на автодімі по Коста-Бланці",
+        es: "Castillo de Santa Bárbara sobre Alicante",
+        en: "Santa Barbara castle over Alicante bay",
+        de: "Burg Santa Barbara ueber Alicante",
+        it: "Castello di Santa Barbara su Alicante",
+        nl: "Kasteel Santa Barbara boven Alicante",
+        ru: "Замок Санта-Барбара над Аликанте",
+        uk: "Замок Санта-Барбара над Аліканте",
       },
       title: {
         es: "Día 5: Villajoyosa → Alicante → Valencia (180 km)",
@@ -313,8 +317,100 @@ const costaBlanca: RouteContent = {
     },
   ],
 
+  checkBefore: {
+    es: "En julio y agosto reserva el Wecamp Jávea y los campings con 2-3 semanas de antelación; a las áreas públicas llega antes de las 12:00. El aire acondicionado de la vivienda funciona solo enchufado a 230 V, así que para las noches de calor elige área o camping con electricidad, como la de Gandía.",
+    en: "In July and August book Wecamp Jávea and the campsites 2-3 weeks ahead; arrive at the public areas before 12:00. The living-area air conditioning only works plugged in to 230 V, so for hot nights choose an area or campsite with electricity, like the one in Gandía.",
+    de: "Im Juli und August buche Wecamp Jávea und die Campingplätze 2-3 Wochen im Voraus; komm zu den öffentlichen Stellplätzen vor 12:00 Uhr. Die Klimaanlage im Wohnraum funktioniert nur am 230-V-Anschluss, such dir für heiße Nächte also einen Stellplatz oder Campingplatz mit Strom aus, wie den in Gandía.",
+    it: "A luglio e agosto prenotate il Wecamp Jávea e i campeggi con 2-3 settimane di anticipo; alle aree pubbliche arrivate prima delle 12:00. L'aria condizionata della zona abitativa funziona solo con allaccio a 230 V, quindi per le notti calde scegliete un'area o un campeggio con elettricità, come quella di Gandía.",
+    nl: "Boek in juli en augustus Wecamp Jávea en de campings 2-3 weken van tevoren; kom bij de publieke camperplaatsen voor 12:00 uur aan. De airconditioning in de woonruimte werkt alleen op 230 V, dus kies voor warme nachten een camperplaats of camping met elektriciteit, zoals die in Gandía.",
+    ru: "В июле и августе бронируйте Wecamp Jávea и кемпинги за 2-3 недели; на публичные площадки приезжайте до 12:00. Кондиционер жилого отсека работает только от сети 230 В, поэтому для жарких ночей выбирайте площадку или кемпинг с электричеством, например площадку в Гандии.",
+    uk: "У липні та серпні бронюйте Wecamp Jávea і кемпінги за 2-3 тижні; на публічні майданчики приїжджайте до 12:00. Кондиціонер жилого відсіку працює лише від мережі 230 В, тому для спекотних ночей обирайте майданчик або кемпінг з електрикою, наприклад майданчик у Гандії.",
+  },
+
+  faq: [
+    {
+      q: {
+        es: "¿Dónde dormir con autocaravana en la Costa Blanca?",
+        en: "Where can you sleep in a campervan on the Costa Blanca?",
+        de: "Wo kann man an der Costa Blanca im Wohnmobil übernachten?",
+        it: "Dove dormire in camper sulla Costa Blanca?",
+        nl: "Waar kun je aan de Costa Blanca met de camper slapen?",
+        ru: "Где ночевать на автодоме на Коста-Бланке?",
+        uk: "Де ночувати на автодомі на Коста-Бланці?",
+      },
+      a: {
+        es: "En esta ruta, en el área de Gandía (agua, vaciado y electricidad) o el Camping La Naranja, el Wecamp Jávea, el área de Altea o el Camping Cap Blanch, y el área de Villajoyosa, a 5 minutos a pie de la playa.",
+        en: "On this route, at the Gandía area (water, waste disposal and electricity) or Camping La Naranja, Wecamp Jávea, the Altea area or Camping Cap Blanch, and the Villajoyosa area, a 5-minute walk from the beach.",
+        de: "Auf dieser Route auf dem Stellplatz in Gandía (Wasser, Entsorgung und Strom) oder dem Camping La Naranja, dem Wecamp Jávea, dem Stellplatz in Altea oder dem Camping Cap Blanch sowie auf dem Stellplatz in Villajoyosa, 5 Gehminuten vom Strand entfernt.",
+        it: "Su questo itinerario, nell'area di Gandía (acqua, scarico ed elettricità) o al Camping La Naranja, al Wecamp Jávea, nell'area di Altea o al Camping Cap Blanch, e nell'area di Villajoyosa, a 5 minuti a piedi dalla spiaggia.",
+        nl: "Op deze route op de camperplaats in Gandía (water, afvoer en elektriciteit) of op Camping La Naranja, Wecamp Jávea, de camperplaats in Altea of Camping Cap Blanch, en op de camperplaats in Villajoyosa, op 5 minuten lopen van het strand.",
+        ru: "На этом маршруте это площадка в Гандии (вода, слив и электричество), кемпинг La Naranja, Wecamp Jávea, площадка в Альтеа или кемпинг Cap Blanch, а также площадка в Вильяхойосе, в 5 минутах пешком от пляжа.",
+        uk: "На цьому маршруті це майданчик у Гандії (вода, злив і електрика), кемпінг La Naranja, Wecamp Jávea, майданчик в Альтеї або кемпінг Cap Blanch, а також майданчик у Вільяхойосі, за 5 хвилин пішки від пляжу.",
+      },
+    },
+    {
+      q: {
+        es: "¿Dónde aparcar la autocaravana en Benidorm?",
+        en: "Where to park a campervan in Benidorm?",
+        de: "Wo kann man in Benidorm das Wohnmobil parken?",
+        it: "Dove parcheggiare il camper a Benidorm?",
+        nl: "Waar parkeer je de camper in Benidorm?",
+        ru: "Где припарковать автодом в Бенидорме?",
+        uk: "Де припаркувати автодім у Бенідормі?",
+      },
+      a: {
+        es: "En esta ruta no dormimos en Benidorm. El día 4 pasas cerca, por el Racó de Conill y el Aqualandia, y la noche es en el área de Villajoyosa.",
+        en: "On this route we do not sleep in Benidorm. On day 4 you pass close by, near the Racó de Conill and Aqualandia, and the night is at the Villajoyosa area.",
+        de: "Auf dieser Route übernachten wir nicht in Benidorm. An Tag 4 kommst du in der Nähe vorbei, am Racó de Conill und am Aqualandia, und die Nacht verbringst du auf dem Stellplatz in Villajoyosa.",
+        it: "Su questo itinerario non dormiamo a Benidorm. Il giorno 4 passate vicino, dal Racó de Conill e dall'Aqualandia, e la notte è nell'area di Villajoyosa.",
+        nl: "Op deze route overnachten we niet in Benidorm. Op dag 4 kom je er vlakbij langs, bij de Racó de Conill en Aqualandia, en de nacht is op de camperplaats in Villajoyosa.",
+        ru: "На этом маршруте мы в Бенидорме не ночуем. На 4-й день вы проезжаете рядом, мимо Racó de Conill и Aqualandia, а ночь проводите на площадке в Вильяхойосе.",
+        uk: "На цьому маршруті ми в Бенідормі не ночуємо. На 4-й день ви проїжджаєте поруч, повз Racó de Conill і Aqualandia, а ніч проводите на майданчику у Вільяхойосі.",
+      },
+    },
+    {
+      q: {
+        es: "¿Cuántos días hacen falta para la Costa Blanca en autocaravana?",
+        en: "How many days do you need for the Costa Blanca by campervan?",
+        de: "Wie viele Tage braucht man für die Costa Blanca im Wohnmobil?",
+        it: "Quanti giorni servono per la Costa Blanca in camper?",
+        nl: "Hoeveel dagen heb je nodig voor de Costa Blanca met de camper?",
+        ru: "Сколько дней нужно на Коста-Бланку на автодоме?",
+        uk: "Скільки днів потрібно на Коста-Бланку на автодомі?",
+      },
+      a: {
+        es: "De 3 a 5. Son unos 380 km ida y vuelta, y ningún tramo pasa de una hora al volante.",
+        en: "From 3 to 5. It is about 380 km there and back, and no stage takes more than an hour behind the wheel.",
+        de: "3 bis 5. Es sind rund 380 km hin und zurück, und keine Etappe dauert länger als eine Stunde am Steuer.",
+        it: "Da 3 a 5. Sono circa 380 km tra andata e ritorno, e nessuna tappa supera l'ora di guida.",
+        nl: "3 tot 5. Het is ongeveer 380 km heen en terug, en geen enkele etappe duurt langer dan een uur achter het stuur.",
+        ru: "От 3 до 5. Это около 380 км туда и обратно, и ни один участок не занимает за рулём больше часа.",
+        uk: "Від 3 до 5. Це близько 380 км туди й назад, і жодна ділянка не займає за кермом більше години.",
+      },
+    },
+    {
+      q: {
+        es: "¿Me bastan los kilómetros incluidos?",
+        en: "Are the included kilometres enough?",
+        de: "Reichen die inklusiven Kilometer?",
+        it: "Bastano i chilometri inclusi?",
+        nl: "Zijn de inbegrepen kilometers genoeg?",
+        ru: "Хватит ли включённых километров?",
+        uk: "Чи вистачить включених кілометрів?",
+      },
+      a: {
+        es: "La tarifa incluye 100 km por noche. Con 4 noches tienes 400 km y te sobran. Con 3 noches tienes 300 km, y los unos 80 km que faltan se pagan a 0,30 €/km: unos 24 €.",
+        en: "The rate includes 100 km a night. With 4 nights you have 400 km and some to spare. With 3 nights you have 300 km, and the 80 km or so that are missing cost 0.30 €/km: about 24 €.",
+        de: "Im Preis sind 100 km pro Nacht enthalten. Bei 4 Nächten hast du 400 km, und es bleiben Kilometer übrig. Bei 3 Nächten hast du 300 km, und die fehlenden rund 80 km kosten 0,30 €/km: etwa 24 €.",
+        it: "La tariffa include 100 km a notte. Con 4 notti hai 400 km e te ne avanzano. Con 3 notti hai 300 km, e i circa 80 km che mancano costano 0,30 €/km: circa 24 €.",
+        nl: "Het tarief bevat 100 km per nacht. Bij 4 nachten heb je 400 km en houd je er over. Bij 3 nachten heb je 300 km, en de ongeveer 80 km die ontbreken kosten 0,30 €/km: ongeveer 24 €.",
+        ru: "В тариф входит 100 км за ночь. За 4 ночи это 400 км, и их хватает с запасом. За 3 ночи это 300 км, а недостающие примерно 80 км оплачиваются по 0,30 €/км, это около 24 €.",
+        uk: "У тариф входить 100 км за ніч. За 4 ночі це 400 км, і їх вистачає із запасом. За 3 ночі це 300 км, а решту приблизно 80 км оплачують по 0,30 €/км, це близько 24 €.",
+      },
+    },
+  ],
   ctaText: {
-    es: "Nuestro McLouis Yearling 89G encaja bien en esta ruta autocaravana Costa Blanca: compacto para las carreteras costeras, con aire acondicionado (enchufado a 230 V) y 3 sillas de playa para las tardes junto al mar.",
+    es: "Nuestro McLouis Yearling 89G encaja bien en esta ruta: compacto para las carreteras costeras, con aire acondicionado (enchufado a 230 V) y 3 sillas de playa para las tardes junto al mar.",
     en: "Our McLouis Yearling 89G fits this route well: compact enough for coastal roads, with air conditioning (on a 230 V hook-up) and 3 beach chairs for the evenings by the sea.",
     de: "Unser McLouis Yearling 89G passt gut zu dieser Route: kompakt genug für Küstenstraßen, mit Klimaanlage (am 230-V-Anschluss) und 3 Strandstühlen für die Abende am Meer.",
     it: "Il nostro McLouis Yearling 89G si adatta bene a questo itinerario: compatto per le strade costiere, con aria condizionata (con allaccio a 230 V) e 3 sedie da spiaggia per le serate in riva al mare.",
@@ -603,7 +699,7 @@ const paisVasco: RouteContent = {
     uk: "Країна Басків на автодімі з Валенсії за 10-12 днів: Теруель, Сарагоса, Памплона, Сан-Себастьян, Гастелугаче, Більбао та Ріоха. Від 99 євро/ніч.",
   },
   heroTitle: {
-    es: "Ruta autocaravana norte de España: de Valencia al País Vasco en 10-12 días",
+    es: "Ruta en autocaravana por el norte de España: de Valencia al País Vasco en 10-12 días",
     en: "Northern Spain Campervan Route: Valencia to the Basque Country in 10-12 Days",
     de: "Nordspanien per Wohnmobil: Von Valencia ins Baskenland in 10-12 Tagen",
     it: "Spagna del Nord in Camper: da Valencia ai Paesi Baschi in 10-12 Giorni",
@@ -621,7 +717,7 @@ const paisVasco: RouteContent = {
     uk: "Скелі Атлантики замість середземноморських бухт, пінчос замість паельї — маршрут для тих, хто хоче побачити іншу Іспанію.",
   },
   intro: {
-    es: "Sube desde Valencia hacia el norte y cambia todo: el clima, el paisaje, la comida. En semana y media recorrerás los paisajes de Aragón, ciudades medievales, los viñedos de la Rioja y acabarás en la costa Atlántica, donde las colinas verdes se cortan de golpe sobre el océano. Al País Vasco se va por la comida, y ese motivo solo ya vale los 600 kilómetros hasta la costa. Esta ruta autocaravana país vasco es circular: al norte por Teruel y Zaragoza, de vuelta por La Rioja. Son unos 1700 km en total: con el plan de 200 km por noche te sobran kilómetros. Mejor época: mayo-septiembre. Recorrimos esta ruta en agosto de 2024. Las tres paradas que hemos añadido (el Cañón Rojo, las Bardenas Reales y el Monasterio de Piedra) las comprobamos en diciembre de 2026 con sus webs oficiales.",
+    es: "Sube desde Valencia hacia el norte y cambia todo: el clima, el paisaje, la comida. En semana y media recorrerás los paisajes de Aragón, ciudades medievales, los viñedos de la Rioja y acabarás en la costa Atlántica, donde las colinas verdes se cortan de golpe sobre el océano. Al País Vasco se va por la comida, y ese motivo solo ya vale los 600 kilómetros hasta la costa. La ruta es circular: al norte por Teruel y Zaragoza, de vuelta por La Rioja. Son unos 1700 km en total: con el plan de 200 km por noche te sobran kilómetros. Mejor época: mayo-septiembre. Recorrimos esta ruta en agosto de 2024. Las tres paradas que hemos añadido (el Cañón Rojo, las Bardenas Reales y el Monasterio de Piedra) las comprobamos en diciembre de 2026 con sus webs oficiales.",
     en: "Head north from Valencia and everything changes: the weather, the landscape, the food. In a week and a half you cross the landscapes of Aragón, medieval cities and the vineyards of La Rioja, and end up on the Atlantic coast, where green hills break off above the ocean. People go to the Basque Country for the food, and that reason alone covers the 600 kilometres to the coast. This campervan route is a loop: north via Teruel and Zaragoza, back via La Rioja. The total is around 1,700 km: with the 200 km a night plan you have kilometres to spare. Best time: May to September. We drove this route ourselves in August 2024. We checked the three stops we added (the Cañón Rojo, the Bardenas Reales and the Monasterio de Piedra) in December 2026 against their official websites.",
     de: "Fahr von Valencia nach Norden, und alles ändert sich: das Wetter, die Landschaft, das Essen. In eineinhalb Wochen durchquerst du die Landschaften Aragons, mittelalterliche Städte und die Weingärten der Rioja und landest an der Atlantikküste, wo grüne Hügel über dem Meer abbrechen. Ins Baskenland fährt man wegen des Essens, und dieser Grund allein trägt die 600 Kilometer bis zur Küste. Diese Wohnmobil-Route ist ein Rundkurs: nach Norden über Teruel und Saragossa, zurück entlang der Rioja. Insgesamt sind es rund 1.700 km: Mit dem Paket 200 km pro Nacht hast du Kilometer übrig. Beste Reisezeit: Mai bis September. Wir sind diese Route im August 2024 selbst gefahren. Die drei Stopps, die wir ergänzt haben (den Cañón Rojo, die Bardenas Reales und das Monasterio de Piedra), haben wir im Dezember 2026 anhand der offiziellen Webseiten geprüft.",
     it: "Da Valencia verso nord cambia tutto: il clima, il paesaggio, la cucina. In una settimana e mezza attraverserete i paesaggi dell'Aragona, città medievali e i vigneti della Rioja, per arrivare sulla costa Atlantica, dove le colline verdi si interrompono sopra l'oceano. Nei Paesi Baschi si va per mangiare, e questo motivo da solo copre i 600 chilometri fino alla costa. L'itinerario camper è circolare: a nord via Teruel e Saragozza, di ritorno lungo la Rioja. In totale sono circa 1.700 km: con il piano da 200 km a notte vi avanzano chilometri. Periodo migliore: maggio-settembre. Abbiamo percorso questo itinerario ad agosto 2024. Le tre soste che abbiamo aggiunto (il Cañón Rojo, le Bardenas Reales e il Monasterio de Piedra) le abbiamo verificate a dicembre 2026 sui siti ufficiali.",
@@ -864,8 +960,100 @@ const paisVasco: RouteContent = {
       },
     },
   ],
+  checkBefore: {
+    es: "En verano reserva el área Berio de San Sebastián con un mes de antelación y la subida a Gaztelugatxe online (es gratuita). En las Bardenas Reales no se puede dormir y el parque cierra una hora antes de la puesta de sol.",
+    en: "In summer book the Berio area in San Sebastián a month ahead and the climb to Gaztelugatxe online (it is free). You cannot sleep in the Bardenas Reales, and the park closes an hour before sunset.",
+    de: "Im Sommer reservierst du den Stellplatz Berio in San Sebastián einen Monat im Voraus und den Aufstieg nach Gaztelugatxe online (er ist kostenlos). In den Bardenas Reales darfst du nicht übernachten, und der Park schließt eine Stunde vor Sonnenuntergang.",
+    it: "In estate prenotate l'area Berio di San Sebastián con un mese di anticipo e la salita a Gaztelugatxe online (è gratuita). Alle Bardenas Reales non si può dormire e il parco chiude un'ora prima del tramonto.",
+    nl: "Reserveer in de zomer de camperplaats Berio in San Sebastián een maand van tevoren en de beklimming van Gaztelugatxe online (die is gratis). In de Bardenas Reales mag je niet overnachten, en het park sluit een uur voor zonsondergang.",
+    ru: "Летом площадку Berio в Сан-Себастьяне бронируйте за месяц, а подъём к Гастелугаче онлайн (он бесплатный). В Bardenas Reales ночевать нельзя, а парк закрывается за час до заката.",
+    uk: "Влітку майданчик Berio в Сан-Себастьяні бронюйте за місяць, а підйом до Гастелугаче онлайн (він безкоштовний). У Bardenas Reales ночувати не можна, а парк зачиняється за годину до заходу сонця.",
+  },
+
+  faq: [
+    {
+      q: {
+        es: "¿Dónde dormir con autocaravana en San Sebastián?",
+        en: "Where to sleep in a motorhome in San Sebastián?",
+        de: "Wo kann man in San Sebastián mit dem Wohnmobil übernachten?",
+        it: "Dove dormire in camper a San Sebastián?",
+        nl: "Waar kun je in San Sebastián met de camper slapen?",
+        ru: "Где ночевать на автодоме в Сан-Себастьяне?",
+        uk: "Де ночувати на автодомі в Сан-Себастьяні?",
+      },
+      a: {
+        es: "En el área Berio. En verano se reserva online con un mes de antelación. Al casco viejo no entres con la autocaravana.",
+        en: "At the Berio area. In summer you book it online a month ahead. Do not take the motorhome into the old town.",
+        de: "Auf dem Stellplatz Berio. Im Sommer wird er einen Monat im Voraus online reserviert. Fahr mit dem Wohnmobil nicht in die Altstadt.",
+        it: "Nell'area Berio. In estate si prenota online con un mese di anticipo. Nel centro storico non entrate con il camper.",
+        nl: "Op camperplaats Berio. In de zomer reserveer je online een maand van tevoren. Rijd niet met de camper de oude stad in.",
+        ru: "На площадке Berio. Летом её бронируют онлайн за месяц. В старый город на автодоме не заезжайте.",
+        uk: "На майданчику Berio. Влітку його бронюють онлайн за місяць. До старого міста на автодомі не заїжджайте.",
+      },
+    },
+    {
+      q: {
+        es: "¿Dónde aparcar la autocaravana en Bilbao?",
+        en: "Where to park a motorhome in Bilbao?",
+        de: "Wo kann man in Bilbao das Wohnmobil parken?",
+        it: "Dove parcheggiare il camper a Bilbao?",
+        nl: "Waar parkeer je de camper in Bilbao?",
+        ru: "Где припарковать автодом в Бильбао?",
+        uk: "Де припаркувати автодім у Більбао?",
+      },
+      a: {
+        es: "En el área Kobetamendi, en el monte sobre la ciudad, con vistas a Bilbao. Al centro se baja en autobús.",
+        en: "At the Kobetamendi area, on the hill above the city, with views of Bilbao. You take the bus down to the centre.",
+        de: "Auf dem Stellplatz Kobetamendi, auf dem Berg über der Stadt, mit Blick auf Bilbao. In die Innenstadt fährt man mit dem Bus hinunter.",
+        it: "Nell'area Kobetamendi, sul monte sopra la città, con vista su Bilbao. In centro si scende in autobus.",
+        nl: "Op camperplaats Kobetamendi, op de berg boven de stad, met uitzicht op Bilbao. Naar het centrum ga je met de bus naar beneden.",
+        ru: "На площадке Kobetamendi, на горе над городом, с видом на Бильбао. В центр спускаются на автобусе.",
+        uk: "На майданчику Kobetamendi, на горі над містом, з видом на Більбао. До центру спускаються автобусом.",
+      },
+    },
+    {
+      q: {
+        es: "¿Se puede dormir en las Bardenas Reales con autocaravana?",
+        en: "Can you sleep in the Bardenas Reales in a motorhome?",
+        de: "Darf man in den Bardenas Reales mit dem Wohnmobil übernachten?",
+        it: "Si può dormire alle Bardenas Reales in camper?",
+        nl: "Mag je in de Bardenas Reales met de camper overnachten?",
+        ru: "Можно ли ночевать в Bardenas Reales на автодоме?",
+        uk: "Чи можна ночувати в Bardenas Reales на автодомі?",
+      },
+      a: {
+        es: "No, pernoctar en el parque está prohibido. Con la autocaravana llegas por asfalto hasta el centro de información, a 6 km de Arguedas, y el parque se visita de 8:00 a una hora antes de la puesta de sol.",
+        en: "No, overnight stays in the park are forbidden. In the motorhome you get as far as the information centre on tarmac, 6 km from Arguedas, and the park can be visited from 8:00 until an hour before sunset.",
+        de: "Nein, Übernachten im Park ist verboten. Mit dem Wohnmobil kommst du auf Asphalt bis zum Informationszentrum, 6 km von Arguedas entfernt, und der Park kann von 8:00 Uhr bis eine Stunde vor Sonnenuntergang besucht werden.",
+        it: "No, pernottare nel parco è vietato. In camper si arriva su asfalto fino al centro informazioni, a 6 km da Arguedas, e il parco si visita dalle 8:00 fino a un'ora prima del tramonto.",
+        nl: "Nee, overnachten in het park is verboden. Met de camper rijd je over asfalt tot aan het informatiecentrum, 6 km van Arguedas, en het park kun je bezoeken van 8:00 uur tot een uur voor zonsondergang.",
+        ru: "Нет, ночевать в парке запрещено. На автодоме по асфальту можно доехать до информационного центра, в 6 км от Arguedas, а парк можно посещать с 8:00, закрывается он за час до заката.",
+        uk: "Ні, ночувати в парку заборонено. На автодомі по асфальту можна доїхати до інформаційного центру, за 6 км від Arguedas, а парк можна відвідувати з 8:00, зачиняється він за годину до заходу сонця.",
+      },
+    },
+    {
+      q: {
+        es: "¿Se puede hacer el País Vasco en autocaravana en 4 días?",
+        en: "Can you do the Basque Country by motorhome in 4 days?",
+        de: "Lässt sich das Baskenland im Wohnmobil in 4 Tagen machen?",
+        it: "Si possono fare i Paesi Baschi in camper in 4 giorni?",
+        nl: "Kun je Baskenland in 4 dagen met de camper doen?",
+        ru: "Можно ли проехать Страну Басков на автодоме за 4 дня?",
+        uk: "Чи можна проїхати Країну Басків на автодомі за 4 дні?",
+      },
+      a: {
+        es: "Desde Valencia no compensa: hasta la costa vasca hay unos 600 km. Esta ruta está pensada para 10 días, o 12 si añades San Sebastián y La Rioja.",
+        en: "From Valencia it is not worth it: it is about 600 km to the Basque coast. This route is designed for 10 days, or 12 if you add San Sebastián and La Rioja.",
+        de: "Ab Valencia lohnt sich das nicht: Bis zur baskischen Küste sind es rund 600 km. Diese Route ist auf 10 Tage ausgelegt, oder auf 12, wenn du San Sebastián und La Rioja ergänzt.",
+        it: "Da Valencia non conviene: fino alla costa basca ci sono circa 600 km. Questo itinerario è pensato per 10 giorni, o 12 se aggiungete San Sebastián e La Rioja.",
+        nl: "Vanaf Valencia loont dat niet: tot de Baskische kust is het ongeveer 600 km. Deze route is bedoeld voor 10 dagen, of 12 als je San Sebastián en La Rioja toevoegt.",
+        ru: "Из Валенсии это не оправдывает себя: до баскского побережья около 600 км. Маршрут рассчитан на 10 дней, а на 12, если добавить Сан-Себастьян и Риоху.",
+        uk: "З Валенсії це себе не виправдовує: до баскського узбережжя близько 600 км. Маршрут розрахований на 10 днів, а на 12, якщо додати Сан-Себастьян і Ріоху.",
+      },
+    },
+  ],
   ctaText: {
-    es: "Nuestro McLouis Yearling 89G está hecho para rutas largas como este viaje autocaravana norte de españa: diésel eficiente, calefacción para las frescas noches del norte, cocina completa y panel solar para las noches autónomas entre viñedos.",
+    es: "Nuestro McLouis Yearling 89G está hecho para rutas largas como esta: diésel eficiente, calefacción para las frescas noches del norte, cocina completa y panel solar para las noches autónomas entre viñedos.",
     en: "Our McLouis Yearling 89G is made for long routes like this one: efficient diesel, heating for the cool northern evenings, a full kitchen and a solar panel for self-sufficient nights among the vineyards.",
     de: "Unser McLouis Yearling 89G ist für lange Routen wie diese gemacht: sparsamer Diesel, Heizung für die kühlen Nordabende, vollständige Küche und Solarpanel für autonome Nächte zwischen den Weingärten.",
     it: "Il nostro McLouis Yearling 89G è fatto per percorsi lunghi come questo: diesel efficiente, riscaldamento per le fresche serate del nord, cucina completa e pannello solare per le notti autonome tra i vigneti.",
@@ -1206,13 +1394,13 @@ const costaCantabrica: RouteContent = {
   heroImage: "/images/routes/costa-cantabrica-hero.jpg",
 
   metaTitle: {
-    es: "Norte de España en autocaravana: Bilbao a Oviedo en 7 días",
-    en: "Northern Spain by motorhome: Bilbao to Oviedo in 7 days",
-    de: "Nordspanien mit dem Wohnmobil: Bilbao bis Oviedo in 7 Tagen",
-    it: "Nord della Spagna in camper: da Bilbao a Oviedo in 7 giorni",
-    nl: "Noord-Spanje met de camper: Bilbao tot Oviedo in 7 dagen",
-    ru: "Север Испании на автодоме: от Бильбао до Овьедо за 7 дней",
-    uk: "Північ Іспанії на автодімі: від Більбао до Ов'єдо за 7 днів",
+    es: "Cantabria y Asturias en autocaravana: de Bilbao a Oviedo en 7 días",
+    en: "Cantabria and Asturias by motorhome: Bilbao to Oviedo in 7 days",
+    de: "Kantabrien und Asturien mit dem Wohnmobil: Bilbao bis Oviedo in 7 Tagen",
+    it: "Cantabria e Asturie in camper: da Bilbao a Oviedo in 7 giorni",
+    nl: "Cantabrië en Asturië met de camper: Bilbao tot Oviedo in 7 dagen",
+    ru: "Кантабрия и Астурия на автодоме: от Бильбао до Овьедо за 7 дней",
+    uk: "Кантабрія та Астурія на автодімі: від Більбао до Ов'єдо за 7 днів",
   },
 
   metaDescription: {
@@ -1226,13 +1414,13 @@ const costaCantabrica: RouteContent = {
   },
 
   heroTitle: {
-    es: "Norte de España en autocaravana: Bilbao, Santander y Oviedo en 7 días",
-    en: "Northern Spain by motorhome: Bilbao, Santander and Oviedo in 7 days",
-    de: "Nordspanien mit dem Wohnmobil: Bilbao, Santander und Oviedo in 7 Tagen",
-    it: "Il nord della Spagna in camper: Bilbao, Santander e Oviedo in 7 giorni",
-    nl: "Noord-Spanje met de camper: Bilbao, Santander en Oviedo in 7 dagen",
-    ru: "Север Испании на автодоме: Бильбао, Сантандер и Овьедо за 7 дней",
-    uk: "Північ Іспанії на автодімі: Більбао, Сантандер і Ов'єдо за 7 днів",
+    es: "Cantabria y Asturias en autocaravana: Bilbao, Santander y Oviedo en 7 días",
+    en: "Cantabria and Asturias by motorhome: Bilbao, Santander and Oviedo in 7 days",
+    de: "Kantabrien und Asturien mit dem Wohnmobil: Bilbao, Santander und Oviedo in 7 Tagen",
+    it: "Cantabria e Asturie in camper: Bilbao, Santander e Oviedo in 7 giorni",
+    nl: "Cantabrië en Asturië met de camper: Bilbao, Santander en Oviedo in 7 dagen",
+    ru: "Кантабрия и Астурия на автодоме: Бильбао, Сантандер и Овьедо за 7 дней",
+    uk: "Кантабрія та Астурія на автодімі: Більбао, Сантандер і Ов'єдо за 7 днів",
   },
 
   heroSubtitle: {
@@ -1246,7 +1434,7 @@ const costaCantabrica: RouteContent = {
   },
 
   intro: {
-    es: "El norte de España en autocaravana es la escapada de verano para huir del calor: prados verdes, playas entre acantilados y noches frescas mientras en Valencia no se puede dormir. Hicimos esta ruta en julio de 2024 con nuestra propia autocaravana, de Bilbao a Oviedo por la costa cantábrica. Distancia total: ~1.900 km ida y vuelta desde Valencia. Mejor época: junio–septiembre; el norte es verde porque llueve y puede llover cualquier mes, pero el verano es suave. Desde Oviedo nosotros seguimos por Galicia hasta Oporto: si tienes más días, esta ruta se combina con nuestra guía de Portugal Norte. Si buscas alquiler autocaravana Valencia para escapar del calor, esta es la ruta.",
+    es: "El norte de España en autocaravana es la escapada de verano para huir del calor: prados verdes, playas entre acantilados y noches frescas mientras en Valencia no se puede dormir. Hicimos esta ruta en julio de 2024 con nuestra propia autocaravana, de Bilbao a Oviedo por la costa cantábrica. Distancia total: ~1.900 km ida y vuelta desde Valencia. Mejor época: junio–septiembre; el norte es verde porque llueve y puede llover cualquier mes, pero el verano es suave. Desde Oviedo nosotros seguimos por Galicia hasta Oporto: si tienes más días, esta ruta se combina con nuestra guía de Portugal Norte. Si alquilas la autocaravana en Valencia para escapar del calor, esta es la ruta.",
     en: "Northern Spain by motorhome is the summer escape from the heat: green meadows, beaches between cliffs and cool nights while Valencia swelters. We drove this route in July 2024 in our own motorhome, from Bilbao to Oviedo along the Cantabrian coast. Total distance: ~1,900 km round trip from Valencia. Best time: June–September; the north is green because it rains, and rain is possible in any month, but summers are mild. From Oviedo we carried on through Galicia to Porto: if you have more days, this route combines with our Northern Portugal guide.",
     de: "Nordspanien mit dem Wohnmobil ist die Sommerflucht vor der Hitze: grüne Wiesen, Strände zwischen Klippen und kühle Nächte, während man in Valencia vor Hitze nicht schlafen kann. Wir sind diese Route im Juli 2024 mit unserem eigenen Wohnmobil gefahren, von Bilbao bis Oviedo entlang der kantabrischen Küste. Gesamtstrecke: ~1.900 km hin und zurück ab Valencia. Beste Reisezeit: Juni–September; der Norden ist grün, weil es regnet, und Regen ist in jedem Monat möglich, aber der Sommer ist mild. Ab Oviedo sind wir durch Galicien bis nach Porto weitergefahren: Wer mehr Tage hat, kann diese Route mit unserem Reiseführer Nordportugal kombinieren.",
     it: "Il nord della Spagna in camper è la fuga estiva dal caldo: prati verdi, spiagge tra le scogliere e notti fresche mentre a Valencia non si riesce a dormire. Abbiamo percorso questo itinerario nel luglio 2024 con il nostro camper, da Bilbao a Oviedo lungo la costa cantabrica. Distanza totale: ~1.900 km andata e ritorno da Valencia. Periodo migliore: giugno–settembre; il nord è verde perché piove, e può piovere in qualsiasi mese, ma l'estate è mite. Da Oviedo noi abbiamo proseguito attraverso la Galizia fino a Porto: se avete più giorni, questo itinerario si combina con la nostra guida del Portogallo del Nord.",
@@ -1544,6 +1732,78 @@ const costaCantabrica: RouteContent = {
     },
   ],
 
+  checkBefore: {
+    es: "En temporada alta, la subida a Gaztelugatxe es con reserva online gratuita por franjas; si vas a la Playa de las Catedrales, en Semana Santa y del 1 de julio al 30 de septiembre también hace falta reserva, y conviene mirar la tabla de mareas. Lleva chubasquero aunque sea julio.",
+    en: "In high season the climb to Gaztelugatxe is by free online booking in time slots; if you go to the Playa de las Catedrales, during Easter week and from 1 July to 30 September a booking is also needed, and it is worth checking the tide table. Pack a rain jacket, even in July.",
+    de: "In der Hochsaison ist der Aufstieg nach Gaztelugatxe nur mit kostenloser Online-Reservierung in Zeitfenstern möglich; wenn du zur Playa de las Catedrales fährst, brauchst du in der Karwoche und vom 1. Juli bis 30. September ebenfalls eine Reservierung, und ein Blick in die Gezeitentabelle lohnt sich. Pack eine Regenjacke ein, auch im Juli.",
+    it: "In alta stagione la salita a Gaztelugatxe è con prenotazione online gratuita a fasce orarie; se andate alla Playa de las Catedrales, nella Settimana Santa e dal 1° luglio al 30 settembre serve una prenotazione anche lì, ed è meglio guardare la tabella delle maree. Portate una giacca impermeabile, anche a luglio.",
+    nl: "In het hoogseizoen is Gaztelugatxe alleen te beklimmen met een gratis online reservering per tijdslot; ga je naar de Playa de las Catedrales, dan is in de Goede Week en van 1 juli tot 30 september ook daar een reservering nodig, en kijk je het best naar de getijdentabel. Neem een regenjas mee, ook in juli.",
+    ru: "В высокий сезон подъём к Гастелугаче возможен по бесплатной онлайн-брони на определённое время; если едете на Playa de las Catedrales, на Пасхальной неделе и с 1 июля по 30 сентября бронь тоже нужна, а таблицу приливов лучше посмотреть заранее. Возьмите дождевик, даже в июле.",
+    uk: "У високий сезон підйом до Гастелугаче можливий за безкоштовним онлайн-бронюванням на певний час; якщо їдете на Playa de las Catedrales, на Великоднім тижні та з 1 липня по 30 вересня бронь теж потрібна, а таблицю припливів краще переглянути заздалегідь. Візьміть дощовик, навіть у липні.",
+  },
+
+  faq: [
+    {
+      q: {
+        es: "¿Cuántos días hacen falta para Cantabria y Asturias en autocaravana?",
+        en: "How many days do you need for Cantabria and Asturias by motorhome?",
+        de: "Wie viele Tage braucht man für Kantabrien und Asturien im Wohnmobil?",
+        it: "Quanti giorni servono per la Cantabria e le Asturie in camper?",
+        nl: "Hoeveel dagen heb je nodig voor Cantabrië en Asturië met de camper?",
+        ru: "Сколько дней нужно на Кантабрию и Астурию на автодоме?",
+        uk: "Скільки днів потрібно на Кантабрію та Астурію на автодомі?",
+      },
+      a: {
+        es: "Esta ruta son 7 días: de Bilbao a Oviedo por la costa, con unos 1.900 km ida y vuelta desde Valencia. La vuelta directa desde Oviedo son unos 800 km; mejor partirla con una noche en León o Burgos.",
+        en: "This route is 7 days: from Bilbao to Oviedo along the coast, about 1,900 km round trip from Valencia. The direct drive back from Oviedo is about 800 km; better to split it with a night in León or Burgos.",
+        de: "Diese Route dauert 7 Tage: von Bilbao nach Oviedo entlang der Küste, mit rund 1.900 km hin und zurück ab Valencia. Die direkte Rückfahrt von Oviedo sind rund 800 km; besser teilst du sie mit einer Nacht in León oder Burgos.",
+        it: "Questo itinerario dura 7 giorni: da Bilbao a Oviedo lungo la costa, con circa 1.900 km tra andata e ritorno da Valencia. Il ritorno diretto da Oviedo sono circa 800 km; meglio spezzarlo con una notte a León o Burgos.",
+        nl: "Deze route duurt 7 dagen: van Bilbao naar Oviedo langs de kust, met ongeveer 1.900 km heen en terug vanuit Valencia. De directe terugreis vanaf Oviedo is ongeveer 800 km; die verdeel je beter met een nacht in León of Burgos.",
+        ru: "Этот маршрут занимает 7 дней: от Бильбао до Овьедо по побережью, около 1900 км туда и обратно из Валенсии. Прямая дорога назад из Овьедо около 800 км; лучше разбить её ночёвкой в Леоне или Бургосе.",
+        uk: "Цей маршрут займає 7 днів: від Більбао до Ов'єдо по узбережжю, близько 1900 км туди й назад з Валенсії. Пряма дорога назад з Ов'єдо близько 800 км; краще розбити її ночівлею в Леоні або Бургосі.",
+      },
+    },
+    {
+      q: {
+        es: "¿Qué plan de kilómetros me conviene para esta ruta?",
+        en: "Which mileage plan suits this route?",
+        de: "Welches Kilometerpaket passt zu dieser Route?",
+        it: "Quale piano chilometrico conviene per questo itinerario?",
+        nl: "Welk kilometerpakket past bij deze route?",
+        ru: "Какая опция пробега подойдёт для этого маршрута?",
+        uk: "Яка опція пробігу підійде для цього маршруту?",
+      },
+      a: {
+        es: "Con 7 noches la tarifa incluye 700 km. Con el plan de 200 km por noche (20 € + IVA) tienes 1.400 km y pagarías unos 500 km a 0,30 €/km: 140 € + IVA más unos 150 €. El kilometraje ilimitado cuesta 40 € + IVA por noche, 280 € + IVA en total, así que aquí sale algo más barato y no tienes que contar kilómetros.",
+        en: "With 7 nights the rate includes 700 km. With the 200 km a night plan (20 € + VAT) you get 1,400 km and would pay for about 500 km at 0.30 €/km: 140 € + VAT plus about 150 €. Unlimited mileage costs 40 € + VAT a night, 280 € + VAT in total, so here it comes out slightly cheaper and you do not have to count kilometres.",
+        de: "Bei 7 Nächten sind im Preis 700 km enthalten. Mit dem Paket 200 km pro Nacht (20 € + MwSt.) hast du 1.400 km und würdest für rund 500 km 0,30 €/km zahlen: 140 € + MwSt. plus etwa 150 €. Die Kilometer-Flatrate kostet 40 € + MwSt. pro Nacht, insgesamt 280 € + MwSt.; hier ist sie also etwas günstiger, und du musst keine Kilometer zählen.",
+        it: "Con 7 notti la tariffa include 700 km. Con il piano da 200 km a notte (20 € + IVA) hai 1.400 km e pagheresti circa 500 km a 0,30 €/km: 140 € + IVA più circa 150 €. Il chilometraggio illimitato costa 40 € + IVA a notte, 280 € + IVA in totale, quindi qui costa un po' meno e non devi contare i chilometri.",
+        nl: "Bij 7 nachten bevat het tarief 700 km. Met het pakket van 200 km per nacht (20 € + btw) heb je 1.400 km en zou je voor ongeveer 500 km 0,30 €/km betalen: 140 € + btw plus ongeveer 150 €. Onbeperkte kilometers kosten 40 € + btw per nacht, 280 € + btw in totaal, dus hier is het iets goedkoper en hoef je geen kilometers te tellen.",
+        ru: "За 7 ночей в тариф входит 700 км. С опцией 200 км за ночь (20 € + НДС) получится 1400 км, а за примерно 500 км пришлось бы заплатить по 0,30 €/км: 140 € + НДС плюс около 150 €. Безлимитный пробег стоит 40 € + НДС за ночь, 280 € + НДС всего, так что здесь он выходит немного дешевле, и считать километры не нужно.",
+        uk: "За 7 ночей у тариф входить 700 км. З опцією 200 км за ніч (20 € + ПДВ) вийде 1400 км, а за приблизно 500 км довелося б заплатити по 0,30 €/км: 140 € + ПДВ плюс близько 150 €. Безлімітний пробіг коштує 40 € + ПДВ за ніч, 280 € + ПДВ усього, тож тут він виходить трохи дешевше, і рахувати кілометри не потрібно.",
+      },
+    },
+    {
+      q: {
+        es: "¿Hay peajes en la costa cantábrica?",
+        en: "Are there tolls on the Cantabrian coast?",
+        de: "Gibt es an der kantabrischen Küste Maut?",
+        it: "Ci sono pedaggi sulla costa cantabrica?",
+        nl: "Zijn er tolwegen aan de Cantabrische kust?",
+        ru: "Есть ли платные дороги на Кантабрийском побережье?",
+        uk: "Чи є платні дороги на Кантабрійському узбережжі?",
+      },
+      a: {
+        es: "En el País Vasco, la AP-68 y la AP-8 son de peaje. En Cantabria y Asturias la A-8 es gratuita. Si sigues a Galicia, la AP-9 es de peaje con ticket.",
+        en: "In the Basque Country the AP-68 and AP-8 are toll roads. In Cantabria and Asturias the A-8 is free. If you continue to Galicia, the AP-9 is a ticketed toll road.",
+        de: "Im Baskenland sind die AP-68 und die AP-8 mautpflichtig. In Kantabrien und Asturien ist die A-8 kostenlos. Wenn du weiter nach Galicien fährst, ist die AP-9 eine Mautautobahn mit Ticket.",
+        it: "Nei Paesi Baschi la AP-68 e la AP-8 sono a pedaggio. In Cantabria e nelle Asturie la A-8 è gratuita. Se proseguite in Galizia, la AP-9 è a pedaggio con biglietto.",
+        nl: "In Baskenland zijn de AP-68 en de AP-8 tolwegen. In Cantabrië en Asturië is de A-8 gratis. Rijd je door naar Galicië, dan is de AP-9 een tolweg met ticket.",
+        ru: "В Стране Басков AP-68 и AP-8 платные. В Кантабрии и Астурии трасса A-8 бесплатная. Если поедете дальше в Галисию, AP-9 платная, с талоном.",
+        uk: "У Країні Басків AP-68 і AP-8 платні. У Кантабрії та Астурії траса A-8 безкоштовна. Якщо поїдете далі до Галісії, AP-9 платна, з талоном.",
+      },
+    },
+  ],
   ctaText: {
     es: "Nuestra McLouis Yearling 89G hizo esta ruta con nosotros en julio de 2024: calefacción para las mañanas frescas del norte, ducha con agua caliente después de un baño en el Cantábrico y cocina completa para los días de lluvia.",
     en: "Our McLouis Yearling 89G did this route with us in July 2024: heating for the cool northern mornings, a hot shower after a swim in the Cantabrian Sea and a full kitchen for rainy days.",

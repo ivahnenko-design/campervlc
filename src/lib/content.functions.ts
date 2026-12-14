@@ -383,6 +383,20 @@ function routeHead(route: RouteContent, lang: Lang): PageHead {
               { name: guidesUi(lang).breadcrumbHome, item: homeUrl },
               { name: heroTitle, item: ogUrl },
             ],
+            // FAQPage only for routes that have questions, in the page's language: the same
+            // questions and answers the page shows (see "faq" in routes-content.ts).
+            extra: route.faq?.length
+              ? [
+                  {
+                    "@type": "FAQPage",
+                    mainEntity: route.faq.map((f) => ({
+                      "@type": "Question",
+                      name: f.q[lang] ?? f.q.es,
+                      acceptedAnswer: { "@type": "Answer", text: f.a[lang] ?? f.a.es },
+                    })),
+                  },
+                ]
+              : undefined,
           }),
         ),
       },
