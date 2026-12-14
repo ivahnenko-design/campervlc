@@ -81,6 +81,10 @@
     "valencia-madrid": {
       "published": "2026-12-14",
       "modified": "2026-12-14"
+    },
+    "cordoba-sevilla-granada": {
+      "published": "2026-12-14",
+      "modified": "2026-12-14"
     }
   },
   "images": {
@@ -148,6 +152,10 @@
       "width": 1125,
       "height": 492
     },
+    "/images/routes/cordoba-sevilla-granada-hero.jpg": {
+      "width": 1920,
+      "height": 912
+    },
     "/images/routes/costa-blanca-hero.jpg": {
       "width": 1200,
       "height": 675
@@ -155,6 +163,30 @@
     "/images/routes/costa-cantabrica-hero.jpg": {
       "width": 1125,
       "height": 422
+    },
+    "/images/routes/csg-dia-1-cordoba.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/csg-dia-2-mezquita.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/csg-dia-3-sevilla.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/csg-dia-4-albaicin.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/csg-dia-5-alhambra.jpg": {
+      "width": 1300,
+      "height": 731
+    },
+    "/images/routes/csg-dia-6-sierra-nevada.jpg": {
+      "width": 1300,
+      "height": 731
     },
     "/images/routes/dia-1-cullera.jpg": {
       "width": 1920,
