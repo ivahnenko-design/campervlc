@@ -9,6 +9,7 @@ import { Img } from "@/components/Img";
 import { hrefWithLanguage, resolveLanguage } from "@/i18n/language";
 import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
 import { fetchRoutePage, type RoutePageData } from "@/lib/content.functions";
+import { LinkedText } from "@/components/LinkedText";
 
 // Anchor text of the link back to the home page: the rental query people search in each language.
 const HOME_ANCHOR: Record<Lang, string> = {
@@ -144,7 +145,7 @@ function RoutePageComponent() {
 
         {/* Intro */}
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-16 max-w-3xl">
-          {t(route.intro)}
+          <LinkedText text={t(route.intro)} lang={lang} />
         </p>
 
         {/* Interactive map: route line, stops, motorhome areas, water and waste points */}
@@ -157,7 +158,7 @@ function RoutePageComponent() {
               <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-4">
                 {t(day.title)}
               </h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">{t(day.text)}</p>
+              <p className="text-muted-foreground leading-relaxed mb-6"><LinkedText text={t(day.text)} lang={lang} /></p>
               {day.image ? (
                 <figure>
                   <div className="w-full aspect-[16/7] overflow-hidden rounded-2xl border border-border/60">
@@ -198,7 +199,7 @@ function RoutePageComponent() {
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                     {i + 1}
                   </span>
-                  {t(item.tip)}
+                  <span><LinkedText text={t(item.tip)} lang={lang} /></span>
                 </li>
               ))}
             </ul>
@@ -213,7 +214,7 @@ function RoutePageComponent() {
               {CHECK_BEFORE_TITLE[lang] ?? CHECK_BEFORE_TITLE.es}
             </h2>
             <p className="rounded-xl border border-border/60 bg-surface p-4 text-sm text-muted-foreground leading-relaxed">
-              {t(route.checkBefore)}
+              <LinkedText text={t(route.checkBefore)} lang={lang} />
             </p>
           </section>
         )}

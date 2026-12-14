@@ -290,13 +290,13 @@ export const toledoAvilaSegovia: RouteContent = {
     },
     {
       tip: {
-        es: "Con Madrid: desde Segovia al Camping Osuna hay 106 km. Si quieres añadir la capital, mira nuestra ruta Valencia–Madrid.",
-        en: "Adding Madrid: it is 106 km from Segovia to Camping Osuna. If you want to add the capital, see our Valencia–Madrid route.",
-        de: "Mit Madrid: Von Segovia bis zum Camping Osuna sind es 106 km. Wenn du die Hauptstadt dazunehmen willst, sieh dir unsere Route Valencia–Madrid an.",
-        it: "Con Madrid: da Segovia al Camping Osuna ci sono 106 km. Se vuoi aggiungere la capitale, guarda il nostro itinerario Valencia–Madrid.",
-        nl: "Met Madrid: van Segovia naar Camping Osuna is het 106 km. Wil je de hoofdstad toevoegen, kijk dan naar onze route Valencia–Madrid.",
-        ru: "С Мадридом: от Сеговии до кемпинга Osuna 106 км. Если хотите добавить столицу, посмотрите наш маршрут Валенсия–Мадрид.",
-        uk: "З Мадридом: від Сеговії до кемпінгу Osuna 106 км. Якщо хочете додати столицю, подивіться наш маршрут Валенсія–Мадрид.",
+        es: "Con Madrid: desde Segovia al Camping Osuna hay 106 km. Si quieres añadir la capital, mira [nuestra ruta Valencia–Madrid](/rutas/valencia-madrid).",
+        en: "Adding Madrid: it is 106 km from Segovia to Camping Osuna. If you want to add the capital, see [our Valencia–Madrid route](/rutas/valencia-madrid).",
+        de: "Mit Madrid: Von Segovia bis zum Camping Osuna sind es 106 km. Wenn du die Hauptstadt dazunehmen willst, sieh dir [unsere Route Valencia–Madrid](/rutas/valencia-madrid) an.",
+        it: "Con Madrid: da Segovia al Camping Osuna ci sono 106 km. Se vuoi aggiungere la capitale, guarda [il nostro itinerario Valencia–Madrid](/rutas/valencia-madrid).",
+        nl: "Met Madrid: van Segovia naar Camping Osuna is het 106 km. Wil je de hoofdstad toevoegen, kijk dan naar [onze route Valencia–Madrid](/rutas/valencia-madrid).",
+        ru: "С Мадридом: от Сеговии до кемпинга Osuna 106 км. Если хотите добавить столицу, посмотрите [наш маршрут Валенсия–Мадрид](/rutas/valencia-madrid).",
+        uk: "З Мадридом: від Сеговії до кемпінгу Osuna 106 км. Якщо хочете додати столицю, подивіться [наш маршрут Валенсія–Мадрид](/rutas/valencia-madrid).",
       },
     },
     {

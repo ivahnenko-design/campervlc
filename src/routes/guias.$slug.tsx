@@ -11,6 +11,7 @@ import { guidePhoto } from "@/data/guide-photos";
 import { Img } from "@/components/Img";
 import { hrefWithLanguage, resolveLanguage } from "@/i18n/language";
 import { fetchGuidePage, type GuidePageData } from "@/lib/content.functions";
+import { LinkedText } from "@/components/LinkedText";
 
 // Guides that show the checked list of service points, with the filters on at opening.
 const PLACES_LIST: Record<string, PlaceFilter[]> = {
@@ -99,13 +100,15 @@ function GuidePage() {
                 <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-4">{s.h2}</h2>
                 {s.paragraphs.map((p) => (
                   <p key={p} className="mb-4 leading-relaxed text-foreground/85">
-                    {p}
+                    <LinkedText text={p} lang={lang} />
                   </p>
                 ))}
                 {s.list && s.list.length > 0 && (
                   <ul className="mt-2 list-disc space-y-1.5 pl-5 text-foreground/85 marker:text-primary/70">
                     {s.list.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item}>
+                        <LinkedText text={item} lang={lang} />
+                      </li>
                     ))}
                   </ul>
                 )}

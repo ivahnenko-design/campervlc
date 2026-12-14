@@ -36,6 +36,7 @@ import it from "@/i18n/translations/it.json";
 import nl from "@/i18n/translations/nl.json";
 import ru from "@/i18n/translations/ru.json";
 import uk from "@/i18n/translations/uk.json";
+import { stripLinks } from "@/lib/linked-text";
 
 /** What a route's head() returns, built on the server. */
 export interface PageHead {
@@ -236,7 +237,7 @@ function guideHead(slug: string, lang: LanguageCode, guide: Guide, ui: GuidesUi)
                 mainEntity: guide.faq.map((f) => ({
                   "@type": "Question",
                   name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                  acceptedAnswer: { "@type": "Answer", text: stripLinks(f.a) },
                 })),
               },
             ],
@@ -392,7 +393,7 @@ function routeHead(route: RouteContent, lang: Lang): PageHead {
                     mainEntity: route.faq.map((f) => ({
                       "@type": "Question",
                       name: f.q[lang] ?? f.q.es,
-                      acceptedAnswer: { "@type": "Answer", text: f.a[lang] ?? f.a.es },
+                      acceptedAnswer: { "@type": "Answer", text: stripLinks(f.a[lang] ?? f.a.es) },
                     })),
                   },
                 ]

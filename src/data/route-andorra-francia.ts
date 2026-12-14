@@ -268,13 +268,13 @@ export const andorraFrancia: RouteContent = {
   tips: [
     {
       tip: {
-        es: "Avísanos al reservar: según el contrato, para circular por Andorra y Francia hace falta nuestra autorización previa por escrito. La damos sin coste; solo necesitamos saber el itinerario.",
-        en: "Tell us when you book: under the rental contract, driving in Andorra and France needs our prior written authorisation. We give it at no cost; we only need to know your itinerary.",
-        de: "Sag uns bei der Buchung Bescheid: Laut Mietvertrag brauchst du für Fahrten nach Andorra und Frankreich unsere vorherige schriftliche Genehmigung. Sie kostet nichts; wir müssen nur die Route kennen.",
-        it: "Avvisaci al momento della prenotazione: secondo il contratto, per circolare in Andorra e in Francia serve la nostra autorizzazione scritta preventiva. La diamo senza costi; ci basta conoscere l'itinerario.",
-        nl: "Laat het ons weten bij het boeken: volgens het huurcontract is voor rijden in Andorra en Frankrijk vooraf onze schriftelijke toestemming nodig. Die geven we kosteloos; we hoeven alleen je route te kennen.",
-        ru: "Предупредите нас при бронировании: по договору для поездки в Андорру и Францию нужно наше предварительное письменное разрешение. Мы даём его бесплатно, нужно только знать ваш маршрут.",
-        uk: "Попередьте нас під час бронювання: за договором для поїздки до Андорри та Франції потрібен наш попередній письмовий дозвіл. Ми даємо його безкоштовно, потрібно лише знати ваш маршрут.",
+        es: "Avísanos al reservar: según el contrato, para circular por Andorra y Francia hace falta nuestra [autorización previa por escrito](/guias/paises-autocaravana-alquiler). La damos sin coste; solo necesitamos saber el itinerario.",
+        en: "Tell us when you book: under the rental contract, driving in Andorra and France needs our [prior written authorisation](/guias/paises-autocaravana-alquiler). We give it at no cost; we only need to know your itinerary.",
+        de: "Sag uns bei der Buchung Bescheid: Laut Mietvertrag brauchst du für Fahrten nach Andorra und Frankreich unsere [vorherige schriftliche Genehmigung](/guias/paises-autocaravana-alquiler). Sie kostet nichts; wir müssen nur die Route kennen.",
+        it: "Avvisaci al momento della prenotazione: secondo il contratto, per circolare in Andorra e in Francia serve la nostra [autorizzazione scritta preventiva](/guias/paises-autocaravana-alquiler). La diamo senza costi; ci basta conoscere l'itinerario.",
+        nl: "Laat het ons weten bij het boeken: volgens het huurcontract is voor rijden in Andorra en Frankrijk [vooraf onze schriftelijke toestemming](/guias/paises-autocaravana-alquiler) nodig. Die geven we kosteloos; we hoeven alleen je route te kennen.",
+        ru: "Предупредите нас при бронировании: по договору для поездки в Андорру и Францию нужно наше [предварительное письменное разрешение](/guias/paises-autocaravana-alquiler). Мы даём его бесплатно, нужно только знать ваш маршрут.",
+        uk: "Попередьте нас під час бронювання: за договором для поїздки до Андорри та Франції потрібен наш [попередній письмовий дозвіл](/guias/paises-autocaravana-alquiler). Ми даємо його безкоштовно, потрібно лише знати ваш маршрут.",
       },
     },
     {
