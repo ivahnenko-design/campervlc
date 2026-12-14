@@ -74,7 +74,7 @@
         {
           "h2": "Quattro esempi di prezzo con IVA",
           "paragraphs": [
-            "7 notti a febbraio 2027 (bassa stagione), pagando il 100 % alla prenotazione: 840 € IVA inclusa, circa 120 € a notte. Sono compresi la pulizia finale di 50 € e gli sconti del 5 % per la durata del soggiorno e del 2 % per il pagamento completo.",
+            "7 notti a febbraio 2027 (bassa stagione), pagando il 100 % alla prenotazione: 840 € IVA inclusa, circa 120 € a notte. Sono compresi la pulizia finale di 50 € + IVA e gli sconti del 5 % per la durata del soggiorno e del 2 % per il pagamento completo.",
             "7 notti a luglio 2027 (alta stagione), pagando il 50 % alla prenotazione: 1.308 € IVA inclusa, di cui 654 € alla prenotazione e il resto al ritiro del camper.",
             "5 notti ad agosto 2027 (altissima stagione, il soggiorno minimo), pagando il 50 % alla prenotazione: 1.180 € IVA inclusa, 590 € alla prenotazione e 590 € al ritiro. Sono 925 € di notti e 50 € di pulizia, più IVA.",
             "14 notti a maggio 2027 (media stagione) con il piano da 200 km a notte, pagando il 100 % alla prenotazione: 2.259 € IVA inclusa, circa 161 € a notte. Sono compresi lo sconto del 10 % per il soggiorno lungo, i 280 € del piano chilometri, la pulizia e il 2 % per il pagamento completo. I totali esatti per le tue date compaiono nel calcolatore di prenotazione."
@@ -131,7 +131,7 @@
       "faq": [
         {
           "q": "Quanto costa noleggiare un camper per una settimana?",
-          "a": "Se paghi tutto alla prenotazione, 7 notti costano 840 € IVA inclusa in bassa stagione e 1.281 € in alta stagione. Entrambi i prezzi comprendono la pulizia di 50 €, lo sconto del 5 % per un soggiorno di 7 notti e il 2 % per il pagamento completo."
+          "a": "Se paghi tutto alla prenotazione, 7 notti costano 840 € IVA inclusa in bassa stagione e 1.281 € in alta stagione. Entrambi i prezzi comprendono la pulizia di 50 € + IVA, lo sconto del 5 % per un soggiorno di 7 notti e il 2 % per il pagamento completo."
         },
         {
           "q": "Il prezzo comprende IVA e assicurazione?",
@@ -334,7 +334,7 @@
         },
         {
           "q": "Ha aria condizionata e riscaldamento?",
-          "a": "Sì, il camper è dotato di aria condizionata e riscaldamento, oltre a un frigorifero con freezer."
+          "a": "Sì, il camper è dotato di aria condizionata e riscaldamento, oltre a un frigorifero con freezer. Il riscaldamento a gas funziona ovunque; l'aria condizionata della cellula solo con il camper collegato a 230 V, in campeggio o in un'area con presa."
         },
         {
           "q": "È pet friendly?",
@@ -351,8 +351,8 @@
       "metaDescription": "Con permesso scritto il nostro camper di Valencia va in Portogallo, Francia e altri 27 paesi. Assicurazione, traghetti, vignette e perché no al Marocco.",
       "h1": "In quali paesi puoi andare con un camper a noleggio da Valencia",
       "heroImage": "H-1",
-      "intro": "Quasi tutti i clienti ci fanno la stessa domanda prima di prenotare: posso passare in Portogallo, salire in Francia o scendere in Marocco con il camper? Ecco la risposta completa, presa dal contratto di noleggio (punti 7.1-7.4), con quello che serve sapere in ogni paese su pedaggi, vignette e zone a basse emissioni. Il nostro camper è un McLouis Yearling 89 su Renault Master del 2024, diesel, alto 3,30 m, con 5 posti. Si guida con la patente B, quindi per pedaggi e vignette conta come veicolo fino a 3,5 t.",
-      "updated": "novembre 2026",
+      "intro": "Quasi tutti i clienti ci fanno la stessa domanda prima di prenotare: posso passare in Portogallo, salire in Francia o scendere in Marocco con il camper? Ecco la risposta completa, presa dal contratto di noleggio (punti 7.1-7.4), con quello che serve sapere in ogni paese su pedaggi, vignette e zone a basse emissioni. Il nostro camper è un McLouis Yearling 89G su Renault Master del 2024, diesel, alto 3,30 m, con 5 posti. Si guida con la patente B, quindi per pedaggi e vignette conta come veicolo fino a 3,5 t.",
+      "updated": "dicembre 2026",
       "sections": [
         {
           "h2": "Come funziona: Spagna di base, 29 paesi con permesso scritto",
@@ -409,7 +409,7 @@
           "image": "FR-1",
           "paragraphs": [
             "Le autostrade francesi hanno i caselli. I camper alti 3 m o più pagano la classe 3, e il nostro è alto 3,30 m. Senza telepedaggio, usa le corsie con pagamento a carta che hanno la sbarra di altezza.",
-            "Per entrare nelle zone a basse emissioni (ZFE) di città come Parigi o Lione serve il bollino Crit'Air, che si richiede sul sito ufficiale certificat-air.gouv.fr. Un diesel del 2024 riceve il Crit'Air 2.",
+            "Per entrare nelle zone a basse emissioni (ZFE) di città come Parigi o Lione serve il bollino Crit'Air, che si richiede sul sito ufficiale certificat-air.gouv.fr. Un diesel del 2024 riceve il Crit'Air 2. Dal 1º novembre al 31 marzo le catene da neve sono obbligatorie per andare in Francia: si noleggiano con la prenotazione a 40 € + IVA a viaggio.",
             "Da vedere: i campi di lavanda di Valensole, in Provenza, che fioriscono all'inizio dell'estate."
           ]
         },
@@ -418,7 +418,7 @@
           "image": "AD-2",
           "paragraphs": [
             "Si entra da La Seu d'Urgell. In Andorra non ci sono autostrade né vignetta; il tunnel di Envalira, verso la Francia, è però a pedaggio.",
-            "Andorra non fa parte dell'Unione europea, quindi c'è la dogana all'entrata e al ritorno in Spagna, con limiti di acquisto per tabacco e alcolici. Le strade di montagna hanno discese lunghe: scendi con la marcia bassa per non surriscaldare i freni.",
+            "Andorra non fa parte dell'Unione europea, quindi c'è la dogana all'entrata e al ritorno in Spagna, con limiti di acquisto per tabacco e alcolici. Le strade di montagna hanno discese lunghe: scendi con la marcia bassa per non surriscaldare i freni. Dal 1º novembre al 31 marzo le catene da neve sono obbligatorie per andare in Andorra: si noleggiano con la prenotazione a 40 € + IVA a viaggio.",
             "Da vedere: le cabinovie e le montagne di Grandvalira, d'inverno e d'estate."
           ]
         },
@@ -678,11 +678,11 @@
         },
         {
           "q": "Cosa mi serve per andare in Francia?",
-          "a": "L'autorizzazione scritta, una carta per i péage (il camper paga la classe 3) e il bollino Crit'Air se entri in una zona a basse emissioni come Parigi o Lione. Si richiede su certificat-air.gouv.fr; un diesel del 2024 riceve il Crit'Air 2."
+          "a": "L'autorizzazione scritta, una carta per i péage (il camper paga la classe 3) e il bollino Crit'Air se entri in una zona a basse emissioni come Parigi o Lione. Si richiede su certificat-air.gouv.fr; un diesel del 2024 riceve il Crit'Air 2. Dal 1º novembre al 31 marzo sono obbligatorie anche le catene da neve: si noleggiano con la prenotazione a 40 € + IVA a viaggio."
         },
         {
           "q": "Posso andare ad Andorra?",
-          "a": "Sì, con autorizzazione scritta. In Andorra non ci sono autostrade né vignetta, ma c'è la dogana all'entrata e al ritorno, con limiti per tabacco e alcolici."
+          "a": "Sì, con autorizzazione scritta. In Andorra non ci sono autostrade né vignetta, ma c'è la dogana all'entrata e al ritorno, con limiti per tabacco e alcolici. Dal 1º novembre al 31 marzo sono obbligatorie anche le catene da neve: si noleggiano con la prenotazione a 40 € + IVA a viaggio."
         },
         {
           "q": "Posso portare il camper a Maiorca, Ibiza o Minorca?",
@@ -1142,6 +1142,22 @@
             {
               "href": "/rutas/costa-cantabrica",
               "text": "Costa cantabrica, da Bilbao a Oviedo: 7 giorni, 1.790 km"
+            },
+            {
+              "href": "/rutas/cordoba-sevilla-granada",
+              "text": "Córdoba, Siviglia e Granada: 7 giorni, 1.464 km"
+            },
+            {
+              "href": "/rutas/toledo-avila-segovia",
+              "text": "Toledo, Ávila e Segovia: 6 giorni, 1.081 km"
+            },
+            {
+              "href": "/rutas/valencia-madrid",
+              "text": "Cuenca, Madrid e Toledo: 5 giorni, 886 km"
+            },
+            {
+              "href": "/rutas/festivales-2027",
+              "text": "Festival 2027 vicino a Valencia: Medusa, Rototom, FIB e altri"
             }
           ]
         },
@@ -1206,7 +1222,7 @@
         {
           "h2": "Portogallo, Francia, Andorra e altri paesi",
           "paragraphs": [
-            "Senza altre pratiche il camper circola solo in Spagna. Con la nostra autorizzazione scritta puoi portarlo in altri 29 paesi, tra cui Portogallo, Francia e Andorra. Chiedila quando prenoti o prima di partire, indicando paesi e date indicative.",
+            "Senza altre pratiche il camper circola solo in Spagna. Con la nostra autorizzazione scritta puoi portarlo in altri 29 paesi, tra cui Portogallo, Francia e Andorra. Chiedila quando prenoti o prima di partire, indicando paesi e date indicative. Dal 1º novembre al 31 marzo, se vai in Francia o ad Andorra, le catene da neve sono obbligatorie: si noleggiano con la prenotazione a 40 € + IVA a viaggio.",
             "In Portogallo molte autostrade fanno pagare il pedaggio in modo elettronico tramite la targa, senza caselli. Al rientro devi poter dimostrare di averlo pagato; altrimenti addebitiamo i pedaggi in sospeso più 50 € di gestione. Per qualsiasi traghetto, anche per le Baleari, serve il permesso scritto, e l'assicurazione non copre i danni durante la traversata."
           ],
           "links": [

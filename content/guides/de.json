@@ -74,7 +74,7 @@
         {
           "h2": "Vier Preisbeispiele inkl. MwSt.",
           "paragraphs": [
-            "7 Nächte im Februar 2027 (Nebensaison), 100 % bei der Buchung bezahlt: 840 € inkl. MwSt., also rund 120 € pro Nacht. Enthalten sind die Endreinigung für 50 € sowie die Rabatte von 5 % für die Mietdauer und 2 % für die Vollzahlung.",
+            "7 Nächte im Februar 2027 (Nebensaison), 100 % bei der Buchung bezahlt: 840 € inkl. MwSt., also rund 120 € pro Nacht. Enthalten sind die Endreinigung für 50 € + MwSt. sowie die Rabatte von 5 % für die Mietdauer und 2 % für die Vollzahlung.",
             "7 Nächte im Juli 2027 (Hauptsaison), 50 % bei der Buchung bezahlt: 1.308 € inkl. MwSt., davon 654 € bei der Buchung und der Rest bei der Abholung des Wohnmobils.",
             "5 Nächte im August 2027 (Spitzensaison, die Mindestmietdauer), 50 % bei der Buchung bezahlt: 1.180 € inkl. MwSt., 590 € bei der Buchung und 590 € bei der Abholung. Das sind 925 € für die Nächte und 50 € für die Reinigung, zzgl. MwSt.",
             "14 Nächte im Mai 2027 (Zwischensaison) mit dem Paket von 200 km pro Nacht, 100 % bei der Buchung bezahlt: 2.259 € inkl. MwSt., rund 161 € pro Nacht. Enthalten sind der Rabatt von 10 % für die lange Mietdauer, die 280 € für das Kilometerpaket, die Reinigung und der Rabatt von 2 % für die Vollzahlung. Die genauen Gesamtpreise für deine Reisedaten zeigt dir der Buchungsrechner."
@@ -131,7 +131,7 @@
       "faq": [
         {
           "q": "Was kostet es, ein Wohnmobil für eine Woche zu mieten?",
-          "a": "Wenn du alles bei der Buchung bezahlst, kosten 7 Nächte in der Nebensaison 840 € inkl. MwSt. und in der Hauptsaison 1.281 €. Beide Preise enthalten die Reinigung von 50 €, den Rabatt von 5 % für einen Aufenthalt von 7 Nächten und den Rabatt von 2 % für die Vollzahlung."
+          "a": "Wenn du alles bei der Buchung bezahlst, kosten 7 Nächte in der Nebensaison 840 € inkl. MwSt. und in der Hauptsaison 1.281 €. Beide Preise enthalten die Reinigung von 50 € + MwSt., den Rabatt von 5 % für einen Aufenthalt von 7 Nächten und den Rabatt von 2 % für die Vollzahlung."
         },
         {
           "q": "Sind MwSt. und Versicherung im Preis enthalten?",
@@ -334,7 +334,7 @@
         },
         {
           "q": "Hat es Klimaanlage und Heizung?",
-          "a": "Ja, das Wohnmobil hat Klimaanlage und Heizung sowie einen Kühlschrank mit Gefrierfach."
+          "a": "Ja, das Wohnmobil hat Klimaanlage und Heizung sowie einen Kühlschrank mit Gefrierfach. Die Gasheizung funktioniert überall, die Klimaanlage im Wohnraum nur, wenn das Wohnmobil an 230 V angeschlossen ist, auf einem Campingplatz oder einem Stellplatz mit Stromanschluss."
         },
         {
           "q": "Sind Haustiere erlaubt?",
@@ -351,8 +351,8 @@
       "metaDescription": "Mit Erlaubnis darfst du mit unserem Wohnmobil aus Valencia nach Portugal, Frankreich und in 27 weitere Länder. Versicherung, Fähren, Vignetten.",
       "h1": "In welche Länder du mit einem Mietwohnmobil ab Valencia fahren darfst",
       "heroImage": "H-1",
-      "intro": "Fast alle Kunden stellen uns vor der Buchung dieselbe Frage: Darf ich mit dem Wohnmobil nach Portugal, hoch nach Frankreich oder runter nach Marokko? Hier ist die vollständige Antwort aus dem Mietvertrag (Abschnitte 7.1 bis 7.4), dazu das Wichtigste zu Maut, Vignetten und Umweltzonen in jedem Land. Unser Wohnmobil ist ein McLouis Yearling 89 auf Renault Master von 2024, Diesel, 3,30 m hoch, mit 5 Sitzplätzen. Du fährst es mit dem Führerschein Klasse B, bei Maut und Vignetten zählt es also als Fahrzeug bis 3,5 t.",
-      "updated": "November 2026",
+      "intro": "Fast alle Kunden stellen uns vor der Buchung dieselbe Frage: Darf ich mit dem Wohnmobil nach Portugal, hoch nach Frankreich oder runter nach Marokko? Hier ist die vollständige Antwort aus dem Mietvertrag (Abschnitte 7.1 bis 7.4), dazu das Wichtigste zu Maut, Vignetten und Umweltzonen in jedem Land. Unser Wohnmobil ist ein McLouis Yearling 89G auf Renault Master von 2024, Diesel, 3,30 m hoch, mit 5 Sitzplätzen. Du fährst es mit dem Führerschein Klasse B, bei Maut und Vignetten zählt es also als Fahrzeug bis 3,5 t.",
+      "updated": "Dezember 2026",
       "sections": [
         {
           "h2": "So funktioniert es: Spanien als Standard, 29 Länder mit schriftlicher Erlaubnis",
@@ -409,7 +409,7 @@
           "image": "FR-1",
           "paragraphs": [
             "Französische Autobahnen haben Mautstationen. Wohnmobile ab 3 m Höhe zahlen Klasse 3, und unseres ist 3,30 m hoch. Ohne Mautbox nimmst du die Kartenspuren mit Höhenbegrenzung.",
-            "Für die Umweltzonen (ZFE) von Städten wie Paris oder Lyon brauchst du die Crit'Air-Plakette, die du auf der offiziellen Seite certificat-air.gouv.fr bestellst. Ein Diesel von 2024 bekommt Crit'Air 2. Die Plakette bleibt also Pflicht, wo sie verlangt wird.",
+            "Für die Umweltzonen (ZFE) von Städten wie Paris oder Lyon brauchst du die Crit'Air-Plakette, die du auf der offiziellen Seite certificat-air.gouv.fr bestellst. Ein Diesel von 2024 bekommt Crit'Air 2. Die Plakette bleibt also Pflicht, wo sie verlangt wird. Vom 1. November bis 31. März sind Schneeketten für Fahrten nach Frankreich Pflicht: Du mietest sie bei der Buchung für 40 € + MwSt. pro Reise dazu.",
             "Sehenswert: die Lavendelfelder von Valensole in der Provence, die im Frühsommer blühen."
           ]
         },
@@ -418,7 +418,7 @@
           "image": "AD-2",
           "paragraphs": [
             "Du fährst über La Seu d'Urgell hinein. Andorra hat keine Autobahnen und keine Vignette; der Envalira-Tunnel Richtung Frankreich ist allerdings mautpflichtig.",
-            "Andorra gehört nicht zur Europäischen Union, deshalb gibt es bei der Einreise und bei der Rückkehr nach Spanien Zollkontrollen, mit Mengengrenzen für Tabak und Alkohol. Die Bergstraßen haben lange Gefälle: Fahr im niedrigen Gang bergab, damit die Bremsen nicht überhitzen.",
+            "Andorra gehört nicht zur Europäischen Union, deshalb gibt es bei der Einreise und bei der Rückkehr nach Spanien Zollkontrollen, mit Mengengrenzen für Tabak und Alkohol. Die Bergstraßen haben lange Gefälle: Fahr im niedrigen Gang bergab, damit die Bremsen nicht überhitzen. Vom 1. November bis 31. März sind Schneeketten für Fahrten nach Andorra Pflicht: Du mietest sie bei der Buchung für 40 € + MwSt. pro Reise dazu.",
             "Sehenswert: die Seilbahnen und Berge von Grandvalira, im Winter wie im Sommer."
           ]
         },
@@ -678,11 +678,11 @@
         },
         {
           "q": "Was brauche ich für eine Reise nach Frankreich?",
-          "a": "Die schriftliche Erlaubnis, eine Karte für die Péages (das Wohnmobil zahlt Klasse 3) und die Crit'Air-Plakette, wenn du in eine Umweltzone wie Paris oder Lyon fährst. Du bestellst sie auf certificat-air.gouv.fr; ein Diesel von 2024 bekommt Crit'Air 2."
+          "a": "Die schriftliche Erlaubnis, eine Karte für die Péages (das Wohnmobil zahlt Klasse 3) und die Crit'Air-Plakette, wenn du in eine Umweltzone wie Paris oder Lyon fährst. Du bestellst sie auf certificat-air.gouv.fr; ein Diesel von 2024 bekommt Crit'Air 2. Vom 1. November bis 31. März sind außerdem Schneeketten Pflicht: Du mietest sie bei der Buchung für 40 € + MwSt. pro Reise dazu."
         },
         {
           "q": "Darf ich nach Andorra fahren?",
-          "a": "Ja, mit schriftlicher Erlaubnis. Andorra hat keine Autobahnen und keine Vignette, aber bei der Einreise und der Rückkehr gibt es Zollkontrollen mit Grenzen für Tabak und Alkohol."
+          "a": "Ja, mit schriftlicher Erlaubnis. Andorra hat keine Autobahnen und keine Vignette, aber bei der Einreise und der Rückkehr gibt es Zollkontrollen mit Grenzen für Tabak und Alkohol. Vom 1. November bis 31. März sind außerdem Schneeketten Pflicht: Du mietest sie bei der Buchung für 40 € + MwSt. pro Reise dazu."
         },
         {
           "q": "Darf ich das Wohnmobil nach Mallorca, Ibiza oder Menorca mitnehmen?",
@@ -1142,6 +1142,22 @@
             {
               "href": "/rutas/costa-cantabrica",
               "text": "Nordküste, von Bilbao bis Oviedo: 7 Tage, 1.790 km"
+            },
+            {
+              "href": "/rutas/cordoba-sevilla-granada",
+              "text": "Córdoba, Sevilla und Granada: 7 Tage, 1.464 km"
+            },
+            {
+              "href": "/rutas/toledo-avila-segovia",
+              "text": "Toledo, Ávila und Segovia: 6 Tage, 1.081 km"
+            },
+            {
+              "href": "/rutas/valencia-madrid",
+              "text": "Cuenca, Madrid und Toledo: 5 Tage, 886 km"
+            },
+            {
+              "href": "/rutas/festivales-2027",
+              "text": "Festivals 2027 bei Valencia: Medusa, Rototom, FIB und mehr"
             }
           ]
         },
@@ -1206,7 +1222,7 @@
         {
           "h2": "Portugal, Frankreich, Andorra und andere Länder",
           "paragraphs": [
-            "Ohne weitere Formalitäten darf das Wohnmobil nur in Spanien fahren. Mit unserer schriftlichen Genehmigung kannst du in 29 weitere Länder fahren, darunter Portugal, Frankreich und Andorra. Frag bei der Buchung oder vor der Abfahrt danach und nenn uns die Länder und ungefähren Daten.",
+            "Ohne weitere Formalitäten darf das Wohnmobil nur in Spanien fahren. Mit unserer schriftlichen Genehmigung kannst du in 29 weitere Länder fahren, darunter Portugal, Frankreich und Andorra. Frag bei der Buchung oder vor der Abfahrt danach und nenn uns die Länder und ungefähren Daten. Vom 1. November bis 31. März sind Schneeketten Pflicht, wenn du nach Frankreich oder Andorra fährst: Du mietest sie bei der Buchung für 40 € + MwSt. pro Reise dazu.",
             "In Portugal kassieren viele Autobahnen die Maut elektronisch über das Kennzeichen, ohne Mauthäuschen. Bei der Rückkehr musst du nachweisen können, dass du sie bezahlt hast; sonst berechnen wir die offene Maut plus 50 € Bearbeitungsgebühr. Jede Fähre, auch zu den Balearen, braucht eine schriftliche Genehmigung, und die Versicherung deckt keine Schäden während der Überfahrt."
           ],
           "links": [

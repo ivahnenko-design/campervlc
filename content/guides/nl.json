@@ -74,7 +74,7 @@
         {
           "h2": "Vier prijsvoorbeelden inclusief btw",
           "paragraphs": [
-            "7 nachten in februari 2027 (laagseizoen), met 100% betaling bij het boeken: € 840 inclusief btw, ongeveer € 120 per nacht. Inclusief de eindschoonmaak van € 50 en de kortingen van 5% voor de huurduur en 2% voor volledige betaling.",
+            "7 nachten in februari 2027 (laagseizoen), met 100% betaling bij het boeken: € 840 inclusief btw, ongeveer € 120 per nacht. Inclusief de eindschoonmaak van € 50 + btw en de kortingen van 5% voor de huurduur en 2% voor volledige betaling.",
             "7 nachten in juli 2027 (hoogseizoen), met 50% betaling bij het boeken: € 1.308 inclusief btw, waarvan je € 654 betaalt bij het boeken en de rest bij het ophalen van de camper.",
             "5 nachten in augustus 2027 (piekseizoen, de minimale huurperiode), met 50% betaling bij het boeken: € 1.180 inclusief btw, € 590 bij het boeken en € 590 bij het ophalen. Dat is € 925 voor de nachten en € 50 voor schoonmaak, plus btw.",
             "14 nachten in mei 2027 (middenseizoen) met het pakket van 200 km per nacht, met 100% betaling bij het boeken: € 2.259 inclusief btw, ongeveer € 161 per nacht. Inclusief de korting van 10% voor een lange huurperiode, de € 280 voor het kilometerpakket, de schoonmaak en de 2% voor volledige betaling. De exacte totalen voor jouw data zie je in de boekingscalculator."
@@ -131,7 +131,7 @@
       "faq": [
         {
           "q": "Wat kost het om een camper voor een week te huren?",
-          "a": "Als je alles bij het boeken betaalt, kosten 7 nachten € 840 inclusief btw in laagseizoen en € 1.281 in hoogseizoen. Beide prijzen zijn inclusief de schoonmaak van € 50, de korting van 5% voor een verblijf van 7 nachten en de 2% voor volledige betaling."
+          "a": "Als je alles bij het boeken betaalt, kosten 7 nachten € 840 inclusief btw in laagseizoen en € 1.281 in hoogseizoen. Beide prijzen zijn inclusief de schoonmaak van € 50 + btw, de korting van 5% voor een verblijf van 7 nachten en de 2% voor volledige betaling."
         },
         {
           "q": "Zijn btw en verzekering inbegrepen in de prijs?",
@@ -334,7 +334,7 @@
         },
         {
           "q": "Heeft de camper airco en verwarming?",
-          "a": "Ja, de camper heeft airco en verwarming, en daarnaast een koelkast met vriesvak."
+          "a": "Ja, de camper heeft airco en verwarming, en daarnaast een koelkast met vriesvak. De gasverwarming werkt overal; de airco in het woongedeelte alleen als de camper op 230 V is aangesloten, op een camping of een camperplaats met aansluiting."
         },
         {
           "q": "Zijn huisdieren welkom?",
@@ -351,8 +351,8 @@
       "metaDescription": "Met onze camper uit Valencia mag je met toestemming naar Portugal, Frankrijk en 27 andere landen. Verzekering, veerboten, vignetten en Marokko.",
       "h1": "Naar welke landen je met een huurcamper vanuit Valencia mag rijden",
       "heroImage": "H-1",
-      "intro": "Bijna elke klant stelt ons voor het boeken dezelfde vraag: mag ik met de camper naar Portugal, omhoog naar Frankrijk of omlaag naar Marokko? Hier staat het volledige antwoord, uit het huurcontract (artikelen 7.1 tot en met 7.4), met wat je per land moet weten over tol, vignetten en milieuzones. Onze camper is een McLouis Yearling 89 op een Renault Master uit 2024, diesel, 3,30 m hoog, met 5 zitplaatsen. Je rijdt hem met een rijbewijs B, dus voor tol en vignetten telt hij als voertuig tot 3,5 t.",
-      "updated": "november 2026",
+      "intro": "Bijna elke klant stelt ons voor het boeken dezelfde vraag: mag ik met de camper naar Portugal, omhoog naar Frankrijk of omlaag naar Marokko? Hier staat het volledige antwoord, uit het huurcontract (artikelen 7.1 tot en met 7.4), met wat je per land moet weten over tol, vignetten en milieuzones. Onze camper is een McLouis Yearling 89G op een Renault Master uit 2024, diesel, 3,30 m hoog, met 5 zitplaatsen. Je rijdt hem met een rijbewijs B, dus voor tol en vignetten telt hij als voertuig tot 3,5 t.",
+      "updated": "december 2026",
       "sections": [
         {
           "h2": "Zo werkt het: standaard Spanje, 29 landen met schriftelijke toestemming",
@@ -409,7 +409,7 @@
           "image": "FR-1",
           "paragraphs": [
             "Franse snelwegen hebben tolhokjes. Campers van 3 m hoog of meer betalen klasse 3, en de onze is 3,30 m. Zonder tolbadge neem je de rijstroken voor kaartbetaling met een hoogtebalk.",
-            "Voor de milieuzones (ZFE) van steden als Parijs of Lyon heb je het Crit'Air-vignet nodig, dat je aanvraagt op de officiële site certificat-air.gouv.fr. Een diesel uit 2024 krijgt Crit'Air 2.",
+            "Voor de milieuzones (ZFE) van steden als Parijs of Lyon heb je het Crit'Air-vignet nodig, dat je aanvraagt op de officiële site certificat-air.gouv.fr. Een diesel uit 2024 krijgt Crit'Air 2. Van 1 november tot en met 31 maart zijn sneeuwkettingen verplicht voor een reis naar Frankrijk: je huurt ze bij de boeking voor 40 € + btw per reis.",
             "Mooi om te zien: de lavendelvelden van Valensole in de Provence, die aan het begin van de zomer bloeien."
           ]
         },
@@ -418,7 +418,7 @@
           "image": "AD-2",
           "paragraphs": [
             "Je rijdt erin via La Seu d'Urgell. Andorra heeft geen snelwegen en geen vignet; voor de Envalira-tunnel richting Frankrijk betaal je wel tol.",
-            "Andorra hoort niet bij de Europese Unie, dus er is douane bij binnenkomst en bij terugkeer naar Spanje, met grenzen aan de hoeveelheid tabak en alcohol. Bergwegen hebben lange afdalingen: rijd in een lage versnelling naar beneden, zodat de remmen niet oververhit raken.",
+            "Andorra hoort niet bij de Europese Unie, dus er is douane bij binnenkomst en bij terugkeer naar Spanje, met grenzen aan de hoeveelheid tabak en alcohol. Bergwegen hebben lange afdalingen: rijd in een lage versnelling naar beneden, zodat de remmen niet oververhit raken. Van 1 november tot en met 31 maart zijn sneeuwkettingen verplicht voor een reis naar Andorra: je huurt ze bij de boeking voor 40 € + btw per reis.",
             "Mooi om te zien: de kabelbanen en bergen van Grandvalira, in de winter en in de zomer."
           ]
         },
@@ -678,11 +678,11 @@
         },
         {
           "q": "Wat heb ik nodig voor een reis naar Frankrijk?",
-          "a": "De schriftelijke toestemming, een kaart voor de péages (de camper betaalt klasse 3) en het Crit'Air-vignet als je een milieuzone in wilt, zoals in Parijs of Lyon. Je vraagt het aan op certificat-air.gouv.fr; een diesel uit 2024 krijgt Crit'Air 2."
+          "a": "De schriftelijke toestemming, een kaart voor de péages (de camper betaalt klasse 3) en het Crit'Air-vignet als je een milieuzone in wilt, zoals in Parijs of Lyon. Je vraagt het aan op certificat-air.gouv.fr; een diesel uit 2024 krijgt Crit'Air 2. Van 1 november tot en met 31 maart zijn ook sneeuwkettingen verplicht: je huurt ze bij de boeking voor 40 € + btw per reis."
         },
         {
           "q": "Mag ik naar Andorra?",
-          "a": "Ja, met schriftelijke toestemming. Andorra heeft geen snelwegen en geen vignet, maar er is douane bij binnenkomst en bij terugkeer, met grenzen voor tabak en alcohol."
+          "a": "Ja, met schriftelijke toestemming. Andorra heeft geen snelwegen en geen vignet, maar er is douane bij binnenkomst en bij terugkeer, met grenzen voor tabak en alcohol. Van 1 november tot en met 31 maart zijn ook sneeuwkettingen verplicht: je huurt ze bij de boeking voor 40 € + btw per reis."
         },
         {
           "q": "Mag ik de camper meenemen naar Mallorca, Ibiza of Menorca?",
@@ -1142,6 +1142,22 @@
             {
               "href": "/rutas/costa-cantabrica",
               "text": "Noordkust, van Bilbao tot Oviedo: 7 dagen, 1.790 km"
+            },
+            {
+              "href": "/rutas/cordoba-sevilla-granada",
+              "text": "Córdoba, Sevilla en Granada: 7 dagen, 1.464 km"
+            },
+            {
+              "href": "/rutas/toledo-avila-segovia",
+              "text": "Toledo, Ávila en Segovia: 6 dagen, 1.081 km"
+            },
+            {
+              "href": "/rutas/valencia-madrid",
+              "text": "Cuenca, Madrid en Toledo: 5 dagen, 886 km"
+            },
+            {
+              "href": "/rutas/festivales-2027",
+              "text": "Festivals bij Valencia in 2027: Medusa, Rototom, FIB en meer"
             }
           ]
         },
@@ -1206,7 +1222,7 @@
         {
           "h2": "Portugal, Frankrijk, Andorra en andere landen",
           "paragraphs": [
-            "Zonder extra papierwerk mag de camper alleen in Spanje rijden. Met onze schriftelijke toestemming kun je naar 29 andere landen, waaronder Portugal, Frankrijk en Andorra. Vraag die aan bij het boeken of voor vertrek, met de landen en ongeveer de data.",
+            "Zonder extra papierwerk mag de camper alleen in Spanje rijden. Met onze schriftelijke toestemming kun je naar 29 andere landen, waaronder Portugal, Frankrijk en Andorra. Vraag die aan bij het boeken of voor vertrek, met de landen en ongeveer de data. Van 1 november tot en met 31 maart zijn sneeuwkettingen verplicht als je naar Frankrijk of Andorra gaat: je huurt ze bij de boeking voor 40 € + btw per reis.",
             "In Portugal innen veel snelwegen de tol elektronisch via het kenteken, zonder tolhokjes. Bij terugkomst moet je kunnen aantonen dat je betaald hebt; anders rekenen we de openstaande tol plus € 50 administratiekosten. Voor elke veerboot, ook naar de Balearen, heb je schriftelijke toestemming nodig, en de verzekering dekt geen schade tijdens de overtocht."
           ],
           "links": [

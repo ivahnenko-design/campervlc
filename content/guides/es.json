@@ -74,7 +74,7 @@
         {
           "h2": "Cuatro ejemplos de precio con IVA",
           "paragraphs": [
-            "7 noches en febrero de 2027 (temporada baja), pagando el 100 % al reservar: 840 € con IVA incluido, unos 120 € por noche. Incluye la limpieza final de 50 € y los descuentos del 5 % por estancia y del 2 % por pago completo.",
+            "7 noches en febrero de 2027 (temporada baja), pagando el 100 % al reservar: 840 € con IVA incluido, unos 120 € por noche. Incluye la limpieza final de 50 € + IVA y los descuentos del 5 % por estancia y del 2 % por pago completo.",
             "7 noches en julio de 2027 (temporada alta), pagando el 50 % al reservar: 1.308 € con IVA incluido, de los cuales 654 € se pagan al reservar y el resto al recoger la autocaravana.",
             "5 noches en agosto de 2027 (temporada superalta, la estancia mínima), pagando el 50 % al reservar: 1.180 € con IVA incluido, 590 € al reservar y 590 € al recoger. Son 925 € de noches y 50 € de limpieza, más IVA.",
             "14 noches en mayo de 2027 (temporada media) con el plan de 200 km por noche, pagando el 100 % al reservar: 2.259 € con IVA incluido, unos 161 € por noche. Incluye el 10 % de descuento por estancia larga, los 280 € del plan de kilómetros, la limpieza y el 2 % por pago completo. Los totales exactos para tus fechas aparecen en el calculador de reserva."
@@ -131,7 +131,7 @@
       "faq": [
         {
           "q": "¿Cuánto cuesta alquilar una autocaravana por una semana?",
-          "a": "Si pagas todo al reservar, 7 noches salen por 840 € con IVA en temporada baja y por 1.281 € en temporada alta. Ambos precios incluyen la limpieza de 50 €, el 5 % de descuento por estancia de 7 noches y el 2 % por pago completo."
+          "a": "Si pagas todo al reservar, 7 noches salen por 840 € con IVA en temporada baja y por 1.281 € en temporada alta. Ambos precios incluyen la limpieza de 50 € + IVA, el 5 % de descuento por estancia de 7 noches y el 2 % por pago completo."
         },
         {
           "q": "¿El precio incluye el IVA y el seguro?",
@@ -334,7 +334,7 @@
         },
         {
           "q": "¿Tiene aire acondicionado y calefacción?",
-          "a": "Sí, la autocaravana lleva aire acondicionado y calefacción, además de nevera con congelador."
+          "a": "Sí, la autocaravana lleva aire acondicionado y calefacción, además de nevera con congelador. La calefacción de gas funciona en cualquier sitio; el aire acondicionado de la vivienda, solo con la autocaravana conectada a 230 V, en un camping o en un área con toma."
         },
         {
           "q": "¿Es pet friendly?",
@@ -351,8 +351,8 @@
       "metaDescription": "Con nuestra autocaravana de Valencia puedes ir a Portugal, Francia y 27 países más con permiso escrito. Seguro, ferris, viñetas y por qué Marruecos no.",
       "h1": "A qué países puedes viajar con una autocaravana de alquiler desde Valencia",
       "heroImage": "H-1",
-      "intro": "Casi todos los clientes nos hacen la misma pregunta antes de reservar: si pueden cruzar a Portugal, subir a Francia o bajar a Marruecos con la autocaravana. Aquí tienes la respuesta completa, sacada del contrato de alquiler (apartados 7.1 a 7.4), con lo que conviene saber en cada país sobre peajes, viñetas y zonas de bajas emisiones. Nuestra autocaravana es una McLouis Yearling 89 sobre Renault Master de 2024, diésel, de 3,30 m de altura y 5 plazas. Se conduce con el permiso B, así que en peajes y viñetas cuenta como vehículo de hasta 3,5 t.",
-      "updated": "noviembre de 2026",
+      "intro": "Casi todos los clientes nos hacen la misma pregunta antes de reservar: si pueden cruzar a Portugal, subir a Francia o bajar a Marruecos con la autocaravana. Aquí tienes la respuesta completa, sacada del contrato de alquiler (apartados 7.1 a 7.4), con lo que conviene saber en cada país sobre peajes, viñetas y zonas de bajas emisiones. Nuestra autocaravana es una McLouis Yearling 89G sobre Renault Master de 2024, diésel, de 3,30 m de altura y 5 plazas. Se conduce con el permiso B, así que en peajes y viñetas cuenta como vehículo de hasta 3,5 t.",
+      "updated": "diciembre de 2026",
       "sections": [
         {
           "h2": "Cómo funciona: España por defecto y 29 países con permiso escrito",
@@ -409,7 +409,7 @@
           "image": "FR-1",
           "paragraphs": [
             "Las autopistas francesas son de peaje en cabina. Las autocaravanas de 3 m de altura o más pagan clase 3, y la nuestra mide 3,30 m. Si no llevas telepeaje, usa los carriles de pago con tarjeta que tienen gálibo de altura.",
-            "Para entrar en las zonas de bajas emisiones (ZFE) de ciudades como París o Lyon hace falta la etiqueta Crit'Air, que se pide en la web oficial certificat-air.gouv.fr. Un diésel de 2024 recibe la Crit'Air 2.",
+            "Para entrar en las zonas de bajas emisiones (ZFE) de ciudades como París o Lyon hace falta la etiqueta Crit'Air, que se pide en la web oficial certificat-air.gouv.fr. Un diésel de 2024 recibe la Crit'Air 2. Del 1 de noviembre al 31 de marzo, las cadenas de nieve son obligatorias para viajar a Francia: las alquilas con la reserva por 40 € + IVA por viaje.",
             "Para ver: los campos de lavanda de Valensole, en Provenza, que florecen a principios del verano."
           ]
         },
@@ -418,7 +418,7 @@
           "image": "AD-2",
           "paragraphs": [
             "Se llega por La Seu d'Urgell. En Andorra no hay autopistas ni viñeta; el túnel de Envalira, hacia Francia, sí es de peaje.",
-            "Andorra no está en la Unión Europea, así que hay aduana al entrar y al volver a España, con límites de compra para tabaco y alcohol. Las carreteras de montaña tienen bajadas largas: baja con marcha corta para no calentar los frenos.",
+            "Andorra no está en la Unión Europea, así que hay aduana al entrar y al volver a España, con límites de compra para tabaco y alcohol. Las carreteras de montaña tienen bajadas largas: baja con marcha corta para no calentar los frenos. Del 1 de noviembre al 31 de marzo, las cadenas de nieve son obligatorias para viajar a Andorra: las alquilas con la reserva por 40 € + IVA por viaje.",
             "Para ver: los telecabinas y las montañas de Grandvalira, en invierno y en verano."
           ]
         },
@@ -678,11 +678,11 @@
         },
         {
           "q": "¿Qué necesito para viajar a Francia?",
-          "a": "La autorización escrita, una tarjeta para los péages (la autocaravana paga clase 3) y la etiqueta Crit'Air si vas a entrar en una zona de bajas emisiones como París o Lyon. Se pide en certificat-air.gouv.fr; un diésel de 2024 recibe la Crit'Air 2."
+          "a": "La autorización escrita, una tarjeta para los péages (la autocaravana paga clase 3) y la etiqueta Crit'Air si vas a entrar en una zona de bajas emisiones como París o Lyon. Se pide en certificat-air.gouv.fr; un diésel de 2024 recibe la Crit'Air 2. Del 1 de noviembre al 31 de marzo también son obligatorias las cadenas de nieve: las alquilas con la reserva por 40 € + IVA por viaje."
         },
         {
           "q": "¿Puedo ir a Andorra?",
-          "a": "Sí, con autorización escrita. En Andorra no hay autopistas ni viñeta, pero hay aduana al entrar y al volver, con límites para tabaco y alcohol."
+          "a": "Sí, con autorización escrita. En Andorra no hay autopistas ni viñeta, pero hay aduana al entrar y al volver, con límites para tabaco y alcohol. Del 1 de noviembre al 31 de marzo también son obligatorias las cadenas de nieve: las alquilas con la reserva por 40 € + IVA por viaje."
         },
         {
           "q": "¿Puedo llevar la autocaravana a Mallorca, Ibiza o Menorca?",
@@ -1142,6 +1142,22 @@
             {
               "href": "/rutas/costa-cantabrica",
               "text": "Costa cantábrica, de Bilbao a Oviedo: 7 días, 1.790 km"
+            },
+            {
+              "href": "/rutas/cordoba-sevilla-granada",
+              "text": "Córdoba, Sevilla y Granada: 7 días, 1.464 km"
+            },
+            {
+              "href": "/rutas/toledo-avila-segovia",
+              "text": "Toledo, Ávila y Segovia: 6 días, 1.081 km"
+            },
+            {
+              "href": "/rutas/valencia-madrid",
+              "text": "Cuenca, Madrid y Toledo: 5 días, 886 km"
+            },
+            {
+              "href": "/rutas/festivales-2027",
+              "text": "Festivales de 2027 cerca de Valencia: Medusa, Rototom, FIB y más"
             }
           ]
         },
@@ -1206,7 +1222,7 @@
         {
           "h2": "Portugal, Francia, Andorra y otros países",
           "paragraphs": [
-            "Sin trámites, la autocaravana circula por España. Con nuestra autorización por escrito puedes llevarla a 29 países más, entre ellos Portugal, Francia y Andorra. Pídela al reservar o antes de salir, con los países y las fechas aproximadas.",
+            "Sin trámites, la autocaravana circula por España. Con nuestra autorización por escrito puedes llevarla a 29 países más, entre ellos Portugal, Francia y Andorra. Pídela al reservar o antes de salir, con los países y las fechas aproximadas. Del 1 de noviembre al 31 de marzo, si vas a Francia o a Andorra, las cadenas de nieve son obligatorias: las alquilas con la reserva por 40 € + IVA por viaje.",
             "En Portugal muchas autopistas cobran el peaje por matrícula, sin cabinas. A la vuelta tienes que poder demostrar que lo pagaste; si no, cobramos los peajes pendientes más 50 € de gestión. Para subir a un ferry, también a Baleares, necesitas permiso escrito, y el seguro no cubre los daños durante el transporte marítimo."
           ],
           "links": [
