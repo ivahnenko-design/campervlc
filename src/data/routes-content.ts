@@ -2773,13 +2773,13 @@ const festivales2027: RouteContent = {
   },
 
   metaDescription: {
-    es: "Festivales en autocaravana cerca de Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low y Monegros. Desde 635 € + IVA (3 noches, festival y limpieza).",
-    en: "Festivals by campervan from Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. 2027 dates. From 635 € + VAT (3 nights, festival fee and cleaning).",
-    de: "Festivals im Wohnmobil ab Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Termine 2027. Ab 635 € zzgl. MwSt. (3 Nächte, Zuschlag und Reinigung).",
-    it: "Festival in camper da Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low e Monegros. Date 2027. Da 635 € + IVA (3 notti, supplemento e pulizia).",
-    nl: "Festivals met de camper vanuit Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Vanaf €635 excl. btw (3 nachten, toeslag en schoonmaak).",
-    ru: "Фестивали в автодоме из Валенсии: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low и Monegros. Даты 2027. От 635 € + НДС (3 ночи, сбор и уборка).",
-    uk: "Фестивалі в автодомі з Валенсії: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low і Monegros. Дати 2027. Від 635 € + ПДВ (3 ночі, збір і прибирання).",
+    es: "Festivales en autocaravana cerca de Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low y Monegros. Desde 665 € + IVA (3 noches, festival y limpieza).",
+    en: "Festivals by campervan from Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. 2027 dates. From 665 € + VAT (3 nights, festival fee and cleaning).",
+    de: "Festivals im Wohnmobil ab Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Termine 2027. Ab 665 € zzgl. MwSt. (3 Nächte, Zuschlag und Reinigung).",
+    it: "Festival in camper da Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low e Monegros. Date 2027. Da 665 € + IVA (3 notti, supplemento e pulizia).",
+    nl: "Festivals met de camper vanuit Valencia: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low, Monegros. Vanaf €665 excl. btw (3 nachten, toeslag en schoonmaak).",
+    ru: "Фестивали в автодоме из Валенсии: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low и Monegros. Даты 2027. От 665 € + НДС (3 ночи, сбор и уборка).",
+    uk: "Фестивалі в автодомі з Валенсії: Medusa, Rototom, FIB, Arenal Sound, Rocanrola, Low і Monegros. Дати 2027. Від 665 € + ПДВ (3 ночі, збір і прибирання).",
   },
 
   heroTitle: {
@@ -3050,13 +3050,13 @@ const festivales2027: RouteContent = {
   ],
 
   ctaText: {
-    es: "Nuestro McLouis Yearling 89G encaja en este formato: hasta cinco plazas para dormir, ducha y aseo dentro, nevera con congelador y panel solar para las jornadas autónomas. A finales de abril, cuando se celebra Rocanrola, un festival en autocaravana sale desde 635 € + IVA (768 € con IVA): 3 noches del 28 de abril al 1 de mayo de 2027, suplemento de festival y limpieza.",
-    en: "Our McLouis Yearling 89G fits this format: up to five sleeping places, shower and toilet inside, a fridge with freezer and a solar panel for self-sufficient days. At the end of April, when Rocanrola takes place, a festival in the campervan starts at 635 € + VAT (768 € with VAT): 3 nights from 28 April to 1 May 2027, festival fee and cleaning.",
-    de: "Unser McLouis Yearling 89G passt zu diesem Format: bis zu fünf Schlafplätze, Dusche und WC innen, Kühlschrank mit Gefrierfach und Solarpanel für autarke Tage. Ende April, wenn Rocanrola stattfindet, kostet ein Festival im Wohnmobil ab 635 € zzgl. MwSt. (768 € inkl. MwSt.): 3 Nächte vom 28. April bis 1. Mai 2027, Festivalzuschlag und Reinigung.",
-    it: "Il nostro McLouis Yearling 89G si adatta a questo formato: fino a cinque posti letto, doccia e servizi interni, frigo con congelatore e pannello solare per le giornate in autonomia. A fine aprile, quando si tiene Rocanrola, un festival in camper parte da 635 € + IVA (768 € con IVA): 3 notti dal 28 aprile al 1º maggio 2027, supplemento festival e pulizia.",
-    nl: "Onze McLouis Yearling 89G past bij dit format: tot vijf slaapplaatsen, douche en toilet binnen, koelkast met vriesvak en zonnepaneel voor autonome dagen. Eind april, wanneer Rocanrola plaatsvindt, kost een festival met de camper vanaf €635 excl. btw (€768 incl. btw): 3 nachten van 28 april tot 1 mei 2027, festivaltoeslag en schoonmaak.",
-    ru: "Наш McLouis Yearling 89G подходит для этого формата: до пяти спальных мест, душ и туалет внутри, холодильник с морозилкой и солнечная панель для автономных суток. В конце апреля, когда проходит Rocanrola, фестиваль в автодоме стоит от 635 € + НДС (768 € с НДС): 3 ночи с 28 апреля по 1 мая 2027 года, фестивальный сбор и уборка.",
-    uk: "Наш McLouis Yearling 89G підходить для цього формату: до п'яти спальних місць, душ і туалет усередині, холодильник з морозилкою і сонячна панель для автономної доби. Наприкінці квітня, коли проходить Rocanrola, фестиваль в автодомі коштує від 635 € + ПДВ (768 € з ПДВ): 3 ночі з 28 квітня по 1 травня 2027 року, фестивальний збір і прибирання.",
+    es: "Nuestro McLouis Yearling 89G encaja en este formato: hasta cinco plazas para dormir, ducha y aseo dentro, nevera con congelador y panel solar para las jornadas autónomas. A finales de abril, cuando se celebra Rocanrola, un festival en autocaravana sale desde 665 € + IVA (805 € con IVA): 3 noches del 29 de abril al 2 de mayo de 2027, suplemento de festival y limpieza.",
+    en: "Our McLouis Yearling 89G fits this format: up to five sleeping places, shower and toilet inside, a fridge with freezer and a solar panel for self-sufficient days. At the end of April, when Rocanrola takes place, a festival in the campervan starts at 665 € + VAT (805 € with VAT): 3 nights from 29 April to 2 May 2027, festival fee and cleaning.",
+    de: "Unser McLouis Yearling 89G passt zu diesem Format: bis zu fünf Schlafplätze, Dusche und WC innen, Kühlschrank mit Gefrierfach und Solarpanel für autarke Tage. Ende April, wenn Rocanrola stattfindet, kostet ein Festival im Wohnmobil ab 665 € zzgl. MwSt. (805 € inkl. MwSt.): 3 Nächte vom 29. April bis 2. Mai 2027, Festivalzuschlag und Reinigung.",
+    it: "Il nostro McLouis Yearling 89G si adatta a questo formato: fino a cinque posti letto, doccia e servizi interni, frigo con congelatore e pannello solare per le giornate in autonomia. A fine aprile, quando si tiene Rocanrola, un festival in camper parte da 665 € + IVA (805 € con IVA): 3 notti dal 29 aprile al 2 maggio 2027, supplemento festival e pulizia.",
+    nl: "Onze McLouis Yearling 89G past bij dit format: tot vijf slaapplaatsen, douche en toilet binnen, koelkast met vriesvak en zonnepaneel voor autonome dagen. Eind april, wanneer Rocanrola plaatsvindt, kost een festival met de camper vanaf €665 excl. btw (€805 incl. btw): 3 nachten van 29 april tot 2 mei 2027, festivaltoeslag en schoonmaak.",
+    ru: "Наш McLouis Yearling 89G подходит для этого формата: до пяти спальных мест, душ и туалет внутри, холодильник с морозилкой и солнечная панель для автономных суток. В конце апреля, когда проходит Rocanrola, фестиваль в автодоме стоит от 665 € + НДС (805 € с НДС): 3 ночи с 29 апреля по 2 мая 2027 года, фестивальный сбор и уборка.",
+    uk: "Наш McLouis Yearling 89G підходить для цього формату: до п'яти спальних місць, душ і туалет усередині, холодильник з морозилкою і сонячна панель для автономної доби. Наприкінці квітня, коли проходить Rocanrola, фестиваль в автодомі коштує від 665 € + ПДВ (805 € з ПДВ): 3 ночі з 29 квітня по 2 травня 2027 року, фестивальний збір і прибирання.",
   },
   ctaButton: {
     es: "Reservar fechas",

@@ -234,12 +234,12 @@ function tripPrice(nights: number) {
 
 /**
  * Festival card: the cheapest festival stay of the guide, 3 nights around
- * Rocanrola (Apr 28 - May 1, 2027) with the festival pack, cleaning and IVA,
+ * Rocanrola (Apr 29 - May 2, 2027, all three festival days) with the festival pack, cleaning and IVA,
  * priced by the calculator itself.
  */
 const FESTIVAL_FROM = calculateQuote({
-  start: parseIsoDate("2027-04-28")!,
-  end: parseIsoDate("2027-05-01")!,
+  start: parseIsoDate("2027-04-29")!,
+  end: parseIsoDate("2027-05-02")!,
   extraIds: ["festival"],
   vehicleId: CHEAPEST_ID,
 }).finalTotalWithIva;
