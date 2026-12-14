@@ -637,5 +637,34 @@
     "lat": 39.4324
    }
   ]
+ },
+ "valencia-madrid": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "q": "Valencia, España"
+   },
+   {
+    "name": "Cuenca",
+    "q": "Cuenca, España"
+   },
+   {
+    "name": "Madrid",
+    "q": "Madrid, España"
+   },
+   {
+    "name": "Toledo",
+    "q": "Toledo, España"
+   },
+   {
+    "name": "Consuegra",
+    "q": "Consuegra, Toledo"
+   },
+   {
+    "name": "Valencia",
+    "q": "Valencia, España",
+    "type": "end"
+   }
+  ]
  }
 }

@@ -1,4 +1,5 @@
 import { andorraFrancia } from "./route-andorra-francia.ts";
+import { valenciaMadrid } from "./route-valencia-madrid.ts";
 
 export type Lang = "es" | "en" | "de" | "it" | "nl" | "ru" | "uk";
 
@@ -2773,7 +2774,7 @@ const festivales2027: RouteContent = {
   },
 };
 
-export const ROUTE_PAGES: RouteContent[] = [costaBlanca, valenciaBarcalona, paisVasco, andalucia, costaCantabrica, portugalNorte, portugalSur, andorraFrancia, festivales2027];
+export const ROUTE_PAGES: RouteContent[] = [costaBlanca, valenciaBarcalona, valenciaMadrid, paisVasco, andalucia, costaCantabrica, portugalNorte, portugalSur, andorraFrancia, festivales2027];
 
 /** Date of the last editorial review of the route guides (ISO 8601, used for Article.dateModified). */
 export const ROUTE_DATE_MODIFIED = "2026-12-01";

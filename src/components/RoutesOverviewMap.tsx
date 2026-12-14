@@ -27,6 +27,7 @@ interface Overview {
 export const ROUTE_COLOR: Record<string, string> = {
   "costa-blanca": "#34d399",
   "valencia-barcelona": "#f472b6",
+  "valencia-madrid": "#f87171",
   "pais-vasco": "#a78bfa",
   andalucia: "#F4A827",
   "costa-cantabrica": "#fb7185",

@@ -13,7 +13,7 @@ export const SLOGAN = "Rent. Retreat. Repeat.";
 /** dy: vertical label nudge in map px, for stops that sit almost on top of each other. */
 type Stop = { name: string; lat: number; lng: number; side?: "l" | "r"; dy?: number };
 type HeroRoute = {
-  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9";
+  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10";
   slug: string;
   /** Nights used for the "whole trip from" price; null = no fixed trip (festivals). */
   nights: number | null;
@@ -58,6 +58,20 @@ const ROUTES: HeroRoute[] = [
       { name: "Tarragona", lat: 41.12, lng: 1.25 },
       { name: "Sitges", lat: 41.24, lng: 1.81 },
       { name: "Barcelona", lat: 41.39, lng: 2.17 },
+    ],
+  },
+  {
+    id: "r10",
+    slug: "valencia-madrid",
+    nights: 4,
+    path: true,
+    photo: "/images/routes/valencia-madrid-hero-map.jpg",
+    photoCredit: "Diliff · CC BY 2.5",
+    stops: [
+      { name: "Cuenca", lat: 40.07, lng: -2.13 },
+      { name: "Madrid", lat: 40.42, lng: -3.7 },
+      { name: "Toledo", lat: 39.86, lng: -4.02 },
+      { name: "Consuegra", lat: 39.46, lng: -3.61 },
     ],
   },
   {
@@ -216,6 +230,7 @@ const CARD_PHOTO: Record<HeroRoute["id"], string> = {
   r7: "/images/routes/portugal-sur-hero.jpg",
   r8: "/images/routes/costa-cantabrica-hero.jpg",
   r9: "/images/routes/andorra-hero.jpg",
+  r10: "/images/routes/valencia-madrid-hero.jpg",
 };
 
 export function Hero() {
