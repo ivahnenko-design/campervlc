@@ -13,7 +13,7 @@ export const SLOGAN = "Rent. Retreat. Repeat.";
 /** dy: vertical label nudge in map px, for stops that sit almost on top of each other. */
 type Stop = { name: string; lat: number; lng: number; side?: "l" | "r"; dy?: number };
 type HeroRoute = {
-  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10" | "r11";
+  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10" | "r11" | "r12";
   slug: string;
   /** Nights used for the "whole trip from" price; null = no fixed trip (festivals). */
   nights: number | null;
@@ -102,6 +102,20 @@ const ROUTES: HeroRoute[] = [
       { name: "Sevilla", lat: 37.39, lng: -5.98, side: "l" },
       { name: "Granada", lat: 37.18, lng: -3.6 },
       { name: "Sierra Nevada", lat: 37.09, lng: -3.4 },
+    ],
+  },
+  {
+    id: "r12",
+    slug: "toledo-avila-segovia",
+    nights: 5,
+    path: true,
+    photo: "/images/routes/toledo-avila-segovia-hero-map.jpg",
+    photoCredit: "Ángel Sanz de Andrés · CC BY-SA 4.0",
+    stops: [
+      { name: "Toledo", lat: 39.86, lng: -4.03, side: "l" },
+      { name: "Ávila", lat: 40.66, lng: -4.7, side: "l" },
+      { name: "Segovia", lat: 40.95, lng: -4.12 },
+      { name: "Sigüenza", lat: 41.07, lng: -2.64 },
     ],
   },
   {
@@ -246,6 +260,7 @@ const CARD_PHOTO: Record<HeroRoute["id"], string> = {
   r9: "/images/routes/andorra-hero.jpg",
   r10: "/images/routes/valencia-madrid-hero.jpg",
   r11: "/images/routes/cordoba-sevilla-granada-hero.jpg",
+  r12: "/images/routes/toledo-avila-segovia-hero.jpg",
 };
 
 export function Hero() {

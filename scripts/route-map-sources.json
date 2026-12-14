@@ -699,5 +699,38 @@
     "type": "end"
    }
   ]
+ },
+ "toledo-avila-segovia": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "q": "Valencia, España"
+   },
+   {
+    "name": "Toledo",
+    "q": "Toledo, España"
+   },
+   {
+    "name": "Ávila",
+    "q": "Ávila, España"
+   },
+   {
+    "name": "Segovia",
+    "q": "Segovia, España"
+   },
+   {
+    "name": "Pedraza",
+    "q": "Pedraza, Segovia"
+   },
+   {
+    "name": "Sigüenza",
+    "q": "Sigüenza, Guadalajara"
+   },
+   {
+    "name": "Valencia",
+    "q": "Valencia, España",
+    "type": "end"
+   }
+  ]
  }
 }
