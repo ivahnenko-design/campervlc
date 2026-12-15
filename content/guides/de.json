@@ -299,6 +299,12 @@
           ]
         },
         {
+          "h2": "4, 5 oder 6 Plätze: für wie viele Personen",
+          "paragraphs": [
+            "Das Wohnmobil hat 5 Sitzplätze für die Fahrt und 5 Schlafplätze: Es passt für 4 oder 5 Personen. Für 6 nicht, denn es hat nur 5 Sitze mit Gurt. Mit 4 Personen reichen die beiden Doppelbetten, das Einzelbett musst du nicht aufbauen. Mit 5 Personen denk an die maximale Zuladung: 500 kg für Personen und Gepäck."
+          ]
+        },
+        {
           "h2": "Ausstattung für draußen",
           "paragraphs": [
             "Zwei Klapptische und vier Campingstühle, drei Strandstühle, Sonnenschirm und Markise. Pro Buchung kannst du Fahrrad (90 € + MwSt.), SUP-Board (90 € + MwSt.) und Grill (15 € + MwSt.) dazubuchen."
@@ -1085,8 +1091,8 @@
       }
     },
     "alquiler-autocaravana-espana": {
-      "metaTitle": "Wohnmobil mieten in Spanien: Start in Valencia",
-      "metaDescription": "Wohnmobil mieten in Spanien ab Valencia: 5 Schlafplätze, 99 bis 185 € pro Nacht zzgl. MwSt., Führerschein B, 900 € Kaution, Touren bis Portugal.",
+      "metaTitle": "Wohnmobil & Camper mieten in Spanien: Start in Valencia",
+      "metaDescription": "Camper oder Wohnmobil mieten in Spanien ab Valencia: 5 Schlafplätze, 99 bis 185 € pro Nacht zzgl. MwSt., Führerschein B, 900 € Kaution, Touren bis Portugal.",
       "h1": "Wohnmobil oder Camper in Spanien mieten: Start in Valencia",
       "heroImage": "ES-1",
       "intro": "Du holst das Wohnmobil in Valencia ab, auf halber Höhe der spanischen Mittelmeerküste. Von hier starten unsere Routen nach Andalusien, Portugal, Andorra und Südfrankreich oder an die Nordküste. Wenn du aus dem Ausland anreist, findest du hier die Antworten auf die üblichen Fragen vor der Buchung: Was ist im Preis enthalten, was kosten eine Woche oder ein Monat, welchen Führerschein brauchst du, in welche Länder darfst du fahren und wie ist eine Reise im Winter.",
@@ -1292,6 +1298,14 @@
         {
           "q": "Was kostet eine Woche?",
           "a": "7 Nächte im Februar 2027 kosten 857 € inklusive MwSt. und Reinigung, im Juli 2027 sind es 1.308 €. Die Hälfte zahlst du bei der Buchung, den Rest bei der Abholung."
+        },
+        {
+          "q": "Was kostet es mit Extras?",
+          "a": "7 Nächte im Februar 2027 kosten 857 € inklusive MwSt. und Endreinigung. Mit Bettwäsche und Handtüchern sind es 899 €, mit Hund dazu 960 €. Das Paket mit 200 km pro Nacht kostet 24,20 € pro Nacht extra. Die Summen gelten bei 50 % Anzahlung bei der Buchung."
+        },
+        {
+          "q": "Wie mietest du ein Wohnmobil in Spanien günstig?",
+          "a": "In der Nebensaison und für die Mindestdauer: 3 Nächte im Februar 2027 kosten 420 € inklusive MwSt. und Endreinigung, oder 411 €, wenn du bei der Buchung 100 % zahlst. Ab 7 Nächten gibt es 5 % Rabatt, ab 14 Nächten 10 %."
         },
         {
           "q": "Kann ich das Wohnmobil zum Überwintern einen Monat mieten?",

@@ -299,6 +299,12 @@
           ]
         },
         {
+          "h2": "4, 5 of 6 plaatsen: voor hoeveel personen",
+          "paragraphs": [
+            "De camper heeft 5 zitplaatsen voor onderweg en 5 slaapplaatsen: hij past voor 4 of 5 personen. Voor 6 niet, want er zijn maar 5 stoelen met gordel. Met 4 personen zijn de twee tweepersoonsbedden genoeg en hoef je het eenpersoonsbed niet op te maken. Met 5 personen moet je rekening houden met het maximale laadvermogen: 500 kg voor passagiers en bagage."
+          ]
+        },
+        {
           "h2": "Buitenuitrusting",
           "paragraphs": [
             "Twee klaptafels en vier campingstoelen, drie strandstoelen, parasol en luifel. Per boeking kun je een fiets (€ 90 + btw), SUP-board (€ 90 + btw) en barbecue (€ 15 + btw) toevoegen."
@@ -1085,7 +1091,7 @@
       }
     },
     "alquiler-autocaravana-espana": {
-      "metaTitle": "Camper huren in Spanje: vertrek vanuit Valencia",
+      "metaTitle": "Camper huren in Spanje: huurcamper vanuit Valencia",
       "metaDescription": "Camper huren in Spanje vanuit Valencia: 5 slaapplaatsen, € 99 tot € 185 per nacht plus btw, rijbewijs B, € 900 borg, routes naar Portugal en Andorra.",
       "h1": "Camper huren in Spanje: je reis begint in Valencia",
       "heroImage": "ES-1",
@@ -1292,6 +1298,14 @@
         {
           "q": "Wat kost een week?",
           "a": "7 nachten in februari 2027 kosten € 857 inclusief btw en schoonmaak, in juli 2027 is dat € 1.308. De helft betaal je bij het boeken, de rest bij het ophalen."
+        },
+        {
+          "q": "Wat kost het met extra's?",
+          "a": "7 nachten in februari 2027 kosten € 857 inclusief btw en schoonmaak. Met beddengoed en handdoeken is het € 899, en met je hond erbij € 960. Het pakket van 200 km per nacht kost € 24,20 per nacht extra. Deze bedragen gelden als je 50 % betaalt bij het boeken."
+        },
+        {
+          "q": "Kun je goedkoop een camper huren in Spanje?",
+          "a": "Ga in het laagseizoen en boek het minimum aantal nachten: 3 nachten in februari 2027 kosten € 420 inclusief btw en schoonmaak, of € 411 als je bij het boeken 100 % betaalt. Vanaf 7 nachten krijg je 5 % korting, vanaf 14 nachten 10 %."
         },
         {
           "q": "Kan ik de camper een maand huren om te overwinteren?",

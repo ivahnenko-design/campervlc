@@ -299,6 +299,12 @@
           ]
         },
         {
+          "h2": "4, 5 o 6 plazas: para cuántas personas sirve",
+          "paragraphs": [
+            "La autocaravana tiene 5 plazas para viajar y 5 para dormir: sirve para 4 o 5 personas. Para 6 no, porque solo lleva 5 asientos con cinturón. Con 4 personas bastan las dos camas dobles y la individual no hace falta montarla. Con 5, ten en cuenta la carga máxima: 500 kg entre pasajeros y equipaje."
+          ]
+        },
+        {
           "h2": "Equipamiento exterior",
           "paragraphs": [
             "Dos mesas plegables y cuatro sillas de camping, tres sillas de playa, sombrilla y toldo. Por reserva puedes añadir bicicleta (90 € + IVA), tabla SUP (90 € + IVA) y barbacoa (15 € + IVA)."
@@ -1292,6 +1298,14 @@
         {
           "q": "¿Cuánto cuesta una semana?",
           "a": "7 noches en febrero de 2027 cuestan 857 € con IVA y limpieza, y en julio de 2027, 1.308 €. Pagas la mitad al reservar y el resto al recoger."
+        },
+        {
+          "q": "¿Cuánto cuesta con extras?",
+          "a": "7 noches en febrero de 2027 cuestan 857 € con IVA y limpieza. Con ropa de cama y toallas salen 899 €, y si además viaja tu perro, 960 €. El plan de 200 km por noche suma 24,20 € por noche. Son totales pagando el 50 % al reservar."
+        },
+        {
+          "q": "¿Hay una forma barata de alquilar una autocaravana?",
+          "a": "Viajar en temporada baja y reservar la estancia mínima: 3 noches en febrero de 2027 cuestan 420 € con IVA y limpieza, o 411 € si pagas el 100 % al reservar. Desde 7 noches tienes un 5 % de descuento y desde 14 noches, un 10 %."
         },
         {
           "q": "¿Puedo alquilarla un mes en invierno?",

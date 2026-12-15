@@ -299,6 +299,12 @@
           ]
         },
         {
+          "h2": "4, 5 or 6 berths: how many people it takes",
+          "paragraphs": [
+            "The motorhome has 5 travelling seats and 5 berths, so it suits 4 or 5 people. It does not work for 6: there are only 5 seats with seat belts. With 4 people the two double beds are enough and you do not need to make up the single. With 5, keep the maximum load in mind: 500 kg for passengers and luggage."
+          ]
+        },
+        {
           "h2": "Outdoor equipment",
           "paragraphs": [
             "Two folding tables and four camping chairs, three beach chairs, a parasol and an awning. Per booking you can add a bike (€90 + VAT), a SUP board (€90 + VAT) and a barbecue (€15 + VAT)."
@@ -1085,8 +1091,8 @@
       }
     },
     "alquiler-autocaravana-espana": {
-      "metaTitle": "Campervan & motorhome hire in Spain, starting in Valencia",
-      "metaDescription": "Motorhome hire in Spain from Valencia: 5 berths, €99 to €185 a night plus VAT, car licence, €900 deposit, trips to Portugal, Andorra and Andalusia.",
+      "metaTitle": "Motorhome & camper van hire in Spain from Valencia",
+      "metaDescription": "Rent a camper in Spain from Valencia: 5 berths, €99 to €185 a night plus VAT, car licence, €900 deposit, trips to Portugal, Andorra and Andalusia.",
       "h1": "Campervan and motorhome hire in Spain: start your trip in Valencia",
       "heroImage": "ES-1",
       "intro": "You collect the motorhome in Valencia, halfway down Spain's Mediterranean coast. Our routes run from here to Andalusia, Portugal, Andorra and southern France, or along the north coast. If you are coming from abroad, this guide answers the questions people usually ask before booking: what the price includes, what a week or a month costs, which licence you need, which countries you can drive to and what a winter trip is like.",
@@ -1292,6 +1298,14 @@
         {
           "q": "How much does a week cost?",
           "a": "7 nights in February 2027 cost €857 including VAT and cleaning, and in July 2027 they cost €1,308. You pay half when you book and the rest at pick-up."
+        },
+        {
+          "q": "How much does it cost with extras?",
+          "a": "7 nights in February 2027 cost €857 including VAT and cleaning. With bed linen and towels the total is €899, and with a dog as well, €960. The 200 km a night plan adds €24.20 a night. These totals assume you pay 50 % when you book."
+        },
+        {
+          "q": "Is there a cheap way to hire a campervan in Spain?",
+          "a": "Go in low season and book the minimum stay: 3 nights in February 2027 cost €420 including VAT and cleaning, or €411 if you pay 100 % when you book. From 7 nights you get 5 % off, and from 14 nights 10 % off."
         },
         {
           "q": "Can I hire it for a month in winter?",
