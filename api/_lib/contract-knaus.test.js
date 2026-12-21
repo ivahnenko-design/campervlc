@@ -98,9 +98,10 @@ test("Knaus pieces: ticks land on the Knaus rows, 200 km/night ticked and totall
   // Unlimited option.
   const u = piecesV9({ contract: { ...knaus, extras: ["km_unlimited"] }, data, at, city: "Alicante" });
   assert.ok(ticksOn(u, L)("km_unlimited") && !ticksOn(u, L)("km_200"));
-  // Plate and address unknown: nothing printed there and the lines are not crossed out.
+  // Plate and address from vehicles.js; the address line is not crossed out.
   const signed = piecesV9({ contract: knaus, data, at, city: "Alicante", lessorName: "S" });
-  assert.equal(textOn(signed, L)("vehPlate"), undefined);
+  assert.equal(textOn(signed, L)("vehPlate"), "9318 NVW");
+  assert.equal(textOn(signed, L)("pickupPlace"), "Calle Bailarín José Espadero, 7A, 03015 Alicante");
   const placeCell = L.slots.pickupPlace.cell;
   assert.ok(placeCell && !signed.some((x) => x.kind === "strike" && x.page === L.slots.pickupPlace.page && x.top === placeCell[1]));
 });

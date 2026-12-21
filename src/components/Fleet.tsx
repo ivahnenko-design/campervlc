@@ -13,6 +13,7 @@ import { Lightbox } from "./Lightbox";
 import { Img } from "./Img";
 import { buildWhatsAppLink } from "@/lib/constants";
 import { comingSoonVehicles } from "../../shared/vehicles.js";
+import { GALLERY_KNAUS } from "@/data/gallery-knaus";
 
 export function Fleet() {
   const { t } = useTranslation();
@@ -261,6 +262,7 @@ export function SectionHeader({ title, subtitle, eyebrow }: { title: string; sub
 /** Announced camper that can't be booked yet: specs and a WhatsApp "tell me first". */
 function ComingSoon() {
   const { t } = useTranslation();
+  const [at, setAt] = useState<number | null>(null);
   if (!comingSoonVehicles().length) return null;
   const chips = t("fleet.soon.chips", { returnObjects: true }) as string[];
   return (
@@ -268,6 +270,16 @@ function ComingSoon() {
       <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{t("fleet.soon.eyebrow")}</div>
       <h3 className="font-display mt-2 text-3xl text-foreground sm:text-4xl">{t("fleet.soon.title")}</h3>
       <p className="mt-3 max-w-2xl text-muted-foreground">{t("fleet.soon.text")}</p>
+      <button type="button" onClick={() => setAt(0)} className="mt-6 block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-border/60" aria-label={t("fleet.showcase.photos", { n: GALLERY_KNAUS.length })}>
+        <Img src={GALLERY_KNAUS[0].src} alt={t("fleet.soon.title")} loading="lazy" sizes="(min-width: 1280px) 1136px, 100vw" className="h-[260px] w-full object-cover sm:h-[420px]" />
+      </button>
+      <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
+        {[5, 6, 7, 2].map((i) => (
+          <button key={i} type="button" onClick={() => setAt(i)} className="cursor-zoom-in overflow-hidden rounded-xl border border-border/60" aria-label={t("fleet.showcase.photos", { n: GALLERY_KNAUS.length })}>
+            <Img src={GALLERY_KNAUS[i].src} alt={t("fleet.soon.title")} loading="lazy" sizes="(min-width: 1280px) 275px, 25vw" className="aspect-square w-full object-cover sm:aspect-[4/3]" />
+          </button>
+        ))}
+      </div>
       <ul className="mt-5 flex flex-wrap gap-2 text-sm text-foreground/90">
         {Array.isArray(chips) &&
           chips.map((c) => (
@@ -284,6 +296,9 @@ function ComingSoon() {
       >
         {t("fleet.soon.cta")}
       </a>
+      {at !== null && (
+        <Lightbox photos={GALLERY_KNAUS} start={at} alt={t("fleet.soon.title")} closeLabel={t("fleet.close")} onClose={() => setAt(null)} />
+      )}
     </section>
   );
 }

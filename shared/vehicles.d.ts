@@ -9,7 +9,7 @@ export interface Vehicle {
   active: boolean;
   city: Record<Lang, string> & { slug: string };
   pickupAddress: string;
-  coords: { lat: number; lng: number };
+  coords: { lat: number; lng: number } | null;
   /** Normalised: "1022MPG". Empty while unknown. */
   plate: string;
   /** As written on the car: "1022 MPG". */
