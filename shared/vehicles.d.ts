@@ -5,6 +5,8 @@ export type Lang = "es" | "en" | "de" | "it" | "nl" | "ru" | "uk";
 
 export interface Vehicle {
   availableFrom?: string;
+  /** Test window: the site ignores Yescapa feed days before this date. */
+  yescapaIgnoreBefore?: string;
   id: string;
   active: boolean;
   city: Record<Lang, string> & { slug: string };
@@ -56,3 +58,4 @@ export function cityName(vehicle: Vehicle | string, lang?: string): string;
 export function vehicleLabel(vehicle: Vehicle | string): string;
 
 export function daysBeforeAvailable(vehicleId?: string | null): string[];
+export function yescapaDays(vehicleId: string | null | undefined, days: Iterable<string>): string[];
