@@ -79,5 +79,7 @@ test("live check: a wrong answer or missing text is a problem, and no check writ
   assert.equal((await checkLive({ fetchImpl: down })).length, LIVE_CHECKS.length);
   const empty = async (url) => ({ ...(await good(url)), text: async () => "" });
   assert.equal((await checkLive({ fetchImpl: empty })).length, LIVE_CHECKS.length);
+  const errorPage = async (url) => ({ ...(await good(url)), status: 500 });
+  assert.equal((await checkLive({ fetchImpl: errorPage })).length, LIVE_CHECKS.length);
   assert.ok(LIVE_CHECKS.every((c) => !c.method || (c.body === "{}" && c.status === 400)));
 });
