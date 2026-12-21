@@ -26,20 +26,17 @@ test("registry: both campers are active, the Knaus opens on 2026-12-30", () => {
   assert.equal(isActiveVehicleId("nope"), false);
   assert.equal(vehicleByCity("valencia")?.id, "vlc-yearling");
   assert.equal(vehicleByCity("alicante")?.id, "alc-partner");
-  assert.equal(VEHICLES.find((v) => v.id === "alc-partner").availableFrom, "2026-12-30");
   assert.deepEqual(daysBeforeAvailable("vlc-yearling"), []);
-  const closed = daysBeforeAvailable("alc-partner");
-  assert.equal(closed.at(-1), "2026-12-29");
-  assert.ok(closed.includes("2026-12-21") && !closed.includes("2026-12-30"));
+  assert.deepEqual(daysBeforeAvailable("alc-partner"), []); // test window: open from today
 });
 
-test("availability: days before the first rental day are taken (checkout, changes, payment)", async () => {
-  const fetchImpl = async () => ({ ok: true, text: async () => "" });
-  const env = { YESCAPA_ICS_URL_ALC: "https://alc" };
+test("availability: Knaus test window ignores Yescapa days before 30.12, not later ones", async () => {
+  const fetchImpl = async () => ({ ok: true, text: async () => ICS("20261221", "20270102") });
+  const env = { YESCAPA_ICS_URL: "https://vlc", YESCAPA_ICS_URL_ALC: "https://alc" };
   const load = (vehicleId) => loadBlockedDates({ bookings: [], loadBlocks: async () => [], vehicleId, fetchImpl, env });
   const knaus = (await load("alc-partner")).dates;
-  assert.ok(knaus.has("2026-12-29") && !knaus.has("2026-12-30") && !knaus.has("2027-01-02"));
-  assert.equal((await load("vlc-yearling")).dates.size, 0);
+  assert.ok(!knaus.has("2026-12-29") && knaus.has("2026-12-30") && knaus.has("2027-01-01"));
+  assert.ok((await load("vlc-yearling")).dates.has("2026-12-29"), "McLouis keeps its whole feed");
 });
 
 test("Knaus page texts: every language has the same keys and no McLouis facts", () => {

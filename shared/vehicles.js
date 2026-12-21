@@ -57,8 +57,10 @@ export const VEHICLES = [
     // The partner's camper, rented from Alicante. Page photos and texts: src/data/fleet.ts.
     id: "alc-partner",
     active: true,
-    // First day it can be picked up: earlier days are closed (owner, 2026-12-21).
-    availableFrom: "2026-12-30",
+    // TEST WINDOW (owner, 2026-12-21): the site books it from today for test rentals, while
+    // Yescapa stays closed until 30.12, so Yescapa's own closed days before that are ignored.
+    // To close again: replace with availableFrom: "2026-12-30".
+    yescapaIgnoreBefore: "2026-12-30",
     city: {
       slug: "alicante",
       es: "Alicante",
@@ -111,6 +113,12 @@ export function daysBeforeAvailable(vehicleId) {
   if (!from) return [];
   const end = Date.parse(`${from}T00:00:00Z`);
   return Array.from({ length: 400 }, (_, i) => new Date(end - (400 - i) * 86_400_000).toISOString().slice(0, 10));
+}
+
+/** Days of the camper's Yescapa feed the site counts (see `yescapaIgnoreBefore`). */
+export function yescapaDays(vehicleId, days) {
+  const from = byId.get(vehicleId)?.yescapaIgnoreBefore;
+  return from ? [...days].filter((d) => d >= from) : [...days];
 }
 
 export function activeVehicles() {

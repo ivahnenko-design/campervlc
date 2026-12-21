@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { DEFAULT_VEHICLE_ID, getVehicle } from "../../shared/vehicles.js";
+import { DEFAULT_VEHICLE_ID, getVehicle, yescapaDays } from "../../shared/vehicles.js";
 
 /** iCal URL of the camper's Yescapa listing (same rules as api/_lib/vehicles.js yescapaFeedUrl). */
 function icalUrl(vehicleId: string): string | null {
@@ -98,7 +98,7 @@ export const fetchYescapaBookedDates = createServerFn({ method: "GET" })
         return { dates: [], error: `HTTP ${res.status}` };
       }
       const text = await res.text();
-      return { dates: parseIcs(text) };
+      return { dates: yescapaDays(input.vehicleId, parseIcs(text)) };
     } catch (e) {
       return { dates: [], error: e instanceof Error ? e.message : "fetch failed" };
     }

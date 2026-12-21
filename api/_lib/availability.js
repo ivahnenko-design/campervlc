@@ -3,7 +3,7 @@
 // booking calendar, so the two never disagree about a day.
 // Each camper has its own calendar: only its bookings and its Yescapa listing count.
 import { hasOpenPendingChange, occupiedDays } from "../../shared/booking-changes.js";
-import { DEFAULT_VEHICLE_ID, daysBeforeAvailable, vehicleOf } from "../../shared/vehicles.js";
+import { DEFAULT_VEHICLE_ID, daysBeforeAvailable, vehicleOf, yescapaDays } from "../../shared/vehicles.js";
 import { blockedDays, createBlockStore } from "./blocks.js";
 import { yescapaFeedUrl } from "./vehicles.js";
 
@@ -116,7 +116,7 @@ export async function loadBlockedDates({ bookings, exceptBookingId, vehicleId = 
     if (!url) throw new Error(`no Yescapa feed configured for ${vehicleId}`);
     const res = await fetchImpl(url, { headers: { Accept: "text/calendar, text/plain, */*" } });
     if (res.ok) {
-      for (const day of parseIcs(await res.text())) dates.add(day);
+      for (const day of yescapaDays(vehicleId, parseIcs(await res.text()))) dates.add(day);
       yescapaOk = true;
     } else {
       console.error("availability: Yescapa feed HTTP", res.status);
