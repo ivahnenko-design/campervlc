@@ -49,8 +49,8 @@ Lo de arriba sobre kilometraje, vehículo, recogida y equipamiento es de la McLo
 - Vehículo: Knaus Boxlife 600 DQ Platinum Selection, cambio automático, 4 plazas para viajar y 4 para dormir, diésel. Altura y carga máxima: las de la ficha técnica (altura 2,84 m).
 - Recogida y devolución: Calle Bailarín José Espadero, 7A, 03015 Alicante, todos los días de 9:00 a 20:00. Puedes dejar tu coche en el aparcamiento.
 - Primer día de recogida: 30 de diciembre de 2026.
-- Kilometraje: 200 km por noche incluidos, sin opciones de ampliación. El exceso cuesta 0,30 € / km.
-- Extras: solo ropa de cama, toallas, conductor adicional y mascota, a los mismos precios.
+- Kilometraje: 200 km por noche incluidos, así que no hay opción de 200 km. Kilómetros ilimitados: 40 € + IVA (48,40 €) la noche. El exceso cuesta 0,30 € / km.
+- Extras: los mismos que en la McLouis y a los mismos precios, salvo las cadenas de nieve.
 - Calefacción y agua caliente con calefactor diésel, que usa el depósito de combustible. Una bombona de gas, solo para cocinar.
 - Nevera y congelador con batería de 150 Ah. Ducha y WC.
 - No lleva aire acondicionado, mesa ni sillas de camping, sombrilla ni sillas de playa.

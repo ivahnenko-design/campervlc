@@ -51,8 +51,8 @@ The mileage, vehicle, pick-up and equipment details above are for the McLouis. F
 - Vehicle: Knaus Boxlife 600 DQ Platinum Selection, automatic gearbox, 4 travel seats and 4 berths, diesel. Height and maximum load: as in the technical data sheet (height 2.84 m).
 - Pick-up and return: Calle Bailarín José Espadero, 7A, 03015 Alicante, every day from 9:00 to 20:00. You can leave your car in the car park.
 - First pick-up day: 30 December 2026.
-- Mileage: 200 km per night included, with no extension options. Excess costs 0.30 € / km.
-- Extras: only bedding, towels, additional driver and pet, at the same prices.
+- Mileage: 200 km per night included, so there is no 200 km option. Unlimited mileage: 40 € + VAT (48.40 €) a night. Excess costs 0.30 € / km.
+- Extras: the same as for the McLouis at the same prices, except snow chains.
 - Heating and hot water from a diesel heater that runs off the fuel tank. One gas bottle, for cooking only.
 - Fridge and freezer run on a 150 Ah battery. Shower and toilet.
 - It has no air conditioning, camping table or chairs, beach umbrella or beach chairs.

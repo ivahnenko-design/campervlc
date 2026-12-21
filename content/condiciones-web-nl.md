@@ -51,8 +51,8 @@ Wat hierboven staat over kilometers, voertuig, ophalen en uitrusting geldt voor 
 - Voertuig: Knaus Boxlife 600 DQ Platinum Selection, automaat, 4 zitplaatsen en 4 slaapplaatsen, diesel. Hoogte en maximale belading volgens het technische gegevensblad (hoogte 2,84 m).
 - Ophalen en inleveren: Calle Bailarín José Espadero, 7A, 03015 Alicante, elke dag van 9:00 tot 20:00 uur. Je auto kun je op de parkeerplaats laten staan.
 - Eerste ophaaldag: 30 december 2026.
-- Kilometers: 200 km per nacht inbegrepen, zonder uitbreidingsopties. Extra kilometers kosten 0,30 € / km.
-- Extra's: alleen beddengoed, handdoeken, extra bestuurder en huisdier, tegen dezelfde prijzen.
+- Kilometers: 200 km per nacht inbegrepen, dus er is geen 200-km-optie. Onbeperkt kilometers: 40 € + btw (48,40 €) per nacht. Extra kilometers kosten 0,30 € / km.
+- Extra's: dezelfde als bij de McLouis tegen dezelfde prijzen, behalve sneeuwkettingen.
 - Verwarming en warm water via een dieselkachel die op de brandstoftank werkt. Eén gasfles, alleen om te koken.
 - Koelkast en vriesvak op een accu van 150 Ah. Douche en toilet.
 - Geen airconditioning, campingtafel of -stoelen, parasol of strandstoelen.

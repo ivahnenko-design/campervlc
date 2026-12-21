@@ -190,13 +190,10 @@ test("price change: a booking made at 90 € keeps its nights when an extra is a
 test("booking changes price the booking's own camper (Knaus grid, no 200 km plan)", () => {
   const b = makeBooking({ startDate: "2027-02-01", endDate: "2027-02-06", createdAt: "2026-12-07T10:00:00.000Z", vehicleId: "alc-partner" });
   const r = planChange({ booking: b, request: { extraIds: ["cleaning_fee", "km_200"] }, nowMs: NOW });
-  // Mileage plans are not offered for the Knaus (200 km/night included): nothing to change.
+  // km_200 is not offered for the Knaus (200 km/night included): nothing to change.
   assert.equal(r.ok, false);
   assert.equal(r.errors[0].code, "no_changes");
-  for (const id of ["km_unlimited", "bicycle", "bbq", "festival", "sup_board"]) {
-    assert.equal(planChange({ booking: b, request: { extraIds: ["cleaning_fee", id] }, nowMs: NOW }).errors[0].code, "no_changes", id);
-  }
-  const r2 = planChange({ booking: b, request: { extraIds: ["cleaning_fee", "towels"] }, nowMs: NOW });
+  const r2 = planChange({ booking: b, request: { extraIds: ["cleaning_fee", "km_unlimited"] }, nowMs: NOW });
   assert.equal(r2.ok, true, JSON.stringify(r2.errors));
   assert.equal(r2.plan.after.quote.nightsSubtotal, 5 * 90, "Knaus low season: 90 € a night");
 });
