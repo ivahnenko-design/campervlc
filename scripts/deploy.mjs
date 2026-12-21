@@ -3,14 +3,16 @@
 //   npm run deploy               publish the committed work of the current branch
 //   npm run deploy -- --dry-run  checks only, nothing is sent anywhere
 //   npm run deploy -- --live     only look at the live site
+//   node scripts/deploy.mjs --approve   the reviewer's OK for the current commit
 // Only on the owner's word "выкладывай".
 import { execFile, spawn } from "node:child_process";
-import { appendFileSync, readdirSync } from "node:fs";
+import { appendFileSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 
 const exec = promisify(execFile);
 const ROOT = new URL("../", import.meta.url);
 const JOURNAL = new URL("../../deploy-log.md", import.meta.url); // outside the public repository
+const APPROVAL = new URL("../../review-ok.txt", import.meta.url); // the reviewed commit
 const SITE = "https://campervlc.com";
 
 /** Read-only requests; the two POSTs are refused by the site before doing anything. */
@@ -64,6 +66,7 @@ export async function deploy(io, { dryRun = false } = {}) {
   } catch {
     return stop("main has commits this branch does not have; bring them in first");
   }
+  if (!dryRun && (await io.approvedCommit()) !== next) return stop("no reviewer's OK for this version");
 
   for (const [name, step] of io.checks) {
     io.log(`check: ${name}`);
@@ -142,6 +145,13 @@ const realIo = {
   log: (text) => console.log(`\n[deploy] ${text}`),
   journal: (text) => appendFileSync(JOURNAL, `- ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC: ${text}\n`),
   git: async (...args) => (await exec("git", args, { cwd: ROOT })).stdout.trim(),
+  async approvedCommit() {
+    try {
+      return readFileSync(APPROVAL, "utf8").trim();
+    } catch {
+      return "";
+    }
+  },
   checks: [
     ["syntax", syntax],
     ["types", () => show("npx", ["tsc", "--noEmit", "-p", "."])],
@@ -176,6 +186,16 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
     const problems = await checkLive();
     console.log(problems.length ? "Problems:\n  " + problems.join("\n  ") : `The live site answers well (${LIVE_CHECKS.length} checks).`);
     process.exit(problems.length ? 1 : 0);
+  }
+  if (process.argv.includes("--approve")) {
+    if (await realIo.git("status", "--porcelain")) {
+      console.log("Not approved: there are changes that are not committed.");
+      process.exit(1);
+    }
+    const sha = await realIo.git("rev-parse", "HEAD");
+    writeFileSync(APPROVAL, sha + "\n");
+    console.log(`Approved for publishing: ${sha.slice(0, 7)}`);
+    process.exit(0);
   }
   const result = await deploy(realIo, { dryRun: process.argv.includes("--dry-run") });
   process.exit(result === "published" || result === "checked" ? 0 : 1);

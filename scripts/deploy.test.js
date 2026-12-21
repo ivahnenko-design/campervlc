@@ -25,6 +25,7 @@ function world(fail = {}) {
       }
       return "";
     },
+    approvedCommit: async () => (fail.unreviewed ? "" : fail.stale ? "oldoldold" : "newnewnew"),
     checks: [["tests", async () => { if (fail.tests) throw new Error("red"); }]],
     backup: async () => { if (fail.backup) throw new Error("no key"); },
     waitForVercel: async (sha) => { if (fail.build && sha === "newnewnew") throw new Error("build failed"); },
@@ -40,8 +41,8 @@ test("deploy: a good version is pushed once and written down", async () => {
   assert.match(w.journal[0], /published newnewn/);
 });
 
-test("deploy: nothing is pushed on a red test, no backup, unsaved work or an old branch", async () => {
-  for (const fail of [{ tests: true }, { backup: true }, { dirty: true }, { behind: true }]) {
+test("deploy: nothing is pushed on a red test, no backup, unsaved work, an old branch or no review", async () => {
+  for (const fail of [{ tests: true }, { backup: true }, { dirty: true }, { behind: true }, { unreviewed: true }, { stale: true }]) {
     const w = world(fail);
     assert.equal(await deploy(w.io), "stopped", JSON.stringify(fail));
     assert.deepEqual(w.pushed, [], JSON.stringify(fail));
