@@ -275,7 +275,7 @@ function ComingSoon() {
       </button>
       <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
         {[5, 6, 7, 2].map((i) => (
-          <button key={i} type="button" onClick={() => setAt(i)} className="cursor-zoom-in overflow-hidden rounded-xl border border-border/60" aria-label={t("fleet.showcase.photos", { n: GALLERY_KNAUS.length })}>
+          <button key={i} type="button" onClick={() => setAt(i)} className="cursor-zoom-in overflow-hidden rounded-xl border border-border/60" aria-label={`${t("fleet.soon.title")} ${i + 1}/${GALLERY_KNAUS.length}`}>
             <Img src={GALLERY_KNAUS[i].src} alt={t("fleet.soon.title")} loading="lazy" sizes="(min-width: 1280px) 275px, 25vw" className="aspect-square w-full object-cover sm:aspect-[4/3]" />
           </button>
         ))}

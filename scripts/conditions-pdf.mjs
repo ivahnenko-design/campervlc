@@ -23,7 +23,9 @@ export const TRANSLATED = ["ru", "uk", "de", "it", "nl"];
 const SOURCES = {
   v10: { version: "2026-12-v10", rev: null },
   v9: { version: "2026-12-v9", rev: "b798090^" },
-  "v10-knaus": { version: "2026-12-v10", rev: null, knaus: true },
+  // 3f7db16 added the Portugal card hold and snow chains to the website conditions (7.2); the Spanish
+  // v10 blanks do not have them, so the translation must not either.
+  "v10-knaus": { version: "2026-12-v10", rev: "3f7db16^", knaus: true },
 };
 
 // The Knaus blank (scripts/contract-v9/build.py v10-knaus) differs from the McLouis one in what
