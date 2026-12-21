@@ -368,7 +368,6 @@ EN_KNAUS = {"freshWater": "Fresh water tank full (102 l)", "greyWater": "Grey wa
             "cassette": "Toilet cassette empty and clean", "gas": "Gas bottle for the hob (1)",
             "interiorClean": "Interior properly clean", "tyresLights": "Tyres and lights OK",
             "documents": "Vehicle documents on board (certified copies)", "keys": "Keys (1 set)",
-            "campingTable": "Camping table and 4 chairs",
             "kitchenware": "Kitchenware for 4 people", "bedding": "Pillows and blankets for 4 people",
             "bookedExtras": "Options booked", "cableHose": "Power cable and water hose"}
 if KNAUS:
@@ -558,11 +557,11 @@ layout = {
 layout_file = ROOT / "shared" / "contract-layout-v9.js"
 if KNAUS:
     # Its own layout. It must have every place the fill code (shared/contract-fill-v9.js) uses on
-    # the McLouis blank, less the 100 km box, the beach chairs row and the drawing, plus the Knaus fill-in lines.
+    # the McLouis blank, less the 100 km box, the camping table and beach chairs rows and the drawing, plus the Knaus fill-in lines.
     v9 = json.loads(re.search(r"export default (.*);\s*$", layout_file.read_text(), re.S).group(1))
     want = {
         "slots": set(v9["slots"]) | {"vehPlate", "pickupPlace", "a1_plate", "a2_plate"},
-        "boxes": set(v9["boxes"]) - {"km_100"} - {p + "beachChairs" for p in ("a1_y_", "a1_n_", "a2_y_", "a2_n_")},
+        "boxes": set(v9["boxes"]) - {"km_100"} - {p + k for p in ("a1_y_", "a1_n_", "a2_y_", "a2_n_") for k in ("campingTable", "beachChairs")},
         "areas": set(v9["areas"]) - {"a1_drawing", "a2_drawing"},
     }
     bad = [f"{k}: missing {sorted(want[k] - set(layout[k]))} extra {sorted(set(layout[k]) - want[k])}" for k in want if want[k] != set(layout[k])]

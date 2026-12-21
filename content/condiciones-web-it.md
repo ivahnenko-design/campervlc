@@ -44,6 +44,20 @@ Queste sono le condizioni del contratto che firmerai al ritiro del camper. Le pu
 
 Le opzioni (bicicletta, SUP, barbecue, conducente aggiuntivo, ecc.) e i relativi prezzi sono indicati nel calcolatore di prenotazione; a questi prezzi si aggiunge l'IVA (21 %).
 
+## Knaus Boxlife 600 DQ (Alicante): cosa cambia
+
+Quanto sopra su chilometraggio, veicolo, ritiro e dotazione riguarda il McLouis. Per il Knaus cambia questo:
+
+- Veicolo: Knaus Boxlife 600 DQ Platinum Selection, cambio automatico, 4 posti viaggio e 4 posti letto, diesel. Altezza e carico massimo come da scheda tecnica (altezza 2,84 m).
+- Ritiro e riconsegna: Calle Bailarín José Espadero, 7A, 03015 Alicante, tutti i giorni dalle 9:00 alle 20:00. Puoi lasciare la tua auto nel parcheggio.
+- Primo giorno di ritiro: 30 dicembre 2026.
+- Chilometraggio: 200 km inclusi a notte, senza opzioni di estensione. L'eccedenza costa 0,30 € / km.
+- Extra: solo biancheria da letto, asciugamani, conducente aggiuntivo e animale, agli stessi prezzi.
+- Riscaldamento e acqua calda con riscaldatore diesel alimentato dal serbatoio del carburante. Una bombola di gas, solo per cucinare.
+- Frigorifero e congelatore con batteria da 150 Ah. Doccia e WC.
+- Non ha aria condizionata, tavolo e sedie da campeggio, ombrellone, sedie da spiaggia né catene da neve.
+- Cauzione: 900 €, come per il McLouis.
+
 ## Condizioni generali
 
 ### 1. Ambito di applicazione e legge applicabile

@@ -44,6 +44,20 @@ Dies sind die Vertragsbedingungen, die Sie bei der Abholung des Wohnmobils unter
 
 Die Optionen (Fahrrad, SUP, Grill, Zusatzfahrer usw.) und ihre Preise werden im Buchungsrechner angezeigt; zu diesen Preisen kommt die MwSt. (21 %) hinzu.
 
+## Knaus Boxlife 600 DQ (Alicante): was anders ist
+
+Die Angaben oben zu Kilometern, Fahrzeug, Abholung und Ausstattung gelten für den McLouis. Beim Knaus ist Folgendes anders:
+
+- Fahrzeug: Knaus Boxlife 600 DQ Platinum Selection, Automatikgetriebe, 4 Sitzplätze und 4 Schlafplätze, Diesel. Höhe und maximale Zuladung laut technischem Datenblatt (Höhe 2,84 m).
+- Abholung und Rückgabe: Calle Bailarín José Espadero, 7A, 03015 Alicante, täglich von 9:00 bis 20:00 Uhr. Dein Auto kannst du auf dem Parkplatz stehen lassen.
+- Erster Abholtag: 30. Dezember 2026.
+- Kilometer: 200 km pro Nacht inklusive, ohne Erweiterungsoptionen. Mehrkilometer kosten 0,30 € / km.
+- Extras: nur Bettwäsche, Handtücher, Zusatzfahrer und Haustier, zu denselben Preisen.
+- Heizung und Warmwasser über eine Dieselheizung, versorgt aus dem Kraftstofftank. Eine Gasflasche, nur zum Kochen.
+- Kühlschrank und Gefrierfach mit 150-Ah-Batterie. Dusche und WC.
+- Ohne Klimaanlage, Campingtisch und Campingstühle, Sonnenschirm, Strandstühle und Schneeketten.
+- Kaution: 900 €, wie beim McLouis.
+
 ## Allgemeine Bedingungen
 
 ### 1. Anwendungsbereich und anwendbares Recht

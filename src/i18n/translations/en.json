@@ -141,22 +141,7 @@
     "city_choose": "Where do you want to pick up the camper?",
     "subtitle_multi": "Each camper is picked up in its own city. Choose the city first, then check that camper's free dates.",
     "title_multi": "Our campers",
-    "soon": {
-      "eyebrow": "Coming soon · Alicante",
-      "title": "Knaus Boxlife 600 DQ",
-      "text": "Our second camper van, brand new, for 4 people, with pick-up in Alicante. Bookings open soon.",
-      "chips": [
-        "4 travel seats and 4 berths",
-        "5.99 m long · 2.84 m high",
-        "Automatic gearbox",
-        "Truma diesel heating",
-        "84 l compressor fridge",
-        "Bathroom with shower and WC",
-        "Reversing camera and awning"
-      ],
-      "cta": "I want to be among the first to book",
-      "wa": "Hi! I'm interested in the Knaus Boxlife 600 DQ in Alicante. Please let me know when it can be booked."
-    }
+    "available_from": "Available from {{date}}"
   },
   "how": {
     "title": "How It Works",
@@ -219,7 +204,7 @@
     "form_phone": "Phone / WhatsApp",
     "form_adults": "Adults",
     "form_children": "Children",
-    "form_max_capacity": "Maximum 5 people total",
+    "form_max_capacity": "Maximum {{n}} people total",
     "form_message": "Message (optional)",
     "form_submit": "Continue to payment →",
     "form_required": "This field is required",
@@ -245,7 +230,8 @@
     "mountain_note": "From 1 November to 31 March chains are required for these countries: €40 + VAT per trip. You also need our written permission before leaving Spain.",
     "portugal_question": "Are you going to Portugal?",
     "portugal_note": "Many roads there charge tolls electronically by number plate. At handover, together with the deposit, we hold another €{{amount}} on your card and release it once you show the tolls are paid.",
-    "portugal_hold": "Portugal hold at handover"
+    "portugal_hold": "Portugal hold at handover",
+    "available_from": "First pick-up day in {{city}}: {{date}}."
   },
   "extras": {
     "title": "Optional extras",
@@ -347,11 +333,11 @@
     "q3": "Is insurance included?",
     "a3": "Yes. Fully comprehensive insurance is included in the price, with a deductible of 900 €.",
     "q4": "Where is the motorhome picked up and returned?",
-    "a4": "Pick-up and return are at Camí del Ribàs, 23, 46026 Valencia.",
+    "a4": "The McLouis is picked up and returned at Camí del Ribàs, 23, 46026 Valencia. The Knaus at Calle Bailarín José Espadero, 7A, 03015 Alicante, every day from 9:00 to 20:00.",
     "q5": "Can I bring pets?",
     "a5": "Yes, pets are welcome for a supplement of 50 € + VAT (60.50 €) per booking. You are responsible for any damage they cause, and smoking is not allowed in the vehicle.",
     "q6": "How many kilometers are included?",
-    "a6": "100 km per rental night are included. You can extend it to 200 km/night for 20 € + VAT (24.20 €) a night or to unlimited mileage for 40 € + VAT (48.40 €) a night. Kilometres above the allowance cost 0.30 €/km.",
+    "a6": "McLouis (Valencia): 100 km per rental night included. You can extend it to 200 km/night for 20 € + VAT (24.20 €) a night or to unlimited mileage for 40 € + VAT (48.40 €) a night. Knaus (Alicante): 200 km per night included, with no extension options. On both, each kilometre above the allowance costs 0.30 €.",
     "q7": "What's the minimum stay?",
     "a7": "Low and mid season: 3 nights. High season: 4 nights. Peak season (August and Christmas): 5 nights. The calculator shows the minimum for your dates.",
     "q8": "Can I pay by card?",
@@ -372,14 +358,15 @@
     "map_alt": "Map showing Camper Retreat VLC at Camí del Ribàs, 23, Valencia",
     "map_credit": "Map © OpenStreetMap contributors",
     "soon_title": "Online booking coming soon",
-    "soon_desc": "For now, drop us a WhatsApp message and we confirm availability in minutes."
+    "soon_desc": "For now, drop us a WhatsApp message and we confirm availability in minutes.",
+    "alc_hours": "Alicante: every day from 9:00 to 20:00"
   },
   "meta": {
     "title": "Campervan & Motorhome Hire in Spain, from Valencia | Camper Retreat VLC",
     "description": "Rent our McLouis Yearling 89G motorhome in Valencia for up to 5 people from €99/night. Kitchenware, gas and comprehensive insurance included. Book online."
   },
   "footer": {
-    "tagline": "Motorhome rental in Valencia. Pick-up at Camí del Ribàs, 23.",
+    "tagline": "Motorhome rental in Valencia and Alicante. Pick-up at Camí del Ribàs, 23 (Valencia) and Calle Bailarín José Espadero, 7A (Alicante).",
     "privacy": "Privacy policy",
     "terms": "Terms and conditions",
     "conditions": "Conditions and rates",
@@ -446,7 +433,7 @@
     "s1_title": "Parties",
     "s1_body": "This agreement is between Camper Retreat S.L. (CIF B56742075, Calle Donoso Cortés 26, 5.º izq., 03012 Alicante, Spain) as lessor and the customer making the booking as lessee.",
     "s2_title": "Subject matter",
-    "s2_body": "Rental of the leisure vehicle McLouis Yearling 89G for private tourist use for the period stated in the booking.",
+    "s2_body": "Rental of the motorhome chosen in the booking (McLouis Yearling 89G in Valencia or Knaus Boxlife 600 DQ in Alicante) for private tourist use for the stated period.",
     "s3_title": "Driver requirements",
     "s3_body": "The main driver and each additional driver must be at least 25 years old and hold a category B driving licence for more than 2 years, and must present a valid ID or passport at pick-up.",
     "s4_title": "Prices and payment",
@@ -492,7 +479,7 @@
     "title": "Booking confirmed!",
     "desc": "Thank you. We'll email you the details shortly.",
     "deposit_paid": "Deposit (50%) paid",
-    "pickup_note": "The remaining 50% is due on pickup of the campervan in Valencia.",
+    "pickup_note": "The remaining 50% is due when you pick up the motorhome.",
     "paid_full": "Payment received in full",
     "no_balance": "Balance due on pickup: €0. Nothing left to pay.",
     "email_note": "Check your inbox for the confirmation email.",
@@ -608,5 +595,47 @@
     "banner_used": "You are logged in",
     "hint_used": "The login discount was already used on a previous booking",
     "err_too_many_requests": "Too many attempts. Wait a little and try again."
+  },
+  "fleetAlc": {
+    "showcase": {
+      "headline": "Motorhome in Alicante. Automatic gearbox."
+    },
+    "quick": {
+      "seats": "4 travel seats",
+      "beds": "4 berths",
+      "dims": "5.99 × 2.84 m",
+      "dimsLabel": "Length × height"
+    },
+    "specs": {
+      "bed1": "Fixed rear bed",
+      "bed2": "Front drop-down bed"
+    },
+    "tech": {
+      "engineValue": "Diesel",
+      "transmissionValue": "Automatic",
+      "freshWaterValue": "102 L",
+      "fridge": "84 l fridge and freezer, run on a 150 Ah battery"
+    },
+    "equip": {
+      "bedKit": "Bed kit",
+      "bedKitItems": "Pillows and blankets for 4 people",
+      "kitchen": "Kitchen kit",
+      "kitchenItems": "Kitchenware for 4 people. Gas hob.",
+      "outdoor": "Awning and reversing camera",
+      "climate": "Heating and hot water",
+      "climateItems": "Diesel heater that runs off the fuel tank",
+      "solar": "150 Ah battery for fridge and freezer",
+      "water": "Shower and toilet",
+      "pet": "Pets: 50 € + VAT (60.50 €) per booking"
+    },
+    "included": {
+      "km": "200 km per rental night included",
+      "parking": "Free parking for your car at the pick-up point",
+      "gasBottles": "1 gas bottle included, for the hob only",
+      "toiletCapsules": "Toilet capsules included"
+    },
+    "sections": {
+      "note": "Pick-up at Calle Bailarín José Espadero, 7A, 03015 Alicante, every day from 9:00 to 20:00. Full walkthrough at handover."
+    }
   }
 }

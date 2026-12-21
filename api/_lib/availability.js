@@ -3,7 +3,7 @@
 // booking calendar, so the two never disagree about a day.
 // Each camper has its own calendar: only its bookings and its Yescapa listing count.
 import { hasOpenPendingChange, occupiedDays } from "../../shared/booking-changes.js";
-import { DEFAULT_VEHICLE_ID, vehicleOf } from "../../shared/vehicles.js";
+import { DEFAULT_VEHICLE_ID, daysBeforeAvailable, vehicleOf } from "../../shared/vehicles.js";
 import { blockedDays, createBlockStore } from "./blocks.js";
 import { yescapaFeedUrl } from "./vehicles.js";
 
@@ -98,6 +98,8 @@ export function pendingChangeDays(bookings, vehicleId, nowMs) {
  */
 export async function loadBlockedDates({ bookings, exceptBookingId, vehicleId = DEFAULT_VEHICLE_ID, fetchImpl = fetch, env = process.env, loadBlocks = () => createBlockStore().list() }) {
   const dates = bookedDays(bookings, { vehicleId, exceptBookingId });
+  // Before the camper's first rental day nothing can be booked or moved to.
+  for (const day of daysBeforeAvailable(vehicleId)) dates.add(day);
   // Unreadable closed days = an incomplete calendar, same as a dead Yescapa feed: no new dates are
   // approved, while the site's own bookings above still count for the payment re-check.
   let blocksOk = false;

@@ -1,3 +1,4 @@
+import { useChosenCamper } from "@/lib/vehicle-choice";
 import { track } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
 import { MapPin, Instagram, MessageCircle, Clock, Navigation, ExternalLink } from "lucide-react";
@@ -12,10 +13,14 @@ import {
   MAPS_OPEN_URL,
   MAPS_ROUTE_URL,
 } from "@/lib/constants";
+import { DEFAULT_VEHICLE_ID, activeVehicles } from "../../shared/vehicles.js";
+
+// Pickup places besides Valencia (PICKUP_ADDRESS).
+const otherPickups = activeVehicles().filter((v) => v.id !== DEFAULT_VEHICLE_ID);
 
 export function Contact() {
   const { t } = useTranslation();
-  const waLink = buildWhatsAppLink("Hola, me interesa alquilar la camper en Valencia.");
+  const waLink = buildWhatsAppLink(`Hola, me interesa alquilar la camper en ${useChosenCamper().vehicle.city.es}.`);
 
   return (
     <section id="contact" className="py-24 sm:py-32 border-t border-border/40">
@@ -36,7 +41,11 @@ export function Contact() {
                 <MapPin className="mt-0.5 h-5 w-5 text-primary" />
                 <span className="text-foreground">
                   <span className="block text-xs uppercase tracking-wider text-muted-foreground">{t("contact.pickup")}</span>
-                  <span className="font-mono-num">{PICKUP_ADDRESS}</span>
+                  <span className="block font-mono-num">{PICKUP_ADDRESS}</span>
+                  {otherPickups.map((v) => (
+                    <span key={v.id} className="mt-2 block font-mono-num">{v.pickupAddress}</span>
+                  ))}
+                  {otherPickups.length > 0 && <span className="block text-xs text-muted-foreground">{t("contact.alc_hours")}</span>}
                 </span>
               </li>
               <li>

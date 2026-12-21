@@ -1,3 +1,4 @@
+import { useChosenCamper } from "@/lib/vehicle-choice";
 import { track } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
 import { COOKIE_SETTINGS_LABEL, openCookieSettings } from "@/components/CookieBanner";
@@ -12,6 +13,7 @@ import { DEFAULT_LANGUAGE, normalizeLanguage } from "@/i18n/language";
 import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
 
 export function Footer() {
+  const city = useChosenCamper().vehicle.city.es;
   const { t, i18n } = useTranslation();
   const lang = normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE;
   const guidesLabel = guidesUi(lang).label;
@@ -60,7 +62,7 @@ export function Footer() {
               </a>
               <a
                 onClick={() => track("contact_whatsapp", { place: "footer" })}
-                href={buildWhatsAppLink("Hola, me interesa alquilar la camper en Valencia.")}
+                href={buildWhatsAppLink(`Hola, me interesa alquilar la camper en ${city}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"

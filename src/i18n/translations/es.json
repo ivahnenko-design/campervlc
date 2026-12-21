@@ -141,22 +141,7 @@
     "city_choose": "¿Dónde quieres recoger la autocaravana?",
     "subtitle_multi": "Cada autocaravana se recoge en su ciudad. Elige primero la ciudad y luego mira las fechas libres de esa autocaravana.",
     "title_multi": "Nuestras autocaravanas",
-    "soon": {
-      "eyebrow": "Próximamente · Alicante",
-      "title": "Knaus Boxlife 600 DQ",
-      "text": "Nuestra segunda camper, nueva, para 4 personas, con recogida en Alicante. Pronto abrimos las reservas.",
-      "chips": [
-        "4 plazas para viajar y 4 para dormir",
-        "5,99 m de largo · 2,84 m de alto",
-        "Cambio automático",
-        "Calefacción diésel Truma",
-        "Nevera de compresor de 84 l",
-        "Baño con ducha y WC",
-        "Cámara de marcha atrás y toldo"
-      ],
-      "cta": "Quiero reservarla de las primeras",
-      "wa": "Hola. Me interesa la Knaus Boxlife 600 DQ en Alicante. Avisadme cuando se pueda reservar."
-    }
+    "available_from": "Disponible desde el {{date}}"
   },
   "how": {
     "title": "Cómo Funciona",
@@ -219,7 +204,7 @@
     "form_phone": "Teléfono / WhatsApp",
     "form_adults": "Adultos",
     "form_children": "Niños",
-    "form_max_capacity": "Máximo 5 personas en total",
+    "form_max_capacity": "Máximo {{n}} personas en total",
     "form_message": "Mensaje (opcional)",
     "form_submit": "Continuar al pago →",
     "form_required": "Este campo es obligatorio",
@@ -245,7 +230,8 @@
     "mountain_note": "Del 1 de noviembre al 31 de marzo las cadenas son obligatorias para estos países: 40 € + IVA por viaje. Para salir de España necesitas nuestra autorización previa por escrito.",
     "portugal_question": "¿Vas a Portugal?",
     "portugal_note": "Allí muchas autopistas cobran el peaje de forma electrónica por la matrícula. En la entrega, junto con la fianza, retenemos {{amount}} € más en tu tarjeta y los liberamos cuando nos enseñes el pago.",
-    "portugal_hold": "Retención por Portugal en la entrega"
+    "portugal_hold": "Retención por Portugal en la entrega",
+    "available_from": "Primer día de recogida en {{city}}: {{date}}."
   },
   "extras": {
     "title": "Extras opcionales",
@@ -347,11 +333,11 @@
     "q3": "¿Está incluido el seguro?",
     "a3": "Sí. El seguro a todo riesgo está incluido en el precio, con una franquicia de 900 €.",
     "q4": "¿Dónde se recoge y entrega la autocaravana?",
-    "a4": "La recogida y la devolución son en Camí del Ribàs, 23, 46026 Valencia.",
+    "a4": "La McLouis se recoge y se devuelve en Camí del Ribàs, 23, 46026 Valencia. La Knaus, en Calle Bailarín José Espadero, 7A, 03015 Alicante, todos los días de 9:00 a 20:00.",
     "q5": "¿Puedo llevar mascotas?",
     "a5": "Sí, las mascotas son bienvenidas con un suplemento de 50 € + IVA (60,50 €) por reserva. Respondes de los daños que causen y no se puede fumar en el vehículo.",
     "q6": "¿Cuántos kilómetros están incluidos?",
-    "a6": "Incluye 100 km por noche de alquiler. Puedes ampliarlos hasta 200 km/noche por 20 € + IVA (24,20 €) la noche o a kilometraje ilimitado por 40 € + IVA (48,40 €) la noche. Los kilómetros por encima de lo incluido cuestan 0,30 €/km.",
+    "a6": "McLouis (Valencia): 100 km por noche de alquiler incluidos. Puedes ampliarlos hasta 200 km/noche por 20 € + IVA (24,20 €) la noche o a kilometraje ilimitado por 40 € + IVA (48,40 €) la noche. Knaus (Alicante): 200 km por noche incluidos, sin opciones de ampliación. En las dos, cada kilómetro por encima de lo incluido cuesta 0,30 €.",
     "q7": "¿Cuál es la estancia mínima?",
     "a7": "Temporada baja y media: 3 noches. Temporada alta: 4 noches. Temporada súper alta (agosto y Navidad): 5 noches. El calculador muestra el mínimo para tus fechas.",
     "q8": "¿Puedo pagar con tarjeta?",
@@ -372,14 +358,15 @@
     "map_alt": "Mapa con la ubicación de Camper Retreat VLC en Camí del Ribàs, 23, Valencia",
     "map_credit": "Mapa © colaboradores de OpenStreetMap",
     "soon_title": "Reservas online próximamente",
-    "soon_desc": "Por ahora, escríbenos por WhatsApp y te confirmamos disponibilidad en minutos."
+    "soon_desc": "Por ahora, escríbenos por WhatsApp y te confirmamos disponibilidad en minutos.",
+    "alc_hours": "Alicante: todos los días de 9:00 a 20:00"
   },
   "meta": {
     "title": "Alquiler de autocaravanas y campers en Valencia | Camper Retreat VLC",
     "description": "Alquiler de autocaravanas en Valencia desde 99 €/noche: McLouis Yearling 89G para 5 personas, una caravana con motor, ducha y A/C. Menaje, gas y seguro a todo riesgo incluidos."
   },
   "footer": {
-    "tagline": "Alquiler de autocaravana en Valencia. Recogida en Camí del Ribàs, 23.",
+    "tagline": "Alquiler de autocaravanas en Valencia y Alicante. Recogida en Camí del Ribàs, 23 (Valencia) y Calle Bailarín José Espadero, 7A (Alicante).",
     "privacy": "Política de privacidad",
     "terms": "Términos y condiciones",
     "conditions": "Condiciones y tarifas",
@@ -446,7 +433,7 @@
     "s1_title": "Partes",
     "s1_body": "El presente contrato se celebra entre Camper Retreat S.L. (CIF B56742075, Calle Donoso Cortés 26, 5.º izq., 03012 Alicante, España) como arrendador y el cliente que efectúa la reserva como arrendatario.",
     "s2_title": "Objeto",
-    "s2_body": "Alquiler del vehículo de ocio McLouis Yearling 89G para uso turístico privado por el período indicado en la reserva.",
+    "s2_body": "Alquiler de la autocaravana elegida en la reserva (McLouis Yearling 89G en Valencia o Knaus Boxlife 600 DQ en Alicante) para uso turístico privado por el período indicado.",
     "s3_title": "Requisitos del conductor",
     "s3_body": "El conductor principal y cada conductor adicional deben tener al menos 25 años y un permiso de conducir de categoría B con más de 2 años de antigüedad, y presentar DNI o pasaporte en vigor en el momento de la recogida.",
     "s4_title": "Precios y pago",
@@ -492,7 +479,7 @@
     "title": "¡Reserva confirmada!",
     "desc": "Gracias. Te enviaremos los detalles por correo en breve.",
     "deposit_paid": "Depósito (50%) pagado",
-    "pickup_note": "El 50% restante se paga al recoger la autocaravana en Valencia.",
+    "pickup_note": "El 50% restante se paga al recoger la autocaravana.",
     "paid_full": "Pago completo recibido",
     "no_balance": "Pendiente al recoger: 0 €. No queda nada por pagar.",
     "email_note": "Revisa tu bandeja de entrada: te hemos enviado la confirmación.",
@@ -608,5 +595,47 @@
     "banner_used": "Sesión iniciada",
     "hint_used": "El descuento por iniciar sesión ya se usó en una reserva anterior",
     "err_too_many_requests": "Demasiados intentos. Espera un poco y vuelve a intentarlo."
+  },
+  "fleetAlc": {
+    "showcase": {
+      "headline": "Autocaravana en Alicante. Con cambio automático."
+    },
+    "quick": {
+      "seats": "4 plazas de viaje",
+      "beds": "4 plazas para dormir",
+      "dims": "5,99 × 2,84 m",
+      "dimsLabel": "Largo × alto"
+    },
+    "specs": {
+      "bed1": "Cama trasera fija",
+      "bed2": "Cama delantera abatible"
+    },
+    "tech": {
+      "engineValue": "Diésel",
+      "transmissionValue": "Automática",
+      "freshWaterValue": "102 L",
+      "fridge": "Nevera de 84 l y congelador, con batería de 150 Ah"
+    },
+    "equip": {
+      "bedKit": "Kit de cama",
+      "bedKitItems": "Almohadas y mantas para 4 personas",
+      "kitchen": "Kit de cocina",
+      "kitchenItems": "Menaje de cocina para 4 personas. Cocina de gas.",
+      "outdoor": "Toldo y cámara de marcha atrás",
+      "climate": "Calefacción y agua caliente",
+      "climateItems": "Calefactor diésel que usa el depósito de combustible",
+      "solar": "Batería de 150 Ah para nevera y congelador",
+      "water": "Ducha y WC",
+      "pet": "Mascotas: 50 € + IVA (60,50 €) por reserva"
+    },
+    "included": {
+      "km": "200 km por noche de alquiler incluidos",
+      "parking": "Aparcamiento gratuito para tu coche en el punto de recogida",
+      "gasBottles": "1 bombona de gas incluida, solo para cocinar",
+      "toiletCapsules": "Cápsulas para el WC incluidas"
+    },
+    "sections": {
+      "note": "Recogida en Calle Bailarín José Espadero, 7A, 03015 Alicante, todos los días de 9:00 a 20:00. Entrega con explicación completa."
+    }
   }
 }

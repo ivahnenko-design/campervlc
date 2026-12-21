@@ -36,6 +36,8 @@ export const VEHICLE_PRICING = {
   "alc-partner": {
     prices: { low: 90, mid: 120, high: 135, super: 155 },
     kmPerNight: 200,
+    // The only extras offered on it (owner, 2026-12-21); no mileage plans.
+    extras: ["cleaning_fee", "bedding", "towels", "extra_driver", "pet"],
   },
 };
 
@@ -295,8 +297,10 @@ export const EXCLUSIVE_EXTRA_GROUPS = [
  * the camper includes fewer than 200 km per night (the Knaus already has 200).
  */
 export function extrasFor(vehicleId) {
-  const { kmPerNight: km, snowChains } = pricingFor(vehicleId);
-  return EXTRAS.filter((e) => !(e.id === "km_200" && km >= 200) && !(e.id === "snow_chains" && !snowChains));
+  const { kmPerNight: km, snowChains, extras: only } = pricingFor(vehicleId);
+  return EXTRAS.filter(
+    (e) => (!only || only.includes(e.id)) && !(e.id === "km_200" && km >= 200) && !(e.id === "snow_chains" && !snowChains),
+  );
 }
 
 // Extra card hold for a trip to Portugal (electronic tolls), taken at handover

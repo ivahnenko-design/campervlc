@@ -71,6 +71,10 @@ export default async function handler(req, res) {
     // One cache per camper; vehicle 1 keeps its old file name.
     const synced = {};
     for (const v of activeVehicles()) {
+      if (!yescapaFeedUrl(v.id)) {
+        console.warn(`Yescapa sync: no feed for ${v.id}, skipped`);
+        continue;
+      }
       const dates = await fetchYescapaDates(v.id);
       const name = v.id === DEFAULT_VEHICLE_ID ? "campervlc-yescapa-cache.json" : `campervlc-yescapa-cache-${v.id}.json`;
       await blobStore.put(name, { vehicleId: v.id, dates, updatedAt: new Date().toISOString() });

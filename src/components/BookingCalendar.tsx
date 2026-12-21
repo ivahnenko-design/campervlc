@@ -19,7 +19,7 @@ import { SectionHeader } from "./Fleet";
 import { EXCLUSIVE_EXTRA_GROUPS, EXTRAS, type ExtraId } from "@/data/fleet";
 import { useChosenCamper } from "@/lib/vehicle-choice";
 import { CitySwitch } from "./CitySwitch";
-import { DEFAULT_VEHICLE_ID } from "../../shared/vehicles.js";
+import { DEFAULT_VEHICLE_ID, cityName, daysBeforeAvailable } from "../../shared/vehicles.js";
 import {
   asksMountainTrip,
   PORTUGAL_HOLD_EUR,
@@ -79,11 +79,11 @@ function useBookedSet(vehicleId: string) {
   });
 
   return useMemo(() => {
-    const set = new Set<string>();
+    const set = new Set<string>(daysBeforeAvailable(vehicleId));
     for (const d of data?.dates ?? []) set.add(d);
     for (const d of own?.dates ?? []) set.add(d);
     return set;
-  }, [data, own]);
+  }, [data, own, vehicleId]);
 }
 
 interface BookingDraft {
@@ -525,6 +525,14 @@ export function BookingCalendar() {
             <p className="mt-2 text-xs text-muted-foreground">
               {t("booking.min_notice", { hours: MIN_NOTICE_HOURS })}
             </p>
+            {camper.vehicle.availableFrom && isBefore(today, parseISO(camper.vehicle.availableFrom)) && (
+              <p className="mt-1 text-xs text-primary/80">
+                {t("booking.available_from", {
+                  city: cityName(camper.vehicle, i18n.language),
+                  date: fmtDate(parseISO(camper.vehicle.availableFrom)),
+                })}
+              </p>
+            )}
           </div>
 
           {/* Summary: last on phones so the extras come before the pay button; on wide screens
@@ -857,7 +865,7 @@ export function BookingCalendar() {
             {/* Guest form (shown after "Pay deposit" click) */}
             {showForm && canSubmit && (
               <>
-                <GuestForm onSubmit={handleGuestSubmit} isLoading={checkoutLoading} />
+                <GuestForm onSubmit={handleGuestSubmit} isLoading={checkoutLoading} capacity={camper.capacity} />
                 {checkoutError && (
                   <p className="mt-2 text-center text-xs text-rose-500">{checkoutError}</p>
                 )}

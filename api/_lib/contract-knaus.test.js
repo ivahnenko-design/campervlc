@@ -28,7 +28,7 @@ const knaus = {
 };
 const mclouis = { ...knaus, id: "m1", vehicleId: "vlc-yearling" };
 const data = { fullName: "Juan Pérez", docType: "passport", docNumber: "PA1" };
-const checkin = { datetime: "2027-01-10T10:05", odometerKm: 1000, fuel: 4, checklist: { kitchenware: true, gas: false, campingTable: true }, marks: [], notes: "", photos: [] };
+const checkin = { datetime: "2027-01-10T10:05", odometerKm: 1000, fuel: 4, checklist: { kitchenware: true, gas: false, bedding: true }, marks: [], notes: "", photos: [] };
 const at = Date.parse("2027-01-10T09:00:00Z");
 
 const ticksOn = (pieces, L) => (k) => pieces.some((x) => x.kind === "tick" && L.boxes[k] && x.page === L.boxes[k].page && x.cx === L.boxes[k].cx && x.cy === L.boxes[k].cy);
@@ -80,7 +80,7 @@ test("Knaus blank: Knaus header, 200 km, Alicante line, annex rows = CHECKLIST_K
   assert.deepEqual(rows.slice(0, CHECKLIST_KNAUS.length), CHECKLIST_KNAUS.map((c) => c.es));
   assert.ok(rows.includes("Bombona de gas para la cocina (1)"));
   // The Knaus has no living-area air conditioning, no beach chairs (owner, 2026-12-21).
-  for (const w of ["por confirmar", "aire acondicionado", "air conditioning", "Sillas de playa", "dos bombonas"]) assert.ok(!html.includes(w), w);
+  for (const w of ["por confirmar", "aire acondicionado", "air conditioning", "Sillas de playa", "sillas de camping", "dos bombonas"]) assert.ok(!html.includes(w), w);
   // McLouis v10 blank still McLouis.
   const v10 = readFileSync(new URL("scripts/contract-v9/contrato-v10.html", root), "utf8");
   assert.match(v10, /McLouis Yearling 89 · 1022 MPG/);
@@ -91,7 +91,7 @@ test("Knaus pieces: ticks land on the Knaus rows, 200 km/night ticked and totall
   const L = LAYOUT_V10_KNAUS;
   const p = piecesV9({ contract: knaus, data, at, city: "Alicante", checkin });
   const ticked = ticksOn(p, L);
-  assert.ok(ticked("a1_y_kitchenware") && ticked("a1_n_gas") && ticked("a1_y_campingTable"));
+  assert.ok(ticked("a1_y_kitchenware") && ticked("a1_n_gas") && ticked("a1_y_bedding"));
   assert.ok(ticked("km_200") && !ticked("km_unlimited"));
   assert.equal(textOn(p, L)("kmTotal"), "600 km"); // 3 nights x 200
   // Not on McLouis positions where those differ.

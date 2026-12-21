@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   DEFAULT_VEHICLE_ID,
   VEHICLES,
   activeVehicles,
+  daysBeforeAvailable,
   isActiveVehicleId,
   normalizePlate,
   vehicleByCity,
@@ -17,15 +19,41 @@ import { holdDays, holdOwner } from "./holds.js";
 const ICS = (start, end) =>
   `BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:${start}\r\nDTEND;VALUE=DATE:${end}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
 
-test("registry: vehicle 1 is the only active camper for now", () => {
+test("registry: both campers are active, the Knaus opens on 2026-12-30", () => {
   assert.equal(DEFAULT_VEHICLE_ID, "vlc-yearling");
-  assert.deepEqual(activeVehicles().map((v) => v.id), ["vlc-yearling"]);
-  assert.ok(VEHICLES.some((v) => v.id === "alc-partner" && !v.active));
-  assert.equal(isActiveVehicleId("vlc-yearling"), true);
-  assert.equal(isActiveVehicleId("alc-partner"), false);
+  assert.deepEqual(activeVehicles().map((v) => v.id), ["vlc-yearling", "alc-partner"]);
+  assert.equal(isActiveVehicleId("alc-partner"), true);
   assert.equal(isActiveVehicleId("nope"), false);
   assert.equal(vehicleByCity("valencia")?.id, "vlc-yearling");
-  assert.equal(vehicleByCity("alicante"), null); // inactive
+  assert.equal(vehicleByCity("alicante")?.id, "alc-partner");
+  assert.equal(VEHICLES.find((v) => v.id === "alc-partner").availableFrom, "2026-12-30");
+  assert.deepEqual(daysBeforeAvailable("vlc-yearling"), []);
+  const closed = daysBeforeAvailable("alc-partner");
+  assert.equal(closed.at(-1), "2026-12-29");
+  assert.ok(closed.includes("2026-12-21") && !closed.includes("2026-12-30"));
+});
+
+test("availability: days before the first rental day are taken (checkout, changes, payment)", async () => {
+  const fetchImpl = async () => ({ ok: true, text: async () => "" });
+  const env = { YESCAPA_ICS_URL_ALC: "https://alc" };
+  const load = (vehicleId) => loadBlockedDates({ bookings: [], loadBlocks: async () => [], vehicleId, fetchImpl, env });
+  const knaus = (await load("alc-partner")).dates;
+  assert.ok(knaus.has("2026-12-29") && !knaus.has("2026-12-30") && !knaus.has("2027-01-02"));
+  assert.equal((await load("vlc-yearling")).dates.size, 0);
+});
+
+test("Knaus page texts: every language has the same keys and no McLouis facts", () => {
+  const read = (l) => JSON.parse(readFileSync(new URL(`../../src/i18n/translations/${l}.json`, import.meta.url), "utf8")).fleetAlc;
+  const keys = (o, p = "") => Object.entries(o).flatMap(([k, v]) => (typeof v === "string" ? [p + k] : keys(v, `${p}${k}.`)));
+  const es = keys(read("es")).sort();
+  // Every text the component would otherwise take from the McLouis "fleet.*".
+  for (const k of ["showcase.headline", "quick.seats", "quick.beds", "quick.dims", "tech.engineValue", "tech.transmissionValue",
+    "tech.freshWaterValue", "tech.fridge", "included.km", "included.parking", "included.gasBottles", "included.toiletCapsules", "sections.note"])
+    assert.ok(es.includes(k), k);
+  for (const l of ["es", "en", "de", "it", "nl", "ru", "uk"]) {
+    assert.deepEqual(keys(read(l)).sort(), es, l);
+    assert.doesNotMatch(JSON.stringify(read(l)), /McLouis|Valencia|Валенс|100 km|100 км|163|Smart TV|\u2014|\u2013/, l);
+  }
 });
 
 test("vehicleOf: old records without vehicleId belong to vehicle 1", () => {

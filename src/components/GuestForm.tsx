@@ -6,31 +6,32 @@ import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
 import { readDraft, saveDraft } from "@/lib/booking-draft";
 
-const MAX_CAPACITY = 5;
 
-const schema = z
+/** Adults and children together must fit the chosen camper. */
+const schemaFor = (capacity: number) => z
   .object({
     firstName: z.string().min(1),
     lastName: z.string().min(1),
     email: z.string().email(),
     phone: z.string().min(6),
-    adults: z.coerce.number().int().min(1).max(MAX_CAPACITY),
-    children: z.coerce.number().int().min(0).max(MAX_CAPACITY - 1),
+    adults: z.coerce.number().int().min(1).max(capacity),
+    children: z.coerce.number().int().min(0).max(capacity - 1),
     message: z.string().optional(),
   })
-  .refine((data) => data.adults + data.children <= MAX_CAPACITY, {
-    message: `Adults + children must not exceed ${MAX_CAPACITY}`,
+  .refine((data) => data.adults + data.children <= capacity, {
+    message: `Adults + children must not exceed ${capacity}`,
     path: ["children"],
   });
 
-export type GuestData = z.infer<typeof schema>;
+export type GuestData = z.infer<ReturnType<typeof schemaFor>>;
 
 interface GuestFormProps {
   onSubmit: (data: GuestData) => Promise<void>;
   isLoading: boolean;
+  capacity: number;
 }
 
-export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
+export function GuestForm({ onSubmit, isLoading, capacity }: GuestFormProps) {
   const { t } = useTranslation();
   const {
     register,
@@ -39,7 +40,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
     setValue,
     formState: { errors },
   } = useForm<GuestData>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(schemaFor(capacity)),
     // What was already typed, if the guest comes back from the payment page.
     defaultValues: { adults: 2, children: 0, ...readDraft<{ guest: GuestData }>().guest },
   });
@@ -52,8 +53,8 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
   const adultsValue = watch("adults");
   const childrenValue = watch("children");
 
-  const maxChildrenForAdults = Math.max(0, MAX_CAPACITY - (adultsValue || 1));
-  const maxAdultsForChildren = Math.max(1, MAX_CAPACITY - (childrenValue || 0));
+  const maxChildrenForAdults = Math.max(0, capacity - (adultsValue || 1));
+  const maxAdultsForChildren = Math.max(1, capacity - (childrenValue || 0));
 
   const adultsOptions = Array.from({ length: maxAdultsForChildren }, (_, i) => i + 1);
   const childrenOptions = Array.from({ length: maxChildrenForAdults + 1 }, (_, i) => i);
@@ -63,7 +64,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
       setValue("children", maxChildrenForAdults, { shouldValidate: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [adultsValue]);
+  }, [adultsValue, capacity]);
 
   useEffect(() => {
     if (adultsValue > maxAdultsForChildren) {
@@ -118,7 +119,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
       </Field>
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label={t("booking.form_adults")} error={errors.adults && t("booking.form_max_capacity")}>
+        <Field label={t("booking.form_adults")} error={errors.adults && t("booking.form_max_capacity", { n: capacity })}>
           <select
             {...register("adults", { valueAsNumber: true })}
             className={inputCls(!!errors.adults)}
@@ -128,7 +129,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
             ))}
           </select>
         </Field>
-        <Field label={t("booking.form_children")} error={errors.children && t("booking.form_max_capacity")}>
+        <Field label={t("booking.form_children")} error={errors.children && t("booking.form_max_capacity", { n: capacity })}>
           <select
             {...register("children", { valueAsNumber: true })}
             className={inputCls(!!errors.children)}
@@ -139,7 +140,7 @@ export function GuestForm({ onSubmit, isLoading }: GuestFormProps) {
           </select>
         </Field>
       </div>
-      <p className="text-[10px] text-muted-foreground -mt-2">{t("booking.form_max_capacity")}</p>
+      <p className="text-[10px] text-muted-foreground -mt-2">{t("booking.form_max_capacity", { n: capacity })}</p>
 
       <Field label={t("booking.form_message")} error={undefined}>
         <textarea

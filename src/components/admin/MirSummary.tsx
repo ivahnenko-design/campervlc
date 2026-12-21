@@ -138,14 +138,13 @@ export function MirSummary({
   // Shown when known, never counted as missing.
   const docSupportKnown = !!d.docSupport;
 
-  // "Camí del Ribàs, 23, 46026 Valencia" -> street, postal code, town.
   // The pickup place registered at the ministry (shared/vehicles.js sesPickup).
   const sp = v?.sesPickup || null;
   const place: [string, string][] = [
     ["Dirección", sp?.direccion || ""],
     ["País", "España"],
-    ["Provincia", sp ? "Valencia/València" : ""],
-    ["Municipio", sp ? "Valencia" : ""],
+    ["Provincia", sp?.provincia || ""],
+    ["Municipio", sp?.municipio || ""],
     ["Código postal", sp?.codigoPostal || ""],
   ];
   const person: [string, string, boolean?][] = [

@@ -44,6 +44,20 @@ These are the terms of the contract you will sign when you collect the motorhome
 
 The options (bicycle, SUP, barbecue, additional driver, etc.) and their prices are shown in the booking calculator; VAT (21 %) is added to those prices.
 
+## Knaus Boxlife 600 DQ (Alicante): what is different
+
+The mileage, vehicle, pick-up and equipment details above are for the McLouis. For the Knaus this changes:
+
+- Vehicle: Knaus Boxlife 600 DQ Platinum Selection, automatic gearbox, 4 travel seats and 4 berths, diesel. Height and maximum load: as in the technical data sheet (height 2.84 m).
+- Pick-up and return: Calle Bailarín José Espadero, 7A, 03015 Alicante, every day from 9:00 to 20:00. You can leave your car in the car park.
+- First pick-up day: 30 December 2026.
+- Mileage: 200 km per night included, with no extension options. Excess costs 0.30 € / km.
+- Extras: only bedding, towels, additional driver and pet, at the same prices.
+- Heating and hot water from a diesel heater that runs off the fuel tank. One gas bottle, for cooking only.
+- Fridge and freezer run on a 150 Ah battery. Shower and toilet.
+- It has no air conditioning, camping table or chairs, beach umbrella, beach chairs or snow chains.
+- Deposit: 900 €, the same as for the McLouis.
+
 ## General conditions
 
 ### 1. Scope and governing law

@@ -4,7 +4,7 @@
 export type Lang = "es" | "en" | "de" | "it" | "nl" | "ru" | "uk";
 
 export interface Vehicle {
-  comingSoon?: { from: string };
+  availableFrom?: string;
   id: string;
   active: boolean;
   city: Record<Lang, string> & { slug: string };
@@ -23,7 +23,7 @@ export interface Vehicle {
   /** Brand code of the Interior Ministry table (SES.HOSPEDAJES). */
   sesBrand: string;
   /** Pickup/return address for the ministry, with the INE town code; null while unknown. */
-  sesPickup: { direccion: string; codigoMunicipio: string; codigoPostal: string } | null;
+  sesPickup: { provincia: string; municipio: string; direccion: string; codigoMunicipio: string; codigoPostal: string } | null;
   name: string;
   capacity: number;
   ownerKey: "owner" | "partner" | string;
@@ -55,4 +55,4 @@ export function vehicleByCity(slug: unknown): Vehicle | null;
 export function cityName(vehicle: Vehicle | string, lang?: string): string;
 export function vehicleLabel(vehicle: Vehicle | string): string;
 
-export function comingSoonVehicles(): Vehicle[];
+export function daysBeforeAvailable(vehicleId?: string | null): string[];

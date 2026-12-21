@@ -1087,55 +1087,45 @@ export default {
    "cx": 535.76,
    "cy": 341.4
   },
-  "a1_y_campingTable": {
-   "page": 16,
-   "cx": 503.03,
-   "cy": 378.15
-  },
-  "a1_n_campingTable": {
-   "page": 16,
-   "cx": 535.76,
-   "cy": 378.15
-  },
   "a1_y_kitchenware": {
    "page": 16,
    "cx": 503.03,
-   "cy": 396.15
+   "cy": 378.15
   },
   "a1_n_kitchenware": {
    "page": 16,
    "cx": 535.76,
-   "cy": 396.15
+   "cy": 378.15
   },
   "a1_y_bedding": {
    "page": 16,
    "cx": 503.03,
-   "cy": 414.9
+   "cy": 396.15
   },
   "a1_n_bedding": {
    "page": 16,
    "cx": 535.76,
-   "cy": 414.9
+   "cy": 396.15
   },
   "a1_y_bookedExtras": {
    "page": 16,
    "cx": 503.03,
-   "cy": 432.9
+   "cy": 414.9
   },
   "a1_n_bookedExtras": {
    "page": 16,
    "cx": 535.76,
-   "cy": 432.9
+   "cy": 414.9
   },
   "a1_y_cableHose": {
    "page": 16,
    "cx": 503.03,
-   "cy": 451.65
+   "cy": 432.9
   },
   "a1_n_cableHose": {
    "page": 16,
    "cx": 535.76,
-   "cy": 451.65
+   "cy": 432.9
   },
   "a1_photos_y": {
    "page": 16,
@@ -1257,55 +1247,45 @@ export default {
    "cx": 535.76,
    "cy": 341.4
   },
-  "a2_y_campingTable": {
-   "page": 17,
-   "cx": 503.03,
-   "cy": 378.15
-  },
-  "a2_n_campingTable": {
-   "page": 17,
-   "cx": 535.76,
-   "cy": 378.15
-  },
   "a2_y_kitchenware": {
    "page": 17,
    "cx": 503.03,
-   "cy": 396.15
+   "cy": 378.15
   },
   "a2_n_kitchenware": {
    "page": 17,
    "cx": 535.76,
-   "cy": 396.15
+   "cy": 378.15
   },
   "a2_y_bedding": {
    "page": 17,
    "cx": 503.03,
-   "cy": 414.9
+   "cy": 396.15
   },
   "a2_n_bedding": {
    "page": 17,
    "cx": 535.76,
-   "cy": 414.9
+   "cy": 396.15
   },
   "a2_y_bookedExtras": {
    "page": 17,
    "cx": 503.03,
-   "cy": 432.9
+   "cy": 414.9
   },
   "a2_n_bookedExtras": {
    "page": 17,
    "cx": 535.76,
-   "cy": 432.9
+   "cy": 414.9
   },
   "a2_y_cableHose": {
    "page": 17,
    "cx": 503.03,
-   "cy": 451.65
+   "cy": 432.9
   },
   "a2_n_cableHose": {
    "page": 17,
    "cx": 535.76,
-   "cy": 451.65
+   "cy": 432.9
   },
   "a2_photos_y": {
    "page": 17,

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/cancel-booking")({
   head: () => ({
     meta: [
       { title: "Cancel Booking | Camper Retreat VLC" },
-      { name: "description", content: "Look up and cancel your camper van booking in Valencia." },
+      { name: "description", content: "Look up and cancel your camper van booking." },
     ],
   }),
   validateSearch: (search: Record<string, unknown>): { ref?: string } => ({

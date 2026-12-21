@@ -4,7 +4,7 @@
 import { createBlobStore } from "./_lib/store.js";
 import { bookedDays } from "./_lib/availability.js";
 import { blockedDays, createBlockStore } from "./_lib/blocks.js";
-import { DEFAULT_VEHICLE_ID, isActiveVehicleId } from "../shared/vehicles.js";
+import { DEFAULT_VEHICLE_ID, daysBeforeAvailable, isActiveVehicleId } from "../shared/vehicles.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).end();
@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   if (!isActiveVehicleId(vehicleId)) return res.status(400).json({ dates: [], error: "unknown_vehicle" });
   try {
     const [bookings, blocks] = await Promise.all([createBlobStore().listBookings(), createBlockStore().list()]);
-    const dates = new Set([...bookedDays(bookings, { vehicleId }), ...blockedDays(blocks, vehicleId)]);
+    const dates = new Set([...daysBeforeAvailable(vehicleId), ...bookedDays(bookings, { vehicleId }), ...blockedDays(blocks, vehicleId)]);
     res.setHeader("Cache-Control", "public, s-maxage=600, stale-while-revalidate=3600");
     return res.status(200).json({ dates: [...dates].sort() });
   } catch (err) {

@@ -42,6 +42,20 @@ Estas son las condiciones del contrato que firmarás al recoger la autocaravana.
 
 Las opciones (bicicleta, SUP, barbacoa, conductor adicional, etc.) y sus precios se muestran en el calculador de reserva; a esos precios se suma el IVA (21 %).
 
+## Knaus Boxlife 600 DQ (Alicante): qué cambia
+
+Lo de arriba sobre kilometraje, vehículo, recogida y equipamiento es de la McLouis. En la Knaus cambia esto:
+
+- Vehículo: Knaus Boxlife 600 DQ Platinum Selection, cambio automático, 4 plazas para viajar y 4 para dormir, diésel. Altura y carga máxima: las de la ficha técnica (altura 2,84 m).
+- Recogida y devolución: Calle Bailarín José Espadero, 7A, 03015 Alicante, todos los días de 9:00 a 20:00. Puedes dejar tu coche en el aparcamiento.
+- Primer día de recogida: 30 de diciembre de 2026.
+- Kilometraje: 200 km por noche incluidos, sin opciones de ampliación. El exceso cuesta 0,30 € / km.
+- Extras: solo ropa de cama, toallas, conductor adicional y mascota, a los mismos precios.
+- Calefacción y agua caliente con calefactor diésel, que usa el depósito de combustible. Una bombona de gas, solo para cocinar.
+- Nevera y congelador con batería de 150 Ah. Ducha y WC.
+- No lleva aire acondicionado, mesa ni sillas de camping, sombrilla, sillas de playa ni cadenas de nieve.
+- Fianza: 900 €, igual que la McLouis.
+
 ## Condiciones generales
 
 ### 1. Ámbito de aplicación y derecho aplicable

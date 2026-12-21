@@ -40,7 +40,7 @@ export const VEHICLES = [
     // place as registered there for Camper Retreat S.L. (entity 0000321266,
     // establishment "Camper Retreat VLC - Parking"), INE code Valencia = 46250.
     sesBrand: "MCLOUIS",
-    sesPickup: { direccion: "Camí del Ribàs, 23", codigoMunicipio: "46250", codigoPostal: "46026" },
+    sesPickup: { direccion: "Camí del Ribàs, 23", codigoMunicipio: "46250", codigoPostal: "46026", provincia: "Valencia/València", municipio: "Valencia" },
     name: "McLouis Yearling 89G",
     capacity: 5,
     // Who gets this camper's bookings, cancellations and signed contracts.
@@ -54,11 +54,11 @@ export const VEHICLES = [
     diagram: { path: "/images/acta/vlc-yearling.png", width: 570, height: 710 },
   },
   {
-    // Placeholder for the partner's camper, rented from Alicante. Fill in the
-    // data (plate, model, address...), add photos in src/data/fleet.ts and set
-    // active: true. Until then it is invisible everywhere.
+    // The partner's camper, rented from Alicante. Page photos and texts: src/data/fleet.ts.
     id: "alc-partner",
-    active: false,
+    active: true,
+    // First day it can be picked up: earlier days are closed (owner, 2026-12-21).
+    availableFrom: "2026-12-30",
     city: {
       slug: "alicante",
       es: "Alicante",
@@ -78,13 +78,11 @@ export const VEHICLES = [
     color: "Gris",
     sesBrand: "KNAUS",
     // As registered at SES.HOSPEDAJES ("Camper Retreat Alicante - Parking"), INE code Alicante = 03014.
-    sesPickup: { direccion: "Calle Bailarín José Espadero, 7A", codigoMunicipio: "03014", codigoPostal: "03015" },
+    sesPickup: { direccion: "Calle Bailarín José Espadero, 7A", codigoMunicipio: "03014", codigoPostal: "03015", provincia: "Alicante/Alacant", municipio: "Alicante/Alacant" },
     brand: "Knaus",
     model: "Boxlife 600 DQ Platinum Selection",
     name: "Knaus Boxlife 600 DQ",
     capacity: 4,
-    // Announced on the home page ("coming soon") while not bookable yet.
-    comingSoon: { from: "2026-12" },
     ownerKey: "partner",
     yescapaIcalEnv: "YESCAPA_ICS_URL_ALC",
     contractPdfPath: "/contracts/contrato-v10-knaus.pdf", // own blank: Knaus header, 200 km, Alicante (build.py v10-knaus)
@@ -104,9 +102,15 @@ export function getVehicle(id) {
   return byId.get(id) || null;
 }
 
-/** Announced campers: not bookable yet, shown as "coming soon". */
-export function comingSoonVehicles() {
-  return VEHICLES.filter((v) => !v.active && v.comingSoon);
+/**
+ * Days (yyyy-MM-dd) before the camper's first rental day (`availableFrom`),
+ * to be treated as taken. A year back is enough: past days can't be booked.
+ */
+export function daysBeforeAvailable(vehicleId) {
+  const from = byId.get(vehicleId)?.availableFrom;
+  if (!from) return [];
+  const end = Date.parse(`${from}T00:00:00Z`);
+  return Array.from({ length: 400 }, (_, i) => new Date(end - (400 - i) * 86_400_000).toISOString().slice(0, 10));
 }
 
 export function activeVehicles() {

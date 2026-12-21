@@ -44,7 +44,7 @@ export const CHECKLIST_KEYS = CHECKLIST.map((c) => c.key);
  * Same keys as the McLouis rows wherever the item is the same thing, so reports and charges
  * read alike.
  * - gas: one bottle, for the hob only (heating and hot water: diesel; fridge: battery).
- * - no beach chairs or parasol, unlike the McLouis.
+ * - no camping table or chairs, beach chairs or parasol, unlike the McLouis.
  */
 export const CHECKLIST_KNAUS = [
   { key: "freshWater", group: "estado", es: "Depósito de agua limpia lleno (102 l)", ru: "Бак чистой воды полный (102 л)" },
@@ -55,7 +55,6 @@ export const CHECKLIST_KNAUS = [
   { key: "tyresLights", group: "estado", es: "Neumáticos y luces OK", ru: "Шины и фары в порядке" },
   { key: "documents", group: "estado", es: "Documentación del vehículo a bordo (copias compulsadas)", ru: "Документы на автодом в машине (заверенные копии)" },
   { key: "keys", group: "estado", es: "Llaves (1 juego)", ru: "Ключи (1 комплект)" },
-  { key: "campingTable", group: "equipo", es: "Mesa y 4 sillas de camping", ru: "Кемпинговый стол и 4 стула" },
   { key: "kitchenware", group: "equipo", es: "Menaje de cocina para 4 personas", ru: "Кухонная посуда на 4 человек" },
   { key: "bedding", group: "equipo", es: "Almohadas y mantas para 4 personas", ru: "Подушки и одеяла на 4 человек" },
   { key: "bookedExtras", group: "equipo", es: "Opciones contratadas", ru: "Заказанные опции" },

@@ -2,8 +2,8 @@ import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { Star, Users, Snowflake, Sun, PawPrint, ArrowRight, CalendarDays } from "lucide-react";
-import { EXTRAS, MIN_NIGHTS, calculateQuote, longStayDiscountPct, lowestLowPrice, parseIsoDate, pricesFor, withIva } from "@/utils/pricing";
-import { activeVehicles } from "../../shared/vehicles.js";
+import { EXTRAS, MIN_NIGHTS, calculateQuote, longStayDiscountPct, parseIsoDate, pricesFor, withIva } from "@/utils/pricing";
+import { DEFAULT_VEHICLE_ID } from "../../shared/vehicles.js";
 import { RoutesOverviewMap, ROUTE_COLOR } from "./RoutesOverviewMap";
 import { Img } from "./Img";
 import type { Lang } from "@/data/routes-content";
@@ -217,13 +217,10 @@ const groupThousands = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,
 const CLEANING = EXTRAS.find((e) => e.id === "cleaning_fee")?.price ?? 0;
 
 /**
- * Cheapest low-season night (before IVA) among the campers that can be booked
- * now: a "coming soon" camper does not set the "from" price.
+ * Routes, festivals and the "from" line are trips from Valencia: they are priced
+ * with the McLouis, never with another camper's cheaper rate.
  */
-const BOOKABLE_IDS = activeVehicles().map((v) => v.id);
-const LOW_NIGHT = lowestLowPrice(BOOKABLE_IDS);
-/** That camper (the McLouis today), for the festival card. */
-const CHEAPEST_ID = BOOKABLE_IDS.find((id) => pricesFor(id).low === LOW_NIGHT);
+const LOW_NIGHT = pricesFor(DEFAULT_VEHICLE_ID).low;
 
 /** Whole trip at the low-season rate: nights, long-stay discount, cleaning, IVA. */
 function tripPrice(nights: number) {
@@ -241,7 +238,7 @@ const FESTIVAL_FROM = calculateQuote({
   start: parseIsoDate("2027-04-29")!,
   end: parseIsoDate("2027-05-02")!,
   extraIds: ["festival"],
-  vehicleId: CHEAPEST_ID,
+  vehicleId: DEFAULT_VEHICLE_ID,
 }).finalTotalWithIva;
 
 /** "desde 120 € la noche, IVA incluido · mínimo 3 noches": low-season night with IVA, rounded to the euro. */

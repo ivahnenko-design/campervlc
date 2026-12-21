@@ -67,10 +67,10 @@ function setup() {
   return { call, callActa, cardsAsked, actas };
 }
 
-test("a manager's camper list is his own, also while it is not bookable yet", () => {
+test("a manager's camper list is their own", () => {
   const partner = resolveStaff("partner@example.com", ENV);
   assert.deepEqual(staffVehicles(partner).map((v) => v.id), ["alc-partner"]);
-  assert.deepEqual(staffVehicles(resolveStaff("boss@example.com", ENV)).map((v) => v.id), ["vlc-yearling"]); // owner: active ones
+  assert.deepEqual(staffVehicles(resolveStaff("boss@example.com", ENV)).map((v) => v.id), ["vlc-yearling", "alc-partner"]); // owner: active ones
   assert.deepEqual(staffVehicles(null), []);
 });
 
@@ -141,10 +141,10 @@ test("a manager can not tie a new contract to a Valencia booking reference", asy
   const p = as("partner@example.com");
   const invite = { action: "create", guestName: "Zed Z", email: "z@x.com", startDate: "2027-05-01", endDate: "2027-05-03", vehicleId: "alc-partner" };
   assert.equal((await call(p, "POST", {}, { ...invite, bookingRef: "cvlc-aaaa" })).code, 403);
-  // His own reference passes this check (the Knaus is not bookable yet, so creation itself stops: vehicle_invalid).
+  // Their own reference passes this check.
   const own = await call(p, "POST", {}, { ...invite, bookingRef: "CVLC-BBBB" });
   assert.notEqual(own.code, 403);
-  assert.equal(own.body.code, "vehicle_invalid");
+  assert.notEqual(own.body.code, "vehicle_invalid");
 });
 
 test("handover reports: summary and every action only on the manager's camper", async () => {

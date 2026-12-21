@@ -76,6 +76,10 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Missing required fields" });
     }
 
+    if (g.adults + g.children > vehicle.capacity) {
+      return res.status(400).json({ error: `This camper takes up to ${vehicle.capacity} people.`, code: "capacity_exceeded" });
+    }
+
     // The checkbox in the calculator is enforced here too: a client that skips
     // it (stale page, crafted request) can not start a payment.
     if (acceptedTerms !== true) {

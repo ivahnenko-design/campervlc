@@ -1,3 +1,4 @@
+import { kmPerNightFor } from "../../shared/pricing.js";
 import {
   CalendarDays,
   CheckCircle,
@@ -481,6 +482,7 @@ export function BookingCabinet({
   const name = contract.signerName || contract.guestName;
   const extras = contract.extras || [];
   const options = extras.filter((x) => !x.startsWith("km_"));
+  const kmNight = extras.includes("km_200") ? 200 : kmPerNightFor(v?.id);
 
   return (
     <div>
@@ -557,11 +559,7 @@ export function BookingCabinet({
           <dd>
             {extras.includes("km_unlimited")
               ? KM_TEXT[lang].unlimited
-              : KM_TEXT[lang].perDay(
-                  extras.includes("km_200") ? 200 : 100,
-                  (extras.includes("km_200") ? 200 : 100) *
-                    nightsBetween(contract.startDate, contract.endDate),
-                )}
+              : KM_TEXT[lang].perDay(kmNight, kmNight * nightsBetween(contract.startDate, contract.endDate))}
           </dd>
           {options.length > 0 && (
             <>

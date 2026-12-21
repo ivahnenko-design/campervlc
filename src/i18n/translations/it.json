@@ -141,22 +141,7 @@
     "city_choose": "Dove vuoi ritirare il camper?",
     "subtitle_multi": "Ogni camper si ritira nella sua città. Scegli prima la città, poi guarda le date libere di quel camper.",
     "title_multi": "I nostri camper",
-    "soon": {
-      "eyebrow": "Prossimamente · Alicante",
-      "title": "Knaus Boxlife 600 DQ",
-      "text": "Il nostro secondo camper van, nuovo, per 4 persone, con ritiro ad Alicante. Presto apriremo le prenotazioni.",
-      "chips": [
-        "4 posti viaggio e 4 posti letto",
-        "5,99 m di lunghezza · 2,84 m di altezza",
-        "Cambio automatico",
-        "Riscaldamento diesel Truma",
-        "Frigo a compressore da 84 l",
-        "Bagno con doccia e WC",
-        "Retrocamera e tendalino"
-      ],
-      "cta": "Voglio prenotarlo tra i primi",
-      "wa": "Ciao! Mi interessa il Knaus Boxlife 600 DQ ad Alicante. Avvisatemi quando sarà prenotabile."
-    }
+    "available_from": "Disponibile dal {{date}}"
   },
   "how": {
     "title": "Come funziona",
@@ -219,7 +204,7 @@
     "form_phone": "Telefono / WhatsApp",
     "form_adults": "Adulti",
     "form_children": "Bambini",
-    "form_max_capacity": "Massimo 5 persone in totale",
+    "form_max_capacity": "Massimo {{n}} persone in totale",
     "form_message": "Messaggio (opzionale)",
     "form_submit": "Vai al pagamento →",
     "form_required": "Questo campo è obbligatorio",
@@ -245,7 +230,8 @@
     "mountain_note": "Dal 1° novembre al 31 marzo per questi Paesi le catene sono obbligatorie: 40 € + IVA a viaggio. Per uscire dalla Spagna serve prima la nostra autorizzazione scritta.",
     "portugal_question": "Vai in Portogallo?",
     "portugal_note": "Lì su molte strade il pedaggio si paga elettronicamente tramite la targa. Alla consegna, insieme alla cauzione, blocchiamo altri {{amount}} € sulla tua carta e li sblocchiamo quando ci mostri il pagamento.",
-    "portugal_hold": "Blocco per il Portogallo alla consegna"
+    "portugal_hold": "Blocco per il Portogallo alla consegna",
+    "available_from": "Primo giorno di ritiro a {{city}}: {{date}}."
   },
   "extras": {
     "title": "Extra opzionali",
@@ -347,11 +333,11 @@
     "q3": "L'assicurazione è inclusa?",
     "a3": "Sì. L'assicurazione kasko è inclusa nel prezzo, con una franchigia di 900 €.",
     "q4": "Dove si ritira e riconsegna?",
-    "a4": "Ritiro e riconsegna in Camí del Ribàs, 23, 46026 Valencia.",
+    "a4": "Il McLouis si ritira e si riconsegna in Camí del Ribàs, 23, 46026 Valencia. Il Knaus in Calle Bailarín José Espadero, 7A, 03015 Alicante, tutti i giorni dalle 9:00 alle 20:00.",
     "q5": "Posso portare animali?",
     "a5": "Sì, gli animali sono i benvenuti con un supplemento di 50 € + IVA (60,50 €) a prenotazione. Rispondi dei danni che causano e nel veicolo non si può fumare.",
     "q6": "Quanti km sono inclusi?",
-    "a6": "Sono inclusi 100 km per ogni notte di noleggio. Puoi estenderli a 200 km/notte per 20 € + IVA (24,20 €) a notte o al chilometraggio illimitato per 40 € + IVA (48,40 €) a notte. I chilometri oltre il limite costano 0,30 €/km.",
+    "a6": "McLouis (Valencia): 100 km inclusi per ogni notte di noleggio. Puoi estenderli a 200 km/notte per 20 € + IVA (24,20 €) a notte o al chilometraggio illimitato per 40 € + IVA (48,40 €) a notte. Knaus (Alicante): 200 km inclusi a notte, senza opzioni di estensione. Per entrambi, ogni chilometro oltre il limite costa 0,30 €.",
     "q7": "Soggiorno minimo?",
     "a7": "Bassa e media stagione: 3 notti. Alta stagione: 4 notti. Altissima stagione (agosto e Natale): 5 notti. Il calcolatore mostra il minimo per le tue date.",
     "q8": "Posso pagare con carta?",
@@ -372,14 +358,15 @@
     "map_alt": "Mappa con la posizione di Camper Retreat VLC in Camí del Ribàs, 23, Valencia",
     "map_credit": "Mappa © collaboratori di OpenStreetMap",
     "soon_title": "Prenotazione online in arrivo",
-    "soon_desc": "Per ora scrivici su WhatsApp, confermiamo disponibilità in pochi minuti."
+    "soon_desc": "Per ora scrivici su WhatsApp, confermiamo disponibilità in pochi minuti.",
+    "alc_hours": "Alicante: tutti i giorni dalle 9:00 alle 20:00"
   },
   "meta": {
     "title": "Noleggio camper in Spagna, da Valencia | Camper Retreat VLC",
     "description": "Noleggia il nostro camper McLouis Yearling 89G a Valencia per fino a 5 persone da 99 €/notte. Stoviglie, gas e assicurazione kasko inclusi. Prenota online."
   },
   "footer": {
-    "tagline": "Noleggio camper a Valencia. Ritiro in Camí del Ribàs, 23.",
+    "tagline": "Noleggio camper a Valencia e Alicante. Ritiro in Camí del Ribàs, 23 (Valencia) e Calle Bailarín José Espadero, 7A (Alicante).",
     "privacy": "Privacy",
     "terms": "Termini e condizioni",
     "conditions": "Condizioni e tariffe",
@@ -446,7 +433,7 @@
     "s1_title": "Parti",
     "s1_body": "Il presente contratto e' stipulato tra Camper Retreat S.L. (CIF B56742075, Calle Donoso Cortés 26, 5.º izq., 03012 Alicante, Spagna) come locatore e il cliente che effettua la prenotazione come conduttore.",
     "s2_title": "Oggetto",
-    "s2_body": "Noleggio del veicolo ricreativo McLouis Yearling 89G per uso turistico privato per il periodo indicato nella prenotazione.",
+    "s2_body": "Noleggio del camper scelto nella prenotazione (McLouis Yearling 89G a Valencia o Knaus Boxlife 600 DQ ad Alicante) per uso turistico privato nel periodo indicato.",
     "s3_title": "Requisiti del conducente",
     "s3_body": "Il conducente principale e ogni conducente aggiuntivo devono avere almeno 25 anni e la patente di categoria B da più di 2 anni, e presentare un documento d'identità o un passaporto valido al momento del ritiro.",
     "s4_title": "Prezzi e pagamento",
@@ -492,7 +479,7 @@
     "title": "Prenotazione confermata!",
     "desc": "Grazie. Ti invieremo i dettagli via email a breve.",
     "deposit_paid": "Acconto (50%) pagato",
-    "pickup_note": "Il restante 50% si paga al ritiro del camper a Valencia.",
+    "pickup_note": "Il restante 50% si paga al ritiro del camper.",
     "paid_full": "Pagamento ricevuto per intero",
     "no_balance": "Saldo al ritiro: 0 €. Non resta nulla da pagare.",
     "email_note": "Controlla la tua casella di posta per l'email di conferma.",
@@ -608,5 +595,47 @@
     "banner_used": "Hai effettuato l'accesso",
     "hint_used": "Lo sconto per l'accesso è già stato usato in una prenotazione precedente",
     "err_too_many_requests": "Troppi tentativi. Attendi un po' e riprova."
+  },
+  "fleetAlc": {
+    "showcase": {
+      "headline": "Camper ad Alicante. Con cambio automatico."
+    },
+    "quick": {
+      "seats": "4 posti viaggio",
+      "beds": "4 posti letto",
+      "dims": "5,99 × 2,84 m",
+      "dimsLabel": "Lunghezza × altezza"
+    },
+    "specs": {
+      "bed1": "Letto posteriore fisso",
+      "bed2": "Letto basculante anteriore"
+    },
+    "tech": {
+      "engineValue": "Diesel",
+      "transmissionValue": "Automatico",
+      "freshWaterValue": "102 L",
+      "fridge": "Frigorifero da 84 l e congelatore, con batteria da 150 Ah"
+    },
+    "equip": {
+      "bedKit": "Kit letto",
+      "bedKitItems": "Cuscini e coperte per 4 persone",
+      "kitchen": "Kit cucina",
+      "kitchenItems": "Stoviglie per 4 persone. Fornello a gas.",
+      "outdoor": "Tendalino e telecamera di retromarcia",
+      "climate": "Riscaldamento e acqua calda",
+      "climateItems": "Riscaldatore diesel alimentato dal serbatoio del carburante",
+      "solar": "Batteria da 150 Ah per frigorifero e congelatore",
+      "water": "Doccia e WC",
+      "pet": "Animali: 50 € + IVA (60,50 €) a prenotazione"
+    },
+    "included": {
+      "km": "200 km inclusi per ogni notte di noleggio",
+      "parking": "Parcheggio gratuito per la tua auto nel punto di ritiro",
+      "gasBottles": "1 bombola di gas inclusa, solo per cucinare",
+      "toiletCapsules": "Capsule per il WC incluse"
+    },
+    "sections": {
+      "note": "Ritiro in Calle Bailarín José Espadero, 7A, 03015 Alicante, tutti i giorni dalle 9:00 alle 20:00. Consegna con spiegazione completa."
+    }
   }
 }

@@ -11,9 +11,6 @@ import { MULTI_CAMPER, useChosenCamper } from "@/lib/vehicle-choice";
 import { CitySwitch } from "./CitySwitch";
 import { Lightbox } from "./Lightbox";
 import { Img } from "./Img";
-import { buildWhatsAppLink } from "@/lib/constants";
-import { comingSoonVehicles } from "../../shared/vehicles.js";
-import { GALLERY_KNAUS } from "@/data/gallery-knaus";
 
 export function Fleet() {
   const { t } = useTranslation();
@@ -28,7 +25,6 @@ export function Fleet() {
         {/* Several campers: the guest picks the city first (same choice as the booking calendar). */}
         <CitySwitch className="mt-8" />
         <Showcase key={camper.id} camper={camper} onDetails={() => setOpen(camper)} onPhoto={setGalleryAt} />
-        <ComingSoon />
       </div>
 
       {open && <SpecModal camper={open} onClose={() => setOpen(null)} />}
@@ -50,8 +46,11 @@ function useCamperText(camper: Camper) {
 
 /** Big photo with headline, booking strip, three interior tiles. */
 function Showcase({ camper, onDetails, onPhoto }: { camper: Camper; onDetails: () => void; onPhoto: (i: number) => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const vt = useCamperText(camper);
+  // A camper that starts later says from when; afterwards it is just "available".
+  const from = camper.vehicle.availableFrom;
+  const startsLater = !!from && new Date(`${from}T00:00:00`) > new Date();
   const tiles = camper.tiles.map((tile) => ({ src: tile.src, label: vt(`showcase.${tile.labelKey}`), at: tile.at }));
   const photos = camper.photos;
   return (
@@ -70,7 +69,9 @@ function Showcase({ camper, onDetails, onPhoto }: { camper: Camper; onDetails: (
         </button>
         <div className="pointer-events-none absolute left-5 right-5 top-5 sm:left-10 sm:top-10">
           <span className="mb-3 inline-block rounded-full bg-emerald-500/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
-            ● {t("fleet.available")}
+            ● {startsLater
+              ? t("fleet.available_from", { date: new Date(`${from}T12:00:00`).toLocaleDateString(i18n.language, { day: "numeric", month: "long" }) })
+              : t("fleet.available")}
           </span>
           <h3 className="font-display max-w-2xl text-3xl leading-[1.05] text-foreground text-balance sm:text-5xl lg:text-6xl">
             {vt("showcase.headline")}
@@ -135,8 +136,15 @@ function EquipCard({ icon, title, items }: { icon: React.ReactNode; title: strin
 
 function SpecModal({ camper, onClose }: { camper: Camper; onClose: () => void }) {
   const vt = useCamperText(camper);
+  const { i18n } = useTranslation();
+  // Beds and equipment differ per camper: one with its own texts shows only what it lists.
+  const has = (key: string) => !camper.textKey || i18n.exists(`${camper.textKey}.${key}`);
+  const card = (key: string, icon: React.ReactNode, items?: string) =>
+    has(`equip.${key}`) ? (
+      <EquipCard icon={icon} title={vt(`equip.${key}`)} items={items && has(`equip.${items}`) ? vt(`equip.${items}`) : undefined} />
+    ) : null;
 
-  const beds = [vt("specs.bed1"), vt("specs.bed2"), vt("specs.bed3")];
+  const beds = ["specs.bed1", "specs.bed2", "specs.bed3"].filter(has).map((k) => vt(k));
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm" onClick={onClose}>
@@ -189,23 +197,23 @@ function SpecModal({ camper, onClose }: { camper: Camper; onClose: () => void })
               <h5 className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{vt("tech.capacityCol")}</h5>
               <SpecRow label={vt("tech.freshWater")} value={vt("tech.freshWaterValue")} />
               <p className="border-b border-border/40 py-1.5 text-sm text-foreground">{vt("tech.fridge")}</p>
-              <p className="py-1.5 text-sm text-foreground">{vt("tech.sockets")}</p>
+              {has("tech.sockets") && <p className="py-1.5 text-sm text-foreground">{vt("tech.sockets")}</p>}
             </div>
           </div>
 
           {/* Equipment */}
           <h4 id="equipamiento" className="mt-8 scroll-mt-4 font-display text-xl text-primary">{vt("equip.title")}</h4>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <EquipCard icon={<BedDouble className="h-4 w-4" />} title={vt("equip.bedKit")} items={vt("equip.bedKitItems")} />
-            <EquipCard icon={<UtensilsCrossed className="h-4 w-4" />} title={vt("equip.kitchen")} items={vt("equip.kitchenItems")} />
-            <EquipCard icon={<Gift className="h-4 w-4" />} title={vt("equip.welcome")} items={vt("equip.welcomeItems")} />
-            <EquipCard icon={<TreePalm className="h-4 w-4" />} title={vt("equip.outdoor")} items={vt("equip.outdoorItems")} />
-            <EquipCard icon={<Thermometer className="h-4 w-4" />} title={vt("equip.climate")} />
-            <EquipCard icon={<SunMedium className="h-4 w-4" />} title={vt("equip.solar")} />
-            <EquipCard icon={<Droplets className="h-4 w-4" />} title={vt("equip.water")} />
-            <EquipCard icon={<Tv className="h-4 w-4" />} title={vt("equip.tv")} />
-            <EquipCard icon={<Baby className="h-4 w-4" />} title={vt("equip.child")} />
-            <EquipCard icon={<PawPrint className="h-4 w-4" />} title={vt("equip.pet")} />
+            {card("bedKit", <BedDouble className="h-4 w-4" />, "bedKitItems")}
+            {card("kitchen", <UtensilsCrossed className="h-4 w-4" />, "kitchenItems")}
+            {card("welcome", <Gift className="h-4 w-4" />, "welcomeItems")}
+            {card("outdoor", <TreePalm className="h-4 w-4" />, "outdoorItems")}
+            {card("climate", <Thermometer className="h-4 w-4" />, "climateItems")}
+            {card("solar", <SunMedium className="h-4 w-4" />)}
+            {card("water", <Droplets className="h-4 w-4" />)}
+            {card("tv", <Tv className="h-4 w-4" />)}
+            {card("child", <Baby className="h-4 w-4" />)}
+            {card("pet", <PawPrint className="h-4 w-4" />)}
           </div>
 
           {/* Free inclusions */}
@@ -256,49 +264,5 @@ export function SectionHeader({ title, subtitle, eyebrow }: { title: string; sub
       <h2 className="font-display text-3xl sm:text-5xl text-foreground text-balance">{title}</h2>
       {subtitle && <p className="mt-3 text-base text-muted-foreground">{subtitle}</p>}
     </motion.div>
-  );
-}
-
-/** Announced camper that can't be booked yet: specs and a WhatsApp "tell me first". */
-function ComingSoon() {
-  const { t } = useTranslation();
-  const [at, setAt] = useState<number | null>(null);
-  if (!comingSoonVehicles().length) return null;
-  const chips = t("fleet.soon.chips", { returnObjects: true }) as string[];
-  return (
-    <section className="mt-12 overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-primary/15 via-surface to-surface p-6 sm:p-10">
-      <div className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{t("fleet.soon.eyebrow")}</div>
-      <h3 className="font-display mt-2 text-3xl text-foreground sm:text-4xl">{t("fleet.soon.title")}</h3>
-      <p className="mt-3 max-w-2xl text-muted-foreground">{t("fleet.soon.text")}</p>
-      <button type="button" onClick={() => setAt(0)} className="mt-6 block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-border/60" aria-label={t("fleet.showcase.photos", { n: GALLERY_KNAUS.length })}>
-        <Img src={GALLERY_KNAUS[0].src} alt={t("fleet.soon.title")} loading="lazy" sizes="(min-width: 1280px) 1136px, 100vw" className="h-[260px] w-full object-cover sm:h-[420px]" />
-      </button>
-      <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
-        {[5, 6, 7, 2].map((i) => (
-          <button key={i} type="button" onClick={() => setAt(i)} className="cursor-zoom-in overflow-hidden rounded-xl border border-border/60" aria-label={`${t("fleet.soon.title")} ${i + 1}/${GALLERY_KNAUS.length}`}>
-            <Img src={GALLERY_KNAUS[i].src} alt={t("fleet.soon.title")} loading="lazy" sizes="(min-width: 1280px) 275px, 25vw" className="aspect-square w-full object-cover sm:aspect-[4/3]" />
-          </button>
-        ))}
-      </div>
-      <ul className="mt-5 flex flex-wrap gap-2 text-sm text-foreground/90">
-        {Array.isArray(chips) &&
-          chips.map((c) => (
-            <li key={c} className="rounded-full border border-border/60 bg-background/50 px-3 py-1">
-              {c}
-            </li>
-          ))}
-      </ul>
-      <a
-        href={buildWhatsAppLink(t("fleet.soon.wa"))}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground glow-amber"
-      >
-        {t("fleet.soon.cta")}
-      </a>
-      {at !== null && (
-        <Lightbox photos={GALLERY_KNAUS} start={at} alt={t("fleet.soon.title")} closeLabel={t("fleet.close")} onClose={() => setAt(null)} />
-      )}
-    </section>
   );
 }

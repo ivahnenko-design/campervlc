@@ -4,6 +4,7 @@
 import { VEHICLES, type Vehicle } from "../../shared/vehicles.js";
 import { pricesFor } from "../../shared/pricing.js";
 import { GALLERY, type GalleryPhoto } from "./gallery";
+import { GALLERY_KNAUS } from "./gallery-knaus";
 
 export interface Camper {
   id: string;
@@ -17,8 +18,8 @@ export interface Camper {
   tiles: { src: string; labelKey: "kitchen" | "bedroom" | "outside"; at: number }[];
   /**
    * Optional i18n prefix for this camper's own texts (headline, specs,
-   * equipment): `${textKey}.showcase.headline` etc. Missing keys fall back to
-   * the "fleet.*" texts of vehicle 1.
+   * equipment): `${textKey}.showcase.headline` etc. Generic labels fall back to
+   * "fleet.*"; beds, equipment cards and sockets show only if the camper has its own.
    */
   textKey?: string;
   /** Low-season night before IVA, from shared/pricing.js (pricesFor). */
@@ -39,13 +40,17 @@ const UI: Record<string, Omit<Camper, "id" | "name" | "location" | "capacity" | 
     ],
     available: true,
   },
-  // "alc-partner": {
-  //   image: "/images/alicante/cover.jpg",
-  //   photos: GALLERY_ALC,            // e.g. src/data/gallery-alicante.ts, files in public/images/alicante/
-  //   tiles: [ { src: "/images/alicante/tiles/kitchen.jpg", labelKey: "kitchen", at: 0 }, ... ],
-  //   textKey: "fleetAlc",            // texts in src/i18n/translations/*.json under "fleetAlc"
-  //   available: true,
-  // },
+  "alc-partner": {
+    image: "/images/knaus/01.jpg",
+    photos: GALLERY_KNAUS,
+    tiles: [
+      { src: "/images/knaus/07.jpg", labelKey: "kitchen", at: 6 },
+      { src: "/images/knaus/08.jpg", labelKey: "bedroom", at: 7 },
+      { src: "/images/knaus/03.jpg", labelKey: "outside", at: 2 },
+    ],
+    textKey: "fleetAlc",
+    available: true,
+  },
 };
 
 function toCamper(v: Vehicle): Camper | null {

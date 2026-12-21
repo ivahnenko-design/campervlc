@@ -141,22 +141,7 @@
     "city_choose": "Waar wil je de camper ophalen?",
     "subtitle_multi": "Elke camper haal je op in zijn eigen stad. Kies eerst de stad en bekijk dan de vrije data van die camper.",
     "title_multi": "Onze campers",
-    "soon": {
-      "eyebrow": "Binnenkort · Alicante",
-      "title": "Knaus Boxlife 600 DQ",
-      "text": "Onze tweede buscamper, nieuw, voor 4 personen, ophalen in Alicante. Binnenkort kun je hem boeken.",
-      "chips": [
-        "4 zit- en 4 slaapplaatsen",
-        "5,99 m lang · 2,84 m hoog",
-        "Automaat",
-        "Truma-dieselverwarming",
-        "Compressorkoelkast van 84 l",
-        "Badkamer met douche en wc",
-        "Achteruitrijcamera en luifel"
-      ],
-      "cta": "Ik wil hem als een van de eersten boeken",
-      "wa": "Hallo! Ik heb interesse in de Knaus Boxlife 600 DQ in Alicante. Laat het me weten zodra hij te boeken is."
-    }
+    "available_from": "Beschikbaar vanaf {{date}}"
   },
   "how": {
     "title": "Zo werkt het",
@@ -219,7 +204,7 @@
     "form_phone": "Telefoon / WhatsApp",
     "form_adults": "Volwassenen",
     "form_children": "Kinderen",
-    "form_max_capacity": "Maximaal 5 personen in totaal",
+    "form_max_capacity": "Maximaal {{n}} personen in totaal",
     "form_message": "Bericht (optioneel)",
     "form_submit": "Doorgaan naar betaling →",
     "form_required": "Dit veld is verplicht",
@@ -245,7 +230,8 @@
     "mountain_note": "Van 1 november tot en met 31 maart zijn kettingen voor deze landen verplicht: € 40 + btw per reis. Voor een rit buiten Spanje heb je vooraf onze schriftelijke toestemming nodig.",
     "portugal_question": "Ga je naar Portugal?",
     "portugal_note": "Daar wordt op veel wegen de tol elektronisch via het kenteken geïnd. Bij de overdracht blokkeren we samen met de borg nog € {{amount}} op je kaart en geven we dat vrij zodra je de betaling laat zien.",
-    "portugal_hold": "Blokkering voor Portugal bij overdracht"
+    "portugal_hold": "Blokkering voor Portugal bij overdracht",
+    "available_from": "Eerste ophaaldag in {{city}}: {{date}}."
   },
   "extras": {
     "title": "Optionele extra's",
@@ -347,11 +333,11 @@
     "q3": "Is verzekering inbegrepen?",
     "a3": "Ja. Een allrisk-verzekering is inbegrepen in de prijs, met een eigen risico van 900 €.",
     "q4": "Waar ophalen en inleveren?",
-    "a4": "Ophalen en inleveren: Camí del Ribàs, 23, 46026 Valencia.",
+    "a4": "De McLouis haal je op en lever je in op Camí del Ribàs, 23, 46026 Valencia. De Knaus op Calle Bailarín José Espadero, 7A, 03015 Alicante, elke dag van 9:00 tot 20:00 uur.",
     "q5": "Mag ik huisdieren meenemen?",
     "a5": "Ja, huisdieren zijn welkom tegen een toeslag van 50 € + btw (60,50 €) per boeking. Je bent aansprakelijk voor schade die ze veroorzaken en roken in het voertuig is niet toegestaan.",
     "q6": "Hoeveel kilometers zijn inbegrepen?",
-    "a6": "100 km per huurnacht is inbegrepen. Je kunt uitbreiden naar 200 km/nacht voor 20 € + btw (24,20 €) per nacht of naar onbeperkt kilometers voor 40 € + btw (48,40 €) per nacht. Kilometers boven het inbegrepen aantal kosten 0,30 €/km.",
+    "a6": "McLouis (Valencia): 100 km per huurnacht inbegrepen. Je kunt uitbreiden naar 200 km/nacht voor 20 € + btw (24,20 €) per nacht of naar onbeperkt kilometers voor 40 € + btw (48,40 €) per nacht. Knaus (Alicante): 200 km per nacht inbegrepen, zonder uitbreidingsopties. Bij beide kost elke kilometer boven het inbegrepen aantal 0,30 €.",
     "q7": "Minimumverblijf?",
     "a7": "Laag- en middenseizoen: 3 nachten. Hoogseizoen: 4 nachten. Topseizoen (augustus en kerst): 5 nachten. De calculator toont het minimum voor jouw data.",
     "q8": "Kan ik met kaart betalen?",
@@ -372,14 +358,15 @@
     "map_alt": "Kaart met de locatie van Camper Retreat VLC aan Camí del Ribàs 23, Valencia",
     "map_credit": "Kaart © OpenStreetMap-bijdragers",
     "soon_title": "Online boeken binnenkort",
-    "soon_desc": "Voor nu: stuur een WhatsApp, we bevestigen beschikbaarheid in minuten."
+    "soon_desc": "Voor nu: stuur een WhatsApp, we bevestigen beschikbaarheid in minuten.",
+    "alc_hours": "Alicante: elke dag van 9:00 tot 20:00 uur"
   },
   "meta": {
     "title": "Camper huren in Spanje, vanaf Valencia | Camper Retreat VLC",
     "description": "Huur onze camper McLouis Yearling 89G in Valencia voor maximaal 5 personen vanaf €99/nacht. Servies, gas en allriskverzekering inbegrepen. Online boeken."
   },
   "footer": {
-    "tagline": "Camperverhuur in Valencia. Ophalen aan de Camí del Ribàs, 23.",
+    "tagline": "Camperverhuur in Valencia en Alicante. Ophalen: Camí del Ribàs, 23 (Valencia) en Calle Bailarín José Espadero, 7A (Alicante).",
     "privacy": "Privacybeleid",
     "terms": "Voorwaarden",
     "conditions": "Voorwaarden en tarieven",
@@ -446,7 +433,7 @@
     "s1_title": "Partijen",
     "s1_body": "Deze overeenkomst wordt gesloten tussen Camper Retreat S.L. (CIF B56742075, Calle Donoso Cortés 26, 5.º izq., 03012 Alicante, Spanje) als verhuurder en de klant die de boeking maakt als huurder.",
     "s2_title": "Onderwerp",
-    "s2_body": "Verhuur van het recreatievoertuig McLouis Yearling 89G voor privat toeristisch gebruik voor de in de boeking vermelde periode.",
+    "s2_body": "Verhuur van de bij de boeking gekozen camper (McLouis Yearling 89G in Valencia of Knaus Boxlife 600 DQ in Alicante) voor privat toeristisch gebruik in de vermelde periode.",
     "s3_title": "Bestuurdersvereisten",
     "s3_body": "De hoofdbestuurder en elke extra bestuurder moeten minimaal 25 jaar oud zijn en langer dan 2 jaar een rijbewijs categorie B hebben, en bij het ophalen een geldig identiteitsbewijs of paspoort tonen.",
     "s4_title": "Prijzen en betaling",
@@ -492,7 +479,7 @@
     "title": "Boeking bevestigd!",
     "desc": "Bedankt. We mailen je de details binnenkort.",
     "deposit_paid": "Aanbetaling (50%) betaald",
-    "pickup_note": "De resterende 50% betaal je bij het ophalen van de camper in Valencia.",
+    "pickup_note": "De resterende 50% betaal je bij het ophalen van de camper.",
     "paid_full": "Betaling volledig ontvangen",
     "no_balance": "Openstaand bij ophalen: € 0. Er hoeft niets meer betaald te worden.",
     "email_note": "Kijk in je inbox voor de bevestigingsmail.",
@@ -608,5 +595,47 @@
     "banner_used": "Je bent ingelogd",
     "hint_used": "De inlogkorting is al gebruikt bij een eerdere boeking",
     "err_too_many_requests": "Te veel pogingen. Wacht even en probeer het opnieuw."
+  },
+  "fleetAlc": {
+    "showcase": {
+      "headline": "Camper in Alicante. Met automaat."
+    },
+    "quick": {
+      "seats": "4 zitplaatsen",
+      "beds": "4 slaapplaatsen",
+      "dims": "5,99 × 2,84 m",
+      "dimsLabel": "Lengte × hoogte"
+    },
+    "specs": {
+      "bed1": "Vast bed achterin",
+      "bed2": "Hefbed voorin"
+    },
+    "tech": {
+      "engineValue": "Diesel",
+      "transmissionValue": "Automaat",
+      "freshWaterValue": "102 L",
+      "fridge": "Koelkast van 84 l en vriesvak, op een accu van 150 Ah"
+    },
+    "equip": {
+      "bedKit": "Beddenset",
+      "bedKitItems": "Kussens en dekens voor 4 personen",
+      "kitchen": "Keukenset",
+      "kitchenItems": "Keukengerei voor 4 personen. Gaskooktoestel.",
+      "outdoor": "Luifel en achteruitrijcamera",
+      "climate": "Verwarming en warm water",
+      "climateItems": "Dieselkachel die op de brandstoftank werkt",
+      "solar": "Accu van 150 Ah voor koelkast en vriesvak",
+      "water": "Douche en toilet",
+      "pet": "Huisdieren: 50 € + btw (60,50 €) per boeking"
+    },
+    "included": {
+      "km": "200 km per huurnacht inbegrepen",
+      "parking": "Gratis parkeren voor je auto op de ophaallocatie",
+      "gasBottles": "1 gasfles inbegrepen, alleen om te koken",
+      "toiletCapsules": "Toiletcapsules inbegrepen"
+    },
+    "sections": {
+      "note": "Ophalen: Calle Bailarín José Espadero, 7A, 03015 Alicante, elke dag van 9:00 tot 20:00 uur. Overdracht met volledige uitleg."
+    }
   }
 }
