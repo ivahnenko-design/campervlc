@@ -52,7 +52,7 @@ Die Angaben oben zu Kilometern, Fahrzeug, Abholung und Ausstattung gelten für d
 - Abholung und Rückgabe: Calle Bailarín José Espadero, 7A, 03015 Alicante, täglich von 9:00 bis 20:00 Uhr. Dein Auto kannst du auf dem Parkplatz stehen lassen.
 - Erster Abholtag: 30. Dezember 2026.
 - Kilometer: 200 km pro Nacht inklusive, deshalb gibt es keine 200-km-Option. Unbegrenzte Kilometer: 40 € + MwSt. (48,40 €) pro Nacht. Mehrkilometer kosten 0,30 € / km.
-- Extras: dieselben wie beim McLouis zu denselben Preisen, außer Schneeketten.
+- Extras: dieselben wie beim McLouis zu denselben Preisen, außer Schneeketten, Fahrrad, SUP-Board und Grill.
 - Heizung und Warmwasser über eine Dieselheizung, versorgt aus dem Kraftstofftank. Eine Gasflasche, nur zum Kochen.
 - Kühlschrank und Gefrierfach mit 150-Ah-Batterie. Dusche und WC.
 - Ohne Klimaanlage, Campingtisch und Campingstühle, Sonnenschirm und Strandstühle.

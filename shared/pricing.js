@@ -38,6 +38,8 @@ export const VEHICLE_PRICING = {
     kmPerNight: 200,
     // Same extras as the McLouis (owner, 2026-12-21), less what its figures rule out:
     // no paid 200 km plan (200 are included) and no snow chains to rent.
+    // No bicycle, SUP board or barbecue in Alicante (owner, 2026-12-21).
+    missingExtras: ["bicycle", "sup_board", "bbq"],
   },
 };
 
@@ -297,8 +299,8 @@ export const EXCLUSIVE_EXTRA_GROUPS = [
  * the camper includes fewer than 200 km per night (the Knaus already has 200).
  */
 export function extrasFor(vehicleId) {
-  const { kmPerNight: km, snowChains } = pricingFor(vehicleId);
-  return EXTRAS.filter((e) => !(e.id === "km_200" && km >= 200) && !(e.id === "snow_chains" && !snowChains));
+  const { kmPerNight: km, snowChains, missingExtras = [] } = pricingFor(vehicleId);
+  return EXTRAS.filter((e) => !(e.id === "km_200" && km >= 200) && !(e.id === "snow_chains" && !snowChains) && !missingExtras.includes(e.id));
 }
 
 // Extra card hold for a trip to Portugal (electronic tolls), taken at handover

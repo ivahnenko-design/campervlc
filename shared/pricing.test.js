@@ -199,19 +199,19 @@ test("Knaus: own grid 90 / 120 / 135 / 155 and 200 km/night included", () => {
   assert.equal(getPriceForDate(oct12, "alc-partner"), 135);
   assert.equal(getPriceForDate(aug3, "alc-partner"), 155);
   assert.equal(kmPerNightFor("alc-partner"), 200);
-  const q = calculateQuote({ start: feb1, end: feb6, vehicleId: "alc-partner", extraIds: ["km_200", "bbq"] });
+  const q = calculateQuote({ start: feb1, end: feb6, vehicleId: "alc-partner", extraIds: ["km_200", "bbq", "pet"] });
   assert.equal(q.nightsSubtotal, 5 * 90);
   assert.equal(q.kmPerNight, 200);
-  assert.deepEqual(q.cleanExtraIds, ["bbq"], "no paid 200 km plan when 200 km are included");
+  assert.deepEqual(q.cleanExtraIds, ["pet"], "no paid 200 km plan, and no barbecue in Alicante");
   // Same late-return surcharge rule, on the Knaus rate of the return day.
   assert.equal(calculatePrice(feb1, feb6, "10:00", "12:00", "alc-partner").surcharge, 45);
   // Unlimited mileage stays available.
-  // Same extras as the McLouis, without the paid 200 km plan and the snow chains.
+  // Same extras as the McLouis, except what the Knaus does not have.
   assert.deepEqual(
     extrasFor("alc-partner"),
-    extrasFor("vlc-yearling").filter((e) => e.id !== "km_200" && e.id !== "snow_chains"),
+    extrasFor("vlc-yearling").filter((e) => !["km_200", "snow_chains", "bicycle", "sup_board", "bbq"].includes(e.id)),
   );
-  assert.deepEqual(normalizeExtraIds(["km_200", "snow_chains", "bbq", "km_unlimited"], "alc-partner"), ["bbq", "km_unlimited"]);
+  assert.deepEqual(normalizeExtraIds(["km_200", "snow_chains", "bbq", "bicycle", "sup_board", "pet", "km_unlimited"], "alc-partner"), ["pet", "km_unlimited"]);
   const unlimited = calculateQuote({ start: feb1, end: feb6, vehicleId: "alc-partner", extraIds: ["km_unlimited"] });
   assert.equal(unlimited.extrasTotal, 5 * 40);
 });

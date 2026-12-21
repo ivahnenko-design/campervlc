@@ -52,7 +52,7 @@ Quanto sopra su chilometraggio, veicolo, ritiro e dotazione riguarda il McLouis.
 - Ritiro e riconsegna: Calle Bailarín José Espadero, 7A, 03015 Alicante, tutti i giorni dalle 9:00 alle 20:00. Puoi lasciare la tua auto nel parcheggio.
 - Primo giorno di ritiro: 30 dicembre 2026.
 - Chilometraggio: 200 km inclusi a notte, quindi non c'è l'opzione 200 km. Chilometraggio illimitato: 40 € + IVA (48,40 €) a notte. L'eccedenza costa 0,30 € / km.
-- Extra: gli stessi del McLouis agli stessi prezzi, tranne le catene da neve.
+- Extra: gli stessi del McLouis agli stessi prezzi, tranne le catene da neve, la bicicletta, la tavola SUP e il barbecue.
 - Riscaldamento e acqua calda con riscaldatore diesel alimentato dal serbatoio del carburante. Una bombola di gas, solo per cucinare.
 - Frigorifero e congelatore con batteria da 150 Ah. Doccia e WC.
 - Non ha aria condizionata, tavolo e sedie da campeggio, ombrellone né sedie da spiaggia.

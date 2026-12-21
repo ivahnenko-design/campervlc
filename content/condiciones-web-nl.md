@@ -52,7 +52,7 @@ Wat hierboven staat over kilometers, voertuig, ophalen en uitrusting geldt voor 
 - Ophalen en inleveren: Calle Bailarín José Espadero, 7A, 03015 Alicante, elke dag van 9:00 tot 20:00 uur. Je auto kun je op de parkeerplaats laten staan.
 - Eerste ophaaldag: 30 december 2026.
 - Kilometers: 200 km per nacht inbegrepen, dus er is geen 200-km-optie. Onbeperkt kilometers: 40 € + btw (48,40 €) per nacht. Extra kilometers kosten 0,30 € / km.
-- Extra's: dezelfde als bij de McLouis tegen dezelfde prijzen, behalve sneeuwkettingen.
+- Extra's: dezelfde als bij de McLouis tegen dezelfde prijzen, behalve sneeuwkettingen, de fiets, het SUP-board en de barbecue.
 - Verwarming en warm water via een dieselkachel die op de brandstoftank werkt. Eén gasfles, alleen om te koken.
 - Koelkast en vriesvak op een accu van 150 Ah. Douche en toilet.
 - Geen airconditioning, campingtafel of -stoelen, parasol of strandstoelen.
