@@ -14,6 +14,7 @@
 
 ## Команды
 - `npm test`: все тесты.
+- `npm run test:path`: путь гостя на телефоне и компьютере (локально, с подставными данными; нужен `agent-browser`).
 - `npm run build`: проверки текстов (условия, кавычки, гиды, sitemap) и сборка.
 - `npm run backup`: копия данных сайта в `../backups/` (ключ в `../.blob-token.env`).
 - Локальный просмотр: сервер `campervlc-dev` из `.claude/launch.json`.

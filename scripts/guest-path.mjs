@@ -1,0 +1,215 @@
+// The guest's way through the site on a phone and on a computer: home page, city,
+// dates, questions, form, payment button. Runs a local copy with invented data:
+// the real payment handler, a fake Stripe and fake storage, and a browser that
+// may only talk to this machine (no analytics, no ads, no emails).
+//   npm run test:path
+import { blobs, stripeCalls, emails, response } from "../api/_lib/fixtures/fake-world.js";
+import { spawn, execFile } from "node:child_process";
+import { promisify } from "node:util";
+import http from "node:http";
+
+const run = promisify(execFile);
+const VITE = 4391;
+const PORT = 4392;
+const BASE = `http://127.0.0.1:${PORT}`;
+const ICS = "BEGIN:VCALENDAR\r\nEND:VCALENDAR";
+
+process.env.SITE_URL = BASE;
+process.env.YESCAPA_ICS_URL_ALC = "https://yescapa.test/alc.ics";
+const { default: checkout } = await import("../api/create-checkout.js");
+const { default: availability } = await import("../api/availability.js");
+const { getVehicle } = await import("../shared/vehicles.js");
+
+// Local copy: the two handlers on fake data, everything else from vite.
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, BASE);
+  const send = (code, type, body) => (res.writeHead(code, { "content-type": type }), res.end(body));
+  try {
+    if (url.pathname === "/fake.ics") return send(200, "text/calendar", ICS);
+    if (url.pathname === "/fake-stripe") return send(200, "text/html", "<h1>Fake payment page</h1>");
+    if (url.pathname === "/api/availability" || url.pathname === "/api/create-checkout") {
+      let raw = "";
+      for await (const chunk of req) raw += chunk;
+      const out = response();
+      out.setHeader = () => {};
+      const handler = url.pathname.endsWith("checkout") ? checkout : availability;
+      await handler({ method: req.method, headers: req.headers, query: Object.fromEntries(url.searchParams), body: raw ? JSON.parse(raw) : {} }, out);
+      if (out.body?.url) out.body = { url: `${BASE}/fake-stripe` };
+      return send(out.statusCode, "application/json", JSON.stringify(out.body));
+    }
+    if (url.pathname.startsWith("/api/")) return send(404, "application/json", "{}");
+    const proxy = http.request({ host: "127.0.0.1", port: VITE, path: req.url, method: req.method, headers: req.headers }, (r) => {
+      res.writeHead(r.statusCode, r.headers);
+      r.pipe(res);
+    });
+    proxy.on("error", () => send(502, "text/plain", "vite is not answering"));
+    req.pipe(proxy);
+  } catch (err) {
+    send(500, "text/plain", err.message);
+  }
+});
+
+const vite = spawn("npx", ["vite", "dev", "--host", "127.0.0.1", "--port", String(VITE), "--strictPort"], {
+  stdio: "ignore",
+  detached: true,
+  env: { PATH: process.env.PATH, HOME: process.env.HOME, YESCAPA_ICS_URL: `${BASE}/fake.ics`, YESCAPA_ICS_URL_ALC: `${BASE}/fake.ics` },
+});
+
+const get = (port, path) =>
+  new Promise((resolve) => {
+    http.get({ host: "127.0.0.1", port, path }, (r) => (r.resume(), resolve(r.statusCode))).on("error", () => resolve(0));
+  });
+
+async function waitForVite() {
+  for (let i = 0; i < 120; i++) {
+    if ((await get(VITE, "/")) === 200) return;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error("vite did not start on " + VITE);
+}
+
+let session = "";
+async function browser(...args) {
+  const { stdout } = await run("agent-browser", ["--session", session, "--allowed-domains", "127.0.0.1", ...args], { timeout: 90_000 });
+  return stdout.trim();
+}
+/** Runs a script in the page and returns its value. */
+async function page(code) {
+  const out = await browser("eval", `(async () => { ${code} })()`);
+  return JSON.parse(out);
+}
+/** Waits until the script returns something truthy. */
+async function until(what, code, ms = 30_000) {
+  const end = Date.now() + ms;
+  let last;
+  while (Date.now() < end) {
+    last = await page(code).catch(() => null);
+    if (last) return last;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error(`not seen: ${what}`);
+}
+
+const HELPERS = `
+  const section = document.getElementById("booking");
+  const click = (el) => { el.scrollIntoView({ block: "center", behavior: "instant" }); el.click(); };
+  const fill = (name, value) => {
+    const el = section.querySelector('[name="' + name + '"]');
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value").set.call(el, value);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  const pause = () => new Promise((r) => setTimeout(r, 300));
+`;
+
+async function walk({ name, width, height, city }) {
+  session = `guest-path-${process.pid}-${name}`;
+  const step = (text) => console.log(`  ok  ${name}: ${text}`);
+  blobs.clear();
+  stripeCalls.sessions.length = 0;
+
+  await browser("open", BASE + "/fake-stripe");
+  await browser("set", "viewport", String(width), String(height));
+  await browser("open", BASE + "/");
+  await browser("errors", "--clear");
+  // Ready when React has taken over the city switch.
+  await until("home page", `return !!document.querySelector('#booking [role="radio"]') && Object.keys(document.querySelector('#booking [role="radio"]')).some((k) => k.startsWith("__react"))`, 90_000);
+  step("home page opens");
+
+  const reached = await page(`return fetch("https://www.google-analytics.com/g/collect", { mode: "no-cors" }).then(() => true, () => false)`);
+  if (reached) throw new Error("the browser can reach Google Analytics: the check would be counted as a visit");
+  step("analytics is out of reach");
+
+  const overflow = await page(`return document.documentElement.scrollWidth - window.innerWidth`);
+  if (overflow > 1) throw new Error(`page is ${overflow}px wider than the screen`);
+  step("nothing sticks out to the side");
+
+  // Both cities: switching must not move the page.
+  for (const index of city === "alicante" ? [1] : [1, 0]) {
+    const moved = await page(`${HELPERS}
+      const radio = section.querySelectorAll('[role="radio"][aria-checked]')[${index}];
+      radio.scrollIntoView({ block: "center", behavior: "instant" });
+      await pause();
+      const before = window.scrollY;
+      radio.click();
+      await pause(); await pause();
+      return Math.abs(window.scrollY - before);`);
+    if (moved > 100) throw new Error(`page jumped ${moved}px when the city changed`);
+  }
+  step("city switch keeps the place on the page");
+
+  // Two months ahead, from the 9th to the 16th.
+  await page(`${HELPERS}
+    const next = section.querySelector('[aria-label="next month"]');
+    click(next); await pause(); click(next); await pause();
+    for (const day of ["9", "16"]) {
+      const button = [...section.querySelectorAll("button")].find((b) => b.textContent.trim() === day && !b.disabled);
+      if (!button) throw new Error("day " + day + " is not free");
+      click(button); await pause();
+    }
+    for (const group of ["mountain-trip", "portugal-trip"]) {
+      const no = section.querySelectorAll('input[name="' + group + '"]')[1];
+      if (no) { click(no); await pause(); }
+    }
+    click(section.querySelector("#accept-terms"));
+    return true;`);
+  step("dates, questions and conditions");
+
+  const shown = await until(
+    "payment button with a sum",
+    `const b = [...document.querySelectorAll("#booking button")].find((b) => !b.disabled && /·\\s*\\d+\\s*€/.test(b.textContent));
+     if (!b) return null; const sum = Number(b.textContent.match(/·\\s*(\\d+)\\s*€/)[1]); b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return sum;`,
+  );
+  step(`payment button shows ${shown} €`);
+
+  await until("guest form", `return !!document.querySelector('#booking [name="firstName"]')`);
+  await page(`${HELPERS}
+    fill("firstName", "Test"); fill("lastName", "Guest");
+    fill("email", "guest@example.test"); fill("phone", "+34600000000");
+    await pause();
+    click(section.querySelector('button[type="submit"]'));
+    return true;`);
+  await until("fake payment page", `return location.pathname === "/fake-stripe"`);
+  step("form sends the guest to payment");
+
+  const [order] = stripeCalls.sessions;
+  const charged = order?.line_items[0].price_data.unit_amount / 100;
+  if (charged !== shown) throw new Error(`button said ${shown} €, server charges ${charged} €`);
+  const got = getVehicle(order.metadata.vehicleId).city.slug;
+  if (got !== city) throw new Error(`expected the ${city} camper, got ${got}`);
+  step(`server charges the same ${charged} € for ${order.metadata.vehicleId}`);
+
+  const errors = await browser("errors");
+  if (errors) throw new Error("errors on the page:\n" + errors);
+  step("no errors on the page");
+}
+
+let failed = false;
+const log = console.log;
+try {
+  await new Promise((r) => server.listen(PORT, "127.0.0.1", r));
+  await waitForVite();
+  // The handlers talk a lot; keep the report readable.
+  console.log = (...a) => String(a[0]).startsWith("  ok") && log(...a);
+  for (const screen of [
+    { name: "phone", width: 390, height: 844, city: "alicante" },
+    { name: "computer", width: 1280, height: 800, city: "valencia" },
+  ]) {
+    try {
+      await walk(screen);
+    } finally {
+      await browser("close").catch(() => {});
+    }
+  }
+  if (emails.length) throw new Error("the path sent emails");
+  log("Guest path: OK");
+} catch (err) {
+  failed = true;
+  console.error("Guest path: FAILED -", err.message);
+} finally {
+  try {
+    process.kill(-vite.pid);
+  } catch {}
+  server.close();
+}
+process.exit(failed ? 1 : 0);
