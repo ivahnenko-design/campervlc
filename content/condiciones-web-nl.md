@@ -55,7 +55,8 @@ Wat hierboven staat over kilometers, voertuig, ophalen en uitrusting geldt voor 
 - Extra's: alleen beddengoed, handdoeken, extra bestuurder en huisdier, tegen dezelfde prijzen.
 - Verwarming en warm water via een dieselkachel die op de brandstoftank werkt. Eén gasfles, alleen om te koken.
 - Koelkast en vriesvak op een accu van 150 Ah. Douche en toilet.
-- Geen airconditioning, campingtafel of -stoelen, parasol, strandstoelen of sneeuwkettingen.
+- Geen airconditioning, campingtafel of -stoelen, parasol of strandstoelen.
+- Winter: all-season banden en een verwarmde grijswatertank. Voor ritten naar Frankrijk of Andorra hoef je geen sneeuwkettingen te huren (wat punt 7.2 over kettingen zegt, geldt voor de McLouis).
 - Borg: 900 €, hetzelfde als bij de McLouis.
 
 ## Algemene voorwaarden

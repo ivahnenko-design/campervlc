@@ -55,7 +55,8 @@ Quanto sopra su chilometraggio, veicolo, ritiro e dotazione riguarda il McLouis.
 - Extra: solo biancheria da letto, asciugamani, conducente aggiuntivo e animale, agli stessi prezzi.
 - Riscaldamento e acqua calda con riscaldatore diesel alimentato dal serbatoio del carburante. Una bombola di gas, solo per cucinare.
 - Frigorifero e congelatore con batteria da 150 Ah. Doccia e WC.
-- Non ha aria condizionata, tavolo e sedie da campeggio, ombrellone, sedie da spiaggia né catene da neve.
+- Non ha aria condizionata, tavolo e sedie da campeggio, ombrellone né sedie da spiaggia.
+- Inverno: ha pneumatici quattro stagioni e serbatoio delle acque grigie riscaldato. Per andare in Francia o Andorra non serve noleggiare le catene da neve (quanto dice il punto 7.2 sulle catene vale per il McLouis).
 - Cauzione: 900 €, come per il McLouis.
 
 ## Condizioni generali

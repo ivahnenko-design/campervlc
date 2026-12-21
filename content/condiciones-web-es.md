@@ -53,7 +53,8 @@ Lo de arriba sobre kilometraje, vehículo, recogida y equipamiento es de la McLo
 - Extras: solo ropa de cama, toallas, conductor adicional y mascota, a los mismos precios.
 - Calefacción y agua caliente con calefactor diésel, que usa el depósito de combustible. Una bombona de gas, solo para cocinar.
 - Nevera y congelador con batería de 150 Ah. Ducha y WC.
-- No lleva aire acondicionado, mesa ni sillas de camping, sombrilla, sillas de playa ni cadenas de nieve.
+- No lleva aire acondicionado, mesa ni sillas de camping, sombrilla ni sillas de playa.
+- Invierno: lleva neumáticos all season y calefacción en el depósito de aguas grises. Para ir a Francia o Andorra no hace falta alquilar cadenas de nieve (lo que dice el apartado 7.2 sobre las cadenas es para la McLouis).
 - Fianza: 900 €, igual que la McLouis.
 
 ## Condiciones generales

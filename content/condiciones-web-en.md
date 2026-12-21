@@ -55,7 +55,8 @@ The mileage, vehicle, pick-up and equipment details above are for the McLouis. F
 - Extras: only bedding, towels, additional driver and pet, at the same prices.
 - Heating and hot water from a diesel heater that runs off the fuel tank. One gas bottle, for cooking only.
 - Fridge and freezer run on a 150 Ah battery. Shower and toilet.
-- It has no air conditioning, camping table or chairs, beach umbrella, beach chairs or snow chains.
+- It has no air conditioning, camping table or chairs, beach umbrella or beach chairs.
+- Winter: it has all-season tyres and a heated grey water tank. You don't need to rent snow chains to drive to France or Andorra (what section 7.2 says about chains applies to the McLouis).
 - Deposit: 900 €, the same as for the McLouis.
 
 ## General conditions

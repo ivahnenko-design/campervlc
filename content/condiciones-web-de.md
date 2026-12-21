@@ -55,7 +55,8 @@ Die Angaben oben zu Kilometern, Fahrzeug, Abholung und Ausstattung gelten für d
 - Extras: nur Bettwäsche, Handtücher, Zusatzfahrer und Haustier, zu denselben Preisen.
 - Heizung und Warmwasser über eine Dieselheizung, versorgt aus dem Kraftstofftank. Eine Gasflasche, nur zum Kochen.
 - Kühlschrank und Gefrierfach mit 150-Ah-Batterie. Dusche und WC.
-- Ohne Klimaanlage, Campingtisch und Campingstühle, Sonnenschirm, Strandstühle und Schneeketten.
+- Ohne Klimaanlage, Campingtisch und Campingstühle, Sonnenschirm und Strandstühle.
+- Winter: Ganzjahresreifen und beheizter Grauwassertank. Für Fahrten nach Frankreich oder Andorra musst du keine Schneeketten mieten (die Regel zu den Ketten in Abschnitt 7.2 gilt für den McLouis).
 - Kaution: 900 €, wie beim McLouis.
 
 ## Allgemeine Bedingungen
