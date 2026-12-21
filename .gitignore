@@ -32,3 +32,9 @@ dist-ssr
 *.sw?
 .vercel
 .dev/
+
+# Ключи и копии данных: в репозиторий не попадают
+.env
+.env.*
+*.env
+backups/
