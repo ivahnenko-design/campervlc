@@ -49,6 +49,9 @@
 ## Реклама и поиск
 GA4 и Google Tag Manager (только после согласия на cookie), Google Ads, профиль компании в Google, Search Console. Карты: MapLibre с тайлами OpenFreeMap и EOX. Если встанут, брони работают.
 
+## Выкладка
+`npm run deploy`: проверки, копия данных, push в `main`, ожидание Vercel, проверка живого сайта, откат новым коммитом при сбое. Журнал `../deploy-log.md` (вне репозитория). Ручной откат: Vercel → Deployments → Instant Rollback.
+
 ## Копии
 | Что | Где копия |
 |---|---|
