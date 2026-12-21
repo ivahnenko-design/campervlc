@@ -61,7 +61,7 @@ const TX = {
     },
     dates: {
       title: "Закрытые даты",
-      hint: "Сдали напрямую, сервис или своя поездка: закройте дни, и на сайте их никто не купит.",
+      hint: "Сдали напрямую, сервис или своя поездка: закройте дни, и на сайте их никто не купит. В календаре сайта они станут занятыми в течение часа, оплата закрывается сразу.",
       none: "Закрытых дат нет.",
       add: "Закрыть даты",
       camper: "Автодом",
@@ -120,7 +120,7 @@ const TX = {
     },
     dates: {
       title: "Fechas cerradas",
-      hint: "Alquiler directo, taller o viaje propio: cierra los días y nadie podrá reservarlos en la web.",
+      hint: "Alquiler directo, taller o viaje propio: cierra los días y nadie podrá reservarlos en la web. El calendario se actualiza en menos de una hora; el pago se bloquea al momento.",
       none: "No hay fechas cerradas.",
       add: "Cerrar fechas",
       camper: "Autocaravana",
@@ -198,7 +198,7 @@ const btnPrimary =
   "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 text-base font-semibold text-primary-foreground";
 
 /** Days closed by hand (direct rental, service, own trip): list, add, open again. */
-function ClosedDates({ t, vehicles, canContract, get }: { t: (typeof TX)[L]; vehicles: Me["vehicles"]; canContract: boolean; get: (scope: "admin", path: string) => Promise<Response> }) {
+function ClosedDates({ t, vehicles, canContract, get, refresh }: { refresh: boolean; t: (typeof TX)[L]; vehicles: Me["vehicles"]; canContract: boolean; get: (scope: "admin", path: string) => Promise<Response> }) {
   const d = t.dates;
   const [rows, setRows] = useState<BlockRow[] | null>(null);
   const [form, setForm] = useState<{ vehicleId: string; startDate: string; endDate: string; note: string } | null>(null);
@@ -215,7 +215,10 @@ function ClosedDates({ t, vehicles, canContract, get }: { t: (typeof TX)[L]; veh
       setMsg(t.loadError);
     }
   }, [get, t]);
-  useEffect(() => void load(), [load]);
+  // Also when the page's own "refresh" button finishes loading.
+  useEffect(() => {
+    if (!refresh) void load();
+  }, [load, refresh]);
 
   const post = async (body: Record<string, string>) => {
     setBusy(true);
@@ -585,7 +588,7 @@ function Gestor() {
           )}
         </section>
       )}
-      <ClosedDates t={t} vehicles={myVehicles} canContract={!notBookable} get={get} />
+      <ClosedDates t={t} vehicles={myVehicles} canContract={!notBookable} get={get} refresh={loading} />
       <p className="mt-10 text-center text-xs">
         <a href="/admin/contratos" className="text-muted-foreground underline">
           {t.full}

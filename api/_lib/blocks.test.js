@@ -13,6 +13,9 @@ const ENV = { ADMIN_EMAILS: "boss@example.com", MANAGER_EMAILS: "partner@example
 const BOOKINGS = [
   { id: "a", vehicleId: "alc-partner", status: "confirmed", startDate: "2027-03-01", endDate: "2027-03-04" },
   { id: "b", vehicleId: "alc-partner", status: "cancelled", startDate: "2027-04-01", endDate: "2027-04-04" },
+  // Date change being paid right now, and one whose payment page expired.
+  { id: "d", vehicleId: "alc-partner", status: "confirmed", startDate: "2027-07-01", endDate: "2027-07-02", pendingChange: { expiresAt: new Date(NOW + 60_000).toISOString(), plan: { after: { startDate: "2027-07-10", endDate: "2027-07-12" } } } },
+  { id: "e", vehicleId: "alc-partner", status: "confirmed", startDate: "2027-08-01", endDate: "2027-08-02", pendingChange: { expiresAt: new Date(NOW - 60_000).toISOString(), plan: { after: { startDate: "2027-08-10", endDate: "2027-08-12" } } } },
   { id: "c", vehicleId: "vlc-yearling", status: "confirmed", startDate: "2027-05-01", endDate: "2027-05-04" },
 ];
 
@@ -66,6 +69,8 @@ test("never over a paid booking or a checkout in progress; a cancelled booking d
   assert.equal(r.code, 409);
   assert.deepEqual(r.body.dates, ["2027-03-04"]);
   assert.equal((await call(P, "POST", add("2027-06-09", "2027-06-11"))).code, 409);
+  assert.deepEqual((await call(P, "POST", add("2027-07-12", "2027-07-14"))).body.dates, ["2027-07-12"]);
+  assert.equal((await call(P, "POST", add("2027-08-10", "2027-08-12"))).code, 201);
   assert.equal((await call(P, "POST", add("2027-04-01", "2027-04-04"))).code, 201);
   assert.equal((await call(P, "POST", add("2027-05-01", "2027-05-04"))).code, 201); // McLouis booking
 });

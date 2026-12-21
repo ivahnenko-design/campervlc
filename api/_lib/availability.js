@@ -2,7 +2,7 @@
 // and the days its manager closed in /gestor (blocks.js). Same parsing rules as src/lib/ical.functions.ts, which feeds the
 // booking calendar, so the two never disagree about a day.
 // Each camper has its own calendar: only its bookings and its Yescapa listing count.
-import { occupiedDays } from "../../shared/booking-changes.js";
+import { hasOpenPendingChange, occupiedDays } from "../../shared/booking-changes.js";
 import { DEFAULT_VEHICLE_ID, vehicleOf } from "../../shared/vehicles.js";
 import { blockedDays, createBlockStore } from "./blocks.js";
 import { yescapaFeedUrl } from "./vehicles.js";
@@ -80,15 +80,33 @@ export function bookedDays(bookings, { vehicleId = DEFAULT_VEHICLE_ID, exceptBoo
   return dates;
 }
 
+/** Days of paid date changes whose Stripe page is still open: no hold is stored for those. */
+export function pendingChangeDays(bookings, vehicleId, nowMs) {
+  const dates = new Set();
+  for (const b of bookings) {
+    if (b.status === "cancelled" || vehicleOf(b) !== vehicleId || !hasOpenPendingChange(b, nowMs)) continue;
+    const after = b.pendingChange.plan?.after;
+    if (after) for (const day of occupiedDays(after.startDate, after.endDate)) dates.add(day);
+  }
+  return dates;
+}
+
 /**
  * @returns { dates: Set<string>, yescapaOk: boolean }
- * yescapaOk=false means the feed could not be read (or the camper's feed is not
- * configured) — callers must not approve new dates on an incomplete calendar.
+ * yescapaOk=false means the feed or the closed days could not be read (or the camper's feed is
+ * not configured) — callers must not approve new dates on an incomplete calendar.
  */
 export async function loadBlockedDates({ bookings, exceptBookingId, vehicleId = DEFAULT_VEHICLE_ID, fetchImpl = fetch, env = process.env, loadBlocks = () => createBlockStore().list() }) {
   const dates = bookedDays(bookings, { vehicleId, exceptBookingId });
-  // Not caught: without the closed days the calendar is incomplete and callers must stop.
-  for (const day of blockedDays(await loadBlocks(), vehicleId)) dates.add(day);
+  // Unreadable closed days = an incomplete calendar, same as a dead Yescapa feed: no new dates are
+  // approved, while the site's own bookings above still count for the payment re-check.
+  let blocksOk = false;
+  try {
+    for (const day of blockedDays(await loadBlocks(), vehicleId)) dates.add(day);
+    blocksOk = true;
+  } catch (err) {
+    console.error("availability: closed days could not be read -", err.message);
+  }
 
   let yescapaOk = false;
   try {
@@ -104,5 +122,5 @@ export async function loadBlockedDates({ bookings, exceptBookingId, vehicleId = 
   } catch (err) {
     console.error("availability: Yescapa feed failed -", err.message);
   }
-  return { dates, yescapaOk };
+  return { dates, yescapaOk: yescapaOk && blocksOk };
 }

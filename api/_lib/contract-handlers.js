@@ -47,7 +47,7 @@ import { sesSendContract, sesCheckContract } from "./ses.js";
 import { registerRow } from "../../shared/ses-register.js";
 import { reviewRows } from "./review.js";
 import { BlockError, newBlock } from "./blocks.js";
-import { bookedDays } from "./availability.js";
+import { bookedDays, pendingChangeDays } from "./availability.js";
 import { occupiedDays } from "../../shared/booking-changes.js";
 
 function reply(res, status, body) {
@@ -464,7 +464,9 @@ export function createContractHandlers({
           throw err;
         }
         // Never over a paid booking or a guest who is paying at this moment.
-        const taken = bookedDays(await listBookings(), { vehicleId: block.vehicleId });
+        const siteBookings = await listBookings();
+        const taken = bookedDays(siteBookings, { vehicleId: block.vehicleId });
+        for (const day of pendingChangeDays(siteBookings, block.vehicleId, now())) taken.add(day);
         for (const day of await heldDays(block.vehicleId)) taken.add(day);
         const clash = occupiedDays(block.startDate, block.endDate).filter((d) => taken.has(d));
         if (clash.length) return reply(res, 409, { error: "Already booked", code: "dates_booked", dates: clash });

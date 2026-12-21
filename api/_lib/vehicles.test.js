@@ -97,8 +97,10 @@ test("availability: each camper reads its own Yescapa feed", async () => {
   assert.ok(v2.dates.has("2027-09-01") && v2.dates.has("2027-07-01") && !v2.dates.has("2027-10-01") && !v2.dates.has("2027-05-01"));
   assert.ok(v2.dates.has("2027-11-05") && v2.dates.has("2027-11-06") && !v1.dates.has("2027-11-05"));
   assert.deepEqual(seen, ["https://vlc", "https://alc"]);
-  // Closed days that can not be read stop the caller.
-  await assert.rejects(loadBlockedDates({ bookings, loadBlocks: async () => { throw new Error("blob"); }, vehicleId: "alc-partner", fetchImpl: async () => ({ ok: true, text: async () => "" }), env }));
+  // Closed days that can not be read: no new dates, but the site's own bookings are still seen.
+  const broken = await loadBlockedDates({ bookings, loadBlocks: async () => { throw new Error("blob"); }, vehicleId: "alc-partner", fetchImpl, env });
+  assert.equal(broken.yescapaOk, false);
+  assert.ok(broken.dates.has("2027-07-01") && broken.dates.has("2027-09-01"));
   // Default call (old callers) = vehicle 1.
   const legacy = await loadBlockedDates({ bookings, loadBlocks: async () => BLOCKS, fetchImpl, env });
   assert.ok(legacy.dates.has("2027-05-01"));
