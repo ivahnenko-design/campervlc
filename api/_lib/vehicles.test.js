@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -84,7 +85,7 @@ test("owner emails: vehicle 1 as before, partner camper only to the partner", ()
 test("Yescapa feed: vehicle 1 keeps its variable and fallback, others need their own", () => {
   assert.equal(yescapaFeedUrl("vlc-yearling", { YESCAPA_ICS_URL: "https://a" }), "https://a");
   assert.equal(yescapaFeedUrl("vlc-yearling", { YESCAPA_ICAL_URL: "https://b" }), "https://b");
-  assert.match(yescapaFeedUrl("vlc-yearling", {}), /^https:\/\/www\.yescapa\.es\/ical\//);
+  assert.equal(yescapaFeedUrl("vlc-yearling", {}), null); // no link in code: the repo is public
   assert.equal(yescapaFeedUrl("alc-partner", { YESCAPA_ICS_URL: "https://a" }), null);
   assert.equal(yescapaFeedUrl("alc-partner", { YESCAPA_ICS_URL_ALC: "https://c" }), "https://c");
 });
@@ -155,4 +156,11 @@ test("holds: only open checkouts of the same camper block days", () => {
   // The guest's own hold does not block them; nor does the given session.
   const mine = holdDays(holds, now, { vehicleId: "vlc-yearling", exceptEmail: "ME@me.com", exceptSessionId: "s1" });
   assert.ok(!mine.has("2027-08-01") && !mine.has("2027-05-01"));
+});
+
+test("no secret Yescapa calendar link is written in the code", () => {
+  for (const file of ["./vehicles.js", "../../src/lib/ical.functions.ts", "../../shared/vehicles.js"]) {
+    const text = readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.doesNotMatch(text, /yescapa\.es\/ical\/[A-Za-z0-9_-]{8,}/, file);
+  }
 });

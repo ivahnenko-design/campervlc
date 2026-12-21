@@ -2,20 +2,17 @@
 // Yescapa feeds come from environment variables, never from the shared file.
 import { DEFAULT_VEHICLE_ID, OWNER_EMAIL_ENV, getVehicle } from "../../shared/vehicles.js";
 
-// Vehicle 1's feed before the registry existed (same fallback as src/lib/ical.functions.ts).
-const DEFAULT_ICS_URL =
-  "https://www.yescapa.es/ical/xSqLp9AFgxkt4tuxKhsOkVE_dUttqO8l-4__qnei4Ki3kkmlB7plh-YL29aXUxqO/export/";
-
 /**
  * iCal export URL of the camper's Yescapa listing, or null when the variable
- * named in the registry is not set. Vehicle 1 keeps its old fallbacks.
+ * named in the registry is not set. Vehicle 1 also accepts the older YESCAPA_ICAL_URL.
+ * The link holds a secret token and this repository is public: never put it in code.
  */
 export function yescapaFeedUrl(vehicleId = DEFAULT_VEHICLE_ID, env = process.env) {
   const v = getVehicle(vehicleId);
   if (!v) return null;
   const own = v.yescapaIcalEnv ? env[v.yescapaIcalEnv] : null;
   if (own) return own;
-  if (v.id === DEFAULT_VEHICLE_ID) return env.YESCAPA_ICS_URL || env.YESCAPA_ICAL_URL || DEFAULT_ICS_URL;
+  if (v.id === DEFAULT_VEHICLE_ID) return env.YESCAPA_ICS_URL || env.YESCAPA_ICAL_URL || null;
   return null;
 }
 
