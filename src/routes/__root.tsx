@@ -293,6 +293,9 @@ function RootHead() {
   // and this effect must not overwrite it after hydration.
   useEffect(() => {
     if (pathname !== "/") return;
+    // Translations not loaded (bad connection, a deploy in between): keep the title
+    // the server sent instead of writing the key name "meta.title" over it.
+    if (!i18n.exists("meta.title")) return;
     const title = t("meta.title");
     const description = t("meta.description");
 
