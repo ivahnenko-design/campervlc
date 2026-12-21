@@ -35,3 +35,8 @@ test("register: card of a site booking, last digits only", () => {
   assert.equal(get("Pago: caducidad tarjeta"), "03/2029");
   assert.equal(get("Pago: titular"), "SAUL JARA");
 });
+
+test("the pickup place names the camper's own city", () => {
+  const row = registerRow({ id: "c1", startDate: "2027-03-01", endDate: "2027-03-04" }, { vehicle: getVehicle("alc-partner") });
+  assert.equal(Object.fromEntries(row)["Recogida: lugar"], "Calle Bailarín José Espadero, 7A, 03015 Alicante");
+});

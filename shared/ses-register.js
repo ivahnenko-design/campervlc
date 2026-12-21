@@ -54,7 +54,7 @@ export function registerRow(c, { vehicle = null, kmPickup = null, kmReturn = nul
   const d = c.signed?.data || {};
   const x = hasExtraDriver(d) && d.extraDriverDocType ? extraAsMain(d) : null;
   const pickup = vehicle?.sesPickup
-    ? `${vehicle.sesPickup.direccion}, ${vehicle.sesPickup.codigoPostal} Valencia`
+    ? `${vehicle.sesPickup.direccion}, ${vehicle.sesPickup.codigoPostal} ${vehicle.city?.es || "Valencia"}`
     : vehicle?.pickupAddress || "";
   const paidAt = booking?.paidAt || booking?.createdAt || null;
   const oldExtra = hasExtraDriver(d) && !x ? [d.extraDriverName, d.extraDriverDoc, d.extraDriverLicense].filter(Boolean).join(" · ") : "";

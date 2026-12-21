@@ -77,7 +77,8 @@ export const VEHICLES = [
     vin: "ZFA250003TMD11486",
     color: "Gris",
     sesBrand: "KNAUS",
-    sesPickup: null,
+    // As registered at SES.HOSPEDAJES ("Camper Retreat Alicante - Parking"), INE code Alicante = 03014.
+    sesPickup: { direccion: "Calle Bailarín José Espadero, 7A", codigoMunicipio: "03014", codigoPostal: "03015" },
     brand: "Knaus",
     model: "Boxlife 600 DQ Platinum Selection",
     name: "Knaus Boxlife 600 DQ",
