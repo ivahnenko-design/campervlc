@@ -3,6 +3,7 @@ import { planChange } from "../../shared/booking-changes.js";
 import assert from "node:assert/strict";
 import { calculateQuote, parseIsoDate } from "../../shared/pricing.js";
 import { createMemoryStore } from "./store.js";
+import { bookedDays } from "./availability.js";
 import { createManageHandlers, completeChangePayment } from "./manage.js";
 import { StoreConflictError } from "./store.js";
 import { issueToken } from "./token.js";
@@ -10,6 +11,9 @@ import { issueToken } from "./token.js";
 const SECRET = "test-secret";
 const NOW = Date.UTC(2026, 9, 7, 10, 0); // 2026-10-07 12:00 Madrid
 let clock = NOW;
+// Site bookings plus the given days of the calendar, as api/_lib/availability.js combines them.
+const calendar = (days = []) => async ({ bookings, exceptBookingId, vehicleId }) => ({ dates: new Set([...bookedDays(bookings, { exceptBookingId, vehicleId }), ...days]), yescapaOk: true });
+const free = calendar();
 
 function makeBooking(o = {}) {
   const b = {
@@ -37,13 +41,14 @@ function fakeStripe() {
   };
 }
 
-function setup(bookings, { yescapaOk = true, blocked = [] } = {}) {
+function setup(bookings, { yescapaOk = true, blocked = [], held = async () => [] } = {}) {
   const store = createMemoryStore(bookings);
   const stripe = fakeStripe();
   const emails = [];
   const h = createManageHandlers({
     store, stripe, tokenSecret: SECRET, now: () => clock, siteUrl: () => "https://campervlc.com",
     loadBlocked: async () => ({ dates: new Set(blocked), yescapaOk }),
+    heldDays: held,
     sendEmails: async (b, c) => { emails.push({ b, c }); },
   });
   return { store, stripe, emails, h };
@@ -150,7 +155,7 @@ test("SCENARIO 3: extend a 100%-paid booking -> Checkout for the difference, app
   assert.equal(blocked.json.errors[0].code, "pending_payment");
 
   const session = { id: "cs_change_1", payment_intent: "pi_change", amount_total: plan.settlement.amount * 100, metadata: stripe.calls.sessions[0].metadata };
-  const deps = { store, stripe, sendEmails: async (b, c) => emails.push({ b, c }), now: () => clock };
+  const deps = { store, stripe, loadBlocked: free, sendEmails: async (b, c) => emails.push({ b, c }), now: () => clock };
   assert.equal((await completeChangePayment(session, deps)).status, "applied");
   assert.equal((await completeChangePayment(session, deps)).status, "duplicate", "webhook replay is harmless");
   const saved = (await store.getBooking("cs_test_1")).booking;
@@ -217,7 +222,7 @@ test("a paid change is still applied when the store keeps reporting write confli
     if (opts.etag) { guarded += 1; throw new StoreConflictError(b.id); }
     return realSave(b, opts);
   } };
-  const deps = { store: flaky, stripe, sendEmails: async (b, c) => emails.push({ b, c }), now: () => clock };
+  const deps = { store: flaky, stripe, loadBlocked: free, sendEmails: async (b, c) => emails.push({ b, c }), now: () => clock };
   assert.equal((await completeChangePayment(session, deps)).status, "applied");
   assert.equal(guarded, 2, "two guarded attempts, then the unguarded write");
   assert.equal((await store.getBooking("cs_test_1")).booking.endDate, "2026-11-23");
@@ -228,6 +233,7 @@ const handlersWith = (base, times) =>
   createManageHandlers({
     store: conflicting(base.store, times), stripe: base.stripe, tokenSecret: SECRET, now: () => clock,
     siteUrl: () => "https://campervlc.com", loadBlocked: async () => ({ dates: new Set(), yescapaOk: true }),
+    heldDays: async () => [],
     sendEmails: async () => {},
   });
 
@@ -274,4 +280,47 @@ test("winter dates: an unanswered booking is asked; yes adds the chains", () => 
   assert.ok(asked.errors.some((e) => e.code === "mountain_trip_required"));
   const yes = planChange({ booking: b, request: { endDate: "2026-11-24", mountainTrip: true }, nowMs });
   assert.ok(yes.ok && yes.plan.addedExtraIds.includes("snow_chains"));
+});
+
+const extend = { endDate: "2026-11-23" };
+const other = (o) => makeBooking({ id: "cs_other", bookingRef: "CVLC-OTHR", startDate: "2026-12-01", endDate: "2026-12-05", ...o });
+
+test("a date change can not take days someone else is paying for", async () => {
+  clock = NOW;
+  const mine = makeBooking({ endDate: "2026-11-20" });
+  const preview = (s) => change(s.h, "cs_test_1", { action: "preview", change: extend });
+  // a new-booking checkout in progress
+  assert.equal((await preview(setup([mine], { held: async () => ["2026-11-22"] }))).status, 422);
+  // another guest's date change waiting for payment; an expired one does not count
+  const moving = (ms) => other({ pendingChange: { changeId: "chg_other001", expiresAt: new Date(NOW + ms).toISOString(), plan: { after: { startDate: "2026-11-22", endDate: "2026-11-25" } } } });
+  assert.equal((await preview(setup([mine, moving(60_000)]))).status, 422);
+  assert.equal((await preview(setup([mine, moving(-60_000)]))).status, 200);
+  // open checkouts unreadable: no date change
+  assert.equal((await preview(setup([mine], { held: async () => { throw new Error("blob"); } }))).status, 503);
+});
+
+test("dates taken while the difference was being paid: refund, booking unchanged", async () => {
+  clock = NOW; const { h, stripe, store, emails } = setup([makeBooking({ endDate: "2026-11-20" })]);
+  const plan = (await change(h, "cs_test_1", { action: "preview", change: extend })).json.plan;
+  await change(h, "cs_test_1", { action: "apply", changeId: "chg_clash001", change: extend, expectedNewTotal: plan.newTotal, confirm: true });
+  const session = { id: "cs_change_1", payment_intent: "pi_change", amount_total: plan.settlement.amount * 100, metadata: stripe.calls.sessions[0].metadata };
+  await store.saveBooking(other({ startDate: "2026-11-22", endDate: "2026-11-26" }));
+  const refused = [], alerts = [];
+  const deps = { store, stripe, loadBlocked: free, sendEmails: async () => emails.push(1), sendRefused: async (b) => refused.push(b), sendOwnerAlert: async (t) => alerts.push(t), now: () => clock };
+  assert.equal((await completeChangePayment(session, deps)).status, "dates_taken");
+  assert.equal((await completeChangePayment(session, deps)).status, "duplicate");
+  assert.deepEqual(stripe.calls.refunds.map((r) => r.payment_intent), ["pi_change"]);
+  const saved = (await store.getBooking("cs_test_1")).booking;
+  assert.equal(saved.endDate, "2026-11-20");
+  assert.equal(saved.pendingChange, null);
+  assert.deepEqual([refused.length, alerts.length, emails.length], [1, 1, 0]);
+});
+
+test("the booking's own days echoed by Yescapa do not undo a paid change", async () => {
+  clock = NOW; const { h, stripe, store } = setup([makeBooking({ endDate: "2026-11-20" })]);
+  const plan = (await change(h, "cs_test_1", { action: "preview", change: extend })).json.plan;
+  await change(h, "cs_test_1", { action: "apply", changeId: "chg_echo0001", change: extend, expectedNewTotal: plan.newTotal, confirm: true });
+  const session = { id: "cs_change_1", payment_intent: "pi_change", amount_total: plan.settlement.amount * 100, metadata: stripe.calls.sessions[0].metadata };
+  const deps = { store, stripe, loadBlocked: calendar(["2026-11-16", "2026-11-20"]), sendEmails: async () => {}, now: () => clock };
+  assert.equal((await completeChangePayment(session, deps)).status, "applied");
 });

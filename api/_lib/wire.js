@@ -3,6 +3,7 @@
 import Stripe from "stripe";
 import { createBlobStore } from "./store.js";
 import { loadBlockedDates } from "./availability.js";
+import { activeHoldDays } from "./holds.js";
 import { sendChangeEmails, siteUrl } from "./email.js";
 import { createManageHandlers } from "./manage.js";
 
@@ -14,6 +15,7 @@ export const handlers = createManageHandlers({
   stripe,
   tokenSecret: process.env.MANAGE_BOOKING_SECRET,
   loadBlocked: ({ bookings, exceptBookingId, vehicleId }) => loadBlockedDates({ bookings, exceptBookingId, vehicleId }),
+  heldDays: (vehicleId) => activeHoldDays(Date.now(), { vehicleId }),
   sendEmails: (booking, change) => sendChangeEmails(booking, change),
   now: () => Date.now(),
   siteUrl,

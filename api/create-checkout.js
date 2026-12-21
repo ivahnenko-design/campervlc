@@ -3,7 +3,7 @@ import { createBlobStore } from "./_lib/store.js";
 import { authSecret } from "./_lib/auth-secret.js";
 import { createUserStore, memberEligible, sessionFromRequest } from "./_lib/auth.js";
 import { occupiedDays } from "../shared/booking-changes.js";
-import { loadBlockedDates } from "./_lib/availability.js";
+import { loadBlockedDates, pendingChangeDays } from "./_lib/availability.js";
 import { activeHoldDays, saveHold, CHECKOUT_TTL_MS } from "./_lib/holds.js";
 import { checkoutKeys, createDiscountRegistry } from "./_lib/member-discount.js";
 import { promoPctAt } from "../shared/promo-codes.js";
@@ -95,7 +95,7 @@ export default async function handler(req, res) {
     }
 
     // Two guests must not pay for the same days: refuse dates taken by a booking
-    // made here, by Yescapa, or held by another checkout still in progress. If
+    // made here, by Yescapa, or held by another checkout or paid date change still in progress. If
     // any of that can not be read, refuse too — better a retry than a double booking.
     try {
       const bookings = await createBlobStore().listBookings();
@@ -104,6 +104,8 @@ export default async function handler(req, res) {
         return res.status(503).json({ error: "We could not check availability right now. Please try again in a minute.", code: "availability_unavailable" });
       }
       for (const day of await activeHoldDays(Date.now(), { vehicleId, exceptEmail: g.email })) blocked.add(day);
+      // Another guest paying the difference to move onto these days.
+      for (const day of pendingChangeDays(bookings, vehicleId, Date.now())) blocked.add(day);
       if (occupiedDays(startDate, endDate).some((day) => blocked.has(day))) {
         return res.status(409).json({ error: "These dates are no longer available.", code: "dates_unavailable" });
       }

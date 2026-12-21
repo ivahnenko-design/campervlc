@@ -136,6 +136,23 @@ export function buildChangeEmails(booking, change) {
   return { guest, owner, datesChanged };
 }
 
+/** The guest paid for a move onto dates taken in the meantime: refunded, nothing changed. */
+export function buildRefusedChangeEmail(booking, plan) {
+  return {
+    from: FROM,
+    to: booking.guestEmail,
+    reply_to: REPLY_TO,
+    subject: `Your booking was not changed, payment refunded – ${booking.bookingRef}`,
+    html: `
+      <p>Hi ${esc(booking.guestFirstName)},</p>
+      <p>While you were paying, someone else booked some of the new days you chose (${esc(plan.after.startDate)} → ${esc(plan.after.endDate)}). We have refunded this payment in full. It usually arrives within 5–10 business days.</p>
+      <p>Your booking ${esc(booking.bookingRef)} stays as it was: ${esc(booking.startDate)} → ${esc(booking.endDate)}.</p>
+      <p>To choose other dates: <a href="${manageBookingUrl(booking.bookingRef)}">${manageBookingUrl(booking.bookingRef)}</a></p>
+      <p>Camper Retreat VLC team</p>
+    `,
+  };
+}
+
 /** Sends both emails; failures are logged, never thrown — the change is already saved. */
 export async function sendChangeEmails(booking, change, { send = postToResend } = {}) {
   const { guest, owner } = buildChangeEmails(booking, change);

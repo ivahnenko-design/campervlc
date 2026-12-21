@@ -21,6 +21,7 @@ import { EXTRAS, normalizeExtraIds } from "../../shared/pricing.js";
 import { issueToken, verifyToken } from "./token.js";
 import { StoreConflictError } from "./store.js";
 import { vehicleOf } from "../../shared/vehicles.js";
+import { pendingChangeDays } from "./availability.js";
 
 const REF_PATTERN = /^CVLC-[0-9A-Z]{4,8}$/;
 const CHANGE_ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
@@ -108,6 +109,7 @@ function logStripe(label, data) {
  * @param deps.stripe       Stripe client (refunds.create, checkout.sessions.create, checkout.sessions.retrieve)
  * @param deps.tokenSecret  HMAC secret for session tokens (MANAGE_BOOKING_SECRET)
  * @param deps.loadBlocked  ({ bookings, exceptBookingId, vehicleId }) => { dates: Set, yescapaOk }
+ * @param deps.heldDays     (vehicleId) => days held by new-booking checkouts still open
  * @param deps.sendEmails   (booking, change) => Promise
  * @param deps.now          () => epoch ms
  * @param deps.siteUrl      () => origin for Stripe return URLs
@@ -117,7 +119,7 @@ function logStripe(label, data) {
  * `change` (view / preview / apply) needs the token.
  */
 export function createManageHandlers(deps) {
-  const { store, stripe, loadBlocked, sendEmails, now, siteUrl, tokenSecret } = deps;
+  const { store, stripe, loadBlocked, heldDays, sendEmails, now, siteUrl, tokenSecret } = deps;
 
   async function findBooking(bookingRef, email) {
     const ref = normRef(bookingRef);
@@ -188,8 +190,21 @@ export function createManageHandlers(deps) {
   }
 
   // Only the booking's own camper counts (its bookings and its Yescapa feed).
+  // Days other guests are paying for right now count too.
   async function blockedFor(bookings, booking) {
-    return loadBlocked({ bookings, exceptBookingId: booking.id, vehicleId: vehicleOf(booking) });
+    const vehicleId = vehicleOf(booking);
+    const result = await loadBlocked({ bookings, exceptBookingId: booking.id, vehicleId });
+    const dates = new Set(result.dates);
+    const others = bookings.filter((b) => b.id !== booking.id);
+    for (const day of pendingChangeDays(others, vehicleId, now())) dates.add(day);
+    let heldOk = true;
+    try {
+      for (const day of await heldDays(vehicleId)) dates.add(day);
+    } catch (err) {
+      console.error("manage-booking: open checkouts could not be read -", err.message);
+      heldOk = false;
+    }
+    return { dates, yescapaOk: result.yescapaOk && heldOk };
   }
 
   async function refundParts(booking, plan, changeId) {
@@ -477,7 +492,7 @@ export function createManageHandlers(deps) {
  * the pending change is applied now. A payment for a change that is no longer
  * pending (superseded or already applied) is refunded instead of kept.
  */
-export async function completeChangePayment(session, { store, stripe, sendEmails, sendOwnerAlert, now }) {
+export async function completeChangePayment(session, { store, stripe, loadBlocked, sendEmails, sendRefused, sendOwnerAlert, now }) {
   const m = session.metadata || {};
   const { bookingId, changeId } = m;
   const paid = Math.round(session.amount_total) / 100;
@@ -497,8 +512,8 @@ export async function completeChangePayment(session, { store, stripe, sendEmails
     }
     const { booking, etag } = record;
 
-    if ((booking.changes || []).some((c) => c.id === changeId)) {
-      console.log("change payment webhook repeated, already applied", booking.bookingRef, changeId);
+    if ((booking.changes || []).some((c) => c.id === changeId) || (booking.refusedChanges || []).includes(changeId)) {
+      console.log("change payment webhook repeated, already handled", booking.bookingRef, changeId);
       return { status: "duplicate" };
     }
 
@@ -518,6 +533,46 @@ export async function completeChangePayment(session, { store, stripe, sendEmails
         `Payment for a superseded booking change (${booking.bookingRef}, change ${changeId}, €${paid}, ${paymentIntentId}) was refunded automatically. Check Stripe if the refund failed.`,
       );
       return { status: "orphan_refunded" };
+    }
+
+    // The new days were free when the payment page opened. If someone has taken
+    // them since, the difference goes back and the booking stays as it was. Days
+    // the booking already holds are its own (Yescapa may echo them back).
+    const { startDate, endDate } = pending.plan.after;
+    const own = new Set(occupiedDays(booking.startDate, booking.endDate));
+    const wanted = occupiedDays(startDate, endDate).filter((d) => !own.has(d));
+    let clash = [];
+    if (wanted.length) {
+      const bookings = await store.listBookings();
+      const { dates } = await loadBlocked({ bookings, exceptBookingId: booking.id, vehicleId: vehicleOf(booking) });
+      clash = wanted.filter((d) => dates.has(d));
+    }
+    if (clash.length) {
+      try {
+        const refund = await stripe.refunds.create(
+          { payment_intent: paymentIntentId, metadata: { bookingRef: booking.bookingRef, changeId, reason: "dates_taken" } },
+          { idempotencyKey: `booking-change-${changeId}-clash-refund` },
+        );
+        logStripe("change on taken dates refunded", { bookingRef: booking.bookingRef, changeId, refundId: refund.id, paymentIntentId, amount: paid });
+      } catch (err) {
+        logStripe("change on taken dates, refund FAILED", { bookingRef: booking.bookingRef, changeId, paymentIntentId, error: err.message });
+        await sendOwnerAlert?.(
+          `Booking ${booking.bookingRef}: the guest paid €${paid} to move to dates that are taken and the refund FAILED (${paymentIntentId}). Refund it in Stripe.`,
+        );
+        throw err; // Stripe retries
+      }
+      const kept = { ...booking, pendingChange: null, refusedChanges: [...(booking.refusedChanges || []), changeId] };
+      try {
+        await store.saveBooking(kept, round < 2 ? { etag } : {});
+      } catch (err) {
+        if (!(err instanceof StoreConflictError) || round >= 2) throw err;
+        continue;
+      }
+      await sendRefused?.(kept, pending.plan).catch((err) => console.error("refused change email to guest failed for", booking.bookingRef, "-", err.message));
+      await sendOwnerAlert?.(
+        `Booking ${booking.bookingRef}: the guest paid €${paid} to move to ${startDate} → ${endDate}, but ${clash.join(", ")} were already taken. The payment was refunded and the booking keeps its old dates.`,
+      );
+      return { status: "dates_taken" };
     }
 
     const nowIso = new Date(now()).toISOString();

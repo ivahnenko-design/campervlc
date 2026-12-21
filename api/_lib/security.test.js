@@ -74,6 +74,7 @@ test("parallel booking changes with different changeIds refund at most once", as
   const h = createManageHandlers({
     store, stripe, tokenSecret: SECRET, now: () => clock, siteUrl: () => "https://campervlc.com",
     loadBlocked: async () => ({ dates: new Set(), yescapaOk: true }),
+    heldDays: async () => [],
     sendEmails: async () => {},
   });
   const token = issueToken("cs_test_1", clock, SECRET);

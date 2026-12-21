@@ -8,7 +8,7 @@ import { blobStore, list } from "./_lib/blob.js";
 import { randomInt } from "node:crypto";
 import { createBlobStore } from "./_lib/store.js";
 import { completeChangePayment } from "./_lib/manage.js";
-import { esc, sendChangeEmails } from "./_lib/email.js";
+import { buildRefusedChangeEmail, esc, sendChangeEmails } from "./_lib/email.js";
 import { createUserStore } from "./_lib/auth.js";
 import { authSecret } from "./_lib/auth-secret.js";
 import { checkoutKeys, createDiscountRegistry } from "./_lib/member-discount.js";
@@ -336,7 +336,9 @@ export default async function handler(req, res) {
         const result = await completeChangePayment(session, {
           store: createBlobStore(),
           stripe,
+          loadBlocked: loadBlockedDates,
           sendEmails: sendChangeEmails,
+          sendRefused: (booking, plan) => postToResend(buildRefusedChangeEmail(booking, plan)),
           sendOwnerAlert: (text) =>
             postToResend({
               from: "Camper Retreat VLC <info@campervlc.com>",
