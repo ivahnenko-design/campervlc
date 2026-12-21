@@ -35,6 +35,8 @@ test("DST transition days 2027-03-28 and 2027-10-31", () => {
   // Spring forward: 02:00 CET jumps to 03:00 CEST at 01:00Z.
   // 00:30 local is still CET (UTC+1) → previous day 23:30Z.
   assert.equal(zonedDateTimeToUtcMs("2027-03-28", "00:30"), Date.UTC(2027, 2, 27, 23, 30));
+  // 01:30 local is still CET; only the second offset pass gets this one right.
+  assert.equal(zonedDateTimeToUtcMs("2027-03-28", "01:30"), Date.UTC(2027, 2, 28, 0, 30));
   // 10:00 local is CEST (UTC+2) after the jump.
   assert.equal(zonedDateTimeToUtcMs("2027-03-28", "10:00"), Date.UTC(2027, 2, 28, 8, 0));
 
