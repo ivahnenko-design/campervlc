@@ -87,15 +87,15 @@ if KNAUS:
          "Carga máxima admisible (pasajeros y equipaje incluidos): la que resulta de la ficha técnica (Masa Máxima Autorizada menos la masa en orden de marcha)."),
         ("Maximum permitted load (passengers and luggage included): 500 kg.",
          "Maximum permitted load (passengers and luggage included): as resulting from the technical data sheet (maximum authorised mass minus the mass in running order)."),
-        # 3.1: 200 km per night included (owner, 2026-12-06); van conversion, not a chassis-cab; gas only if the camper uses it.
+        # 3.1: 200 km per night included (owner, 2026-12-06); van conversion, not a chassis-cab; one gas bottle, for the hob only (owner, 2026-12-21).
         ("kilometraje de 100 km por noche de alquiler (exceso a 0,30 €/km), ampliable mediante las opciones de kilometraje contratadas en la reserva (200 km por noche o kilometraje ilimitado)",
          f"kilometraje de {KM} km por noche de alquiler (exceso a 0,30 €/km), ampliable mediante las opciones de kilometraje contratadas en la reserva"),
         ("mileage of 100 km per rental night (excess charged at 0.30 €/km), which may be increased through the mileage options purchased when booking (200 km per night or unlimited mileage)",
          f"mileage of {KM} km per rental night (excess charged at 0.30 €/km), which may be increased through the mileage options purchased when booking"),
         ("garantía de movilidad del fabricante del chasis-cabina; dos bombonas de gas;",
-         "garantía de movilidad del fabricante del vehículo base; el gas del equipamiento a bordo, en su caso;"),
+         "garantía de movilidad del fabricante del vehículo base; una bombona de gas para la cocina;"),
         ("the chassis-cab manufacturer's mobility guarantee; two gas bottles;",
-         "the base vehicle manufacturer's mobility guarantee; the gas for the on-board equipment, where applicable;"),
+         "the base vehicle manufacturer's mobility guarantee; one gas bottle for the hob;"),
         # 6.4
         ("No circular por pasos de altura inferior a 3,30 m y tener",
          "No circular por pasos de altura inferior a la del vehículo indicada en su ficha técnica y tener"),
@@ -106,6 +106,11 @@ if KNAUS:
          "12.5. Equipamiento incluido en el precio: el relacionado en el Acta de Entrega (Anexo I-A)."),
         ("12.5. Equipment included in the price: camping table and chairs, three beach chairs, beach umbrella, awning, Smart TV, kitchenware, pillows and blankets.",
          "12.5. Equipment included in the price: the items listed in the Handover Report (Annex I-A)."),
+        # No living-area air conditioning in the Knaus (owner, 2026-12-21).
+        ("Calefacción (del 1/10 al 30/4) o aire acondicionado de la célula (del 1/5 al 30/9)", "Calefacción (del 1/10 al 30/4)"),
+        ("Heating (from 1 October to 30 April) or living-area air conditioning (from 1 May to 30 September)", "Heating (from 1 October to 30 April)"),
+        ("(calefacción, aire acondicionado, cocina,", "(calefacción, cocina,"),
+        ("(heating, air conditioning, cooker,", "(heating, cooker,"),
         # Place of handover: a fill-in line (Alicante address from shared/vehicles.js).
         ("Lugar de entrega: Camí del Ribàs, 23, 46026 Valencia.", "Lugar de entrega: ................"),
         ("Place of handover: Camí del Ribàs, 23, 46026 Valencia.", "Place of handover: ................"),
@@ -360,10 +365,10 @@ CHECK_EQUIPO = [("campingTable", "Mesa y sillas de camping", "Camping table and 
 
 # Knaus rows: the Spanish text and the order come from CHECKLIST_KNAUS (shared/acta.js).
 EN_KNAUS = {"freshWater": "Fresh water tank full (102 l)", "greyWater": "Grey water tank empty",
-            "cassette": "Toilet cassette empty and clean", "gas": "Gas bottles (to be confirmed)",
+            "cassette": "Toilet cassette empty and clean", "gas": "Gas bottle for the hob (1)",
             "interiorClean": "Interior properly clean", "tyresLights": "Tyres and lights OK",
             "documents": "Vehicle documents on board (certified copies)", "keys": "Keys (1 set)",
-            "campingTable": "Camping table and 4 chairs", "beachChairs": "Beach chairs · parasol (to be confirmed)",
+            "campingTable": "Camping table and 4 chairs",
             "kitchenware": "Kitchenware for 4 people", "bedding": "Pillows and blankets for 4 people",
             "bookedExtras": "Options booked", "cableHose": "Power cable and water hose"}
 if KNAUS:
@@ -553,11 +558,11 @@ layout = {
 layout_file = ROOT / "shared" / "contract-layout-v9.js"
 if KNAUS:
     # Its own layout. It must have every place the fill code (shared/contract-fill-v9.js) uses on
-    # the McLouis blank, less the 100 km box and the drawing, plus the Knaus fill-in lines.
+    # the McLouis blank, less the 100 km box, the beach chairs row and the drawing, plus the Knaus fill-in lines.
     v9 = json.loads(re.search(r"export default (.*);\s*$", layout_file.read_text(), re.S).group(1))
     want = {
         "slots": set(v9["slots"]) | {"vehPlate", "pickupPlace", "a1_plate", "a2_plate"},
-        "boxes": set(v9["boxes"]) - {"km_100"},
+        "boxes": set(v9["boxes"]) - {"km_100"} - {p + "beachChairs" for p in ("a1_y_", "a1_n_", "a2_y_", "a2_n_")},
         "areas": set(v9["areas"]) - {"a1_drawing", "a2_drawing"},
     }
     bad = [f"{k}: missing {sorted(want[k] - set(layout[k]))} extra {sorted(set(layout[k]) - want[k])}" for k in want if want[k] != set(layout[k])]

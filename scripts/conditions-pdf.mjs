@@ -28,41 +28,52 @@ const SOURCES = {
 
 // The Knaus blank (scripts/contract-v9/build.py v10-knaus) differs from the McLouis one in what
 // describes the camper. In the clauses translated here: 3.1 (200 km per night included; the
-// options are not listed; base vehicle instead of chassis-cab; gas only if used), 6.4 (height)
-// and 12.5 (equipment: the one listed in annex I-A).
+// options are not listed; base vehicle instead of chassis-cab; one gas bottle for the hob), 6.4 (height)
+// 12.5 (equipment: the one listed in annex I-A) and the living-area air conditioning, which the
+// Knaus does not have (compensation table and 12.5).
 const KM = kmPerNightFor("alc-partner"); // 200 (shared/pricing.js)
 const KNAUS = {
   ru: [
+    ["Отопление (с 1 октября по 30 апреля) или кондиционер жилого модуля (с 1 мая по 30 сентября)", "Отопление (с 1 октября по 30 апреля)"],
+    ["(отопление, кондиционер, плита,", "(отопление, плита,"],
     ["кемпинговый стол и стулья, три пляжных стула, пляжный зонт, маркиза, Smart TV, кухонная утварь, подушки и одеяла.", "перечисленное в Акте передачи (Приложение I-A)."],
-    ["гарантия мобильности производителя шасси с кабиной; два газовых баллона;", "гарантия мобильности производителя базового автомобиля; газ для оборудования на борту, если оно его использует;"],
+    ["гарантия мобильности производителя шасси с кабиной; два газовых баллона;", "гарантия мобильности производителя базового автомобиля; один газовый баллон для плиты;"],
     ["пробег 100 км за каждую ночь аренды", `пробег ${KM} км за каждую ночь аренды`],
     [" (200 км за ночь или безлимитный пробег)", ""],
     ["под сооружениями высотой менее 3,30 м", "под сооружениями ниже высоты транспортного средства, указанной в его техническом паспорте,"],
   ],
   uk: [
+    ["Опалення (з 1 жовтня по 30 квітня) або кондиціонер житлового модуля (з 1 травня по 30 вересня)", "Опалення (з 1 жовтня по 30 квітня)"],
+    ["(опалення, кондиціонер, плита,", "(опалення, плита,"],
     ["кемпінговий стіл і стільці, три пляжні крісла, пляжна парасолька, маркіза, Smart TV, кухонне приладдя, подушки та ковдри.", "перелічене в Акті передачі (Додаток I-A)."],
-    ["гарантію мобільності від виробника шасі з кабіною; два газові балони;", "гарантію мобільності від виробника базового автомобіля; газ для обладнання на борту, якщо воно його використовує;"],
+    ["гарантію мобільності від виробника шасі з кабіною; два газові балони;", "гарантію мобільності від виробника базового автомобіля; один газовий балон для плити;"],
     ["пробіг 100 км за кожну ніч оренди", `пробіг ${KM} км за кожну ніч оренди`],
     [" (200 км за ніч або необмежений пробіг)", ""],
     ["під спорудами висотою менше 3,30 м", "під спорудами, нижчими за висоту транспортного засобу, зазначену в його технічному паспорті,"],
   ],
   de: [
+    ["Heizung (vom 1. Oktober bis 30. April) oder Klimaanlage des Wohnaufbaus (vom 1. Mai bis 30. September)", "Heizung (vom 1. Oktober bis 30. April)"],
+    ["(Heizung, Klimaanlage, Küche,", "(Heizung, Küche,"],
     ["Campingtisch und Campingstühle, drei Strandstühle, Sonnenschirm, Markise, Smart-TV, Küchenutensilien, Kopfkissen und Decken.", "die im Übergabeprotokoll (Anlage I-A) aufgeführte."],
-    ["Mobilitätsgarantie des Herstellers des Fahrgestells mit Fahrerhaus; zwei Gasflaschen;", "Mobilitätsgarantie des Herstellers des Basisfahrzeugs; gegebenenfalls das Gas für die Ausstattung an Bord;"],
+    ["Mobilitätsgarantie des Herstellers des Fahrgestells mit Fahrerhaus; zwei Gasflaschen;", "Mobilitätsgarantie des Herstellers des Basisfahrzeugs; eine Gasflasche für den Herd;"],
     ["100 km pro Mietnacht", `${KM} km pro Mietnacht`],
     [" (200 km pro Nacht oder unbegrenzte Kilometer)", ""],
     ["Durchfahrten mit einer Höhe von weniger als 3,30 m", "Durchfahrten, die niedriger als die im Datenblatt angegebene Fahrzeughöhe sind,"],
   ],
   it: [
+    ["Riscaldamento (dal 1 ottobre al 30 aprile) o aria condizionata della cellula (dal 1 maggio al 30 settembre)", "Riscaldamento (dal 1 ottobre al 30 aprile)"],
+    ["(riscaldamento, aria condizionata, cucina,", "(riscaldamento, cucina,"],
     ["tavolo e sedie da campeggio, tre sedie da spiaggia, ombrellone, tendalino, Smart TV, stoviglie e utensili da cucina, cuscini e coperte.", "quella elencata nel Verbale di consegna (Allegato I-A)."],
-    ["garanzia di mobilità del costruttore del telaio cabinato; due bombole di gas;", "garanzia di mobilità del costruttore del veicolo base; il gas per le dotazioni di bordo, ove previsto;"],
+    ["garanzia di mobilità del costruttore del telaio cabinato; due bombole di gas;", "garanzia di mobilità del costruttore del veicolo base; una bombola di gas per i fornelli;"],
     ["chilometraggio di 100 km per notte", `chilometraggio di ${KM} km per notte`],
     [" (200 km per notte o chilometraggio illimitato)", ""],
     ["passaggi di altezza inferiore a 3,30 m", "passaggi di altezza inferiore a quella del veicolo indicata nella sua scheda tecnica"],
   ],
   nl: [
+    ["Verwarming (van 1 oktober tot 30 april) of airconditioning van de woonopbouw (van 1 mei tot 30 september)", "Verwarming (van 1 oktober tot 30 april)"],
+    ["(verwarming, airconditioning, kooktoestel,", "(verwarming, kooktoestel,"],
     ["campingtafel en -stoelen, drie strandstoelen, parasol, luifel, smart-tv, keukengerei, kussens en dekens.", "de uitrusting vermeld in het overdrachtsrapport (bijlage I-A)."],
-    ["mobiliteitsgarantie van de fabrikant van het chassis-cabine; twee gasflessen;", "mobiliteitsgarantie van de fabrikant van het basisvoertuig; in voorkomend geval het gas voor de uitrusting aan boord;"],
+    ["mobiliteitsgarantie van de fabrikant van het chassis-cabine; twee gasflessen;", "mobiliteitsgarantie van de fabrikant van het basisvoertuig; één gasfles voor het kooktoestel;"],
     ["100 km per huurnacht", `${KM} km per huurnacht`],
     [" (200 km per nacht of onbeperkt aantal kilometers)", ""],
     ["met een hoogte van minder dan 3,30 m", "die lager zijn dan de voertuighoogte op het technische gegevensblad"],

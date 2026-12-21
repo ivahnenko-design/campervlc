@@ -39,24 +39,23 @@ export const CHECKLIST_KEYS = CHECKLIST.map((c) => c.key);
 
 /**
  * Knaus Boxlife 600 DQ (alc-partner, the partner's camper in Alicante).
- * DRAFT, to be checked with the partner before the camper goes live (owner, 2026-12-06).
+ * Checked with the owner on 2026-12-21.
  * What we know: 4 seats/berths, Truma diesel heater, 84 l compressor fridge, 102 l fresh water.
  * Same keys as the McLouis rows wherever the item is the same thing, so reports and charges
- * read alike. "(por confirmar)" marks what we do not know yet:
- * - gas: heating and fridge do not use gas; whether the hob runs on gas bottles is unknown.
- * - beach chairs and parasol: the McLouis has them, the Knaus may not.
+ * read alike.
+ * - gas: one bottle, for the hob only (heating and hot water: diesel; fridge: battery).
+ * - no beach chairs or parasol, unlike the McLouis.
  */
 export const CHECKLIST_KNAUS = [
   { key: "freshWater", group: "estado", es: "Depósito de agua limpia lleno (102 l)", ru: "Бак чистой воды полный (102 л)" },
   { key: "greyWater", group: "estado", es: "Aguas grises vacías", ru: "Серая вода слита" },
   { key: "cassette", group: "estado", es: "Casete del WC vacío y limpio", ru: "Кассета туалета пустая и чистая" },
-  { key: "gas", group: "estado", es: "Bombonas de gas (por confirmar)", ru: "Газовые баллоны (уточнить)" },
+  { key: "gas", group: "estado", es: "Bombona de gas para la cocina (1)", ru: "Газовый баллон для плиты (1)" },
   { key: "interiorClean", group: "estado", es: "Limpieza interior correcta", ru: "Салон чистый" },
   { key: "tyresLights", group: "estado", es: "Neumáticos y luces OK", ru: "Шины и фары в порядке" },
   { key: "documents", group: "estado", es: "Documentación del vehículo a bordo (copias compulsadas)", ru: "Документы на автодом в машине (заверенные копии)" },
   { key: "keys", group: "estado", es: "Llaves (1 juego)", ru: "Ключи (1 комплект)" },
   { key: "campingTable", group: "equipo", es: "Mesa y 4 sillas de camping", ru: "Кемпинговый стол и 4 стула" },
-  { key: "beachChairs", group: "equipo", es: "Sillas de playa · sombrilla (por confirmar)", ru: "Пляжные стулья и зонт (уточнить)" },
   { key: "kitchenware", group: "equipo", es: "Menaje de cocina para 4 personas", ru: "Кухонная посуда на 4 человек" },
   { key: "bedding", group: "equipo", es: "Almohadas y mantas para 4 personas", ru: "Подушки и одеяла на 4 человек" },
   { key: "bookedExtras", group: "equipo", es: "Opciones contratadas", ru: "Заказанные опции" },

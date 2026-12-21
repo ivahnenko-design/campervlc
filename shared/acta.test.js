@@ -152,7 +152,7 @@ test("day rate on the return date includes IVA", () => {
   assert.equal(dayRateFor("x"), null);
 });
 
-test("checklist per camper: McLouis list unchanged, Knaus its own (draft), unknown id = vehicle 1", () => {
+test("checklist per camper: McLouis list unchanged, Knaus its own, unknown id = vehicle 1", () => {
   assert.equal(checklistFor("vlc-yearling"), CHECKLIST);
   assert.deepEqual(CHECKLIST.map((c) => c.key), ["freshWater", "greyWater", "cassette", "gas", "interiorClean", "tyresLights", "documents", "keys", "campingTable", "beachChairs", "kitchenware", "bedding", "bookedExtras", "cableHose"]);
   assert.equal(CHECKLIST.find((c) => c.key === "beachChairs").es, "3 sillas de playa · sombrilla");
@@ -164,7 +164,8 @@ test("checklist per camper: McLouis list unchanged, Knaus its own (draft), unkno
   assert.notEqual(knaus, CHECKLIST);
   assert.match(knaus.find((c) => c.key === "freshWater").es, /102 l/);
   assert.match(knaus.find((c) => c.key === "kitchenware").es, /4 personas/);
-  assert.match(knaus.find((c) => c.key === "gas").es, /por confirmar/);
+  assert.match(knaus.find((c) => c.key === "gas").es, /cocina \(1\)/);
+  assert.ok(!knaus.some((c) => c.key === "beachChairs" || /por confirmar/.test(c.es)));
   assert.equal(new Set(knaus.map((c) => c.key)).size, knaus.length);
   for (const c of knaus) assert.ok(["estado", "equipo"].includes(c.group) && c.es && c.ru, c.key);
 });
