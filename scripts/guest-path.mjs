@@ -113,7 +113,13 @@ async function walk({ name, width, height, city }) {
   await browser("open", BASE + "/");
   await browser("errors", "--clear");
   // Ready when React has taken over the city switch.
-  await until("home page", `return !!document.querySelector('#booking [role="radio"]') && Object.keys(document.querySelector('#booking [role="radio"]')).some((k) => k.startsWith("__react"))`, 90_000);
+  const ready = () => until("home page", `return !!document.querySelector('#booking [role="radio"]') && Object.keys(document.querySelector('#booking [role="radio"]')).some((k) => k.startsWith("__react"))`, 90_000);
+  // The first visit to a cold dev server can reload itself halfway: one more try.
+  await ready().catch(async () => {
+    await browser("open", BASE + "/");
+    await browser("errors", "--clear");
+    await ready();
+  });
   step("home page opens");
 
   const reached = await page(`return fetch("https://www.google-analytics.com/g/collect", { mode: "no-cors" }).then(() => true, () => false)`);

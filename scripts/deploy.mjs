@@ -48,9 +48,27 @@ export async function checkLive({ fetchImpl = fetch, site = SITE } = {}) {
   return problems;
 }
 
+/** A flag of this script. `npm run deploy --dry-run` (without "--") hands it to npm, not to us. */
+export function askedFor(flag, argv = process.argv, env = process.env) {
+  return argv.includes(`--${flag}`) || env[`npm_config_${flag.replace(/-/g, "_")}`] === "true";
+}
+
+/**
+ * What Vercel says about the live deployment of a commit. Branch previews report
+ * on the same commit, so only the Production one counts.
+ * @returns "success" | "failure" | "pending"
+ */
+export async function vercelState(sha, api) {
+  const id = await api(`repos/{owner}/{repo}/deployments?sha=${sha}&environment=Production`, ".[0].id // empty");
+  if (!id) return "pending";
+  const state = await api(`repos/{owner}/{repo}/deployments/${id}/statuses`, ".[0].state // empty");
+  if (state === "success") return "success";
+  return state === "failure" || state === "error" ? "failure" : "pending";
+}
+
 /**
  * The order of a release. `io` does the real work, so the order can be tested.
- * @returns "published" | "checked" | "stopped" | "rolled-back" | "broken"
+ * @returns "published" | "checked" | "stopped" | "rolled-back" | "broken" | "unknown"
  */
 export async function deploy(io, { dryRun = false } = {}) {
   const stop = (why) => (io.log(`STOPPED, nothing was published: ${why}`), "stopped");
@@ -66,6 +84,14 @@ export async function deploy(io, { dryRun = false } = {}) {
   } catch {
     return stop("main has commits this branch does not have; bring them in first");
   }
+  // A rollback removed some work. Carrying on without bringing it back would publish only the fix.
+  const lastLive = await io.git("log", "-1", "--format=%s", previous);
+  if (lastLive.startsWith("Roll back to ")) {
+    const since = await io.git("log", "--format=%s", `${previous}..${next}`);
+    if (!since.includes('Revert "Roll back to ')) {
+      return stop(`the last release was rolled back; bring the work back first: git revert ${previous.slice(0, 7)}`);
+    }
+  }
   if (!dryRun && (await io.approvedCommit()) !== next) return stop("no reviewer's OK for this version");
 
   for (const [name, step] of io.checks) {
@@ -77,6 +103,16 @@ export async function deploy(io, { dryRun = false } = {}) {
     }
   }
   if (dryRun) return (io.log("Dry run: all checks passed, nothing was published."), "checked");
+
+  try {
+    await io.canAskVercel();
+  } catch (err) {
+    return stop(`GitHub (gh) does not answer, the release could not be watched. ${err.message}`);
+  }
+  // What is already broken is not this release's fault and must not undo it.
+  const before = await io.checkLiveNow();
+  if (before.length) io.log("Already broken before publishing:\n  " + before.join("\n  "));
+  const newOnes = (list) => list.filter((p) => !before.includes(p));
 
   io.log("backup of the site data");
   try {
@@ -95,12 +131,18 @@ export async function deploy(io, { dryRun = false } = {}) {
   let problems;
   try {
     await io.waitForVercel(next);
-    problems = await io.checkLiveWithRetries();
+    problems = newOnes(await io.checkLiveWithRetries());
   } catch (err) {
+    if (err.unknown) {
+      io.journal(`UNKNOWN after ${next.slice(0, 7)} (before it ${previous.slice(0, 7)}): ${err.message}`);
+      io.log(`Pushed, but ${err.message}. Nothing was rolled back. Check Vercel and run: npm run deploy -- --live`);
+      return "unknown";
+    }
     problems = [err.message];
   }
   if (!problems.length) {
-    io.journal(`published ${next.slice(0, 7)}, before it ${previous.slice(0, 7)}: OK`);
+    const note = before.length ? `, broken before and possibly still: ${before.join("; ")}` : "";
+    io.journal(`published ${next.slice(0, 7)}, before it ${previous.slice(0, 7)}: OK${note}`);
     io.log("Published and checked.");
     return "published";
   }
@@ -111,10 +153,11 @@ export async function deploy(io, { dryRun = false } = {}) {
     const back = await io.git("commit-tree", `${previous}^{tree}`, "-p", next, "-m", `Roll back to ${previous.slice(0, 7)}: the live check failed`);
     await io.git("push", "origin", `${back}:main`);
     await io.waitForVercel(back);
-    const after = await io.checkLiveWithRetries();
+    const after = newOnes(await io.checkLiveWithRetries());
     if (after.length) throw new Error(after.join("; "));
-    io.journal(`ROLLED BACK ${next.slice(0, 7)} -> ${previous.slice(0, 7)} (commit ${back.slice(0, 7)}): ${problems.join("; ")}`);
-    io.log(`Rolled back, the site works again. To continue the work:\n  git merge --ff-only ${back} && git revert ${back.slice(0, 7)}`);
+    const restore = `git merge --ff-only ${back} && git revert --no-edit ${back.slice(0, 7)}`;
+    io.journal(`ROLLED BACK ${next.slice(0, 7)} -> ${previous.slice(0, 7)} (commit ${back.slice(0, 7)}): ${problems.join("; ")}. To continue: ${restore}`);
+    io.log(`Rolled back, the site works again. Before fixing, bring the work back:\n  ${restore}`);
     return "rolled-back";
   } catch (err) {
     io.journal(`BROKEN after ${next.slice(0, 7)}, rollback failed: ${err.message}`);
@@ -128,9 +171,9 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Runs a command showing its output; throws when it fails. */
 function show(command, args) {
   return new Promise((resolve, reject) => {
-    spawn(command, args, { cwd: ROOT, stdio: "inherit" }).on("exit", (code) =>
-      code === 0 ? resolve() : reject(new Error(`${command} ${args.join(" ")} exited with ${code}`)),
-    );
+    spawn(command, args, { cwd: ROOT, stdio: "inherit" })
+      .on("error", reject)
+      .on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`${command} ${args.join(" ")} exited with ${code}`))));
   });
 }
 
@@ -140,6 +183,8 @@ function syntax() {
   );
   return Promise.all(files.map((f) => exec("node", ["--check", f], { cwd: ROOT })));
 }
+
+const ghApi = async (path, jq) => (await exec("gh", ["api", path, "--jq", jq], { cwd: ROOT, timeout: 30_000 })).stdout.trim();
 
 const realIo = {
   log: (text) => console.log(`\n[deploy] ${text}`),
@@ -160,15 +205,18 @@ const realIo = {
     ["guest path", () => show("npm", ["run", "test:path"])],
   ],
   backup: () => show("npm", ["run", "backup"]),
+  canAskVercel: () => ghApi("repos/{owner}/{repo}/deployments?environment=Production&per_page=1", ".[0].id"),
+  checkLiveNow: () => checkLive(),
   async waitForVercel(sha) {
     const end = Date.now() + 10 * 60_000;
+    let answered = false;
     while (Date.now() < end) {
-      const { stdout } = await exec("gh", ["api", `repos/{owner}/{repo}/commits/${sha}/status`, "--jq", ".state"], { cwd: ROOT }).catch(() => ({ stdout: "" }));
-      if (stdout.trim() === "success") return;
-      if (["failure", "error"].includes(stdout.trim())) throw new Error("Vercel could not build this version");
+      const state = await vercelState(sha, ghApi).then((v) => ((answered = true), v), () => "pending");
+      if (state === "success") return;
+      if (state === "failure") throw new Error("Vercel could not build this version");
       await pause(15_000);
     }
-    throw new Error("Vercel did not finish within 10 minutes");
+    throw Object.assign(new Error(answered ? "Vercel did not finish within 10 minutes" : "GitHub could not be asked about the release"), { unknown: !answered });
   },
   async checkLiveWithRetries() {
     let problems = [];
@@ -182,12 +230,12 @@ const realIo = {
 };
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
-  if (process.argv.includes("--live")) {
+  if (askedFor("live")) {
     const problems = await checkLive();
     console.log(problems.length ? "Problems:\n  " + problems.join("\n  ") : `The live site answers well (${LIVE_CHECKS.length} checks).`);
     process.exit(problems.length ? 1 : 0);
   }
-  if (process.argv.includes("--approve")) {
+  if (askedFor("approve")) {
     if (await realIo.git("status", "--porcelain")) {
       console.log("Not approved: there are changes that are not committed.");
       process.exit(1);
@@ -197,6 +245,6 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
     console.log(`Approved for publishing: ${sha.slice(0, 7)}`);
     process.exit(0);
   }
-  const result = await deploy(realIo, { dryRun: process.argv.includes("--dry-run") });
+  const result = await deploy(realIo, { dryRun: askedFor("dry-run") });
   process.exit(result === "published" || result === "checked" ? 0 : 1);
 }
