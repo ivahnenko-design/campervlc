@@ -47,6 +47,9 @@ export function chooseCamper(id: string) {
     const url = new URL(window.location.href);
     if (next === DEFAULT) url.searchParams.delete(CITY_QUERY_PARAM);
     else url.searchParams.set(CITY_QUERY_PARAM, next.vehicle.city.slug);
+    // Drop "#booking" left by a button or a link: the router follows the anchor
+    // on every URL change and would throw the guest down to the calendar.
+    url.hash = "";
     window.history.replaceState(window.history.state, "", url);
   } catch {
     /* no history API: the choice still works on this page */
