@@ -46,6 +46,9 @@ import { signRuleProblems } from "../../shared/sign-rules.js";
 import { sesSendContract, sesCheckContract } from "./ses.js";
 import { registerRow } from "../../shared/ses-register.js";
 import { reviewRows } from "./review.js";
+import { BlockError, newBlock } from "./blocks.js";
+import { bookedDays } from "./availability.js";
+import { occupiedDays } from "../../shared/booking-changes.js";
 
 function reply(res, status, body) {
   return res.status(status).json(body);
@@ -202,6 +205,8 @@ export function createContractHandlers({
   sendSigned, // (contract, pdfBytes) => Promise
   loadBasePdf, // (contract) => Promise<Uint8Array>, the blank contract of its camper
   listBookings = async () => [], // site bookings, for the admin list
+  blocks = null, // createBlockStore(): days closed by hand in /gestor
+  heldDays = async () => new Set(), // (vehicleId) => days in a checkout being paid right now
   onSigned = async () => {}, // (signedContract) => Promise, after the PDF is stored
   onSubmitted = async () => {}, // (contract) => Promise, the guest sent the data (owner notice)
   onCancelled = async () => {}, // (contract) => Promise, an unsigned contract was cancelled
@@ -287,6 +292,15 @@ export function createContractHandlers({
         if (req.query?.view === "bookings") {
           const rows = visibleTo(staff, await listBookings(), vehicleOf).map(bookingRow).sort((a, b) => (a.startDate < b.startDate ? -1 : 1));
           return reply(res, 200, { bookings: rows });
+        }
+        // Days closed by hand (direct rental, service): /gestor.
+        if (req.query?.view === "blocks") {
+          const rows = blocks ? visibleTo(staff, await blocks.list(), vehicleOf) : [];
+          return reply(res, 200, {
+            blocks: rows
+              .map(({ id, vehicleId, startDate, endDate, note }) => ({ id, vehicleId, startDate, endDate, note }))
+              .sort((a, b) => (a.startDate < b.startDate ? -1 : 1)),
+          });
         }
         // Guests' answers to the post-trip email: score 0-10 and "what to improve".
         if (req.query?.view === "reviews") {
@@ -431,6 +445,31 @@ export function createContractHandlers({
           }
         }
         return reply(res, 201, { id: contract.id, link, emailSent });
+      }
+      if (action === "block_add" || action === "block_remove") {
+        if (!blocks) return reply(res, 503, { error: "Not configured", code: "blocks_off" });
+        if (action === "block_remove") {
+          const found = await blocks.get(String(body.id || ""));
+          if (!found) return reply(res, 404, { error: "Not found", code: "not_found" });
+          if (!canSee(staff, vehicleOf(found))) return forbidden(res);
+          await blocks.remove(found.id);
+          return reply(res, 200, { ok: true });
+        }
+        if (!canSee(staff, body.vehicleId)) return forbidden(res);
+        let block;
+        try {
+          block = newBlock(body, { now: now(), by: staff.email });
+        } catch (err) {
+          if (err instanceof BlockError) return reply(res, err.status, { error: err.message, code: err.code });
+          throw err;
+        }
+        // Never over a paid booking or a guest who is paying at this moment.
+        const taken = bookedDays(await listBookings(), { vehicleId: block.vehicleId });
+        for (const day of await heldDays(block.vehicleId)) taken.add(day);
+        const clash = occupiedDays(block.startDate, block.endDate).filter((d) => taken.has(d));
+        if (clash.length) return reply(res, 409, { error: "Already booked", code: "dates_booked", dates: clash });
+        await blocks.save(block);
+        return reply(res, 201, { ok: true, id: block.id });
       }
       if (action === "owner_signature") {
         if (!owner) return forbidden(res);

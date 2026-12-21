@@ -23,6 +23,8 @@ import { authSecret } from "./auth-secret.js";
 import { contractKeys, createDiscountRegistry } from "./member-discount.js";
 import { contractPdfPathOf } from "./contracts.js";
 import { createBlobStore } from "./store.js";
+import { createBlockStore } from "./blocks.js";
+import { activeHoldDays } from "./holds.js";
 import { createImportStore, gmailScript, importKey } from "./yescapa-import.js";
 
 async function loadBasePdf(contract) {
@@ -64,6 +66,8 @@ export const contractHandlers = createContractHandlers({
     sendSignedEmails(contract, pdf, { link: token ? signingLink(token, contract.language) : null }),
   loadBasePdf,
   listBookings: () => createBlobStore().listBookings(),
+  blocks: createBlockStore(),
+  heldDays: (vehicleId) => activeHoldDays(Date.now(), { vehicleId }),
   onSigned: checkMemberDiscount,
   onSubmitted: async (contract) => {
     await cancelPickupAlert(contract).catch(() => {});

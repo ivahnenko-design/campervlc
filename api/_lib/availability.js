@@ -1,9 +1,10 @@
-// Dates the camper is taken: the Yescapa ICS feed plus this site's own
-// bookings. Same parsing rules as src/lib/ical.functions.ts, which feeds the
+// Dates the camper is taken: the Yescapa ICS feed, this site's own bookings
+// and the days its manager closed in /gestor (blocks.js). Same parsing rules as src/lib/ical.functions.ts, which feeds the
 // booking calendar, so the two never disagree about a day.
 // Each camper has its own calendar: only its bookings and its Yescapa listing count.
 import { occupiedDays } from "../../shared/booking-changes.js";
 import { DEFAULT_VEHICLE_ID, vehicleOf } from "../../shared/vehicles.js";
+import { blockedDays, createBlockStore } from "./blocks.js";
 import { yescapaFeedUrl } from "./vehicles.js";
 
 function toIsoDay(yyyymmdd) {
@@ -84,8 +85,10 @@ export function bookedDays(bookings, { vehicleId = DEFAULT_VEHICLE_ID, exceptBoo
  * yescapaOk=false means the feed could not be read (or the camper's feed is not
  * configured) — callers must not approve new dates on an incomplete calendar.
  */
-export async function loadBlockedDates({ bookings, exceptBookingId, vehicleId = DEFAULT_VEHICLE_ID, fetchImpl = fetch, env = process.env }) {
+export async function loadBlockedDates({ bookings, exceptBookingId, vehicleId = DEFAULT_VEHICLE_ID, fetchImpl = fetch, env = process.env, loadBlocks = () => createBlockStore().list() }) {
   const dates = bookedDays(bookings, { vehicleId, exceptBookingId });
+  // Not caught: without the closed days the calendar is incomplete and callers must stop.
+  for (const day of blockedDays(await loadBlocks(), vehicleId)) dates.add(day);
 
   let yescapaOk = false;
   try {

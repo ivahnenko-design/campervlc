@@ -1,5 +1,6 @@
 import { blobStore, list } from "./_lib/blob.js";
 import { BOOKINGS_PREFIX } from "./_lib/prefix.js";
+import { createBlockStore } from "./_lib/blocks.js";
 import { calendarKeyOk } from "./_lib/calendar-key.js";
 import { createHash } from "node:crypto";
 import { DEFAULT_VEHICLE_ID, getVehicle, vehicleOf } from "../shared/vehicles.js";
@@ -67,7 +68,10 @@ export default async function handler(req, res) {
     ).filter(Boolean);
     const bookings = allBookings.filter((b) => b.status !== "cancelled" && vehicleOf(b) === vehicleId);
 
-    const ical = generateIcal(bookings);
+    // Days closed by the manager go to Yescapa too.
+    const blocks = (await createBlockStore().list()).filter((b) => vehicleOf(b) === vehicleId);
+
+    const ical = generateIcal([...bookings, ...blocks]);
 
     res.setHeader("Content-Type", "text/calendar; charset=utf-8");
     res.setHeader(

@@ -80,6 +80,9 @@ test("availability: only the same camper's bookings block its days", () => {
   assert.ok(!except.has("2027-05-01"));
 });
 
+// Closed by hand in /gestor: the Knaus on 2027-11-05..06.
+const BLOCKS = [{ id: "b1", vehicleId: "alc-partner", startDate: "2027-11-05", endDate: "2027-11-06" }];
+
 test("availability: each camper reads its own Yescapa feed", async () => {
   const seen = [];
   const fetchImpl = async (url) => {
@@ -87,19 +90,22 @@ test("availability: each camper reads its own Yescapa feed", async () => {
     return { ok: true, text: async () => (url === "https://alc" ? ICS("20270901", "20270903") : ICS("20271001", "20271002")) };
   };
   const env = { YESCAPA_ICS_URL: "https://vlc", YESCAPA_ICS_URL_ALC: "https://alc" };
-  const v1 = await loadBlockedDates({ bookings, vehicleId: "vlc-yearling", fetchImpl, env });
+  const v1 = await loadBlockedDates({ bookings, loadBlocks: async () => BLOCKS, vehicleId: "vlc-yearling", fetchImpl, env });
   assert.equal(v1.yescapaOk, true);
   assert.ok(v1.dates.has("2027-10-01") && !v1.dates.has("2027-09-01") && !v1.dates.has("2027-07-01"));
-  const v2 = await loadBlockedDates({ bookings, vehicleId: "alc-partner", fetchImpl, env });
+  const v2 = await loadBlockedDates({ bookings, loadBlocks: async () => BLOCKS, vehicleId: "alc-partner", fetchImpl, env });
   assert.ok(v2.dates.has("2027-09-01") && v2.dates.has("2027-07-01") && !v2.dates.has("2027-10-01") && !v2.dates.has("2027-05-01"));
+  assert.ok(v2.dates.has("2027-11-05") && v2.dates.has("2027-11-06") && !v1.dates.has("2027-11-05"));
   assert.deepEqual(seen, ["https://vlc", "https://alc"]);
+  // Closed days that can not be read stop the caller.
+  await assert.rejects(loadBlockedDates({ bookings, loadBlocks: async () => { throw new Error("blob"); }, vehicleId: "alc-partner", fetchImpl: async () => ({ ok: true, text: async () => "" }), env }));
   // Default call (old callers) = vehicle 1.
-  const legacy = await loadBlockedDates({ bookings, fetchImpl, env });
+  const legacy = await loadBlockedDates({ bookings, loadBlocks: async () => BLOCKS, fetchImpl, env });
   assert.ok(legacy.dates.has("2027-05-01"));
 });
 
 test("availability: a camper without its feed configured is not bookable (fail closed)", async () => {
-  const r = await loadBlockedDates({ bookings, vehicleId: "alc-partner", fetchImpl: async () => ({ ok: true, text: async () => "" }), env: {} });
+  const r = await loadBlockedDates({ bookings, loadBlocks: async () => BLOCKS, vehicleId: "alc-partner", fetchImpl: async () => ({ ok: true, text: async () => "" }), env: {} });
   assert.equal(r.yescapaOk, false);
 });
 
