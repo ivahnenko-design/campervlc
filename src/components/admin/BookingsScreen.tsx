@@ -31,6 +31,7 @@ const WHEN: [OrderFilter["when"], string][] = [
   ["current", "Сейчас"],
   ["past", "Прошедшие"],
   ["cancelled", "Отмененные"],
+  ["all", "Все"],
 ];
 
 const field = `min-h-11 w-full rounded-lg border border-border bg-background px-3 text-base text-foreground sm:text-sm ${focusRing}`;
@@ -48,8 +49,11 @@ export function BookingsScreen({
   onAction,
   onNew,
   onYescapa,
+  incomplete,
 }: {
   today: string;
+  /** Part of the data did not load. */
+  incomplete: boolean;
   orders: Order[];
   vehicles: CamperName[];
   vehicleName: (id: string) => string;
@@ -161,11 +165,24 @@ export function BookingsScreen({
       </div>
 
       {!shown.length ? (
-        <p className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
-          {orders.length
-            ? "Ничего не найдено. Поиск идет внутри выбранных фильтров: проверьте период."
-            : "Заказов пока нет."}
-        </p>
+        <div className="space-y-3 rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
+          <p>
+            {orders.length
+              ? "По этим фильтрам ничего не найдено."
+              : incomplete
+                ? "Список неполный: часть данных не загрузилась."
+                : "Заказов пока нет."}
+          </p>
+          {!!orders.length && filter.when !== "all" && (
+            <button
+              type="button"
+              className={btn}
+              onClick={() => onFilter({ ...filter, when: "all" })}
+            >
+              Искать за все время
+            </button>
+          )}
+        </div>
       ) : (
         <>
           <ul className="space-y-2 xl:hidden">
@@ -324,7 +341,7 @@ function OrderCard({
         {o.pickupTime && line("Выдача в", o.pickupTime)}
         {o.returnTime && line("Возврат в", o.returnTime)}
         {line("Сумма", money(o.total))}
-        {o.remaining != null && line("Осталось взять", money(o.remaining), "text-amber-500")}
+        {!!o.remaining && line("Осталось взять", money(o.remaining), "text-amber-500")}
         {phone && line("Телефон", phone)}
         {email && line("Почта", email)}
         {extras && line("Допы", extras)}

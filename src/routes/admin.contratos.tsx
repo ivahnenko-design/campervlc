@@ -11,7 +11,11 @@ import {
   type Section,
 } from "@/components/admin/AdminNav";
 import { BookingsScreen, type OrderAction } from "@/components/admin/BookingsScreen";
-import { CalendarScreen, type ClosedDays } from "@/components/admin/CalendarScreen";
+import {
+  CalendarScreen,
+  type BlocksState,
+  type ClosedDays,
+} from "@/components/admin/CalendarScreen";
 import { TodayScreen } from "@/components/admin/TodayScreen";
 import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-orders";
 import { RentalRegister } from "@/components/admin/RentalRegister";
@@ -267,7 +271,11 @@ function Admin() {
   const [bookingsFailed, setBookingsFailed] = useState(false);
   // Days closed by hand (/gestor), for the calendar.
   const [blocks, setBlocks] = useState<ClosedDays[]>([]);
-  const [blocksFailed, setBlocksFailed] = useState(false);
+  const [blocksState, setBlocksState] = useState<BlocksState>("loading");
+  const [importsFailed, setImportsFailed] = useState(false);
+  const [actasFailed, setActasFailed] = useState(false);
+  // One link at a time: a second click would void the link just sent.
+  const sending = useRef(false);
   // Kept here so that they survive opening an order and coming back.
   const [filter, setFilter] = useState<OrderFilter>({
     q: "",
@@ -347,15 +355,16 @@ function Admin() {
   const loadActas = useCallback(async () => {
     try {
       const r = await actaApi("view=summary");
-      if (!r.ok) return;
+      if (!r.ok) throw new Error();
       const j = (await r.json()) as {
         actas: { contractId: string; kind: string; status: "draft" | "signed" }[];
       };
       setActaStatus(
         Object.fromEntries(j.actas.map((a) => [`${a.contractId}-${a.kind}`, a.status])),
       );
+      setActasFailed(false);
     } catch {
-      /* the list works without it */
+      setActasFailed(true); // the list works without it, but returns look unfinished
     }
   }, [actaApi]);
 
@@ -427,6 +436,7 @@ function Admin() {
     setImports([]);
     setFeeds([]);
     setBlocks([]);
+    setBlocksState("loading");
     setLoaded(false);
     if (auth.user) void logoutAccount().catch(() => {});
   }, [auth.user]);
@@ -437,9 +447,9 @@ function Admin() {
       const r = await api("view=blocks");
       if (!r.ok) throw new Error();
       setBlocks(((await r.json()) as { blocks: ClosedDays[] }).blocks);
-      setBlocksFailed(false);
+      setBlocksState("ok");
     } catch {
-      setBlocksFailed(true);
+      setBlocksState("failed");
     }
   }, [api]);
 
@@ -465,6 +475,7 @@ function Admin() {
       if (b.ok) setBookings(((await b.json()) as { bookings: Booking[] }).bookings);
       setBookingsFailed(!b.ok);
       if (cal?.ok) setFeeds(((await cal.json()) as { feeds?: Feed[] }).feeds || []);
+      setImportsFailed(!imp.ok);
       if (imp.ok) {
         const j = (await imp.json()) as {
           imports: ImportDraft[];
@@ -634,21 +645,32 @@ function Admin() {
     );
   }
 
+  /** POST to the admin API; null when the network failed. */
+  const post = (body: Record<string, string>) =>
+    api("", { method: "POST", body: JSON.stringify(body) }).catch(() => null);
+
   async function dismissImport(d: ImportDraft) {
-    await api("", {
-      method: "POST",
-      body: JSON.stringify({ action: "import_dismiss", importId: d.id }),
-    });
+    const res = await post({ action: "import_dismiss", importId: d.id });
+    if (!res?.ok) return setNotice({ kind: "err", text: "Не удалось скрыть бронь." });
     setImports((xs) => xs.filter((x) => x.id !== d.id));
   }
 
   async function reissue(r: Row) {
-    const res = await api("", {
-      method: "POST",
-      body: JSON.stringify({ action: "resend", id: r.id }),
-    });
-    const j = (await res.json()) as { link?: string; emailSent?: boolean; error?: string };
-    if (!res.ok || !j.link) return setNotice({ kind: "err", text: j.error || "Ошибка" });
+    if (sending.current) return;
+    sending.current = true;
+    setNotice({ kind: "ok", text: "Отправляю ссылку…" });
+    const res = await post({ action: "resend", id: r.id });
+    const j = ((await res?.json().catch(() => null)) || {}) as {
+      link?: string;
+      emailSent?: boolean;
+      error?: string;
+    };
+    sending.current = false;
+    if (!res?.ok || !j.link)
+      return setNotice({
+        kind: "err",
+        text: j.error || "Нет ответа сервера. Письмо могло уйти: проверьте, прежде чем повторять.",
+      });
     setNewLink({ id: r.id, link: j.link, phone: r.phone, lang: r.language, name: r.guestName });
     setNotice({
       kind: "ok",
@@ -662,11 +684,8 @@ function Admin() {
 
   async function cancel(r: Row) {
     if (!window.confirm(`Отменить договор для ${r.guestName}? Ссылка перестанет работать.`)) return;
-    const res = await api("", {
-      method: "POST",
-      body: JSON.stringify({ action: "cancel", id: r.id }),
-    });
-    if (!res.ok) return setNotice({ kind: "err", text: "Не удалось отменить." });
+    const res = await post({ action: "cancel", id: r.id });
+    if (!res?.ok) return setNotice({ kind: "err", text: "Не удалось отменить." });
     setNotice({ kind: "ok", text: "Договор отменён." });
     await load();
   }
@@ -678,11 +697,8 @@ function Admin() {
       )
     )
       return false;
-    const res = await api("", {
-      method: "POST",
-      body: JSON.stringify({ action: "delete", id: r.id }),
-    });
-    if (!res.ok) {
+    const res = await post({ action: "delete", id: r.id });
+    if (!res?.ok) {
       setNotice({
         kind: "err",
         text: "Не удалось удалить. Удалить можно только отменённый или тестовый (TEST) договор.",
@@ -707,6 +723,7 @@ function Admin() {
   }
 
   function contractFromBooking(b: Booking) {
+    setImportId(null); // a Yescapa draft opened before must not be closed by this contract
     setForm({
       guestName: b.guestName,
       email: b.guestEmail,
@@ -732,6 +749,7 @@ function Admin() {
 
   // ── orders: every contract + every site booking that has no contract yet ──
   const today = madridToday();
+  const incomplete = bookingsFailed || importsFailed || actasFailed;
   const orders = useMemo(
     () => buildOrders({ rows, bookings, actaStatus, today }),
     [rows, bookings, actaStatus, today],
@@ -777,6 +795,10 @@ function Admin() {
   }
 
   function openNewOrder() {
+    if (!showForm && importId) {
+      setForm(EMPTY);
+      setImportId(null);
+    }
     setShowForm(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1016,6 +1038,18 @@ function Admin() {
           </div>
         )}
 
+        {importsFailed && (
+          <p role="alert" className="text-sm text-amber-500">
+            Брони Yescapa из почты не загрузились: новая бронь может быть не видна. Обновите
+            страницу.
+          </p>
+        )}
+        {actasFailed && (
+          <p role="alert" className="text-sm text-amber-500">
+            Акты не загрузились: в делах может стоять возврат, который уже оформлен. Обновите
+            страницу.
+          </p>
+        )}
         {bookingsFailed && (
           <p role="alert" className="text-sm text-amber-500">
             Брони сайта не загрузились: в списках есть только договоры. Обновите страницу.
@@ -1313,6 +1347,7 @@ function Admin() {
               onDismiss={(d) => void dismissImport(d)}
             />
             <BookingsScreen
+              incomplete={incomplete}
               today={today}
               orders={orders}
               vehicles={vehicles}
@@ -1331,7 +1366,7 @@ function Admin() {
           <CalendarScreen
             orders={orders}
             blocks={blocks}
-            blocksFailed={blocksFailed}
+            blocksState={blocksState}
             vehicles={vehicles}
             offset={calOffset}
             onOffset={setCalOffset}
@@ -1340,11 +1375,12 @@ function Admin() {
           />
         ) : (
           <TodayScreen
+            incomplete={incomplete}
             today={today}
             orders={orders}
             tasks={tasksOf(orders, imports, today)}
             blocks={blocks}
-            blocksFailed={blocksFailed}
+            blocksState={blocksState}
             vehicles={vehicles}
             onTask={runTask}
             onOpen={setOrder}

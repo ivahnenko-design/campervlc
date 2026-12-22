@@ -2,7 +2,7 @@
 import { Plus } from "lucide-react";
 import { handovers, type Order, type Task } from "@/lib/admin-orders";
 import { btn, btnPrimary, fmtDate, fmtDay, focusRing, money, panel } from "./AdminNav";
-import { Timeline, type CamperName, type ClosedDays } from "./CalendarScreen";
+import { Timeline, type BlocksState, type CamperName, type ClosedDays } from "./CalendarScreen";
 
 const plural = (n: number, one: string, few: string, many: string) => {
   const d = n % 10;
@@ -15,7 +15,8 @@ export function TodayScreen({
   orders,
   tasks,
   blocks,
-  blocksFailed,
+  blocksState,
+  incomplete,
   vehicles,
   onTask,
   onOpen,
@@ -26,14 +27,16 @@ export function TodayScreen({
   orders: Order[];
   tasks: Task[];
   blocks: ClosedDays[];
-  blocksFailed: boolean;
+  blocksState: BlocksState;
+  /** Part of the data did not load: never claim that there is nothing to do. */
+  incomplete: boolean;
   vehicles: CamperName[];
   onTask: (task: Task) => void;
   onOpen: (key: string) => void;
   onNew: () => void;
   onYescapa: () => void;
 }) {
-  const next = handovers(orders, today);
+  const next = handovers(orders, today, 13); // the same 14 days as the timeline
   const camper = (id: string | null) =>
     vehicles.length > 1 ? vehicles.find((v) => v.id === id)?.city || "" : "";
   const urgent = tasks.filter((t) => t.urgency === "now").length;
@@ -62,7 +65,11 @@ export function TodayScreen({
 
       <section className={panel}>
         <h2 className="text-base font-semibold">Что сделать</h2>
-        {!tasks.length && <p className="mt-2 text-sm text-muted-foreground">Срочных дел нет</p>}
+        {!tasks.length && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            {incomplete ? "Список дел неполный: часть данных не загрузилась." : "Срочных дел нет"}
+          </p>
+        )}
         <ul>
           {tasks.map((t) => {
             const o = t.orderKey ? orders.find((x) => x.key === t.orderKey) : undefined;
@@ -124,14 +131,16 @@ export function TodayScreen({
         </ul>
       </section>
 
-      {!orders.length && <p className="text-sm text-muted-foreground">Заказов пока нет.</p>}
+      {!orders.length && !incomplete && (
+        <p className="text-sm text-muted-foreground">Заказов пока нет.</p>
+      )}
 
       <section className={panel}>
         <h2 className="mb-3 text-base font-semibold">Ближайшие 14 дней</h2>
         <Timeline
           orders={orders}
           blocks={blocks}
-          blocksFailed={blocksFailed}
+          blocksState={blocksState}
           vehicles={vehicles}
           start={today}
           days={14}
@@ -143,7 +152,9 @@ export function TodayScreen({
         <h2 className="text-base font-semibold">Выдачи и возвраты</h2>
         {!next.length && (
           <p className="mt-2 text-sm text-muted-foreground">
-            В ближайшие 14 дней нет ни выдач, ни возвратов.
+            {incomplete
+              ? "Список неполный: часть данных не загрузилась."
+              : "В ближайшие 14 дней нет ни выдач, ни возвратов."}
           </p>
         )}
         <ul>

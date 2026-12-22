@@ -9,6 +9,8 @@ export interface ClosedDays {
   startDate: string;
   endDate: string;
 }
+/** Closed days: still loading, loaded, or failed (then free days cannot be trusted). */
+export type BlocksState = "loading" | "ok" | "failed";
 export interface CamperName {
   id: string;
   city: string;
@@ -26,7 +28,7 @@ const BAR_CLS: Record<Bar["tone"], string> = {
 export function Timeline({
   orders,
   blocks,
-  blocksFailed,
+  blocksState,
   vehicles,
   start,
   days,
@@ -34,7 +36,7 @@ export function Timeline({
 }: {
   orders: Order[];
   blocks: ClosedDays[];
-  blocksFailed: boolean;
+  blocksState: BlocksState;
   vehicles: CamperName[];
   start: string;
   days: number;
@@ -45,7 +47,10 @@ export function Timeline({
   const columns = { gridTemplateColumns: `repeat(${days}, minmax(44px, 1fr))` };
   return (
     <div className="space-y-2">
-      {blocksFailed && (
+      {blocksState === "loading" && (
+        <p className="text-sm text-muted-foreground">Закрытые даты еще загружаются.</p>
+      )}
+      {blocksState === "failed" && (
         <p role="alert" className="text-sm text-amber-500">
           Закрытые даты не загрузились: свободные дни здесь могут быть заняты. Обновите страницу.
         </p>
@@ -134,7 +139,7 @@ const DAYS = 42;
 export function CalendarScreen({
   orders,
   blocks,
-  blocksFailed,
+  blocksState,
   vehicles,
   offset,
   onOffset,
@@ -143,7 +148,7 @@ export function CalendarScreen({
 }: {
   orders: Order[];
   blocks: ClosedDays[];
-  blocksFailed: boolean;
+  blocksState: BlocksState;
   vehicles: CamperName[];
   /** Days from today to the first column. */
   offset: number;
@@ -181,7 +186,7 @@ export function CalendarScreen({
         <Timeline
           orders={orders}
           blocks={blocks}
-          blocksFailed={blocksFailed}
+          blocksState={blocksState}
           vehicles={vehicles}
           start={start}
           days={DAYS}

@@ -58,7 +58,7 @@ export interface Order<R extends OrderRow = OrderRow, B extends OrderBooking = O
   /** "web" | "yescapa" | "other" */
   source: string;
   total: number | null;
-  /** Left to collect; known only from a site booking. */
+  /** Left to collect; known only from a site booking. Null once cancelled or returned. */
   remaining: number | null;
   badge: string;
   tone: "todo" | "wait" | "ok" | "muted";
@@ -86,7 +86,7 @@ export interface Task {
 
 export interface OrderFilter {
   q: string;
-  when: "todo" | "future" | "current" | "past" | "cancelled";
+  when: "todo" | "future" | "current" | "past" | "cancelled" | "all";
   /** "" = all */
   vehicleId: string;
   /** "" = all */
@@ -208,7 +208,7 @@ export function buildOrders<R extends OrderRow, B extends OrderBooking>(input: {
       vehicleId: r.vehicleId,
       source: r.source === "web" || r.source === "yescapa" ? r.source : "other",
       total: r.priceTotal ?? b?.totalWithIva ?? null,
-      remaining: b?.remainingAmount ?? null,
+      remaining: cancelled || returned ? null : (b?.remainingAmount ?? null),
       badge: returned ? "Завершён" : STATUS_LABEL[r.status],
       tone: returned ? "muted" : STATUS_TONE[r.status],
       hint: hintOf(r, returned, today),
@@ -235,7 +235,7 @@ export function buildOrders<R extends OrderRow, B extends OrderBooking>(input: {
       vehicleId: b.vehicleId,
       source: "web",
       total: b.totalWithIva ?? null,
-      remaining: b.remainingAmount ?? null,
+      remaining: cancelled ? null : (b.remainingAmount ?? null),
       badge: cancelled ? "Отменена" : "Нет договора",
       tone: cancelled ? "muted" : "todo",
       hint: `Бронь сайта ${b.bookingRef}${cancelled ? "" : " · создать договор"}`,
@@ -337,6 +337,7 @@ export function tasksOf(
 // ── filters and handovers ───────────────────────────────────────────────────
 
 function inPeriod(o: Order, when: OrderFilter["when"], today: string): boolean {
+  if (when === "all") return true;
   if (when === "cancelled") return o.cancelled;
   if (o.cancelled) return false;
   // Also what the today screen lists before the pickup day (sign, resume, remind).
@@ -346,10 +347,10 @@ function inPeriod(o: Order, when: OrderFilter["when"], today: string): boolean {
   return o.end < today;
 }
 
-/** Past and cancelled: newest first; the rest: earliest first. */
+/** Past, cancelled and all: newest first; the rest: earliest first. */
 export function filterOrders(orders: Order[], f: OrderFilter, today: string): Order[] {
   const q = f.q.trim().toLowerCase();
-  const sign = f.when === "past" || f.when === "cancelled" ? -1 : 1;
+  const sign = ["past", "cancelled", "all"].includes(f.when) ? -1 : 1;
   return orders
     .filter(
       (o) =>

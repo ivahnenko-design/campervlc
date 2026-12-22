@@ -400,8 +400,20 @@ test("CSV: formulas are defused, quotes doubled, semicolons stay inside the cell
 test("filterOrders: every order with a task on the today screen is under 'todo'", () => {
   const today = "2026-12-22";
   const make = (id, status, startDate, endDate) => ({
-    id, status, startDate, endDate, vehicleId: "vlc-yearling", guestName: id, email: `${id}@example.com`,
-    phone: "", source: "web", bookingRef: id, pickupTime: "", returnTime: "", priceTotal: null, language: "es",
+    id,
+    status,
+    startDate,
+    endDate,
+    vehicleId: "vlc-yearling",
+    guestName: id,
+    email: `${id}@example.com`,
+    phone: "",
+    source: "web",
+    bookingRef: id,
+    pickupTime: "",
+    returnTime: "",
+    priceTotal: null,
+    language: "es",
   });
   const rows = [
     make("sign", "guest_signed", "2026-12-29", "2027-01-03"),
@@ -411,6 +423,50 @@ test("filterOrders: every order with a task on the today screen is under 'todo'"
     make("signed", "signed", "2026-12-24", "2026-12-28"),
   ];
   const orders = buildOrders({ rows, bookings: [], actaStatus: {}, today });
-  const found = filterOrders(orders, { q: "", when: "todo", vehicleId: "", source: "" }, today).map((o) => o.key);
+  const found = filterOrders(orders, { q: "", when: "todo", vehicleId: "", source: "" }, today).map(
+    (o) => o.key,
+  );
   assert.deepEqual([...found].sort(), ["remind", "resume", "sign"]);
+});
+
+test("remaining: nothing is owed on a cancelled booking or a finished rental", () => {
+  const [cancelled] = build([], [booking({ status: "cancelled" })]);
+  assert.equal(cancelled.remaining, null);
+  const contract = row({
+    status: "signed",
+    bookingRef: "CR-1",
+    startDate: day(-6),
+    endDate: day(-2),
+  });
+  const [done] = build([contract], [booking()], { "c1-checkout": "signed" });
+  assert.equal(done.remaining, null);
+  const [open] = build([contract], [booking()]);
+  assert.equal(open.remaining, 600);
+});
+
+test("buildOrders: a cancelled booking is not tied to a live contract", () => {
+  const list = build(
+    [row({ bookingRef: "CR-1", priceTotal: null })],
+    [booking({ status: "cancelled" })],
+  );
+  assert.equal(list[0].booking, null);
+  assert.equal(list[0].total, null);
+});
+
+test("buildOrders: without a contract price the total comes from the booking", () => {
+  const [o] = build([row({ bookingRef: "CR-1", priceTotal: null })], [booking()]);
+  assert.equal(o.total, 900);
+});
+
+test("filters: 'all' covers every period and cancelled orders, newest first", () => {
+  assert.deepEqual(keys({ when: "all" }), [
+    "far",
+    "x2",
+    "near",
+    "now",
+    "ends",
+    "x1",
+    "old",
+    "older",
+  ]);
 });
