@@ -1,7 +1,7 @@
 // Automatic side of the contract flow:
 //  - a site booking paid through Stripe gets its contract and signing link
 //    right away (no admin step);
-//  - a daily job reminds guests who have not signed yet (7 and 2 days before
+//  - a daily job reminds guests who have not signed yet (7, 2 and 1 days before
 //    pickup) and tells the owner which pickups in the next 2 days are unsigned.
 import { createContract, reissueToken, LANGS } from "./contracts.js";
 import { vehicleOf } from "../../shared/vehicles.js";
@@ -66,11 +66,11 @@ export async function autoCreateContract(booking, { store, provider, now = Date.
   return { id: withNote.id, created: true };
 }
 
-export const REMINDER_DAYS = [7, 2];
+export const REMINDER_DAYS = [7, 2, 1];
 
 /**
- * Daily: a new link + reminder for unsigned contracts whose pickup is exactly
- * 7 or 2 days away, and one owner email listing unsigned pickups within 2 days.
+ * Daily: a new link + reminder for unfilled contracts whose pickup is exactly
+ * 7, 2 or 1 days away, and one owner email listing unsigned pickups within 2 days.
  */
 const HOUR = 3_600_000;
 

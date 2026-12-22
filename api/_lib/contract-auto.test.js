@@ -44,7 +44,7 @@ test("no second contract when one already exists for the booking", async () => {
   assert.equal(provider.sent.length, 0);
 });
 
-test("reminders go out 7 and 2 days before pickup, once each, with a fresh link", async () => {
+test("reminders go out 7, 2 and 1 days before pickup, once each, with a fresh link", async () => {
   const now = Date.parse("2027-05-03T08:00:00Z"); // 7 days before 2027-05-10
   assert.equal(daysBetween(madridToday(now), "2027-05-10"), 7);
   const { contract } = createContract({ guestName: "Ana", email: "ana@example.com", startDate: "2027-05-10", endDate: "2027-05-15" }, { now: 1 });
@@ -65,6 +65,22 @@ test("reminders go out 7 and 2 days before pickup, once each, with a fresh link"
   assert.deepEqual(r3.reminded, [contract.id]);
   assert.equal(owner.length, 1);
   assert.equal(owner[0][0].id, contract.id);
+  // The day before: one more, even though the 7 and 2 day ones already went out.
+  const r4 = await runContractReminders({ store, provider, sendOwner: async () => {}, nowMs: Date.parse("2027-05-09T08:00:00Z") });
+  assert.deepEqual(r4.reminded, [contract.id]);
+  assert.equal(provider.sent[2].reminder, true);
+  const r5 = await runContractReminders({ store, provider, sendOwner: async () => {}, nowMs: Date.parse("2027-05-09T09:00:00Z") });
+  assert.deepEqual(r5.reminded, []);
+  assert.equal(provider.sent.length, 3);
+});
+
+test("the day before, no reminder to a guest who already sent the data", async () => {
+  const { contract } = createContract({ guestName: "Ana", email: "ana@example.com", startDate: "2027-05-10", endDate: "2027-05-15" }, { now: 1 });
+  const store = createMemoryContractStore([{ ...contract, status: "submitted" }]);
+  const provider = fakeProvider();
+  const r = await runContractReminders({ store, provider, sendOwner: async () => {}, nowMs: Date.parse("2027-05-09T08:00:00Z") });
+  assert.deepEqual(r.reminded, []);
+  assert.equal(provider.sent.length, 0);
 });
 
 test("signed contracts get no reminder", async () => {
