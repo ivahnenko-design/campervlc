@@ -18,6 +18,7 @@ import {
   type ClosedDays,
 } from "@/components/admin/CalendarScreen";
 import { MessageDialog, type MessageTo } from "@/components/admin/MessageDialog";
+import { ChangeDialog } from "@/components/admin/ChangeDialog";
 import { ReceivedDialog, type Received } from "@/components/admin/ReceivedDialog";
 import { TodayScreen } from "@/components/admin/TodayScreen";
 import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-orders";
@@ -285,6 +286,7 @@ function Admin() {
   const [mailsSent, setMailsSent] = useState(0);
   // The booking whose balance is being marked as received.
   const [paying, setPaying] = useState<Booking | null>(null);
+  const [changing, setChanging] = useState<Booking | null>(null);
   // One link at a time: a second click would void the link just sent.
   const sending = useRef(false);
   // Kept here so that they survive opening an order and coming back.
@@ -960,6 +962,19 @@ function Admin() {
       }}
     />
   );
+  const changeDialog = changing && (
+    <ChangeDialog
+      booking={changing}
+      owner={me?.role === "owner"}
+      api={api}
+      onClose={() => setChanging(null)}
+      onSaved={() => {
+        setChanging(null);
+        void load();
+        setMailsSent((n) => n + 1); // the open order reads its contract again
+      }}
+    />
+  );
   // Every full screen below keeps the menu; choosing a section closes the screen.
   const inShell = (screen: ReactNode) => (
     <AdminShell
@@ -1037,10 +1052,19 @@ function Admin() {
       <>
         {mailDialog}
         {payDialog}
+        {changeDialog}
         <OrderView
           key={`${order}-${mailsSent}`}
           onMessage={() => runAction("message", order)}
           onPayment={() => runAction("payment", order)}
+          onChange={() => setChanging(booking)}
+          onPayLink={async () => {
+            const res = await post({ action: "pay_link", bookingId: booking?.id || "" });
+            const data = res?.ok
+              ? ((await res.json().catch(() => null)) as { url?: string })
+              : null;
+            return data?.url || null;
+          }}
           onVoidPayment={(id, amount) => booking && void voidPayment(booking.id, id, amount)}
           api={api}
           actaApi={actaApi}

@@ -67,6 +67,11 @@ export const contractHandlers = createContractHandlers({
   sendCode: (contract, code) => sendCodeEmail(contract, code),
   sendSigned: (contract, pdf, token) =>
     sendSignedEmails(contract, pdf, { link: token ? signingLink(token, contract.language) : null }),
+  // Loaded when needed: it opens Stripe, which the rest of the admin can do without.
+  manage: async () => {
+    const { handlers, payUrlOf } = await import("./wire.js");
+    return { changeBooking: handlers.changeBooking, payUrl: payUrlOf };
+  },
   sendMessage: sendGuestMessage,
   loadBasePdf,
   listBookings: () => createBlobStore().listBookings(),

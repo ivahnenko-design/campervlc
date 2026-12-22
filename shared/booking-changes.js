@@ -23,7 +23,7 @@ import {
 } from "./pricing.js";
 import { RETENTION_SCALE, retentionPct, isFreeWindow, retentionStartDate } from "./cancellation.js";
 import { promoPctAt } from "./promo-codes.js";
-import { BUSINESS_TIME_ZONE, daysUntil, hoursUntil } from "./dates.js";
+import { BUSINESS_TIME_ZONE, daysUntil, hoursUntil, todayInZone } from "./dates.js";
 import { vehicleOf } from "./vehicles.js";
 
 // One scale and one set of date helpers for the whole site (see cancellation.js / dates.js).
@@ -148,15 +148,20 @@ function sameList(a, b) {
  *                      omitted fields keep the booking's current value
  * @param nowMs         current time
  * @param blockedDates  Set of "yyyy-MM-dd" taken by Yescapa or OTHER site bookings
+ * @param staff         made in the admin: the self-service time limits (48 h, minimum nights,
+ *                      extras 7 days before) do not apply; any difference becomes a balance
+ * @param waiveRetention  the owner keeps nothing for removed nights
  * @returns { ok: false, errors: [{ code, ...details }] } or { ok: true, plan }
  */
-export function planChange({ booking, request = {}, nowMs, blockedDates = new Set() }) {
+export function planChange({ booking, request = {}, nowMs, blockedDates = new Set(), staff = false, waiveRetention = false }) {
   const errors = [];
 
   if (booking.status === "cancelled") {
     return { ok: false, errors: [{ code: "cancelled" }] };
   }
-  if (!canSelfServe(booking, nowMs)) {
+  const today = todayInZone(nowMs);
+  if (staff && booking.endDate < today) return { ok: false, errors: [{ code: "finished" }] };
+  if (!staff && !canSelfServe(booking, nowMs)) {
     return { ok: false, errors: [{ code: "cutoff_passed", whatsapp: WHATSAPP_CHANGES_NUMBER }] };
   }
   if (hasOpenPendingChange(booking, nowMs)) {
@@ -214,7 +219,10 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
     if (next.mountainTrip === null && asksMountainTrip(start, end, vehicleId)) {
       errors.push({ code: "mountain_trip_required" });
     }
-    if (hoursUntil(next.startDate, next.pickupTime, nowMs) < SELF_SERVICE_CUTOFF_HOURS) {
+    if (staff && ((next.startDate !== before.startDate && next.startDate < today) || next.endDate < today)) {
+      errors.push({ code: "in_past" });
+    }
+    if (!staff && hoursUntil(next.startDate, next.pickupTime, nowMs) < SELF_SERVICE_CUTOFF_HOURS) {
       errors.push({ code: "too_soon", hours: SELF_SERVICE_CUTOFF_HOURS });
     }
     if (end > BOOKING_MAX_DATE) {
@@ -222,7 +230,7 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
     }
     const nightsRequested = differenceInCalendarDays(end, start);
     const minNights = getMinNights(start);
-    if (nightsRequested < minNights) {
+    if (!staff && nightsRequested < minNights) {
       errors.push({ code: "min_nights", n: minNights });
     }
     // Days this booking already holds stay available to it whatever the
@@ -238,7 +246,7 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
 
   const removedExtras = removedExtraIds(before.extraIds, next.extraIds);
   const addedExtras = next.extraIds.filter((id) => !before.extraIds.includes(id));
-  if (removedExtras.length && !canRemoveExtras(booking, nowMs)) {
+  if (!staff && removedExtras.length && !canRemoveExtras(booking, nowMs)) {
     errors.push({ code: "extra_removal_window", days: EXTRA_REMOVAL_MIN_DAYS, extraIds: removedExtras });
   }
 
@@ -254,7 +262,7 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
   // Same free window as a full cancellation: within 24 h of payment and more
   // than 7 days before pickup, shortening costs nothing.
   const freeWindow = removedNights > 0 && isFreeWindow(booking, nowMs);
-  const pct = removedNights > 0 && !freeWindow ? retentionPct(retentionDays) : 0;
+  const pct = removedNights > 0 && !freeWindow && !waiveRetention ? retentionPct(retentionDays) : 0;
   const removedNightsValue =
     removedNights > 0
       ? withIva(Math.round((originalQuote.nightsSubtotal / originalQuote.nights) * removedNights))
@@ -268,13 +276,17 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
   const difference = newTotal - amountPaid;
   const isFullPayment = booking.prepaymentOption === "full";
 
+  // Received by hand is already paid: the card is charged only for the rest.
+  const charge = isFullPayment && !staff ? Math.max(0, Math.round((difference - receivedOf(booking)) * 100) / 100) : 0;
+
   let settlement;
   if (difference < 0) settlement = { type: "refund", amount: -difference };
-  else if (difference > 0 && isFullPayment) settlement = { type: "charge", amount: difference };
+  else if (charge > 0) settlement = { type: "charge", amount: charge };
   else if (difference > 0) settlement = { type: "balance", amount: difference };
   else settlement = { type: "none", amount: 0 };
 
-  const newBalanceDue = settlement.type === "balance" ? difference : 0;
+  // Before what was received by hand (balanceDueOf takes it off).
+  const newBalanceDue = Math.max(0, Math.round((difference - charge) * 100) / 100);
 
   return {
     ok: true,
@@ -328,7 +340,7 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
  * The booking record after a plan has been settled. `payment` is the extra
  * charge collected for it (if any), `refunds` the Stripe refunds issued.
  */
-export function applyPlanToBooking(booking, plan, { changeId, nowIso, payment = null, refunds = [] }) {
+export function applyPlanToBooking(booking, plan, { changeId, nowIso, payment = null, refunds = [], by = null }) {
   const refundedTotal = refunds.reduce((s, r) => s + r.amount, 0);
   const chargedTotal = payment ? payment.amount : 0;
   const amountPaid = plan.amountPaid - refundedTotal + chargedTotal;
@@ -368,6 +380,7 @@ export function applyPlanToBooking(booking, plan, { changeId, nowIso, payment = 
       {
         id: changeId,
         at: nowIso,
+        ...(by ? { by } : {}),
         old: {
           startDate: plan.before.startDate,
           endDate: plan.before.endDate,

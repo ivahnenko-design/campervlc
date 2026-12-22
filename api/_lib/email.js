@@ -53,7 +53,7 @@ export async function postToResend(body, { fetchImpl = fetch, idempotencyKey = n
   return res.json().catch(() => ({}));
 }
 
-function settlementLine(change, booking) {
+function settlementLine(change, booking, payUrl) {
   const s = change.settlement;
   if (s.type === "refund") {
     return `<p><strong>Refund:</strong> €${s.amount} back to your card. It usually arrives within 5–10 business days.</p>`;
@@ -63,12 +63,12 @@ function settlementLine(change, booking) {
   }
   const due = balanceDueOf(booking);
   if (due > 0) {
-    return `<p><strong>Balance due on pickup:</strong> €${due}</p>`;
+    return `<p><strong>Balance due on pickup:</strong> €${due}</p>${payUrl ? `<p>You can also pay it online by card: <a href="${esc(payUrl)}">pay €${due}</a></p>` : ""}`;
   }
   return `<p>Nothing more to pay.</p>`;
 }
 
-export function buildChangeEmails(booking, change) {
+export function buildChangeEmails(booking, change, { payUrl = null } = {}) {
   const old = change.old;
   const now = change.new;
   const byHand = receivedOf(booking);
@@ -99,7 +99,7 @@ export function buildChangeEmails(booking, change) {
       <p><strong>New total (incl. IVA 21%):</strong> €${now.totalWithIva}</p>
       ${retentionLine}
       <p><strong>Paid so far:</strong> €${Math.round((now.amountPaid + byHand) * 100) / 100}</p>
-      ${settlementLine(change, booking)}
+      ${settlementLine(change, booking, payUrl)}
       <hr />
       <p>See or change your booking: <a href="${manageBookingUrl(booking.bookingRef)}">${manageBookingUrl(booking.bookingRef)}</a></p>
       <p>Questions? Reply to this email or WhatsApp us.</p>
@@ -123,7 +123,7 @@ export function buildChangeEmails(booking, change) {
     reply_to: REPLY_TO,
     subject: `Бронь изменена: ${booking.guestFirstName} ${booking.guestLastName} · ${booking.bookingRef}`,
     html: `
-      <h2>Гость изменил бронь</h2>
+      <h2>${change.by ? `Бронь изменена в админке (${esc(change.by)})` : "Гость изменил бронь"}</h2>
       ${
         datesChanged
           ? `<p style="font-size:16px;color:#b42318"><strong>⚠️ Исправьте даты в календаре Yescapa вручную.</strong></p>`
@@ -168,9 +168,50 @@ export function buildRefusedChangeEmail(booking, plan) {
 }
 
 /** Sends both emails; failures are logged, never thrown — the change is already saved. */
-export async function sendChangeEmails(booking, change, { send = postToResend } = {}) {
-  const { guest, owner } = buildChangeEmails(booking, change);
+export async function sendChangeEmails(booking, change, { send = postToResend, payUrl = null } = {}) {
+  const { guest, owner } = buildChangeEmails(booking, change, { payUrl });
   const [g, o] = await Promise.allSettled([send(guest), send(owner)]);
   if (g.status === "rejected") console.error("change email to guest failed for", booking.bookingRef, "-", g.reason);
   if (o.status === "rejected") console.error("change email to owner failed for", booking.bookingRef, "-", o.reason);
+}
+
+/** The balance was paid by card (api/_lib/balance.js). `entry.excess` went back to the card. */
+export function buildBalanceEmails(booking, entry) {
+  const due = balanceDueOf(booking);
+  const url = manageBookingUrl(booking.bookingRef);
+  return {
+    guest: {
+      from: FROM,
+      to: booking.guestEmail,
+      reply_to: REPLY_TO,
+      subject: `Payment received: ${booking.bookingRef}`,
+      html: `
+      <p>Hi ${esc(booking.guestFirstName)},</p>
+      ${entry.amount > 0 ? `<p>We have received your payment of €${entry.amount} for booking ${esc(booking.bookingRef)} (${esc(booking.startDate)} → ${esc(booking.endDate)}).</p>` : ""}
+      ${entry.excess > 0 ? `<p>€${entry.excess} was more than the balance of your booking, so we have refunded it to your card. It usually arrives within 5–10 business days.</p>` : ""}
+      ${booking.status === "cancelled" ? "" : `<p>${due > 0 ? `Balance due on pickup: €${due}.` : "Nothing more to pay."}</p>`}
+      <p>Your booking: <a href="${url}">${url}</a></p>
+      <p>Camper Retreat VLC team</p>
+    `,
+    },
+    owner: {
+      from: FROM,
+      to: ownerTo(vehicleOf(booking), process.env.OWNER_EMAIL),
+      reply_to: REPLY_TO,
+      subject: `Доплата картой ${entry.amount} €: ${`${booking.guestFirstName} ${booking.guestLastName}`.replace(/[\r\n]/g, " ")} · ${booking.bookingRef}`,
+      html: `
+      <h2>Гость доплатил картой ${entry.amount} €</h2>
+      <p><strong>Номер брони:</strong> ${esc(booking.bookingRef)}</p>
+      <p><strong>Осталось взять при выдаче:</strong> ${due} €</p>
+      ${entry.excess > 0 ? `<p style="color:#b42318"><strong>Лишние ${entry.excess} € возвращены на карту:</strong> столько уже не требовалось. Проверьте возврат в Stripe.</p>` : ""}
+      <p><strong>Stripe:</strong> ${esc(entry.paymentIntentId)}</p>
+    `,
+    },
+  };
+}
+
+export async function sendBalanceEmails(booking, entry, { send = postToResend } = {}) {
+  const { guest, owner } = buildBalanceEmails(booking, entry);
+  const sent = await Promise.allSettled([send(guest), send(owner)]);
+  for (const r of sent) if (r.status === "rejected") console.error("balance email failed for", booking.bookingRef, "-", r.reason);
 }

@@ -52,6 +52,7 @@ import { BlockError, newBlock } from "./blocks.js";
 import { bookingTarget, cleanMessage, contractTarget } from "./guest-message.js";
 import { bookedDays, pendingChangeDays } from "./availability.js";
 import { balanceDueOf, occupiedDays, overpaidOf } from "../../shared/booking-changes.js";
+import { contractLocked, contractOfBooking, followBooking } from "./booking-contract.js";
 import { addReceived, cleanReceived, updateBooking, voidReceived } from "./received.js";
 
 function reply(res, status, body) {
@@ -169,6 +170,7 @@ function bookingRow(b) {
     adults: b.adults,
     children: b.children,
     extraIds: b.extraIds || [],
+    mountainTrip: b.mountainTrip ?? null,
     message: b.message || "",
     paymentIntentId: b.paymentIntentId || null,
   };
@@ -216,6 +218,7 @@ export function createContractHandlers({
   bookings = null, // { getBooking, saveBooking }: marks of money received by hand
   blocks = null, // createBlockStore(): days closed by hand in /gestor
   heldDays = async () => new Set(), // (vehicleId) => days in a checkout being paid right now
+  manage = null, // async () => { changeBooking, payUrl }: dates and extras of a site booking, link to pay the rest
   sendMessage = null, // (target, message, { staff }) => Promise, a free-text email to the guest
   onSigned = async () => {}, // (signedContract) => Promise, after the PDF is stored
   onSubmitted = async () => {}, // (contract) => Promise, the guest sent the data (owner notice)
@@ -595,6 +598,22 @@ export function createContractHandlers({
         );
         return reply(res, 200, { ok: true, booking: safe(bookingRow(saved)) });
       }
+      // Dates, times and extras of a site booking changed by staff; the link to pay what is left.
+      if (action === "booking_change" || action === "pay_link") {
+        if (!manage) return reply(res, 503, { error: "Not configured", code: "bookings_off" });
+        const booking = (await listBookings()).find((b) => b.id === String(body.bookingId || ""));
+        if (!booking) return reply(res, 404, { error: "Not found", code: "not_found" });
+        if (!canSee(staff, vehicleOf(booking))) return forbidden(res);
+        const { changeBooking, payUrl } = await manage();
+        if (action === "pay_link") {
+          const url = balanceDueOf(booking) > 0 && booking.status !== "cancelled" ? payUrl(booking) : null;
+          return url ? reply(res, 200, { url }) : reply(res, 409, { error: "Nothing to pay", code: "nothing_due" });
+        }
+        if (!["preview", "apply"].includes(body.step)) return reply(res, 400, { error: "Unknown step", code: "invalid_action" });
+        if (contractLocked(contractOfBooking(booking, await store.list())))
+          return reply(res, 409, { error: "The contract is signed", code: "contract_signed" });
+        return changeBooking(booking.id, { ...body, action: body.step }, res, { by: staff.email || "admin-token", owner });
+      }
       // Free-text email to the guest. The address always comes from the order itself.
       if (action === "message") {
         if (!sendMessage) return reply(res, 503, { error: "Not configured", code: "mail_off" });
@@ -694,6 +713,9 @@ export function createContractHandlers({
           }
         }
         async function verifyOnce() {
+          // The contract is signed with what the booking says now (mileage plan, dates, price).
+          const booked = found.contract.source === "web" ? bookingOfContract(found.contract, await listBookings().catch(() => [])) : null;
+          if (booked) found.contract = followBooking(found.contract, booked, { now: t });
           const data = validateSignData(body.data);
           const problem = signRuleProblems(data, found.contract)[0];
           if (problem) throw new ContractError(problem.code, `Rule failed: ${problem.field} ${problem.code}`);

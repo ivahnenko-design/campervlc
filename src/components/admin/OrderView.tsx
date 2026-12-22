@@ -4,9 +4,11 @@ import { METHOD, type Received } from "./ReceivedDialog";
 import { MirSummary, type SesState } from "./MirSummary";
 import {
   ArrowLeft,
+  CalendarDays,
   Check,
   ChevronRight,
   FileText,
+  Link2,
   Loader2,
   Mail,
   MessageCircle,
@@ -289,6 +291,8 @@ export function OrderView({
   onMessage,
   onPayment,
   onVoidPayment,
+  onChange,
+  onPayLink,
   onWizard,
   onActa,
   onPdf,
@@ -307,6 +311,9 @@ export function OrderView({
   onMessage: () => void;
   onPayment: () => void;
   onVoidPayment: (id: string, amount: number) => void;
+  /** Dates, times and extras of the site booking. */
+  onChange: () => void;
+  onPayLink: () => Promise<string | null>;
   onWizard: () => void;
   onActa: (kind: "checkin" | "checkout") => void;
   onPdf: () => void;
@@ -321,6 +328,21 @@ export function OrderView({
   const [photos, setPhotos] = useState<Record<string, string>>({});
   const [failed, setFailed] = useState(false);
   const [sesOn, setSesOn] = useState(false);
+  const [payLink, setPayLink] = useState<{ note: string; url?: string } | null>(null);
+  async function sharePayLink() {
+    const url = await onPayLink();
+    if (!url) return setPayLink({ note: "Ссылка не получилась. Обновите страницу." });
+    const copied = await navigator.clipboard?.writeText(url).then(
+      () => true,
+      () => false,
+    );
+    setPayLink({
+      url,
+      note: copied
+        ? "Ссылка скопирована, отправьте ее гостю. Она всегда показывает текущий остаток."
+        : "Скопируйте ссылку и отправьте гостю. Она всегда показывает текущий остаток.",
+    });
+  }
   const urls = useRef<string[]>([]);
   const id = row?.id;
 
@@ -385,13 +407,14 @@ export function OrderView({
   const guestSigned = status === "guest_signed" || status === "signed";
   // The first stage that is not done yet.
   const stages = [
-    verified || Object.keys(photos).length >= 3,
+    Object.keys(photos).length >= 3,
     verified,
     checkinReady,
     guestSigned,
     status === "signed",
   ];
-  const next = stages.indexOf(false);
+  // Checked data means the photos were seen, even if they are gone by now.
+  const next = stages.findIndex((done, i) => !done && !(i === 0 && verified));
 
   return (
     <main className="mx-auto min-h-screen max-w-xl bg-background pb-16 text-foreground">
@@ -465,9 +488,22 @@ export function OrderView({
                 {money(booking.remainingAmount)}
               </strong>
             </p>
-            <button type="button" className={chip} onClick={onPayment}>
-              <Check className="h-4 w-4" /> Остаток получен
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className={chip} onClick={onPayment}>
+                <Check className="h-4 w-4" /> Остаток получен
+              </button>
+              <button type="button" className={chip} onClick={() => void sharePayLink()}>
+                <Link2 className="h-4 w-4" /> Ссылка на доплату
+              </button>
+            </div>
+            {payLink && (
+              <p role="status" className="w-full text-sm text-muted-foreground">
+                {payLink.note}
+                {payLink.url && (
+                  <span className="mt-1 block break-all select-all">{payLink.url}</span>
+                )}
+              </p>
+            )}
           </section>
         )}
 
@@ -793,6 +829,17 @@ export function OrderView({
               </>
             )}
           </dl>
+          {booking &&
+            booking.status !== "cancelled" &&
+            (status === "guest_signed" || status === "signed" ? (
+              <p className="mt-3 text-sm text-muted-foreground">
+                Договор подписан: даты и допы уже не меняются.
+              </p>
+            ) : (
+              <button type="button" className={`${chip} mt-3`} onClick={onChange}>
+                <CalendarDays className="h-4 w-4" /> Изменить даты и допы
+              </button>
+            ))}
           {booking?.message && (
             <p className="mt-2 text-sm italic text-muted-foreground">«{booking.message}»</p>
           )}

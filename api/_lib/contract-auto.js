@@ -44,6 +44,7 @@ export function contractInputFromBooking(booking) {
     priceTotal: Number.isFinite(booking.totalWithIva) ? booking.totalWithIva : null,
     bookingRef: booking.bookingRef || "",
     vehicleId: vehicleOf(booking),
+    extras: booking.extraIds || [],
   };
 }
 
@@ -74,6 +75,9 @@ export const REMINDER_DAYS = [7, 2, 1];
  */
 const HOUR = 3_600_000;
 
+/** The history since the dates last changed: reminders of the old dates do not count. */
+const sinceMoved = (c) => (c.audit || []).slice((c.audit || []).findLastIndex((a) => a.ev === "booking_moved") + 1);
+
 export async function runContractReminders({ store, provider, sendOwner, schedulePickupAlert = null, nowMs = Date.now() }) {
   const today = madridToday(nowMs);
   const pending = (await store.list()).filter((c) => c.status === "pending");
@@ -83,7 +87,7 @@ export async function runContractReminders({ store, provider, sendOwner, schedul
     const days = daysBetween(today, c.startDate);
     if (days >= 0 && days <= 2) soon.push({ ...c, days });
     if (!REMINDER_DAYS.includes(days)) continue;
-    if ((c.audit || []).some((a) => a.ev === `reminder_${days}`)) continue;
+    if (sinceMoved(c).some((a) => a.ev === `reminder_${days}`)) continue;
     const found = await store.get(c.id);
     if (!found || found.contract.status !== "pending") continue;
     const { contract, token } = reissueToken(found.contract, { now: nowMs });
@@ -105,7 +109,7 @@ export async function runContractReminders({ store, provider, sendOwner, schedul
   const alerts = [];
   if (schedulePickupAlert) {
     for (const c of soon) {
-      if ((c.audit || []).some((a) => a.ev === "pickup_alert")) continue;
+      if (sinceMoved(c).some((a) => a.ev === "pickup_alert")) continue;
       const at = madridInstant(c.startDate, c.pickupTime) - HOUR;
       if (at < nowMs + 5 * 60_000 || at > nowMs + 70 * HOUR) continue;
       try {

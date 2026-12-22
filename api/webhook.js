@@ -8,7 +8,10 @@ import { blobStore, list } from "./_lib/blob.js";
 import { randomInt } from "node:crypto";
 import { createBlobStore } from "./_lib/store.js";
 import { completeChangePayment } from "./_lib/manage.js";
-import { buildRefusedChangeEmail, esc, sendChangeEmails } from "./_lib/email.js";
+import { completeBalancePayment } from "./_lib/balance.js";
+import { syncContract } from "./_lib/booking-contract.js";
+import { cancelPickupAlert } from "./_lib/contract-email.js";
+import { buildRefusedChangeEmail, esc, sendBalanceEmails, sendChangeEmails } from "./_lib/email.js";
 import { createUserStore } from "./_lib/auth.js";
 import { authSecret } from "./_lib/auth-secret.js";
 import { checkoutKeys, createDiscountRegistry } from "./_lib/member-discount.js";
@@ -338,7 +341,11 @@ export default async function handler(req, res) {
           store: createBlobStore(),
           stripe,
           loadBlocked: loadBlockedDates,
-          sendEmails: sendChangeEmails,
+          sendEmails: async (booking, change) => {
+            await syncContract(booking, { store: createContractStore(), cancelAlert: cancelPickupAlert }).catch((err) =>
+              console.error("contract not updated for", booking.bookingRef, "-", err.message));
+            await sendChangeEmails(booking, change);
+          },
           sendRefused: (booking, plan) => postToResend(buildRefusedChangeEmail(booking, plan)),
           sendOwnerAlert: (text) =>
             postToResend({
@@ -354,6 +361,24 @@ export default async function handler(req, res) {
       } catch (err) {
         console.error("booking_change webhook failed for", session.id, "-", err.message);
         return res.status(500).json({ error: "booking_change_failed" });
+      }
+    }
+
+    // The rest of a booking paid by card through its link.
+    if (m?.kind === "booking_balance") {
+      try {
+        const result = await completeBalancePayment(session, {
+          store: createBlobStore(),
+          stripe,
+          sendEmails: sendBalanceEmails,
+          sendOwnerAlert: (text) => ownerAlert("Проверьте доплату по брони", `<p>${text}</p>`),
+          now: () => Date.now(),
+        });
+        console.log("booking_balance webhook:", session.id, result.status);
+        return res.status(200).json({ received: true });
+      } catch (err) {
+        console.error("booking_balance webhook failed for", session.id, "-", err.message);
+        return res.status(500).json({ error: "booking_balance_failed" });
       }
     }
 

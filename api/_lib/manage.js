@@ -121,6 +121,7 @@ function logStripe(label, data) {
  * @param deps.tokenSecret  HMAC secret for session tokens (MANAGE_BOOKING_SECRET)
  * @param deps.loadBlocked  ({ bookings, exceptBookingId, vehicleId }) => { dates: Set, yescapaOk }
  * @param deps.heldDays     (vehicleId) => days held by new-booking checkouts still open
+ * @param deps.onChanged    (booking, change) => Promise, optional: the contract follows the booking
  * @param deps.sendEmails   (booking, change) => Promise
  * @param deps.now          () => epoch ms
  * @param deps.siteUrl      () => origin for Stripe return URLs
@@ -130,7 +131,12 @@ function logStripe(label, data) {
  * `change` (view / preview / apply) needs the token.
  */
 export function createManageHandlers(deps) {
-  const { store, stripe, loadBlocked, heldDays, sendEmails, now, siteUrl, tokenSecret } = deps;
+  const { store, stripe, loadBlocked, heldDays, now, siteUrl, tokenSecret } = deps;
+  // The contract first (the email may lead the guest to it); its failure never undoes a saved change.
+  const sendEmails = async (booking, change) => {
+    await deps.onChanged?.(booking, change)?.catch?.((err) => console.error("contract not updated for", booking.bookingRef, "-", err.message));
+    await deps.sendEmails(booking, change);
+  };
 
   async function findBooking(bookingRef, email) {
     const ref = normRef(bookingRef);
@@ -366,15 +372,24 @@ export function createManageHandlers(deps) {
   async function change(req, res) {
     if (req.method !== "POST") return res.status(405).json({ code: "method_not_allowed" });
 
-    const { token, action, change, changeId, expectedNewTotal, confirm } = req.body || {};
+    const { token, action } = req.body || {};
     if (!["view", "preview", "apply"].includes(action)) {
       return res.status(400).json({ code: "invalid_action" });
     }
 
-    const nowMs = now();
-    const bookingId = verifyToken(token, nowMs, tokenSecret);
+    const bookingId = verifyToken(token, now(), tokenSecret);
     if (!bookingId) return res.status(401).json({ code: "session_expired" });
+    return changeBooking(bookingId, req.body, res);
+  }
 
+  /**
+   * View / preview / apply for a booking the caller may change.
+   * @param staff { by, owner } from the admin (api/_lib/contract-handlers.js checked the camper);
+   *              null: the guest. Only the owner sends money back to a card or waives the retention.
+   */
+  async function changeBooking(bookingId, body, res, staff = null) {
+    const { action, change, changeId, expectedNewTotal, confirm } = body;
+    const nowMs = now();
     // Re-read the single file for its etag: the change is priced and saved
     // against exactly this version.
     const fresh = await store.getBooking(bookingId);
@@ -412,7 +427,11 @@ export function createManageHandlers(deps) {
       return res.status(503).json({ code: "availability_unavailable" });
     }
 
-    const result = planChange({ booking, request, nowMs, blockedDates });
+    const result = planChange({
+      booking, request, nowMs, blockedDates,
+      staff: Boolean(staff),
+      waiveRetention: staff?.owner === true && body.waiveRetention === true,
+    });
     if (!result.ok) {
       return res.status(422).json({ code: "invalid_change", errors: result.errors });
     }
@@ -429,6 +448,7 @@ export function createManageHandlers(deps) {
     if (Number(expectedNewTotal) !== plan.newTotal) {
       return res.status(409).json({ code: "amount_changed", plan: planView(booking, plan) });
     }
+    if (staff && !staff.owner && plan.settlement.type === "refund") return res.status(403).json({ code: "refund_owner_only" });
     // Another change or a cancellation is moving money on this booking right now.
     if (refundLockedByOther(booking, changeId, nowMs)) return res.status(409).json({ code: "conflict" });
 
@@ -457,7 +477,7 @@ export function createManageHandlers(deps) {
           etag,
           changeId,
           (b) => ({
-            ...applyPlanToBooking({ ...b, paymentIntentId: base.paymentIntentId ?? b.paymentIntentId }, plan, { changeId, nowIso, refunds }),
+            ...applyPlanToBooking({ ...b, paymentIntentId: base.paymentIntentId ?? b.paymentIntentId }, plan, { changeId, nowIso, refunds, by: staff?.by }),
             refundLock: null,
           }),
           { final: refunds.length > 0 },
@@ -495,7 +515,7 @@ export function createManageHandlers(deps) {
     }
   }
 
-  return { lookup, change };
+  return { lookup, change, changeBooking };
 }
 
 /**
