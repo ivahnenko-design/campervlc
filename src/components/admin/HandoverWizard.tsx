@@ -439,7 +439,10 @@ export function HandoverWizard({
           if (!r.ok) dirty.current = true;
           setSaved(r.ok ? "saved" : "idle");
         })
-        .catch(() => setSaved("idle"));
+        .catch(() => {
+          dirty.current = true;
+          setSaved("idle");
+        });
     }, 700);
     draftTimer.current = t;
     return () => clearTimeout(t);

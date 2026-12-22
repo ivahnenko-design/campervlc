@@ -369,7 +369,8 @@ export async function fillActaPage(pdf, font, contract, acta, { lesseePng, lesso
     page.drawImage(img, { x: spot.x, y: H - spot.bottom, width: img.width * scale, height: img.height * scale });
   };
   await sig(lessorPng, spec.lessorSig);
-  await sig(lesseePng, spec.lesseeSig);
+  if (lesseePng || kind !== "checkout") await sig(lesseePng, spec.lesseeSig);
+  else page.drawText(pdfText(NOT_SIGNED), { x: spec.lesseeSig.x, y: H - spec.lesseeSig.bottom + 6, size: 8, font, color: GREY });
   return lines.length > spec.lines.length ? lines : [];
 }
 
@@ -430,6 +431,9 @@ function drawPiecesV9(pdf, font, regular, pieces) {
 }
 
 /** A signature fitted into its box (top-left points), centred, with a little air. */
+/** In place of the guest's signature on a return closed without it. */
+const NOT_SIGNED = "Sin firma · Not signed";
+
 async function signatureInArea(pdf, png, area) {
   if (!png || !area) return null;
   const page = pdf.getPages()[area.page];
@@ -757,7 +761,7 @@ export async function buildContractWithReturn({ signedPdfBytes, contract, acta, 
     if (guestSignature) await signatureInArea(pdf, guestSignature, lessee);
     else if (lessee) {
       const p = pdf.getPages()[lessee.page];
-      p?.drawText("Sin firma · Not signed", { x: lessee.x0 + 6, y: p.getHeight() - (lessee.top + lessee.bottom) / 2 - 3, size: 8, font: regular, color: rgb(0.35, 0.35, 0.35) });
+      p?.drawText(NOT_SIGNED, { x: lessee.x0 + 6, y: p.getHeight() - (lessee.top + lessee.bottom) / 2 - 3, size: 8, font: regular, color: rgb(0.35, 0.35, 0.35) });
     }
     if ((acta.marks || []).length + (acta.notes ? 1 : 0) > 3) overflow = [true];
   } else {

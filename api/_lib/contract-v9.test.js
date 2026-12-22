@@ -1,3 +1,4 @@
+import { draws } from "./pdf-draws.js";
 // Contract blank v9: every value has its cell, the PDFs build, the return report fills its page only.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -53,6 +54,8 @@ test("v9 PDFs: draft, signed and with the return report", async () => {
   // the guest was not there: no signature, still a whole contract
   const alone = await buildContractWithReturn({ signedPdfBytes: signed, contract: { ...contract, signed: { data } }, acta: { ...checkout, guestPresent: false }, checkin, staffSignature: png, guestSignature: null });
   assert.equal((await PDFDocument.load(alone)).getPageCount(), doc.getPageCount());
+  assert.equal(await draws(alone, "Sin firma · Not signed"), true);
+  assert.equal(await draws(back, "Sin firma · Not signed"), false);
   if (process.env.ACTA_PDF_OUT) (await import("node:fs")).writeFileSync(`${process.env.ACTA_PDF_OUT}/contract-alone.pdf`, alone);
 });
 

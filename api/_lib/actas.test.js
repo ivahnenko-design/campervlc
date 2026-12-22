@@ -1,3 +1,4 @@
+import { draws } from "./pdf-draws.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -337,6 +338,9 @@ test("return without the guest: signed by us, nothing goes to the guest until as
   const pdf = await call("partner@example.com", "GET", { query: { contractId: "cccccccccccc", kind: "checkout", pdf: "1" } });
   assert.match((await PDFDocument.load(pdf.body)).getTitle(), /DEVOLUCI/);
   if (process.env.ACTA_PDF_OUT) writeFileSync(`${process.env.ACTA_PDF_OUT}/checkout-alone.pdf`, pdf.body);
+  assert.equal(await draws(pdf.body, "Sin firma"), true);
+  assert.equal(await draws(pdf.body, "Acta sin firma del Arrendatario."), true);
+  assert.equal(await draws(pdf.body, "El Arrendatario acepta"), false);
 
   // later, by the button
   await call("partner@example.com", "POST", { body: { action: "email", contractId: "cccccccccccc", kind: "checkout" } });
@@ -350,7 +354,13 @@ test("return: the guest signs, or was there and did not sign; the pickup report 
   const a = await drafted();
   const both = await a.call("partner@example.com", "POST", back({ withoutGuest: undefined, guestSignature: pngUrl, emailGuest: true }, { guestPresent: false }));
   assert.equal(both.body.acta.guestPresent, true);
+  const signedPdf = await a.call("partner@example.com", "GET", { query: { contractId: "cccccccccccc", kind: "checkout", pdf: "1" } });
+  assert.equal(await draws(signedPdf.body, "El Arrendatario acepta"), true);
   assert.equal(a.sent.length, 2);
+  // an admin tab opened before the choice existed: the guest still gets the copy
+  const old = await drafted();
+  await old.call("partner@example.com", "POST", back({ withoutGuest: undefined, guestSignature: pngUrl, emailGuest: undefined }));
+  assert.equal(old.sent.filter((m) => m.to === "p@x.com").length, 1);
   const b = await drafted();
   assert.equal((await b.call("partner@example.com", "POST", back({}, { guestPresent: true }))).body.acta.guestPresent, true);
   const c = await drafted();

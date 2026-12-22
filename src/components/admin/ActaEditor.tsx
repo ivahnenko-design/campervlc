@@ -163,6 +163,21 @@ function fieldsFrom(a: Acta | null, data: Loaded): Fields {
   };
 }
 
+/** Something is wrong with the returned camper: the details stay open. */
+const hasIssues = (f: Fields) =>
+  Object.values(f.checklist).includes(false) ||
+  f.smell === true ||
+  f.petsOnBoard === true ||
+  f.marks.length > 0 ||
+  !!f.notes.trim();
+
+/** A return with remarks: the rows left empty are fine. */
+const completed = (f: Fields): Fields => ({
+  ...f,
+  checklist: Object.fromEntries(Object.entries(f.checklist).map(([k, v]) => [k, v ?? true])),
+  smell: f.smell ?? false,
+});
+
 const payload = (f: Fields) => ({
   ...f,
   odometerKm: f.odometerKm.trim() === "" ? null : Number(f.odometerKm),
@@ -402,7 +417,10 @@ export function ActaEditor({
     setData(j);
     const a = kind === "checkin" ? j.checkin : j.checkout;
     setActa(a);
-    setF(fieldsFrom(a, j));
+    const fields = fieldsFrom(a, j);
+    setF(fields);
+    // Open once and for all: clearing the last remark must not fold the form while typing.
+    if (hasIssues(fields)) setDetails(true);
     setUseStored(typeof j.storedSigner === "string");
     // A draft name outside the list (maybe half typed) opens in the text field.
     const known = [...(j.staffNames || []), j.staffDefault, storedStaffName()];
@@ -461,7 +479,7 @@ export function ActaEditor({
   // Left through the menu before the timer fired: save what is typed.
   const unsaved = useRef<() => void>(() => {});
   unsaved.current = () => {
-    if (save === "dirty" && !locked && !signing) void saveNow();
+    if ((save === "dirty" || save === "error") && !locked && !signing) void saveNow();
   };
   useEffect(() => () => unsaved.current(), []);
 
@@ -562,8 +580,8 @@ export function ActaEditor({
     if (!f.datetime) m.push("дата и время");
     if (f.odometerKm.trim() === "" || !/^\d+$/.test(f.odometerKm.trim())) m.push("пробег");
     if (f.fuel == null) m.push("топливо");
-    if (kind === "checkout" && Object.values(f.checklist).some((v) => v == null))
-      m.push("состояние машины");
+    if (kind === "checkout" && !hasIssues(f) && Object.values(f.checklist).some((v) => v == null))
+      m.push("«Все в порядке» или хотя бы одно замечание");
     if (!(useStored && data?.storedSigner) && f.staffName.trim().length < 2)
       m.push("имя сотрудника");
     if (!useStored && !sigStaff) m.push("подпись сотрудника");
@@ -584,6 +602,7 @@ export function ActaEditor({
       )
     )
       return;
+    const final = kind === "checkout" ? completed(f) : f;
     setSigning(true);
     setError(null);
     try {
@@ -599,7 +618,7 @@ export function ActaEditor({
           action: "sign",
           contractId,
           kind,
-          acta: payload(f),
+          acta: payload(final),
           ...(useStored ? { useStored: true } : { staffSignature: sigStaff }),
           ...(needGuest ? { guestSignature: sigGuest } : { withoutGuest: true }),
           emailGuest: toGuest,
@@ -621,6 +640,7 @@ export function ActaEditor({
         throw new Error(why[j.code || ""] || j.error || "Ошибка подписи");
       }
       setActa(j.acta);
+      setF(final);
       setSave("idle");
       setResult({ emailed: !!j.emailed });
     } catch (err) {
@@ -659,27 +679,14 @@ export function ActaEditor({
 
   // ── return: "all is well" or the details ──
   const checked = !!f && Object.values(f.checklist).every((v) => v != null);
-  const issues =
-    !!f &&
-    (Object.values(f.checklist).includes(false) ||
-      f.smell === true ||
-      f.petsOnBoard === true ||
-      f.marks.length > 0 ||
-      !!f.notes.trim());
+  const issues = !!f && hasIssues(f);
   const showDetails = kind === "checkin" || locked || details || issues;
-  const fill = (over: boolean) =>
-    f &&
-    Object.fromEntries(Object.entries(f.checklist).map(([k, v]) => [k, over ? true : (v ?? true)]));
   const allGood = () => {
     if (!f) return;
     if (issues && !window.confirm("Отмеченные замечания сотрутся. Продолжить?")) return;
-    set({ checklist: fill(true)!, smell: false, petsOnBoard: null, marks: [], notes: "" });
+    const checklist = Object.fromEntries(Object.keys(f.checklist).map((key) => [key, true]));
+    set({ checklist, smell: false, petsOnBoard: null, marks: [], notes: "" });
     setDetails(false);
-  };
-  const withIssues = () => {
-    if (!f) return;
-    set({ checklist: fill(false)!, smell: f.smell ?? false });
-    setDetails(true);
   };
 
   // ── render ──
@@ -872,7 +879,7 @@ export function ActaEditor({
               <button
                 type="button"
                 aria-pressed={showDetails}
-                onClick={withIssues}
+                onClick={() => setDetails(true)}
                 className={`min-h-14 rounded-xl border px-2 text-base font-semibold ${showDetails ? "border-amber-500 bg-amber-500 text-black" : "border-border"}`}
               >
                 Есть замечания
@@ -880,7 +887,7 @@ export function ActaEditor({
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
               {showDetails
-                ? "Ниже отметьте «Нет» только там, где что-то не так."
+                ? "Ниже отметьте «Нет» только там, где что-то не так. Остальное запишется как «Да»."
                 : "«Все в порядке»: баки и кассета слиты, чисто, все вещи на месте, новых повреждений нет."}
             </p>
           </section>
