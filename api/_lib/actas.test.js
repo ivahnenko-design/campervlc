@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { PDFDocument } from "pdf-lib";
 import { applyPatch, createMemoryActaStore, decodeJpeg, newActa, requireSignable, validateActaPatch } from "./actas.js";
 import { CHECKLIST_KEYS, checklistKeysFor } from "../../shared/acta.js";
-import { bookingForContract, createActaHandler } from "./acta-handlers.js";
+import { bookingForContract, createActaHandler, staffNamesFor } from "./acta-handlers.js";
 import { guestActaEmail, sendActaEmails } from "./acta-email.js";
 import { createMemoryContractStore } from "./contracts.js";
 import { SESSION_COOKIE, newSession, sealValue } from "./auth.js";
@@ -194,6 +194,10 @@ test("check-in: draft prefilled from the booking, photo, sign -> PDF + 2 emails,
   assert.equal(signed.code, 200, JSON.stringify(signed.body));
   assert.equal(signed.body.acta.status, "signed");
   assert.equal(signed.body.emailed, true);
+  // names for the employee list: the owner first, then whoever signed before; no repeats
+  const again = await call("boss@example.com", "GET", { query: { contractId: "aaaaaaaaaaaa" } });
+  assert.deepEqual(again.body.staffNames, ["Ivakhnenko Sergii", "Sergii"]);
+  assert.equal(again.body.staffDefault, "Ivakhnenko Sergii");
   assert.equal(signed.body.acta.signatures.guest.name, "Анна Smith");
   assert.equal(sent.length, 2);
   assert.equal(sent[0].to, "ann@x.com");
@@ -254,4 +258,18 @@ test("each camper's report gets its own checklist (McLouis unchanged, Knaus draf
   const saved = validateActaPatch({ checklist: knausOnly }, { vehicleId: "alc-partner" }).checklist;
   assert.deepEqual(Object.keys(saved), checklistKeysFor("alc-partner"));
   assert.equal("hacker" in saved, false);
+});
+
+test("employee names: a manager gets their own last name and only names from their camper", () => {
+  const row = (staffName, email, at, vehicleId = "alc-partner", status = "signed") => ({ vehicleId, status, staffName, signatures: { staff: { email, at } } });
+  const rows = [
+    row("Old Name", "m@example.com", 1),
+    row("New Name", "m@example.com", 3),
+    row("Helper", "h@example.com", 5),
+    row("Valencia Only", "v@example.com", 9, "vlc-yearling"),
+    row("Draft", "m@example.com", 10, "alc-partner", "draft"),
+  ];
+  const manager = { role: "manager", all: false, email: "m@example.com", vehicleIds: ["alc-partner"] };
+  assert.deepEqual(staffNamesFor(manager, rows, "Boss"), { staffNames: ["Boss", "Helper", "New Name", "Old Name"], staffDefault: "New Name" });
+  assert.equal(staffNamesFor({ ...manager, email: "new@example.com" }, rows, "Boss").staffDefault, "");
 });

@@ -118,7 +118,7 @@ export function PhoneField({
   }, [lang]);
   const emit = (d: string, n: string) => {
     // Contacts often keep the number as "0034 600...": the same as "+34 600...".
-    const digits = n.replace(/^\s*00/, "+").replace(/[^\d+]/g, "");
+    const digits = n.replace(/[^\d+]/g, "").replace(/^00/, "+");
     onChange(!digits ? "" : digits.startsWith("+") || !d ? digits : `+${d} ${digits}`);
   };
   return (

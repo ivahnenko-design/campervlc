@@ -58,6 +58,9 @@ interface Acta extends Omit<Fields, "odometerKm" | "datetime"> {
 }
 
 interface Loaded {
+  /** Names for the employee list and the one to start with. */
+  staffNames?: string[];
+  staffDefault?: string;
   contract: {
     id: string;
     status: string;
@@ -123,6 +126,8 @@ const eur = (n: number) =>
 const fuelText = (n: number | null | undefined) => (n == null ? "—" : FUEL[n]);
 const newId = () => Math.random().toString(36).slice(2, 10);
 
+const OTHER = "__other";
+
 function storedStaffName() {
   try {
     return localStorage.getItem(STAFF_NAME_KEY) || "";
@@ -146,7 +151,7 @@ function fieldsFrom(a: Acta | null, data: Loaded): Fields {
     notes: a?.notes || "",
     chargesText: a?.chargesText || "",
     guestPresent: a?.guestPresent ?? null,
-    staffName: a?.staffName || storedStaffName(),
+    staffName: a?.staffName || storedStaffName() || data.staffDefault || "",
     guestName: a?.guestName || data.contract.guestName,
   };
 }
@@ -369,6 +374,8 @@ export function ActaEditor({
   const [sigStaff, setSigStaff] = useState<string | null>(null);
   const [sigGuest, setSigGuest] = useState<string | null>(null);
   const [signing, setSigning] = useState(false);
+  // "Другое имя…" is chosen: the name is typed and joins the list once signed.
+  const [otherStaff, setOtherStaff] = useState(false);
   const [result, setResult] = useState<{ emailed: boolean } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const latest = useRef<Fields | null>(null);
@@ -400,6 +407,10 @@ export function ActaEditor({
   const locked =
     acta?.status === "signed" || (withContract && data?.contract.status === "guest_signed");
   const checkin = data?.checkin || null;
+  // A name from an older draft or from this device stays in the list.
+  const staffNames = [
+    ...new Set([...(data?.staffNames || []), ...(otherStaff ? [] : [f?.staffName || ""])]),
+  ].filter(Boolean);
 
   // ── autosave ──
   const saveNow = useCallback(async () => {
@@ -804,25 +815,27 @@ export function ActaEditor({
                 {g === "estado" ? "Состояние" : "Оснащение"}
               </p>
               <ul className="divide-y divide-border">
-                {checklist.filter((c) => c.group === g).map((c) => (
-                  <li key={c.key} className="flex items-center justify-between gap-3 py-2">
-                    <span className="text-sm">
-                      {c.ru}
-                      {c.key === "bookedExtras" && (
-                        <span className="block text-xs text-muted-foreground">
-                          {f.extras.length
-                            ? f.extras.map((id) => EXTRA_LABELS[id]?.ru || id).join(", ")
-                            : "нет опций"}
-                        </span>
-                      )}
-                    </span>
-                    <YesNo
-                      value={f.checklist[c.key] ?? null}
-                      disabled={locked}
-                      onChange={(v) => setCheck(c.key, v)}
-                    />
-                  </li>
-                ))}
+                {checklist
+                  .filter((c) => c.group === g)
+                  .map((c) => (
+                    <li key={c.key} className="flex items-center justify-between gap-3 py-2">
+                      <span className="text-sm">
+                        {c.ru}
+                        {c.key === "bookedExtras" && (
+                          <span className="block text-xs text-muted-foreground">
+                            {f.extras.length
+                              ? f.extras.map((id) => EXTRA_LABELS[id]?.ru || id).join(", ")
+                              : "нет опций"}
+                          </span>
+                        )}
+                      </span>
+                      <YesNo
+                        value={f.checklist[c.key] ?? null}
+                        disabled={locked}
+                        onChange={(v) => setCheck(c.key, v)}
+                      />
+                    </li>
+                  ))}
               </ul>
             </div>
           ))}
@@ -1247,13 +1260,35 @@ export function ActaEditor({
             <h2 className={h2}>Подписи</h2>
             <label className="block text-sm text-muted-foreground">
               Сотрудник (арендодатель)
-              <input
+              <select
                 className={`${big} mt-1`}
+                value={otherStaff ? OTHER : f.staffName}
+                onChange={(e) => {
+                  const other = e.target.value === OTHER;
+                  setOtherStaff(other);
+                  set({ staffName: other ? "" : e.target.value });
+                }}
+              >
+                <option value="">Выберите</option>
+                {staffNames.map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+                <option value={OTHER}>Другое имя…</option>
+              </select>
+            </label>
+            {otherStaff && (
+              <input
+                className={`${big} mt-2`}
                 value={f.staffName}
                 placeholder="Имя и фамилия"
+                aria-label="Имя и фамилия сотрудника"
+                autoComplete="off"
+                autoFocus
                 onChange={(e) => set({ staffName: e.target.value })}
               />
-            </label>
+            )}
             <div className="mt-2">
               <SignaturePad onChange={setSigStaff} />
             </div>

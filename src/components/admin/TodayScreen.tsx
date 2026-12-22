@@ -1,5 +1,5 @@
 // First screen of the admin: what to do now, two weeks of occupancy, next handovers.
-import { Plus } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
 import { handovers, type Order, type Task } from "@/lib/admin-orders";
 import { btn, btnPrimary, fmtDate, fmtDay, focusRing, money, panel } from "./AdminNav";
 import { Timeline, type BlocksState, type CamperName, type ClosedDays } from "./CalendarScreen";
@@ -149,35 +149,48 @@ export function TodayScreen({
       </section>
 
       <section className={panel}>
-        <h2 className="text-base font-semibold">Выдачи и возвраты</h2>
+        <h2 className="text-base font-semibold">Когда отдать и забрать машину</h2>
         {!next.length && (
           <p className="mt-2 text-sm text-muted-foreground">
             {incomplete
               ? "Список неполный: часть данных не загрузилась."
-              : "В ближайшие 14 дней нет ни выдач, ни возвратов."}
+              : "В ближайшие 14 дней отдавать и забирать машины не нужно."}
           </p>
         )}
         <ul>
-          {next.map((h) => (
-            <li key={`${h.order.key}-${h.kind}`} className="border-b border-border last:border-0">
-              <button
-                type="button"
-                className={`flex min-h-11 w-full items-center justify-between gap-3 py-2 text-left text-sm ${focusRing}`}
-                onClick={() => onOpen(h.order.key)}
-              >
-                <span className="min-w-0 break-words">
-                  <strong>{fmtDay(h.date)}</strong> · {h.kind.toLowerCase()} · {h.order.name}
-                  {camper(h.order.vehicleId) && ` · ${camper(h.order.vehicleId)}`}
-                </span>
-                <span className="shrink-0 text-right text-muted-foreground">
-                  <span className="block">{h.time}</span>
-                  {!!h.remaining && (
-                    <span className="block text-amber-500">взять {money(h.remaining)}</span>
-                  )}
-                </span>
-              </button>
-            </li>
-          ))}
+          {next.map((h) => {
+            const give = h.kind === "Выдача";
+            const city = camper(h.order.vehicleId);
+            return (
+              <li key={`${h.order.key}-${h.kind}`} className="border-b border-border last:border-0">
+                <button
+                  type="button"
+                  className={`flex min-h-11 w-full items-center gap-3 py-3 text-left ${focusRing}`}
+                  onClick={() => onOpen(h.order.key)}
+                >
+                  <span className="w-24 shrink-0 text-sm">
+                    <strong className="block">{fmtDay(h.date)}</strong>
+                    <span className="text-muted-foreground">в {h.time}</span>
+                  </span>
+                  <span className="min-w-0 flex-1 break-words text-sm">
+                    <strong className="block text-base">
+                      {give ? "Отдать машину" : "Забрать машину"}
+                    </strong>
+                    <span className="block text-muted-foreground">
+                      {h.order.name}
+                      {city && ` · ${city}`}
+                    </span>
+                    {!!h.remaining && (
+                      <span className="block text-amber-500">
+                        Гость должен доплатить {money(h.remaining)}
+                      </span>
+                    )}
+                  </span>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </div>

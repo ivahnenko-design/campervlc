@@ -54,6 +54,22 @@ export function bookingForContract(contract, bookings) {
   );
 }
 
+/**
+ * Names for the employee list of a report: the owner and everyone who signed a
+ * report this person may see, newest first. A manager starts with the name they
+ * signed with last time (by account e-mail).
+ */
+export function staffNamesFor(staff, rows, ownerName) {
+  const signed = visibleTo(staff, rows, (a) => a.vehicleId)
+    .filter((a) => a.status === "signed" && a.staffName)
+    .sort((a, b) => (b.signatures?.staff?.at || 0) - (a.signatures?.staff?.at || 0));
+  const own = staff.email ? signed.find((a) => a.signatures?.staff?.email === staff.email) : null;
+  return {
+    staffNames: [...new Set([ownerName, ...signed.map((a) => a.staffName)])],
+    staffDefault: staff.role === "owner" ? ownerName : own?.staffName || "",
+  };
+}
+
 const contractView = (c) => ({
   id: c.id,
   status: c.status,
@@ -219,6 +235,7 @@ export function createActaHandler({
       checkin: actaView(checkin?.acta) || null,
       checkout: actaView(checkout?.acta) || null,
       prefill: checkin && checkout ? null : await prefill(contract),
+      ...staffNamesFor(staff, await actas.list(), env.CONTRACT_OWNER_SIGNER || "Ivakhnenko Sergii"),
       dayRate: dayRateFor(contract.endDate, vehicleOf(contract)),
     });
   }
