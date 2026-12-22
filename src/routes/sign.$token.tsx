@@ -943,8 +943,9 @@ const pickLang = (...candidates: (string | undefined)[]): Lang => {
   return "en";
 };
 
+// 16 px: with smaller text iOS zooms the page in when a field gets the focus.
 const inputCls =
-  "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary";
+  "w-full rounded-lg border border-border bg-background px-3 py-2 text-base text-foreground outline-none focus:border-primary";
 
 function SignaturePad({
   onChange,
@@ -1112,6 +1113,14 @@ const MAIN_FIELDS = [
 // The ministry report still needs it; the staff add it from the licence photo.
 const OPTIONAL_FIELDS = new Set<string>(["licenseNumber"]);
 const BASE_FIELDS = MAIN_FIELDS.filter((k) => !OPTIONAL_FIELDS.has(k));
+// What the phone may fill in from the guest's own contact card. Name and document
+// fields stay off: they must match the document and are read from its photo.
+const AUTOFILL: Record<string, string> = {
+  country: "country",
+  postalCode: "postal-code",
+  city: "address-level2",
+  street: "address-line1",
+};
 const DATE_FIELDS = new Set([
   "birthDate",
   "docExpiry",
@@ -1871,6 +1880,7 @@ function SignPage() {
                         onChange={(v) => set(k, v)}
                         lang={lang}
                         homeCountry={form.country}
+                        autoComplete="tel"
                         invalid={missing}
                       />
                     ) : COUNTRY_KEYS.has(k) ? (
@@ -1880,16 +1890,19 @@ function SignPage() {
                         onChange={(v) => set(k, v)}
                         lang={lang}
                         placeholder={t.choose}
+                        autoComplete={AUTOFILL[k] || "off"}
                       />
                     ) : (
                       <input
                         className={`${inputCls} ${missing ? "border-destructive ring-1 ring-destructive" : ""}`}
                         type={DATE_FIELDS.has(k) ? "date" : "text"}
-                        inputMode={k === "postalCode" ? "numeric" : undefined}
+                        inputMode={
+                          k === "postalCode" && isSpain(form.country) ? "numeric" : undefined
+                        }
                         list={k === "city" ? "towns-guest" : undefined}
                         value={form[k] || ""}
                         onChange={(e) => set(k, e.target.value)}
-                        autoComplete="off"
+                        autoComplete={AUTOFILL[k] || "off"}
                         aria-invalid={missing || undefined}
                         data-missing={missing || undefined}
                       />

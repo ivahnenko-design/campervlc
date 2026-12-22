@@ -56,6 +56,7 @@ export function CountrySelect({
   className,
   placeholder,
   id,
+  autoComplete,
 }: {
   value: string;
   onChange: (stored: string) => void;
@@ -63,6 +64,7 @@ export function CountrySelect({
   className?: string;
   placeholder: string;
   id?: string;
+  autoComplete?: string;
 }) {
   const options = useMemo(() => {
     const collator = new Intl.Collator(lang);
@@ -78,6 +80,7 @@ export function CountrySelect({
   return (
     <select
       id={id}
+      autoComplete={autoComplete}
       className={className}
       value={unknown ? "__raw" : code}
       onChange={(e) => onChange(e.target.value ? storedCountry(e.target.value) : "")}
