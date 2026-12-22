@@ -126,6 +126,9 @@ test("v10: bilingual contract PDF for every camper and the language consent is r
   // The card authorisation (5.6) is optional: the refusal is recorded, signing goes on.
   assert.equal(requireConsents({ ...CONSENTS, cardAuthorization: false }).cardAuthorization, false);
   assert.equal(requireConsents(CONSENTS).cardAuthorization, true);
+  // Not asked apart any more; a tab opened before that and left unticked is still a refusal.
+  assert.equal(requireConsents({ ...CONSENTS, cardAuthorization: "contract" }).cardAuthorization, "contract");
+  assert.equal(requireConsents({ ...CONSENTS, cardAuthorization: undefined }).cardAuthorization, false);
 });
 
 test("licence: number and issue date optional; Spanish licence takes the DNI/NIE", () => {

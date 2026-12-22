@@ -3,7 +3,7 @@
 // by one, both sides sign on the screen, then the server builds the PDF and
 // emails it to the guest and to the camper owner. Russian UI, large targets.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, Check, Download, Loader2, Mail, Trash2, X } from "lucide-react";
+import { ArrowLeft, Camera, Check, Download, Loader2, Mail, Trash2, X } from "lucide-react";
 import {
   checklistFor,
   DAMAGE_TYPES,
@@ -17,6 +17,7 @@ import {
   type KmPlan,
 } from "../../../shared/acta.js";
 import { AdminMenu } from "@/components/admin/AdminNav";
+import { HandoverSteps } from "@/components/admin/HandoverSteps";
 
 // ── types ───────────────────────────────────────────────────────────────────
 
@@ -376,12 +377,17 @@ export function ActaEditor({
   kind,
   api,
   onClose,
+  onNext,
+  onBack,
 }: {
   contractId: string;
   kind: ActaKind;
   /** fetch to /api/contract?scope=acta&<path> with the staff credentials */
   api: Api;
   onClose: () => void;
+  /** Pickup report of an unsigned contract: on to the next step of the pickup. */
+  onNext?: () => void;
+  onBack?: () => void;
 }) {
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -447,7 +453,8 @@ export function ActaEditor({
   ].filter(Boolean);
 
   // ── autosave ──
-  const saveNow = useCallback(async () => {
+  const saving = useRef<Promise<boolean> | null>(null);
+  const send = useCallback(async () => {
     const cur = latest.current;
     if (!cur) return true;
     setSave("saving");
@@ -470,6 +477,17 @@ export function ActaEditor({
       return false;
     }
   }, [api, contractId, kind]);
+  // One save at a time: two at once would collide on the server.
+  const saveNow = useCallback(async () => {
+    while (saving.current) await saving.current;
+    const run = send();
+    saving.current = run;
+    try {
+      return await run;
+    } finally {
+      saving.current = null;
+    }
+  }, [send]);
 
   useEffect(() => {
     if (save !== "dirty" || locked) return;
@@ -672,6 +690,30 @@ export function ActaEditor({
     if (j.emailed) setActa((a) => (a ? { ...a, guestEmailed: true } : a));
   }
 
+  // Pickup: the report is one step of it, the next one opens from here.
+  const [leaving, setLeaving] = useState(false);
+  async function next() {
+    if (!f) return;
+    if (!locked) {
+      if (!/^\d+$/.test(f.odometerKm.trim()) || f.fuel == null)
+        return setError("Укажите пробег и топливо.");
+      setError(null);
+      setLeaving(true);
+      // The next step reads the report from the server: it must be there.
+      if (save !== "idle" && !(await saveNow())) {
+        setLeaving(false);
+        return setError("Акт не сохранился. Проверьте связь и нажмите еще раз.");
+      }
+    }
+    onNext?.();
+  }
+  const nextLabel =
+    data?.contract.status === "guest_signed"
+      ? "Далее: ваша подпись"
+      : data?.contract.status === "verified"
+        ? "Далее: подпись клиента"
+        : "Далее: документы клиента";
+
   async function close() {
     if (save === "dirty" || save === "error") await saveNow();
     onClose();
@@ -691,34 +733,37 @@ export function ActaEditor({
 
   // ── render ──
   const header = (
-    <div className="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-2 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
-      <div className="min-w-0">
-        <p className="truncate text-lg font-semibold">{TITLE[kind]}</p>
-        <p className="truncate text-xs text-muted-foreground">
-          {data
-            ? `${data.contract.guestName} · ${data.vehicle.name}${data.vehicle.plate ? ` · ${data.vehicle.plate}` : ""}`
-            : "…"}
-        </p>
+    <div className="sticky top-0 z-10 -mx-4 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <p className="truncate text-lg font-semibold">{TITLE[kind]}</p>
+          <p className="truncate text-xs text-muted-foreground">
+            {data
+              ? `${data.contract.guestName} · ${data.vehicle.name}${data.vehicle.plate ? ` · ${data.vehicle.plate}` : ""}`
+              : "…"}
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="text-xs text-muted-foreground">
+            {locked
+              ? "Подписан"
+              : save === "saving"
+                ? "Сохраняю…"
+                : save === "saved"
+                  ? "Сохранено"
+                  : save === "error"
+                    ? "Не сохранено!"
+                    : save === "dirty"
+                      ? "…"
+                      : "Черновик"}
+          </span>
+          <AdminMenu />
+          <button onClick={() => void close()} className={btn} aria-label="Закрыть">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
-        <span className="text-xs text-muted-foreground">
-          {locked
-            ? "Подписан"
-            : save === "saving"
-              ? "Сохраняю…"
-              : save === "saved"
-                ? "Сохранено"
-                : save === "error"
-                  ? "Не сохранено!"
-                  : save === "dirty"
-                    ? "…"
-                    : "Черновик"}
-        </span>
-        <AdminMenu />
-        <button onClick={() => void close()} className={btn} aria-label="Закрыть">
-          <X className="h-5 w-5" />
-        </button>
-      </div>
+      {withContract && <HandoverSteps step={2} />}
     </div>
   );
 
@@ -1344,20 +1389,11 @@ export function ActaEditor({
         )}
 
         {withContract && (
-          <section className={`${card} border-primary/40 bg-primary/5`}>
-            <p className="text-sm">
-              {locked
-                ? "Клиент уже подписал договор с этим актом — изменить нельзя."
-                : "Сохраняется само. Подписывать здесь не нужно: акт подписывается вместе с договором."}
-            </p>
-            <button
-              type="button"
-              onClick={() => void close()}
-              className="mt-2 flex min-h-12 w-full items-center justify-center rounded-xl bg-primary text-base font-semibold text-primary-foreground"
-            >
-              Готово — назад к выдаче
-            </button>
-          </section>
+          <p className="text-sm text-muted-foreground">
+            {locked
+              ? "Клиент уже подписал договор с этим актом: изменить нельзя."
+              : "Сохраняется само. Отдельно подписывать не нужно: клиент подпишет акт вместе с договором."}
+          </p>
         )}
 
         {/* ── signatures ── */}
@@ -1495,6 +1531,36 @@ export function ActaEditor({
         )}
 
         {error && <p className="rounded-xl bg-red-600/10 p-3 text-sm text-red-600">{error}</p>}
+
+        {withContract && (
+          <div className="sticky bottom-0 -mx-4 flex gap-2 border-t border-border bg-background/95 px-4 py-3 backdrop-blur">
+            {onBack &&
+              data.contract.status !== "pending" &&
+              data.contract.status !== "submitted" && (
+                <button
+                  type="button"
+                  aria-label="Назад"
+                  disabled={leaving}
+                  onClick={async () => {
+                    if (save === "dirty" || save === "error") await saveNow();
+                    onBack();
+                  }}
+                  className="flex min-h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-border"
+                >
+                  <ArrowLeft className="h-5 w-5" />
+                </button>
+              )}
+            <button
+              type="button"
+              disabled={leaving || (!!upload && upload.done < upload.total)}
+              onClick={() => void next()}
+              className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-semibold text-primary-foreground disabled:opacity-50"
+            >
+              {leaving && <Loader2 className="h-5 w-5 animate-spin" />}
+              {nextLabel}
+            </button>
+          </div>
+        )}
 
         {!locked && !withContract && (
           <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 py-3 backdrop-blur">

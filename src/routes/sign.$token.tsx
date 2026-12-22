@@ -10,6 +10,7 @@ import { ContractPreview } from "@/components/ContractPreview";
 import { blankPieces } from "../../shared/contract-blanks";
 import { previewPiecesV9, usesLayoutV9 } from "../../shared/contract-fill-v9";
 import { CHECK_TEXT } from "@/components/sign-check-text";
+import { HandoverSteps } from "@/components/admin/HandoverSteps";
 import { readMrz } from "@/components/mrz-reader";
 import { signRuleProblems } from "../../shared/sign-rules.js";
 import {
@@ -232,7 +233,6 @@ const TEXT: Record<
       readContract: "I have read and accept the rental contract.",
       electronicSignature:
         "I agree to sign electronically; it has the same validity as a paper signature (clause 16).",
-      cardAuthorization: "I authorise later charges to my card as described in clause 5.6.",
       liabilityClauses:
         "I accept that, if I or my drivers are responsible, I pay towing, the pound and recovery of the vehicle, the lawyers and legal costs, damage on ferries, and compensation for the days the camper cannot be rented while it is repaired (clauses 5.5, 5.9, 7.4 and 11.7).",
       dataProtection: "I have been informed about the processing of my personal data (clause 15).",
@@ -307,7 +307,6 @@ const TEXT: Record<
       readContract: "He leído y acepto el contrato de alquiler.",
       electronicSignature:
         "Acepto firmar electrónicamente, con la misma validez que la firma en papel (apdo. 16).",
-      cardAuthorization: "Autorizo los cargos posteriores en mi tarjeta descritos en el apdo. 5.6.",
       liabilityClauses:
         "Acepto que, si la causa es imputable a mí o a mis conductores, pago la grúa, el depósito y la recuperación del vehículo, los abogados y gastos judiciales, los daños en ferry y la indemnización por los días en que la autocaravana no pueda alquilarse mientras se repara (apdos. 5.5, 5.9, 7.4 y 11.7).",
       dataProtection: "He sido informado del tratamiento de mis datos personales (apdo. 15).",
@@ -382,7 +381,6 @@ const TEXT: Record<
       readContract: "Я прочитал(а) договор аренды и принимаю его условия.",
       electronicSignature:
         "Я согласен(на) подписать электронно, подпись имеет ту же силу, что и на бумаге (п. 16).",
-      cardAuthorization: "Я разрешаю последующие списания с моей карты по п. 5.6.",
       liabilityClauses:
         "Я согласен(на), что если виноват(а) я или мои водители, я оплачиваю эвакуатор, штрафстоянку и возврат автодома, адвокатов и судебные расходы, повреждения на пароме и компенсацию за дни, когда автодом нельзя сдавать, пока он в ремонте (пп. 5.5, 5.9, 7.4 и 11.7).",
       dataProtection: "Я ознакомлен(а) с обработкой персональных данных (п. 15).",
@@ -456,7 +454,6 @@ const TEXT: Record<
       readContract: "Я прочитав(ла) договір оренди та приймаю його умови.",
       electronicSignature:
         "Я погоджуюсь підписати електронно, підпис має ту саму силу, що й на папері (п. 16).",
-      cardAuthorization: "Я дозволяю подальші списання з моєї картки за п. 5.6.",
       liabilityClauses:
         "Я погоджуюсь, що якщо винен(на) я або мої водії, я оплачую евакуатор, штрафмайданчик і повернення автобудинку, адвокатів і судові витрати, пошкодження на поромі та компенсацію за дні, коли автобудинок не можна здавати, поки він у ремонті (пп. 5.5, 5.9, 7.4 і 11.7).",
       dataProtection: "Я ознайомлений(а) з обробкою персональних даних (п. 15).",
@@ -530,7 +527,6 @@ const TEXT: Record<
       readContract: "Ich habe den Mietvertrag gelesen und akzeptiere ihn.",
       electronicSignature:
         "Ich bin mit der elektronischen Unterschrift einverstanden; sie gilt wie eine Unterschrift auf Papier (Ziffer 16).",
-      cardAuthorization: "Ich erlaube spätere Belastungen meiner Karte gemäß Ziffer 5.6.",
       liabilityClauses:
         "Ich akzeptiere: Wenn ich oder meine Fahrer verantwortlich sind, zahle ich Abschleppen, Verwahrstelle und Rückholung des Fahrzeugs, Anwälte und Gerichtskosten, Schäden auf Fähren sowie die Entschädigung für die Tage, an denen das Wohnmobil wegen der Reparatur nicht vermietet werden kann (Ziffern 5.5, 5.9, 7.4 und 11.7).",
       dataProtection:
@@ -607,8 +603,6 @@ const TEXT: Record<
       readContract: "Ho letto e accetto il contratto di noleggio.",
       electronicSignature:
         "Accetto di firmare elettronicamente; la firma ha lo stesso valore di quella su carta (clausola 16).",
-      cardAuthorization:
-        "Autorizzo gli addebiti successivi sulla mia carta come descritto alla clausola 5.6.",
       liabilityClauses:
         "Accetto che, se la responsabilità è mia o dei miei conducenti, pago carro attrezzi, deposito e recupero del veicolo, avvocati e spese legali, danni sui traghetti e l'indennizzo per i giorni in cui il camper non si può noleggiare perché in riparazione (clausole 5.5, 5.9, 7.4 e 11.7).",
       dataProtection: "Sono stato informato sul trattamento dei miei dati personali (clausola 15).",
@@ -683,8 +677,6 @@ const TEXT: Record<
       readContract: "Ik heb het huurcontract gelezen en ga ermee akkoord.",
       electronicSignature:
         "Ik ga akkoord met elektronisch ondertekenen; dit geldt als een handtekening op papier (artikel 16).",
-      cardAuthorization:
-        "Ik geef toestemming voor latere afschrijvingen van mijn kaart volgens artikel 5.6.",
       liabilityClauses:
         "Ik aanvaard dat ik, als ik of mijn bestuurders verantwoordelijk zijn, betaal voor wegslepen, depot en ophalen van het voertuig, advocaten en proceskosten, schade op veerboten en de vergoeding voor de dagen dat de camper door reparatie niet verhuurd kan worden (artikelen 5.5, 5.9, 7.4 en 11.7).",
       dataProtection:
@@ -1135,7 +1127,12 @@ function SignPage() {
   const [contract, setContract] = useState<ContractView | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [form, setForm] = useState<Record<string, string>>({ docType: "passport" });
-  const [consents, setConsents] = useState<Record<string, boolean>>({});
+  // Later card charges (clause 5.6) are not asked about apart: they are in the contract.
+  const [ticked, setConsents] = useState<Record<string, boolean>>({});
+  const consents: Record<string, boolean | "contract"> = {
+    ...ticked,
+    cardAuthorization: "contract",
+  };
   const [signature, setSignature] = useState<string | null>(null);
   const [codeSent, setCodeSent] = useState<string | null>(null);
   const [code, setCode] = useState("");
@@ -1455,6 +1452,8 @@ function SignPage() {
           lessor={lessorNow}
           staffHeader={staffHeader}
           guestJustSigned={done}
+          thanks={ip.kioskDoneTitle}
+          giveBack={ip.kioskDoneBody}
         />
       </Shell>
     );
@@ -1599,8 +1598,8 @@ function SignPage() {
           {Object.entries(t.consents).map(([k, label]) => (
             <label
               key={k}
-              className={`flex items-start gap-2 ${tried && !consents[k] && k !== "cardAuthorization" ? "rounded-md text-destructive ring-1 ring-destructive" : ""}`}
-              data-missing={(tried && !consents[k] && k !== "cardAuthorization") || undefined}
+              className={`flex items-start gap-2 ${tried && !consents[k] ? "rounded-md text-destructive ring-1 ring-destructive" : ""}`}
+              data-missing={(tried && !consents[k]) || undefined}
             >
               <input
                 type="checkbox"
@@ -1687,6 +1686,13 @@ function SignPage() {
             </button>
           </div>
         )}
+        {/* For staff: something to correct before the guest signs. */}
+        <a
+          href={`/admin/contratos?id=${contract.id}&start=1`}
+          className="mt-10 block py-3 text-center text-xs text-muted-foreground underline"
+        >
+          Camper Retreat: назад к оформлению
+        </a>
       </Shell>
     );
   }
@@ -2051,11 +2057,16 @@ function LessorSign({
   lessor,
   staffHeader,
   guestJustSigned,
+  thanks,
+  giveBack,
 }: {
   contractId: string;
   lessor: { owner: boolean; name: string; storedSignature: boolean };
   staffHeader: () => Record<string, string>;
   guestJustSigned: boolean;
+  /** For the guest still holding the phone, in their language. */
+  thanks: string;
+  giveBack: string;
 }) {
   const [useStored, setUseStored] = useState(lessor.storedSignature);
   const [sig, setSig] = useState<string | null>(null);
@@ -2115,10 +2126,14 @@ function LessorSign({
   return (
     <div>
       {guestJustSigned && (
-        <p className="flex items-center gap-2 text-sm font-medium text-green-500">
-          <CheckCircle className="h-5 w-5" /> Клиент подписал договор
-        </p>
+        <div className="mb-5 rounded-xl border border-green-500/40 bg-green-500/10 p-4">
+          <p className="flex items-center gap-2 font-medium">
+            <CheckCircle className="h-5 w-5 shrink-0 text-green-500" /> {thanks}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">{giveBack}</p>
+        </div>
       )}
+      <HandoverSteps step={4} />
       <h1 className="mt-3 font-display text-2xl">Подпись арендодателя</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         После неё договор соберётся в PDF и уйдёт на почту клиенту и вам.

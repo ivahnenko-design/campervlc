@@ -616,6 +616,8 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
   para(
     meta.cardAuthorization === false
       ? "- NO autoriza cargos posteriores en su tarjeta (apdo. 5.6): los importes del apdo. 5.6 se reclaman por otra via (fianza, plataforma o pago directo)."
+      : meta.cardAuthorization === "contract"
+        ? "- Los cargos posteriores en la tarjeta se rigen por el apdo. 5.6 del contrato aceptado."
       : "- Autoriza el uso de la tarjeta aportada para los cargos posteriores del apdo. 5.6.",
     { indent: 4 },
   );

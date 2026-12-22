@@ -470,7 +470,11 @@ export function requireConsents(input = {}) {
     if (OPTIONAL_CONSENTS.includes(key)) continue;
     if (input[key] !== true) throw new ContractError("consent_required", `Missing consent: ${key}`);
   }
-  return Object.fromEntries(CONSENT_KEYS.map((k) => [k, input[k] === true]));
+  return {
+    ...Object.fromEntries(CONSENT_KEYS.map((k) => [k, input[k] === true])),
+    // Not asked apart any more (owner, 2026-12-22): clause 5.6 is accepted with the contract.
+    ...(input.cardAuthorization === "contract" ? { cardAuthorization: "contract" } : {}),
+  };
 }
 
 const MAX_SIGNATURE_BYTES = 400_000;

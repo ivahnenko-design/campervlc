@@ -311,6 +311,7 @@ function Admin() {
   const [reviewsOpen, setReviewsOpen] = useState(false);
   // The pickup wizard (full screen) of one contract.
   const [wizard, setWizard] = useState<string | null>(null);
+  const [wizardStep, setWizardStep] = useState<number | undefined>();
   const [actaOpen, setActaOpen] = useState<{
     contractId: string;
     kind: "checkin" | "checkout";
@@ -388,6 +389,7 @@ function Admin() {
   const closeScreens = useCallback(() => {
     setOrder(null);
     setWizard(null);
+    setWizardStep(undefined);
     setActaOpen(null);
     setRegisterOpen(false);
     setReviewsOpen(false);
@@ -985,7 +987,20 @@ function Admin() {
         api={actaApi}
         onClose={() => {
           setActaOpen(null);
+          setWizard(null);
           void loadActas();
+          if (wizard) void load();
+        }}
+        onNext={() => {
+          setWizardStep(undefined);
+          setWizard(actaOpen.contractId);
+          setActaOpen(null);
+          void loadActas();
+        }}
+        onBack={() => {
+          setWizardStep(1);
+          setWizard(actaOpen.contractId);
+          setActaOpen(null);
         }}
       />,
     );
@@ -1001,10 +1016,12 @@ function Admin() {
         hasSignature={!!me?.hasSignature}
         ownerName={me?.signerName || ""}
         staffName={me?.name || ""}
+        startStep={wizardStep}
         onOpenActa={() => setActaOpen({ contractId: wizard, kind: "checkin" })}
         onPdf={() => void pdf(wizard)}
         onClose={() => {
           setWizard(null);
+          setWizardStep(undefined);
           void load();
         }}
       />,

@@ -11,6 +11,7 @@ import { EXTRA_FIELDS } from "../../../shared/extra-driver.js";
 import { isSpain } from "../../../shared/spanish-licence.js";
 import { LANG_NAME, WIZARD_LANGS, WIZARD_TEXT, asWizardLang, type WizardLang } from "./wizard-lang";
 import { AdminMenu } from "@/components/admin/AdminNav";
+import { HandoverSteps } from "@/components/admin/HandoverSteps";
 
 // Pickup, one step per screen (phone first). Everything typed or photographed
 // is saved on the server right away, so leaving the screen never loses work:
@@ -46,7 +47,6 @@ interface ActaInfo {
   photos: unknown[];
 }
 
-const STEPS = ["Документы", "Данные", "Автодом", "Клиент", "Вы"];
 const DOC_TYPES: [string, string][] = [
   ["passport", "Паспорт"],
   ["dni", "DNI"],
@@ -149,7 +149,6 @@ const ALL_CHECKS = {
   address: true,
   extraDriver: true,
 };
-const FUEL = ["пусто", "¼", "½", "¾", "полный"];
 
 const ERR: Record<string, string> = {
   acta_required: "Сначала укажите пробег и топливо в акте выдачи.",
@@ -260,6 +259,7 @@ export function HandoverWizard({
   hasSignature,
   ownerName,
   staffName = "",
+  startStep,
   onOpenActa,
   onPdf,
   onClose,
@@ -273,6 +273,8 @@ export function HandoverWizard({
   ownerName: string;
   /** A manager's own name, to start with. */
   staffName?: string;
+  /** Back from the report: open this step instead of the first unfinished one. */
+  startStep?: number;
   onOpenActa: () => void;
   onPdf: () => void;
   onClose: () => void;
@@ -404,10 +406,19 @@ export function HandoverWizard({
     [api, actaApi, contractId],
   );
   useEffect(() => {
-    void load(true);
+    if (startStep != null) setStep(startStep);
+    void load(startStep == null);
     const urls = madeUrls.current;
     return () => urls.forEach((u) => URL.revokeObjectURL(u));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on opening
   }, [load]);
+
+  // The camper step is the report screen.
+  const openActa = useRef(onOpenActa);
+  openActa.current = onOpenActa;
+  useEffect(() => {
+    if (detail && step === 2) openActa.current();
+  }, [detail, step]);
 
   // Every step opens from the top.
   useEffect(() => {
@@ -798,7 +809,7 @@ export function HandoverWizard({
           <div className="min-w-0">
             <h1 className="truncate text-lg font-semibold">Выдача · {detail.guestName}</h1>
             <p className="text-xs text-muted-foreground">
-              Шаг {step + 1} из 5 · {STEPS[step]}
+              Шаг {step + 1} из 5
               {saved === "saving" ? " · сохраняем…" : saved === "saved" ? " · сохранено" : ""}
             </p>
           </div>
@@ -813,14 +824,7 @@ export function HandoverWizard({
             </button>
           </div>
         </div>
-        <div className="mt-3 flex gap-1.5">
-          {STEPS.map((s, i) => (
-            <span
-              key={s}
-              className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-primary" : "bg-muted"}`}
-            />
-          ))}
-        </div>
+        <HandoverSteps step={step} />
       </header>
 
       <div className="space-y-4 px-4 pt-4">
@@ -994,38 +998,8 @@ export function HandoverWizard({
           </>
         )}
 
-        {step === 2 && (
-          <section className={card}>
-            <h2 className="font-semibold">Акт выдачи автодома</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Пробег, топливо, повреждения на схеме, неисправности внутри. Попадёт на стр. 14
-              договора — клиент увидит это перед подписью.
-            </p>
-            {acta ? (
-              <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-base">
-                <dt className="text-muted-foreground">Пробег</dt>
-                <dd>
-                  {acta.odometerKm != null
-                    ? `${acta.odometerKm.toLocaleString("ru-RU")} км`
-                    : "— не указан"}
-                </dd>
-                <dt className="text-muted-foreground">Топливо</dt>
-                <dd>{acta.fuel != null ? FUEL[acta.fuel] : "— не указано"}</dd>
-                <dt className="text-muted-foreground">Повреждения</dt>
-                <dd>{acta.marks.length ? `${acta.marks.length} отметок` : "нет отметок"}</dd>
-                <dt className="text-muted-foreground">Фото</dt>
-                <dd>{acta.photos.length || "нет"}</dd>
-              </dl>
-            ) : (
-              <p className="mt-3 text-base">Ещё не заполнен.</p>
-            )}
-            {status !== "guest_signed" && (
-              <button className={`${actaReady ? secondary : primary} mt-4`} onClick={onOpenActa}>
-                {acta ? "Изменить акт" : "Заполнить акт"}
-              </button>
-            )}
-          </section>
-        )}
+        {/* Step 3 is the report screen itself: it opens by itself and leads on from there. */}
+        {step === 2 && <Loader2 className="mx-auto mt-10 h-6 w-6 animate-spin" />}
 
         {step === 3 && (
           <section className={card}>
@@ -1044,17 +1018,6 @@ export function HandoverWizard({
                   ему телефон: он пролистает договор, проверит данные и акт, распишется пальцем.
                   Потом вернёт телефон вам.
                 </p>
-                <button
-                  className={`${primary} mt-4`}
-                  disabled={!!busy}
-                  onClick={async () => {
-                    const j = await call("kiosk");
-                    if (j?.url) window.location.assign(j.url);
-                  }}
-                >
-                  {busy === "kiosk" && <Loader2 className="h-5 w-5 animate-spin" />} Передать
-                  телефон клиенту
-                </button>
               </>
             )}
           </section>
@@ -1133,19 +1096,20 @@ export function HandoverWizard({
           {step === 1 && (
             <button className={primary} disabled={!!busy} onClick={() => void confirmData()}>
               {busy && <Loader2 className="h-5 w-5 animate-spin" />}
-              {!open && !changedSinceVerify ? "Далее: автодом" : "Данные верны — далее"}
+              {!open && !changedSinceVerify ? "Далее: автодом" : "Данные верны, далее"}
             </button>
           )}
-          {step === 2 && (
+          {step === 3 && status !== "guest_signed" && (
             <button
               className={primary}
-              onClick={() => {
-                if (!actaReady) return setError("Укажите в акте пробег и топливо.");
-                setError(null);
-                setStep(status === "guest_signed" ? 4 : 3);
+              disabled={!!busy}
+              onClick={async () => {
+                const j = await call("kiosk");
+                if (j?.url) window.location.assign(j.url);
               }}
             >
-              Далее: подпись клиента
+              {busy === "kiosk" && <Loader2 className="h-5 w-5 animate-spin" />}
+              Передать телефон клиенту
             </button>
           )}
           {step === 3 && status === "guest_signed" && (

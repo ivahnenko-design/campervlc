@@ -48,6 +48,14 @@ test("v9 PDFs: draft, signed and with the return report", async () => {
   const signed = await buildSignedPdf({ basePdfBytes: base, contract, data, signaturePng: png, owner: { name: "Ivakhnenko Sergii", signaturePng: png }, acta: checkin, meta });
   const doc = await PDFDocument.load(signed);
   assert.ok(doc.getPageCount() > LAYOUT_V9.pages); // + the data sheet
+  // Clause 5.6 is part of the contract: no "he refuses" and no separate consent he never gave.
+  const sheet = (cardAuthorization) => buildSignedPdf({ basePdfBytes: base, contract, data, signaturePng: png, owner: { name: "S", signaturePng: png }, acta: checkin, meta: { ...meta, cardAuthorization } });
+  const inContract = await sheet("contract");
+  assert.equal(await draws(inContract, "se rigen por el apdo. 5.6 del contrato aceptado"), true);
+  assert.equal(await draws(inContract, "NO autoriza cargos"), false);
+  assert.equal(await draws(inContract, "- Autoriza el uso de la tarjeta"), false);
+  assert.equal(await draws(await sheet(false), "NO autoriza cargos"), true);
+  assert.equal(await draws(await sheet(true), "- Autoriza el uso de la tarjeta"), true);
   const checkout = { ...checkin, datetime: "2026-12-30T10:00", odometerKm: 49110, fuel: 3, guestPresent: true, chargesText: "Combustible 1/4: 35 €; aguas grises: 20 €", staffName: "S", guestName: "Juan Pérez" };
   const back = await buildContractWithReturn({ signedPdfBytes: signed, contract: { ...contract, signed: { data } }, acta: checkout, checkin, staffSignature: png, guestSignature: png });
   assert.ok(back && (await PDFDocument.load(back)).getPageCount() === doc.getPageCount());

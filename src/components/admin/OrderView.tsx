@@ -423,11 +423,15 @@ export function OrderView({
         )}
         {unsigned && (
           <button className={primary} onClick={onWizard}>
-            {status === "guest_signed"
-              ? "Поставить мою подпись →"
-              : next > 0
-                ? "Продолжить оформление выдачи →"
-                : "Оформить выдачу →"}
+            {
+              [
+                "Оформить выдачу →",
+                "Далее: данные клиента →",
+                "Далее: акт выдачи →",
+                "Далее: подпись клиента →",
+                "Поставить мою подпись →",
+              ][status === "guest_signed" ? 4 : Math.max(0, next)]
+            }
           </button>
         )}
         {status === "signed" && actas && actas.checkout?.status !== "signed" && (
@@ -621,16 +625,11 @@ export function OrderView({
                 Ваша подпись{detail?.signed ? ` · ${ts(detail.signed.at)}` : ""}
               </Stage>
             </ol>
-            {status === "signed" ? (
+            {status === "signed" && (
               <button className={`${rowBtn} mt-3`} onClick={onPdf}>
                 <span className="flex items-center gap-2">
                   <FileText className="h-5 w-5" /> Открыть договор (PDF)
                 </span>
-                <ChevronRight className="h-5 w-5 text-muted-foreground" />
-              </button>
-            ) : (
-              <button className={`${rowBtn} mt-3`} onClick={onWizard}>
-                <span>Открыть оформление договора</span>
                 <ChevronRight className="h-5 w-5 text-muted-foreground" />
               </button>
             )}
