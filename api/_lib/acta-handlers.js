@@ -227,7 +227,11 @@ export function createActaHandler({
       }
       return reply(res, 200, { acta: actaView(found.acta) });
     }
-    const [checkin, checkout] = await Promise.all([actas.get(contract.id, "checkin"), actas.get(contract.id, "checkout")]);
+    const [checkin, checkout, rows] = await Promise.all([
+      actas.get(contract.id, "checkin"),
+      actas.get(contract.id, "checkout"),
+      actas.list().catch(() => []), // names are only a hint: never block a handover
+    ]);
     const v = getVehicle(vehicleOf(contract));
     return reply(res, 200, {
       contract: contractView(contract),
@@ -235,7 +239,7 @@ export function createActaHandler({
       checkin: actaView(checkin?.acta) || null,
       checkout: actaView(checkout?.acta) || null,
       prefill: checkin && checkout ? null : await prefill(contract),
-      ...staffNamesFor(staff, await actas.list(), env.CONTRACT_OWNER_SIGNER || "Ivakhnenko Sergii"),
+      ...staffNamesFor(staff, rows, env.CONTRACT_OWNER_SIGNER || "Ivakhnenko Sergii"),
       dayRate: dayRateFor(contract.endDate, vehicleOf(contract)),
     });
   }

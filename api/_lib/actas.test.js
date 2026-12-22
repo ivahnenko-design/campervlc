@@ -273,3 +273,13 @@ test("employee names: a manager gets their own last name and only names from the
   assert.deepEqual(staffNamesFor(manager, rows, "Boss"), { staffNames: ["Boss", "Helper", "New Name", "Old Name"], staffDefault: "New Name" });
   assert.equal(staffNamesFor({ ...manager, email: "new@example.com" }, rows, "Boss").staffDefault, "");
 });
+
+test("a report opens even when the list of names fails to load", async () => {
+  const { call, actas } = setup();
+  actas.list = async () => {
+    throw new Error("storage down");
+  };
+  const r = await call("boss@example.com", "GET", { query: { contractId: "aaaaaaaaaaaa" } });
+  assert.equal(r.code, 200);
+  assert.deepEqual(r.body.staffNames, ["Ivakhnenko Sergii"]);
+});

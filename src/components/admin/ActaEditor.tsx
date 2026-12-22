@@ -151,7 +151,7 @@ function fieldsFrom(a: Acta | null, data: Loaded): Fields {
     notes: a?.notes || "",
     chargesText: a?.chargesText || "",
     guestPresent: a?.guestPresent ?? null,
-    staffName: a?.staffName || storedStaffName() || data.staffDefault || "",
+    staffName: a?.staffName || data.staffDefault || storedStaffName(),
     guestName: a?.guestName || data.contract.guestName,
   };
 }
@@ -391,6 +391,9 @@ export function ActaEditor({
     const a = kind === "checkin" ? j.checkin : j.checkout;
     setActa(a);
     setF(fieldsFrom(a, j));
+    // A draft name outside the list (maybe half typed) opens in the text field.
+    const known = [...(j.staffNames || []), j.staffDefault, storedStaffName()];
+    setOtherStaff(!!a?.staffName && !known.includes(a.staffName));
   }, [api, contractId, kind]);
 
   useEffect(() => {
@@ -407,9 +410,9 @@ export function ActaEditor({
   const locked =
     acta?.status === "signed" || (withContract && data?.contract.status === "guest_signed");
   const checkin = data?.checkin || null;
-  // A name from an older draft or from this device stays in the list.
+  // The name last used on this device stays in the list.
   const staffNames = [
-    ...new Set([...(data?.staffNames || []), ...(otherStaff ? [] : [f?.staffName || ""])]),
+    ...new Set([...(data?.staffNames || []), data?.staffDefault || "", storedStaffName()]),
   ].filter(Boolean);
 
   // ── autosave ──
