@@ -12,7 +12,7 @@ import {
   vehicleByPlate,
   vehicleOf,
 } from "../../shared/vehicles.js";
-import { ownerRecipients, yescapaFeedUrl } from "./vehicles.js";
+import { ownerRecipients, ownerTo, yescapaFeedUrl } from "./vehicles.js";
 import { bookedDays, loadBlockedDates } from "./availability.js";
 import { holdDays, holdOwner } from "./holds.js";
 
@@ -70,10 +70,14 @@ test("plates: any spelling finds the camper", () => {
   assert.equal(vehicleByPlate(""), null);
 });
 
-test("owner emails: vehicle 1 as before, partner camper only to the partner", () => {
+test("owner emails: vehicle 1 as before, partner camper to the partner and the company", () => {
   const env = { OWNER_EMAIL: "boss@x.com", PARTNER_EMAIL: "partner@y.com" };
   assert.deepEqual(ownerRecipients("vlc-yearling", "boss@x.com", env), ["boss@x.com"]);
-  assert.deepEqual(ownerRecipients("alc-partner", "boss@x.com", env), ["partner@y.com"]);
+  assert.deepEqual(ownerRecipients("alc-partner", "boss@x.com", env), ["partner@y.com", "boss@x.com"]);
+  assert.deepEqual(ownerTo("alc-partner", "boss@x.com", env), ["partner@y.com", "boss@x.com"]);
+  assert.equal(ownerTo("vlc-yearling", "boss@x.com", env), "boss@x.com");
+  // One person, one copy.
+  assert.equal(ownerTo("alc-partner", "Boss@x.com", { PARTNER_EMAIL: "boss@x.com" }), "boss@x.com");
   // Partner address missing: the company owner gets it so nothing is lost.
   assert.deepEqual(ownerRecipients("alc-partner", "boss@x.com", { OWNER_EMAIL: "boss@x.com" }), ["boss@x.com"]);
 });

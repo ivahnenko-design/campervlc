@@ -18,8 +18,9 @@ export function yescapaFeedUrl(vehicleId = DEFAULT_VEHICLE_ID, env = process.env
 
 /**
  * Who gets a camper's owner emails (bookings, cancellations, changes, signed
- * contracts, Yescapa imports, unsigned-pickup reminders): ONLY that camper's
- * owner. Vehicle 1 belongs to the company owner, so it keeps exactly its
+ * contracts, Yescapa imports, unsigned-pickup reminders): that camper's owner,
+ * and for a partner's camper the company owner too (owner, 22.12.2026).
+ * Vehicle 1 belongs to the company owner, so it keeps exactly its
  * current recipient: `company`, the address the caller used before there were
  * several campers (OWNER_EMAIL for bookings, CONTRACT_OWNER_EMAIL for contracts).
  * When a partner's address is not configured, the company owner gets the email
@@ -31,11 +32,17 @@ export function ownerRecipients(vehicleId, company, env = process.env) {
   if (v.ownerKey !== "owner") {
     const envName = OWNER_EMAIL_ENV[v.ownerKey];
     const addr = envName ? String(env[envName] || "").trim() : "";
-    if (addr) return [addr];
+    if (addr) {
+      const copy = String(company || "").trim();
+      return copy && copy.toLowerCase() !== addr.toLowerCase() ? [addr, copy] : [addr];
+    }
     console.warn(`vehicles: no owner email for ${v.id} (${envName || v.ownerKey} not set), sending to the company owner instead`);
   }
   return company ? [String(company).trim()] : [];
 }
 
-/** Resend `to` for one camper's owner (a single address, as before). */
-export const ownerTo = (vehicleId, company, env = process.env) => ownerRecipients(vehicleId, company, env)[0] || company;
+/** Resend `to` for one camper's owner emails: one address, or partner + company. */
+export function ownerTo(vehicleId, company, env = process.env) {
+  const all = ownerRecipients(vehicleId, company, env);
+  return all.length > 1 ? all : all[0] || company;
+}

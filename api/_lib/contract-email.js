@@ -3,7 +3,7 @@
 import { postToResend, siteUrl } from "./email.js";
 import { vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
 import { vehicleView } from "./contracts.js";
-import { ownerRecipients } from "./vehicles.js";
+import { ownerTo } from "./vehicles.js";
 import { translationPdfPath } from "../../shared/contract-fill-v9.js";
 
 const FROM = "Camper Retreat VLC <info@campervlc.com>";
@@ -331,8 +331,8 @@ function signedHtml(contract, link = null, withTranslation = false) {
 
 const tr = (lang) => T[lang] || T.en;
 const OWNER = () => process.env.CONTRACT_OWNER_EMAIL || "camper.retreat.alicante@gmail.com";
-/** Owner of the contract's camper (vehicle 1: the company owner, as before). */
-const ownerOf = (contract) => ownerRecipients(vehicleOf(contract), OWNER())[0] || OWNER();
+/** Who gets the owner emails of the contract's camper (see vehicles.js). */
+const ownerOf = (contract) => ownerTo(vehicleOf(contract), OWNER());
 
 export const signingLink = (token, lang) =>
   `${siteUrl()}/sign/${encodeURIComponent(token)}${lang ? `?lang=${encodeURIComponent(lang)}` : ""}`;
@@ -449,9 +449,11 @@ export async function sendUnsignedSoonEmail(rows, deps = {}) {
   const byOwner = new Map();
   for (const c of rows) {
     const to = ownerOf(c);
-    byOwner.set(to, [...(byOwner.get(to) || []), c]);
+    // Partner campers have two recipients (an array): group by its text.
+    const key = String(to);
+    byOwner.set(key, { to, list: [...(byOwner.get(key)?.list || []), c] });
   }
-  for (const [to, list] of byOwner) await sendUnsignedSoonTo(to, list, deps);
+  for (const { to, list } of byOwner.values()) await sendUnsignedSoonTo(to, list, deps);
 }
 
 async function sendUnsignedSoonTo(to, rows, deps) {
