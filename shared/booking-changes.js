@@ -39,6 +39,9 @@ export const WHATSAPP_CHANGES_NUMBER = "+34 624 038 085";
 // ── Booking accessors ───────────────────────────────────────────────────────
 // Bookings created before this feature have no amountPaid / pickupTime fields.
 
+const toCents = (n) => Math.round((Number(n) || 0) * 100);
+const euroCents = (n) => toCents(n) / 100;
+
 export function amountPaidOf(booking) {
   return Number(booking.amountPaid ?? booking.depositAmount) || 0;
 }
@@ -343,10 +346,23 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
 export function applyPlanToBooking(booking, plan, { changeId, nowIso, payment = null, refunds = [], by = null }) {
   const refundedTotal = refunds.reduce((s, r) => s + r.amount, 0);
   const chargedTotal = payment ? payment.amount : 0;
-  const amountPaid = plan.amountPaid - refundedTotal + chargedTotal;
+  // A payment page may be paid long after the plan was made: money that came in between
+  // (the balance by card, cash) counts, and what the new trip does not need is `excess`.
+  const later = euroCents(amountPaidOf(booking) - plan.amountPaid);
+  const excess = payment
+    ? Math.min(chargedTotal, Math.max(0, euroCents(later + receivedOf(booking) - plan.newBalanceDue)))
+    : 0;
+  const amountPaid = euroCents(plan.amountPaid + later - refundedTotal + chargedTotal - excess);
+  const remainingAmount = Math.max(0, euroCents(plan.newBalanceDue - later + excess));
 
   const payments = [...paymentsOf(booking)];
-  if (payment) payments.push({ paymentIntentId: payment.paymentIntentId, amount: payment.amount, changeId });
+  if (payment)
+    payments.push({
+      paymentIntentId: payment.paymentIntentId,
+      amount: euroCents(payment.amount - excess),
+      changeId,
+      ...(excess > 0 ? { excess } : {}),
+    });
   const allRefunds = [...(booking.refunds || []), ...refunds.map((r) => ({ ...r, changeId }))];
 
   const after = plan.after;
@@ -370,7 +386,7 @@ export function applyPlanToBooking(booking, plan, { changeId, nowIso, payment = 
     // depositAmount is what the cancellation flow refunds against — keep it in
     // step with the money actually held.
     depositAmount: amountPaid,
-    remainingAmount: plan.newBalanceDue,
+    remainingAmount,
     payments,
     refunds: allRefunds,
     pendingChange: null,
@@ -401,8 +417,9 @@ export function applyPlanToBooking(booking, plan, { changeId, nowIso, payment = 
           extraIds: after.extraIds,
           totalWithIva: plan.newTotal,
           amountPaid,
-          balanceDue: plan.newBalanceDue,
+          balanceDue: remainingAmount,
         },
+        ...(excess > 0 ? { excess } : {}),
         removedNights: plan.removedNights,
         retentionPct: plan.retentionPct,
         retention: plan.retention,
@@ -428,17 +445,17 @@ export function paymentsOf(booking) {
 export function allocateRefund(booking, amount) {
   const refundedByPi = new Map();
   for (const r of booking.refunds || []) {
-    refundedByPi.set(r.paymentIntentId, (refundedByPi.get(r.paymentIntentId) || 0) + r.amount);
+    refundedByPi.set(r.paymentIntentId, (refundedByPi.get(r.paymentIntentId) || 0) + toCents(r.amount));
   }
   const parts = [];
-  let left = amount;
+  let left = toCents(amount); // whole cents: fractions of euros leave a tail that is never zero
   for (const p of paymentsOf(booking)) {
     if (left <= 0) break;
-    const available = p.amount - (refundedByPi.get(p.paymentIntentId) || 0);
+    const available = toCents(p.amount) - (refundedByPi.get(p.paymentIntentId) || 0);
     if (available <= 0) continue;
     const take = Math.min(available, left);
-    parts.push({ paymentIntentId: p.paymentIntentId, amount: take });
+    parts.push({ paymentIntentId: p.paymentIntentId, amount: take / 100 });
     left -= take;
   }
-  return { parts, unallocated: left };
+  return { parts, unallocated: left / 100 };
 }

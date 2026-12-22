@@ -2,6 +2,7 @@
 // expires: each opening makes a fresh Stripe page for the balance of that moment.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { amountPaidOf, balanceDueOf, hasOpenPendingChange, paymentsOf } from "../../shared/booking-changes.js";
+import { refundExcess } from "./excess.js";
 import { refundLockedByOther } from "./manage.js";
 import { StoreConflictError } from "./store.js";
 
@@ -31,7 +32,8 @@ export function createPayHandler({ store, stripe, tokenSecret, siteUrl, now }) {
     const page = `${siteUrl()}/manage-booking`;
     const booking = tokenSecret && ref ? (await store.listBookings()).find((b) => b.bookingRef === ref) : null;
     const want = booking ? sign(booking, tokenSecret) : "";
-    if (!want || given.length !== want.length || !timingSafeEqual(Buffer.from(given), Buffer.from(want)))
+    const [a, b] = [Buffer.from(given), Buffer.from(want)];
+    if (!want || a.length !== b.length || !timingSafeEqual(a, b))
       return res.redirect(303, page);
     const back = `${page}?ref=${encodeURIComponent(ref)}`;
     const nowMs = now();
@@ -95,11 +97,11 @@ export async function completeBalancePayment(session, { store, stripe, sendEmail
     entry = (booking.payments || []).find((p) => p.paymentIntentId === pi);
     if (entry) break;
     if (refundLockedByOther(booking, null, now())) throw new Error("a refund is in progress, try again");
-    const applied = Math.min(session.amount_total, cents(payableNow(booking, now())));
+    const applied = booking.status === "cancelled" ? 0 : Math.min(session.amount_total, cents(balanceDueOf(booking)));
     let original = paymentsOf(booking);
-    if (!original.length && booking.stripeSessionId && amountPaidOf(booking) > 0) {
+    if (!original.length && amountPaidOf(booking) > 0) {
       // Very old bookings may lack paymentIntentId: without it the first payment would be lost to refunds.
-      const first = await stripe.checkout.sessions.retrieve(booking.stripeSessionId);
+      const first = await stripe.checkout.sessions.retrieve(booking.stripeSessionId || booking.id);
       original = [{ paymentIntentId: first.payment_intent, amount: amountPaidOf(booking), changeId: null }];
     }
     entry = { paymentIntentId: pi, amount: euros(applied), changeId: null, kind: "balance", at: new Date(now()).toISOString(), excess: euros(session.amount_total - applied) };
@@ -121,23 +123,9 @@ export async function completeBalancePayment(session, { store, stripe, sendEmail
       if (!(err instanceof StoreConflictError) || round >= 4) throw err;
     }
   }
-  if (entry.excess > 0 && !entry.excessRefundId) {
-    const refund = await stripe.refunds.create(
-      { payment_intent: pi, amount: cents(entry.excess), metadata: { bookingRef: booking.bookingRef, bookingId, reason: "balance_excess" } },
-      { idempotencyKey: `booking-balance-${session.id}-excess` },
-    );
-    for (let round = 0; ; round += 1) {
-      const found = await store.getBooking(bookingId);
-      const payments = found.booking.payments.map((p) => (p.paymentIntentId === pi ? { ...p, excessRefundId: refund.id } : p));
-      try {
-        await store.saveBooking({ ...found.booking, payments }, { etag: found.etag });
-        break;
-      } catch (err) {
-        if (!(err instanceof StoreConflictError) || round >= 4) throw err;
-      }
-    }
-  }
-  if (!fresh) return { status: "duplicate" };
+  // Refused by Stripe the first time: the repeated event makes the refund and sends the e-mails.
+  const refundedNow = await refundExcess(bookingId, pi, { store, stripe, key: `booking-balance-${session.id}-excess` });
+  if (!fresh && !refundedNow) return { status: "duplicate" };
   await sendEmails(booking, entry);
   return { status: "applied", booking };
 }

@@ -1,16 +1,18 @@
 // Stage 2b: staff change a site booking, the contract follows, the guest pays the rest by link.
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { calculateQuote, parseIsoDate } from "../../shared/pricing.js";
-import { planChange, balanceDueOf } from "../../shared/booking-changes.js";
+import { allocateRefund, planChange, balanceDueOf } from "../../shared/booking-changes.js";
 import { SESSION_COOKIE, newSession, sealValue } from "./auth.js";
 import { createMemoryStore, StoreConflictError } from "./store.js";
+import { createMemoryActaStore } from "./actas.js";
 import { createMemoryContractStore } from "./contracts.js";
 import { createContractHandlers } from "./contract-handlers.js";
-import { createManageHandlers } from "./manage.js";
+import { completeChangePayment, createManageHandlers } from "./manage.js";
 import { completeBalancePayment, createPayHandler, payUrl } from "./balance.js";
 import { autoCreateContract, contractInputFromBooking, runContractReminders } from "./contract-auto.js";
-import { syncContract } from "./booking-contract.js";
+import { followBooking, syncContract } from "./booking-contract.js";
 import { buildBalanceEmails, buildChangeEmails } from "./email.js";
 
 const NOW = Date.UTC(2026, 9, 7, 10, 0); // 2026-10-07 12:00 Madrid
@@ -277,4 +279,125 @@ test("checking the data brings an older contract in line with its booking", asyn
   assert.equal(r.code, 200, JSON.stringify(r.body));
   const now = await s.contractNow();
   assert.deepEqual([now.extras, now.priceTotal], [["km_200"], (await s.get()).totalWithIva]);
+});
+
+test("a refund over several payments is exact to the cent, whatever the cents", () => {
+  for (let c = 1; c < 100; c += 1) {
+    const second = Math.round((392 - 50 - c / 100) * 100) / 100;
+    const b = { payments: [{ paymentIntentId: "a", amount: 392 }, { paymentIntentId: "b", amount: second }], refunds: [] };
+    const total = 392 + second;
+    const { parts, unallocated } = allocateRefund(b, total);
+    assert.equal(unallocated, 0, `cents ${c}`);
+    assert.deepEqual(parts.map((p) => p.amount), [392, second]);
+    const half = allocateRefund({ ...b, refunds: [{ paymentIntentId: "a", amount: 391.99 - c / 100 }] }, 0.01 + c / 100);
+    assert.deepEqual([half.parts.length, half.unallocated], [1, 0]);
+  }
+});
+
+const pendingBooking = (o = {}) => {
+  const b = { ...makeBooking({ startDate: "2026-11-16", endDate: "2026-11-23" }), ...o };
+  // Extended by staff earlier: 150 € of it are not paid yet.
+  b.amountPaid = b.depositAmount = b.totalWithIva - 150;
+  b.remainingAmount = 150;
+  const { plan } = planChange({ booking: b, request: { endDate: "2026-11-24" }, nowMs: NOW });
+  assert.equal(plan.settlement.type, "charge");
+  b.pendingChange = { changeId: "chg_late00001", checkoutSessionId: "cs_change", expiresAt: new Date(NOW - 1000).toISOString(), plan };
+  return { b, plan };
+};
+const changePaid = (b, plan) => ({ id: "cs_change", payment_intent: "pi_change", amount_total: Math.round(plan.settlement.amount * 100), metadata: { bookingId: b.id, changeId: "chg_late00001" } });
+const lateDeps = (s) => ({ store: s.store, stripe: s.stripe, now: () => NOW, loadBlocked: async () => ({ dates: new Set() }), sendEmails: async (x, c) => void s.sent.push(c), sendOwnerAlert: async (t) => void s.sent.push(t) });
+
+test("balance paid by link before the late event of a change payment: nothing is lost", async () => {
+  const { b, plan } = pendingBooking();
+  const s = completing(b);
+  await s.run(paid(b, 150));
+  assert.equal((await completeChangePayment(changePaid(b, plan), lateDeps(s))).status, "applied");
+  assert.equal((await completeChangePayment(changePaid(b, plan), lateDeps(s))).status, "duplicate");
+  const now = await s.get();
+  assert.deepEqual(s.stripe.calls.refunds.map((r) => [r.payment_intent, r.amount]), [["pi_change", 15000]]);
+  assert.equal(now.amountPaid, plan.newTotal);
+  assert.equal(now.remainingAmount, 0);
+  assert.equal(now.payments.reduce((t, p) => t + p.amount, 0), plan.newTotal);
+});
+
+test("cash marked while the change was being paid: the card gets it back", async () => {
+  const { b, plan } = pendingBooking();
+  const s = completing({ ...b, received: [{ id: "x", amount: 150 }] });
+  await completeChangePayment(changePaid(b, plan), lateDeps(s));
+  const now = await s.get();
+  assert.equal(s.stripe.calls.refunds[0].amount, 15000);
+  assert.equal(now.amountPaid + 150, plan.newTotal);
+  assert.equal(balanceDueOf(now), 0);
+});
+
+test("the balance is accepted while an abandoned change is still open", async () => {
+  const { b } = pendingBooking();
+  b.pendingChange.expiresAt = new Date(NOW + 60_000).toISOString();
+  const s = completing(b);
+  await s.run(paid(b, 150));
+  assert.equal(s.stripe.calls.refunds.length, 0);
+  assert.equal((await s.get()).remainingAmount, 0);
+  assert.ok((await s.get()).pendingChange);
+});
+
+test("a failed refund of the excess is made on the retry, and only then the e-mails go", async () => {
+  for (const kind of ["balance", "change"]) {
+    const { b, plan } = pendingBooking(kind === "balance" ? { received: [{ id: "x", amount: 150 }] } : {});
+    const s = completing(b);
+    if (kind === "change") await s.store.saveBooking({ ...b, received: [{ id: "x", amount: 150 }] });
+    const run = () => (kind === "balance" ? s.run(paid(b, 150)) : completeChangePayment(changePaid(b, plan), lateDeps(s)));
+    const { create } = s.stripe.refunds;
+    s.stripe.refunds.create = async () => { throw new Error("stripe down"); };
+    await assert.rejects(run());
+    s.stripe.refunds.create = create;
+    assert.equal(s.sent.length, 0, kind);
+    assert.equal((await run()).status, "applied");
+    assert.equal((await run()).status, "duplicate");
+    assert.equal(s.stripe.calls.refunds.length, 1);
+    assert.ok(s.sent.length >= 1);
+  }
+});
+
+test("an old booking without a payment id keeps its first payment for refunds", async () => {
+  const b = { ...due(), paymentIntentId: null };
+  const s = completing(b);
+  await s.run(paid(b, b.remainingAmount));
+  assert.deepEqual((await s.get()).payments.map((p) => p.paymentIntentId), ["pi_old", "pi_2"]);
+});
+
+test("a signature of the right length but wrong letters opens nothing", async () => {
+  const b = due();
+  const s = await setup(b);
+  const url = payUrl(b, { secret: SECRET, siteUrl });
+  const last = url.at(-1) === "A" ? "B" : "A";
+  for (const bad of [url.slice(0, -1) + last, `${url.slice(0, url.indexOf("ABCD") + 5)}${"ж".repeat(32)}`])
+    assert.equal(await open(bad, s.store, s.stripe), "https://campervlc.com/manage-booking");
+  assert.equal(s.stripe.calls.sessions.length, 0);
+});
+
+test("contracts not made from the site booking stay as typed", () => {
+  const b = makeBooking({ endDate: "2026-10-19" });
+  for (const source of ["yescapa", "manual", undefined]) {
+    const c = { id: "x", source, status: "pending", startDate: "2026-10-12", endDate: "2026-10-17", extras: [] };
+    assert.equal(followBooking(c, b), c);
+  }
+});
+
+test("a draft pickup report gets the new extras; what staff typed and a signed report stay", async () => {
+  const actas = createMemoryActaStore();
+  const b = makeBooking();
+  const contracts = createMemoryContractStore();
+  await autoCreateContract(b, { store: contracts, provider: { name: "own", invite: async () => {} }, now: NOW - 1000 });
+  const [c] = await contracts.list();
+  await actas.save({ contractId: c.id, kind: "checkin", status: "draft", kmPlan: "200", extras: ["bike"], odometerKm: 5 });
+  await syncContract({ ...b, extraIds: ["cleaning_fee", "km_unlimited", "bedding"] }, { store: contracts, actas, now: NOW });
+  const { acta } = await actas.get(c.id, "checkin");
+  assert.deepEqual([acta.kmPlan, acta.extras, acta.odometerKm], ["unlimited", ["bike", "bedding"], 5]);
+});
+
+test("the live webhook hands balance payments to completeBalancePayment before anything else", () => {
+  const src = readFileSync(new URL("../webhook.js", import.meta.url), "utf8");
+  const at = src.indexOf('kind === "booking_balance"');
+  assert.ok(at > 0 && at < src.indexOf("Stripe delivers an event at least once"));
+  assert.ok(src.slice(at, at + 400).includes("completeBalancePayment(session"));
 });

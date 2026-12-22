@@ -39,6 +39,7 @@ interface Plan {
   retentionPct: number;
   settlement: { type: "refund" | "charge" | "balance" | "none"; amount: number };
   newBalanceDue: number;
+  handBack: number;
 }
 interface Problem {
   code: string;
@@ -217,8 +218,12 @@ export function ChangeDialog({
                 ? `Осталось взять ${money(plan.newBalanceDue)}. Ссылка на оплату картой уже в письме гостю.`
                 : "Доплаты нет."}
           </p>
+          {plan.handBack > 0 && (
+            <p>Наличными получено лишнее: {money(plan.handBack)}. Верните гостю сами.</p>
+          )}
           <p className="text-muted-foreground">
-            Гость получил письмо. Договор, если он уже создан, исправлен.
+            Гость получил письмо. Договор этой брони исправлен. Если вы создавали его вручную,
+            поправьте его сами.
           </p>
           {datesMoved && (
             <p className="rounded-lg border border-amber-500/50 p-3">
@@ -358,6 +363,9 @@ export function ChangeDialog({
                   ? `Вернется гостю на карту: ${money(plan.settlement.amount)}`
                   : `Останется взять с гостя: ${money(plan.newBalanceDue)}`}
               </p>
+              {plan.handBack > 0 && (
+                <p>Наличными получено лишнее: {money(plan.handBack)}. Верните гостю сами.</p>
+              )}
               {noRefund && <p className="text-destructive">{ERROR.refund_owner_only}</p>}
             </section>
           )}

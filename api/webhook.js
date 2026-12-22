@@ -9,6 +9,7 @@ import { randomInt } from "node:crypto";
 import { createBlobStore } from "./_lib/store.js";
 import { completeChangePayment } from "./_lib/manage.js";
 import { completeBalancePayment } from "./_lib/balance.js";
+import { createActaStore } from "./_lib/actas.js";
 import { syncContract } from "./_lib/booking-contract.js";
 import { cancelPickupAlert } from "./_lib/contract-email.js";
 import { buildRefusedChangeEmail, esc, sendBalanceEmails, sendChangeEmails } from "./_lib/email.js";
@@ -342,7 +343,7 @@ export default async function handler(req, res) {
           stripe,
           loadBlocked: loadBlockedDates,
           sendEmails: async (booking, change) => {
-            await syncContract(booking, { store: createContractStore(), cancelAlert: cancelPickupAlert }).catch((err) =>
+            await syncContract(booking, { store: createContractStore(), actas: createActaStore(), cancelAlert: cancelPickupAlert }).catch((err) =>
               console.error("contract not updated for", booking.bookingRef, "-", err.message));
             await sendChangeEmails(booking, change);
           },

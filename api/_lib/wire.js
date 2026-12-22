@@ -1,5 +1,6 @@
 // Wires the manage-booking handlers to the real Stripe, Blob store, Yescapa
 // feed and Resend. Tests build the same handlers with fakes instead.
+import { createActaStore } from "./actas.js";
 import Stripe from "stripe";
 import { createBlobStore } from "./store.js";
 import { loadBlockedDates } from "./availability.js";
@@ -18,7 +19,7 @@ const tokenSecret = process.env.MANAGE_BOOKING_SECRET;
 
 /** The contract of a changed booking gets its new dates, price and extras. */
 export const contractFollows = (booking, change) =>
-  syncContract(booking, { store: createContractStore(), cancelAlert: cancelPickupAlert, by: change?.by || "" });
+  syncContract(booking, { store: createContractStore(), actas: createActaStore(), cancelAlert: cancelPickupAlert, by: change?.by || "" });
 
 /** Card payment of the balance: permanent link of a booking. */
 export const payUrlOf = (booking) => payUrl(booking, { secret: tokenSecret, siteUrl });

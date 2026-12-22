@@ -59,7 +59,7 @@ function settlementLine(change, booking, payUrl) {
     return `<p><strong>Refund:</strong> €${s.amount} back to your card. It usually arrives within 5–10 business days.</p>`;
   }
   if (s.type === "charge") {
-    return `<p><strong>Paid for this change:</strong> €${s.amount} ✅</p>`;
+    return `<p><strong>Paid for this change:</strong> €${s.amount} ✅</p>${change.excess > 0 ? `<p>€${change.excess} of it was already paid another way, so we have refunded it to your card. It usually arrives within 5–10 business days.</p>` : ""}`;
   }
   const due = balanceDueOf(booking);
   if (due > 0) {
@@ -142,6 +142,7 @@ export function buildChangeEmails(booking, change, { payUrl = null } = {}) {
       ${over > 0 ? `<p style="color:#b42318"><strong>Вручную получено на ${over} € больше, чем оставалось.</strong> Сами эти деньги не вернутся: решите с гостем.</p>` : ""}
       <p><strong>Осталось взять при выдаче:</strong> ${balanceDueOf(booking, old.balanceDue)} € → ${balanceDueOf(booking, now.balanceDue)} €</p>
       <p><strong>Расчет за изменение:</strong> ${settled[change.settlement.type] || "без доплаты и возврата"}</p>
+      ${change.excess > 0 ? `<p style="color:#b42318"><strong>Из них ${change.excess} € возвращены на карту:</strong> эти деньги уже пришли другим путем. Проверьте возврат в Stripe.</p>` : ""}
       ${stripeIds.length ? `<p><strong>Stripe:</strong> ${esc(stripeIds.join(" · "))}</p>` : ""}
       <p style="color:#666">Номер изменения ${esc(change.id)}, ${esc(ruDay(String(change.at).slice(0, 10)))}</p>
     `,
@@ -184,7 +185,7 @@ export function buildBalanceEmails(booking, entry) {
       from: FROM,
       to: booking.guestEmail,
       reply_to: REPLY_TO,
-      subject: `Payment received: ${booking.bookingRef}`,
+      subject: `${entry.amount > 0 ? "Payment received" : "Payment refunded"}: ${booking.bookingRef}`,
       html: `
       <p>Hi ${esc(booking.guestFirstName)},</p>
       ${entry.amount > 0 ? `<p>We have received your payment of €${entry.amount} for booking ${esc(booking.bookingRef)} (${esc(booking.startDate)} → ${esc(booking.endDate)}).</p>` : ""}
@@ -198,9 +199,9 @@ export function buildBalanceEmails(booking, entry) {
       from: FROM,
       to: ownerTo(vehicleOf(booking), process.env.OWNER_EMAIL),
       reply_to: REPLY_TO,
-      subject: `Доплата картой ${entry.amount} €: ${`${booking.guestFirstName} ${booking.guestLastName}`.replace(/[\r\n]/g, " ")} · ${booking.bookingRef}`,
+      subject: `${entry.amount > 0 ? `Доплата картой ${entry.amount} €` : "Доплата возвращена"}: ${`${booking.guestFirstName} ${booking.guestLastName}`.replace(/[\r\n]/g, " ")} · ${booking.bookingRef}`,
       html: `
-      <h2>Гость доплатил картой ${entry.amount} €</h2>
+      <h2>${entry.amount > 0 ? `Гость доплатил картой ${entry.amount} €` : "Доплата картой возвращена гостю"}</h2>
       <p><strong>Номер брони:</strong> ${esc(booking.bookingRef)}</p>
       <p><strong>Осталось взять при выдаче:</strong> ${due} €</p>
       ${entry.excess > 0 ? `<p style="color:#b42318"><strong>Лишние ${entry.excess} € возвращены на карту:</strong> столько уже не требовалось. Проверьте возврат в Stripe.</p>` : ""}
