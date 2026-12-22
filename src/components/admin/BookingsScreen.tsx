@@ -22,6 +22,7 @@ export type OrderAction =
   | "checkout"
   | "remind"
   | "message"
+  | "payment"
   | "contract"
   | "cancel"
   | "pdf";
@@ -350,6 +351,7 @@ function OrderCard({
       <button type="button" className={btnPrimary} onClick={() => onOpen(o.key)}>
         Открыть заказ
       </button>
+      {!!o.remaining && action("payment", "Остаток получен")}
       {!o.row && !o.cancelled && action("contract", "Создать договор")}
       {unsigned &&
         action(

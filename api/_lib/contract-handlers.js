@@ -49,7 +49,8 @@ import { reviewRows } from "./review.js";
 import { BlockError, newBlock } from "./blocks.js";
 import { bookingTarget, cleanMessage, contractTarget } from "./guest-message.js";
 import { bookedDays, pendingChangeDays } from "./availability.js";
-import { occupiedDays } from "../../shared/booking-changes.js";
+import { balanceDueOf, occupiedDays } from "../../shared/booking-changes.js";
+import { addReceived, cleanReceived, updateBooking, voidReceived } from "./received.js";
 
 function reply(res, status, body) {
   return res.status(status).json(body);
@@ -154,7 +155,9 @@ function bookingRow(b) {
     nights: b.nights,
     totalWithIva: b.totalWithIva,
     depositAmount: b.depositAmount,
-    remainingAmount: b.remainingAmount,
+    // What is really left to collect: received by hand is already taken off.
+    remainingAmount: balanceDueOf(b),
+    received: b.received || [],
     prepaymentOption: b.prepaymentOption,
     guestName: [b.guestFirstName, b.guestLastName].filter(Boolean).join(" "),
     guestEmail: b.guestEmail || "",
@@ -207,6 +210,7 @@ export function createContractHandlers({
   sendSigned, // (contract, pdfBytes) => Promise
   loadBasePdf, // (contract) => Promise<Uint8Array>, the blank contract of its camper
   listBookings = async () => [], // site bookings, for the admin list
+  bookings = null, // { getBooking, saveBooking }: marks of money received by hand
   blocks = null, // createBlockStore(): days closed by hand in /gestor
   heldDays = async () => new Set(), // (vehicleId) => days in a checkout being paid right now
   sendMessage = null, // (target, message, { staff }) => Promise, a free-text email to the guest
@@ -546,6 +550,19 @@ export function createContractHandlers({
           .map((r) => ({ ...JSON.parse(JSON.stringify(r)), history: true, status: "signed" }));
         await store.putRegisterHistory(clean);
         return reply(res, 200, { ok: true, saved: clean.length });
+      }
+      // Money of a site booking received by hand (cash, terminal, transfer), or a wrong mark taken back.
+      if (action === "payment_add" || action === "payment_void") {
+        if (!bookings) return reply(res, 503, { error: "Not configured", code: "bookings_off" });
+        const booking = (await listBookings()).find((b) => b.id === String(body.bookingId || ""));
+        if (!booking) return reply(res, 404, { error: "Not found", code: "not_found" });
+        if (!canSee(staff, vehicleOf(booking))) return forbidden(res);
+        const mark = { by: staff.email || "admin-token", now: now() };
+        const entry = action === "payment_add" ? cleanReceived(body) : null;
+        const saved = await updateBooking(bookings, booking.id, (b) =>
+          entry ? addReceived(b, entry, mark) : voidReceived(b, String(body.paymentId || ""), mark),
+        );
+        return reply(res, 200, { ok: true, booking: bookingRow(saved) });
       }
       // Free-text email to the guest. The address always comes from the order itself.
       if (action === "message") {

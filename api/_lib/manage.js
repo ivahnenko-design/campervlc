@@ -8,6 +8,7 @@ import {
   allocateRefund,
   amountPaidOf,
   applyPlanToBooking,
+  balanceDueOf,
   canRemoveExtras,
   canSelfServe,
   hasOpenPendingChange,
@@ -70,7 +71,7 @@ export function bookingView(b, nowMs) {
     mountainTrip: b.mountainTrip ?? null,
     totalWithIva: Number(b.totalWithIva) || 0,
     amountPaid: amountPaidOf(b),
-    balanceDue: Number(b.remainingAmount) || 0,
+    balanceDue: balanceDueOf(b),
     prepaymentOption: b.prepaymentOption === "full" ? "full" : "deposit",
     promoCode: b.promoCode || null,
     canSelfServe: canSelfServe(b, nowMs),
@@ -99,6 +100,13 @@ function sanitizeRequest(change) {
   if (typeof c.mountainTrip === "boolean") out.mountainTrip = c.mountainTrip;
   return out;
 }
+
+/** The plan as the guest sees it: the balance without what was already paid by hand. */
+const planView = (booking, plan) => ({
+  ...plan,
+  before: { ...plan.before, balanceDue: balanceDueOf(booking, plan.before.balanceDue) },
+  newBalanceDue: balanceDueOf(booking, plan.newBalanceDue),
+});
 
 function logStripe(label, data) {
   console.log(`stripe ${label}`, JSON.stringify(data));
@@ -408,7 +416,7 @@ export function createManageHandlers(deps) {
     const { plan } = result;
 
     if (action === "preview") {
-      return res.status(200).json({ plan });
+      return res.status(200).json({ plan: planView(booking, plan) });
     }
 
     // ── apply ──
@@ -416,7 +424,7 @@ export function createManageHandlers(deps) {
     // The guest confirmed specific amounts; if anything moved since (a new day
     // shifted the retention tier, a booking took a date), make them look again.
     if (Number(expectedNewTotal) !== plan.newTotal) {
-      return res.status(409).json({ code: "amount_changed", plan });
+      return res.status(409).json({ code: "amount_changed", plan: planView(booking, plan) });
     }
     // Another change or a cancellation is moving money on this booking right now.
     if (refundLockedByOther(booking, changeId, nowMs)) return res.status(409).json({ code: "conflict" });

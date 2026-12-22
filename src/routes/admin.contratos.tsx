@@ -17,6 +17,7 @@ import {
   type ClosedDays,
 } from "@/components/admin/CalendarScreen";
 import { MessageDialog, type MessageTo } from "@/components/admin/MessageDialog";
+import { ReceivedDialog, type Received } from "@/components/admin/ReceivedDialog";
 import { TodayScreen } from "@/components/admin/TodayScreen";
 import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-orders";
 import { RentalRegister } from "@/components/admin/RentalRegister";
@@ -102,6 +103,7 @@ interface Booking {
   totalWithIva: number;
   depositAmount: number;
   remainingAmount: number;
+  received?: Received[];
   prepaymentOption: string;
   guestName: string;
   guestEmail: string;
@@ -279,6 +281,8 @@ function Admin() {
   // The email being written; the counter reloads the open order once it is sent.
   const [mail, setMail] = useState<MessageTo | null>(null);
   const [mailsSent, setMailsSent] = useState(0);
+  // The booking whose balance is being marked as received.
+  const [paying, setPaying] = useState<Booking | null>(null);
   // One link at a time: a second click would void the link just sent.
   const sending = useRef(false);
   // Kept here so that they survive opening an order and coming back.
@@ -776,6 +780,10 @@ function Admin() {
       });
       return;
     }
+    if (action === "payment") {
+      setPaying(bookings.find((x) => x.id === o.booking?.id) || null);
+      return;
+    }
     if (action === "contract") {
       const b = bookings.find((x) => x.id === o.booking?.id);
       if (b) contractFromBooking(b);
@@ -794,6 +802,16 @@ function Admin() {
       )
     )
       void reissue(r);
+  }
+
+  const keepBooking = (b: Booking) => setBookings((all) => all.map((x) => (x.id === b.id ? b : x)));
+
+  async function voidPayment(bookingId: string, paymentId: string, amount: number) {
+    if (!window.confirm(`Отменить отметку ${amount} €? Остаток снова станет больше.`)) return;
+    const res = await post({ action: "payment_void", bookingId, paymentId });
+    const data = res?.ok ? ((await res.json().catch(() => null)) as { booking: Booking }) : null;
+    if (data?.booking) keepBooking(data.booking);
+    else window.alert("Отметка не отменена. Попробуйте еще раз.");
   }
 
   function runTask(t: Task) {
@@ -918,6 +936,20 @@ function Admin() {
       onSent={() => setMailsSent((n) => n + 1)}
     />
   );
+  const payDialog = paying && (
+    <ReceivedDialog<Booking>
+      key={paying.id}
+      bookingId={paying.id}
+      name={paying.guestName}
+      due={paying.remainingAmount}
+      api={api}
+      onClose={() => setPaying(null)}
+      onSaved={(b) => {
+        keepBooking(b);
+        setPaying(null);
+      }}
+    />
+  );
   if (reviewsOpen) {
     return <GuestReviews api={api} onBack={() => setReviewsOpen(false)} />;
   }
@@ -964,9 +996,12 @@ function Admin() {
     return (
       <>
         {mailDialog}
+        {payDialog}
         <OrderView
           key={`${order}-${mailsSent}`}
           onMessage={() => runAction("message", order)}
+          onPayment={() => runAction("payment", order)}
+          onVoidPayment={(id, amount) => booking && void voidPayment(booking.id, id, amount)}
           api={api}
           actaApi={actaApi}
           row={r}
@@ -1021,6 +1056,7 @@ function Admin() {
     <div className="flex min-h-screen bg-background text-foreground">
       <AdminNav section={section} />
       {mailDialog}
+      {payDialog}
       <main className="min-w-0 flex-1 space-y-4 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 lg:px-7 lg:pb-16">
         <div className="flex items-center justify-between gap-2">
           <p className="min-w-0 break-words text-xs text-muted-foreground">

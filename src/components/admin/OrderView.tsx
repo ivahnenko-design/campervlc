@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { money } from "./AdminNav";
+import { METHOD, type Received } from "./ReceivedDialog";
 import { MirSummary, type SesState } from "./MirSummary";
 import {
   ArrowLeft,
@@ -50,7 +52,10 @@ export interface OrderBooking {
   nights: number;
   totalWithIva: number;
   depositAmount: number;
+  /** Left to collect, without what is already received by hand. */
   remainingAmount: number;
+  received?: Received[];
+  status?: string;
   guestName: string;
   guestEmail: string;
   guestPhone: string;
@@ -279,6 +284,8 @@ export function OrderView({
   vehicle,
   onBack,
   onMessage,
+  onPayment,
+  onVoidPayment,
   onWizard,
   onActa,
   onPdf,
@@ -295,6 +302,8 @@ export function OrderView({
   vehicle: string;
   onBack: () => void;
   onMessage: () => void;
+  onPayment: () => void;
+  onVoidPayment: (id: string, amount: number) => void;
   onWizard: () => void;
   onActa: (kind: "checkin" | "checkout") => void;
   onPdf: () => void;
@@ -434,6 +443,24 @@ export function OrderView({
           <p className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
             Не удалось загрузить заказ. Проверьте связь и откройте его ещё раз.
           </p>
+        )}
+
+        {/* ── money left to collect ── */}
+        {booking && booking.remainingAmount > 0 && booking.status !== "cancelled" && (
+          <section
+            aria-label="Остаток"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/50 p-4"
+          >
+            <p>
+              Осталось взять{" "}
+              <strong className="whitespace-nowrap text-amber-500">
+                {money(booking.remainingAmount)}
+              </strong>
+            </p>
+            <button type="button" className={chip} onClick={onPayment}>
+              <Check className="h-4 w-4" /> Остаток получен
+            </button>
+          </section>
         )}
 
         {/* ── client ── */}
@@ -685,8 +712,41 @@ export function OrderView({
                 <dd>
                   {booking.remainingAmount <= 0
                     ? "оплачено полностью"
-                    : `предоплата ${booking.depositAmount} €, остаток ${booking.remainingAmount} € при выдаче`}
+                    : `предоплата ${money(booking.depositAmount)}, осталось взять ${money(booking.remainingAmount)}`}
                 </dd>
+                {!!booking.received?.length && (
+                  <>
+                    <dt className="text-muted-foreground">Получено</dt>
+                    <dd className="space-y-2">
+                      {booking.received.map((p) => (
+                        <div key={p.id} className="flex flex-wrap items-center gap-x-3">
+                          <span
+                            className={`min-w-0 break-words ${p.voidedAt ? "text-muted-foreground line-through" : ""}`}
+                          >
+                            {money(p.amount)} · {METHOD[p.method] || p.method} ·{" "}
+                            {ts(Date.parse(p.at))}
+                            {p.by && ` · ${p.by}`}
+                            {p.note && ` · ${p.note}`}
+                          </span>
+                          {p.voidedAt ? (
+                            <span className="text-xs text-muted-foreground">
+                              отменено {ts(Date.parse(p.voidedAt))}
+                              {p.voidedBy && ` · ${p.voidedBy}`}
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              className="min-h-11 text-sm underline"
+                              onClick={() => onVoidPayment(p.id, p.amount)}
+                            >
+                              Отменить отметку
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </dd>
+                  </>
+                )}
                 {booking.portugalTrip && (
                   <>
                     <dt className="text-muted-foreground">Португалия</dt>

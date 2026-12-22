@@ -6,6 +6,7 @@ import { createCancelHandler } from "./_lib/cancel.js";
 import { esc, postToResend, siteUrl } from "./_lib/email.js";
 import { clientIp, hit } from "./_lib/rate-limit.js";
 import { vehicleLabel, vehicleOf } from "../shared/vehicles.js";
+import { receivedOf } from "../shared/booking-changes.js";
 import { ownerTo } from "./_lib/vehicles.js";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
@@ -74,6 +75,7 @@ function ownerEmail(booking) {
       <p><strong>Retention (clause 4.1):</strong> ${booking.freeCancellation ? "none — free cancellation within 24 h" : `${booking.retentionPct}% of the total price (€${booking.retainedAmount})`}</p>
       <p><strong>Refund:</strong> €${booking.refundAmount}</p>
       ${booking.unpaidRetention > 0 ? `<p><strong>Not collected:</strong> €${booking.unpaidRetention} retained beyond what was paid (not charged automatically; claim it manually if you want it).</p>` : ""}
+      ${receivedOf(booking) > 0 ? `<p><strong>Received by hand:</strong> €${receivedOf(booking)} (cash, transfer…). This money is not part of the amounts above and is not refunded automatically: settle it with the guest.</p>` : ""}
       <p>Confirmed by the guest with a code sent to ${esc(booking.guestEmail)}. The dates have been released.</p>
     `,
   };

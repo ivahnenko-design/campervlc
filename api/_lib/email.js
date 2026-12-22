@@ -1,5 +1,6 @@
 // Booking-change emails, sent through Resend from info@campervlc.com.
 import { vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
+import { balanceDueOf } from "../../shared/booking-changes.js";
 import { ownerTo } from "./vehicles.js";
 
 const FROM = "Camper Retreat VLC <info@campervlc.com>";
@@ -59,8 +60,9 @@ function settlementLine(change, booking) {
   if (s.type === "charge") {
     return `<p><strong>Paid for this change:</strong> €${s.amount} ✅</p>`;
   }
-  if (booking.remainingAmount > 0) {
-    return `<p><strong>Balance due on pickup:</strong> €${booking.remainingAmount}</p>`;
+  const due = balanceDueOf(booking);
+  if (due > 0) {
+    return `<p><strong>Balance due on pickup:</strong> €${due}</p>`;
   }
   return `<p>Nothing more to pay.</p>`;
 }
@@ -128,7 +130,7 @@ export function buildChangeEmails(booking, change) {
       <p><strong>Total:</strong> €${old.totalWithIva} → €${now.totalWithIva}</p>
       ${retentionLine}
       <p><strong>Amount received:</strong> €${old.amountPaid} → €${now.amountPaid}</p>
-      <p><strong>Balance due on pickup:</strong> €${old.balanceDue} → €${now.balanceDue}</p>
+      <p><strong>Balance due on pickup:</strong> €${balanceDueOf(booking, old.balanceDue)} → €${balanceDueOf(booking, now.balanceDue)}</p>
       <p><strong>Settlement:</strong> ${change.settlement.type} €${change.settlement.amount}</p>
       ${stripeIds.length ? `<p><strong>Stripe:</strong> ${esc(stripeIds.join(" · "))}</p>` : ""}
       <p style="color:#666">Change ${esc(change.id)} at ${esc(change.at)}</p>

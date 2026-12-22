@@ -68,6 +68,7 @@ export const contractHandlers = createContractHandlers({
   sendMessage: sendGuestMessage,
   loadBasePdf,
   listBookings: () => createBlobStore().listBookings(),
+  bookings: createBlobStore(),
   blocks: createBlockStore(),
   heldDays: (vehicleId) => activeHoldDays(Date.now(), { vehicleId }),
   onSigned: checkMemberDiscount,

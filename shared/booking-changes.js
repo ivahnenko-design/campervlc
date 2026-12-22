@@ -43,6 +43,16 @@ export function amountPaidOf(booking) {
   return Number(booking.amountPaid ?? booking.depositAmount) || 0;
 }
 
+/** Received outside Stripe and marked by staff (api/_lib/received.js), voided entries left out. */
+export function receivedOf(booking) {
+  return (booking.received || []).reduce((s, r) => (r.voidedAt ? s : s + (Number(r.amount) || 0)), 0);
+}
+
+/** `due` (default: the stored balance) minus what staff already received by hand. */
+export function balanceDueOf(booking, due = booking.remainingAmount) {
+  return Math.max(0, Math.round(((Number(due) || 0) - receivedOf(booking)) * 100) / 100);
+}
+
 export function pickupTimeOf(booking) {
   return booking.pickupTime || DEFAULT_PICKUP_TIME;
 }

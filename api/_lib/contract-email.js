@@ -418,11 +418,17 @@ export async function sendSignedEmails(contract, pdfBytes, deps = {}) {
 /** Owner: the guest sent the data and the document photos; check them at pickup. */
 export async function sendSubmittedEmail(contract, deps = {}) {
   const send = deps.send || postToResend;
+  const name = contract.submission?.data?.fullName || contract.guestName;
+  const order = `${siteUrl()}/admin/contratos?id=${encodeURIComponent(contract.id)}`;
   await send({
     from: FROM,
     to: ownerOf(contract),
-    subject: `Datos recibidos: ${contract.submission?.data?.fullName || contract.guestName} (${contract.startDate})`,
-    html: `<p>${esc(contract.submission?.data?.fullName || contract.guestName)} (${esc(contract.email)}) ha enviado sus datos y las fotos de sus documentos para la recogida del ${esc(contract.startDate)} ${esc(contract.pickupTime || "")}.</p><p>En la recogida: compara los datos con los documentos originales, rellena el acta de entrega, da el contrato a firmar en tu dispositivo y fírmalo tú: ${esc(siteUrl())}/admin/contratos</p>`,
+    subject: `Datos recibidos: ${name} (${contract.startDate})`,
+    html:
+      `<p>${esc(name)} (${esc(contract.email)}) ha enviado sus datos y las fotos de sus documentos para la recogida del ${esc(contract.startDate)} ${esc(contract.pickupTime || "")}.</p>` +
+      `<p>En la recogida: compara los datos con los documentos originales, rellena el acta de entrega, da el contrato a firmar en tu dispositivo y fírmalo tú.</p>` +
+      `<p><a href="${esc(`${order}&start=1`)}" style="display:inline-block;background-color:${AMBER};background-image:linear-gradient(${AMBER},${AMBER});color:#0B1424;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none">Empezar la entrega&nbsp;→</a></p>` +
+      `<p><a href="${esc(order)}">Ver el pedido</a></p>`,
   });
 }
 
