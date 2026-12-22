@@ -1,9 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  AdminNav,
+  btn,
+  btnPrimary,
+  focusRing,
+  madridToday,
+  nights,
+  panel,
+  sectionOfHash,
+  type Section,
+} from "@/components/admin/AdminNav";
+import { BookingsScreen, type OrderAction } from "@/components/admin/BookingsScreen";
+import { CalendarScreen, type ClosedDays } from "@/components/admin/CalendarScreen";
+import { TodayScreen } from "@/components/admin/TodayScreen";
+import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-orders";
 import { RentalRegister } from "@/components/admin/RentalRegister";
 import { GuestReviews } from "@/components/admin/GuestReviews";
 import { createFileRoute } from "@tanstack/react-router";
 import { ActaEditor } from "@/components/admin/ActaEditor";
-import { DocPhotos, OwnerSignature } from "@/components/admin/OwnerSignature";
+import { OwnerSignature } from "@/components/admin/OwnerSignature";
 import { HandoverWizard } from "@/components/admin/HandoverWizard";
 import { OrderView } from "@/components/admin/OrderView";
 import {
@@ -21,15 +36,11 @@ import { vehicleByPlate } from "../../shared/vehicles.js";
 import {
   Check,
   ChevronRight,
-  ClipboardCheck,
   Copy,
-  FileText,
   Loader2,
   LogOut,
   MessageCircle,
-  Plus,
   RefreshCw,
-  Search,
   X,
 } from "lucide-react";
 import { EXTRA_LABELS } from "../../shared/acta.js";
@@ -47,8 +58,6 @@ export const Route = createFileRoute("/admin/contratos")({
 // ── types ───────────────────────────────────────────────────────────────────
 
 type Status = "pending" | "submitted" | "verified" | "guest_signed" | "signed" | "cancelled";
-/** Not signed by both yet: the pickup wizard is the main action. */
-const OPEN_FLOW: Status[] = ["pending", "submitted", "verified", "guest_signed"];
 
 interface Row {
   id: string;
@@ -73,19 +82,6 @@ interface Row {
   verifiedAt?: number | null;
   guestSignedAt?: number | null;
   language: string;
-}
-
-interface Detail extends Row {
-  note: string;
-  expiresAt: number;
-  signed: null | {
-    at: number;
-    ip: string;
-    userAgent: string;
-    data: Record<string, string>;
-    docs?: string[];
-  };
-  audit: { t: number; ev: string; ip?: string }[];
 }
 
 interface Booking {
@@ -167,101 +163,10 @@ const OPTION_KEYS = [
   "snow_chains",
 ];
 
-const STATUS_LABEL: Record<Status, string> = {
-  pending: "Не оформлен",
-  submitted: "Данные от клиента",
-  verified: "Идёт выдача",
-  guest_signed: "Ждёт вашей подписи",
-  signed: "Подписан",
-  cancelled: "Отменён",
-};
-const STATUS_CLS: Record<Status, string> = {
-  pending: "bg-amber-500/15 text-amber-500",
-  submitted: "bg-sky-500/15 text-sky-600",
-  verified: "bg-sky-500/15 text-sky-600",
-  guest_signed: "bg-violet-500/15 text-violet-600",
-  signed: "bg-emerald-500/15 text-emerald-500",
-  cancelled: "bg-muted text-muted-foreground",
-};
-const SOURCE_LABEL: Record<string, string> = { yescapa: "Yescapa", web: "Сайт", other: "Другое" };
-const EVENT_LABEL: Record<string, string> = {
-  created: "Создан",
-  link_reissued: "Новая ссылка",
-  viewed: "Клиент открыл ссылку",
-  code_sent: "Отправлен код",
-  code_wrong: "Неверный код",
-  signed: "Подписан обеими сторонами",
-  cancelled: "Отменён",
-  submitted: "Клиент отправил данные",
-  resubmitted: "Клиент исправил данные",
-  contract_read: "Клиент прочитал договор",
-  verified: "Данные сверены с оригиналами",
-  unverified: "Сверка отменена",
-  kiosk_opened: "Открыта подпись на устройстве",
-  guest_signed: "Клиент подписал",
-  docs_read: "Распознавание документов",
-};
-const FIELD_LABEL: Record<string, string> = {
-  fullName: "Имя",
-  docType: "Тип документа",
-  docNumber: "Документ",
-  birthDate: "Дата рождения",
-  nationality: "Гражданство",
-  street: "Адрес",
-  city: "Город",
-  postalCode: "Индекс",
-  country: "Страна",
-  phone: "Телефон",
-  licenseNumber: "Права №",
-  licenseCountry: "Права выданы",
-  licenseIssued: "Права выданы (дата)",
-  licenseBSince: "Категория B с",
-  licenseExpiry: "Права до",
-  extraDriverName: "Доп. водитель",
-  extraDriverDoc: "Документ доп. водителя",
-  extraDriverLicense: "Права доп. водителя",
-  extraDriverSex: "Пол доп. водителя",
-  extraDriverDocType: "Тип документа доп. водителя",
-  extraDriverDocExpiry: "Документ доп. водителя до",
-  extraDriverBirthDate: "Дата рождения доп. водителя",
-  extraDriverNationality: "Гражданство доп. водителя",
-  extraDriverStreet: "Адрес доп. водителя",
-  extraDriverCity: "Город доп. водителя",
-  extraDriverPostalCode: "Индекс доп. водителя",
-  extraDriverCountry: "Страна доп. водителя",
-  extraDriverPhone: "Телефон доп. водителя",
-  extraDriverLicCountry: "Права доп. водителя: страна",
-  extraDriverBSince: "Доп. водитель: категория B с",
-  extraDriverLicExpiry: "Права доп. водителя до",
-};
+const inputCls = `min-h-11 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base text-foreground outline-none focus:border-primary sm:text-sm ${focusRing}`;
+const iconBtn = `-m-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${focusRing}`;
+const rowLink = `flex w-full items-center justify-between gap-3 text-left text-sm ${panel} ${focusRing}`;
 
-const inputCls =
-  "w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base text-foreground outline-none focus:border-primary sm:text-sm";
-const btn =
-  "inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-sm hover:bg-muted";
-const bigBtn =
-  "flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-semibold text-primary-foreground";
-const btnPrimary =
-  "inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-60";
-
-const dayFmt = new Intl.DateTimeFormat("ru-RU", {
-  day: "numeric",
-  month: "short",
-  weekday: "short",
-  timeZone: "UTC",
-});
-const fmtDay = (iso: string) => (iso ? dayFmt.format(new Date(`${iso}T00:00:00Z`)) : "—");
-const fmtTs = (ms: number | null) =>
-  ms
-    ? new Date(ms).toLocaleString("ru-RU", {
-        day: "numeric",
-        month: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-      })
-    : "—";
-const nights = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
-const todayIso = () => new Date().toISOString().slice(0, 10);
 const digits = (s: string) => s.replace(/\D/g, "");
 
 const WA_TEXT: Record<string, (name: string, link: string) => string> = {
@@ -278,16 +183,6 @@ const waLink = (phone: string, lang: string, name: string, link: string) =>
   `https://wa.me/${digits(phone)}?text=${encodeURIComponent((WA_TEXT[lang] || WA_TEXT.en)(name.split(" ")[0], link))}`;
 
 // ── small components ────────────────────────────────────────────────────────
-
-function Badge({ status }: { status: Status }) {
-  return (
-    <span
-      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_CLS[status]}`}
-    >
-      {STATUS_LABEL[status]}
-    </span>
-  );
-}
 
 function LinkBox({
   link,
@@ -307,7 +202,11 @@ function LinkBox({
     <div className="rounded-xl border border-primary/40 bg-primary/5 p-3">
       <div className="flex items-start justify-between gap-2">
         <p className="text-sm font-medium">Ссылка для подписи</p>
-        <button onClick={onClose} aria-label="Закрыть" className="text-muted-foreground">
+        <button
+          onClick={onClose}
+          aria-label="Закрыть"
+          className={`${iconBtn} text-muted-foreground`}
+        >
           <X className="h-4 w-4" />
         </button>
       </div>
@@ -348,7 +247,7 @@ function Admin() {
   const [me, setMe] = useState<Me | null>(null);
   const [showToken, setShowToken] = useState(false);
   const [remember, setRemember] = useState(true);
-  const [tab, setTab] = useState<"contracts" | "bookings">("contracts");
+  const [section, setSection] = useState<Section>("today");
   const [rows, setRows] = useState<Row[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(false);
@@ -363,10 +262,21 @@ function Admin() {
     lang: string;
     name: string;
   } | null>(null);
-  const [filter, setFilter] = useState<"all" | Status>("all");
-  const [query, setQuery] = useState("");
-  const [bFilter, setBFilter] = useState<"upcoming" | "past" | "cancelled">("upcoming");
-  const [open, setOpen] = useState<Record<string, Detail | "loading">>({});
+  const [loaded, setLoaded] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [bookingsFailed, setBookingsFailed] = useState(false);
+  // Days closed by hand (/gestor), for the calendar.
+  const [blocks, setBlocks] = useState<ClosedDays[]>([]);
+  const [blocksFailed, setBlocksFailed] = useState(false);
+  // Kept here so that they survive opening an order and coming back.
+  const [filter, setFilter] = useState<OrderFilter>({
+    q: "",
+    when: "future",
+    vehicleId: "",
+    source: "",
+  });
+  const [selected, setSelected] = useState<string | null>(null);
+  const [calOffset, setCalOffset] = useState(0);
   // Private bookings feed for Yescapa / a calendar app (secret key in the URL).
   const [feeds, setFeeds] = useState<Feed[]>([]);
   // Yescapa: screenshot/text import box, email drafts and the Gmail forwarder setup.
@@ -454,6 +364,20 @@ function Admin() {
     setToken(storedToken());
   }, []);
 
+  // The section lives in the URL hash; a change (menu or "Back") closes the open order.
+  useEffect(() => {
+    setSection(sectionOfHash(window.location.hash));
+    const onHash = () => {
+      setSection(sectionOfHash(window.location.hash));
+      setOrder(null);
+      setRegisterOpen(false);
+      setReviewsOpen(false);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
   /** Who am I for the admin: staff role and campers, or the login / no-access screen. */
   const checkAccess = useCallback(async () => {
     try {
@@ -502,11 +426,26 @@ function Admin() {
     setBookings([]);
     setImports([]);
     setFeeds([]);
+    setBlocks([]);
+    setLoaded(false);
     if (auth.user) void logoutAccount().catch(() => {});
   }, [auth.user]);
 
+  // Apart from the orders: its failure must not break anything else.
+  const loadBlocks = useCallback(async () => {
+    try {
+      const r = await api("view=blocks");
+      if (!r.ok) throw new Error();
+      setBlocks(((await r.json()) as { blocks: ClosedDays[] }).blocks);
+      setBlocksFailed(false);
+    } catch {
+      setBlocksFailed(true);
+    }
+  }, [api]);
+
   const load = useCallback(async () => {
     setLoading(true);
+    void loadBlocks();
     try {
       const [c, b, cal, imp] = await Promise.all([
         api(""),
@@ -521,8 +460,10 @@ function Admin() {
       }
       if (!c.ok) throw new Error();
       setRows(((await c.json()) as { contracts: Row[] }).contracts);
-      void loadActas();
+      // Before the first paint of the to-do list: a returned camper is not a task.
+      await loadActas();
       if (b.ok) setBookings(((await b.json()) as { bookings: Booking[] }).bookings);
+      setBookingsFailed(!b.ok);
       if (cal?.ok) setFeeds(((await cal.json()) as { feeds?: Feed[] }).feeds || []);
       if (imp.ok) {
         const j = (await imp.json()) as {
@@ -532,7 +473,10 @@ function Admin() {
         setImports(j.imports || []);
         setImportSetup(j.setup);
       }
+      setLoaded(true);
+      setLoadError(false);
     } catch {
+      setLoadError(true);
       setNotice({
         kind: "err",
         text: "Не удалось загрузить данные. Проверьте соединение и обновите.",
@@ -540,7 +484,7 @@ function Admin() {
     } finally {
       setLoading(false);
     }
-  }, [api, me, loadActas]);
+  }, [api, me, loadActas, loadBlocks]);
 
   useEffect(() => {
     if (phase === "ready") void load();
@@ -603,40 +547,6 @@ function Admin() {
   const vehicleName = (id: string) => myVehicles.find((v) => v.id === id)?.label || id;
   const defaultVehicleId = myVehicles[0]?.id;
 
-  // ── contracts ──
-  const counts = useMemo(() => {
-    const c = {
-      all: rows.length,
-      pending: 0,
-      submitted: 0,
-      verified: 0,
-      guest_signed: 0,
-      signed: 0,
-      cancelled: 0,
-    };
-    for (const r of rows) c[r.status]++;
-    return c;
-  }, [rows]);
-
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return rows
-      .filter((r) => filter === "all" || r.status === filter)
-      .filter(
-        (r) =>
-          !q ||
-          [r.guestName, r.email, r.bookingRef, r.phone, r.number].some((v) =>
-            (v || "").toLowerCase().includes(q),
-          ),
-      )
-      .sort((a, b) => {
-        // Unsigned first (closest pickup first), then the rest by date.
-        const open = (s: Status) => s !== "signed" && s !== "cancelled";
-        if (open(a.status) !== open(b.status)) return open(a.status) ? -1 : 1;
-        return a.startDate < b.startDate ? -1 : 1;
-      });
-  }, [rows, filter, query]);
-
   const formError = useMemo(() => {
     if (!form.guestName.trim()) return "Укажите имя клиента";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) return "Укажите e-mail клиента";
@@ -684,6 +594,7 @@ function Admin() {
       setForm(EMPTY);
       setShowForm(false);
       setImportId(null);
+      window.scrollTo({ top: 0, behavior: "smooth" });
       await load();
     } catch (err) {
       setNotice({ kind: "err", text: (err as Error).message });
@@ -700,8 +611,8 @@ function Admin() {
     setForm({ ...formFromParsed(p), vehicleId: mine });
     setImportId(fromImport);
     setShowYescapa(false);
-    setTab("contracts");
     setShowForm(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
     const miss = missingFields(p);
     if (p.plate && wanted !== mine) {
       setNotice({
@@ -783,31 +694,6 @@ function Admin() {
     return true;
   }
 
-  async function toggleDetail(id: string) {
-    if (open[id]) {
-      setOpen(({ [id]: _, ...rest }) => rest);
-      return;
-    }
-    setOpen((o) => ({ ...o, [id]: "loading" }));
-    const res = await api(`id=${id}&detail=1`);
-    if (!res.ok) {
-      setOpen(({ [id]: _, ...rest }) => rest);
-      return setNotice({ kind: "err", text: "Не удалось открыть детали." });
-    }
-    const j = (await res.json()) as { contract: Detail };
-    setOpen((o) => ({ ...o, [id]: j.contract }));
-  }
-
-  /** After a step of the in-person signing: the row and its open panel again. */
-  async function refreshDetail(id: string) {
-    const res = await api(`id=${id}&detail=1`);
-    if (res.ok) {
-      const j = (await res.json()) as { contract: Detail };
-      setOpen((o) => ({ ...o, [id]: j.contract }));
-    }
-    await load();
-  }
-
   async function pdf(id: string) {
     const win = window.open("", "_blank");
     const res = await api(`id=${id}&pdf=1`);
@@ -819,29 +705,6 @@ function Admin() {
     if (win) win.location.href = url;
     else window.location.href = url;
   }
-
-  // ── bookings ──
-  const contractFor = useCallback(
-    (b: Booking) =>
-      rows.find(
-        (r) =>
-          r.status !== "cancelled" &&
-          r.vehicleId === b.vehicleId &&
-          ((b.bookingRef && r.bookingRef === b.bookingRef) ||
-            (r.email === b.guestEmail.toLowerCase() && r.startDate === b.startDate)),
-      ),
-    [rows],
-  );
-
-  const visibleBookings = useMemo(() => {
-    const today = todayIso();
-    return bookings.filter((b) =>
-      bFilter === "cancelled"
-        ? b.status === "cancelled"
-        : b.status !== "cancelled" &&
-          (bFilter === "upcoming" ? b.endDate >= today : b.endDate < today),
-    );
-  }, [bookings, bFilter]);
 
   function contractFromBooking(b: Booking) {
     setForm({
@@ -859,7 +722,6 @@ function Admin() {
       vehicleId: b.vehicleId,
       extras: (b.extraIds || []).filter((x) => x !== "cleaning_fee"),
     });
-    setTab("contracts");
     setShowForm(true);
     setNotice({
       kind: "ok",
@@ -869,151 +731,61 @@ function Admin() {
   }
 
   // ── orders: every contract + every site booking that has no contract yet ──
-  const orders = useMemo(() => {
-    const today = todayIso();
-    const q = query.trim().toLowerCase();
-    type Order = {
-      key: string;
-      row: Row | null;
-      booking: Booking | null;
-      name: string;
-      start: string;
-      end: string;
-      vehicleId: string;
-      badge: string;
-      badgeCls: string;
-      hint: string;
-      todo: boolean;
-      cancelled: boolean;
-      search: string;
-    };
-    const list: Order[] = [];
-    const used = new Set<string>();
-    for (const r of rows) {
-      const b =
-        bookings.find((x) => x.status !== "cancelled" && contractFor(x)?.id === r.id) || null;
-      if (b) used.add(b.id);
-      const returned = actaStatus[`${r.id}-checkout`] === "signed";
-      const hint =
-        r.status === "signed"
-          ? returned
-            ? "Возврат оформлен"
-            : r.endDate <= today
-              ? "Нужно оформить возврат"
-              : "Договор подписан"
-          : r.status === "guest_signed"
-            ? "Клиент подписал — нужна ваша подпись"
-            : r.status === "verified"
-              ? "Выдача начата — продолжить"
-              : r.status === "submitted"
-                ? "Клиент прислал данные — оформить при выдаче"
-                : r.status === "pending"
-                  ? r.startDate <= today
-                    ? "Нужно оформить договор"
-                    : "Ждём данные от клиента"
-                  : "";
-      list.push({
-        key: r.id,
-        row: r,
-        booking: b,
-        name: r.guestName,
-        start: r.startDate,
-        end: r.endDate,
-        vehicleId: r.vehicleId,
-        badge: returned ? "Завершён" : STATUS_LABEL[r.status],
-        badgeCls: returned ? "bg-muted text-muted-foreground" : STATUS_CLS[r.status],
-        hint,
-        todo:
-          r.status !== "cancelled" &&
-          (r.status !== "signed" ? r.startDate <= today : !returned && r.endDate <= today),
-        cancelled: r.status === "cancelled",
-        search: [r.guestName, r.email, r.bookingRef, r.phone, r.number].join(" ").toLowerCase(),
-      });
-    }
-    for (const b of bookings) {
-      if (used.has(b.id) || contractFor(b)) continue;
-      list.push({
-        key: `b:${b.id}`,
-        row: null,
-        booking: b,
-        name: b.guestName || "—",
-        start: b.startDate,
-        end: b.endDate,
-        vehicleId: b.vehicleId,
-        badge: "Нет договора",
-        badgeCls: "bg-amber-500/15 text-amber-500",
-        hint: `Бронь сайта ${b.bookingRef} · создать договор`,
-        todo: true,
-        cancelled: b.status === "cancelled",
-        search: [b.guestName, b.guestEmail, b.bookingRef, b.guestPhone].join(" ").toLowerCase(),
-      });
-    }
-    const shown = list.filter((o) => !q || o.search.includes(q));
-    const live = shown.filter((o) => !o.cancelled);
-    // Newest date first inside each group, so the page reads as one timeline.
-    const desc = (a: Order, b: Order) => (a.start < b.start ? 1 : -1);
-    return {
-      all: list,
-      future: live.filter((o) => o.start > today).sort(desc),
-      current: live.filter((o) => o.start <= today && o.end >= today).sort(desc),
-      past: live.filter((o) => o.end < today).sort(desc),
-      cancelled: shown.filter((o) => o.cancelled).sort(desc),
-    };
-  }, [rows, bookings, contractFor, actaStatus, query]);
+  const today = madridToday();
+  const orders = useMemo(
+    () => buildOrders({ rows, bookings, actaStatus, today }),
+    [rows, bookings, actaStatus, today],
+  );
 
-  // ── upcoming handovers (next 14 days) ──
-  const upcoming = useMemo(() => {
-    const today = todayIso();
-    const limit = new Date(Date.now() + 14 * 86_400_000).toISOString().slice(0, 10);
-    const items: {
-      date: string;
-      time: string;
-      kind: "Выдача" | "Возврат";
-      name: string;
-      signed: boolean | null;
-    }[] = [];
-    const add = (
-      date: string,
-      time: string,
-      kind: "Выдача" | "Возврат",
-      name: string,
-      signed: boolean | null,
-    ) => {
-      if (date >= today && date <= limit) items.push({ date, time, kind, name, signed });
-    };
-    // With several campers, say which one (its city).
-    const where = (id: string) =>
-      showVehicle ? ` · ${myVehicles.find((v) => v.id === id)?.city || id}` : "";
-    for (const r of rows) {
-      if (r.status === "cancelled") continue;
-      add(
-        r.startDate,
-        r.pickupTime,
-        "Выдача",
-        r.guestName + where(r.vehicleId),
-        r.status === "signed",
-      );
-      add(r.endDate, r.returnTime, "Возврат", r.guestName + where(r.vehicleId), null);
+  function runAction(action: OrderAction, key: string) {
+    const o = orders.find((x) => x.key === key);
+    if (!o) return;
+    if (action === "contract") {
+      const b = bookings.find((x) => x.id === o.booking?.id);
+      if (b) contractFromBooking(b);
+      return;
     }
-    for (const b of bookings) {
-      if (b.status === "cancelled" || contractFor(b)) continue;
-      add(
-        b.startDate,
-        b.pickupTime || "",
-        "Выдача",
-        `${b.guestName} (сайт)${where(b.vehicleId)}`,
-        false,
-      );
-      add(
-        b.endDate,
-        b.returnTime || "",
-        "Возврат",
-        `${b.guestName} (сайт)${where(b.vehicleId)}`,
-        null,
-      );
+    const r = rows.find((x) => x.id === o.row?.id);
+    if (!r) return;
+    if (action === "wizard") setWizard(r.id);
+    else if (action === "checkin" || action === "checkout")
+      setActaOpen({ contractId: r.id, kind: action });
+    else if (action === "pdf") void pdf(r.id);
+    else if (action === "cancel") void cancel(r);
+    else if (
+      window.confirm(
+        `Отправить ${r.guestName} новую ссылку на договор? Старая перестанет работать.`,
+      )
+    )
+      void reissue(r);
+  }
+
+  function runTask(t: Task) {
+    if (t.action === "import") {
+      const d = imports.find((x) => x.id === t.importId);
+      if (d) applyParsed(d.parsed, d.id, d.vehicleId);
+      return;
     }
-    return items.sort((a, b) => (a.date + a.time < b.date + b.time ? -1 : 1)).slice(0, 6);
-  }, [rows, bookings, contractFor, showVehicle, myVehicles]);
+    if (!t.orderKey) return;
+    const action: OrderAction =
+      t.action === "return"
+        ? "checkout"
+        : t.action === "remind" || t.action === "contract"
+          ? t.action
+          : "wizard";
+    runAction(action, t.orderKey);
+  }
+
+  function openNewOrder() {
+    setShowForm(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openYescapa() {
+    setShowForm(false);
+    setShowYescapa(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   const field = (
     k: keyof Form,
@@ -1065,7 +837,7 @@ function Admin() {
               Код на e-mail, Google или ключ доступа (passkey).
             </p>
             <button
-              className="mt-6 text-xs text-muted-foreground underline"
+              className={`mt-4 min-h-11 text-xs text-muted-foreground underline ${focusRing}`}
               onClick={() => setShowToken((v) => !v)}
             >
               Войти по токену (старый способ)
@@ -1137,16 +909,17 @@ function Admin() {
     );
   }
 
-  const openOrder = order ? orders.all.find((o) => o.key === order) : null;
+  const openOrder = order ? orders.find((o) => o.key === order) : null;
   if (order && openOrder) {
-    const r = openOrder.row;
+    const r = rows.find((x) => x.id === openOrder.row?.id) || null;
+    const booking = bookings.find((x) => x.id === openOrder.booking?.id) || null;
     return (
       <OrderView
         key={order}
         api={api}
         actaApi={actaApi}
         row={r}
-        booking={openOrder.booking}
+        booking={booking}
         vehicle={showVehicle ? vehicleName(openOrder.vehicleId) : ""}
         onBack={() => (gestorBack ? window.location.assign(gestorBack) : setOrder(null))}
         onWizard={() => r && setWizard(r.id)}
@@ -1170,64 +943,86 @@ function Admin() {
             : undefined
         }
         onCreateContract={() => {
-          if (!openOrder.booking) return;
+          if (!booking) return;
           setOrder(null);
-          contractFromBooking(openOrder.booking);
+          contractFromBooking(booking);
         }}
       />
     );
   }
 
+  const vehicles = myVehicles;
+  const waiting = loadError ? (
+    <div role="alert" className={`${panel} text-sm`}>
+      <p>Не удалось загрузить заказы. Проверьте соединение.</p>
+      <button className={`${btn} mt-3`} onClick={() => void load()} disabled={loading}>
+        Повторить
+      </button>
+    </div>
+  ) : (
+    <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
+      <Loader2 className="h-5 w-5 animate-spin" /> Загружаю заказы…
+    </p>
+  );
+
   return (
-    <main className="mx-auto max-w-3xl bg-background px-4 pb-16 pt-6 text-foreground">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="font-display text-2xl">Админка</h1>
-          {me?.email && (
-            <p className="text-xs text-muted-foreground">
-              {me.email} ·{" "}
-              {me.role === "owner"
-                ? "владелец"
-                : `менеджер: ${myVehicles.map((v) => v.city).join(", ") || "—"}`}
-              {me.role === "manager" && (
-                <>
-                  {" · "}
-                  <a href="/gestor" className="underline">
-                    простой вид
-                  </a>
-                </>
-              )}
-            </p>
-          )}
+    <div className="flex min-h-screen bg-background text-foreground">
+      <AdminNav section={section} />
+      <main className="min-w-0 flex-1 space-y-4 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 lg:px-7 lg:pb-16">
+        <div className="flex items-center justify-between gap-2">
+          <p className="min-w-0 break-words text-xs text-muted-foreground">
+            {me?.email && (
+              <>
+                {me.email} ·{" "}
+                {me.role === "owner"
+                  ? "владелец"
+                  : `менеджер: ${myVehicles.map((v) => v.city).join(", ") || "нет машин"}`}
+              </>
+            )}
+            {me?.role === "manager" && (
+              <>
+                {" · "}
+                <a href="/gestor" className="underline">
+                  простой вид
+                </a>
+              </>
+            )}
+          </p>
+          <div className="flex shrink-0 gap-2">
+            <button
+              className={`${btn} w-11 px-0`}
+              onClick={() => void load()}
+              disabled={loading}
+              aria-label="Обновить"
+            >
+              <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+            </button>
+            <button className={`${btn} w-11 px-0`} onClick={logout} aria-label="Выйти">
+              <LogOut className="h-4 w-4" />
+            </button>
+          </div>
         </div>
-        <div className="flex gap-2">
-          <button
-            className={btn}
-            onClick={() => void load()}
-            disabled={loading}
-            aria-label="Обновить"
-          >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-          </button>
-          <button className={btn} onClick={logout} aria-label="Выйти">
-            <LogOut className="h-4 w-4" />
-          </button>
-        </div>
-      </header>
 
-      {notice && (
-        <div
-          className={`mt-4 flex items-start justify-between gap-2 rounded-lg px-3 py-2 text-sm ${notice.kind === "ok" ? "bg-emerald-500/10 text-emerald-500" : "bg-destructive/10 text-destructive"}`}
-        >
-          <span>{notice.text}</span>
-          <button onClick={() => setNotice(null)} aria-label="Скрыть">
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-      )}
+        {notice && (
+          <div role="status" className="sticky top-2 z-20 rounded-lg bg-background">
+            <div
+              className={`flex items-start justify-between gap-2 rounded-lg px-3 py-2 text-sm ${notice.kind === "ok" ? "bg-emerald-500/10 text-emerald-500" : "bg-destructive/10 text-destructive"}`}
+            >
+              <span>{notice.text}</span>
+              <button onClick={() => setNotice(null)} aria-label="Скрыть" className={iconBtn}>
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
 
-      {newLink && (
-        <div className="mt-4">
+        {bookingsFailed && (
+          <p role="alert" className="text-sm text-amber-500">
+            Брони сайта не загрузились: в списках есть только договоры. Обновите страницу.
+          </p>
+        )}
+
+        {newLink && (
           <LinkBox
             link={newLink.link}
             phone={newLink.phone}
@@ -1235,37 +1030,25 @@ function Admin() {
             name={newLink.name}
             onClose={() => setNewLink(null)}
           />
-        </div>
-      )}
-
-      <ImportsPanel
-        imports={imports}
-        onUse={(d) => applyParsed(d.parsed, d.id, d.vehicleId)}
-        onDismiss={(d) => void dismissImport(d)}
-      />
-      <section className="mt-4">
-        {showYescapa && !showForm && (
-          <div className="mb-3">
-            <YescapaPaste
-              onParsed={(p) => applyParsed(p, null)}
-              onClose={() => setShowYescapa(false)}
-            />
-          </div>
         )}
-        {!showForm ? (
-          <div className="grid gap-2 sm:grid-cols-2">
-            <button className={`${btnPrimary} w-full`} onClick={() => setShowForm(true)}>
-              <Plus className="h-4 w-4" /> Новый заказ
-            </button>
-            <button className={`${btn} w-full`} onClick={() => setShowYescapa(true)}>
-              <Plus className="h-4 w-4" /> Заказ с Yescapa (скриншот)
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={create} className="rounded-xl border border-border p-4">
+
+        {showYescapa && !showForm && (
+          <YescapaPaste
+            onParsed={(p) => applyParsed(p, null)}
+            onClose={() => setShowYescapa(false)}
+          />
+        )}
+
+        {showForm && (
+          <form onSubmit={create} className={panel}>
             <div className="flex items-center justify-between">
               <h2 className="font-semibold">Новый договор</h2>
-              <button type="button" onClick={() => setShowForm(false)} aria-label="Закрыть">
+              <button
+                type="button"
+                onClick={() => setShowForm(false)}
+                aria-label="Закрыть"
+                className={iconBtn}
+              >
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -1390,209 +1173,186 @@ function Admin() {
             {formError && <p className="mt-2 text-xs text-muted-foreground">{formError}</p>}
           </form>
         )}
-      </section>
 
-      <label className="relative mt-4 block">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <input
-          className={`${inputCls} pl-9`}
-          placeholder="Поиск: имя, телефон, e-mail, номер брони"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </label>
+        {section === "more" ? (
+          <div className="max-w-xl space-y-3">
+            <h1 className="font-display text-2xl">Еще</h1>
+            <button className={`${btnPrimary} w-full`} onClick={openNewOrder}>
+              Новый заказ
+            </button>
+            <button className={`${btn} w-full`} onClick={openYescapa}>
+              Заказ с Yescapa (скриншот)
+            </button>
+            <button onClick={() => setRegisterOpen(true)} className={rowLink}>
+              <span>
+                <span className="font-semibold">Журнал аренд (МВД)</span>
+                <span className="block text-xs text-muted-foreground">
+                  Для полиции: все подписанные договоры, скачать для Excel
+                </span>
+              </span>
+              <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+            </button>
 
-      {/* ── orders by time: upcoming on top, the current one in the middle, past below ── */}
-      {(
-        [
-          ["future", "Будущие"],
-          ["current", "Сейчас в аренде"],
-          ["past", "Прошедшие"],
-        ] as const
-      ).map(([k, title]) => (
-        <section key={k} id={`orders-${k}`} className="mt-6 scroll-mt-4">
-          <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            {title} <span className="font-normal">{orders[k].length}</span>
-          </h2>
-          {orders[k].length === 0 && (
-            <p className="rounded-xl border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">
-              {k === "current" ? "Сейчас автодом никто не арендует." : "Нет заказов."}
-            </p>
-          )}
-          <ul className="space-y-2">
-            {orders[k].map((o) => (
-              <li key={o.key}>
-                <button
-                  onClick={() => setOrder(o.key)}
-                  className={`flex w-full items-center gap-3 rounded-2xl border p-4 text-left ${k === "current" ? "border-primary bg-primary/10" : "border-border"}`}
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="truncate text-base font-semibold">{o.name}</span>
-                      <span
-                        className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${o.badgeCls}`}
-                      >
-                        {o.badge}
-                      </span>
-                    </span>
-                    <span className="mt-0.5 block text-sm text-muted-foreground">
-                      {fmtDay(o.start)} → {fmtDay(o.end)} · {nights(o.start, o.end)} ноч.
-                      {showVehicle ? ` · ${vehicleName(o.vehicleId)}` : ""}
-                    </span>
-                    <span
-                      className={`mt-0.5 block text-sm ${o.todo ? "text-amber-500" : "text-muted-foreground"}`}
-                    >
-                      {o.hint}
-                    </span>
-                  </span>
-                  <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+            <button onClick={() => setReviewsOpen(true)} className={rowLink}>
+              <span>
+                <span className="font-semibold">Оценки гостей</span>
+                <span className="block text-xs text-muted-foreground">
+                  Ответы на письмо после поездки: оценка 0–10 и что улучшить
+                </span>
+              </span>
+              <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+            </button>
 
-      {orders.cancelled.length > 0 && (
-        <details className="mt-6 text-sm">
-          <summary className="cursor-pointer text-muted-foreground">
-            Отменённые ({orders.cancelled.length})
-          </summary>
-          <ul className="mt-2 space-y-2">
-            {orders.cancelled.map((o) => (
-              <li key={o.key}>
-                <button
-                  onClick={() => setOrder(o.key)}
-                  className="flex w-full items-center justify-between rounded-xl border border-border px-4 py-2.5 text-left text-muted-foreground"
-                >
-                  <span className="truncate">
-                    {o.name} · {fmtDay(o.start)}
-                  </span>
-                  <ChevronRight className="h-4 w-4 shrink-0" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-
-      <button
-        onClick={() => setRegisterOpen(true)}
-        className="mt-10 flex w-full items-center justify-between rounded-xl border border-border px-4 py-3 text-left text-sm"
-      >
-        <span>
-          <span className="font-semibold">Журнал аренд (МВД)</span>
-          <span className="block text-xs text-muted-foreground">
-            Для полиции: все подписанные договоры, скачать для Excel
-          </span>
-        </span>
-        <ChevronRight className="h-5 w-5 text-muted-foreground" />
-      </button>
-
-      <button
-        onClick={() => setReviewsOpen(true)}
-        className="mt-3 flex w-full items-center justify-between rounded-xl border border-border px-4 py-3 text-left text-sm"
-      >
-        <span>
-          <span className="font-semibold">Оценки гостей</span>
-          <span className="block text-xs text-muted-foreground">
-            Ответы на письмо после поездки: оценка 0–10 и что улучшить
-          </span>
-        </span>
-        <ChevronRight className="h-5 w-5 text-muted-foreground" />
-      </button>
-
-      {/* Rarely needed: everything that is set up once. */}
-      <details className="mt-10 rounded-xl border border-border p-3 text-sm">
-        <summary className="cursor-pointer font-semibold text-muted-foreground">Настройки</summary>
-        {feeds.length > 0 && (
-          <details className="mt-4 rounded-xl border border-border p-3 text-sm">
-            <summary className="cursor-pointer font-semibold">
-              Календарь броней сайта (для Yescapa)
-            </summary>
-            <p className="mt-2 text-muted-foreground">
-              Закрытая ссылка: вставьте её в Yescapa (импорт календаря) или в календарь телефона.
-              Никому больше не передавайте — по ней видны даты всех броней.
-              {feeds.length > 1
-                ? " У каждого автодома своя ссылка: вставьте её в объявление этого автодома."
-                : ""}
-            </p>
-            {feeds.map((f) =>
-              f.url ? (
-                <div key={f.id} className="mt-2">
-                  {feeds.length > 1 && (
-                    <p className="mb-1 text-xs text-muted-foreground">{f.label}</p>
+            {/* Rarely needed: everything that is set up once. */}
+            <details className={`${panel} text-sm`}>
+              <summary
+                className={`cursor-pointer py-3 font-semibold text-muted-foreground ${focusRing}`}
+              >
+                Настройки
+              </summary>
+              {feeds.length > 0 && (
+                <details className="mt-4 rounded-xl border border-border p-3 text-sm">
+                  <summary className={`cursor-pointer py-3 font-semibold ${focusRing}`}>
+                    Календарь броней сайта (для Yescapa)
+                  </summary>
+                  <p className="mt-2 text-muted-foreground">
+                    Закрытая ссылка: вставьте её в Yescapa (импорт календаря) или в календарь
+                    телефона. Никому больше не передавайте — по ней видны даты всех броней.
+                    {feeds.length > 1
+                      ? " У каждого автодома своя ссылка: вставьте её в объявление этого автодома."
+                      : ""}
+                  </p>
+                  {feeds.map((f) =>
+                    f.url ? (
+                      <div key={f.id} className="mt-2">
+                        {feeds.length > 1 && (
+                          <p className="mb-1 text-xs text-muted-foreground">{f.label}</p>
+                        )}
+                        <div className="flex gap-2">
+                          <input
+                            readOnly
+                            value={f.url}
+                            className="w-full rounded-md border border-border bg-background px-2 py-1 text-xs"
+                            onFocus={(e) => e.currentTarget.select()}
+                          />
+                          <button
+                            className={btn}
+                            onClick={() => {
+                              void navigator.clipboard?.writeText(f.url || "");
+                              setNotice({ kind: "ok", text: "Ссылка на календарь скопирована." });
+                            }}
+                          >
+                            Копировать
+                          </button>
+                        </div>
+                      </div>
+                    ) : null,
                   )}
-                  <div className="flex gap-2">
-                    <input
-                      readOnly
-                      value={f.url}
-                      className="w-full rounded-md border border-border bg-background px-2 py-1 text-xs"
-                      onFocus={(e) => e.currentTarget.select()}
-                    />
-                    <button
-                      className={btn}
-                      onClick={() => {
-                        void navigator.clipboard?.writeText(f.url || "");
-                        setNotice({ kind: "ok", text: "Ссылка на календарь скопирована." });
-                      }}
-                    >
-                      Копировать
-                    </button>
-                  </div>
-                </div>
-              ) : null,
-            )}
-          </details>
-        )}
-
-        {me?.staff && (
-          <details className="mt-4 rounded-xl border border-border p-3 text-sm">
-            <summary className="cursor-pointer font-semibold">Доступ к админке</summary>
-            <p className="mt-2 text-muted-foreground">
-              Только для просмотра. Меняется в Vercel: ADMIN_EMAILS и MANAGER_EMAILS.
-            </p>
-            <ul className="mt-2 space-y-1">
-              {me.staff.admins.map((e) => (
-                <li key={`a-${e}`}>
-                  {e} · <span className="text-muted-foreground">владелец, всё</span>
-                </li>
-              ))}
-              {me.staff.managers.map((m) => (
-                <li key={`m-${m.email}`}>
-                  {m.email} ·{" "}
-                  <span className="text-muted-foreground">
-                    менеджер: {m.vehicleIds.map(vehicleName).join(", ")}
-                  </span>
-                </li>
-              ))}
-              {me.staff.token && (
-                <li className="text-muted-foreground">+ общий токен ADMIN_TOKEN (полный доступ)</li>
+                </details>
               )}
-            </ul>
-          </details>
-        )}
 
-        {me?.role === "owner" && (
-          <OwnerSignature
-            api={api}
-            has={!!me.ownerSignature}
-            name={me.ownerSignerName || "Ivakhnenko Sergii"}
-            onSaved={(ok) =>
-              setNotice(
-                ok
-                  ? { kind: "ok", text: "Подпись сохранена." }
-                  : { kind: "err", text: "Не удалось сохранить подпись." },
-              )
-            }
+              {me?.staff && (
+                <details className="mt-4 rounded-xl border border-border p-3 text-sm">
+                  <summary className={`cursor-pointer py-3 font-semibold ${focusRing}`}>
+                    Доступ к админке
+                  </summary>
+                  <p className="mt-2 text-muted-foreground">
+                    Только для просмотра. Меняется в Vercel: ADMIN_EMAILS и MANAGER_EMAILS.
+                  </p>
+                  <ul className="mt-2 space-y-1">
+                    {me.staff.admins.map((e) => (
+                      <li key={`a-${e}`}>
+                        {e} · <span className="text-muted-foreground">владелец, всё</span>
+                      </li>
+                    ))}
+                    {me.staff.managers.map((m) => (
+                      <li key={`m-${m.email}`}>
+                        {m.email} ·{" "}
+                        <span className="text-muted-foreground">
+                          менеджер: {m.vehicleIds.map(vehicleName).join(", ")}
+                        </span>
+                      </li>
+                    ))}
+                    {me.staff.token && (
+                      <li className="text-muted-foreground">
+                        + общий токен ADMIN_TOKEN (полный доступ)
+                      </li>
+                    )}
+                  </ul>
+                </details>
+              )}
+
+              {me?.role === "owner" && (
+                <OwnerSignature
+                  api={api}
+                  has={!!me.ownerSignature}
+                  name={me.ownerSignerName || "Ivakhnenko Sergii"}
+                  onSaved={(ok) =>
+                    setNotice(
+                      ok
+                        ? { kind: "ok", text: "Подпись сохранена." }
+                        : { kind: "err", text: "Не удалось сохранить подпись." },
+                    )
+                  }
+                />
+              )}
+
+              <GmailSetup
+                setup={importSetup}
+                onCopied={() => setNotice({ kind: "ok", text: "Код скрипта скопирован." })}
+              />
+            </details>
+          </div>
+        ) : !loaded ? (
+          waiting
+        ) : section === "bookings" ? (
+          <>
+            <ImportsPanel
+              imports={imports}
+              onUse={(d) => applyParsed(d.parsed, d.id, d.vehicleId)}
+              onDismiss={(d) => void dismissImport(d)}
+            />
+            <BookingsScreen
+              today={today}
+              orders={orders}
+              vehicles={vehicles}
+              vehicleName={vehicleName}
+              filter={filter}
+              onFilter={setFilter}
+              selected={selected}
+              onSelect={setSelected}
+              onOpen={setOrder}
+              onAction={runAction}
+              onNew={openNewOrder}
+              onYescapa={openYescapa}
+            />
+          </>
+        ) : section === "calendar" ? (
+          <CalendarScreen
+            orders={orders}
+            blocks={blocks}
+            blocksFailed={blocksFailed}
+            vehicles={vehicles}
+            offset={calOffset}
+            onOffset={setCalOffset}
+            onNew={openNewOrder}
+            onOpen={setOrder}
+          />
+        ) : (
+          <TodayScreen
+            today={today}
+            orders={orders}
+            tasks={tasksOf(orders, imports, today)}
+            blocks={blocks}
+            blocksFailed={blocksFailed}
+            vehicles={vehicles}
+            onTask={runTask}
+            onOpen={setOrder}
+            onNew={openNewOrder}
+            onYescapa={openYescapa}
           />
         )}
-
-        <GmailSetup
-          setup={importSetup}
-          onCopied={() => setNotice({ kind: "ok", text: "Код скрипта скопирован." })}
-        />
-      </details>
-    </main>
+      </main>
+    </div>
   );
 }
