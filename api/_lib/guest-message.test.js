@@ -4,7 +4,7 @@ import { SESSION_COOKIE, newSession, sealValue } from "./auth.js";
 import { createContractHandlers } from "./contract-handlers.js";
 import { createMemoryContractStore } from "./contracts.js";
 import { postToResend } from "./email.js";
-import { buildGuestMessage } from "./guest-message.js";
+import { buildGuestMessage, cleanMessage, sendGuestMessage } from "./guest-message.js";
 
 const SECRET = "session-secret";
 const ENV = { ADMIN_EMAILS: "boss@example.com", MANAGER_EMAILS: "partner@example.com:alc-partner" };
@@ -36,13 +36,19 @@ function setup({ fail = false } = {}) {
     secret: "otp",
     now: () => 2_000,
   });
+  const get = async (query) => {
+    const r = { code: 0, body: null, setHeader() {}, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } };
+    const cookie = `${SESSION_COOKIE}=${encodeURIComponent(sealValue(newSession({ id: "u".repeat(32), email: "boss@example.com", name: "" }, 1_000), SECRET))}`;
+    await h.admin({ method: "GET", headers: { cookie }, query }, r);
+    return r;
+  };
   const post = async (email, body) => {
     const r = { code: 0, body: null, setHeader() {}, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } };
     const cookie = `${SESSION_COOKIE}=${encodeURIComponent(sealValue(newSession({ id: "u".repeat(32), email, name: "" }, 1_000), SECRET))}`;
     await h.admin({ method: "POST", headers: { cookie, "content-type": "application/json" }, query: {}, body }, r);
     return r;
   };
-  return { post, sent, store };
+  return { post, get, sent, store };
 }
 
 test("message: goes to the address of the order, never to one from the request", async () => {
@@ -53,7 +59,7 @@ test("message: goes to the address of the order, never to one from the request",
   assert.equal(sent[0].to, "ann@example.com");
   assert.equal(sent[0].language, "de");
   const { contract } = await store.get(VLC);
-  assert.deepEqual(contract.audit, [{ t: 2_000, ev: "message", by: "boss@example.com", subject: "Pickup" }]);
+  assert.deepEqual(contract.audit, [{ t: 2_000, ev: "message", by: "boss@example.com", subject: "Pickup", sendId: FORM.sendId }]);
 });
 
 test("message: a site booking without a contract", async () => {
@@ -120,4 +126,43 @@ test("postToResend: the idempotency key goes in the header", async () => {
   assert.equal(headers["Idempotency-Key"], "k1");
   await postToResend({ to: "a" }, { fetchImpl });
   assert.equal("Idempotency-Key" in headers, false);
+});
+
+test("message: a repeat after a lost answer is neither sent nor recorded again", async () => {
+  const { post, sent, store } = setup();
+  assert.equal((await post("boss@example.com", { ...FORM, id: VLC })).code, 200);
+  assert.equal((await post("boss@example.com", { ...FORM, id: VLC })).code, 200);
+  assert.equal(sent.length, 1);
+  assert.equal((await store.get(VLC)).contract.audit.length, 1);
+  assert.equal((await post("boss@example.com", { ...FORM, id: VLC, sendId: "fedcba9876543210" })).code, 200);
+  assert.equal(sent.length, 2);
+});
+
+test("message: the history note never overwrites a contract that changed meanwhile", async () => {
+  const { post, store } = setup();
+  const { etag } = await store.get(VLC);
+  const save = store.save;
+  let used;
+  store.save = async (contract, opts) => ((used = opts?.etag), save.call(store, contract, opts));
+  await post("boss@example.com", { ...FORM, id: VLC });
+  assert.ok(etag);
+  assert.equal(used, etag);
+});
+
+test("message: the order history shows who wrote and the subject", async () => {
+  const { post, get } = setup();
+  await post("boss@example.com", { ...FORM, id: VLC });
+  const { audit } = (await get({ id: VLC, detail: "1" })).body.contract;
+  assert.deepEqual(audit, [{ t: 2_000, ev: "message", by: "boss@example.com", subject: "Pickup" }]);
+});
+
+test("cleanMessage: a line break in the subject becomes a space", () => {
+  assert.equal(cleanMessage({ ...FORM, subject: " Hi\r\nBcc: x@example.com " }).subject, "Hi Bcc: x@example.com");
+});
+
+test("sendGuestMessage: the sendId is the idempotency key", async () => {
+  const calls = [];
+  const send = async (body, opts) => calls.push({ to: body.to, opts });
+  await sendGuestMessage({ email: "g@example.com" }, FORM, { staff: { role: "owner" }, send });
+  assert.deepEqual(calls, [{ to: "g@example.com", opts: { idempotencyKey: `guest-message/${FORM.sendId}` } }]);
 });

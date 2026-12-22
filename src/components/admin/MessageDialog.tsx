@@ -40,6 +40,7 @@ export function MessageDialog({
   onSent: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const first = useRef<HTMLInputElement>(null);
   const [subject, setSubject] = useState("");
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -51,6 +52,7 @@ export function MessageDialog({
 
   useEffect(() => {
     dialog.current?.showModal();
+    first.current?.focus();
   }, []);
 
   const edit = (set: (v: string) => void) => (v: string) => {
@@ -58,14 +60,18 @@ export function MessageDialog({
     set(v);
   };
 
+  const unsaved = !done && !!(subject.trim() || text.trim());
+
+  // The browser lets us refuse Esc only once; after that it closes the window by itself.
+  function closedByBrowser() {
+    if (!dialog.current?.isConnected) return;
+    if (sending.current || unsaved) dialog.current.showModal();
+    else onClose();
+  }
+
   function close() {
     if (sending.current) return;
-    if (
-      !done &&
-      (subject.trim() || text.trim()) &&
-      !window.confirm("Закрыть? Текст письма пропадет.")
-    )
-      return;
+    if (unsaved && !window.confirm("Закрыть? Текст письма пропадет.")) return;
     onClose();
   }
 
@@ -95,7 +101,7 @@ export function MessageDialog({
       setError(
         res.status === 401
           ? "Сессия закончилась. Скопируйте текст и войдите снова."
-          : "Письмо не отправлено. Текст сохранен в окне, попробуйте еще раз.",
+          : "Отправка не подтверждена. Нажмите «Отправить» еще раз: второе такое же письмо не уйдет.",
       );
     } catch {
       setError("Нет связи. Нажмите «Отправить» еще раз: второе такое же письмо не уйдет.");
@@ -109,6 +115,7 @@ export function MessageDialog({
     <dialog
       ref={dialog}
       aria-labelledby="message-title"
+      onClose={closedByBrowser}
       onCancel={(e) => {
         e.preventDefault();
         close();
@@ -157,6 +164,7 @@ export function MessageDialog({
           <label className="block text-sm text-muted-foreground">
             Тема
             <input
+              ref={first}
               className={field}
               value={subject}
               onChange={(e) => edit(setSubject)(e.target.value)}

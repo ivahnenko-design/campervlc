@@ -747,6 +747,7 @@ export function OrderView({
                 <li key={i}>
                   {ts(a.t)} · {EVENT[a.ev] || a.ev}
                   {a.subject && ` «${a.subject}»`}
+                  {a.ev === "message" && a.by && ` · ${a.by}`}
                 </li>
               ))}
             </ol>

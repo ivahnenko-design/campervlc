@@ -557,6 +557,8 @@ export function createContractHandlers({
         if (!canSee(staff, target.vehicleId)) return forbidden(res);
         if (!target.email) throw new ContractError("no_email", "The order has no email");
         const message = cleanMessage(body);
+        // The answer to the first request was lost: it is already sent and recorded.
+        if (found?.contract.audit?.some((a) => a.ev === "message" && a.sendId === message.sendId)) return reply(res, 200, { ok: true });
         try {
           await sendMessage(target, message, { staff });
         } catch (err) {
@@ -565,7 +567,7 @@ export function createContractHandlers({
         }
         if (found) {
           // Already sent: a failed note in the history must not look like a failed email.
-          const entry = { t: now(), ev: "message", by: staff.email || "", subject: message.subject };
+          const entry = { t: now(), ev: "message", by: staff.email || "admin-token", subject: message.subject, sendId: message.sendId };
           await store
             .save({ ...found.contract, audit: [...(found.contract.audit || []), entry] }, { etag: found.etag })
             .catch((err) => console.error("guest message not recorded:", err.message));
