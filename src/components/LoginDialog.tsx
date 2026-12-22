@@ -56,6 +56,7 @@ export function LoginDialog() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const googleRef = useRef<HTMLDivElement>(null);
+  const verifying = useRef(false);
   const canPasskey = passkeysSupported();
 
   const fail = (e: unknown, fallback = "default") => {
@@ -125,16 +126,18 @@ export function LoginDialog() {
     }
   }
 
-  async function verify(e: React.FormEvent) {
-    e.preventDefault();
+  async function verify(value: string) {
+    if (verifying.current) return;
+    verifying.current = true;
     setError(null);
     setBusy(true);
     try {
-      const u = await verifyEmailCode(email.trim(), code);
+      const u = await verifyEmailCode(email.trim(), value);
       afterLogin(u.passkeys.length > 0, "email");
     } catch (err) {
       fail(err);
     } finally {
+      verifying.current = false;
       setBusy(false);
     }
   }
@@ -171,7 +174,8 @@ export function LoginDialog() {
 
   return (
     <Dialog open={dialogOpen} onOpenChange={(o) => !o && closeLogin()}>
-      <DialogContent className="max-w-sm">
+      {/* On a phone the window stays at the top, clear of the keyboard. */}
+      <DialogContent className="top-4 max-h-[calc(100dvh-2rem)] max-w-sm translate-y-0 overflow-y-auto sm:top-[50%] sm:translate-y-[-50%]">
         <DialogTitle className="font-display text-xl">
           {step === "passkey"
             ? t("auth.passkey_offer_title")
@@ -241,15 +245,26 @@ export function LoginDialog() {
         )}
 
         {step === "code" && (
-          <form onSubmit={verify} className="space-y-3">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void verify(code);
+            }}
+            className="space-y-3"
+          >
             <input
               className={inputCls}
               inputMode="numeric"
               autoComplete="one-time-code"
-              maxLength={6}
+              readOnly={busy}
               placeholder={t("auth.code_label")}
               value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+              onChange={(e) => {
+                const next = e.target.value.replace(/\D/g, "").slice(0, 6);
+                setCode(next);
+                // The phone keyboard can cover the button: the sixth digit signs in.
+                if (next.length === 6 && next !== code) void verify(next);
+              }}
               autoFocus
             />
             <button
