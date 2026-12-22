@@ -191,11 +191,9 @@ export function buildOrders<R extends OrderRow, B extends OrderBooking>(input: {
 }): Order<R, B>[] {
   const { rows, bookings, actaStatus, today } = input;
   const list: Order<R, B>[] = [];
-  const used = new Set<string>();
   for (const r of rows) {
     const b =
       bookings.find((x) => x.status !== "cancelled" && contractFor(rows, x)?.id === r.id) || null;
-    if (b) used.add(b.id);
     const returned = actaStatus[`${r.id}-checkout`] === "signed";
     const cancelled = r.status === "cancelled";
     list.push({
@@ -223,7 +221,7 @@ export function buildOrders<R extends OrderRow, B extends OrderBooking>(input: {
     });
   }
   for (const b of bookings) {
-    if (used.has(b.id) || contractFor(rows, b)) continue;
+    if (contractFor(rows, b)) continue;
     const cancelled = b.status === "cancelled";
     list.push({
       key: `b:${b.id}`,
