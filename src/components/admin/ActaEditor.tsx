@@ -51,7 +51,6 @@ interface Acta extends Omit<Fields, "odometerKm" | "datetime"> {
   datetime: string | null;
   odometerKm: number | null;
   photos: Photo[];
-  staffEmail: string | null;
   updatedAt: number;
   signatures: null | { staff: { name: string; at: number }; guest: { name: string; at: number } };
   pdf: null | { sha256: string; at: number; size: number };

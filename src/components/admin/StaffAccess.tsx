@@ -185,6 +185,9 @@ export function StaffAccess({
           onSubmit={(e) => {
             e.preventDefault();
             if (!form.vehicleIds.length) return setError(ERROR.vehicle_invalid);
+            const email = form.email.trim().toLowerCase();
+            if (!editing && staff.added?.some((m) => m.email === email))
+              return setError("Такой менеджер уже есть. Нажмите «Изменить» у этой почты.");
             void send(
               { action: "staff_save", ...form },
               `Готово. ${form.name.trim()} входит на campervlc.com/gestor со своей почтой ${form.email.trim()}.`,

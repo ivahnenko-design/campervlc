@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createMemoryManagerStore, resolveStaffLive, staffAccess } from "./managers.js";
+import { createManagerStore, createMemoryManagerStore, resolveStaffLive, saveManager, staffAccess } from "./managers.js";
 import { SESSION_COOKIE, newSession, sealValue } from "./auth.js";
 import { createMemoryContractStore } from "./contracts.js";
 import { createContractHandlers } from "./contract-handlers.js";
@@ -10,14 +10,15 @@ const SECRET = "session-secret";
 const cookieFor = (email) => `${SESSION_COOKIE}=${encodeURIComponent(sealValue(newSession({ id: "u".repeat(32), email, name: "" }, 1_000), SECRET))}`;
 const ADD = { action: "staff_save", email: " New@Example.com ", name: " Ana  Ruiz ", vehicleIds: ["alc-partner"] };
 
-function setup(managers = createMemoryManagerStore()) {
+function setup(managers = createMemoryManagerStore(), bookings = []) {
   const h = createContractHandlers({
     store: createMemoryContractStore([
       { id: "aaaaaaaaaaaa", vehicleId: "vlc-yearling", status: "pending", guestName: "Ann", email: "a@x.com", startDate: "2027-01-01", endDate: "2027-01-03", createdAt: 3, audit: [] },
-      { id: "cccccccccccc", vehicleId: "alc-partner", status: "pending", guestName: "Pat", email: "p@x.com", startDate: "2027-03-01", endDate: "2027-03-03", createdAt: 1, audit: [] },
+      { id: "cccccccccccc", vehicleId: "alc-partner", status: "pending", guestName: "Pat", email: "p@x.com", startDate: "2027-03-01", endDate: "2027-03-03", createdAt: 1, audit: [{ t: 1, ev: "message", by: "boss@example.com" }] },
     ]),
     provider: { name: "own", invite: async () => {} },
     managers,
+    listBookings: async () => bookings,
     adminToken: "tok",
     sessionSecret: SECRET,
     env: ENV,
@@ -90,4 +91,42 @@ test("list not readable: people from the settings keep working, others get an er
   const me = await call("boss@example.com", "GET", { query: { view: "me" } });
   assert.deepEqual([me.code, me.body.staff.added], [200, null]);
   assert.equal(await staffAccess({ headers: {} }, { store: broken, adminToken: "tok", sessionSecret: SECRET, env: ENV, now: 2_000 }), null);
+});
+
+test("real store: the first save only if the file is new, later ones only if unchanged", async () => {
+  const puts = [];
+  let saved = null;
+  const blob = {
+    readJson: async () => saved,
+    put: async (path, data, options) => void puts.push([path, data.managers.length, options]),
+  };
+  const store = createManagerStore({ path: "x.json", blob });
+  const add = () => saveManager(store, ADD, { env: ENV, now: 1 });
+  await add();
+  saved = { data: { managers: [] }, etag: "e1" };
+  await add();
+  assert.deepEqual(puts, [
+    ["x.json", 1, { allowOverwrite: false }],
+    ["x.json", 1, { ifMatch: "e1" }],
+  ]);
+  for (const message of ["Precondition failed", "This blob already exists"]) {
+    blob.put = async () => {
+      throw new Error(message);
+    };
+    await assert.rejects(add(), (err) => err.code === "changed" && err.status === 409);
+  }
+});
+
+test("a manager does not see the account e-mails of other staff", async () => {
+  const booking = { id: "cs_1", vehicleId: "alc-partner", status: "confirmed", startDate: "2027-03-01", endDate: "2027-03-03", received: [
+    { id: "1", amount: 10, method: "cash", at: "2027-01-01", by: "boss@example.com", voidedAt: "2027-01-02", voidedBy: "boss@example.com" },
+    { id: "2", amount: 5, method: "cash", at: "2027-01-01", by: "partner@example.com" },
+  ] };
+  const call = setup(createMemoryManagerStore(), [booking]);
+  const seen = async (who) => (await call(who, "GET", { query: { view: "bookings" } })).body.bookings[0].received.map((p) => [p.by, p.voidedBy]);
+  assert.deepEqual(await seen("partner@example.com"), [["коллега", "коллега"], ["partner@example.com", undefined]]);
+  assert.deepEqual(await seen("boss@example.com"), [["boss@example.com", "boss@example.com"], ["partner@example.com", undefined]]);
+  const detail = async (who) => JSON.stringify((await call(who, "GET", { query: { id: "cccccccccccc", detail: "1" } })).body);
+  assert.ok((await detail("boss@example.com")).includes("boss@example.com"));
+  assert.ok(!(await detail("partner@example.com")).includes("boss@example.com"));
 });

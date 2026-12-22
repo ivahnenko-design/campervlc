@@ -272,6 +272,13 @@ export function createContractHandlers({
     if (staff === undefined) return reply(res, 500, { error: "Staff list not readable", code: "internal" });
     if (!staff) return reply(res, 401, { error: "Unauthorized", code: "unauthorized" });
     const owner = staff.role === "owner";
+    // A manager sees "коллега" instead of the account e-mails of other staff.
+    const safe = (view) =>
+      owner
+        ? view
+        : JSON.parse(JSON.stringify(view), (k, v) =>
+            ["by", "voidedBy", "byStaff", "staff"].includes(k) && typeof v === "string" && v !== staff.email ? "коллега" : v,
+          );
     // Cookie-authenticated changes must come from our own page (JSON fetch), not a cross-site form.
     if (staff.via === "session" && req.method === "POST" && !/application\/json/i.test(String(req.headers?.["content-type"] || ""))) {
       return reply(res, 415, { error: "JSON only", code: "bad_content_type" });
@@ -304,7 +311,7 @@ export function createContractHandlers({
           return reply(res, 200, { imports: drafts, setup: owner ? importSetup() : null });
         }
         if (req.query?.view === "bookings") {
-          const rows = visibleTo(staff, await listBookings(), vehicleOf).map(bookingRow).sort((a, b) => (a.startDate < b.startDate ? -1 : 1));
+          const rows = visibleTo(staff, await listBookings(), vehicleOf).map((b) => safe(bookingRow(b))).sort((a, b) => (a.startDate < b.startDate ? -1 : 1));
           return reply(res, 200, { bookings: rows });
         }
         // Days closed by hand (direct rental, service): /gestor.
@@ -392,7 +399,7 @@ export function createContractHandlers({
           if (!found) return reply(res, 404, { error: "Not found", code: "not_found" });
           if (!canSee(staff, vehicleOf(found.contract))) return forbidden(res);
           const draft = await store.getDraft?.(id).catch(() => null);
-          const detail = adminDetail(found.contract);
+          const detail = safe(adminDetail(found.contract));
           if (draft?.data && (!found.contract.staffDraft || draft.at >= found.contract.staffDraft.at)) detail.staffDraft = draft.data;
           return reply(res, 200, { contract: detail, sesOn: !!ses });
         }
@@ -553,12 +560,12 @@ export function createContractHandlers({
         if (action === "ses_send") {
           if (found.contract.ses?.status === "ok") throw new ContractError("ses_done", "Already accepted by the ministry", 409);
           const saved = await sesSend(found.contract, { guest: clean5(body.guestIne), extra: clean5(body.extraIne) });
-          return reply(res, 200, { contract: adminDetail(saved || found.contract) });
+          return reply(res, 200, { contract: safe(adminDetail(saved || found.contract)) });
         }
         const rec = await sesCheckContract(found.contract, { ses, now: now() });
         const saved = await saveSes(found.contract.id, rec);
         if (rec.status === "error" && found.contract.ses?.status !== "error") await onSesProblem(saved, rec).catch(() => {});
-        return reply(res, 200, { contract: adminDetail(saved || found.contract) });
+        return reply(res, 200, { contract: safe(adminDetail(saved || found.contract)) });
       }
       // Owner: past rentals for the register, as contract-shaped records { history: true, ... }.
       if (action === "register_history") {
@@ -583,7 +590,7 @@ export function createContractHandlers({
           entry ? addReceived(b, entry, mark) : voidReceived(b, String(body.paymentId || ""), mark),
           mark.now,
         );
-        return reply(res, 200, { ok: true, booking: bookingRow(saved) });
+        return reply(res, 200, { ok: true, booking: safe(bookingRow(saved)) });
       }
       // Free-text email to the guest. The address always comes from the order itself.
       if (action === "message") {
@@ -707,7 +714,7 @@ export function createContractHandlers({
             verified = { ...verified, ...nextContractNumber(await store.list(), t) };
           }
           await store.save(verified, { etag: found.etag });
-          return reply(res, 200, { contract: adminDetail(verified) });
+          return reply(res, 200, { contract: safe(adminDetail(verified)) });
         }
         if (action === "unverify") {
           // Back to the guest's data (e.g. the guest wants to change something before signing).
@@ -721,7 +728,7 @@ export function createContractHandlers({
             audit: [...found.contract.audit, { t, ev: "unverified", by: staff.email || "admin-token" }],
           };
           await store.save(back, { etag: found.etag });
-          return reply(res, 200, { contract: adminDetail(back) });
+          return reply(res, 200, { contract: safe(adminDetail(back)) });
         }
         if (action === "kiosk") {
           await requireCheckin(found.contract);
@@ -834,7 +841,7 @@ export function createContractHandlers({
             console.error("ministry report failed:", err.message);
           }
         }
-        return reply(res, 200, { contract: adminDetail(latest), emailed: emails.length > 0 && emails.every((x) => x === "fulfilled") });
+        return reply(res, 200, { contract: safe(adminDetail(latest)), emailed: emails.length > 0 && emails.every((x) => x === "fulfilled") });
       }
       return reply(res, 400, { error: "Unknown action", code: "bad_action" });
     } catch (err) {
@@ -876,7 +883,7 @@ export function createContractHandlers({
     const owner = staff.role === "owner";
     return {
       owner,
-      name: owner ? ownerSignerName : "",
+      name: owner ? ownerSignerName : staff.name || "",
       storedSignature: owner ? !!(await store.getOwnerSignature?.().catch(() => null)) : false,
     };
   }

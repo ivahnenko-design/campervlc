@@ -1060,39 +1060,44 @@ function Admin() {
       {mailDialog}
       {payDialog}
       <main className="min-w-0 flex-1 space-y-4 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 lg:px-7 lg:pb-16">
-        <div className="flex items-center justify-between gap-2">
-          <p className="min-w-0 break-words text-xs text-muted-foreground">
-            {me?.email && (
-              <>
-                {me.email} ·{" "}
-                {me.role === "owner"
-                  ? "владелец"
-                  : `менеджер: ${myVehicles.map((v) => v.city).join(", ") || "нет машин"}`}
-              </>
-            )}
-            {me?.role === "manager" && (
-              <>
-                {" · "}
-                <a href="/gestor" className="underline">
-                  простой вид
-                </a>
-              </>
-            )}
-          </p>
-          <div className="flex shrink-0 gap-2">
-            <button
-              className={`${btn} w-11 px-0`}
-              onClick={() => void load()}
-              disabled={loading}
-              aria-label="Обновить"
-            >
-              <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-            </button>
-            <button className={`${btn} w-11 px-0`} onClick={logout} aria-label="Выйти">
-              <LogOut className="h-4 w-4" />
-            </button>
+        {/* Account and log out live in "Еще"; the today screen has its own header. */}
+        {section !== "today" && (
+          <div className="flex items-center justify-between gap-2">
+            <p className="min-w-0 break-words text-xs text-muted-foreground">
+              {me?.email && (
+                <>
+                  {me.email} ·{" "}
+                  {me.role === "owner"
+                    ? "владелец"
+                    : `менеджер: ${myVehicles.map((v) => v.city).join(", ") || "нет машин"}`}
+                </>
+              )}
+              {me?.role === "manager" && (
+                <>
+                  {" · "}
+                  <a href="/gestor" className="underline">
+                    простой вид
+                  </a>
+                </>
+              )}
+            </p>
+            <div className="flex shrink-0 gap-2">
+              <button
+                className={`${btn} w-11 px-0`}
+                onClick={() => void load()}
+                disabled={loading}
+                aria-label="Обновить"
+              >
+                <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+              </button>
+              {section === "more" && (
+                <button className={btn} onClick={logout}>
+                  <LogOut className="h-4 w-4" /> Выйти
+                </button>
+              )}
+            </div>
           </div>
-        </div>
+        )}
 
         {notice && (
           <div role="status" className="sticky top-2 z-20 rounded-lg bg-background">
@@ -1432,6 +1437,8 @@ function Admin() {
             blocks={blocks}
             blocksState={blocksState}
             vehicles={vehicles}
+            loading={loading}
+            onRefresh={() => void load()}
             onTask={runTask}
             onOpen={setOrder}
             onNew={openNewOrder}

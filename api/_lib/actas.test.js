@@ -35,11 +35,12 @@ const CONTRACTS = [
   { id: "dddddddddddd", vehicleId: "vlc-yearling", status: "cancelled", guestName: "Gone", email: "g@x.com", language: "en", startDate: "2027-05-01", endDate: "2027-05-03", createdAt: 3, audit: [] },
 ];
 
-function setup() {
+function setup(managers = null) {
   const actas = createMemoryActaStore();
   const sent = [];
   const h = createActaHandler({
     actas,
+    managers,
     contracts: createMemoryContractStore(CONTRACTS),
     listBookings: async () => [{ id: "b1", bookingRef: "CR-1", vehicleId: "vlc-yearling", status: "confirmed", extraIds: ["cleaning_fee", "km_200", "bbq"], startDate: "2027-03-01", guestEmail: "ann@x.com" }],
     loadDiagram: async () => PNG,
@@ -172,7 +173,7 @@ test("check-in: draft prefilled from the booking, photo, sign -> PDF + 2 emails,
   });
   assert.equal(s.code, 200);
   assert.equal(s.body.acta.kmPlan, "200");
-  assert.equal(s.body.acta.staffEmail, "boss@example.com");
+  assert.ok(!JSON.stringify(s.body).includes("boss@example.com")); // no staff e-mails in answers
 
   const p = await call("boss@example.com", "POST", { body: { action: "photo", contractId: "aaaaaaaaaaaa", kind: "checkin", data: jpgUrl, thumb: jpgUrl, takenAt: NOW - 60_000 } });
   assert.equal(p.code, 200);
@@ -282,4 +283,25 @@ test("a report opens even when the list of names fails to load", async () => {
   const r = await call("boss@example.com", "GET", { query: { contractId: "aaaaaaaaaaaa" } });
   assert.equal(r.code, 200);
   assert.deepEqual(r.body.staffNames, ["Ivakhnenko Sergii"]);
+});
+
+test("a manager added in the admin opens the reports of their camper; names of its team only", async () => {
+  const managers = {
+    read: async () => ({
+      managers: [
+        { email: "new@example.com", name: "Ana Ruiz", vehicleIds: ["alc-partner"] },
+        { email: "val@example.com", name: "Valencia Person", vehicleIds: ["vlc-yearling"] },
+      ],
+    }),
+  };
+  const { call } = setup(managers);
+  const own = await call("new@example.com", "GET", { query: { contractId: "cccccccccccc" } });
+  assert.equal(own.code, 200);
+  assert.deepEqual([own.body.staffNames, own.body.staffDefault], [["Ivakhnenko Sergii", "Ana Ruiz"], "Ana Ruiz"]);
+  assert.equal((await call("new@example.com", "GET", { query: { contractId: "aaaaaaaaaaaa" } })).code, 403);
+  managers.read = async () => {
+    throw new Error("down");
+  };
+  assert.equal((await call("new@example.com", "GET", { query: { contractId: "cccccccccccc" } })).code, 500);
+  assert.equal((await call("boss@example.com", "GET", { query: { contractId: "cccccccccccc" } })).code, 200);
 });

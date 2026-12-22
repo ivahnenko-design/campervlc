@@ -163,8 +163,10 @@ export const newPhotoId = () => randomBytes(8).toString("hex");
 /** What the admin page gets: no signature images, photo ids only. */
 export function actaView(a) {
   if (!a) return null;
+  // Colleagues' account e-mails stay on the server.
+  const { staffEmail: _staffEmail, audit: _audit, ...rest } = a;
   return {
-    ...a,
+    ...rest,
     photos: (a.photos || []).map(({ id, takenAt, size }) => ({ id, takenAt, size })),
     signatures: a.signatures
       ? {

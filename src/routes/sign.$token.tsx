@@ -2059,7 +2059,7 @@ function LessorSign({
 }) {
   const [useStored, setUseStored] = useState(lessor.owner && lessor.storedSignature);
   const [sig, setSig] = useState<string | null>(null);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(lessor.owner ? "" : lessor.name);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState<null | { emailed: boolean }>(null);

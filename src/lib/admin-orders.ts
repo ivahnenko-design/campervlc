@@ -391,6 +391,102 @@ export function handovers(orders: Order[], today: string, days = 14): Handover[]
   return items.sort((a, b) => cmp(a.date, b.date) || cmp(a.time, b.time) || cmp(a.kind, b.kind));
 }
 
+// ── the "today" screen ──────────────────────────────────────────────────────
+
+export interface CamperNow {
+  state: "home" | "out" | "late" | "waiting" | "closed" | "unknown";
+  /** The rental the state is about: with the guest, not returned, not handed over. */
+  order: Order | null;
+  /** Last closed day. */
+  until: string;
+  /** Next pickup, whatever the state. */
+  next: Order | null;
+}
+
+/** Where a camper is now, from signed contracts and return reports. */
+export function camperNow(input: {
+  orders: Order[];
+  blocks: { vehicleId: string; startDate: string; endDate: string }[];
+  vehicleId: string;
+  today: string;
+  /** Part of the data did not load: never claim that the camper is free. */
+  incomplete?: boolean;
+}): CamperNow {
+  const { blocks, vehicleId, today, incomplete } = input;
+  const own = input.orders
+    .filter((o) => !o.cancelled && o.vehicleId === vehicleId)
+    .sort((a, b) => cmp(a.start, b.start) || cmp(a.pickupTime, b.pickupTime));
+  const given = (o: Order) => o.row?.status === "signed";
+  const next = own.find(
+    (o) => !o.returned && (o.start > today || (o.start === today && !given(o))),
+  );
+  const base = { order: null, until: "", next: next || null };
+  const out = own.filter((o) => given(o) && !o.returned && o.start <= today);
+  // The report of an old rental may be missing while the camper is out again.
+  const current = out.filter((o) => o.end >= today).pop();
+  if (current) return { ...base, state: "out", order: current };
+  const late = out.filter((o) => daysBetween(o.end, today) <= RETURN_DAYS).pop();
+  if (late) return { ...base, state: "late", order: late };
+  const waiting = own.find((o) => !given(o) && !o.returned && o.start < today && o.end >= today);
+  if (waiting) return { ...base, state: "waiting", order: waiting };
+  const block = blocks
+    .filter((b) => b.vehicleId === vehicleId && b.startDate <= today && b.endDate >= today)
+    .sort((a, b) => cmp(b.endDate, a.endDate))[0];
+  if (block) return { ...base, state: "closed", until: block.endDate };
+  return { ...base, state: incomplete ? "unknown" : "home" };
+}
+
+export interface Agenda {
+  now: Task[];
+  days: { handover: Handover; task: Task | null }[];
+  /** Not urgent and without a line in `days`. */
+  later: Task[];
+}
+
+/** Every thing to do once: urgent tasks, then days, then the rest. */
+export function agendaOf(orders: Order[], tasks: Task[], today: string, days = 14): Agenda {
+  const now = tasks.filter((t) => t.urgency === "now");
+  const soon = tasks.filter((t) => t.urgency === "soon");
+  const list = handovers(orders, today, days)
+    .filter(({ kind, order, date }) => {
+      if (kind === "Возврат") {
+        return (
+          !order.returned && !now.some((t) => t.action === "return" && t.orderKey === order.key)
+        );
+      }
+      if (date !== today) return true;
+      // Today's pickup: already given, or it is among the urgent ones above.
+      return order.row?.status !== "signed" && !now.some((t) => t.orderKey === order.key);
+    })
+    .map((handover) => ({
+      handover,
+      task:
+        handover.kind === "Выдача"
+          ? soon.find((t) => t.orderKey === handover.order.key) || null
+          : null,
+    }));
+  const shown = new Set(list.map((x) => x.task?.id));
+  return { now, days: list, later: soon.filter((t) => !shown.has(t.id)) };
+}
+
+/** What is ready and what is missing before a pickup. */
+export function pickupNote(o: Order): { text: string; ok: boolean } {
+  switch (o.row?.status) {
+    case undefined:
+      return { text: "Договор еще не создан", ok: false };
+    case "pending":
+      return { text: "Анкета не заполнена", ok: false };
+    case "submitted":
+      return { text: "Анкета заполнена", ok: true };
+    case "verified":
+      return { text: "Выдача начата", ok: true };
+    case "guest_signed":
+      return { text: "Нужна ваша подпись", ok: false };
+    default:
+      return { text: "Договор подписан", ok: true };
+  }
+}
+
 // ── timeline ────────────────────────────────────────────────────────────────
 
 /** Bars of one camper for `days` days from `start`; overlapping bars get their own lane. */

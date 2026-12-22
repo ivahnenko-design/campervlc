@@ -238,3 +238,16 @@ test("me marks staff accounts so the menu shows the admin link", async () => {
     assert.equal(me.body.user.staff, staff);
   }
 });
+
+test("the staff list is down: a guest still signs in", async () => {
+  const managers = {
+    read: async () => {
+      throw new Error("down");
+    },
+  };
+  const { call, sent } = setup({ managers, env: {} });
+  await call("email-code", { email: "anna@example.com" });
+  const r = await call("email-verify", { email: "anna@example.com", code: sent[0].code });
+  assert.equal(r.code, 200, JSON.stringify(r.body));
+  assert.equal(r.body.user.staff, undefined);
+});

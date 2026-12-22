@@ -2,7 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   addDays,
+  agendaOf,
   buildOrders,
+  camperNow,
   contractFor,
   filterOrders,
   handovers,
@@ -469,4 +471,85 @@ test("filters: 'all' covers every period and cancelled orders, newest first", ()
     "old",
     "older",
   ]);
+});
+
+test("camperNow: at home, with the guest, late, not handed over, closed", () => {
+  const at = (rows, { acta = {}, blocks = [], incomplete = false, bookings = [] } = {}) => {
+    const c = camperNow({
+      orders: build(rows, bookings, acta),
+      blocks,
+      vehicleId: "van-a",
+      today: TODAY,
+      incomplete,
+    });
+    return [c.state, c.order?.key || null, c.next?.key || null];
+  };
+  const r = (id, status, from, to, over = {}) =>
+    row({ id, status, startDate: day(from), endDate: day(to), ...over });
+  assert.deepEqual(at([]), ["home", null, null]);
+  assert.deepEqual(at([], { incomplete: true }), ["unknown", null, null]);
+  assert.deepEqual(at([r("x", "signed", -1, 2, { vehicleId: "van-b" })]), ["home", null, null]);
+  assert.deepEqual(at([r("x", "cancelled", -1, 2)]), ["home", null, null]);
+  // signed at the pickup: from that moment the camper is with the guest
+  assert.deepEqual(at([r("x", "pending", 0, 2)]), ["home", null, "x"]);
+  assert.deepEqual(at([r("x", "signed", 0, 2)]), ["out", "x", null]);
+  assert.deepEqual(at([r("x", "signed", -3, 0)]), ["out", "x", null]);
+  assert.deepEqual(at([r("x", "signed", -3, 0)], { acta: { "x-checkout": "signed" } }), [
+    "home",
+    null,
+    null,
+  ]);
+  // the owner's case: an old return without a report, the next guest in two days
+  const old = r("old", "signed", -20, -14);
+  assert.deepEqual(at([old, r("n", "pending", 2, 5)]), ["late", "old", "n"]);
+  assert.deepEqual(at([old, r("n", "signed", -1, 5)]), ["out", "n", null]);
+  assert.deepEqual(at([r("x", "signed", -20, -15)]), ["home", null, null]);
+  assert.deepEqual(at([r("x", "submitted", -1, 2)]), ["waiting", "x", null]);
+  assert.deepEqual(at([], { bookings: [booking({ startDate: day(-1) })] }), [
+    "waiting",
+    "b:k1",
+    null,
+  ]);
+  const blocks = [{ vehicleId: "van-a", startDate: day(-1), endDate: day(1) }];
+  assert.deepEqual(at([r("n", "pending", 3, 5)], { blocks }), ["closed", null, "n"]);
+  assert.deepEqual(at([], { blocks: [{ ...blocks[0], vehicleId: "van-b" }] }), [
+    "home",
+    null,
+    null,
+  ]);
+});
+
+test("agendaOf: every thing once", () => {
+  const agenda = (rows, bookings = [], imports = [], acta = {}) => {
+    const orders = build(rows, bookings, acta);
+    const a = agendaOf(orders, tasksOf(orders, imports, TODAY), TODAY);
+    return {
+      now: a.now.map((t) => t.id),
+      days: a.days.map((d) => [d.handover.kind, d.handover.order.key, d.task?.action || null]),
+      later: a.later.map((t) => t.id),
+    };
+  };
+  const r = (id, status, from, to) => row({ id, status, startDate: day(from), endDate: day(to) });
+  // today's pickup is urgent, so only its return is in the days; the reminder sits on its own line
+  assert.deepEqual(agenda([r("a", "pending", 0, 3), r("b", "pending", 5, 8)]), {
+    now: ["pickup:a"],
+    days: [
+      ["Возврат", "a", null],
+      ["Выдача", "b", "remind"],
+      ["Возврат", "b", null],
+    ],
+    later: [],
+  });
+  // handed over today: nothing to give; returned today: nothing to take
+  assert.deepEqual(agenda([r("a", "signed", 0, 3)]).days, [["Возврат", "a", null]]);
+  assert.deepEqual(agenda([r("a", "signed", -3, 0)]), { now: ["return:a"], days: [], later: [] });
+  assert.deepEqual(agenda([r("a", "signed", -3, 0)], [], [], { "a-checkout": "signed" }).days, []);
+  // a signature needed for a later date does not hide that date
+  assert.deepEqual(agenda([r("a", "guest_signed", 4, 6)]).days[0], ["Выдача", "a", null]);
+  // no line in these days: a mail import and a booking far ahead
+  assert.deepEqual(
+    agenda([], [booking({ startDate: day(30), endDate: day(33) })], [{ id: "m", parsed: {} }])
+      .later,
+    ["contract:b:k1", "import:m"],
+  );
 });

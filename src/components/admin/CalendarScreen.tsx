@@ -1,4 +1,4 @@
-// Occupancy by day, one track per camper. <Timeline> is also used on "Сегодня".
+// Occupancy by day, one track per camper.
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { addDays, timeline, type Bar, type Order } from "@/lib/admin-orders";
 import { btn, btnPrimary, fmtDate, fmtDay, focusRing, madridToday, panel } from "./AdminNav";
