@@ -104,6 +104,7 @@ interface Booking {
   depositAmount: number;
   remainingAmount: number;
   received?: Received[];
+  overpaid?: number;
   prepaymentOption: string;
   guestName: string;
   guestEmail: string;
@@ -811,7 +812,7 @@ function Admin() {
     const res = await post({ action: "payment_void", bookingId, paymentId });
     const data = res?.ok ? ((await res.json().catch(() => null)) as { booking: Booking }) : null;
     if (data?.booking) keepBooking(data.booking);
-    else window.alert("Отметка не отменена. Попробуйте еще раз.");
+    else window.alert("Отметка не отменена. Обновите страницу и попробуйте еще раз.");
   }
 
   function runTask(t: Task) {
@@ -944,6 +945,7 @@ function Admin() {
       due={paying.remainingAmount}
       api={api}
       onClose={() => setPaying(null)}
+      onStale={() => void load()}
       onSaved={(b) => {
         keepBooking(b);
         setPaying(null);

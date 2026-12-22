@@ -49,7 +49,7 @@ import { reviewRows } from "./review.js";
 import { BlockError, newBlock } from "./blocks.js";
 import { bookingTarget, cleanMessage, contractTarget } from "./guest-message.js";
 import { bookedDays, pendingChangeDays } from "./availability.js";
-import { balanceDueOf, occupiedDays } from "../../shared/booking-changes.js";
+import { balanceDueOf, occupiedDays, overpaidOf } from "../../shared/booking-changes.js";
 import { addReceived, cleanReceived, updateBooking, voidReceived } from "./received.js";
 
 function reply(res, status, body) {
@@ -158,6 +158,7 @@ function bookingRow(b) {
     // What is really left to collect: received by hand is already taken off.
     remainingAmount: balanceDueOf(b),
     received: b.received || [],
+    overpaid: overpaidOf(b),
     prepaymentOption: b.prepaymentOption,
     guestName: [b.guestFirstName, b.guestLastName].filter(Boolean).join(" "),
     guestEmail: b.guestEmail || "",
@@ -561,6 +562,7 @@ export function createContractHandlers({
         const entry = action === "payment_add" ? cleanReceived(body) : null;
         const saved = await updateBooking(bookings, booking.id, (b) =>
           entry ? addReceived(b, entry, mark) : voidReceived(b, String(body.paymentId || ""), mark),
+          mark.now,
         );
         return reply(res, 200, { ok: true, booking: bookingRow(saved) });
       }

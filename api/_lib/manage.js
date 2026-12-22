@@ -9,6 +9,7 @@ import {
   amountPaidOf,
   applyPlanToBooking,
   balanceDueOf,
+  receivedOf,
   canRemoveExtras,
   canSelfServe,
   hasOpenPendingChange,
@@ -70,7 +71,8 @@ export function bookingView(b, nowMs) {
     vehicleId: vehicleOf(b),
     mountainTrip: b.mountainTrip ?? null,
     totalWithIva: Number(b.totalWithIva) || 0,
-    amountPaid: amountPaidOf(b),
+    // Card and by hand together: with the balance it adds up to the total.
+    amountPaid: Math.round((amountPaidOf(b) + receivedOf(b)) * 100) / 100,
     balanceDue: balanceDueOf(b),
     prepaymentOption: b.prepaymentOption === "full" ? "full" : "deposit",
     promoCode: b.promoCode || null,

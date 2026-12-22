@@ -1,12 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { balanceDueOf, allocateRefund, amountPaidOf } from "../../shared/booking-changes.js";
+import { balanceDueOf, allocateRefund, amountPaidOf, overpaidOf } from "../../shared/booking-changes.js";
 import { SESSION_COOKIE, newSession, sealValue } from "./auth.js";
 import { createContractHandlers } from "./contract-handlers.js";
 import { createMemoryContractStore } from "./contracts.js";
 import { sendSubmittedEmail } from "./contract-email.js";
 import { buildChangeEmails } from "./email.js";
 import { bookingView } from "./manage.js";
+import { voidReceived } from "./received.js";
 import { StoreConflictError, createMemoryStore } from "./store.js";
 
 const SECRET = "session-secret";
@@ -125,4 +126,54 @@ test("the guest filled in the contract: the email opens the pickup of that order
   await sendSubmittedEmail({ id: "abc123", vehicleId: "vlc-yearling", guestName: "Ann", email: "a@x.com", startDate: "2027-05-01" }, { send: async (m) => (mail = m) });
   assert.match(mail.html, /\/admin\/contratos\?id=abc123&amp;start=1"/);
   assert.match(mail.html, /\/admin\/contratos\?id=abc123"/);
+});
+
+test("received: the save is guarded by the version that was read", async () => {
+  const { bookings, post } = setup();
+  const save = bookings.saveBooking;
+  const etags = [];
+  bookings.saveBooking = (b, opts) => (etags.push(opts?.etag), save.call(bookings, b, opts));
+  await post("boss@example.com", ADD);
+  assert.equal(etags.length, 1);
+  assert.ok(etags[0]);
+});
+
+test("received: nothing is written while a refund or cancellation is in progress", async () => {
+  const entry = { id: ADD.paymentId, amount: 100, method: "cash", note: "", at: "x", by: "y" };
+  const locked = booking({ received: [entry], refundLock: { changeId: "cancel-cs_vlc", at: "2027-05-01T08:59:50Z" } });
+  const { bookings, post } = setup([locked]);
+  const add = await post("boss@example.com", { ...ADD, paymentId: "f".repeat(16), amount: 50 });
+  assert.deepEqual([add.code, add.body.code], [409, "busy"]);
+  assert.equal((await post("boss@example.com", { action: "payment_void", bookingId: "cs_vlc", paymentId: ADD.paymentId })).body.code, "busy");
+  assert.deepEqual((await bookings.getBooking("cs_vlc")).booking, JSON.parse(JSON.stringify(locked)));
+});
+
+test("received: a correction after a lost answer is refused, not silently dropped", async () => {
+  const { bookings, post } = setup();
+  await post("boss@example.com", ADD);
+  for (const fix of [{ amount: 300 }, { method: "card" }, { note: "otro" }]) {
+    const r = await post("boss@example.com", { ...ADD, ...fix });
+    assert.deepEqual([r.code, r.body.code], [409, "already_saved"]);
+  }
+  assert.equal((await bookings.getBooking("cs_vlc")).booking.received.length, 1);
+});
+
+test("received: a second undo keeps who undid it first", () => {
+  const b = booking({ received: [{ id: "a", amount: 5, voidedAt: "first", voidedBy: "boss" }] });
+  assert.equal(voidReceived(b, "a", { by: "other", now: 0 }), b);
+});
+
+test("a cheaper trip after the mark: balance not negative, overpayment shown to staff", async () => {
+  const b = booking({ received: [{ id: "a", amount: 500 }] });
+  const at = { startDate: b.startDate, endDate: b.endDate, pickupTime: "11:00", returnTime: "18:00", nights: 3, extraIds: [] };
+  const cheap = { ...b, remainingAmount: 75 };
+  assert.equal(balanceDueOf(cheap), 0);
+  assert.equal(overpaidOf(cheap), 425);
+  const { list } = setup([cheap]);
+  assert.equal((await list("boss@example.com"))[0].overpaid, 425);
+  const side = { ...at, totalWithIva: 575, amountPaid: 500, balanceDue: 75 };
+  const { guest, owner } = buildChangeEmails(cheap, { old: side, new: side, settlement: { type: "none", amount: 0 } });
+  assert.match(owner.html, /€425 more than was left/);
+  assert.match(guest.html, /Paid so far:<\/strong> €1000/);
+  assert.equal(bookingView(cheap, Date.parse("2027-04-01T00:00:00Z")).amountPaid, 1000);
 });

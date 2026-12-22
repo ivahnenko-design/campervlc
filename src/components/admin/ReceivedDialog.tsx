@@ -23,6 +23,9 @@ export const METHOD: Record<string, string> = {
 };
 const ERROR: Record<string, string> = {
   too_much: "Сумма больше остатка. Возможно, оплату уже отметили: обновите страницу.",
+  already_saved:
+    "Первая отметка уже сохранена, новые данные не записаны. Закройте окно и проверьте оплату в заказе.",
+  busy: "Гость сейчас отменяет или меняет бронь. Подождите минуту и проверьте заказ.",
   booking_cancelled: "Бронь отменена, оплату отметить нельзя.",
   bad_amount: "Проверьте сумму: больше нуля, не больше двух знаков после запятой.",
   forbidden: "Это бронь другой машины.",
@@ -40,6 +43,7 @@ export function ReceivedDialog<B>({
   api,
   onClose,
   onSaved,
+  onStale,
 }: {
   bookingId: string;
   name: string;
@@ -47,6 +51,8 @@ export function ReceivedDialog<B>({
   api: (path: string, init?: RequestInit) => Promise<Response>;
   onClose: () => void;
   onSaved: (booking: B) => void;
+  /** The server knows more than this screen: reload the bookings. */
+  onStale: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [amount, setAmount] = useState(String(due).replace(".", ","));
@@ -88,6 +94,7 @@ export function ReceivedDialog<B>({
         onSaved(data.booking);
         return;
       }
+      if (data.code === "already_saved" || data.code === "too_much") onStale();
       setError(ERROR[data.code || ""] || "Не сохранено. Нажмите «Сохранить» еще раз.");
     } catch {
       setError("Нет связи. Нажмите «Сохранить» еще раз: вторая отметка не появится.");

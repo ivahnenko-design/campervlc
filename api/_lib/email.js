@@ -1,6 +1,6 @@
 // Booking-change emails, sent through Resend from info@campervlc.com.
 import { vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
-import { balanceDueOf } from "../../shared/booking-changes.js";
+import { balanceDueOf, overpaidOf, receivedOf } from "../../shared/booking-changes.js";
 import { ownerTo } from "./vehicles.js";
 
 const FROM = "Camper Retreat VLC <info@campervlc.com>";
@@ -70,6 +70,8 @@ function settlementLine(change, booking) {
 export function buildChangeEmails(booking, change) {
   const old = change.old;
   const now = change.new;
+  const byHand = receivedOf(booking);
+  const over = overpaidOf(booking);
   const datesChanged =
     old.startDate !== now.startDate ||
     old.endDate !== now.endDate ||
@@ -95,7 +97,7 @@ export function buildChangeEmails(booking, change) {
       <hr />
       <p><strong>New total (incl. IVA 21%):</strong> €${now.totalWithIva}</p>
       ${retentionLine}
-      <p><strong>Paid so far:</strong> €${now.amountPaid}</p>
+      <p><strong>Paid so far:</strong> €${Math.round((now.amountPaid + byHand) * 100) / 100}</p>
       ${settlementLine(change, booking)}
       <hr />
       <p>See or change your booking: <a href="${manageBookingUrl(booking.bookingRef)}">${manageBookingUrl(booking.bookingRef)}</a></p>
@@ -129,7 +131,9 @@ export function buildChangeEmails(booking, change) {
       <hr />
       <p><strong>Total:</strong> €${old.totalWithIva} → €${now.totalWithIva}</p>
       ${retentionLine}
-      <p><strong>Amount received:</strong> €${old.amountPaid} → €${now.amountPaid}</p>
+      <p><strong>Amount received by card:</strong> €${old.amountPaid} → €${now.amountPaid}</p>
+      ${byHand > 0 ? `<p><strong>Received by hand:</strong> €${byHand}</p>` : ""}
+      ${over > 0 ? `<p style="color:#b42318"><strong>Received by hand €${over} more than was left to pay.</strong> It is not refunded automatically: settle it with the guest.</p>` : ""}
       <p><strong>Balance due on pickup:</strong> €${balanceDueOf(booking, old.balanceDue)} → €${balanceDueOf(booking, now.balanceDue)}</p>
       <p><strong>Settlement:</strong> ${change.settlement.type} €${change.settlement.amount}</p>
       ${stripeIds.length ? `<p><strong>Stripe:</strong> ${esc(stripeIds.join(" · "))}</p>` : ""}

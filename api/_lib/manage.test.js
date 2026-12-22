@@ -123,6 +123,23 @@ test("client-sent totals are ignored: the server prices the change itself", asyn
   assert.ok(r.json.plan.settlement.amount < 99999);
 });
 
+test("money received by hand: the guest sees the balance without it and a change keeps the mark", async () => {
+  clock = NOW;
+  const received = [{ id: "r1", amount: 20, method: "cash", note: "", at: "x", by: "y" }];
+  const plain = setup([makeBooking({ startDate: "2026-10-17", endDate: "2026-10-24", prepaymentOption: "deposit" })]);
+  const { h, store } = setup([makeBooking({ startDate: "2026-10-17", endDate: "2026-10-24", prepaymentOption: "deposit", received })]);
+  const ask = { action: "preview", change: { endDate: "2026-10-21" } };
+  const p0 = (await change(plain.h, "cs_test_1", ask)).json.plan;
+  const p1 = (await change(h, "cs_test_1", ask)).json.plan;
+  assert.equal(p1.newBalanceDue, p0.newBalanceDue - 20);
+  assert.equal(p1.before.balanceDue, p0.before.balanceDue - 20);
+  const r = await change(h, "cs_test_1", { ...ask, action: "apply", changeId: "chg_abcdefgh9", expectedNewTotal: p1.newTotal, confirm: true });
+  assert.equal(r.json.result, "applied");
+  const saved = (await store.getBooking("cs_test_1")).booking;
+  assert.deepEqual(saved.received, received);
+  assert.equal(saved.remainingAmount, p0.newBalanceDue);
+});
+
 test("SCENARIO 2: shorten a 50%-deposit booking 10 days ahead -> no refund, balance on pickup adjusted", async () => {
   clock = NOW; const b = makeBooking({ startDate: "2026-10-17", endDate: "2026-10-24", prepaymentOption: "deposit" });
   const { h, stripe, store } = setup([b]);

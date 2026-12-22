@@ -55,6 +55,8 @@ export interface OrderBooking {
   /** Left to collect, without what is already received by hand. */
   remainingAmount: number;
   received?: Received[];
+  /** Received by hand beyond what was left to pay. */
+  overpaid?: number;
   status?: string;
   guestName: string;
   guestEmail: string;
@@ -461,6 +463,12 @@ export function OrderView({
               <Check className="h-4 w-4" /> Остаток получен
             </button>
           </section>
+        )}
+
+        {booking && !!booking.overpaid && booking.status !== "cancelled" && (
+          <p className="rounded-2xl border border-destructive/50 p-4 text-sm text-destructive">
+            Получено больше, чем нужно, на {money(booking.overpaid)}. Рассчитайтесь с гостем.
+          </p>
         )}
 
         {/* ── client ── */}

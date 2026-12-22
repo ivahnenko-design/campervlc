@@ -3,6 +3,7 @@
 // to the card are computed from those and must never include cash.
 import { balanceDueOf } from "../../shared/booking-changes.js";
 import { ContractError } from "./contracts.js";
+import { refundLockedByOther } from "./manage.js";
 import { StoreConflictError } from "./store.js";
 
 export const RECEIVED_METHODS = ["cash", "card", "transfer", "bizum"];
@@ -23,10 +24,18 @@ export function cleanReceived(body) {
   return { id, amount: Math.round(amount * 100) / 100, method: body.method, note };
 }
 
-/** The booking with one more entry; the same id twice changes nothing (returns the same object). */
+/**
+ * The booking with one more entry; the same request twice changes nothing (returns
+ * the same object). The same id with other content is a correction typed after a
+ * lost answer: it must not look saved.
+ */
 export function addReceived(booking, entry, { by, now }) {
   const list = booking.received || [];
-  if (list.some((r) => r.id === entry.id)) return booking;
+  const saved = list.find((r) => r.id === entry.id);
+  if (saved) {
+    if (["amount", "method", "note"].every((k) => saved[k] === entry[k])) return booking;
+    throw new ContractError("already_saved", "Already saved with other details", 409);
+  }
   if (booking.status === "cancelled")
     throw new ContractError("booking_cancelled", "The booking is cancelled", 409);
   if (entry.amount > balanceDueOf(booking))
@@ -49,10 +58,13 @@ export function voidReceived(booking, id, { by, now }) {
 }
 
 /** Applies `change` to the latest version; a conflicting save is read and tried again. */
-export async function updateBooking(store, id, change) {
+export async function updateBooking(store, id, change, nowMs = Date.now()) {
   for (let round = 0; ; round += 1) {
     const found = await store.getBooking(id);
     if (!found) throw new ContractError("not_found", "Not found", 404);
+    // A cancellation or refund in progress ends with an unguarded write of its own
+    // copy: anything saved meanwhile would be lost.
+    if (refundLockedByOther(found.booking, null, nowMs)) throw new ContractError("busy", "A refund is in progress", 409);
     const next = change(found.booking);
     if (next === found.booking) return next;
     try {

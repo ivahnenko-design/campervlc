@@ -53,6 +53,11 @@ export function balanceDueOf(booking, due = booking.remainingAmount) {
   return Math.max(0, Math.round(((Number(due) || 0) - receivedOf(booking)) * 100) / 100);
 }
 
+/** Received by hand beyond what was left to pay (the trip got cheaper afterwards). */
+export function overpaidOf(booking) {
+  return Math.max(0, Math.round((receivedOf(booking) - (Number(booking.remainingAmount) || 0)) * 100) / 100);
+}
+
 export function pickupTimeOf(booking) {
   return booking.pickupTime || DEFAULT_PICKUP_TIME;
 }
