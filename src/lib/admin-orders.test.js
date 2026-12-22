@@ -248,7 +248,7 @@ test("filters: periods and their order", () => {
   assert.deepEqual(keys({ when: "current" }), ["ends", "now"]);
   assert.deepEqual(keys({ when: "past" }), ["old", "older"]);
   assert.deepEqual(keys({ when: "cancelled" }), ["x2", "x1"]);
-  assert.deepEqual(keys({ when: "todo" }), ["old", "ends"]);
+  assert.deepEqual(keys({ when: "todo" }), ["old", "ends", "near"]); // near: remind, pickup tomorrow
 });
 
 test("filters: camper, source and search", () => {
