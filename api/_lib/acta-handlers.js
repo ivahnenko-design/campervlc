@@ -30,7 +30,8 @@ import {
 import { buildActaPdf } from "./acta-pdf.js";
 import { buildContractWithReturn } from "./contract-pdf.js";
 import { actaFileName } from "./acta-email.js";
-import { adminAccess, adminConfigured, canSee, visibleTo } from "./staff.js";
+import { staffAccess } from "./managers.js";
+import { adminConfigured, canSee, visibleTo } from "./staff.js";
 import { dayRateFor, kmPlanFromExtras } from "../../shared/acta.js";
 import { getVehicle, vehicleOf } from "../../shared/vehicles.js";
 
@@ -55,18 +56,19 @@ export function bookingForContract(contract, bookings) {
 }
 
 /**
- * Names for the employee list of a report: the owner and everyone who signed a
- * report this person may see, newest first. A manager starts with the name they
- * signed with last time (by account e-mail).
+ * Names for the employee list of a report: the owner, the managers of this camper
+ * added in the admin (`team`) and everyone who signed a
+ * report this person may see, newest first. A manager starts with the name the owner
+ * gave them, else the one they signed with last time (by account e-mail).
  */
-export function staffNamesFor(staff, rows, ownerName) {
+export function staffNamesFor(staff, rows, ownerName, team = []) {
   const signed = visibleTo(staff, rows, (a) => a.vehicleId)
     .filter((a) => a.status === "signed" && a.staffName)
     .sort((a, b) => (b.signatures?.staff?.at || 0) - (a.signatures?.staff?.at || 0));
   const own = staff.email ? signed.find((a) => a.signatures?.staff?.email === staff.email) : null;
   return {
-    staffNames: [...new Set([ownerName, ...signed.map((a) => a.staffName)])],
-    staffDefault: staff.role === "owner" ? ownerName : own?.staffName || "",
+    staffNames: [...new Set([ownerName, ...team.map((m) => m.name), ...signed.map((a) => a.staffName)])],
+    staffDefault: staff.role === "owner" ? ownerName : staff.name || own?.staffName || "",
   };
 }
 
@@ -148,6 +150,7 @@ export async function signActa({ actas, loadDiagram = async () => null, contract
 export function createActaHandler({
   actas, // createActaStore()
   contracts, // createContractStore()
+  managers = null, // createManagerStore(): managers added in the admin
   listBookings = async () => [],
   loadDiagram = async () => null, // (vehicle) => Uint8Array PNG or null
   sendEmails = async () => [], // (contract, acta, pdfBytes) => statuses
@@ -227,10 +230,12 @@ export function createActaHandler({
       }
       return reply(res, 200, { acta: actaView(found.acta) });
     }
-    const [checkin, checkout, rows] = await Promise.all([
+    const [checkin, checkout, rows, team] = await Promise.all([
       actas.get(contract.id, "checkin"),
       actas.get(contract.id, "checkout"),
-      actas.list().catch(() => []), // names are only a hint: never block a handover
+      // names are only a hint: never block a handover
+      actas.list().catch(() => []),
+      managers ? managers.read().then((r) => r.managers.filter((m) => m.vehicleIds.includes(vehicleOf(contract)))).catch(() => []) : [],
     ]);
     const v = getVehicle(vehicleOf(contract));
     return reply(res, 200, {
@@ -239,7 +244,7 @@ export function createActaHandler({
       checkin: actaView(checkin?.acta) || null,
       checkout: actaView(checkout?.acta) || null,
       prefill: checkin && checkout ? null : await prefill(contract),
-      ...staffNamesFor(staff, rows, env.CONTRACT_OWNER_SIGNER || "Ivakhnenko Sergii"),
+      ...staffNamesFor(staff, rows, env.CONTRACT_OWNER_SIGNER || "Ivakhnenko Sergii", team),
       dayRate: dayRateFor(contract.endDate, vehicleOf(contract)),
     });
   }
@@ -344,7 +349,8 @@ export function createActaHandler({
   return async function actaHandler(req, res) {
     res.setHeader?.("Cache-Control", "no-store");
     if (!adminConfigured(adminToken, env)) return reply(res, 503, { error: "No admin access is configured", code: "admin_disabled" });
-    const staff = adminAccess(req, { adminToken, sessionSecret, env, now: now() });
+    const staff = await staffAccess(req, { store: managers, adminToken, sessionSecret, env, now: now() }).catch(() => undefined);
+    if (staff === undefined) return reply(res, 500, { error: "Staff list not readable", code: "internal" });
     if (!staff) return reply(res, 401, { error: "Unauthorized", code: "unauthorized" });
     if (staff.via === "session" && req.method === "POST" && !/application\/json/i.test(String(req.headers?.["content-type"] || ""))) {
       return reply(res, 415, { error: "JSON only", code: "bad_content_type" });

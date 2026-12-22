@@ -40,7 +40,8 @@ import { signActa } from "./acta-handlers.js";
 import { signingLink } from "./contract-email.js";
 import { calendarFeedUrl } from "./calendar-key.js";
 import { siteUrl } from "./email.js";
-import { adminAccess, adminConfigured, bookingOfContract, canSee, staffConfig, staffVehicles, visibleTo } from "./staff.js";
+import { ManagerError, removeManager, saveManager, staffAccess } from "./managers.js";
+import { adminConfigured, bookingOfContract, canSee, staffConfig, staffVehicles, visibleTo } from "./staff.js";
 import { activeVehicles, getVehicle, vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
 import { signRuleProblems } from "../../shared/sign-rules.js";
 import { sesSendContract, sesCheckContract } from "./ses.js";
@@ -224,6 +225,7 @@ export function createContractHandlers({
   adminToken,
   sessionSecret = null, // guest-session key: staff log in with their site account
   env = process.env, // ADMIN_EMAILS / MANAGER_EMAILS
+  managers = null, // createManagerStore(): managers added in the admin
   secret,
   ownerSignerName = process.env.CONTRACT_OWNER_SIGNER || "Ivakhnenko Sergii",
   extractDocs = null, // (docs by slot) => {fields, warnings} | null; null: recognition switched off
@@ -234,6 +236,8 @@ export function createContractHandlers({
   onSesProblem = async () => {}, // (contract, ses) => Promise: owner email when the ministry report did not go through
   now = () => Date.now(),
 }) {
+  const whoIs = (req) => staffAccess(req, { store: managers, adminToken, sessionSecret, env, now: now() });
+
   /** Keeps the ministry report state on the contract (latest version). */
   async function saveSes(id, rec) {
     const found = await store.get(id);
@@ -264,7 +268,8 @@ export function createContractHandlers({
   async function admin(req, res) {
     res.setHeader?.("Cache-Control", "no-store");
     if (!adminConfigured(adminToken, env)) return reply(res, 503, { error: "No admin access is configured", code: "admin_disabled" });
-    const staff = adminAccess(req, { adminToken, sessionSecret, env, now: now() });
+    const staff = await whoIs(req).catch(() => undefined);
+    if (staff === undefined) return reply(res, 500, { error: "Staff list not readable", code: "internal" });
     if (!staff) return reply(res, 401, { error: "Unauthorized", code: "unauthorized" });
     const owner = staff.role === "owner";
     // Cookie-authenticated changes must come from our own page (JSON fetch), not a cross-site form.
@@ -279,11 +284,12 @@ export function createContractHandlers({
           return reply(res, 200, {
             role: staff.role,
             email: staff.email,
+            name: staff.name || "",
             via: staff.via,
             vehicles: staffVehicles(staff).map(vehicleRow),
             multiVehicle: activeVehicles().length > 1,
-            // Owner only: who has access, straight from the environment.
-            staff: cfg ? { admins: cfg.admins, managers: cfg.managers, token: !!adminToken } : null,
+            // Owner only: who has access, from the environment and added in the admin.
+            staff: cfg ? { admins: cfg.admins, managers: cfg.managers, added: managers ? await managers.read().then((r) => r.managers, () => null) : [], token: !!adminToken } : null,
             ownerSignature: owner ? !!(await store.getOwnerSignature?.()) : null,
             ownerSignerName: owner ? ownerSignerName : null,
           });
@@ -480,6 +486,19 @@ export function createContractHandlers({
         if (clash.length) return reply(res, 409, { error: "Already booked", code: "dates_booked", dates: clash });
         await blocks.save(block);
         return reply(res, 201, { ok: true, id: block.id });
+      }
+      if (action === "staff_save" || action === "staff_remove") {
+        if (!owner || !managers) return forbidden(res);
+        try {
+          const added =
+            action === "staff_save"
+              ? await saveManager(managers, body, { env, now: now(), by: staff.email || "token" })
+              : await removeManager(managers, body.email);
+          return reply(res, 200, { added });
+        } catch (err) {
+          if (err instanceof ManagerError) return reply(res, err.status, { error: err.code, code: err.code });
+          throw err;
+        }
       }
       if (action === "owner_signature") {
         if (!owner) return forbidden(res);
@@ -842,8 +861,8 @@ export function createContractHandlers({
   }
 
   /** The kiosk (signature in person) only works on a device where staff is logged in. */
-  function requireStaffHere(req, contract) {
-    const staff = adminAccess(req, { adminToken, sessionSecret, env, now: now() });
+  async function requireStaffHere(req, contract) {
+    const staff = await whoIs(req);
     if (!staff || !canSee(staff, vehicleOf(contract))) {
       throw new ContractError("staff_session_required", "Open this page from the admin on the staff device", 403);
     }
@@ -852,7 +871,7 @@ export function createContractHandlers({
 
   /** Staff logged in on this device, for the lessor signature right after the guest's. */
   async function lessorHere(req, contract) {
-    const staff = adminAccess(req, { adminToken, sessionSecret, env, now: now() });
+    const staff = await whoIs(req).catch(() => null);
     if (!staff || !canSee(staff, vehicleOf(contract))) return null;
     const owner = staff.role === "owner";
     return {
@@ -988,7 +1007,7 @@ export function createContractHandlers({
       // ── on the staff device, at pickup (kiosk link from the admin) ──
       if (body.action === "code" || body.action === "sign") {
         if (found.via !== "kiosk") throw new ContractError("in_person_required", "The contract is signed in person at pickup", 403);
-        const staff = requireStaffHere(req, c);
+        const staff = await requireStaffHere(req, c);
         // The kiosk link stays open after the guest signed (for the lessor), not for signing again.
         if (c.status !== "verified") throw new ContractError("not_open", "Already signed by the guest", 409);
         if (body.action === "code") {

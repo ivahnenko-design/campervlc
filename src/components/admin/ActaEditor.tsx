@@ -1288,7 +1288,7 @@ export function ActaEditor({
                 placeholder="Имя и фамилия"
                 aria-label="Имя и фамилия сотрудника"
                 autoComplete="off"
-                autoFocus
+                autoFocus={!f.staffName} // chosen by hand, not opened with a draft name
                 onChange={(e) => set({ staffName: e.target.value })}
               />
             )}

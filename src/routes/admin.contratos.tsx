@@ -25,6 +25,7 @@ import { GuestReviews } from "@/components/admin/GuestReviews";
 import { createFileRoute } from "@tanstack/react-router";
 import { ActaEditor } from "@/components/admin/ActaEditor";
 import { OwnerSignature } from "@/components/admin/OwnerSignature";
+import { StaffAccess, type StaffList } from "@/components/admin/StaffAccess";
 import { HandoverWizard } from "@/components/admin/HandoverWizard";
 import { OrderView } from "@/components/admin/OrderView";
 import {
@@ -126,11 +127,9 @@ interface Me {
   via: "token" | "session";
   vehicles: { id: string; name: string; city: string; plate: string; label: string }[];
   multiVehicle: boolean;
-  staff: null | {
-    admins: string[];
-    managers: { email: string; vehicleIds: string[] }[];
-    token: boolean;
-  };
+  staff: StaffList | null;
+  /** Name given by the owner to a manager added in the admin. */
+  name?: string;
   ownerSignature?: boolean | null;
   ownerSignerName?: string | null;
 }
@@ -879,7 +878,7 @@ function Admin() {
               У аккаунта <strong>{auth.user?.email}</strong> нет доступа к админке.
             </p>
             <p className="mt-2 text-muted-foreground">
-              Попросите владельца добавить этот e-mail в ADMIN_EMAILS или MANAGER_EMAILS, либо
+              Попросите владельца добавить эту почту: «Еще» → «Настройки» → «Доступ к админке», либо
               войдите другим аккаунтом.
             </p>
             <button className={`${btn} mt-4`} onClick={logout}>
@@ -981,6 +980,7 @@ function Admin() {
         owner={me?.role === "owner"}
         ownerHasSignature={!!me?.ownerSignature}
         ownerName={me?.ownerSignerName || ""}
+        staffName={me?.name || ""}
         onOpenActa={() => setActaOpen({ contractId: wizard, kind: "checkin" })}
         onPdf={() => void pdf(wizard)}
         onClose={() => {
@@ -1355,34 +1355,15 @@ function Admin() {
               )}
 
               {me?.staff && (
-                <details className="mt-4 rounded-xl border border-border p-3 text-sm">
-                  <summary className={`cursor-pointer py-3 font-semibold ${focusRing}`}>
-                    Доступ к админке
-                  </summary>
-                  <p className="mt-2 text-muted-foreground">
-                    Только для просмотра. Меняется в Vercel: ADMIN_EMAILS и MANAGER_EMAILS.
-                  </p>
-                  <ul className="mt-2 space-y-1">
-                    {me.staff.admins.map((e) => (
-                      <li key={`a-${e}`}>
-                        {e} · <span className="text-muted-foreground">владелец, всё</span>
-                      </li>
-                    ))}
-                    {me.staff.managers.map((m) => (
-                      <li key={`m-${m.email}`}>
-                        {m.email} ·{" "}
-                        <span className="text-muted-foreground">
-                          менеджер: {m.vehicleIds.map(vehicleName).join(", ")}
-                        </span>
-                      </li>
-                    ))}
-                    {me.staff.token && (
-                      <li className="text-muted-foreground">
-                        + общий токен ADMIN_TOKEN (полный доступ)
-                      </li>
-                    )}
-                  </ul>
-                </details>
+                <StaffAccess
+                  staff={me.staff}
+                  vehicles={me.vehicles}
+                  vehicleName={vehicleName}
+                  api={api}
+                  onChange={(added) =>
+                    setMe((m) => (m?.staff ? { ...m, staff: { ...m.staff, added } } : m))
+                  }
+                />
               )}
 
               {me?.role === "owner" && (

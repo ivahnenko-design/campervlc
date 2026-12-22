@@ -263,7 +263,10 @@ export function LoginDialog() {
                 const next = e.target.value.replace(/\D/g, "").slice(0, 6);
                 setCode(next);
                 // The phone keyboard can cover the button: the sixth digit signs in.
-                if (next.length === 6 && next !== code) void verify(next);
+                // A stray extra digit in a full code must not use up an attempt.
+                const typed = (e.nativeEvent as InputEvent).inputType === "insertText";
+                if (next.length === 6 && next !== code && !(typed && code.length === 6))
+                  void verify(next);
               }}
               autoFocus
             />

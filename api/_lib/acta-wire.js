@@ -1,5 +1,6 @@
 // Wires the handover-report handler to the real Blob store, Resend and the site.
 import { createActaHandler } from "./acta-handlers.js";
+import { createManagerStore } from "./managers.js";
 import { createActaStore } from "./actas.js";
 import { sendActaEmails } from "./acta-email.js";
 import { createContractStore } from "./contracts.js";
@@ -16,6 +17,7 @@ async function loadDiagram(vehicle) {
 
 export const actaHandler = createActaHandler({
   actas: createActaStore(),
+  managers: createManagerStore(),
   contracts: createContractStore(),
   listBookings: () => createBlobStore().listBookings(),
   loadDiagram,

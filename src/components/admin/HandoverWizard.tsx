@@ -258,6 +258,7 @@ export function HandoverWizard({
   owner,
   ownerHasSignature,
   ownerName,
+  staffName = "",
   onOpenActa,
   onPdf,
   onClose,
@@ -268,6 +269,8 @@ export function HandoverWizard({
   owner: boolean;
   ownerHasSignature: boolean;
   ownerName: string;
+  /** A manager's own name, to start with. */
+  staffName?: string;
   onOpenActa: () => void;
   onPdf: () => void;
   onClose: () => void;
@@ -296,7 +299,7 @@ export function HandoverWizard({
   const [saved, setSaved] = useState<"idle" | "saving" | "saved">("idle");
   const [sig, setSig] = useState<string | null>(null);
   const [useStored, setUseStored] = useState(owner && ownerHasSignature);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(staffName);
   const [done, setDone] = useState<{ emailed: boolean } | null>(null);
   const dirty = useRef(false);
   const madeUrls = useRef<string[]>([]);

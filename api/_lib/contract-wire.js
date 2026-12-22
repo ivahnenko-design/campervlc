@@ -15,6 +15,7 @@ async function cardOf(paymentIntentId) {
   return { brand: card.brand, last4: card.last4, expMonth: card.exp_month, expYear: card.exp_year, holder: ch.billing_details?.name || "" };
 }
 import { cancelPickupAlert, schedulePickupAlert, sendCodeEmail, sendSignedEmails, sendSubmittedEmail, signingLink, sendSesProblemEmail } from "./contract-email.js";
+import { createManagerStore } from "./managers.js";
 import { createActaStore } from "./actas.js";
 import { extractDocFields } from "./doc-extract.js";
 import { sendGuestMessage } from "./guest-message.js";
@@ -61,6 +62,7 @@ async function checkMemberDiscount(contract) {
 
 export const contractHandlers = createContractHandlers({
   store: createContractStore(),
+  managers: createManagerStore(),
   provider: getSigningProvider(),
   sendCode: (contract, code) => sendCodeEmail(contract, code),
   sendSigned: (contract, pdf, token) =>

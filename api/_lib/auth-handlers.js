@@ -27,7 +27,7 @@ import {
   sessionFromRequest,
   userIdFor,
 } from "./auth.js";
-import { resolveStaff } from "./staff.js";
+import { resolveStaffLive } from "./managers.js";
 
 const ALLOWED_HOSTS = /^(www\.)?campervlc\.com$|^localhost(:\d+)?$|^127\.0\.0\.1(:\d+)?$/;
 
@@ -60,12 +60,14 @@ export function createAuthHandlers({
   discountTaken = async () => false, // (email) => Promise<boolean>
   now = () => Date.now(),
   env = process.env, // ADMIN_EMAILS / MANAGER_EMAILS: staff see the admin link
+  managers = null, // createManagerStore(): managers added in the admin
 }) {
   /** publicUser, with the discount hidden when this mailbox already had it. */
   async function view(user) {
     const pub = publicUser(user);
     if (pub.discountAvailable && (await discountTaken(user.email))) pub.discountAvailable = false;
-    const staff = resolveStaff(user.email, env);
+    // Only the admin link depends on it: a storage error must not break the guest login.
+    const staff = await resolveStaffLive(user.email, env, managers).catch(() => null);
     if (staff) pub.staff = staff.role;
     return pub;
   }
