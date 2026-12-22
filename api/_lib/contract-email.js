@@ -1,5 +1,6 @@
 // Emails of the signing flow, sent through Resend. Guest emails come in
-// es/en/ru/uk/de/it/nl (any other language falls back to English); the owner copy is Spanish.
+// es/en/ru/uk/de/it/nl (any other language falls back to English); the staff copy is in Russian.
+import { ruDay, ruRange } from "./staff-text.js";
 import { postToResend, siteUrl } from "./email.js";
 import { vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
 import { vehicleView } from "./contracts.js";
@@ -407,8 +408,8 @@ export async function sendSignedEmails(contract, pdfBytes, deps = {}) {
     send({
       from: FROM,
       to: ownerOf(contract),
-      subject: `Contrato firmado: ${contract.guestName} (${contract.startDate} → ${contract.endDate})`,
-      html: `<p>Contrato ${esc(contract.number || contract.id)} firmado por ${esc(contract.guestName)} (${esc(contract.email)}). Fuente: ${esc(contract.source)}. Vehículo: ${esc(vehicleLabel(vehicleOf(contract)))}. PDF adjunto.</p>`,
+      subject: `Договор подписан: ${contract.guestName} (${ruRange({ startDate: contract.startDate, endDate: contract.endDate })})`,
+      html: `<p>Договор ${esc(contract.number || contract.id)} подписан.</p><p>Гость: ${esc(contract.guestName)} (${esc(contract.email)})<br/>Откуда бронь: ${esc({ web: "сайт", yescapa: "Yescapa" }[contract.source] || "другое")}<br/>Автодом: ${esc(vehicleLabel(vehicleOf(contract)))}</p><p>PDF во вложении.</p>`,
       attachments: [attachment],
     }),
   ]);
@@ -423,19 +424,19 @@ export async function sendSubmittedEmail(contract, deps = {}) {
   await send({
     from: FROM,
     to: ownerOf(contract),
-    subject: `Datos recibidos: ${name} (${contract.startDate})`,
+    subject: `Гость заполнил анкету: ${name} (выдача ${ruDay(contract.startDate)})`,
     html:
-      `<p>${esc(name)} (${esc(contract.email)}) ha enviado sus datos y las fotos de sus documentos para la recogida del ${esc(contract.startDate)} ${esc(contract.pickupTime || "")}.</p>` +
-      `<p>En la recogida: compara los datos con los documentos originales, rellena el acta de entrega, da el contrato a firmar en tu dispositivo y fírmalo tú.</p>` +
-      `<p><a href="${esc(`${order}&start=1`)}" style="display:inline-block;background-color:${AMBER};background-image:linear-gradient(${AMBER},${AMBER});color:#0B1424;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none">Empezar la entrega&nbsp;→</a></p>` +
-      `<p><a href="${esc(order)}">Ver el pedido</a></p>`,
+      `<p>${esc(name)} (${esc(contract.email)}): пришли данные и фото документов. Выдача ${esc([ruDay(contract.startDate), contract.pickupTime].filter(Boolean).join(" "))}.</p>` +
+      `<p>При выдаче: сверьте данные с оригиналами документов, заполните акт выдачи, дайте гостю подписать договор на вашем телефоне и подпишите сами.</p>` +
+      `<p><a href="${esc(`${order}&start=1`)}" style="display:inline-block;background-color:${AMBER};background-image:linear-gradient(${AMBER},${AMBER});color:#0B1424;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none">Начать выдачу&nbsp;→</a></p>` +
+      `<p><a href="${esc(order)}">Открыть заказ</a></p>`,
   });
 }
 
 const SES_WHY = {
-  needs_data: "faltan datos para el Ministerio del Interior",
-  error: "el Ministerio del Interior ha rechazado la comunicación",
-  failed: "no se pudo conectar con el Ministerio del Interior",
+  needs_data: "не хватает данных для МВД",
+  error: "МВД не приняло данные",
+  failed: "не удалось связаться с МВД",
 };
 /** Owner: the rental could not be reported to the Interior Ministry (SES.HOSPEDAJES, 24 h). */
 export async function sendSesProblemEmail(contract, ses, deps = {}) {
@@ -447,8 +448,8 @@ export async function sendSesProblemEmail(contract, ses, deps = {}) {
   await send({
     from: FROM,
     to: ownerOf(contract),
-    subject: `MIR: ${SES_WHY[ses.status] || "comunicación pendiente"} — ${name} (${contract.startDate})`,
-    html: `<p>Contrato ${esc(contract.number || contract.id)} de ${esc(name)}: ${esc(SES_WHY[ses.status] || ses.status)}.</p>${ses.message ? `<p>${esc(ses.message)}</p>` : ""}${items ? `<ul>${items}</ul>` : ""}<p>Plazo: 24 horas. Corrígelo y vuelve a enviar desde el pedido, bloque «Данные для МВД»: ${esc(siteUrl())}/admin/contratos?id=${esc(contract.id)}</p>`,
+    subject: `МВД: ${SES_WHY[ses.status] || "данные не переданы"}. ${name} (выдача ${ruDay(contract.startDate)})`,
+    html: `<p>Договор ${esc(contract.number || contract.id)}, ${esc(name)}: ${esc(SES_WHY[ses.status] || "данные не переданы")}.</p>${ses.message ? `<p>Ответ системы: ${esc(ses.message)}</p>` : ""}${items ? `<ul>${items}</ul>` : ""}<p>Срок 24 часа. Исправьте данные и отправьте снова в заказе, блок «Данные для МВД»: ${esc(siteUrl())}/admin/contratos?id=${esc(contract.id)}</p>`,
   });
 }
 
@@ -469,14 +470,14 @@ async function sendUnsignedSoonTo(to, rows, deps) {
   const items = rows
     .map(
       (c) =>
-        `<li><strong>${esc(c.startDate)} ${esc(c.pickupTime || "")}</strong> · ${esc(c.guestName)} · ${esc(c.email)}${c.phone ? ` · ${esc(c.phone)}` : ""}${c.bookingRef ? ` · ${esc(c.bookingRef)}` : ""}</li>`,
+        `<li><strong>${esc([ruDay(c.startDate), c.pickupTime].filter(Boolean).join(" "))}</strong> · ${esc(c.guestName)} · ${esc(c.email)}${c.phone ? ` · ${esc(c.phone)}` : ""}${c.bookingRef ? ` · ${esc(c.bookingRef)}` : ""}</li>`,
     )
     .join("");
   await send({
     from: FROM,
     to,
-    subject: `Contratos sin firmar: ${rows.length} recogida(s) en los próximos 2 días`,
-    html: `<p>Estos clientes recogen la autocaravana pronto y todavía no han firmado el contrato:</p><ul>${items}</ul><p>Puedes reenviar el enlace o copiarlo para WhatsApp en ${esc(siteUrl())}/admin/contratos.</p>`,
+    subject: `Договор не подписан, выдача в ближайшие 2 дня: ${rows.length}`,
+    html: `<p>Эти гости скоро забирают автодом, а договор еще не подписан:</p><ul>${items}</ul><p>Отправить ссылку еще раз или скопировать ее для WhatsApp можно в админке: ${esc(siteUrl())}/admin/contratos</p>`,
   });
 }
 
@@ -486,13 +487,13 @@ export function pickupAlertEmail(contract) {
   return {
     from: FROM,
     to: ownerOf(contract),
-    subject: `Через час выдача: ${contract.guestName} (${contract.pickupTime || ""}) — договор не заполнен`,
+    subject: `Через час выдача: ${contract.guestName} (${contract.pickupTime || ""}), договор не заполнен`,
     html:
       `<p>Сегодня в <strong>${esc(contract.pickupTime || "")}</strong> выдача: <strong>${esc(contract.guestName)}</strong>` +
       `${contract.phone ? `, ${esc(contract.phone)}` : ""}${contract.bookingRef ? ` · бронь ${esc(contract.bookingRef)}` : ""}.</p>` +
-      `<p>Клиент сам данные не прислал. Оформление займёт время — начните заранее:</p>` +
+      `<p>Гость не прислал данные сам. Оформление займет время, начните заранее:</p>` +
       `<p><a href="${esc(link)}" style="display:inline-block;background-color:${AMBER};background-image:linear-gradient(${AMBER},${AMBER});color:#0B1424;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none">Начать оформление договора&nbsp;→</a></p>` +
-      `<p style="color:#667085;font-size:13px">Если клиент успеет заполнить сам, это письмо не придёт.</p>`,
+      `<p style="color:#667085;font-size:13px">Если гость успеет заполнить анкету сам, это письмо не придет.</p>`,
   };
 }
 

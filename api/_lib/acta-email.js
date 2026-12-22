@@ -1,5 +1,6 @@
 // Emails with the signed handover report: the guest in the contract language
-// (es/en/de/it/nl/ru/uk, else English) and the camper owner in Spanish.
+// (es/en/de/it/nl/ru/uk, else English) and the camper owner in Russian.
+import { ruRange } from "./staff-text.js";
 import { esc, postToResend } from "./email.js";
 import { ownerTo } from "./vehicles.js";
 import { COMPANY_EMAIL } from "./staff.js";
@@ -90,14 +91,17 @@ export async function sendActaEmails(contract, acta, pdfBytes, deps = {}) {
   }
   const g = guestActaEmail(contract, acta);
   const company = env.CONTRACT_OWNER_EMAIL || COMPANY_EMAIL;
-  const what = acta.kind === "checkin" ? "Acta de entrega" : "Acta de devolución";
+  const what = acta.kind === "checkin" ? "Акт выдачи" : "Акт возврата";
   const results = await Promise.allSettled([
     send({ from: FROM, to: contract.email, reply_to: REPLY_TO, subject: g.subject, html: g.html, attachments }),
     send({
       from: FROM,
       to: ownerTo(acta.vehicleId, company, env),
-      subject: `${what} firmada: ${contract.guestName} (${contract.startDate} → ${contract.endDate})`,
-      html: `<p>${esc(what)} del contrato ${esc(contract.number || contract.id)} firmada por ${esc(acta.guestName)} y ${esc(acta.staffName)}${acta.staffEmail ? ` (${esc(acta.staffEmail)})` : ""}. Vehículo: ${esc(vehicleLabel(acta.vehicleId))}. Km: ${esc(acta.odometerKm)}. Combustible: ${esc(acta.fuel)}/4. PDF adjunto.</p>`,
+      subject: `${what} подписан: ${contract.guestName} (${ruRange({ startDate: contract.startDate, endDate: contract.endDate })})`,
+      html:
+        `<p>${esc(what)} к договору ${esc(contract.number || contract.id)} подписан.</p>` +
+        `<p>Гость: ${esc(acta.guestName)}<br/>От нас: ${esc(acta.staffName)}${acta.staffEmail ? ` (${esc(acta.staffEmail)})` : ""}<br/>Автодом: ${esc(vehicleLabel(acta.vehicleId))}<br/>Пробег: ${esc(acta.odometerKm)} км<br/>Топливо: ${esc(acta.fuel)}/4</p>` +
+        `<p>PDF во вложении.</p>`,
       attachments,
     }),
   ]);

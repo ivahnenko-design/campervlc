@@ -17,6 +17,7 @@ import { releaseHold } from "./_lib/holds.js";
 import { occupiedDays } from "../shared/booking-changes.js";
 import { cityName, vehicleLabel, vehicleOf } from "../shared/vehicles.js";
 import { ownerTo } from "./_lib/vehicles.js";
+import { clashNames, ruDay, ruExtras, ruNights, ruRange } from "./_lib/staff-text.js";
 import { CONFIRMATION_LINE, reviewLang } from "../shared/review-texts.js";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
@@ -100,9 +101,9 @@ async function refundDoubleBooking(booking, clash) {
     console.error("CRITICAL double booking refund FAILED", booking.id, "-", err.message);
   }
   await ownerAlert(
-    `Double booking refunded: ${booking.startDate}–${booking.endDate}`,
-    `<p>A guest paid for dates that were already taken (${esc(clash.join(", "))}). ${refundId ? `The payment was refunded automatically (${esc(refundId)}).` : "<strong>The automatic refund FAILED — refund it in Stripe.</strong>"} No booking was created.</p>
-     <p>Guest: ${esc(booking.guestFirstName)} ${esc(booking.guestLastName)} · ${esc(booking.guestEmail)} · ${esc(booking.guestPhone)}<br/>Camper: ${esc(vehicleLabel(vehicleOf(booking)))}<br/>Stripe session: ${esc(booking.id)}</p>`,
+    `Двойная бронь, деньги возвращаем: ${ruRange({ startDate: booking.startDate, endDate: booking.endDate })}`,
+    `<p>Гость оплатил даты, которые уже заняты (${esc(clash.map(ruDay).join(", "))}). ${refundId ? `Деньги вернули автоматически (${esc(refundId)}).` : "<strong>Автоматический возврат НЕ прошел. Верните деньги в Stripe.</strong>"} Бронь не создана.</p>
+     <p>Гость: ${esc(booking.guestFirstName)} ${esc(booking.guestLastName)} · ${esc(booking.guestEmail)} · ${esc(booking.guestPhone)}<br/>Автодом: ${esc(vehicleLabel(vehicleOf(booking)))}<br/>Платеж в Stripe: ${esc(booking.id)}</p>`,
     booking,
   );
   try {
@@ -149,8 +150,8 @@ async function recordMemberDiscount(booking, memberUserId) {
     const clashes = await createDiscountRegistry({ secret: authSecret() }).markUsed(keys, { bookingId: booking.id });
     if (clashes.length) {
       await ownerAlert(
-        `First-booking discount given twice: ${booking.bookingRef}`,
-        `<p>Booking ${esc(booking.bookingRef)} (${esc(booking.guestFirstName)} ${esc(booking.guestLastName)}) got the 5% first-booking discount, but the same ${esc([...new Set(clashes.map((c) => c.key.split(":")[0]))].join(", "))} already had it on another booking. Two checkouts were probably paid at the same time. You may ask the guest for the difference.</p>`,
+        `Скидка за первую бронь дана дважды: ${booking.bookingRef}`,
+        `<p>По брони ${esc(booking.bookingRef)} (${esc(booking.guestFirstName)} ${esc(booking.guestLastName)}) дана скидка 5% за первую бронь, но по другой брони ее уже получил гость с такими же данными: ${esc(clashNames(clashes))}. Скорее всего, две брони оплатили одновременно. Можно попросить гостя доплатить разницу.</p>`,
         booking,
       );
     }
@@ -272,33 +273,33 @@ async function sendOwnerEmail(booking) {
 
   const isFullPayment = prepaymentOption === "full";
   const lateReturnLine = lateReturnSurcharge
-    ? `<p><strong>Late return surcharge:</strong> €${lateReturnSurcharge} (+${lateReturnHours} h, before IVA)</p>`
+    ? `<p><strong>Доплата за поздний возврат:</strong> ${lateReturnSurcharge} € (+${lateReturnHours} ч, без IVA)</p>`
     : "";
 
   const body = {
     from: "Camper Retreat VLC <info@campervlc.com>",
     to: ownerTo(vehicleOf(booking), process.env.OWNER_EMAIL),
     reply_to: "info@campervlc.com",
-    subject: `New booking: ${`${guestFirstName} ${guestLastName}`.replace(/[\r\n]/g, " ")} · ${bookingRef} · ${startDate}–${endDate}`,
+    subject: `Новая бронь: ${`${guestFirstName} ${guestLastName}`.replace(/[\r\n]/g, " ")} · ${bookingRef} · ${ruRange({ startDate, endDate })}`,
     html: `
-      <h2>New booking received</h2>
-      <p style="font-size:18px"><strong>Booking reference: ${bookingRef}</strong></p>
-      <p><strong>Camper:</strong> ${esc(vehicleLabel(vehicleOf(booking)))}</p>
-      <p><strong>Guest:</strong> ${esc(guestFirstName)} ${esc(guestLastName)}</p>
-      <p><strong>Email:</strong> ${esc(guestEmail)}</p>
-      <p><strong>WhatsApp/Phone:</strong> ${esc(guestPhone)}</p>
-      <p><strong>Dates:</strong> ${formatDateRange(booking)} (${nights} nights)</p>
+      <h2>Новая бронь на сайте</h2>
+      <p style="font-size:18px"><strong>Номер брони: ${bookingRef}</strong></p>
+      <p><strong>Автодом:</strong> ${esc(vehicleLabel(vehicleOf(booking)))}</p>
+      <p><strong>Гость:</strong> ${esc(guestFirstName)} ${esc(guestLastName)}</p>
+      <p><strong>Почта:</strong> ${esc(guestEmail)}</p>
+      <p><strong>Телефон (WhatsApp):</strong> ${esc(guestPhone)}</p>
+      <p><strong>Даты:</strong> ${ruRange(booking)} (${ruNights(nights)})</p>
       ${lateReturnLine}
-      <p><strong>Adults:</strong> ${esc(adults)} · <strong>Children:</strong> ${esc(children)}</p>
-      <p><strong>Extras:</strong> ${esc((extraIds || []).join(", ")) || "none"}</p>${booking.portugalTrip ? `<p><strong>Portugal:</strong> block €${PORTUGAL_HOLD_EUR} on the card at handover</p>` : ""}
-      <p><strong>Message:</strong> ${esc(message) || "—"}</p>
+      <p><strong>Взрослых:</strong> ${esc(adults)} · <strong>Детей:</strong> ${esc(children)}</p>
+      <p><strong>Допы:</strong> ${esc(ruExtras(extraIds))}</p>${booking.portugalTrip ? `<p><strong>Португалия:</strong> при выдаче заблокировать на карте ${PORTUGAL_HOLD_EUR} €</p>` : ""}
+      <p><strong>Сообщение гостя:</strong> ${esc(message) || "нет"}</p>
       <hr />
-      <p><strong>Payment option:</strong> ${isFullPayment ? "100% paid now" : "50% deposit"}</p>
-      <p><strong>Promo code used:</strong> ${esc(promoCode) || "none"}</p>${booking.memberDiscount ? "<p><strong>First-booking discount (login):</strong> yes</p>" : ""}
-      <p><strong>Rental conditions accepted:</strong> ${booking.acceptedTerms ? `yes (version ${booking.termsVersion || "n/a"})` : "not recorded"}</p>
-      <p><strong>Total (incl. IVA):</strong> €${totalWithIva}</p>
-      <p><strong>Amount received:</strong> €${depositAmount}</p>
-      <p><strong>Balance due on pickup:</strong> €${remainingAmount}</p>
+      <p><strong>Оплата:</strong> ${isFullPayment ? "100% сразу" : "предоплата 50%"}</p>
+      <p><strong>Промокод:</strong> ${esc(promoCode) || "нет"}</p>${booking.memberDiscount ? "<p><strong>Скидка за первую бронь (вход на сайт):</strong> есть</p>" : ""}
+      <p><strong>Условия аренды приняты:</strong> ${booking.acceptedTerms ? `да (версия ${booking.termsVersion || "не записана"})` : "не записано"}</p>
+      <p><strong>Всего с IVA:</strong> ${totalWithIva} €</p>
+      <p><strong>Оплачено:</strong> ${depositAmount} €</p>
+      <p><strong>Осталось взять при выдаче:</strong> ${remainingAmount} €</p>
     `,
   };
 
@@ -343,7 +344,7 @@ export default async function handler(req, res) {
             postToResend({
               from: "Camper Retreat VLC <info@campervlc.com>",
               to: process.env.OWNER_EMAIL,
-              subject: "Booking change payment needs attention",
+              subject: "Проверьте оплату изменения брони",
               html: `<p>${text}</p>`,
             }),
           now: () => Date.now(),
@@ -465,8 +466,8 @@ export default async function handler(req, res) {
     } catch (err) {
       console.error("auto contract FAILED for", booking.bookingRef, "-", err.message);
       await ownerAlert(
-        `Contrato no enviado: ${booking.bookingRef}`,
-        `<p>No se pudo crear o enviar el contrato de la reserva <strong>${booking.bookingRef}</strong>. Créalo desde /admin/contratos.</p>`,
+        `Договор не отправлен: ${booking.bookingRef}`,
+        `<p>Не получилось создать или отправить договор по брони <strong>${booking.bookingRef}</strong>. Создайте его в админке: campervlc.com/admin/contratos.</p>`,
         booking,
       ).catch(() => {});
     }

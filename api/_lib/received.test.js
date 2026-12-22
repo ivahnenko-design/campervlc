@@ -123,7 +123,7 @@ test("change emails: the balance counts the money already received", () => {
   const b = booking({ remainingAmount: 600, received: [{ id: "x", amount: 200 }, { id: "y", amount: 50, voidedAt: "z" }] });
   const mails = JSON.stringify(buildChangeEmails(b, { old: side(500), new: side(600), settlement: { type: "none", amount: 0 } }));
   assert.match(mails, /Balance due on pickup:<\/strong> €400/);
-  assert.match(mails, /€300 → €400/);
+  assert.match(mails, /300 € → 400 €/);
 });
 
 test("the guest filled in the contract: the email opens the pickup of that order", async () => {
@@ -178,7 +178,7 @@ test("a cheaper trip after the mark: balance not negative, overpayment shown to 
   assert.equal((await list("boss@example.com"))[0].overpaid, 425);
   const side = { ...at, totalWithIva: 575, amountPaid: 500, balanceDue: 75 };
   const { guest, owner } = buildChangeEmails(cheap, { old: side, new: side, settlement: { type: "none", amount: 0 } });
-  assert.match(owner.html, /€425 more than was left/);
+  assert.match(owner.html, /на 425 € больше, чем оставалось/);
   assert.match(guest.html, /Paid so far:<\/strong> €1000/);
   assert.equal(bookingView(cheap, Date.parse("2027-04-01T00:00:00Z")).amountPaid, 1000);
 });

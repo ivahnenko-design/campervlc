@@ -8,6 +8,7 @@ import { clientIp, hit } from "./_lib/rate-limit.js";
 import { vehicleLabel, vehicleOf } from "../shared/vehicles.js";
 import { receivedOf } from "../shared/booking-changes.js";
 import { ownerTo } from "./_lib/vehicles.js";
+import { ruRange } from "./_lib/staff-text.js";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
   apiVersion: "2025-06-30.basil",
@@ -59,30 +60,30 @@ function guestEmail(booking) {
   };
 }
 
-function ownerEmail(booking) {
+export function cancelledOwnerEmail(booking) {
   const name = `${booking.guestFirstName} ${booking.guestLastName}`;
   return {
     from: FROM,
     to: ownerTo(vehicleOf(booking), process.env.OWNER_EMAIL),
     reply_to: "info@campervlc.com",
-    subject: `Booking cancelled: ${name.replace(/[\r\n]/g, " ")} · ${booking.bookingRef}`,
+    subject: `Бронь отменена: ${name.replace(/[\r\n]/g, " ")} · ${booking.bookingRef}`,
     html: `
-      <h2>A booking was cancelled</h2>
-      <p><strong>Guest:</strong> ${esc(name)}</p>
-      <p><strong>Camper:</strong> ${esc(vehicleLabel(vehicleOf(booking)))}</p>
-      <p><strong>Booking reference:</strong> ${esc(booking.bookingRef)}</p>
-      <p><strong>Dates:</strong> ${esc(booking.startDate)} → ${esc(booking.endDate)}</p>
-      <p><strong>Retention (clause 4.1):</strong> ${booking.freeCancellation ? "none — free cancellation within 24 h" : `${booking.retentionPct}% of the total price (€${booking.retainedAmount})`}</p>
-      <p><strong>Refund:</strong> €${booking.refundAmount}</p>
-      ${booking.unpaidRetention > 0 ? `<p><strong>Not collected:</strong> €${booking.unpaidRetention} retained beyond what was paid (not charged automatically; claim it manually if you want it).</p>` : ""}
-      ${receivedOf(booking) > 0 ? `<p><strong>Received by hand:</strong> €${receivedOf(booking)} (cash, transfer…). This money is not part of the amounts above and is not refunded automatically: settle it with the guest.</p>` : ""}
-      <p>Confirmed by the guest with a code sent to ${esc(booking.guestEmail)}. The dates have been released.</p>
+      <h2>Гость отменил бронь</h2>
+      <p><strong>Гость:</strong> ${esc(name)}</p>
+      <p><strong>Автодом:</strong> ${esc(vehicleLabel(vehicleOf(booking)))}</p>
+      <p><strong>Номер брони:</strong> ${esc(booking.bookingRef)}</p>
+      <p><strong>Даты:</strong> ${esc(ruRange({ startDate: booking.startDate, endDate: booking.endDate }))}</p>
+      <p><strong>Удержали (пункт 4.1):</strong> ${booking.freeCancellation ? "ничего, бесплатная отмена в первые 24 часа" : `${booking.retentionPct}% от полной цены (${booking.retainedAmount} €)`}</p>
+      <p><strong>Вернули гостю:</strong> ${booking.refundAmount} €</p>
+      ${booking.unpaidRetention > 0 ? `<p><strong>Не получено:</strong> ${booking.unpaidRetention} €. Удержание больше, чем гость успел оплатить. Само не спишется: если нужно, запросите у гостя.</p>` : ""}
+      ${receivedOf(booking) > 0 ? `<p><strong>Получено вручную:</strong> ${receivedOf(booking)} € (наличные, перевод). В суммы выше эти деньги не входят и сами не вернутся: решите с гостем.</p>` : ""}
+      <p>Гость подтвердил отмену кодом, который пришел на ${esc(booking.guestEmail)}. Даты снова свободны.</p>
     `,
   };
 }
 
 async function sendEmails(booking) {
-  const results = await Promise.allSettled([postToResend(guestEmail(booking)), postToResend(ownerEmail(booking))]);
+  const results = await Promise.allSettled([postToResend(guestEmail(booking)), postToResend(cancelledOwnerEmail(booking))]);
   for (const r of results) {
     if (r.status === "rejected") console.error("cancellation email failed for", booking.bookingRef, "-", r.reason?.message);
   }

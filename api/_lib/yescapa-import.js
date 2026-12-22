@@ -3,6 +3,7 @@
 // here (POST /api/contract?scope=import, header x-import-key). The text is read
 // with the same parser as the admin screenshot import and kept as a draft the
 // owner confirms in /admin/contratos with one click.
+import { ruDay, ruRange } from "./staff-text.js";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { blobStore, list } from "./blob.js";
 import { parseYescapaBooking } from "../../shared/yescapa-parse.js";
@@ -96,23 +97,28 @@ export function createImportStore(prefix = IMPORT_PREFIX) {
   };
 }
 
-async function notifyOwner(draft) {
+/** Staff e-mail about a booking that came from Yescapa. */
+export function importEmail(draft) {
   const p = draft.parsed || {};
   const company = process.env.CONTRACT_OWNER_EMAIL || process.env.OWNER_EMAIL || "camper.retreat.alicante@gmail.com";
-  // Goes to the owner of the camper; unknown camper: the company owner.
-  const to = draft.vehicleId ? ownerTo(draft.vehicleId, company) : company;
-  await postToResend({
+  const dates = p.startDate || p.endDate ? ruRange({ startDate: p.startDate || "?", endDate: p.endDate || "?" }) : "";
+  const no = "не указано";
+  return {
     from: "Camper Retreat VLC <info@campervlc.com>",
-    to,
-    subject: `Yescapa: ${p.guestName || "nueva reserva"} ${p.startDate || ""} → ${p.endDate || ""}`,
-    html: `<p>Ha llegado una reserva de Yescapa. Revisa los datos y crea el contrato con un clic:</p>
-      <ul><li>${esc(p.guestName || "—")}</li><li>${esc(p.email || "—")} · ${esc(p.phone || "—")}</li>
-      <li>${esc(p.startDate || "?")} ${esc(p.pickupTime || "")} → ${esc(p.endDate || "?")} ${esc(p.returnTime || "")}</li>
-      <li>Ref. Yescapa ${esc(p.yescapaRef || "—")}</li>
-      <li>Vehículo: ${esc(draft.vehicleId ? vehicleLabel(draft.vehicleId) : p.plate ? `${p.plate} (desconocido)` : "—")}</li></ul>
-      <p><a href="${esc(siteUrl())}/admin/contratos">Abrir el panel</a></p>`,
-  });
+    // Goes to the owner of the camper; unknown camper: the company owner.
+    to: draft.vehicleId ? ownerTo(draft.vehicleId, company) : company,
+    subject: `Yescapa: ${p.guestName || "новая бронь"} ${dates}`.trim(),
+    html: `<p>Пришла бронь с Yescapa. Проверьте данные и создайте договор:</p>
+      <ul><li>Гость: ${esc(p.guestName || no)}</li><li>Почта: ${esc(p.email || no)}</li><li>Телефон: ${esc(p.phone || no)}</li>
+      <li>Выдача: ${esc([ruDay(p.startDate), p.pickupTime].filter(Boolean).join(" ") || no)}</li>
+      <li>Возврат: ${esc([ruDay(p.endDate), p.returnTime].filter(Boolean).join(" ") || no)}</li>
+      <li>Номер на Yescapa: ${esc(p.yescapaRef || no)}</li>
+      <li>Автодом: ${esc(draft.vehicleId ? vehicleLabel(draft.vehicleId) : p.plate ? `${p.plate} (такого нет в списке)` : no)}</li></ul>
+      <p><a href="${esc(siteUrl())}/admin/contratos">Открыть админку</a></p>`,
+  };
 }
+
+const notifyOwner = (draft) => postToResend(importEmail(draft));
 
 /** POST /api/contract?scope=import from the Gmail script. */
 export function createImportHandler({ store = createImportStore(), key = importKey(), notify = notifyOwner, now = () => Date.now() } = {}) {

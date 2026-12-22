@@ -1,6 +1,7 @@
 // Self-service booking management: lookup, preview and apply a change.
 // Dependencies are injected so the whole flow runs in tests with an in-memory
 // store and a fake Stripe; api/manage-booking.js wires the real ones.
+import { ruDay, ruRange } from "./staff-text.js";
 import {
   EXTRA_REMOVAL_MIN_DAYS,
   SELF_SERVICE_CUTOFF_HOURS,
@@ -540,7 +541,7 @@ export async function completeChangePayment(session, { store, stripe, loadBlocke
         logStripe("orphan change refund FAILED", { bookingRef: booking.bookingRef, changeId, paymentIntentId, error: err.message });
       }
       await sendOwnerAlert?.(
-        `Payment for a superseded booking change (${booking.bookingRef}, change ${changeId}, €${paid}, ${paymentIntentId}) was refunded automatically. Check Stripe if the refund failed.`,
+        `Бронь ${booking.bookingRef}: гость оплатил ${paid} € за изменение, которое уже не действует (${changeId}, ${paymentIntentId}). Деньги возвращаются автоматически. Проверьте возврат в Stripe.`,
       );
       return { status: "orphan_refunded" };
     }
@@ -567,7 +568,7 @@ export async function completeChangePayment(session, { store, stripe, loadBlocke
       } catch (err) {
         logStripe("change on taken dates, refund FAILED", { bookingRef: booking.bookingRef, changeId, paymentIntentId, error: err.message });
         await sendOwnerAlert?.(
-          `Booking ${booking.bookingRef}: the guest paid €${paid} to move to dates that are taken and the refund FAILED (${paymentIntentId}). Refund it in Stripe.`,
+          `Бронь ${booking.bookingRef}: гость оплатил ${paid} € за перенос на занятые даты, а возврат НЕ прошел (${paymentIntentId}). Верните деньги в Stripe.`,
         );
         throw err; // Stripe retries
       }
@@ -580,7 +581,7 @@ export async function completeChangePayment(session, { store, stripe, loadBlocke
       }
       await sendRefused?.(kept, pending.plan).catch((err) => console.error("refused change email to guest failed for", booking.bookingRef, "-", err.message));
       await sendOwnerAlert?.(
-        `Booking ${booking.bookingRef}: the guest paid €${paid} to move to ${startDate} → ${endDate}, but ${clash.join(", ")} were already taken. The payment was refunded and the booking keeps its old dates.`,
+        `Бронь ${booking.bookingRef}: гость оплатил ${paid} € за перенос на ${ruRange({ startDate, endDate })}, но эти дни уже заняты: ${clash.map(ruDay).join(", ")}. Деньги вернули, в брони остались прежние даты.`,
       );
       return { status: "dates_taken" };
     }

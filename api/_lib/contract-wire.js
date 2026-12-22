@@ -1,4 +1,5 @@
 // Wires the contract handlers to the real Blob store, Resend and the site.
+import { clashNames, ruRange } from "./staff-text.js";
 import { createContractStore } from "./contracts.js";
 import { createContractHandlers } from "./contract-handlers.js";
 import { sesClientFromEnv } from "./ses.js";
@@ -50,13 +51,12 @@ async function checkMemberDiscount(contract) {
     bookingId: booking.id,
   });
   if (!clashes.length) return;
-  const what = [...new Set(clashes.map((c) => ({ doc: "ID/passport", licence: "driving licence", name: "full name", phone: "phone" })[c.key.split(":")[0]] || c.key.split(":")[0]))];
   await postToResend({
     from: "Camper Retreat VLC <info@campervlc.com>",
     to: process.env.OWNER_EMAIL,
-    subject: `First-booking discount reused: ${booking.bookingRef}`,
-    html: `<p>The guest of booking <strong>${esc(booking.bookingRef)}</strong> (${esc(booking.guestFirstName)} ${esc(booking.guestLastName)}, ${esc(booking.startDate)} → ${esc(booking.endDate)}) got the 5% first-booking discount, but the contract they just signed has the same <strong>${esc(what.join(", "))}</strong> as an earlier booking that already had it.</p>
-      <p>The discount is meant once per person: you may ask the guest for the difference (5% of the booking).</p>`,
+    subject: `Скидка за первую бронь использована повторно: ${booking.bookingRef}`,
+    html: `<p>Гость брони <strong>${esc(booking.bookingRef)}</strong> (${esc(booking.guestFirstName)} ${esc(booking.guestLastName)}, ${esc(ruRange({ startDate: booking.startDate, endDate: booking.endDate }))}) получил скидку 5% за первую бронь. Но в договоре, который сейчас подписан, те же данные, что и в прошлой брони с этой скидкой: <strong>${esc(clashNames(clashes))}</strong>.</p>
+      <p>Скидка дается один раз на человека. Можно попросить гостя доплатить разницу (5% от брони).</p>`,
   });
 }
 

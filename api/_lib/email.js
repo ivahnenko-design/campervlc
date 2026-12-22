@@ -2,6 +2,7 @@
 import { vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
 import { balanceDueOf, overpaidOf, receivedOf } from "../../shared/booking-changes.js";
 import { ownerTo } from "./vehicles.js";
+import { ruDay, ruExtras, ruNights, ruRange } from "./staff-text.js";
 
 const FROM = "Camper Retreat VLC <info@campervlc.com>";
 const REPLY_TO = "info@campervlc.com";
@@ -107,37 +108,42 @@ export function buildChangeEmails(booking, change) {
   };
 
   const stripeIds = [
-    ...(change.refunds || []).map((r) => `refund ${r.refundId} (€${r.amount} from ${r.paymentIntentId})`),
-    change.payment ? `payment ${change.payment.paymentIntentId} (€${change.payment.amount})` : null,
+    ...(change.refunds || []).map((r) => `возврат ${r.refundId} (${r.amount} € из ${r.paymentIntentId})`),
+    change.payment ? `оплата ${change.payment.paymentIntentId} (${change.payment.amount} €)` : null,
   ].filter(Boolean);
 
+  const settled = {
+    refund: `вернули гостю ${change.settlement.amount} €`,
+    charge: `гость доплатил картой ${change.settlement.amount} €`,
+    balance: `гость доплатит при выдаче на ${change.settlement.amount} € больше`,
+  };
   const owner = {
     from: FROM,
     to: ownerTo(vehicleOf(booking), process.env.OWNER_EMAIL),
     reply_to: REPLY_TO,
-    subject: `Booking changed: ${booking.guestFirstName} ${booking.guestLastName} · ${booking.bookingRef}`,
+    subject: `Бронь изменена: ${booking.guestFirstName} ${booking.guestLastName} · ${booking.bookingRef}`,
     html: `
-      <h2>A guest changed their booking</h2>
+      <h2>Гость изменил бронь</h2>
       ${
         datesChanged
-          ? `<p style="font-size:16px;color:#b42318"><strong>⚠️ Update the Yescapa calendar manually.</strong></p>`
+          ? `<p style="font-size:16px;color:#b42318"><strong>⚠️ Исправьте даты в календаре Yescapa вручную.</strong></p>`
           : ""
       }
-      <p><strong>Booking reference:</strong> ${esc(booking.bookingRef)}</p>
-      <p><strong>Camper:</strong> ${esc(vehicleLabel(vehicleOf(booking)))}</p>
-      <p><strong>Guest:</strong> ${esc(booking.guestFirstName)} ${esc(booking.guestLastName)} · ${esc(booking.guestEmail)} · ${esc(booking.guestPhone)}</p>
-      <p><strong>Dates:</strong> ${esc(range(old))} (${old.nights} nights) → <strong>${esc(range(now))}</strong> (${now.nights} nights)</p>
-      <p><strong>Extras added:</strong> ${esc(added.join(", ") || "none")} · <strong>removed:</strong> ${esc(removed.join(", ") || "none")}</p>
+      <p><strong>Номер брони:</strong> ${esc(booking.bookingRef)}</p>
+      <p><strong>Автодом:</strong> ${esc(vehicleLabel(vehicleOf(booking)))}</p>
+      <p><strong>Гость:</strong> ${esc(booking.guestFirstName)} ${esc(booking.guestLastName)} · ${esc(booking.guestEmail)} · ${esc(booking.guestPhone)}</p>
+      <p><strong>Было:</strong> ${esc(ruRange(old))} (${ruNights(old.nights)})<br/><strong>Стало:</strong> ${esc(ruRange(now))} (${ruNights(now.nights)})</p>
+      <p><strong>Добавлены допы:</strong> ${esc(ruExtras(added))} · <strong>убраны:</strong> ${esc(ruExtras(removed))}</p>
       <hr />
-      <p><strong>Total:</strong> €${old.totalWithIva} → €${now.totalWithIva}</p>
-      ${retentionLine}
-      <p><strong>Amount received by card:</strong> €${old.amountPaid} → €${now.amountPaid}</p>
-      ${byHand > 0 ? `<p><strong>Received by hand:</strong> €${byHand}</p>` : ""}
-      ${over > 0 ? `<p style="color:#b42318"><strong>Received by hand €${over} more than was left to pay.</strong> It is not refunded automatically: settle it with the guest.</p>` : ""}
-      <p><strong>Balance due on pickup:</strong> €${balanceDueOf(booking, old.balanceDue)} → €${balanceDueOf(booking, now.balanceDue)}</p>
-      <p><strong>Settlement:</strong> ${change.settlement.type} €${change.settlement.amount}</p>
+      <p><strong>Всего с IVA:</strong> ${old.totalWithIva} € → ${now.totalWithIva} €</p>
+      ${change.retention ? `<p><strong>Удержали за убранные ночи (${change.retentionPct}%, пункт 4.1):</strong> ${change.retention} €</p>` : ""}
+      <p><strong>Получено картой:</strong> ${old.amountPaid} € → ${now.amountPaid} €</p>
+      ${byHand > 0 ? `<p><strong>Получено вручную:</strong> ${byHand} €</p>` : ""}
+      ${over > 0 ? `<p style="color:#b42318"><strong>Вручную получено на ${over} € больше, чем оставалось.</strong> Сами эти деньги не вернутся: решите с гостем.</p>` : ""}
+      <p><strong>Осталось взять при выдаче:</strong> ${balanceDueOf(booking, old.balanceDue)} € → ${balanceDueOf(booking, now.balanceDue)} €</p>
+      <p><strong>Расчет за изменение:</strong> ${settled[change.settlement.type] || "без доплаты и возврата"}</p>
       ${stripeIds.length ? `<p><strong>Stripe:</strong> ${esc(stripeIds.join(" · "))}</p>` : ""}
-      <p style="color:#666">Change ${esc(change.id)} at ${esc(change.at)}</p>
+      <p style="color:#666">Номер изменения ${esc(change.id)}, ${esc(ruDay(String(change.at).slice(0, 10)))}</p>
     `,
   };
 
