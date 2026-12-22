@@ -66,7 +66,7 @@ export function formFromParsed(p: Parsed) {
 }
 
 const btn =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm hover:bg-muted transition-colors disabled:opacity-50";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-border px-3 min-h-11 text-sm hover:bg-muted transition-colors disabled:opacity-50";
 
 async function ocr(file: Blob, onProgress: (p: number) => void) {
   const { createWorker } = await import("tesseract.js");

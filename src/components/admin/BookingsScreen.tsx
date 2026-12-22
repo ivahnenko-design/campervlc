@@ -168,7 +168,7 @@ export function BookingsScreen({
         </p>
       ) : (
         <>
-          <ul className="space-y-2 lg:hidden">
+          <ul className="space-y-2 xl:hidden">
             {shown.map((o) => (
               <li key={o.key}>
                 <button
@@ -197,7 +197,7 @@ export function BookingsScreen({
             ))}
           </ul>
 
-          <div className="hidden items-start gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_260px] xl:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="hidden items-start gap-4 xl:grid xl:grid-cols-[minmax(0,1fr)_300px]">
             <div className={`${panel} overflow-x-auto`}>
               <table className="w-full border-collapse text-sm tabular-nums">
                 <thead>
@@ -242,7 +242,15 @@ export function BookingsScreen({
                           {o.name}
                         </button>
                       </th>
-                      <td className="px-2 py-1">{fmtRange(o.start, o.end)}</td>
+                      <td className="px-2 py-1">
+                        {fmtRange(o.start, o.end)
+                          .split(/(?= по )/)
+                          .map((part) => (
+                            <span key={part} className="block whitespace-nowrap">
+                              {part.trim()}
+                            </span>
+                          ))}
+                      </td>
                       {several && <td className="px-2 py-1">{camper(o.vehicleId)}</td>}
                       <td className="px-2 py-1">{SOURCE_NAME[o.source] || o.source}</td>
                       <td className="whitespace-nowrap px-2 py-1 text-right">

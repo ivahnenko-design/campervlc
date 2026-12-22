@@ -32,6 +32,8 @@ export function LanguageSuggestion() {
   const [offer, setOffer] = useState<LanguageCode | null>(null);
 
   useEffect(() => {
+    // The admin is Russian only, and the card would cover its bottom menu.
+    if (window.location.pathname.startsWith("/admin")) return;
     if (new URLSearchParams(window.location.search).has(LANGUAGE_QUERY_PARAM)) return;
     if (readStoredLanguage()) return;
     try {
@@ -76,7 +78,11 @@ export function LanguageSuggestion() {
       >
         {cta}
       </button>
-      <button onClick={dismiss} aria-label="Close" className="shrink-0 text-muted-foreground hover:text-foreground">
+      <button
+        onClick={dismiss}
+        aria-label="Close"
+        className="shrink-0 text-muted-foreground hover:text-foreground"
+      >
         <X className="h-4 w-4" />
       </button>
     </div>
