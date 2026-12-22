@@ -396,3 +396,21 @@ test("CSV: formulas are defused, quotes doubled, semicolons stay inside the cell
   assert.ok(csv.includes('"Ann ""A""; B"'));
   assert.ok(csv.includes('"-5"'), "a number is not a formula");
 });
+
+test("filterOrders: every order with a task on the today screen is under 'todo'", () => {
+  const today = "2026-12-22";
+  const make = (id, status, startDate, endDate) => ({
+    id, status, startDate, endDate, vehicleId: "vlc-yearling", guestName: id, email: `${id}@example.com`,
+    phone: "", source: "web", bookingRef: id, pickupTime: "", returnTime: "", priceTotal: null, language: "es",
+  });
+  const rows = [
+    make("sign", "guest_signed", "2026-12-29", "2027-01-03"),
+    make("resume", "verified", "2026-12-24", "2026-12-28"),
+    make("remind", "pending", "2026-12-29", "2027-01-05"),
+    make("later", "pending", "2026-12-30", "2027-01-05"),
+    make("signed", "signed", "2026-12-24", "2026-12-28"),
+  ];
+  const orders = buildOrders({ rows, bookings: [], actaStatus: {}, today });
+  const found = filterOrders(orders, { q: "", when: "todo", vehicleId: "", source: "" }, today).map((o) => o.key);
+  assert.deepEqual([...found].sort(), ["remind", "resume", "sign"]);
+});

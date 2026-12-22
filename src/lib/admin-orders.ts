@@ -339,7 +339,8 @@ export function tasksOf(
 function inPeriod(o: Order, when: OrderFilter["when"], today: string): boolean {
   if (when === "cancelled") return o.cancelled;
   if (o.cancelled) return false;
-  if (when === "todo") return o.todo;
+  // Also what the today screen lists before the pickup day (sign, resume, remind).
+  if (when === "todo") return o.todo || orderAction(o, today) !== null;
   if (when === "future") return o.start > today;
   if (when === "current") return o.start <= today && o.end >= today;
   return o.end < today;
