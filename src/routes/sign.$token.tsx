@@ -1689,6 +1689,10 @@ function SignPage() {
         {/* For staff: something to correct before the guest signs. */}
         <a
           href={`/admin/contratos?id=${contract.id}&start=1`}
+          onClick={(e) => {
+            if (!window.confirm("Вернуться к оформлению? Галочки и подпись клиента сбросятся."))
+              e.preventDefault();
+          }}
           className="mt-10 block py-3 text-center text-xs text-muted-foreground underline"
         >
           Camper Retreat: назад к оформлению

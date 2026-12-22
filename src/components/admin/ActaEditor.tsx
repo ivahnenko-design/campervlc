@@ -692,18 +692,22 @@ export function ActaEditor({
 
   // Pickup: the report is one step of it, the next one opens from here.
   const [leaving, setLeaving] = useState(false);
+  /** Neither button leaves before the server has the report. */
+  async function stored() {
+    setError(null);
+    if (locked || save === "idle") return true;
+    setLeaving(true);
+    if (await saveNow()) return true;
+    setLeaving(false);
+    setError("Акт не сохранился. Проверьте связь и нажмите еще раз.");
+    return false;
+  }
   async function next() {
     if (!f) return;
     if (!locked) {
       if (!/^\d+$/.test(f.odometerKm.trim()) || f.fuel == null)
         return setError("Укажите пробег и топливо.");
-      setError(null);
-      setLeaving(true);
-      // The next step reads the report from the server: it must be there.
-      if (save !== "idle" && !(await saveNow())) {
-        setLeaving(false);
-        return setError("Акт не сохранился. Проверьте связь и нажмите еще раз.");
-      }
+      if (!(await stored())) return;
     }
     onNext?.();
   }
@@ -712,7 +716,7 @@ export function ActaEditor({
       ? "Далее: ваша подпись"
       : data?.contract.status === "verified"
         ? "Далее: подпись клиента"
-        : "Далее: документы клиента";
+        : "Далее: оформление";
 
   async function close() {
     if (save === "dirty" || save === "error") await saveNow();
@@ -1542,8 +1546,7 @@ export function ActaEditor({
                   aria-label="Назад"
                   disabled={leaving}
                   onClick={async () => {
-                    if (save === "dirty" || save === "error") await saveNow();
-                    onBack();
+                    if (await stored()) onBack();
                   }}
                   className="flex min-h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-border"
                 >

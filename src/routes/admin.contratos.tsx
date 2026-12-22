@@ -988,6 +988,7 @@ function Admin() {
         onClose={() => {
           setActaOpen(null);
           setWizard(null);
+          setWizardStep(undefined);
           void loadActas();
           if (wizard) void load();
         }}

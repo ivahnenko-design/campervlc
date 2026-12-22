@@ -385,7 +385,7 @@ export function OrderView({
   const guestSigned = status === "guest_signed" || status === "signed";
   // The first stage that is not done yet.
   const stages = [
-    Object.keys(photos).length >= 3,
+    verified || Object.keys(photos).length >= 3,
     verified,
     checkinReady,
     guestSigned,
