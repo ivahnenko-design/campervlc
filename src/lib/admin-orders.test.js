@@ -8,6 +8,7 @@ import {
   contractFor,
   filterOrders,
   handovers,
+  pickupNote,
   tasksOf,
   timeline,
   toCsv,
@@ -206,18 +207,18 @@ test("tasks: cancelled contracts never; e-mail imports; order now, soon, date", 
   const tasks = tasksOf(
     orders,
     [
-      { id: "i1", parsed: {} },
+      { id: "i1", parsed: { startDate: day(40) } },
       { id: "i2", parsed: { guestName: "Mail Guest", startDate: day(1) }, vehicleId: "van-b" },
     ],
     TODAY,
   );
   assert.deepEqual(
     tasks.map((t) => t.orderKey ?? t.importId),
-    ["early", "late", "i2", "soon", "i1"],
+    ["early", "i2", "late", "soon", "i1"],
   );
-  const mail = tasks[2];
+  const mail = tasks[1];
   assert.equal(mail.action, "import");
-  assert.equal(mail.urgency, "soon");
+  assert.equal(mail.urgency, "now");
   assert.equal(mail.button, "Проверить");
   assert.equal(mail.vehicleId, "van-b");
   assert.ok(mail.title.startsWith("Mail Guest"));
@@ -510,6 +511,41 @@ test("camperNow: at home, with the guest, late, not handed over, closed", () => 
     "b:k1",
     null,
   ]);
+  assert.deepEqual(at([], { bookings: [booking({ startDate: day(-3), endDate: day(-1) })] }), [
+    "home",
+    null,
+    null,
+  ]);
+  assert.deepEqual(at([r("x", "submitted", -3, -1)]), ["home", null, null]);
+  // begun, never signed by the company, the last day is over
+  assert.deepEqual(at([r("x", "guest_signed", -3, -1)]), ["waiting", "x", null]);
+  assert.deepEqual(at([r("x", "verified", -20, -15)]), ["home", null, null]);
+  // handed over the evening before; signed in advance without the pickup report
+  assert.deepEqual(at([r("x", "signed", 1, 3)], { acta: { "x-checkin": "signed" } }), [
+    "out",
+    "x",
+    null,
+  ]);
+  assert.deepEqual(at([r("x", "signed", 1, 3)], { acta: { "x-checkin": "draft" } }), [
+    "home",
+    null,
+    "x",
+  ]);
+  // out now, the next guest is known too
+  assert.deepEqual(at([r("x", "signed", -1, 2), r("n", "pending", 4, 6)]), ["out", "x", "n"]);
+  // returned: neither out nor next
+  assert.deepEqual(at([r("x", "signed", 0, 3)], { acta: { "x-checkout": "signed" } }), [
+    "home",
+    null,
+    null,
+  ]);
+  assert.deepEqual(at([r("x", "pending", 1, 3)], { acta: { "x-checkout": "signed" } }), [
+    "home",
+    null,
+    null,
+  ]);
+  // reports did not load: a missing return is not a fact
+  assert.deepEqual(at([old], { incomplete: true }), ["unknown", "old", null]);
   const blocks = [{ vehicleId: "van-a", startDate: day(-1), endDate: day(1) }];
   assert.deepEqual(at([r("n", "pending", 3, 5)], { blocks }), ["closed", null, "n"]);
   assert.deepEqual(at([], { blocks: [{ ...blocks[0], vehicleId: "van-b" }] }), [
@@ -548,8 +584,48 @@ test("agendaOf: every thing once", () => {
   assert.deepEqual(agenda([r("a", "guest_signed", 4, 6)]).days[0], ["Выдача", "a", null]);
   // no line in these days: a mail import and a booking far ahead
   assert.deepEqual(
-    agenda([], [booking({ startDate: day(30), endDate: day(33) })], [{ id: "m", parsed: {} }])
-      .later,
+    agenda(
+      [],
+      [booking({ startDate: day(30), endDate: day(33) })],
+      [{ id: "m", parsed: { startDate: day(40) } }],
+    ).later,
     ["contract:b:k1", "import:m"],
   );
+});
+
+test("agendaOf: unchecked mail bookings and a camper given in advance", () => {
+  const agenda = (rows, startDate, acta = {}) => {
+    const orders = build(rows, [], acta);
+    const imports = startDate === null ? [] : [{ id: "m", parsed: { startDate } }];
+    return agendaOf(orders, tasksOf(orders, imports, TODAY), TODAY);
+  };
+  // no other line shows it: urgent when the date is close, past or missing
+  for (const startDate of [day(0), day(7), day(-1), undefined])
+    assert.deepEqual(
+      agenda([], startDate).now.map((x) => x.id),
+      ["import:m"],
+    );
+  assert.deepEqual(
+    agenda([], day(8)).later.map((x) => x.id),
+    ["import:m"],
+  );
+  const given = agenda([row({ status: "signed", startDate: day(1), endDate: day(3) })], null, {
+    "c1-checkin": "signed",
+  });
+  assert.deepEqual(
+    given.days.map((d) => d.handover.kind),
+    ["Возврат"],
+  );
+});
+
+test("pickupNote: what is missing is marked", () => {
+  const ok = (status) => pickupNote(build([row({ status })])[0]).ok;
+  assert.deepEqual(["pending", "submitted", "verified", "guest_signed", "signed"].map(ok), [
+    false,
+    true,
+    true,
+    false,
+    true,
+  ]);
+  assert.equal(pickupNote(build([], [booking()])[0]).ok, false);
 });

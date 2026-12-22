@@ -308,6 +308,8 @@ export function createContractHandlers({
         }
         if (req.query?.view === "imports") {
           const drafts = imports ? visibleTo(staff, (await imports.list()).filter((d) => d.status === "new"), draftVehicle) : [];
+          // Who forwarded the mail and its text stay with the owner.
+          if (!owner) for (const [i, { from: _from, snippet: _snippet, ...rest }] of drafts.entries()) drafts[i] = rest;
           return reply(res, 200, { imports: drafts, setup: owner ? importSetup() : null });
         }
         if (req.query?.view === "bookings") {

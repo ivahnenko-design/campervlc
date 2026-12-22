@@ -10,7 +10,7 @@ const SECRET = "session-secret";
 const cookieFor = (email) => `${SESSION_COOKIE}=${encodeURIComponent(sealValue(newSession({ id: "u".repeat(32), email, name: "" }, 1_000), SECRET))}`;
 const ADD = { action: "staff_save", email: " New@Example.com ", name: " Ana  Ruiz ", vehicleIds: ["alc-partner"] };
 
-function setup(managers = createMemoryManagerStore(), bookings = []) {
+function setup(managers = createMemoryManagerStore(), bookings = [], imports = null) {
   const h = createContractHandlers({
     store: createMemoryContractStore([
       { id: "aaaaaaaaaaaa", vehicleId: "vlc-yearling", status: "pending", guestName: "Ann", email: "a@x.com", startDate: "2027-01-01", endDate: "2027-01-03", createdAt: 3, audit: [] },
@@ -19,6 +19,7 @@ function setup(managers = createMemoryManagerStore(), bookings = []) {
     provider: { name: "own", invite: async () => {} },
     managers,
     listBookings: async () => bookings,
+    imports,
     adminToken: "tok",
     sessionSecret: SECRET,
     env: ENV,
@@ -129,4 +130,12 @@ test("a manager does not see the account e-mails of other staff", async () => {
   const detail = async (who) => JSON.stringify((await call(who, "GET", { query: { id: "cccccccccccc", detail: "1" } })).body);
   assert.ok((await detail("boss@example.com")).includes("boss@example.com"));
   assert.ok(!(await detail("partner@example.com")).includes("boss@example.com"));
+});
+
+test("Yescapa drafts: a manager gets the booking without the mail it came from", async () => {
+  const draft = { id: "d1", status: "new", vehicleId: "alc-partner", parsed: { guestName: "Ana" }, from: "boss@example.com", snippet: "fwd by boss@example.com" };
+  const call = setup(createMemoryManagerStore(), [], { list: async () => [draft] });
+  const seen = async (who) => (await call(who, "GET", { query: { view: "imports" } })).body.imports;
+  assert.deepEqual(await seen("partner@example.com"), [{ id: "d1", status: "new", vehicleId: "alc-partner", parsed: { guestName: "Ana" } }]);
+  assert.equal((await seen("boss@example.com"))[0].from, "boss@example.com");
 });

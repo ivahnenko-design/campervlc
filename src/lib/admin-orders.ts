@@ -63,6 +63,8 @@ export interface Order<R extends OrderRow = OrderRow, B extends OrderBooking = O
   badge: string;
   tone: "todo" | "wait" | "ok" | "muted";
   hint: string;
+  /** The camper was given to the guest: signed, and the rental began or the pickup report is signed. */
+  given: boolean;
   returned: boolean;
   todo: boolean;
   cancelled: boolean;
@@ -212,6 +214,9 @@ export function buildOrders<R extends OrderRow, B extends OrderBooking>(input: {
       badge: returned ? "Завершён" : STATUS_LABEL[r.status],
       tone: returned ? "muted" : STATUS_TONE[r.status],
       hint: hintOf(r, returned, today),
+      given:
+        r.status === "signed" &&
+        (r.startDate <= today || actaStatus[`${r.id}-checkin`] === "signed"),
       returned,
       todo:
         !cancelled &&
@@ -239,6 +244,7 @@ export function buildOrders<R extends OrderRow, B extends OrderBooking>(input: {
       badge: cancelled ? "Отменена" : "Нет договора",
       tone: cancelled ? "muted" : "todo",
       hint: `Бронь сайта ${b.bookingRef}${cancelled ? "" : " · создать договор"}`,
+      given: false,
       returned: false,
       todo: !cancelled,
       cancelled,
@@ -315,15 +321,17 @@ export function tasksOf(
     });
   }
   for (const d of imports) {
+    const start = d.parsed.startDate || "";
     tasks.push({
       id: `import:${d.id}`,
-      urgency: "soon",
+      // An unchecked booking is on no other line: a close, past or unknown date is urgent.
+      urgency: !start || daysBetween(today, start) <= SOON_DAYS ? "now" : "soon",
       action: "import",
       orderKey: null,
       importId: d.id,
       title: `${d.parsed.guestName || "Без имени"}: ${TASK.import.what}`,
       button: TASK.import.button,
-      start: d.parsed.startDate || "",
+      start,
       vehicleId: d.vehicleId ?? null,
     });
   }
@@ -416,18 +424,23 @@ export function camperNow(input: {
   const own = input.orders
     .filter((o) => !o.cancelled && o.vehicleId === vehicleId)
     .sort((a, b) => cmp(a.start, b.start) || cmp(a.pickupTime, b.pickupTime));
-  const given = (o: Order) => o.row?.status === "signed";
-  const next = own.find(
-    (o) => !o.returned && (o.start > today || (o.start === today && !given(o))),
-  );
+
+  const next = own.find((o) => !o.given && !o.returned && o.start >= today);
   const base = { order: null, until: "", next: next || null };
-  const out = own.filter((o) => given(o) && !o.returned && o.start <= today);
+  const out = own.filter((o) => o.given && !o.returned);
   // The report of an old rental may be missing while the camper is out again.
   const current = out.filter((o) => o.end >= today).pop();
   if (current) return { ...base, state: "out", order: current };
   const late = out.filter((o) => daysBetween(o.end, today) <= RETURN_DAYS).pop();
-  if (late) return { ...base, state: "late", order: late };
-  const waiting = own.find((o) => !given(o) && !o.returned && o.start < today && o.end >= today);
+  if (late) return { ...base, state: incomplete ? "unknown" : "late", order: late };
+  // Begun but never signed by the company: not "at home" even after the last day.
+  const begun = (o: Order) => o.row?.status === "verified" || o.row?.status === "guest_signed";
+  const waiting = own.find(
+    (o) =>
+      !o.given &&
+      o.start < today &&
+      (o.end >= today || (begun(o) && daysBetween(o.end, today) <= RETURN_DAYS)),
+  );
   if (waiting) return { ...base, state: "waiting", order: waiting };
   const block = blocks
     .filter((b) => b.vehicleId === vehicleId && b.startDate <= today && b.endDate >= today)
@@ -454,9 +467,8 @@ export function agendaOf(orders: Order[], tasks: Task[], today: string, days = 1
           !order.returned && !now.some((t) => t.action === "return" && t.orderKey === order.key)
         );
       }
-      if (date !== today) return true;
-      // Today's pickup: already given, or it is among the urgent ones above.
-      return order.row?.status !== "signed" && !now.some((t) => t.orderKey === order.key);
+      // Already given, or today's pickup that is among the urgent ones above.
+      return !order.given && !(date === today && now.some((t) => t.orderKey === order.key));
     })
     .map((handover) => ({
       handover,

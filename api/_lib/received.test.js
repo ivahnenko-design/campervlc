@@ -77,6 +77,11 @@ test("received: a manager marks and voids only the bookings of their camper", as
   const { bookings, post } = setup();
   assert.equal((await post("partner@example.com", ADD)).code, 403);
   assert.equal((await post("partner@example.com", { ...ADD, bookingId: "cs_alc" })).code, 200);
+  // the answer names the manager, but not the owner's address
+  const second = { ...ADD, bookingId: "cs_alc", paymentId: "a".repeat(16), amount: 1 };
+  await post("boss@example.com", { action: "payment_void", bookingId: "cs_alc", paymentId: ADD.paymentId });
+  const answer = (await post("partner@example.com", second)).body.booking.received;
+  assert.deepEqual(answer.map((p) => [p.by, p.voidedBy]), [["partner@example.com", "коллега"], ["partner@example.com", undefined]]);
   await post("boss@example.com", ADD);
   assert.equal((await post("partner@example.com", { action: "payment_void", bookingId: "cs_vlc", paymentId: ADD.paymentId })).code, 403);
   assert.equal(balanceDueOf((await bookings.getBooking("cs_vlc")).booking), 0);

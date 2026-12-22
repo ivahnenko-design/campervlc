@@ -58,6 +58,9 @@ export function TodayScreen({
   const { now, days, later } = agendaOf(orders, tasks, today);
   const city = (id: string | null) =>
     vehicles.length > 1 ? vehicles.find((v) => v.id === id)?.city || "" : "";
+  /** Unchecked bookings from the mail: without them "no bookings" would be a lie. */
+  const unchecked = (id?: string) =>
+    tasks.some((t) => t.action === "import" && (!id || !t.vehicleId || t.vehicleId === id));
   const orderOf = (t: Task) => orders.find((o) => o.key === t.orderKey);
   const date = fmtDate(today, { weekday: "long", day: "numeric", month: "long" });
   const taskDetails = (t: Task) => {
@@ -120,20 +123,22 @@ export function TodayScreen({
               today,
               incomplete: incomplete || blocksState !== "ok",
             });
-            const lines: { key: string; text: string; name: string }[] = [];
+            const lines: { key: string; text: string; name: string; due?: number | null }[] = [];
             if (c.order) {
               lines.push({
                 key: c.order.key,
                 text:
                   c.state === "waiting"
                     ? `Выдача ${when(c.order.start, today)}`
-                    : c.state === "late"
+                    : c.state === "late" || c.state === "unknown"
                       ? `Возврат ${when(c.order.end, today)}`
                       : `Вернется ${when(c.order.end, today)} ${c.order.returnTime}`,
                 name: c.order.name,
+                // After the signature the pickup line is gone: the debt stays here.
+                due: c.order.remaining,
               });
             }
-            if (c.next && c.state !== "out") {
+            if (c.next) {
               lines.push({
                 key: c.next.key,
                 text: `Отдать ${when(c.next.start, today)} ${c.next.pickupTime}`,
@@ -161,10 +166,15 @@ export function TodayScreen({
                   >
                     {l.text}
                     <span className="block break-words text-foreground">{l.name}</span>
+                    {!!l.due && (
+                      <span className="block text-amber-500">Должен доплатить {money(l.due)}</span>
+                    )}
                   </button>
                 ))}
                 {!lines.length && c.state !== "unknown" && (
-                  <p className="mt-2 text-sm text-muted-foreground">Броней впереди нет</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {unchecked(v.id) ? "Есть непроверенная бронь Yescapa" : "Броней впереди нет"}
+                  </p>
                 )}
               </div>
             );
@@ -229,7 +239,9 @@ export function TodayScreen({
             <p className="text-sm text-muted-foreground">
               {incomplete
                 ? "Список неполный: часть данных не загрузилась."
-                : "В ближайшие 14 дней отдавать и забирать машины не нужно."}
+                : unchecked()
+                  ? "Есть непроверенная бронь Yescapa. Проверьте ее, и она появится здесь."
+                  : "В ближайшие 14 дней отдавать и забирать машины не нужно."}
             </p>
           )}
           <ul>

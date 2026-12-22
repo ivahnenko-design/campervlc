@@ -1,3 +1,4 @@
+import { SESSION_COOKIE, newSession, sealValue } from "./auth.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import zlib from "node:zlib";
@@ -233,6 +234,9 @@ async function setup() {
       { id: "cs_1", bookingRef: "CR-A", status: "confirmed", startDate: "2027-01-01", endDate: "2027-01-03", guestFirstName: "Ann", guestLastName: "A", guestEmail: "a@x.com", totalWithIva: 300, secretThing: "x" },
     ],
     adminToken: "admin-secret",
+    sessionSecret: "session-secret",
+    env: { MANAGER_EMAILS: "helper@example.com:vlc-yearling;other@example.com:alc-partner" },
+    managers: { read: async () => ({ managers: [{ email: "added@example.com", name: "Ana Ruiz", vehicleIds: ["vlc-yearling"] }] }) },
     secret: "otp-secret",
     now: () => t,
   });
@@ -256,7 +260,8 @@ test("admin endpoint needs the token and is off without it", async () => {
 const ADMIN = { "x-admin-token": "admin-secret", "content-type": "application/json" };
 const ALL_CHECKS = { name: true, document: true, birthDate: true, docExpiry: true, license: true, licenseB: true, address: true };
 
-test("in person: guest sends data, staff verify, guest signs on the staff device, lessor countersigns", async () => {
+const cookie = (email) => ({ cookie: `${SESSION_COOKIE}=${encodeURIComponent(sealValue(newSession({ id: "u".repeat(32), email, name: "" }, 1_000), "session-secret"))}`, "content-type": "application/json" });
+for (const [who, STAFF] of [["owner", ADMIN], ["manager", cookie("added@example.com")]]) test(`in person (${who}): guest sends data, staff verify, guest signs on the staff device, lessor countersigns`, async () => {
   const { h, store, actas, sent, tick } = await setup();
   const created = res();
   await h.admin({ method: "POST", headers: { "x-admin-token": "admin-secret" }, body: INVITE }, created);
@@ -311,15 +316,20 @@ test("in person: guest sends data, staff verify, guest signs on the staff device
   assert.equal(again.body.contract.submitted.docNumber, SIGN_DATA.docNumber, "the guest may still correct the data");
 
   // Staff: every item must be ticked against the originals.
+  // Something the owner did earlier: a manager must not learn the owner's address.
+  const before = await store.get(id);
+  await store.save({ ...before.contract, audit: [...before.contract.audit, { t: 1, ev: "docs_hold", by: "boss@example.com" }] }, { etag: before.etag });
+  const hidden = (x) => assert.equal(JSON.stringify(x.body).includes("boss@example.com"), who === "owner");
   const half = res();
-  await h.admin({ method: "POST", headers: ADMIN, body: { action: "verify", id, data: SIGN_DATA, checks: { name: true } } }, half);
+  await h.admin({ method: "POST", headers: STAFF, body: { action: "verify", id, data: SIGN_DATA, checks: { name: true } } }, half);
   assert.equal(half.code, 400);
   assert.equal(half.body.code, "checks_required");
   const fixed = { ...SIGN_DATA, docNumber: "AB1234568" };
   const verify = res();
-  await h.admin({ method: "POST", headers: ADMIN, body: { action: "verify", id, data: fixed, checks: ALL_CHECKS } }, verify);
+  await h.admin({ method: "POST", headers: STAFF, body: { action: "verify", id, data: fixed, checks: ALL_CHECKS } }, verify);
   assert.equal(verify.code, 200, JSON.stringify(verify.body));
   assert.equal(verify.body.contract.status, "verified");
+  hidden(verify);
   assert.deepEqual(verify.body.contract.verification.edits.map((e) => e.field), ["docNumber"]);
   const late = res();
   await h.guest({ method: "POST", body: { token, action: "submit", data: SIGN_DATA } }, late);
@@ -327,7 +337,7 @@ test("in person: guest sends data, staff verify, guest signs on the staff device
 
   // Kiosk link: only with the check-in report (mileage + fuel).
   const noActa = res();
-  await h.admin({ method: "POST", headers: ADMIN, body: { action: "kiosk", id } }, noActa);
+  await h.admin({ method: "POST", headers: STAFF, body: { action: "kiosk", id } }, noActa);
   assert.equal(noActa.code, 409);
   assert.equal(noActa.body.code, "acta_required");
   const contract = (await store.get(id)).contract;
@@ -337,13 +347,21 @@ test("in person: guest sends data, staff verify, guest signs on the staff device
     notes: "Cajón de la cocina roto", petsOnBoard: false, photos: [], staffName: "", guestName: "", audit: [],
   });
   const kiosk = res();
-  await h.admin({ method: "POST", headers: ADMIN, body: { action: "kiosk", id } }, kiosk);
+  await h.admin({ method: "POST", headers: STAFF, body: { action: "kiosk", id } }, kiosk);
   assert.equal(kiosk.code, 200, JSON.stringify(kiosk.body));
   const kToken = kiosk.body.url.match(/\/sign\/([^?]+)/)[1];
 
   const kView = res();
   await h.guest({ method: "GET", query: { token: kToken } }, kView);
   assert.equal(kView.body.contract.kiosk, true);
+  const lessorFor = async (headers) => {
+    const seen = res();
+    await h.guest({ method: "GET", headers, query: { token: kToken } }, seen);
+    return seen.body.contract.lessor;
+  };
+  assert.equal((await lessorFor(STAFF)).owner, who === "owner");
+  if (who === "manager") assert.equal((await lessorFor(STAFF)).name, "Ana Ruiz");
+  assert.equal(await lessorFor(cookie("other@example.com")), null);
   assert.equal(kView.body.contract.data.docNumber, "AB1234568");
   assert.equal(kView.body.contract.acta.odometerKm, 48210);
   const gView = res();
@@ -356,19 +374,19 @@ test("in person: guest sends data, staff verify, guest signs on the staff device
   assert.equal(noStaff.code, 403);
   assert.equal(noStaff.body.code, "staff_session_required");
   const asked = res();
-  await h.guest({ method: "POST", headers: ADMIN, body: { token: kToken, action: "code" } }, asked);
+  await h.guest({ method: "POST", headers: STAFF, body: { token: kToken, action: "code" } }, asked);
   assert.equal(asked.code, 200, JSON.stringify(asked.body));
   const code = sent.codes[0];
   const wrong = res();
-  await h.guest({ method: "POST", headers: ADMIN, body: { token: kToken, action: "sign", code: "999999", consents: CONSENTS, signature: fakePng() } }, wrong);
+  await h.guest({ method: "POST", headers: STAFF, body: { token: kToken, action: "sign", code: "999999", consents: CONSENTS, signature: fakePng() } }, wrong);
   assert.equal(wrong.code, 400);
   const noConsent = res();
-  await h.guest({ method: "POST", headers: ADMIN, body: { token: kToken, action: "sign", code, consents: { ...CONSENTS, dataProtection: false }, signature: fakePng() } }, noConsent);
+  await h.guest({ method: "POST", headers: STAFF, body: { token: kToken, action: "sign", code, consents: { ...CONSENTS, dataProtection: false }, signature: fakePng() } }, noConsent);
   assert.equal(noConsent.body.code, "consent_required");
 
   tick(5_000);
   const signed = res();
-  await h.guest({ method: "POST", headers: { ...ADMIN, "x-forwarded-for": "203.0.113.7, 10.0.0.1", "user-agent": "TestAgent/1" }, body: { token: kToken, action: "sign", code, consents: CONSENTS, signature: fakePng() } }, signed);
+  await h.guest({ method: "POST", headers: { ...STAFF, "x-forwarded-for": "203.0.113.7, 10.0.0.1", "user-agent": "TestAgent/1" }, body: { token: kToken, action: "sign", code, consents: CONSENTS, signature: fakePng() } }, signed);
   assert.equal(signed.code, 200, JSON.stringify(signed.body));
   let stored = (await store.get(id)).contract;
   assert.equal(stored.status, "guest_signed");
@@ -378,13 +396,14 @@ test("in person: guest sends data, staff verify, guest signs on the staff device
   assert.equal(store.pdfs.size, 0);
 
   const reuse = res();
-  await h.guest({ method: "POST", headers: ADMIN, body: { token: kToken, action: "sign", code, consents: CONSENTS, signature: fakePng() } }, reuse);
+  await h.guest({ method: "POST", headers: STAFF, body: { token: kToken, action: "sign", code, consents: CONSENTS, signature: fakePng() } }, reuse);
   assert.equal(reuse.code, 404, "the kiosk link closes after the signature");
 
   tick(5_000);
   const counter = res();
-  await h.admin({ method: "POST", headers: ADMIN, body: { action: "countersign", id, signature: fakePng() } }, counter);
+  await h.admin({ method: "POST", headers: STAFF, body: { action: "countersign", id, name: "Ana Ruiz", signature: fakePng() } }, counter);
   assert.equal(counter.code, 200, JSON.stringify(counter.body));
+  hidden(counter);
   stored = (await store.get(id)).contract;
   assert.equal(stored.status, "signed");
   assert.match(stored.number, /^\d{4}-\d{2}$/, "numbered at creation, kept at signing");
@@ -402,7 +421,7 @@ test("in person: guest sends data, staff verify, guest signs on the staff device
   assert.equal((await actas.get(id, "checkin")).acta.status, "signed", "the check-in report is signed with the contract");
 
   const twice = res();
-  await h.admin({ method: "POST", headers: ADMIN, body: { action: "countersign", id, signature: fakePng() } }, twice);
+  await h.admin({ method: "POST", headers: STAFF, body: { action: "countersign", id, signature: fakePng() } }, twice);
   assert.equal(twice.code, 409);
 
   const photo = res();
