@@ -32,12 +32,14 @@ function extrasList(ids) {
 
 // Resend answers 4xx/5xx with a JSON body and fetch does not reject on those,
 // so check the status and throw. The API key is never logged.
-export async function postToResend(body, { fetchImpl = fetch } = {}) {
+// idempotencyKey: a repeated request with the same key is not sent again.
+export async function postToResend(body, { fetchImpl = fetch, idempotencyKey = null } = {}) {
   const res = await fetchImpl("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
       "Content-Type": "application/json",
+      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     },
     body: JSON.stringify(body),
   });

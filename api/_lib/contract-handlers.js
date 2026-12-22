@@ -47,6 +47,7 @@ import { sesSendContract, sesCheckContract } from "./ses.js";
 import { registerRow } from "../../shared/ses-register.js";
 import { reviewRows } from "./review.js";
 import { BlockError, newBlock } from "./blocks.js";
+import { bookingTarget, cleanMessage, contractTarget } from "./guest-message.js";
 import { bookedDays, pendingChangeDays } from "./availability.js";
 import { occupiedDays } from "../../shared/booking-changes.js";
 
@@ -134,7 +135,7 @@ function adminDetail(c) {
       : null,
     docsHold: !!c.docsHold,
     docsPurgeAt: docsPurgeAt(c),
-    audit: (c.audit || []).map(({ t, ev, ip, by }) => ({ t, ev, ...(ip ? { ip } : {}), ...(by ? { by } : {}) })),
+    audit: (c.audit || []).map(({ t, ev, ip, by, subject }) => ({ t, ev, ...(ip ? { ip } : {}), ...(by ? { by } : {}), ...(subject ? { subject } : {}) })),
   };
 }
 
@@ -158,6 +159,7 @@ function bookingRow(b) {
     guestName: [b.guestFirstName, b.guestLastName].filter(Boolean).join(" "),
     guestEmail: b.guestEmail || "",
     guestPhone: b.guestPhone || "",
+    language: b.language || "",
     adults: b.adults,
     children: b.children,
     extraIds: b.extraIds || [],
@@ -207,6 +209,7 @@ export function createContractHandlers({
   listBookings = async () => [], // site bookings, for the admin list
   blocks = null, // createBlockStore(): days closed by hand in /gestor
   heldDays = async () => new Set(), // (vehicleId) => days in a checkout being paid right now
+  sendMessage = null, // (target, message, { staff }) => Promise, a free-text email to the guest
   onSigned = async () => {}, // (signedContract) => Promise, after the PDF is stored
   onSubmitted = async () => {}, // (contract) => Promise, the guest sent the data (owner notice)
   onCancelled = async () => {}, // (contract) => Promise, an unsigned contract was cancelled
@@ -543,6 +546,31 @@ export function createContractHandlers({
           .map((r) => ({ ...JSON.parse(JSON.stringify(r)), history: true, status: "signed" }));
         await store.putRegisterHistory(clean);
         return reply(res, 200, { ok: true, saved: clean.length });
+      }
+      // Free-text email to the guest. The address always comes from the order itself.
+      if (action === "message") {
+        if (!sendMessage) return reply(res, 503, { error: "Not configured", code: "mail_off" });
+        const found = body.id ? await store.get(String(body.id)) : null;
+        const booking = body.id ? null : (await listBookings()).find((b) => b.id === String(body.bookingId || ""));
+        if (!found && !booking) return reply(res, 404, { error: "Not found", code: "not_found" });
+        const target = found ? contractTarget(found.contract) : bookingTarget(booking);
+        if (!canSee(staff, target.vehicleId)) return forbidden(res);
+        if (!target.email) throw new ContractError("no_email", "The order has no email");
+        const message = cleanMessage(body);
+        try {
+          await sendMessage(target, message, { staff });
+        } catch (err) {
+          console.error("guest message failed:", err.message);
+          return reply(res, 502, { error: "The email was not sent", code: "mail_failed" });
+        }
+        if (found) {
+          // Already sent: a failed note in the history must not look like a failed email.
+          const entry = { t: now(), ev: "message", by: staff.email || "", subject: message.subject };
+          await store
+            .save({ ...found.contract, audit: [...(found.contract.audit || []), entry] }, { etag: found.etag })
+            .catch((err) => console.error("guest message not recorded:", err.message));
+        }
+        return reply(res, 200, { ok: true });
       }
       if (action === "resend" || action === "cancel") {
         const found = await store.get(String(body.id || ""));

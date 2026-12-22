@@ -9,6 +9,7 @@ import {
   Mail,
   MessageCircle,
   Phone,
+  Send,
 } from "lucide-react";
 import { EXTRA_LABELS } from "../../../shared/acta.js";
 import { PORTUGAL_HOLD_EUR } from "../../../shared/pricing.js";
@@ -71,7 +72,7 @@ interface Detail {
   docsHold?: boolean;
   docsPurgeAt?: number | null;
   ses?: SesState | null;
-  audit: { t: number; ev: string; ip?: string; by?: string }[];
+  audit: { t: number; ev: string; ip?: string; by?: string; subject?: string }[];
 }
 interface Acta {
   status: "draft" | "signed";
@@ -151,6 +152,7 @@ const EVENT: Record<string, string> = {
   signed: "Подписан обеими сторонами",
   cancelled: "Отменён",
   docs_read: "Распознавание документов",
+  message: "Письмо клиенту",
 };
 
 const card = "rounded-2xl border border-border p-4";
@@ -276,6 +278,7 @@ export function OrderView({
   booking,
   vehicle,
   onBack,
+  onMessage,
   onWizard,
   onActa,
   onPdf,
@@ -291,6 +294,7 @@ export function OrderView({
   booking: OrderBooking | null;
   vehicle: string;
   onBack: () => void;
+  onMessage: () => void;
   onWizard: () => void;
   onActa: (kind: "checkin" | "checkout") => void;
   onPdf: () => void;
@@ -455,6 +459,11 @@ export function OrderView({
               <a className={`${chip} max-w-full`} href={`mailto:${email}`}>
                 <Mail className="h-4 w-4 shrink-0" /> <span className="truncate">{email}</span>
               </a>
+            )}
+            {email && (
+              <button type="button" className={chip} onClick={onMessage}>
+                <Send className="h-4 w-4" /> Написать письмо
+              </button>
             )}
           </div>
           {row && !detail && !failed && <Loader2 className="mt-3 h-5 w-5 animate-spin" />}
@@ -737,6 +746,7 @@ export function OrderView({
               {detail.audit.map((a, i) => (
                 <li key={i}>
                   {ts(a.t)} · {EVENT[a.ev] || a.ev}
+                  {a.subject && ` «${a.subject}»`}
                 </li>
               ))}
             </ol>

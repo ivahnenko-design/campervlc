@@ -331,6 +331,8 @@ function signedHtml(contract, link = null, withTranslation = false) {
 
 const tr = (lang) => T[lang] || T.en;
 const OWNER = () => process.env.CONTRACT_OWNER_EMAIL || "camper.retreat.alicante@gmail.com";
+/** The company mailbox for contracts: replies of guests arrive here. */
+export const ownerContact = () => OWNER();
 /** Who gets the owner emails of the contract's camper (see vehicles.js). */
 const ownerOf = (contract) => ownerTo(vehicleOf(contract), OWNER());
 

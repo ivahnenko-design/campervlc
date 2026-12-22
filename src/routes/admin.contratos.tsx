@@ -16,6 +16,7 @@ import {
   type BlocksState,
   type ClosedDays,
 } from "@/components/admin/CalendarScreen";
+import { MessageDialog, type MessageTo } from "@/components/admin/MessageDialog";
 import { TodayScreen } from "@/components/admin/TodayScreen";
 import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-orders";
 import { RentalRegister } from "@/components/admin/RentalRegister";
@@ -105,6 +106,7 @@ interface Booking {
   guestName: string;
   guestEmail: string;
   guestPhone: string;
+  language?: string;
   adults: number;
   children: number;
   extraIds: string[];
@@ -274,6 +276,9 @@ function Admin() {
   const [blocksState, setBlocksState] = useState<BlocksState>("loading");
   const [importsFailed, setImportsFailed] = useState(false);
   const [actasFailed, setActasFailed] = useState(false);
+  // The email being written; the counter reloads the open order once it is sent.
+  const [mail, setMail] = useState<MessageTo | null>(null);
+  const [mailsSent, setMailsSent] = useState(0);
   // One link at a time: a second click would void the link just sent.
   const sending = useRef(false);
   // Kept here so that they survive opening an order and coming back.
@@ -758,6 +763,19 @@ function Admin() {
   function runAction(action: OrderAction, key: string) {
     const o = orders.find((x) => x.key === key);
     if (!o) return;
+    if (action === "message") {
+      setMail({
+        ref: o.row ? { id: o.row.id } : { bookingId: o.booking?.id || "" },
+        name: o.name,
+        email: o.row?.email || o.booking?.guestEmail || "",
+        language:
+          rows.find((x) => x.id === o.row?.id)?.language ||
+          bookings.find((x) => x.id === o.booking?.id)?.language ||
+          "",
+        source: o.source,
+      });
+      return;
+    }
     if (action === "contract") {
       const b = bookings.find((x) => x.id === o.booking?.id);
       if (b) contractFromBooking(b);
@@ -892,6 +910,14 @@ function Admin() {
   }
 
   // ── main ──
+  const mailDialog = mail && (
+    <MessageDialog
+      to={mail}
+      api={api}
+      onClose={() => setMail(null)}
+      onSent={() => setMailsSent((n) => n + 1)}
+    />
+  );
   if (reviewsOpen) {
     return <GuestReviews api={api} onBack={() => setReviewsOpen(false)} />;
   }
@@ -936,40 +962,44 @@ function Admin() {
     const r = rows.find((x) => x.id === openOrder.row?.id) || null;
     const booking = bookings.find((x) => x.id === openOrder.booking?.id) || null;
     return (
-      <OrderView
-        key={order}
-        api={api}
-        actaApi={actaApi}
-        row={r}
-        booking={booking}
-        vehicle={showVehicle ? vehicleName(openOrder.vehicleId) : ""}
-        onBack={() => (gestorBack ? window.location.assign(gestorBack) : setOrder(null))}
-        onWizard={() => r && setWizard(r.id)}
-        onActa={(kind) => r && setActaOpen({ contractId: r.id, kind })}
-        onPdf={() => r && void pdf(r.id)}
-        onReissue={() => {
-          if (!r) return;
-          setOrder(null);
-          void reissue(r);
-        }}
-        onCancel={() => {
-          if (!r) return;
-          void cancel(r).then(() => setOrder(null));
-        }}
-        onDelete={
-          me?.role === "owner"
-            ? () => {
-                if (!r) return;
-                void remove(r).then((ok) => ok && setOrder(null));
-              }
-            : undefined
-        }
-        onCreateContract={() => {
-          if (!booking) return;
-          setOrder(null);
-          contractFromBooking(booking);
-        }}
-      />
+      <>
+        {mailDialog}
+        <OrderView
+          key={`${order}-${mailsSent}`}
+          onMessage={() => runAction("message", order)}
+          api={api}
+          actaApi={actaApi}
+          row={r}
+          booking={booking}
+          vehicle={showVehicle ? vehicleName(openOrder.vehicleId) : ""}
+          onBack={() => (gestorBack ? window.location.assign(gestorBack) : setOrder(null))}
+          onWizard={() => r && setWizard(r.id)}
+          onActa={(kind) => r && setActaOpen({ contractId: r.id, kind })}
+          onPdf={() => r && void pdf(r.id)}
+          onReissue={() => {
+            if (!r) return;
+            setOrder(null);
+            void reissue(r);
+          }}
+          onCancel={() => {
+            if (!r) return;
+            void cancel(r).then(() => setOrder(null));
+          }}
+          onDelete={
+            me?.role === "owner"
+              ? () => {
+                  if (!r) return;
+                  void remove(r).then((ok) => ok && setOrder(null));
+                }
+              : undefined
+          }
+          onCreateContract={() => {
+            if (!booking) return;
+            setOrder(null);
+            contractFromBooking(booking);
+          }}
+        />
+      </>
     );
   }
 
@@ -990,6 +1020,7 @@ function Admin() {
   return (
     <div className="flex min-h-screen bg-background text-foreground">
       <AdminNav section={section} />
+      {mailDialog}
       <main className="min-w-0 flex-1 space-y-4 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 lg:px-7 lg:pb-16">
         <div className="flex items-center justify-between gap-2">
           <p className="min-w-0 break-words text-xs text-muted-foreground">

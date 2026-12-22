@@ -17,6 +17,7 @@ async function cardOf(paymentIntentId) {
 import { cancelPickupAlert, schedulePickupAlert, sendCodeEmail, sendSignedEmails, sendSubmittedEmail, signingLink, sendSesProblemEmail } from "./contract-email.js";
 import { createActaStore } from "./actas.js";
 import { extractDocFields } from "./doc-extract.js";
+import { sendGuestMessage } from "./guest-message.js";
 import { getSigningProvider } from "./signing-provider.js";
 import { esc, postToResend, siteUrl } from "./email.js";
 import { authSecret } from "./auth-secret.js";
@@ -64,6 +65,7 @@ export const contractHandlers = createContractHandlers({
   sendCode: (contract, code) => sendCodeEmail(contract, code),
   sendSigned: (contract, pdf, token) =>
     sendSignedEmails(contract, pdf, { link: token ? signingLink(token, contract.language) : null }),
+  sendMessage: sendGuestMessage,
   loadBasePdf,
   listBookings: () => createBlobStore().listBookings(),
   blocks: createBlockStore(),

@@ -21,6 +21,7 @@ export type OrderAction =
   | "checkin"
   | "checkout"
   | "remind"
+  | "message"
   | "contract"
   | "cancel"
   | "pdf";
@@ -371,6 +372,7 @@ function OrderCard({
           {action("pdf", "Договор (PDF)")}
         </>
       )}
+      {email && action("message", "Написать письмо")}
       {phone && (
         <a
           className={btn}
