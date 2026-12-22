@@ -1,6 +1,6 @@
 // Real reviews, copied unchanged from the sources below (original language,
 // no edits): Yescapa "Mis opiniones" and the Google Maps listing. Private
-// messages to the owner are not published. Verified 2026-11-09.
+// messages to the owner are not published. Verified 2026-12-22.
 export interface Review {
   name: string;
   rating: number;
@@ -18,6 +18,46 @@ const YESCAPA = "https://www.yescapa.es/campers/76347";
 const GOOGLE = "https://www.google.com/maps/search/Camper+Retreat+Carrer+de+Nino+Bravo+3+Valencia";
 
 export const REVIEWS: Review[] = [
+  {
+    name: "Roberto",
+    rating: 5,
+    date: "2026-12-15",
+    lang: "es",
+    text: "Genial todo. Sergii es buena gente y tiene una autocaravana en muy buenas condiciones. Todo nuevo, confort y va de categoría. Repetiremos seguro.",
+    source: "Yescapa",
+    url: YESCAPA,
+    color: "from-teal-500 to-cyan-500",
+  },
+  {
+    name: "Saul",
+    rating: 5,
+    date: "2026-12-09",
+    lang: "es",
+    text: "100% recomendable. La autocaravana muy equipada y cómoda. Repetiría sin ninguna duda y el dueño muy agradable\u{1F4AF}",
+    source: "Yescapa",
+    url: YESCAPA,
+    color: "from-indigo-500 to-violet-500",
+  },
+  {
+    name: "Regina Nuñez",
+    rating: 5,
+    date: "2026-12-08",
+    lang: "es",
+    text: "Alquilamos una autocaravana 100% recomendable! Muy equivocada y cómoda. Repetiría sin dudarlo, el dueño muy agradable y atento",
+    source: "Google",
+    url: GOOGLE,
+    color: "from-pink-500 to-rose-500",
+  },
+  {
+    name: "Diego",
+    rating: 5,
+    date: "2026-11-03",
+    lang: "es",
+    text: "Experiencia muy recomendable, era nuestra primera vez pero repetiremos seguro, y Sergey muy bien y atento, gracias por todo.",
+    source: "Yescapa",
+    url: YESCAPA,
+    color: "from-emerald-500 to-lime-500",
+  },
   {
     name: "Dmitriy Kovalov",
     rating: 5,

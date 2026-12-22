@@ -4,11 +4,11 @@
 //
 // vlc-yearling: 4.9 is the figure the site already shows in the hero badge
 // ("4,9 en Yescapa", src/i18n/translations/*.json, checked 2026-10-08). Listing checked
-// 2026-12-06: 4,89 de 5, 9 opiniones.
+// 2026-12-22: 4,91 de 5, 11 opiniones.
 
 /** @type {Record<string, { rating: number | null, reviews: number | null, url: string | null }>} */
 export const YESCAPA_RATING = {
-  "vlc-yearling": { rating: 4.9, reviews: 9, url: "https://www.yescapa.es/campers/76347" },
+  "vlc-yearling": { rating: 4.9, reviews: 11, url: "https://www.yescapa.es/campers/76347" },
 };
 
 /** Entry for the camper, or null when there is no rating to show. */
