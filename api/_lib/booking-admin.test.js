@@ -264,6 +264,7 @@ test("e-mails: who changed it, the pay link only while something is due, the ref
   const bal = buildBalanceEmails(b, { amount: 50, excess: 20, paymentIntentId: "pi_2" });
   assert.ok(bal.guest.html.includes("€50") && bal.guest.html.includes("€20"));
   assert.ok(bal.owner.html.includes("Лишние 20 €"));
+  assert.ok(!buildBalanceEmails({ ...b, status: "cancelled" }, { amount: 0, excess: 50, paymentIntentId: "pi_2" }).owner.html.includes("Осталось взять"));
 });
 
 test("checking the data brings an older contract in line with its booking", async () => {
@@ -400,4 +401,31 @@ test("the live webhook hands balance payments to completeBalancePayment before a
   const at = src.indexOf('kind === "booking_balance"');
   assert.ok(at > 0 && at < src.indexOf("Stripe delivers an event at least once"));
   assert.ok(src.slice(at, at + 400).includes("completeBalancePayment(session"));
+});
+
+test("the balance paid from an old tab, then a change that needs less: both payments give back what is over", async () => {
+  // Paid 768 €, extended by staff to 26 Nov, 273 € due; the guest then shortens it by a day.
+  const b = makeBooking({ startDate: "2026-11-16", endDate: "2026-11-26", extraIds: ["cleaning_fee"] });
+  b.amountPaid = b.depositAmount = b.totalWithIva - 273;
+  b.remainingAmount = 273;
+  const { plan } = planChange({ booking: b, request: { endDate: "2026-11-25" }, nowMs: NOW });
+  assert.equal(plan.settlement.type, "charge");
+  assert.ok(plan.settlement.amount < 273);
+  b.pendingChange = { changeId: "chg_late00001", checkoutSessionId: "cs_change", expiresAt: new Date(NOW + 60_000).toISOString(), plan };
+  const s = completing(b);
+  await s.run(paid(b, 273));
+  // Stripe fails on the second of the two refunds: the repeated event finishes it.
+  const { create } = s.stripe.refunds;
+  let n = 0;
+  s.stripe.refunds.create = async (...a) => { if (++n === 2) throw new Error("stripe down"); return create(...a); };
+  await assert.rejects(completeChangePayment(changePaid(b, plan), lateDeps(s)));
+  assert.equal((await completeChangePayment(changePaid(b, plan), lateDeps(s))).status, "applied");
+  assert.equal((await completeChangePayment(changePaid(b, plan), lateDeps(s))).status, "duplicate");
+  const now = await s.get();
+  const back = s.stripe.calls.refunds.map((r) => [r.payment_intent, r.amount]);
+  assert.deepEqual(back, [["pi_change", Math.round(plan.settlement.amount * 100)], ["pi_2", Math.round((273 - plan.settlement.amount) * 100)]]);
+  assert.equal(now.amountPaid, plan.newTotal);
+  assert.equal(now.payments.reduce((t, p) => t + p.amount, 0), plan.newTotal);
+  assert.equal(now.remainingAmount, 0);
+  assert.equal(now.changes.at(-1).excess, 273);
 });

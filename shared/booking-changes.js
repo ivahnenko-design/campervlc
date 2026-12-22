@@ -349,20 +349,26 @@ export function applyPlanToBooking(booking, plan, { changeId, nowIso, payment = 
   // A payment page may be paid long after the plan was made: money that came in between
   // (the balance by card, cash) counts, and what the new trip does not need is `excess`.
   const later = euroCents(amountPaidOf(booking) - plan.amountPaid);
-  const excess = payment
-    ? Math.min(chargedTotal, Math.max(0, euroCents(later + receivedOf(booking) - plan.newBalanceDue)))
-    : 0;
+  const payments = paymentsOf(booking).map((p) => ({ ...p }));
+  const excessRefunds = [];
+  let over = 0;
+  if (payment) {
+    payments.push({ paymentIntentId: payment.paymentIntentId, amount: payment.amount, changeId });
+    over = Math.max(0, euroCents(later + receivedOf(booking) - plan.newBalanceDue));
+    // First from this payment, then from the balance payments, the latest first.
+    const sources = [payments.at(-1), ...payments.filter((p) => p.kind === "balance").reverse()];
+    for (const p of sources) {
+      const back = (booking.refunds || []).reduce((s, r) => (r.paymentIntentId === p.paymentIntentId ? s + r.amount : s), 0);
+      const amount = Math.min(over, euroCents(p.amount - back));
+      if (!(amount > 0)) continue;
+      p.amount = euroCents(p.amount - amount);
+      over = euroCents(over - amount);
+      excessRefunds.push({ cause: payment.paymentIntentId, paymentIntentId: p.paymentIntentId, amount });
+    }
+  }
+  const excess = euroCents(excessRefunds.reduce((s, r) => s + r.amount, 0));
   const amountPaid = euroCents(plan.amountPaid + later - refundedTotal + chargedTotal - excess);
   const remainingAmount = Math.max(0, euroCents(plan.newBalanceDue - later + excess));
-
-  const payments = [...paymentsOf(booking)];
-  if (payment)
-    payments.push({
-      paymentIntentId: payment.paymentIntentId,
-      amount: euroCents(payment.amount - excess),
-      changeId,
-      ...(excess > 0 ? { excess } : {}),
-    });
   const allRefunds = [...(booking.refunds || []), ...refunds.map((r) => ({ ...r, changeId }))];
 
   const after = plan.after;
@@ -389,6 +395,7 @@ export function applyPlanToBooking(booking, plan, { changeId, nowIso, payment = 
     remainingAmount,
     payments,
     refunds: allRefunds,
+    ...(excessRefunds.length ? { excessRefunds: [...(booking.excessRefunds || []), ...excessRefunds] } : {}),
     pendingChange: null,
     updatedAt: nowIso,
     changes: [

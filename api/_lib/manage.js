@@ -532,7 +532,6 @@ export async function completeChangePayment(session, { store, stripe, loadBlocke
   const { bookingId, changeId } = m;
   const paid = Math.round(session.amount_total) / 100;
   const paymentIntentId = session.payment_intent;
-  const excessKey = `booking-change-${changeId}-excess`;
 
   // The guest has already paid, so this must end with the change applied. Read,
   // check and save in a loop: a conflicting save (someone wrote in between) makes
@@ -550,7 +549,7 @@ export async function completeChangePayment(session, { store, stripe, loadBlocke
 
     if ((booking.changes || []).some((c) => c.id === changeId) || (booking.refusedChanges || []).includes(changeId)) {
       const applied = (booking.changes || []).find((c) => c.id === changeId);
-      if (applied && (await refundExcess(bookingId, paymentIntentId, { store, stripe, key: excessKey }))) {
+      if (applied && (await refundExcess(bookingId, paymentIntentId, { store, stripe }))) {
         await sendEmails(booking, applied);
         return { status: "applied", booking };
       }
@@ -633,7 +632,7 @@ export async function completeChangePayment(session, { store, stripe, loadBlocke
   }
   const booking = updated;
   logStripe("change payment applied", { bookingRef: booking.bookingRef, changeId, sessionId: session.id, paymentIntentId, amount: paid });
-  await refundExcess(bookingId, paymentIntentId, { store, stripe, key: excessKey });
+  await refundExcess(bookingId, paymentIntentId, { store, stripe });
   await sendEmails(updated, updated.changes.at(-1));
   return { status: "applied", booking: updated };
 }

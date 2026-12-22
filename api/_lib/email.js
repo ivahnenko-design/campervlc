@@ -59,7 +59,7 @@ function settlementLine(change, booking, payUrl) {
     return `<p><strong>Refund:</strong> €${s.amount} back to your card. It usually arrives within 5–10 business days.</p>`;
   }
   if (s.type === "charge") {
-    return `<p><strong>Paid for this change:</strong> €${s.amount} ✅</p>${change.excess > 0 ? `<p>€${change.excess} of it was already paid another way, so we have refunded it to your card. It usually arrives within 5–10 business days.</p>` : ""}`;
+    return `<p><strong>Paid for this change:</strong> €${s.amount} ✅</p>${change.excess > 0 ? `<p>You had already paid the balance in the meantime, so we have refunded €${change.excess} to your card. It usually arrives within 5–10 business days.</p>` : ""}`;
   }
   const due = balanceDueOf(booking);
   if (due > 0) {
@@ -142,7 +142,7 @@ export function buildChangeEmails(booking, change, { payUrl = null } = {}) {
       ${over > 0 ? `<p style="color:#b42318"><strong>Вручную получено на ${over} € больше, чем оставалось.</strong> Сами эти деньги не вернутся: решите с гостем.</p>` : ""}
       <p><strong>Осталось взять при выдаче:</strong> ${balanceDueOf(booking, old.balanceDue)} € → ${balanceDueOf(booking, now.balanceDue)} €</p>
       <p><strong>Расчет за изменение:</strong> ${settled[change.settlement.type] || "без доплаты и возврата"}</p>
-      ${change.excess > 0 ? `<p style="color:#b42318"><strong>Из них ${change.excess} € возвращены на карту:</strong> эти деньги уже пришли другим путем. Проверьте возврат в Stripe.</p>` : ""}
+      ${change.excess > 0 ? `<p style="color:#b42318"><strong>На карту возвращено ${change.excess} €:</strong> остаток был уже оплачен другим платежом или наличными. Проверьте возврат в Stripe.</p>` : ""}
       ${stripeIds.length ? `<p><strong>Stripe:</strong> ${esc(stripeIds.join(" · "))}</p>` : ""}
       <p style="color:#666">Номер изменения ${esc(change.id)}, ${esc(ruDay(String(change.at).slice(0, 10)))}</p>
     `,
@@ -203,7 +203,7 @@ export function buildBalanceEmails(booking, entry) {
       html: `
       <h2>${entry.amount > 0 ? `Гость доплатил картой ${entry.amount} €` : "Доплата картой возвращена гостю"}</h2>
       <p><strong>Номер брони:</strong> ${esc(booking.bookingRef)}</p>
-      <p><strong>Осталось взять при выдаче:</strong> ${due} €</p>
+      ${booking.status === "cancelled" ? "<p><strong>Бронь отменена.</strong></p>" : `<p><strong>Осталось взять при выдаче:</strong> ${due} €</p>`}
       ${entry.excess > 0 ? `<p style="color:#b42318"><strong>Лишние ${entry.excess} € возвращены на карту:</strong> столько уже не требовалось. Проверьте возврат в Stripe.</p>` : ""}
       <p><strong>Stripe:</strong> ${esc(entry.paymentIntentId)}</p>
     `,

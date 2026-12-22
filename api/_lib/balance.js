@@ -109,6 +109,7 @@ export async function completeBalancePayment(session, { store, stripe, sendEmail
     const next = {
       ...booking,
       payments: [...original, entry],
+      ...(entry.excess > 0 ? { excessRefunds: [...(booking.excessRefunds || []), { cause: pi, paymentIntentId: pi, amount: entry.excess }] } : {}),
       amountPaid: paid,
       depositAmount: paid, // the cancellation flow counts from it
       remainingAmount: euros(cents(booking.remainingAmount || 0) - applied),
@@ -124,7 +125,7 @@ export async function completeBalancePayment(session, { store, stripe, sendEmail
     }
   }
   // Refused by Stripe the first time: the repeated event makes the refund and sends the e-mails.
-  const refundedNow = await refundExcess(bookingId, pi, { store, stripe, key: `booking-balance-${session.id}-excess` });
+  const refundedNow = await refundExcess(bookingId, pi, { store, stripe });
   if (!fresh && !refundedNow) return { status: "duplicate" };
   await sendEmails(booking, entry);
   return { status: "applied", booking };

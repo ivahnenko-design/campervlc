@@ -1,25 +1,31 @@
-// Part of a card payment that was not due any more: it goes back to the card, once.
+// Card money that was not due any more goes back to the card, each part once.
 import { StoreConflictError } from "./store.js";
 
 /**
- * The payment `pi` of the booking carries `excess` (euros). Returns true when the refund
- * was made now, false when there was nothing to do. Throws: Stripe repeats the event.
+ * Makes the refunds in `booking.excessRefunds` caused by the payment `cause` and still
+ * without a refundId. Returns true when any was made now. Throws: Stripe repeats the event.
  */
-export async function refundExcess(bookingId, pi, { store, stripe, key }) {
-  const entryOf = (booking) => (booking.payments || []).find((p) => p.paymentIntentId === pi);
-  const first = await store.getBooking(bookingId);
-  const entry = first && entryOf(first.booking);
-  if (!(entry?.excess > 0) || entry.excessRefundId) return false;
-  const refund = await stripe.refunds.create(
-    { payment_intent: pi, amount: Math.round(entry.excess * 100), metadata: { bookingRef: first.booking.bookingRef, bookingId, reason: "excess" } },
-    { idempotencyKey: key },
-  );
+export async function refundExcess(bookingId, cause, { store, stripe }) {
+  const found = await store.getBooking(bookingId);
+  const waiting = (found?.booking.excessRefunds || []).filter((r) => r.cause === cause && !r.refundId);
+  for (const part of waiting) {
+    const refund = await stripe.refunds.create(
+      { payment_intent: part.paymentIntentId, amount: Math.round(part.amount * 100), metadata: { bookingRef: found.booking.bookingRef, bookingId, reason: "excess" } },
+      { idempotencyKey: `excess-${cause}-${part.paymentIntentId}` },
+    );
+    await markRefunded(store, bookingId, part, refund.id);
+  }
+  return waiting.length > 0;
+}
+
+async function markRefunded(store, bookingId, part, refundId) {
   for (let round = 0; ; round += 1) {
-    const found = await store.getBooking(bookingId);
-    const payments = found.booking.payments.map((p) => (p.paymentIntentId === pi ? { ...p, excessRefundId: refund.id } : p));
+    const { booking, etag } = await store.getBooking(bookingId);
+    const excessRefunds = booking.excessRefunds.map((r) =>
+      r.cause === part.cause && r.paymentIntentId === part.paymentIntentId ? { ...r, refundId } : r,
+    );
     try {
-      await store.saveBooking({ ...found.booking, payments }, { etag: found.etag });
-      return true;
+      return await store.saveBooking({ ...booking, excessRefunds }, { etag });
     } catch (err) {
       if (!(err instanceof StoreConflictError) || round >= 4) throw err;
     }
