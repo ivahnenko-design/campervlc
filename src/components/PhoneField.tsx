@@ -95,6 +95,7 @@ export function PhoneField({
   homeCountry,
   className,
   invalid,
+  autoComplete = "off",
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -103,6 +104,8 @@ export function PhoneField({
   homeCountry?: string;
   className?: string;
   invalid?: boolean;
+  /** "tel" where the guest fills in their own number on their own phone. */
+  autoComplete?: string;
 }) {
   const [code, number] = split(value);
   const fallback = DIAL[countryCode(homeCountry)] || "34";
@@ -114,7 +117,8 @@ export function PhoneField({
       .sort((a, b) => collator.compare(a[2], b[2]));
   }, [lang]);
   const emit = (d: string, n: string) => {
-    const digits = n.replace(/[^\d+]/g, "");
+    // Contacts often keep the number as "0034 600...": the same as "+34 600...".
+    const digits = n.replace(/^\s*00/, "+").replace(/[^\d+]/g, "");
     onChange(!digits ? "" : digits.startsWith("+") || !d ? digits : `+${d} ${digits}`);
   };
   return (
@@ -136,7 +140,7 @@ export function PhoneField({
         className={`${className || ""} min-w-0 flex-1 ${invalid ? "border-destructive" : ""}`}
         type="tel"
         inputMode="tel"
-        autoComplete="off"
+        autoComplete={autoComplete}
         value={number}
         onChange={(e) => emit(dial, e.target.value)}
       />
