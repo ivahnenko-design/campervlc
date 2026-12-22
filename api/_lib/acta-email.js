@@ -77,10 +77,11 @@ export function guestActaEmail(contract, acta) {
   return { subject: t[acta.kind], html: t.body(esc(first), acta.kind) };
 }
 
-/** @returns {Promise<string[]>} allSettled statuses: [guest, owner] */
+/** @returns {Promise<string[]>} allSettled statuses: [guest, owner]; only [owner] with `toGuest: false` */
 export async function sendActaEmails(contract, acta, pdfBytes, deps = {}) {
   const send = deps.send || postToResend;
   const env = deps.env || process.env;
+  const toGuest = deps.toGuest !== false;
   const attachments = [{ filename: actaFileName(acta), content: Buffer.from(pdfBytes).toString("base64") }];
   // Return: also the contract with annex I-B filled in and signed.
   if (deps.contractPdf) {
@@ -93,7 +94,7 @@ export async function sendActaEmails(contract, acta, pdfBytes, deps = {}) {
   const company = env.CONTRACT_OWNER_EMAIL || COMPANY_EMAIL;
   const what = acta.kind === "checkin" ? "Акт выдачи" : "Акт возврата";
   const results = await Promise.allSettled([
-    send({ from: FROM, to: contract.email, reply_to: REPLY_TO, subject: g.subject, html: g.html, attachments }),
+    ...(toGuest ? [send({ from: FROM, to: contract.email, reply_to: REPLY_TO, subject: g.subject, html: g.html, attachments })] : []),
     send({
       from: FROM,
       to: ownerTo(acta.vehicleId, company, env),
@@ -101,6 +102,8 @@ export async function sendActaEmails(contract, acta, pdfBytes, deps = {}) {
       html:
         `<p>${esc(what)} к договору ${esc(contract.number || contract.id)} подписан.</p>` +
         `<p>Гость: ${esc(acta.guestName)}<br/>От нас: ${esc(acta.staffName)}${acta.staffEmail ? ` (${esc(acta.staffEmail)})` : ""}<br/>Автодом: ${esc(vehicleLabel(acta.vehicleId))}<br/>Пробег: ${esc(acta.odometerKm)} км<br/>Топливо: ${esc(acta.fuel)}/4</p>` +
+        (acta.signatures && !acta.signatures.guest ? `<p>Подписи гостя нет: осмотр без него или он не подписал.</p>` : "") +
+        (toGuest ? "" : `<p>Гостю копию не отправляли. Отправить можно из акта в админке.</p>`) +
         `<p>PDF во вложении.</p>`,
       attachments,
     }),

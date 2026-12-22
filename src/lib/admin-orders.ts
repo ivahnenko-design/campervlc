@@ -435,12 +435,14 @@ export function camperNow(input: {
   if (late) return { ...base, state: incomplete ? "unknown" : "late", order: late };
   // Begun but never signed by the company: not "at home" even after the last day.
   const begun = (o: Order) => o.row?.status === "verified" || o.row?.status === "guest_signed";
-  const waiting = own.find(
-    (o) =>
-      !o.given &&
-      o.start < today &&
-      (o.end >= today || (begun(o) && daysBetween(o.end, today) <= RETURN_DAYS)),
-  );
+  const waiting = [...own]
+    .reverse()
+    .find(
+      (o) =>
+        !o.given &&
+        o.start < today &&
+        (o.end >= today || (begun(o) && daysBetween(o.end, today) <= RETURN_DAYS)),
+    );
   if (waiting) return { ...base, state: "waiting", order: waiting };
   const block = blocks
     .filter((b) => b.vehicleId === vehicleId && b.startDate <= today && b.endDate >= today)

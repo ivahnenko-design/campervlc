@@ -37,14 +37,15 @@ const CONTRACTS = [
 
 function setup(managers = null) {
   const actas = createMemoryActaStore();
+  const contracts = createMemoryContractStore(CONTRACTS);
   const sent = [];
   const h = createActaHandler({
     actas,
     managers,
-    contracts: createMemoryContractStore(CONTRACTS),
+    contracts,
     listBookings: async () => [{ id: "b1", bookingRef: "CR-1", vehicleId: "vlc-yearling", status: "confirmed", extraIds: ["cleaning_fee", "km_200", "bbq"], startDate: "2027-03-01", guestEmail: "ann@x.com" }],
     loadDiagram: async () => PNG,
-    sendEmails: (c, a, pdf) => sendActaEmails(c, a, pdf, { send: async (m) => sent.push(m), env: {} }),
+    sendEmails: (c, a, pdf, contractPdf, opts) => sendActaEmails(c, a, pdf, { contractPdf, ...opts, send: async (m) => sent.push(m), env: {} }),
     adminToken: "tok",
     sessionSecret: SECRET,
     env: ENV,
@@ -56,7 +57,7 @@ function setup(managers = null) {
     await h({ method, query: { scope: "acta", ...query }, headers, body }, r);
     return r;
   };
-  return { actas, sent, call };
+  return { actas, contracts, sent, call };
 }
 
 // ── validation ──────────────────────────────────────────────────────────────
@@ -304,4 +305,74 @@ test("a manager added in the admin opens the reports of their camper; names of i
   };
   assert.equal((await call("new@example.com", "GET", { query: { contractId: "cccccccccccc" } })).code, 500);
   assert.equal((await call("boss@example.com", "GET", { query: { contractId: "cccccccccccc" } })).code, 200);
+});
+
+const RETURN = { odometerKm: 1500, fuel: 4, datetime: "2027-04-03T10:00", checklist: OK, staffName: "Typed Name" };
+const back = (over = {}, acta = {}) => ({ body: { action: "sign", contractId: "cccccccccccc", kind: "checkout", acta: { ...RETURN, ...acta }, staffSignature: pngUrl, withoutGuest: true, emailGuest: false, ...over } });
+
+/** A setup where the drafts are already saved, as the screen does before signing. */
+async function drafted(managers = null) {
+  const x = setup(managers);
+  for (const [contractId, kind] of [["cccccccccccc", "checkout"], ["aaaaaaaaaaaa", "checkin"]])
+    await x.call("boss@example.com", "POST", { body: { action: "save", contractId, kind, acta: { fuel: 4 } } });
+  return x;
+}
+
+test("return without the guest: signed by us, nothing goes to the guest until asked", async () => {
+  const { call, sent, actas } = await drafted();
+  // a lost guest signature is not "without the guest"
+  assert.equal((await call("partner@example.com", "POST", back({ withoutGuest: undefined }))).code, 400);
+  const out = await call("partner@example.com", "POST", back());
+  assert.equal(out.code, 200, JSON.stringify(out.body));
+  assert.equal(out.body.acta.signatures.guest, null);
+  assert.equal(out.body.acta.guestPresent, false);
+  assert.equal(out.body.acta.guestEmailed, false);
+  assert.equal(out.body.emailed, true);
+  assert.deepEqual(sent.map((m) => m.to === "p@x.com"), [false]);
+  assert.match(sent[0].html, /Подписи гостя нет/);
+  assert.match(sent[0].html, /Гостю копию не отправляли/);
+  const list = await call("boss@example.com", "GET", { query: { view: "summary" } });
+  const row = list.body.actas.find((x) => x.kind === "checkout");
+  assert.deepEqual([row.status, row.signedAt], ["signed", NOW]);
+  const pdf = await call("partner@example.com", "GET", { query: { contractId: "cccccccccccc", kind: "checkout", pdf: "1" } });
+  assert.match((await PDFDocument.load(pdf.body)).getTitle(), /DEVOLUCI/);
+  if (process.env.ACTA_PDF_OUT) writeFileSync(`${process.env.ACTA_PDF_OUT}/checkout-alone.pdf`, pdf.body);
+
+  // later, by the button
+  await call("partner@example.com", "POST", { body: { action: "email", contractId: "cccccccccccc", kind: "checkout" } });
+  assert.equal(sent.filter((m) => m.to === "p@x.com").length, 1);
+  const seen = await call("partner@example.com", "GET", { query: { contractId: "cccccccccccc" } });
+  assert.equal(seen.body.checkout.guestEmailed, true);
+  assert.ok((await actas.get("cccccccccccc", "checkout")).acta.audit.some((a) => a.ev === "emailed_owner"));
+});
+
+test("return: the guest signs, or was there and did not sign; the pickup report always needs the guest", async () => {
+  const a = await drafted();
+  const both = await a.call("partner@example.com", "POST", back({ withoutGuest: undefined, guestSignature: pngUrl, emailGuest: true }, { guestPresent: false }));
+  assert.equal(both.body.acta.guestPresent, true);
+  assert.equal(a.sent.length, 2);
+  const b = await drafted();
+  assert.equal((await b.call("partner@example.com", "POST", back({}, { guestPresent: true }))).body.acta.guestPresent, true);
+  const c = await drafted();
+  const pickup = await c.call("boss@example.com", "POST", { body: { ...back().body, contractId: "aaaaaaaaaaaa", kind: "checkin" } });
+  assert.equal(pickup.code, 400);
+  assert.equal((await c.actas.get("aaaaaaaaaaaa", "checkin")).acta.status, "draft");
+});
+
+test("saved signature: everyone uses only their own, with their own name", async () => {
+  const added = { read: async () => ({ managers: [{ email: "added@example.com", name: "Ana Ruiz", vehicleIds: ["alc-partner"] }] }) };
+  const { call, contracts } = await drafted(added);
+  const stored = back({ staffSignature: undefined, useStored: true });
+  const opened = async (who) => (await call(who, "GET", { query: { contractId: "cccccccccccc" } })).body.storedSigner;
+  await contracts.putOwnerSignature(PNG);
+  await contracts.putStaffSignature("partner@example.com", PNG);
+  assert.equal(await opened("boss@example.com"), "Ivakhnenko Sergii");
+  assert.equal(await opened("partner@example.com"), ""); // no name known: typed
+  assert.equal(await opened("added@example.com"), null);
+  // the owner's and the colleague's signatures are not theirs to use
+  assert.equal((await call("added@example.com", "POST", stored)).body.code, "signature_required");
+  await contracts.putStaffSignature("Added@Example.com", PNG);
+  const out = await call("added@example.com", "POST", stored);
+  assert.equal(out.code, 200, JSON.stringify(out.body));
+  assert.equal(out.body.acta.staffName, "Ana Ruiz");
 });

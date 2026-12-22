@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, Download, Loader2 } from "lucide-react";
 import { registerCsv } from "../../../shared/ses-register.js";
+import { AdminMenu } from "@/components/admin/AdminNav";
 
 type Api = (path: string, init?: RequestInit) => Promise<Response>;
 type Row = [string, string | number][];
@@ -46,9 +47,15 @@ export function RentalRegister({ api, onBack }: { api: Api; onBack: () => void }
 
   return (
     <main className="mx-auto min-h-screen max-w-xl bg-background px-4 pb-24 pt-4 text-foreground">
-      <button onClick={onBack} className="flex items-center gap-2 text-sm text-muted-foreground">
-        <ArrowLeft className="h-4 w-4" /> Назад к заказам
-      </button>
+      <div className="flex items-center justify-between gap-2">
+        <button
+          onClick={onBack}
+          className="flex min-h-11 items-center gap-2 text-sm text-muted-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" /> Назад к заказам
+        </button>
+        <AdminMenu />
+      </div>
       <h1 className="mt-3 font-display text-2xl">Журнал аренд (МВД)</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Registro documental, Real Decreto 933/2021: все подписанные договоры с данными для полиции.

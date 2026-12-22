@@ -2057,7 +2057,7 @@ function LessorSign({
   staffHeader: () => Record<string, string>;
   guestJustSigned: boolean;
 }) {
-  const [useStored, setUseStored] = useState(lessor.owner && lessor.storedSignature);
+  const [useStored, setUseStored] = useState(lessor.storedSignature);
   const [sig, setSig] = useState<string | null>(null);
   const [name, setName] = useState(lessor.owner ? "" : lessor.name);
   const [busy, setBusy] = useState(false);
@@ -2067,7 +2067,8 @@ function LessorSign({
   async function countersign() {
     setError(null);
     if (!useStored && !sig) return setError("Нарисуйте подпись.");
-    if (!lessor.owner && name.trim().length < 2) return setError("Укажите имя и фамилию.");
+    const typesName = !lessor.owner && !(useStored && lessor.name);
+    if (typesName && name.trim().length < 2) return setError("Укажите имя и фамилию.");
     setBusy(true);
     try {
       const r = await fetch("/api/contract?scope=admin", {
@@ -2122,7 +2123,7 @@ function LessorSign({
       <p className="mt-1 text-sm text-muted-foreground">
         После неё договор соберётся в PDF и уйдёт на почту клиенту и вам.
       </p>
-      {lessor.owner && lessor.storedSignature && (
+      {lessor.storedSignature && (
         <label className="mt-4 flex items-center gap-3 text-base">
           <input
             type="checkbox"
@@ -2130,10 +2131,10 @@ function LessorSign({
             checked={useStored}
             onChange={(e) => setUseStored(e.target.checked)}
           />
-          Поставить мою сохранённую подпись ({lessor.name})
+          Поставить мою сохраненную подпись{lessor.name ? ` (${lessor.name})` : ""}
         </label>
       )}
-      {!lessor.owner && (
+      {!lessor.owner && !(useStored && lessor.name) && (
         <label className="mt-4 block text-sm">
           <span className="mb-1 block text-muted-foreground">Ваше имя и фамилия</span>
           <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} />

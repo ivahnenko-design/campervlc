@@ -50,6 +50,10 @@ test("v9 PDFs: draft, signed and with the return report", async () => {
   const checkout = { ...checkin, datetime: "2026-12-30T10:00", odometerKm: 49110, fuel: 3, guestPresent: true, chargesText: "Combustible 1/4: 35 €; aguas grises: 20 €", staffName: "S", guestName: "Juan Pérez" };
   const back = await buildContractWithReturn({ signedPdfBytes: signed, contract: { ...contract, signed: { data } }, acta: checkout, checkin, staffSignature: png, guestSignature: png });
   assert.ok(back && (await PDFDocument.load(back)).getPageCount() === doc.getPageCount());
+  // the guest was not there: no signature, still a whole contract
+  const alone = await buildContractWithReturn({ signedPdfBytes: signed, contract: { ...contract, signed: { data } }, acta: { ...checkout, guestPresent: false }, checkin, staffSignature: png, guestSignature: null });
+  assert.equal((await PDFDocument.load(alone)).getPageCount(), doc.getPageCount());
+  if (process.env.ACTA_PDF_OUT) (await import("node:fs")).writeFileSync(`${process.env.ACTA_PDF_OUT}/contract-alone.pdf`, alone);
 });
 
 test("v9: territory defaults to Spain (7.1), card from Stripe or Yescapa", () => {

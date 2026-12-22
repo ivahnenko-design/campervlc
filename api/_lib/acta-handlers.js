@@ -11,7 +11,7 @@
 //   POST {action:"sign", contractId, kind, acta?, staffSignature, guestSignature}
 //   POST {action:"email", contractId, kind}  send the signed PDF again
 // Dependencies are injected so tests run without Blob, Resend or the network.
-import { ContractError, decodeSignaturePng, sha256, vehicleView } from "./contracts.js";
+import { storedSignatureOf, ContractError, decodeSignaturePng, sha256, vehicleView } from "./contracts.js";
 import {
   ActaConflictError,
   MAX_PHOTOS,
@@ -108,7 +108,8 @@ export async function signActa({ actas, loadDiagram = async () => null, contract
     }
     const signatures = {
       staff: { name: draft.staffName, at: t, email: by, sha256: sha256(staffSignature) },
-      guest: { name: draft.guestName, at: t, sha256: sha256(guestSignature) },
+      // A return inspected without the guest has no guest signature (contract 3.3).
+      guest: guestSignature ? { name: draft.guestName, at: t, sha256: sha256(guestSignature) } : null,
     };
     const signedDraft = { ...draft, signatures };
     const pdfBytes = await buildActaPdf({
@@ -129,12 +130,12 @@ export async function signActa({ actas, loadDiagram = async () => null, contract
     const [pdfPath, staffPath, guestPath] = await Promise.all([
       actas.putFile(`pdf/${base}.pdf`, pdfBytes, "application/pdf"),
       actas.putFile(`sig/${base}-staff.png`, staffSignature, "image/png"),
-      actas.putFile(`sig/${base}-guest.png`, guestSignature, "image/png"),
+      guestSignature ? actas.putFile(`sig/${base}-guest.png`, guestSignature, "image/png") : null,
     ]);
     const signed = {
       ...signedDraft,
       status: "signed",
-      signatures: { staff: { ...signatures.staff, path: staffPath }, guest: { ...signatures.guest, path: guestPath } },
+      signatures: { staff: { ...signatures.staff, path: staffPath }, guest: guestSignature ? { ...signatures.guest, path: guestPath } : null },
       pdf: { path: pdfPath, sha256: hash, at: t, size: pdfBytes.length },
       audit: [...(draft.audit || []), { t, ev: "signed", by: by }],
     };
@@ -204,7 +205,7 @@ export function createActaHandler({
         kind: a.kind,
         status: a.status,
         updatedAt: a.updatedAt,
-        signedAt: a.signatures?.guest?.at || null,
+        signedAt: a.signatures?.staff?.at || null,
       }));
       return reply(res, 200, { actas: rows });
     }
@@ -230,12 +231,13 @@ export function createActaHandler({
       }
       return reply(res, 200, { acta: actaView(found.acta) });
     }
-    const [checkin, checkout, rows, team] = await Promise.all([
+    const [checkin, checkout, rows, team, stored] = await Promise.all([
       actas.get(contract.id, "checkin"),
       actas.get(contract.id, "checkout"),
       // names are only a hint: never block a handover
       actas.list().catch(() => []),
       managers ? managers.read().then((r) => r.managers.filter((m) => m.vehicleIds.includes(vehicleOf(contract)))).catch(() => []) : [],
+      storedSignatureOf(contracts, staff).catch(() => null),
     ]);
     const v = getVehicle(vehicleOf(contract));
     return reply(res, 200, {
@@ -245,14 +247,27 @@ export function createActaHandler({
       checkout: actaView(checkout?.acta) || null,
       prefill: checkin && checkout ? null : await prefill(contract),
       ...staffNamesFor(staff, rows, env.CONTRACT_OWNER_SIGNER || "Ivakhnenko Sergii", team),
+      // The saved signature of the person logged in ("" = the name is typed).
+      storedSigner: stored ? signerName(staff) : null,
       dayRate: dayRateFor(contract.endDate, vehicleOf(contract)),
     });
   }
 
+  const signerName = (staff) => (staff.role === "owner" ? env.CONTRACT_OWNER_SIGNER || "Ivakhnenko Sergii" : staff.name || "");
+
   async function sign(body, staff, contract, kind) {
-    const staffSignature = decodeSignaturePng(body.staffSignature);
-    const guestSignature = decodeSignaturePng(body.guestSignature);
     const patch = body.acta ? validateActaPatch(body.acta, { vehicleId: vehicleOf(contract) }) : {};
+    let staffSignature;
+    if (!body.staffSignature && body.useStored === true) {
+      staffSignature = await storedSignatureOf(contracts, staff);
+      if (!staffSignature) throw new ContractError("signature_required", "No saved signature", 409);
+      // A saved signature goes with its owner's name only.
+      if (signerName(staff)) patch.staffName = signerName(staff);
+    } else staffSignature = decodeSignaturePng(body.staffSignature);
+    // The return may be closed without the guest, only when staff say so explicitly.
+    const alone = kind === "checkout" && !body.guestSignature && body.withoutGuest === true;
+    const guestSignature = alone ? null : decodeSignaturePng(body.guestSignature);
+    if (kind === "checkout") patch.guestPresent = !alone || patch.guestPresent === true;
     const out = await signActa({ actas, loadDiagram, contract, kind, by: staff.email, patch, staffSignature, guestSignature, now });
     return { ...out, staffSignature, guestSignature };
   }
@@ -273,16 +288,16 @@ export function createActaHandler({
     }
   }
 
-  async function emailSigned(contract, acta, pdfBytes, staff, contractPdf = null) {
+  async function emailSigned(contract, acta, pdfBytes, staff, { contractPdf = null, toGuest = true } = {}) {
     let statuses = [];
     try {
-      statuses = await sendEmails(contract, acta, pdfBytes, contractPdf);
+      statuses = await sendEmails(contract, acta, pdfBytes, contractPdf, { toGuest });
     } catch (err) {
       console.error("acta email failed:", err.message);
     }
     const emailed = statuses.length > 0 && statuses.every((s) => s === "fulfilled");
     // Best effort: the audit line must not turn a signed report into an error.
-    await mutate(contract, acta.kind, staff, (a) => ({ ...a, audit: [...(a.audit || []), { t: now(), ev: emailed ? "emailed" : "email_failed", by: staff.email }] })).catch(() => {});
+    await mutate(contract, acta.kind, staff, (a) => ({ ...a, audit: [...(a.audit || []), { t: now(), ev: !emailed ? "email_failed" : toGuest ? "emailed" : "emailed_owner", by: staff.email }] })).catch(() => {});
     return emailed;
   }
 
@@ -333,15 +348,19 @@ export function createActaHandler({
     if (body.action === "sign") {
       const { signed, pdfBytes, staffSignature, guestSignature } = await sign(body, staff, contract, kind);
       const contractPdf = await contractWithReturn(contract, signed, staffSignature, guestSignature);
-      const emailed = await emailSigned(contract, signed, pdfBytes, staff, contractPdf);
-      return reply(res, 200, { acta: actaView(signed), emailed });
+      // The guest's copy of the return is optional; the pickup report is always sent.
+      const toGuest = kind === "checkin" || body.emailGuest !== false;
+      const emailed = await emailSigned(contract, signed, pdfBytes, staff, { contractPdf, toGuest });
+      return reply(res, 200, { acta: { ...actaView(signed), guestEmailed: emailed && toGuest }, emailed });
     }
     if (body.action === "email") {
       const found = await actas.get(contract.id, kind);
       if (!found || found.acta.status !== "signed") throw new ContractError("not_signed", "Not signed yet", 409);
       const pdf = await actas.getFile(found.acta.pdf?.path);
       if (!pdf) throw new ContractError("not_found", "No signed PDF", 404);
-      return reply(res, 200, { emailed: await emailSigned(contract, found.acta, pdf, staff) });
+      // The return goes with the contract that has it filled in, as at the signing.
+      const contractPdf = kind === "checkout" ? await contracts.getFinalPdf?.(contract).catch(() => null) : null;
+      return reply(res, 200, { emailed: await emailSigned(contract, found.acta, pdf, staff, { contractPdf }) });
     }
     return reply(res, 400, { error: "Unknown action", code: "bad_action" });
   }

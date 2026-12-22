@@ -742,7 +742,22 @@ export function createContractStore({ prefix = CONTRACT_PREFIX } = {}) {
     async getOwnerSignature() {
       return blobStore.readBuffer(`${prefix}owner-signature.png`);
     },
+    /** A manager's own signature. The file name does not show the e-mail. */
+    async putStaffSignature(email, bytes) {
+      await blobStore.putRaw(`${prefix}staff-signatures/${staffKey(email)}.png`, Buffer.from(bytes), { contentType: "image/png" });
+    },
+    async getStaffSignature(email) {
+      return blobStore.readBuffer(`${prefix}staff-signatures/${staffKey(email)}.png`);
+    },
   };
+}
+
+const staffKey = (email) => sha256(String(email).trim().toLowerCase());
+
+/** The saved signature of the person logged in: the company's for the owner, a manager's own, else null. */
+export async function storedSignatureOf(store, staff) {
+  if (staff?.role === "owner") return (await store.getOwnerSignature?.()) || null;
+  return staff?.email ? (await store.getStaffSignature?.(staff.email)) || null : null;
 }
 
 export function createMemoryContractStore(initial = []) {
@@ -750,6 +765,7 @@ export function createMemoryContractStore(initial = []) {
   const pdfs = new Map();
   const docs = new Map();
   let ownerSignature = null;
+  const staffSignatures = new Map();
   let history = [];
   const drafts = new Map();
   const sigs = new Map();
@@ -815,6 +831,12 @@ export function createMemoryContractStore(initial = []) {
     },
     async getOwnerSignature() {
       return ownerSignature;
+    },
+    async putStaffSignature(email, bytes) {
+      staffSignatures.set(staffKey(email), Buffer.from(bytes));
+    },
+    async getStaffSignature(email) {
+      return staffSignatures.get(staffKey(email)) || null;
     },
   };
 }

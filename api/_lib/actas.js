@@ -164,14 +164,15 @@ export const newPhotoId = () => randomBytes(8).toString("hex");
 export function actaView(a) {
   if (!a) return null;
   // Colleagues' account e-mails stay on the server.
-  const { staffEmail: _staffEmail, audit: _audit, ...rest } = a;
+  const { staffEmail: _staffEmail, audit, ...rest } = a;
   return {
     ...rest,
+    guestEmailed: (audit || []).some((x) => x.ev === "emailed"),
     photos: (a.photos || []).map(({ id, takenAt, size }) => ({ id, takenAt, size })),
     signatures: a.signatures
       ? {
           staff: { name: a.signatures.staff.name, at: a.signatures.staff.at },
-          guest: { name: a.signatures.guest.name, at: a.signatures.guest.at },
+          guest: a.signatures.guest ? { name: a.signatures.guest.name, at: a.signatures.guest.at } : null,
         }
       : null,
     pdf: a.pdf ? { sha256: a.pdf.sha256, at: a.pdf.at, size: a.pdf.size } : null,

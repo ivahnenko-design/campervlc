@@ -434,9 +434,9 @@ export async function sendSubmittedEmail(contract, deps = {}) {
 }
 
 const SES_WHY = {
-  needs_data: "не хватает данных для МВД",
-  error: "МВД не приняло данные",
-  failed: "не удалось связаться с МВД",
+  needs_data: "не хватает данных",
+  error: "данные не приняты",
+  failed: "нет связи",
 };
 /** Owner: the rental could not be reported to the Interior Ministry (SES.HOSPEDAJES, 24 h). */
 export async function sendSesProblemEmail(contract, ses, deps = {}) {
@@ -449,7 +449,7 @@ export async function sendSesProblemEmail(contract, ses, deps = {}) {
     from: FROM,
     to: ownerOf(contract),
     subject: `МВД: ${SES_WHY[ses.status] || "данные не переданы"}. ${name} (выдача ${ruDay(contract.startDate)})`,
-    html: `<p>Договор ${esc(contract.number || contract.id)}, ${esc(name)}: ${esc(SES_WHY[ses.status] || "данные не переданы")}.</p>${ses.message ? `<p>Ответ системы: ${esc(ses.message)}</p>` : ""}${items ? `<ul>${items}</ul>` : ""}<p>Срок 24 часа. Исправьте данные и отправьте снова в заказе, блок «Данные для МВД»: ${esc(siteUrl())}/admin/contratos?id=${esc(contract.id)}</p>`,
+    html: `<p>Договор ${esc(contract.number || contract.id)}, ${esc(name)}. МВД: ${esc(SES_WHY[ses.status] || "данные не переданы")}.</p>${ses.message ? `<p>Ответ системы: ${esc(ses.message)}</p>` : ""}${items ? `<ul>${items}</ul>` : ""}<p>Срок 24 часа. Исправьте данные и отправьте снова в заказе, блок «Данные для МВД»: ${esc(siteUrl())}/admin/contratos?id=${esc(contract.id)}</p>`,
   });
 }
 

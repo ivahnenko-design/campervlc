@@ -737,7 +737,7 @@ export async function buildSignedPdf({ basePdfBytes, contract, data, signaturePn
 
 /**
  * The signed contract with annex I-B (page 15) filled in at the return, signed
- * by both on the staff device. The original signed PDF is kept as it was; this
+ * on the staff device (`guestSignature: null` when the guest was not there). The original signed PDF is kept as it was; this
  * is a new copy. Returns null when the blank has no annex I-B page we know.
  */
 export async function buildContractWithReturn({ signedPdfBytes, contract, acta, checkin, staffSignature, guestSignature }) {
@@ -753,7 +753,12 @@ export async function buildContractWithReturn({ signedPdfBytes, contract, acta, 
     const pieces = v9Pieces(contract, data, { at: Date.now(), checkin, checkout: acta }).filter((p) => p.page === page);
     drawPiecesV9(pdf, font, regular, pieces);
     await signatureInArea(pdf, staffSignature, signatureAreasOf(contract).checkout.lessor);
-    await signatureInArea(pdf, guestSignature, signatureAreasOf(contract).checkout.lessee);
+    const lessee = signatureAreasOf(contract).checkout.lessee;
+    if (guestSignature) await signatureInArea(pdf, guestSignature, lessee);
+    else if (lessee) {
+      const p = pdf.getPages()[lessee.page];
+      p?.drawText("Sin firma · Not signed", { x: lessee.x0 + 6, y: p.getHeight() - (lessee.top + lessee.bottom) / 2 - 3, size: 8, font: regular, color: rgb(0.35, 0.35, 0.35) });
+    }
     if ((acta.marks || []).length + (acta.notes ? 1 : 0) > 3) overflow = [true];
   } else {
     overflow = await fillActaPage(pdf, font, contract, acta, {

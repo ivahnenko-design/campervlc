@@ -10,6 +10,7 @@ import { signRuleProblems } from "../../../shared/sign-rules.js";
 import { EXTRA_FIELDS } from "../../../shared/extra-driver.js";
 import { isSpain } from "../../../shared/spanish-licence.js";
 import { LANG_NAME, WIZARD_LANGS, WIZARD_TEXT, asWizardLang, type WizardLang } from "./wizard-lang";
+import { AdminMenu } from "@/components/admin/AdminNav";
 
 // Pickup, one step per screen (phone first). Everything typed or photographed
 // is saved on the server right away, so leaving the screen never loses work:
@@ -256,7 +257,7 @@ export function HandoverWizard({
   actaApi,
   contractId,
   owner,
-  ownerHasSignature,
+  hasSignature,
   ownerName,
   staffName = "",
   onOpenActa,
@@ -267,7 +268,8 @@ export function HandoverWizard({
   actaApi: Api;
   contractId: string;
   owner: boolean;
-  ownerHasSignature: boolean;
+  /** The person logged in has a saved signature. */
+  hasSignature: boolean;
   ownerName: string;
   /** A manager's own name, to start with. */
   staffName?: string;
@@ -298,7 +300,7 @@ export function HandoverWizard({
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<"idle" | "saving" | "saved">("idle");
   const [sig, setSig] = useState<string | null>(null);
-  const [useStored, setUseStored] = useState(owner && ownerHasSignature);
+  const [useStored, setUseStored] = useState(hasSignature);
   const [name, setName] = useState(staffName);
   const [done, setDone] = useState<{ emailed: boolean } | null>(null);
   const dirty = useRef(false);
@@ -442,6 +444,22 @@ export function HandoverWizard({
     draftTimer.current = t;
     return () => clearTimeout(t);
   }, [data, open, api, contractId]);
+  // Left through the menu before the timer fired: send what is typed.
+  const unsent = useRef<() => void>(() => {});
+  unsent.current = () => {
+    if (!dirty.current || !open) return;
+    dirty.current = false;
+    void (draftReq.current || Promise.resolve())
+      .catch(() => {})
+      .then(() =>
+        api("", {
+          method: "POST",
+          body: JSON.stringify({ action: "draft", id: contractId, data }),
+        }),
+      )
+      .catch(() => {});
+  };
+  useEffect(() => () => unsent.current(), []);
 
   // Countries: the first one chosen also fills the other two while they are empty
   // (residence, nationality and licence country are usually the same).
@@ -781,13 +799,16 @@ export function HandoverWizard({
               {saved === "saving" ? " · сохраняем…" : saved === "saved" ? " · сохранено" : ""}
             </p>
           </div>
-          <button
-            aria-label="Закрыть"
-            onClick={onClose}
-            className="rounded-full border border-border p-2.5"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          <div className="flex shrink-0 gap-2">
+            <AdminMenu />
+            <button
+              aria-label="Закрыть"
+              onClick={onClose}
+              className="rounded-full border border-border p-2.5"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
         <div className="mt-3 flex gap-1.5">
           {STEPS.map((s, i) => (
@@ -1042,7 +1063,7 @@ export function HandoverWizard({
             <p className="mt-1 text-sm text-muted-foreground">
               После неё договор соберётся в PDF и уйдёт на почту клиенту и вам.
             </p>
-            {owner && ownerHasSignature && (
+            {hasSignature && (
               <label className="mt-3 flex items-center gap-3 text-base">
                 <input
                   type="checkbox"
@@ -1050,10 +1071,11 @@ export function HandoverWizard({
                   checked={useStored}
                   onChange={(e) => setUseStored(e.target.checked)}
                 />
-                Поставить мою сохранённую подпись ({ownerName})
+                Поставить мою сохраненную подпись
+                {ownerName ? ` (${ownerName})` : ""}
               </label>
             )}
-            {!owner && (
+            {!owner && !(useStored && ownerName) && (
               <label className="mt-3 block">
                 <span className="mb-1 block text-sm text-muted-foreground">Ваше имя и фамилия</span>
                 <input
@@ -1077,7 +1099,7 @@ export function HandoverWizard({
       </div>
 
       {/* ── bottom bar: one main action per step ── */}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-background/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t lg:left-52 border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl gap-2 px-4 py-3">
           {step > 0 && (
             <button
@@ -1135,7 +1157,7 @@ export function HandoverWizard({
                 !!busy ||
                 status !== "guest_signed" ||
                 (!useStored && !sig) ||
-                (!owner && name.trim().length < 2)
+                (!owner && !(useStored && ownerName) && name.trim().length < 2)
               }
               onClick={async () => {
                 const j = await call("countersign", {

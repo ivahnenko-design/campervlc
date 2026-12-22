@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 
-// The company's signature, drawn once by the owner. It is stamped on every
-// contract signed from then on, next to the name (CONTRACT_OWNER_SIGNER,
-// "Ivakhnenko Sergii" by default).
+// The saved signature of the person logged in, drawn once. The owner's is the company's
+// (name: CONTRACT_OWNER_SIGNER); a manager has their own, only they can see and use it.
 
 type Api = (path: string, init?: RequestInit) => Promise<Response>;
 
 export function OwnerSignature({
   api,
   has,
+  owner,
   name,
   onSaved,
 }: {
   api: Api;
   has: boolean;
+  owner: boolean;
   name: string;
   onSaved: (ok: boolean) => void;
 }) {
@@ -28,7 +29,7 @@ export function OwnerSignature({
   useEffect(() => {
     if (!has && !version) return;
     let url: string | null = null;
-    api("view=owner-signature")
+    api("view=my-signature")
       .then(async (r) => {
         if (!r.ok) return;
         url = URL.createObjectURL(await r.blob());
@@ -84,7 +85,7 @@ export function OwnerSignature({
       const r = await api("", {
         method: "POST",
         body: JSON.stringify({
-          action: "owner_signature",
+          action: "my_signature",
           signature: ref.current!.toDataURL("image/png"),
         }),
       });
@@ -101,11 +102,14 @@ export function OwnerSignature({
   return (
     <details className="mt-4 rounded-xl border border-border p-3 text-sm">
       <summary className="cursor-pointer font-semibold">
-        Подпись арендодателя в договорах {has || version ? "· есть" : "· не задана"}
+        {owner ? "Подпись арендодателя в договорах" : "Моя подпись"}{" "}
+        {has || version ? "· есть" : "· не задана"}
       </summary>
       <p className="mt-2 text-muted-foreground">
-        Ставится в каждый договор, подписанный после сохранения: в блок «FIRMAS» и на лист подписей,
-        с именем «{name}». Уже подписанные договоры не меняются.
+        {owner
+          ? `Ставится в договоры и акты галочкой «Поставить мою сохраненную подпись», с именем «${name}».`
+          : "Нарисуйте один раз и дальше ставьте ее в договоры и акты галочкой. Видите и используете ее только вы."}{" "}
+        Уже подписанные документы не меняются.
       </p>
       {current && (
         <div className="mt-3">

@@ -400,9 +400,18 @@ for (const [who, STAFF] of [["owner", ADMIN], ["manager", cookie("added@example.
   assert.equal(reuse.code, 404, "the kiosk link closes after the signature");
 
   tick(5_000);
+  if (who === "manager") {
+    // The company's saved signature is not the manager's.
+    await store.putOwnerSignature(Buffer.from(fakePng().split(",")[1], "base64"));
+    const none = res();
+    await h.admin({ method: "POST", headers: STAFF, query: {}, body: { action: "countersign", id, name: "Ana Ruiz" } }, none);
+    assert.equal(none.body.code, "signature_required");
+    await store.putStaffSignature("added@example.com", Buffer.from(fakePng().split(",")[1], "base64"));
+  } else await store.putOwnerSignature(Buffer.from(fakePng().split(",")[1], "base64"));
   const counter = res();
-  await h.admin({ method: "POST", headers: STAFF, body: { action: "countersign", id, name: "Ana Ruiz", signature: fakePng() } }, counter);
+  await h.admin({ method: "POST", headers: STAFF, body: { action: "countersign", id, name: "Somebody Else" } }, counter);
   assert.equal(counter.code, 200, JSON.stringify(counter.body));
+  assert.equal((await store.get(id)).contract.signed.owner.name, who === "owner" ? "Ivakhnenko Sergii" : "Ana Ruiz");
   hidden(counter);
   stored = (await store.get(id)).contract;
   assert.equal(stored.status, "signed");

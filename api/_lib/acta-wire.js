@@ -21,7 +21,7 @@ export const actaHandler = createActaHandler({
   contracts: createContractStore(),
   listBookings: () => createBlobStore().listBookings(),
   loadDiagram,
-  sendEmails: (contract, acta, pdf, contractPdf) => sendActaEmails(contract, acta, pdf, { contractPdf }),
+  sendEmails: (contract, acta, pdf, contractPdf, opts) => sendActaEmails(contract, acta, pdf, { contractPdf, ...opts }),
   adminToken: process.env.ADMIN_TOKEN,
   sessionSecret: authSecret(),
 });

@@ -16,6 +16,10 @@ const RED = rgb(0.82, 0.1, 0.1);
 export const CLAUSE =
   "El Arrendatario acepta la descripción del estado del vehículo y del equipamiento reflejada en esta Acta. Todo daño que no conste en ella se presumirá producido durante el alquiler, salvo prueba en contrario (apdo. 3.2).";
 
+/** Return without the guest's signature: nobody accepted anything (3.3). */
+export const CLAUSE_ALONE =
+  "Acta sin firma del Arrendatario. El Arrendador documenta el estado del vehículo conforme al apdo. 3.3 del contrato; el Arrendatario puede formular alegaciones.";
+
 const TITLE = { checkin: "ACTA DE ENTREGA (CHECK-IN)", checkout: "ACTA DE DEVOLUCIÓN (CHECK-OUT)" };
 const ANNEX = { checkin: "Anexo I-A del contrato de alquiler", checkout: "Anexo I-B del contrato de alquiler" };
 
@@ -283,9 +287,9 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
   }
 
   heading("Conformidad");
-  para(`Fotografías fechadas tomadas: ${photos.length ? `sí, ${(acta.photos || []).length}` : "no"}.${k === "checkout" ? " Revisión realizada en presencia del Arrendatario: sí." : ""}`, { size: 9 });
+  para(`Fotografías fechadas tomadas: ${photos.length ? `sí, ${(acta.photos || []).length}` : "no"}.${k === "checkout" ? ` Revisión realizada en presencia del Arrendatario: ${acta.guestPresent === false ? "no" : "sí"}.` : ""}`, { size: 9 });
   y -= 2;
-  para(CLAUSE, { size: 9, f: bold });
+  para(guestSignature ? CLAUSE : CLAUSE_ALONE, { size: 9, f: bold });
   y -= 6;
 
   // ── signatures ──
@@ -301,6 +305,10 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
     const x = M + i * (boxW + 20);
     page.drawText(label, { x, y: y - 9, size: 9, font: bold, color: GREY });
     page.drawRectangle({ x, y: y - 14 - boxH, width: boxW, height: boxH, borderColor: LIGHT, borderWidth: 0.5 });
+    if (!png) {
+      page.drawText("Sin firma", { x: x + 8, y: y - 14 - boxH / 2 - 3, size: 10, font, color: GREY });
+      continue;
+    }
     const img = await pdf.embedPng(png);
     const s = Math.min((boxW - 10) / img.width, (boxH - 8) / img.height, 1);
     page.drawImage(img, { x: x + 5, y: y - 10 - boxH + 4, width: img.width * s, height: img.height * s });
@@ -308,7 +316,10 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
     page.drawText(pdfText(`${fmtMadrid(meta.at)} (hora de Madrid)`), { x, y: y - 38 - boxH, size: 8, font, color: GREY });
   }
   y -= boxH + 46;
-  para("Firmado en la pantalla del dispositivo del Arrendador en presencia de ambas partes. Copia enviada por email al Arrendatario y al propietario del vehículo.", {
+  const how = guestSignature
+    ? "Firmado en la pantalla del dispositivo del Arrendador en presencia de ambas partes."
+    : "Firmado electrónicamente por el Arrendador.";
+  para(k === "checkin" ? `${how} Copia enviada por email al Arrendatario y al propietario del vehículo.` : how, {
     size: 7.5,
     color: GREY,
   });

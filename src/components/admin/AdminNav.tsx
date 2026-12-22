@@ -1,6 +1,7 @@
 // Section menu of the admin (sidebar from 1024 px, bottom bar below) and the small
 // styles and formatters its screens share.
-import { CalendarDays, Ellipsis, House, ListChecks } from "lucide-react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { CalendarDays, Ellipsis, House, ListChecks, Menu } from "lucide-react";
 import type { Order } from "@/lib/admin-orders";
 
 export type Section = "today" | "bookings" | "calendar" | "more";
@@ -75,8 +76,88 @@ export function ToneBadge({ tone, children }: { tone: Order["tone"]; children: s
   );
 }
 
+const NavContext = createContext<{ section: Section; onNavigate: () => void } | null>(null);
+
+/**
+ * An order, a pickup or a report: the sidebar stays on a computer, on a phone the
+ * sections open from <AdminMenu /> in the screen's header (the bottom is taken by actions).
+ * `onNavigate` closes the open screen: the link may lead to the section already in the address.
+ */
+export function AdminShell({
+  section,
+  onNavigate,
+  children,
+}: {
+  section: Section;
+  onNavigate: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <NavContext.Provider value={{ section, onNavigate }}>
+      <div className="flex min-h-screen bg-background text-foreground">
+        <AdminNav section={section} onNavigate={onNavigate} sidebarOnly />
+        <div className="min-w-0 flex-1">{children}</div>
+      </div>
+    </NavContext.Provider>
+  );
+}
+
+/** Phone and tablet: the sections in a drop-down list. */
+export function AdminMenu() {
+  const nav = useContext(NavContext);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  if (!nav) return null;
+  return (
+    <div className="relative shrink-0 lg:hidden">
+      <button
+        type="button"
+        aria-label="Меню"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className={`flex h-11 w-11 items-center justify-center rounded-full border border-border ${focusRing}`}
+      >
+        <Menu className="h-5 w-5" aria-hidden="true" />
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-40" aria-hidden="true" onClick={() => setOpen(false)} />
+          <nav
+            aria-label="Разделы"
+            className="absolute right-0 top-12 z-50 w-52 rounded-xl border border-border bg-card p-2 shadow-xl"
+          >
+            {SECTIONS.map(({ id, label, Icon }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={nav.onNavigate}
+                className={`flex min-h-12 items-center gap-3 rounded-lg px-3 text-base hover:bg-muted ${focusRing}`}
+              >
+                <Icon className="h-5 w-5" aria-hidden="true" /> {label}
+              </a>
+            ))}
+          </nav>
+        </>
+      )}
+    </div>
+  );
+}
+
 // Plain hash links: reload keeps the section and the browser "Back" works.
-export function AdminNav({ section }: { section: Section }) {
+export function AdminNav({
+  section,
+  onNavigate,
+  sidebarOnly,
+}: {
+  section: Section;
+  onNavigate?: () => void;
+  sidebarOnly?: boolean;
+}) {
   return (
     <>
       <nav
@@ -88,6 +169,7 @@ export function AdminNav({ section }: { section: Section }) {
           <a
             key={id}
             href={`#${id}`}
+            onClick={onNavigate}
             aria-current={section === id ? "page" : undefined}
             className={`flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm ${focusRing} ${
               section === id ? "bg-primary font-semibold text-primary-foreground" : "hover:bg-muted"
@@ -97,23 +179,26 @@ export function AdminNav({ section }: { section: Section }) {
           </a>
         ))}
       </nav>
-      <nav
-        aria-label="Разделы"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
-      >
-        {SECTIONS.map(({ id, label, Icon }) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            aria-current={section === id ? "page" : undefined}
-            className={`flex min-h-16 flex-col items-center justify-center gap-1 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${
-              section === id ? "font-bold text-primary" : "text-muted-foreground"
-            }`}
-          >
-            <Icon className="h-5 w-5" aria-hidden="true" /> {label}
-          </a>
-        ))}
-      </nav>
+      {!sidebarOnly && (
+        <nav
+          aria-label="Разделы"
+          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
+        >
+          {SECTIONS.map(({ id, label, Icon }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={onNavigate}
+              aria-current={section === id ? "page" : undefined}
+              className={`flex min-h-16 flex-col items-center justify-center gap-1 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${
+                section === id ? "font-bold text-primary" : "text-muted-foreground"
+              }`}
+            >
+              <Icon className="h-5 w-5" aria-hidden="true" /> {label}
+            </a>
+          ))}
+        </nav>
+      )}
     </>
   );
 }

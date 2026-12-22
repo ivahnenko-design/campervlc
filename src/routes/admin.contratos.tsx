@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AdminNav,
+  AdminShell,
   btn,
   btnPrimary,
   focusRing,
@@ -130,8 +131,9 @@ interface Me {
   staff: StaffList | null;
   /** Name given by the owner to a manager added in the admin. */
   name?: string;
-  ownerSignature?: boolean | null;
-  ownerSignerName?: string | null;
+  /** The saved signature of the person logged in, and the name printed next to it. */
+  hasSignature?: boolean;
+  signerName?: string;
 }
 interface Feed {
   id: string;
@@ -383,18 +385,23 @@ function Admin() {
   }, []);
 
   // The section lives in the URL hash; a change (menu or "Back") closes the open order.
+  const closeScreens = useCallback(() => {
+    setOrder(null);
+    setWizard(null);
+    setActaOpen(null);
+    setRegisterOpen(false);
+    setReviewsOpen(false);
+    window.scrollTo(0, 0);
+  }, []);
   useEffect(() => {
     setSection(sectionOfHash(window.location.hash));
     const onHash = () => {
       setSection(sectionOfHash(window.location.hash));
-      setOrder(null);
-      setRegisterOpen(false);
-      setReviewsOpen(false);
-      window.scrollTo(0, 0);
+      closeScreens();
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, []);
+  }, [closeScreens]);
 
   /** Who am I for the admin: staff role and campers, or the login / no-access screen. */
   const checkAccess = useCallback(async () => {
@@ -951,14 +958,27 @@ function Admin() {
       }}
     />
   );
+  // Every full screen below keeps the menu; choosing a section closes the screen.
+  const inShell = (screen: ReactNode) => (
+    <AdminShell
+      section={section}
+      onNavigate={() => {
+        if (wizard) void load();
+        if (actaOpen) void loadActas();
+        closeScreens();
+      }}
+    >
+      {screen}
+    </AdminShell>
+  );
   if (reviewsOpen) {
-    return <GuestReviews api={api} onBack={() => setReviewsOpen(false)} />;
+    return inShell(<GuestReviews api={api} onBack={() => setReviewsOpen(false)} />);
   }
   if (registerOpen) {
-    return <RentalRegister api={api} onBack={() => setRegisterOpen(false)} />;
+    return inShell(<RentalRegister api={api} onBack={() => setRegisterOpen(false)} />);
   }
   if (actaOpen) {
-    return (
+    return inShell(
       <ActaEditor
         contractId={actaOpen.contractId}
         kind={actaOpen.kind}
@@ -967,19 +987,19 @@ function Admin() {
           setActaOpen(null);
           void loadActas();
         }}
-      />
+      />,
     );
   }
 
   if (wizard) {
-    return (
+    return inShell(
       <HandoverWizard
         api={api}
         actaApi={actaApi}
         contractId={wizard}
         owner={me?.role === "owner"}
-        ownerHasSignature={!!me?.ownerSignature}
-        ownerName={me?.ownerSignerName || ""}
+        hasSignature={!!me?.hasSignature}
+        ownerName={me?.signerName || ""}
         staffName={me?.name || ""}
         onOpenActa={() => setActaOpen({ contractId: wizard, kind: "checkin" })}
         onPdf={() => void pdf(wizard)}
@@ -987,7 +1007,7 @@ function Admin() {
           setWizard(null);
           void load();
         }}
-      />
+      />,
     );
   }
 
@@ -995,7 +1015,7 @@ function Admin() {
   if (order && openOrder) {
     const r = rows.find((x) => x.id === openOrder.row?.id) || null;
     const booking = bookings.find((x) => x.id === openOrder.booking?.id) || null;
-    return (
+    return inShell(
       <>
         {mailDialog}
         {payDialog}
@@ -1036,7 +1056,7 @@ function Admin() {
             contractFromBooking(booking);
           }}
         />
-      </>
+      </>,
     );
   }
 
@@ -1371,18 +1391,20 @@ function Admin() {
                 />
               )}
 
-              {me?.role === "owner" && (
+              {me && (
                 <OwnerSignature
                   api={api}
-                  has={!!me.ownerSignature}
-                  name={me.ownerSignerName || "Ivakhnenko Sergii"}
-                  onSaved={(ok) =>
+                  has={!!me.hasSignature}
+                  owner={me.role === "owner"}
+                  name={me.signerName || ""}
+                  onSaved={(ok) => {
+                    if (ok) setMe((m) => (m ? { ...m, hasSignature: true } : m));
                     setNotice(
                       ok
                         ? { kind: "ok", text: "Подпись сохранена." }
                         : { kind: "err", text: "Не удалось сохранить подпись." },
-                    )
-                  }
+                    );
+                  }}
                 />
               )}
 

@@ -4,6 +4,7 @@
 // Dependencies are injected so tests run without Blob, Resend or the network.
 import { madridInstant } from "./contract-auto.js";
 import {
+  storedSignatureOf,
   ContractError,
   checkOtp,
   SEQ_NUMBER,
@@ -297,8 +298,9 @@ export function createContractHandlers({
             multiVehicle: activeVehicles().length > 1,
             // Owner only: who has access, from the environment and added in the admin.
             staff: cfg ? { admins: cfg.admins, managers: cfg.managers, added: managers ? await managers.read().then((r) => r.managers, () => null) : [], token: !!adminToken } : null,
-            ownerSignature: owner ? !!(await store.getOwnerSignature?.()) : null,
-            ownerSignerName: owner ? ownerSignerName : null,
+            // The saved signature of this very person, and the name printed next to it.
+            hasSignature: !!(await storedSignatureOf(store, staff)),
+            signerName: owner ? ownerSignerName : staff.name || "",
           });
         }
         if (req.query?.view === "calendar") {
@@ -379,9 +381,8 @@ export function createContractHandlers({
             return reply(res, 200, { configured: true, authOk: null, error: String(err.message || err).slice(0, 200) });
           }
         }
-        if (req.query?.view === "owner-signature") {
-          if (!owner) return forbidden(res);
-          const png = await store.getOwnerSignature?.();
+        if (req.query?.view === "my-signature") {
+          const png = await storedSignatureOf(store, staff);
           if (!png) return reply(res, 404, { error: "No signature yet", code: "not_found" });
           res.setHeader("Content-Type", "image/png");
           return res.status(200).send(png);
@@ -509,10 +510,10 @@ export function createContractHandlers({
           throw err;
         }
       }
-      if (action === "owner_signature") {
-        if (!owner) return forbidden(res);
+      if (action === "my_signature") {
         const png = decodeSignaturePng(body.signature);
-        await store.putOwnerSignature(png);
+        if (owner) await store.putOwnerSignature(png);
+        else await store.putStaffSignature(staff.email, png);
         return reply(res, 200, { ok: true });
       }
       if (action === "import_dismiss") {
@@ -649,7 +650,7 @@ export function createContractHandlers({
         const found = await store.get(String(body.id || ""));
         if (!found) return reply(res, 404, { error: "Not found", code: "not_found" });
         if (!canSee(staff, vehicleOf(found.contract))) return forbidden(res);
-        const staffName = owner ? ownerSignerName : String(body.name || "").trim().slice(0, 120) || staff.email || "";
+        const typedName = owner ? ownerSignerName : String(body.name || "").trim().slice(0, 120) || staff.email || "";
         const t = now();
         // What staff typed so far at pickup, saved as they type: leaving the screen
         // (handover report, a call, a reload) must not lose it.
@@ -710,7 +711,7 @@ export function createContractHandlers({
             base = { ...base, submission: { ...base.submission, byStaff: staff.email || "admin-token" } };
             base.audit[base.audit.length - 1] = { ...base.audit[base.audit.length - 1], ev: "filled_by_staff", by: staff.email || "admin-token" };
           }
-          let verified = markVerified(base, { data, checks: body.checks || {}, by: staff.email || "admin-token", name: staffName, now: t });
+          let verified = markVerified(base, { data, checks: body.checks || {}, by: staff.email || "admin-token", name: typedName, now: t });
           // A contract still on the one-day "DD/MM-NN" numbering moves to "YYYY-NN" here.
           if (OLD_DAY_NUMBER.test(String(verified.number || ""))) {
             verified = { ...verified, ...nextContractNumber(await store.list(), t) };
@@ -742,8 +743,13 @@ export function createContractHandlers({
         const c = found.contract;
         if (c.status !== "guest_signed") throw new ContractError("not_guest_signed", "The guest has not signed yet", 409);
         let ownerPng = null;
+        let staffName = typedName;
         if (body.signature) ownerPng = decodeSignaturePng(body.signature);
-        else if (owner) ownerPng = await store.getOwnerSignature?.().catch(() => null);
+        else {
+          ownerPng = await storedSignatureOf(store, staff).catch(() => null);
+          // A saved signature goes with its owner's name, not with a typed one.
+          if (!owner) staffName = staff.name || typedName;
+        }
         if (!ownerPng) throw new ContractError("signature_required", "Draw the lessor signature");
         const guestPng = await store.getSignature(c.id, "guest");
         if (!guestPng) throw new ContractError("signature_missing", "The guest signature is missing", 409);
@@ -886,7 +892,7 @@ export function createContractHandlers({
     return {
       owner,
       name: owner ? ownerSignerName : staff.name || "",
-      storedSignature: owner ? !!(await store.getOwnerSignature?.().catch(() => null)) : false,
+      storedSignature: !!(await storedSignatureOf(store, staff).catch(() => null)),
     };
   }
 

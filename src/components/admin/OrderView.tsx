@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { EXTRA_LABELS } from "../../../shared/acta.js";
 import { PORTUGAL_HOLD_EUR } from "../../../shared/pricing.js";
+import { AdminMenu } from "@/components/admin/AdminNav";
 
 // One order = one page: the client, the contract at whatever stage it is, both
 // handover reports and the booking itself, all reachable at any time.
@@ -402,7 +403,7 @@ export function OrderView({
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="truncate text-lg font-semibold">{name}</h1>
           <p className="truncate text-xs text-muted-foreground">
             {day(start)} {row?.pickupTime || booking?.pickupTime || ""} → {day(end)}{" "}
@@ -410,6 +411,7 @@ export function OrderView({
             {vehicle ? ` · ${vehicle}` : ""}
           </p>
         </div>
+        <AdminMenu />
       </header>
 
       <div className="space-y-4 px-4 pt-4">

@@ -2,6 +2,7 @@
 // for 0-8, what to improve. A short list, newest first (GET ?view=reviews).
 import { useEffect, useState } from "react";
 import { ArrowLeft, Loader2 } from "lucide-react";
+import { AdminMenu } from "@/components/admin/AdminNav";
 
 type Api = (path: string, init?: RequestInit) => Promise<Response>;
 
@@ -54,9 +55,15 @@ export function GuestReviews({ api, onBack }: { api: Api; onBack: () => void }) 
 
   return (
     <main className="mx-auto min-h-screen max-w-xl bg-background px-4 pb-24 pt-4 text-foreground">
-      <button onClick={onBack} className="flex items-center gap-2 text-sm text-muted-foreground">
-        <ArrowLeft className="h-4 w-4" /> Назад к заказам
-      </button>
+      <div className="flex items-center justify-between gap-2">
+        <button
+          onClick={onBack}
+          className="flex min-h-11 items-center gap-2 text-sm text-muted-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" /> Назад к заказам
+        </button>
+        <AdminMenu />
+      </div>
       <h1 className="mt-3 font-display text-2xl">Оценки гостей</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Ответы на письмо после поездки: «порекомендуете ли нас другу» от 0 до 10. Кто поставил 9–10,

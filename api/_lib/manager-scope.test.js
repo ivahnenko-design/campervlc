@@ -64,7 +64,7 @@ function setup() {
     await actaHandler({ method, headers, query, body }, r);
     return r;
   };
-  return { call, callActa, cardsAsked, actas };
+  return { store, call, callActa, cardsAsked, actas };
 }
 
 test("a manager's camper list is their own", () => {
@@ -80,7 +80,7 @@ test("view=me: the manager gets his camper and no staff list", async () => {
   assert.equal(me.body.role, "manager");
   assert.deepEqual(me.body.vehicles.map((v) => v.id), ["alc-partner"]);
   assert.equal(me.body.staff, null);
-  assert.equal(me.body.ownerSignature, null);
+  assert.equal(me.body.hasSignature, false);
 });
 
 test("contracts, bookings and guest reviews: only the manager's camper", async () => {
@@ -117,9 +117,9 @@ test("bookingOfContract matches reference AND camper", () => {
 test("owner-only views and actions are refused to the manager", async () => {
   const { call } = setup();
   const p = as("partner@example.com");
-  for (const view of ["calendar", "ses-ping", "owner-signature"]) assert.equal((await call(p, "GET", { view })).code, 403, view);
+  for (const view of ["calendar", "ses-ping"]) assert.equal((await call(p, "GET", { view })).code, 403, view);
   assert.equal((await call(p, "GET", { view: "blob-check", id: "cccccccccccc" })).code, 403);
-  for (const action of ["owner_signature", "register_history", "delete"]) {
+  for (const action of ["register_history", "delete"]) {
     assert.equal((await call(p, "POST", {}, { action, id: "cccccccccccc", rows: [], signature: "x" })).code, 403, action);
   }
 });
@@ -161,4 +161,16 @@ test("handover reports: summary and every action only on the manager's camper", 
   }
   assert.equal((await callActa(p, "GET", { contractId: "cccccccccccc" })).code, 200);
   assert.equal((await callActa(as("boss@example.com"), "GET", { view: "summary" })).body.actas.length, 2);
+});
+
+test("my signature: a manager saves and sees their own, never the company's", async () => {
+  const { call, store } = setup();
+  const p = as("partner@example.com");
+  const png = Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), Buffer.alloc(600, 1)]);
+  await store.putOwnerSignature(Buffer.from("company"));
+  assert.equal((await call(p, "GET", { view: "my-signature" })).code, 404);
+  const saved = await call(p, "POST", {}, { action: "my_signature", signature: `data:image/png;base64,${png.toString("base64")}` });
+  assert.equal(saved.code, 200, JSON.stringify(saved.body));
+  assert.equal((await call(p, "GET", { view: "me" })).body.hasSignature, true);
+  assert.equal(String(await store.getOwnerSignature()), "company");
 });

@@ -101,7 +101,7 @@ async function refundDoubleBooking(booking, clash) {
     console.error("CRITICAL double booking refund FAILED", booking.id, "-", err.message);
   }
   await ownerAlert(
-    `Двойная бронь, деньги возвращаем: ${ruRange({ startDate: booking.startDate, endDate: booking.endDate })}`,
+    `${refundId ? "Двойная бронь, деньги вернули" : "СРОЧНО: двойная бронь, верните деньги вручную"}: ${ruRange({ startDate: booking.startDate, endDate: booking.endDate })}`,
     `<p>Гость оплатил даты, которые уже заняты (${esc(clash.map(ruDay).join(", "))}). ${refundId ? `Деньги вернули автоматически (${esc(refundId)}).` : "<strong>Автоматический возврат НЕ прошел. Верните деньги в Stripe.</strong>"} Бронь не создана.</p>
      <p>Гость: ${esc(booking.guestFirstName)} ${esc(booking.guestLastName)} · ${esc(booking.guestEmail)} · ${esc(booking.guestPhone)}<br/>Автодом: ${esc(vehicleLabel(vehicleOf(booking)))}<br/>Платеж в Stripe: ${esc(booking.id)}</p>`,
     booking,
