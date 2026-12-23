@@ -23,6 +23,7 @@ import { ReceivedDialog, type Received } from "@/components/admin/ReceivedDialog
 import { TodayScreen } from "@/components/admin/TodayScreen";
 import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-orders";
 import { RentalRegister } from "@/components/admin/RentalRegister";
+import { FinanceScreen } from "@/components/admin/FinanceScreen";
 import { GuestReviews } from "@/components/admin/GuestReviews";
 import { createFileRoute } from "@tanstack/react-router";
 import { ActaEditor } from "@/components/admin/ActaEditor";
@@ -259,7 +260,9 @@ function Admin() {
   const [me, setMe] = useState<Me | null>(null);
   const [showToken, setShowToken] = useState(false);
   const [remember, setRemember] = useState(true);
-  const [section, setSection] = useState<Section>("today");
+  const [hashSection, setSection] = useState<Section>("today");
+  // The money is for the owner: a manager with this address sees the first screen.
+  const section = hashSection === "finance" && me?.role !== "owner" ? "today" : hashSection;
   const [rows, setRows] = useState<Row[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(false);
@@ -987,6 +990,7 @@ function Admin() {
     <AdminShell
       bar={bar}
       section={section}
+      owner={me?.role === "owner"}
       onNavigate={() => {
         if (wizard) void load();
         if (actaOpen) void loadActas();
@@ -1128,6 +1132,17 @@ function Admin() {
   );
 
   if (section === "reviews") return inShell(<GuestReviews api={api} />, true);
+  if (section === "finance") {
+    return inShell(
+      <FinanceScreen
+        api={api}
+        vehicles={myVehicles}
+        canOpen={(key) => orders.some((o) => o.key === key)}
+        onOpen={setOrder}
+      />,
+      true,
+    );
+  }
   if (section === "register") {
     return inShell(
       <RentalRegister
@@ -1143,7 +1158,7 @@ function Admin() {
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
-      <AdminNav section={section} />
+      <AdminNav section={section} owner={me?.role === "owner"} />
       {mailDialog}
       {payDialog}
       <main className="min-w-0 flex-1 space-y-4 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 lg:px-7 lg:pb-16">
@@ -1371,9 +1386,15 @@ function Admin() {
 
         {section === "more" || section === "settings" ? (
           <div className="max-w-xl text-sm">
-            {/* The phone has no sidebar: "Еще" is these two links and the settings below. */}
+            {/* The phone has no sidebar: "Еще" is these links and the settings below. */}
             {section === "more" && (
               <div className="mb-6 space-y-3">
+                {me?.role === "owner" && (
+                  <a href="#finance" className={rowLink}>
+                    <span className="font-semibold">Финансы</span>
+                    <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+                  </a>
+                )}
                 <a href="#register" className={rowLink}>
                   <span className="font-semibold">Журнал МВД</span>
                   <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />

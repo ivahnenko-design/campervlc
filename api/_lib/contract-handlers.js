@@ -57,6 +57,7 @@ import { contractLocked, contractOfBooking, followBooking } from "./booking-cont
 import { addReceived, cleanReceived, updateBooking, voidReceived } from "./received.js";
 import { cleanCustomer, customerOf, findInvoice, invoiceContent, invoiceFile, invoiceProblem, issueInvoice, noteSent, orderOf } from "./invoices.js";
 import { buildInvoicePdf } from "./invoice-pdf.js";
+import { addEntry, cleanEntry, financeView, voidEntry } from "./finance.js";
 
 function reply(res, status, body) {
   return res.status(status).json(body);
@@ -226,6 +227,7 @@ export function createContractHandlers({
   manage = null, // async () => { changeBooking, payUrl }: dates and extras of a site booking, link to pay the rest
   sendMessage = null, // (target, message, { staff }) => Promise, a free-text email to the guest
   invoices = null, // createInvoiceStore(): facturas issued from the orders
+  finance = null, // createFinanceStore(): expenses and Yescapa payouts typed in by the owner
   sendInvoice = null, // (invoice, pdf, target, { sendId }) => Promise
   onSigned = async () => {}, // (signedContract) => Promise, after the PDF is stored
   onSubmitted = async () => {}, // (contract) => Promise, the guest sent the data (owner notice)
@@ -250,6 +252,11 @@ export function createContractHandlers({
   const whoIs = (req) => staffAccess(req, { store: managers, adminToken, sessionSecret, env, now: now() });
 
   const invoiceOrder = async (ref) => orderOf(ref, { contracts: await store.list(), bookings: await listBookings() });
+  /** Everything or an error: a sum made from half of the data would look right. */
+  const financeNow = async (entries) => {
+    const [bookings, contracts] = await Promise.all([listBookings({ strict: true }), store.list({ strict: true })]);
+    return financeView({ bookings, contracts, entries, nowMs: now() });
+  };
   const sendPdf = (res, pdf, name) => {
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader("Content-Disposition", `inline; filename="${name}"`);
@@ -412,6 +419,11 @@ export function createContractHandlers({
           if (!png) return reply(res, 404, { error: "No signature yet", code: "not_found" });
           res.setHeader("Content-Type", "image/png");
           return res.status(200).send(png);
+        }
+        if (req.query?.view === "finance") {
+          if (!owner) return forbidden(res);
+          if (!finance) return reply(res, 503, { error: "Not configured", code: "finance_off" });
+          return reply(res, 200, await financeNow((await finance.read()).entries));
         }
         // Invoice of an order: what is issued, or what it would say. With &pdf=1 the issued PDF.
         if (req.query?.view === "invoice") {
@@ -724,6 +736,16 @@ export function createContractHandlers({
         // The owner agreed to the amount on the screen, not to one that changed since.
         if (Number(body.total) !== content.total) throw new ContractError("total_changed", "The total changed", 409);
         return reply(res, 200, await issueInvoice(invoices, order, { customer, content, by, nowMs: now() }));
+      }
+      if (action === "finance_add" || action === "finance_void") {
+        if (!owner) return forbidden(res);
+        if (!finance) return reply(res, 503, { error: "Not configured", code: "finance_off" });
+        const who = { by: staff.email || "admin-token", nowMs: now() };
+        const entries =
+          action === "finance_add"
+            ? await addEntry(finance, cleanEntry(body, { contracts: body.kind === "payout" ? await store.list() : [], nowMs: now() }), who)
+            : await voidEntry(finance, body.entryId, who);
+        return reply(res, 200, await financeNow(entries));
       }
       // Free-text email to the guest. The address always comes from the order itself.
       if (action === "message") {

@@ -24,7 +24,8 @@ export function createBlobStore({ prefix = BOOKINGS_PREFIX } = {}) {
   const pathFor = (id) => `${prefix}${id}.json`;
 
   return {
-    async listBookings() {
+    /** `strict`: throws when a booking can not be read (sums of money), else it is left out. */
+    async listBookings({ strict = false } = {}) {
       const pathnames = [];
       let cursor;
       do {
@@ -32,7 +33,7 @@ export function createBlobStore({ prefix = BOOKINGS_PREFIX } = {}) {
         for (const b of page.blobs) pathnames.push(b.pathname);
         cursor = page.hasMore ? page.cursor : undefined;
       } while (cursor);
-      const loaded = await Promise.all(pathnames.map((p) => readJson(p).catch(() => null)));
+      const loaded = await Promise.all(pathnames.map((p) => readJson(p).catch((err) => { if (strict) throw err; return null; })));
       return loaded.filter(Boolean).map((r) => r.booking);
     },
 

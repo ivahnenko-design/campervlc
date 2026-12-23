@@ -707,7 +707,8 @@ export function createContractStore({ prefix = CONTRACT_PREFIX } = {}) {
     remove(id) {
       return removeByPrefix([`${prefix}${id}.`, `${prefix}${id}-`, `${prefix}docs/${id}-`, `${prefix}sig/${id}-`, `${prefix}drafts/${id}.`]);
     },
-    async list() {
+    /** `strict`: throws when a contract can not be read (sums of money), else it is left out. */
+    async list({ strict = false } = {}) {
       const names = [];
       let cursor;
       do {
@@ -715,7 +716,7 @@ export function createContractStore({ prefix = CONTRACT_PREFIX } = {}) {
         for (const b of page.blobs) if (b.pathname.endsWith(".json")) names.push(b.pathname);
         cursor = page.hasMore ? page.cursor : undefined;
       } while (cursor);
-      const rows = await Promise.all(names.map((n) => blobStore.readJson(n).catch(() => null)));
+      const rows = await Promise.all(names.map((n) => blobStore.readJson(n).catch((err) => { if (strict) throw err; return null; })));
       return rows.filter(Boolean).map((r) => r.data).sort((a, b) => b.createdAt - a.createdAt);
     },
     async putPdf(contract, bytes) {

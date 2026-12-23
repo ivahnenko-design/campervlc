@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import {
   CalendarDays,
   Ellipsis,
+  Euro,
   FileText,
   House,
   ListChecks,
@@ -18,6 +19,7 @@ export type Section =
   | "bookings"
   | "calendar"
   | "more"
+  | "finance"
   | "register"
   | "reviews"
   | "settings";
@@ -28,12 +30,15 @@ const MAIN = [
   { id: "calendar", label: "Календарь", Icon: CalendarDays },
 ] as const;
 const EXTRA = [
+  { id: "finance", label: "Финансы", Icon: Euro },
   { id: "register", label: "Журнал МВД", Icon: FileText },
   { id: "reviews", label: "Оценки гостей", Icon: Star },
   { id: "settings", label: "Настройки", Icon: Settings },
 ] as const;
 /** The sidebar and the drop-down list show every section by name. */
 const SECTIONS = [...MAIN, ...EXTRA];
+/** Money is for the owner only. */
+const sectionsFor = (owner: boolean) => SECTIONS.filter((s) => owner || s.id !== "finance");
 /** Four buttons fit the phone's bottom bar: the rest is behind "Еще". */
 const BAR = [...MAIN, { id: "more", label: "Еще", Icon: Ellipsis }] as const;
 
@@ -100,7 +105,11 @@ export function ToneBadge({ tone, children }: { tone: Order["tone"]; children: s
   );
 }
 
-const NavContext = createContext<{ section: Section; onNavigate: () => void } | null>(null);
+const NavContext = createContext<{
+  section: Section;
+  owner: boolean;
+  onNavigate: () => void;
+} | null>(null);
 
 /**
  * An order, a pickup or a report: the sidebar stays on a computer, on a phone the
@@ -110,19 +119,21 @@ const NavContext = createContext<{ section: Section; onNavigate: () => void } | 
  */
 export function AdminShell({
   section,
+  owner,
   onNavigate,
   bar = false,
   children,
 }: {
   section: Section;
+  owner: boolean;
   onNavigate: () => void;
   bar?: boolean;
   children: ReactNode;
 }) {
   return (
-    <NavContext.Provider value={{ section, onNavigate }}>
+    <NavContext.Provider value={{ section, owner, onNavigate }}>
       <div className="flex min-h-screen bg-background text-foreground">
-        <AdminNav section={section} onNavigate={onNavigate} sidebarOnly={!bar} />
+        <AdminNav section={section} owner={owner} onNavigate={onNavigate} sidebarOnly={!bar} />
         <div className="min-w-0 flex-1">{children}</div>
       </div>
     </NavContext.Provider>
@@ -158,7 +169,7 @@ export function AdminMenu() {
             aria-label="Разделы"
             className="absolute right-0 top-12 z-50 w-52 rounded-xl border border-border bg-card p-2 shadow-xl"
           >
-            {SECTIONS.map(({ id, label, Icon }) => (
+            {sectionsFor(nav.owner).map(({ id, label, Icon }) => (
               <a
                 key={id}
                 href={`#${id}`}
@@ -178,10 +189,12 @@ export function AdminMenu() {
 // Plain hash links: reload keeps the section and the browser "Back" works.
 export function AdminNav({
   section,
+  owner,
   onNavigate,
   sidebarOnly,
 }: {
   section: Section;
+  owner: boolean;
   onNavigate?: () => void;
   sidebarOnly?: boolean;
 }) {
@@ -193,7 +206,7 @@ export function AdminNav({
         className="sticky top-0 hidden h-screen w-52 shrink-0 flex-col gap-1 overflow-y-auto border-r border-border bg-card px-3 py-5 lg:flex"
       >
         <p className="px-3 pb-4 font-display text-lg">Camper Retreat</p>
-        {SECTIONS.map(({ id, label, Icon }) => (
+        {sectionsFor(owner).map(({ id, label, Icon }) => (
           <a
             key={id}
             href={`#${id}`}

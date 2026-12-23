@@ -572,7 +572,7 @@ const CSV_HEAD = [
 ];
 
 /** One quoted cell. Text that Excel would run as a formula gets a leading apostrophe. */
-function csvCell(v: string | number | null | undefined): string {
+export function csvCell(v: string | number | null | undefined): string {
   let s: string;
   if (typeof v === "number")
     s = String(v).replace(".", ","); // Spanish Excel: decimal comma
