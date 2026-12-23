@@ -458,7 +458,7 @@ export function OrderView({
     <main className="mx-auto min-h-screen max-w-xl bg-background pb-16 text-foreground">
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
         <button
-          aria-label="Назад к заказам"
+          aria-label="Назад"
           onClick={onBack}
           className="rounded-full border border-border p-2.5"
         >

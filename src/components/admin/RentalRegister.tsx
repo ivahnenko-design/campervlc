@@ -91,7 +91,9 @@ export function RentalRegister({
         <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
           {rows.map((r) => {
             const number = get(r, "Nº contrato");
-            const key = orderOf(number);
+            // Old rentals typed in by hand have numbers of their own: never another guest's order.
+            const old = get(r, "Origen del registro").startsWith("Histórico");
+            const key = old ? null : orderOf(number);
             const state = get(r, "Comunicación MIR: estado");
             const [label, tone] = MIR_RU[state] || [state || "не отправлено", ""];
             const body = (

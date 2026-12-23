@@ -1,7 +1,7 @@
 // Guests' answers to the post-trip email: "would you recommend us? 0-10" and,
 // for 0-8, what to improve. A short list, newest first (GET ?view=reviews).
 import { useEffect, useState } from "react";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 type Api = (path: string, init?: RequestInit) => Promise<Response>;
 

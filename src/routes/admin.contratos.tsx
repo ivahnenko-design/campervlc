@@ -1369,41 +1369,21 @@ function Admin() {
           </form>
         )}
 
-        {section === "more" ? (
-          <div className="max-w-xl space-y-3">
-            <h1 className="font-display text-2xl">Еще</h1>
-            <a href="#register" className={rowLink}>
-              <span>
-                <span className="font-semibold">Журнал аренд (МВД)</span>
-                <span className="block text-xs text-muted-foreground">
-                  Для полиции: все подписанные договоры, скачать для Excel
-                </span>
-              </span>
-              <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
-            </a>
-
-            <a href="#reviews" className={rowLink}>
-              <span>
-                <span className="font-semibold">Оценки гостей</span>
-                <span className="block text-xs text-muted-foreground">
-                  Ответы на письмо после поездки: оценка 0–10 и что улучшить
-                </span>
-              </span>
-              <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
-            </a>
-
-            <a href="#settings" className={rowLink}>
-              <span>
-                <span className="font-semibold">Настройки</span>
-                <span className="block text-xs text-muted-foreground">
-                  Доступ менеджеров, подпись, календарь для Yescapa
-                </span>
-              </span>
-              <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
-            </a>
-          </div>
-        ) : section === "settings" ? (
+        {section === "more" || section === "settings" ? (
           <div className="max-w-xl text-sm">
+            {/* The phone has no sidebar: "Еще" is these two links and the settings below. */}
+            {section === "more" && (
+              <div className="mb-6 space-y-3">
+                <a href="#register" className={rowLink}>
+                  <span className="font-semibold">Журнал МВД</span>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+                </a>
+                <a href="#reviews" className={rowLink}>
+                  <span className="font-semibold">Оценки гостей</span>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+                </a>
+              </div>
+            )}
             <h1 className="font-display text-2xl">Настройки</h1>
             {feeds.length > 0 && (
               <details className="mt-4 rounded-xl border border-border p-3 text-sm">
