@@ -95,23 +95,39 @@ const NAME_FIELDS: [keyof CheckedName, string][] = [
   ["second", "Вторая фамилия, если есть"],
 ];
 
-/** Where the given name ends is not certain: staff checks it against the document. */
+/** Staff checks or corrects the name; open at once when it is not certain or not complete. */
 function NameCheck({
   title,
   auto,
+  needed,
   checked,
   onChange,
 }: {
   title: string;
   auto: CheckedName;
+  needed: boolean;
   checked: CheckedName | null;
-  onChange: (name: CheckedName | null) => void;
+  /** edited: the fields differ from the automatic name and are not ticked yet. */
+  onChange: (name: CheckedName | null, edited: boolean) => void;
 }) {
   const [draft, setDraft] = useState<CheckedName>({
     given: checked?.given ?? auto.given,
     first: checked?.first ?? auto.first,
     second: checked?.second ?? auto.second,
   });
+  const [open, setOpen] = useState(needed || !!checked);
+  const differs = (v: CheckedName) =>
+    NAME_FIELDS.some(([key]) => v[key].trim() !== String(auto[key] || "").trim());
+  if (!open)
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="mt-3 mr-2 min-h-11 rounded-xl border border-border px-3 text-sm"
+      >
+        {title}: исправить
+      </button>
+    );
   // The ministry takes Latin letters only.
   const ready = /[A-Za-z]/.test(draft.given) && /[A-Za-z]/.test(draft.first);
   return (
@@ -127,8 +143,9 @@ function NameCheck({
               autoCapitalize="characters"
               value={draft[key]}
               onChange={(e) => {
-                setDraft({ ...draft, [key]: e.target.value });
-                onChange(null);
+                const next = { ...draft, [key]: e.target.value };
+                setDraft(next);
+                onChange(null, differs(next));
               }}
             />
           </label>
@@ -149,6 +166,7 @@ function NameCheck({
                     second: draft.second.trim(),
                   }
                 : null,
+              !e.target.checked && differs(draft),
             )
           }
         />
@@ -180,7 +198,7 @@ export function MirSummary({
   onSes?: (
     action: "ses_send" | "ses_check",
     ine?: { guest: string; extra: string },
-    names?: { guest?: CheckedName; extra?: CheckedName },
+    names?: { guest: CheckedName | null; extra: CheckedName | null },
   ) => Promise<void>;
 }) {
   const [copied, setCopied] = useState<string | null>(null);
@@ -192,6 +210,9 @@ export function MirSummary({
   // Names checked by staff; without a check an unclear name is not reported.
   const [name, setName] = useState<CheckedName | null>(ses?.names?.guest || null);
   const [xName, setXName] = useState<CheckedName | null>(ses?.names?.extra || null);
+  // Typed but not ticked: what is on screen is not what would be sent.
+  const [pending, setPending] = useState({ guest: false, extra: false });
+  const unchecked = pending.guest || pending.extra;
   const [busy, setBusy] = useState(false);
   const run = async (action: "ses_send" | "ses_check") => {
     if (!onSes) return;
@@ -200,7 +221,7 @@ export function MirSummary({
       await onSes(
         action,
         { guest: ine.trim(), extra: xIne.trim() },
-        { guest: name || undefined, extra: xName || undefined },
+        { guest: name, extra: xName },
       );
     } finally {
       setBusy(false);
@@ -374,11 +395,34 @@ export function MirSummary({
         {row.createdAt ? ` (бронь в системе с ${esTime(row.createdAt)})` : ""} и ещё раз в течение
         24 ч после выдачи автодома. Нажмите на значение — оно скопируется.
       </p>
-      {(auto.guessed || !auto.given || name) && (
-        <NameCheck title="Имя клиента" auto={auto} checked={name} onChange={setName} />
+      <NameCheck
+        title="Имя клиента"
+        auto={auto}
+        needed={auto.guessed || !auto.given || !auto.first || (d.docType === "dni" && !auto.second)}
+        checked={name}
+        onChange={(v, edited) => {
+          setName(v);
+          setPending((p) => ({ ...p, guest: edited }));
+        }}
+      />
+      {x && (
+        <NameCheck
+          title="Имя второго водителя"
+          auto={xAuto}
+          needed={
+            xAuto.guessed || !xAuto.given || !xAuto.first || (x.docType === "dni" && !xAuto.second)
+          }
+          checked={xName}
+          onChange={(v, edited) => {
+            setXName(v);
+            setPending((p) => ({ ...p, extra: edited }));
+          }}
+        />
       )}
-      {x && (xAuto.guessed || !xAuto.given || xName) && (
-        <NameCheck title="Имя второго водителя" auto={xAuto} checked={xName} onChange={setXName} />
+      {unchecked && (
+        <p className="mt-2 text-xs text-destructive">
+          Имя изменено. Поставьте галочку, что оно как в документе, и отправляйте.
+        </p>
       )}
       {missing.length > 0 && (
         <p className="mt-2 text-xs text-destructive">Не хватает: {missing.join(", ")}.</p>
@@ -416,7 +460,7 @@ export function MirSummary({
             {ses?.status !== "ok" && ses?.status !== "skipped_test" && ses?.status !== "skipped_past" && (
               <button
                 type="button"
-                disabled={busy}
+                disabled={busy || unchecked}
                 onClick={() => void run("ses_send")}
                 className="flex-1 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40"
               >
@@ -489,7 +533,7 @@ export function MirSummary({
         )}
         <button
           type="button"
-          disabled={file.problems.length > 0}
+          disabled={file.problems.length > 0 || unchecked}
           onClick={download}
           className="mt-2 w-full rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-40"
         >

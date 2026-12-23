@@ -60,7 +60,8 @@ export function splitName(fullName, surname, bookingName = "", bookingSurname = 
   if (endsWith(sur)) return at(full.length - sur.length, false, sur);
   const tail = nameWords(bookingSurname);
   const whole = sur.length > 0 && sameWords(full, sur);
-  if (!whole && endsWith(tail)) return at(full.length - tail.length);
+  // A stored surname that is not at the end contradicts the booking: staff decides.
+  if (!whole && endsWith(tail)) return at(full.length - tail.length, sur.length > 0);
   // The booking has exactly the same words with the end moved to the front, in one way only.
   const cuts = full.map((_, i) => i).filter((i) => i > 0 && sameWords([...full.slice(i), ...full.slice(0, i)], booked));
   if (cuts.length === 1 && !sameWords(full, booked)) {
@@ -69,7 +70,7 @@ export function splitName(fullName, surname, bookingName = "", bookingSurname = 
     return { given: full.slice(i).join(" "), first: full[0], second: full.slice(1, i).join(" "), guessed: !whole || filler };
   }
   if (whole) return at(0);
-  return at(1, !(full.length === 2 && !tail.length && sameWords(full, booked)));
+  return at(1, !(full.length === 2 && !sur.length && !tail.length && sameWords(full, booked)));
 }
 
 /** The name staff checked against the document wins over any splitting. */

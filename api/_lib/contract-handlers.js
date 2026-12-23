@@ -627,8 +627,9 @@ export function createContractHandlers({
         if (!ses) return reply(res, 409, { error: "The ministry web service is not configured", code: "ses_off" });
         if (found.contract.status !== "signed") throw new ContractError("not_signed", "Only a signed contract is reported", 409);
         const checkedName = (v) => {
+          if (v === undefined) return undefined;
           const part = (s) => String(s || "").replace(/\s+/g, " ").trim().slice(0, 60);
-          return v && typeof v === "object" && part(v.given) && part(v.first) ? { given: part(v.given), first: part(v.first), second: part(v.second) } : undefined;
+          return v && typeof v === "object" && part(v.given) && part(v.first) ? { given: part(v.given), first: part(v.first), second: part(v.second) } : null;
         };
         const clean5 = (v) => (/^\d{5}$/.test(String(v || "")) ? String(v) : undefined);
         if (action === "ses_send") {

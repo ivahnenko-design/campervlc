@@ -94,4 +94,9 @@ test("a name checked by staff is sent and kept for the next try", async () => {
   const third = await sesSendContract({ ...c, ses: second }, { ses, kmPickup: 1, now: 3 });
   assert.equal(third.status, "sent", JSON.stringify(third));
   assert.match(sent[0], /<nombre>Ana Maria<\/nombre>/);
+  // Corrected on screen but not confirmed: the old name does not go out.
+  const undone = await sesSendContract({ ...c, ses: third }, { ses, kmPickup: 1, names: { guest: null }, now: 4 });
+  assert.equal(undone.status, "needs_data");
+  assert.equal(undone.names.guest, null);
+  assert.equal(sent.length, 1);
 });

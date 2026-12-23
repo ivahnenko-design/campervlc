@@ -101,6 +101,8 @@ test("additional driver goes as CS with his own data; rules apply to him too", a
   };
   const { xml, problems } = buildSesRentalXml({ contract, data: { ...data, ...extra }, vehicle: getVehicle("vlc-yearling"), kmPickup: 1, guestIne: "28079", names: { extra: { given: "Ana", first: "Ruiz", second: "Gómez" } } });
   assert.deepEqual(problems, []);
+  const unchecked = buildSesRentalXml({ contract, data: { ...data, ...extra }, vehicle: getVehicle("vlc-yearling"), kmPickup: 1, guestIne: "28079" });
+  assert.deepEqual(unchecked.problems, ["проверка имени и фамилии второго водителя по документу"]);
   assert.match(xml, /<nombre>Ana<\/nombre>\s*<apellido1>Ruiz<\/apellido1>\s*<apellido2>Gomez<\/apellido2>/);
   assert.match(xml, /<rol>CS<\/rol>/);
   assert.match(xml, /<nombreMunicipio>Kyiv<\/nombreMunicipio>/);
@@ -122,6 +124,8 @@ test("a guessed name is not reported until staff has checked it", () => {
     ["Oleksii Petrenko", "", "Petrenko Oleksii", "Oleksii"],
     ["Petrenko Oleksiy", "", "Oleksii Petrenko", "Petrenko"],
     ["Petrenko Oleksii", "", "Олексій Петренко"],
+    ["PETRENKO OLEKSII", "PETRENKO", "Petrenko Oleksii"],
+    ["PETRENKO OLEKSII", "PETRENKO", "Petrenko Oleksii", "Oleksii"],
     ["OLENA KL SHEVCHENKO", "SHEVCHENKO", "Olena Shevchenko"],
   ]) assert.equal(splitName(...a).guessed, true, a.join(" / "));
   const d = { ...data, fullName: "Ana Maria Garcia Lopez", surname: "", docType: "nie" };

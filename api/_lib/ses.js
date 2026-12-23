@@ -193,7 +193,9 @@ export async function runSesChecks({ store, ses, notify = async () => {}, nowMs 
 export async function sesSendContract(contract, { ses, kmPickup, kmReturn = null, guestIne, extraIne, names, now = Date.now() }) {
   const prev = contract.ses || {};
   const ine = { guest: guestIne ?? prev.ine?.guest ?? "", extra: extraIne ?? prev.ine?.extra ?? "" };
-  const checked = { guest: names?.guest ?? prev.names?.guest ?? null, extra: names?.extra ?? prev.names?.extra ?? null };
+  // null takes a checked name back; undefined keeps the one from the last try.
+  const pick = (who) => (names?.[who] === undefined ? prev.names?.[who] : names[who]) || null;
+  const checked = { guest: pick("guest"), extra: pick("extra") };
   const data = contract.signed?.data || contract.verification?.data || {};
   const { xml, problems } = buildSesRentalXml({
     contract: {

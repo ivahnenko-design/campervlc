@@ -400,7 +400,7 @@ export function OrderView({
   const end = row?.endDate || booking?.endDate || "";
   const status = row?.status || "none";
   const resendSigned = async () => {
-    if (!window.confirm(`Отправить подписанный договор на ${email}? Копия придёт и вам.`)) return;
+    if (!window.confirm(`Отправить подписанный договор на ${email}? Копия придёт на почту владельца автодома.`)) return;
     setResending(true);
     try {
       const r = await api("", {

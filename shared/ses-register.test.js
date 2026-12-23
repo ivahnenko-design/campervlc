@@ -40,3 +40,13 @@ test("the pickup place names the camper's own city", () => {
   const row = registerRow({ id: "c1", startDate: "2027-03-01", endDate: "2027-03-04" }, { vehicle: getVehicle("alc-partner") });
   assert.equal(Object.fromEntries(row)["Recogida: lugar"], "Calle Bailarín José Espadero, 7A, 03015 Alicante");
 });
+
+test("register: the name staff checked for the ministry", () => {
+  const c = {
+    id: "x", startDate: "2026-12-10", endDate: "2026-12-15", guestName: "Ana Maria Garcia Lopez",
+    signed: { at: 1, data: { ...data, fullName: "Ana Maria Garcia Lopez", surname: "" } },
+    ses: { names: { guest: { given: "Ana Maria", first: "Garcia", second: "Lopez" } } },
+  };
+  const get = (h) => registerRow(c).find(([k]) => k === `Arrendatario y conductor principal: ${h}`)?.[1];
+  assert.deepEqual([get("nombre"), get("primer apellido"), get("segundo apellido")], ["Ana Maria", "Garcia", "Lopez"]);
+});

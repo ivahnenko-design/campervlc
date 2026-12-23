@@ -648,3 +648,43 @@ test("contract numbers: YYYY-NN counted per year, restarting on 1 January", asyn
   assert.equal(numberWithDate({ number: "2026-08", numberDate: "2026-12-03" }), "2026-08 de 03.12.2026");
   assert.equal(numberWithDate({ id: "x", number: "20261107_PEREZ" }), "20261107_PEREZ");
 });
+
+test("ministry report from the order: surname of the booking, names checked by staff; failed copy by e-mail", async () => {
+  const data = {
+    fullName: "Ana Maria Garcia Lopez", sex: "F", docType: "passport", docNumber: "P123", birthDate: "1990-01-01", nationality: "United Kingdom",
+    street: "1 High St", city: "London", postalCode: "N1 1AA", country: "United Kingdom", phone: "+447700900000", licenseNumber: "X1", licenseExpiry: "2030-01-01",
+  };
+  const make = (id, bookingRef) => ({
+    id, number: "2027-01", status: "signed", vehicleId: "vlc-yearling", startDate: "2027-01-01", endDate: "2027-01-05", source: "web", bookingRef,
+    guestName: "Ana Maria Garcia Lopez", email: "a@x.com", phone: "+34600112233", createdAt: 1, audit: [],
+    guestSignature: { at: 1_000, acta: { odometerKm: 1000 } }, signed: { at: 2_000, data },
+  });
+  const store = createMemoryContractStore([make("aaaaaaaaaaaa", "CR-A"), make("bbbbbbbbbbbb", "")]);
+  const sent = [];
+  let mail = ["rejected", "fulfilled"];
+  const h = createContractHandlers({
+    store, provider: {}, adminToken: "admin-secret", secret: "s", now: () => 3_000,
+    listBookings: async () => [{ id: "cs_1", bookingRef: "CR-A", guestFirstName: "Ana Maria", guestLastName: "Garcia Lopez" }],
+    ses: { sendRental: async (xml) => (sent.push(xml), { code: 0, lote: "L" }) },
+    sendSigned: async () => mail,
+  });
+  const post = async (body) => {
+    const r = res();
+    await h.admin({ method: "POST", headers: { "x-admin-token": "admin-secret", "content-type": "application/json" }, query: {}, body }, r);
+    return r;
+  };
+  const NAME = /<nombre>Ana Maria<\/nombre>\s*<apellido1>Garcia<\/apellido1>\s*<apellido2>Lopez<\/apellido2>/;
+  await post({ action: "ses_send", id: "aaaaaaaaaaaa" });
+  assert.match(sent[0], NAME, "the booking tells the surname");
+  await post({ action: "ses_send", id: "bbbbbbbbbbbb" });
+  assert.equal(sent.length, 1, "without a booking the name waits for a check");
+  await post({ action: "ses_send", id: "bbbbbbbbbbbb", guestNames: { given: "Ana Maria", first: "Garcia", second: "Lopez" } });
+  assert.match(sent[1], NAME);
+  await post({ action: "ses_send", id: "bbbbbbbbbbbb", guestNames: null });
+  assert.equal(sent.length, 2, "a name taken back is not sent");
+
+  await store.putPdf({ id: "aaaaaaaaaaaa" }, new Uint8Array([1]));
+  const failed = await post({ action: "send_signed", id: "aaaaaaaaaaaa" });
+  assert.equal(failed.code, 502);
+  assert.ok(!(await store.get("aaaaaaaaaaaa")).contract.audit.some((a) => a.ev === "signed_resent"));
+});
