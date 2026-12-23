@@ -20,6 +20,7 @@ import {
   markGuestSigned,
   markSigned,
   markSubmitted,
+  unsureDocSlots,
   markVerified,
   openToken,
   OPEN_STATUSES,
@@ -1142,8 +1143,7 @@ export function createContractHandlers({
         }
         const missing = requiredDocSlots(data.docType).filter((slot) => !docHashes[slot]);
         if (missing.length) throw new ContractError("docs_required", `Missing document photos: ${missing.join(", ")}`);
-        // The guest's phone saw no document on these photos and the guest sent them anyway.
-        const unsureDocs = DOC_SLOTS.filter((slot) => docHashes[slot] && Array.isArray(body.unsureDocs) && body.unsureDocs.includes(slot));
+        const unsureDocs = unsureDocSlots(c, docHashes, body.checkedDocs);
         const submitted = markSubmitted(c, { data, docHashes, unsureDocs, ip: firstIp(req), userAgent: String(req.headers?.["user-agent"] || ""), now: t });
         await store.save(submitted, { etag: found.etag });
         try {

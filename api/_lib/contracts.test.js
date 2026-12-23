@@ -310,7 +310,7 @@ for (const [who, STAFF] of [["owner", ADMIN], ["manager", cookie("added@example.
   assert.ok((await store.get(id)).contract.audit.some((a) => a.ev === "contract_read"));
 
   const submit = res();
-  await h.guest({ method: "POST", headers: { "x-forwarded-for": "198.51.100.4" }, body: { token, action: "submit", data: SIGN_DATA, unsureDocs: ["licenseBack", "idBack", "<b>"] } }, submit);
+  await h.guest({ method: "POST", headers: { "x-forwarded-for": "198.51.100.4" }, body: { token, action: "submit", data: SIGN_DATA, checkedDocs: { idFront: true, licenseFront: true, licenseBack: false, idBack: false, "<b>": false } } }, submit);
   assert.equal(submit.code, 200, JSON.stringify(submit.body));
   assert.equal((await store.get(id)).contract.status, "submitted");
   assert.deepEqual((await store.get(id)).contract.submission.unsureDocs, ["licenseBack"], "only known sides that were uploaded");
@@ -318,6 +318,20 @@ for (const [who, STAFF] of [["owner", ADMIN], ["manager", cookie("added@example.
   const again = res();
   await h.guest({ method: "GET", query: { token } }, again);
   assert.equal(again.body.contract.submitted.docNumber, SIGN_DATA.docNumber, "the guest may still correct the data");
+  // Opened again to correct the data: this page checked no photo, so the mark stays with the same photo.
+  const resubmit = async (checkedDocs) => {
+    const r = res();
+    await h.guest({ method: "POST", headers: {}, body: { token, action: "submit", data: SIGN_DATA, checkedDocs } }, r);
+    assert.equal(r.code, 200, JSON.stringify(r.body));
+    return (await store.get(id)).contract.submission.unsureDocs;
+  };
+  assert.deepEqual(await resubmit(undefined), ["licenseBack"], "the same photo keeps its mark");
+  await store.putDoc(id, "idFront", Buffer.from("another photo"));
+  assert.deepEqual(await resubmit({}), ["idFront", "licenseBack"], "a new photo nobody checked is marked");
+  assert.deepEqual(await resubmit("idFront"), ["idFront", "licenseBack"], "a wrong value clears nothing");
+  assert.deepEqual(await resubmit({ idFront: true, licenseBack: true }), [], "checked photos lose the mark");
+  await store.putDoc(id, "idFront", Buffer.from(DOC_JPEG.split(",")[1], "base64"));
+  sent.submitted.length = 1;
 
   // Staff: every item must be ticked against the originals.
   // Something the owner did earlier: a manager must not learn the owner's address.

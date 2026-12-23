@@ -1,3 +1,4 @@
+import { checkDocPhoto } from "@/components/doc-check";
 import { PhoneField } from "@/components/PhoneField";
 import { townsFor } from "../../../shared/ine-lookup.js";
 import { COUNTRY_KEYS, CountrySelect } from "@/components/CountrySelect";
@@ -538,7 +539,6 @@ export function HandoverWizard({
         );
         return;
       }
-      const { checkDocPhoto } = await import("@/components/doc-check");
       if (
         (await checkDocPhoto(image)) === "no" &&
         !window.confirm("На этом фото не видно документа. Всё равно сохранить?")

@@ -538,6 +538,21 @@ export const requiredChecks = (data) => VERIFY_KEYS.filter((k) => k !== "extraDr
 
 const audit = (c, ev, extra = {}) => [...(c.audit || []), { t: extra.t, ev, ...extra }];
 
+/**
+ * Sides whose photo staff must look at. checked: what the guest's page found on the photos
+ * taken this time (true: a document). A photo it did not check keeps the mark it had when it
+ * was sent before; a photo that is new to us is marked.
+ */
+export function unsureDocSlots(contract, docHashes, checked) {
+  const before = contract.submission || {};
+  const seen = checked && typeof checked === "object" ? checked : {};
+  return DOC_SLOTS.filter((slot) => {
+    if (!docHashes[slot]) return false;
+    if (Object.hasOwn(seen, slot)) return seen[slot] !== true;
+    return before.docHashes?.[slot] !== docHashes[slot] || (before.unsureDocs || []).includes(slot);
+  });
+}
+
 export function markSubmitted(contract, { data, docHashes = {}, unsureDocs = [], ip, userAgent, now = Date.now() }) {
   if (!OPEN_STATUSES.includes(contract.status)) throw new ContractError("not_open", "The data is already being checked", 409);
   return {

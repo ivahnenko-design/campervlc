@@ -70,7 +70,7 @@ export function DocScanner({
   missing = false,
   texts,
   onImage,
-  onRefused,
+  onStart,
 }: {
   label: string;
   passport?: boolean;
@@ -79,8 +79,8 @@ export function DocScanner({
   texts: ScanTexts;
   /** Uploads the JPEG data URL; rejects on failure. unsure: no document was seen on it. */
   onImage: (dataUrl: string, unsure: boolean) => Promise<void>;
-  /** No document on the photo: it is not uploaded. */
-  onRefused: () => void;
+  /** A new photo was taken: until it is checked and uploaded this side is not ready. */
+  onStart: () => void;
 }) {
   const [state, setState] = useState<State>("empty");
   const [preview, setPreview] = useState<string | null>(null);
@@ -94,11 +94,11 @@ export function DocScanner({
   async function handle(dataUrl: string) {
     setPreview(dataUrl);
     setState("checking");
+    onStart();
     const check = await checkDocPhoto(dataUrl);
     if (check === "no") {
       setRefused((n) => n + 1);
       setState("refused");
-      onRefused();
       return;
     }
     await upload(dataUrl, check === "unknown");

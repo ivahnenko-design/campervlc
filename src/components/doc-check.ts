@@ -48,7 +48,16 @@ const TRIES = [
   [ALL, 270],
 ] as const;
 
-export async function checkDocPhoto(dataUrl: string): Promise<DocCheck> {
+// One photo at a time: several readers at once are too much for a weak phone.
+let queue: Promise<unknown> = Promise.resolve();
+export function checkDocPhoto(dataUrl: string): Promise<DocCheck> {
+  const mine = queue.then(() => check(dataUrl));
+  queue = mine;
+  return mine;
+}
+
+/** Never rejects: a failure is "unknown". */
+async function check(dataUrl: string): Promise<DocCheck> {
   let stop = () => {};
   let over = false;
   const read = async (): Promise<DocCheck> => {

@@ -1169,8 +1169,8 @@ function SignPage() {
   const [done, setDone] = useState(false);
   const [lessor, setLessor] = useState<ContractView["lessor"]>(null);
   const [sent, setSent] = useState(false);
-  // Photos taken without seeing a document on them: staff look at these.
-  const unsureDocs = useRef<Partial<Record<DocSlot, boolean>>>({});
+  // Photos taken on this page: true when a document was seen on it. Staff look at the others.
+  const checkedDocs = useRef<Partial<Record<DocSlot, boolean>>>({});
   const [uploaded, setUploaded] = useState<Partial<Record<DocSlot, boolean>>>({});
   // After a failed "send code" every missing item is outlined in red.
   const [tried, setTried] = useState(false);
@@ -1374,7 +1374,7 @@ function SignPage() {
       await post({
         action: "submit",
         data,
-        unsureDocs: docSlotsFor(form.docType).filter((slot) => unsureDocs.current[slot]),
+        checkedDocs: checkedDocs.current,
       });
       setSent(true);
       window.scrollTo({ top: 0 });
@@ -1828,12 +1828,11 @@ function SignPage() {
                   passport={slot === "idFront" && form.docType === "passport"}
                   missing={tried && !uploaded[slot]}
                   texts={d}
-                  onRefused={() => setUploaded((u) => ({ ...u, [slot]: false }))}
+                  onStart={() => setUploaded((u) => ({ ...u, [slot]: false }))}
                   onImage={async (image, unsure) => {
-                    setUploaded((u) => ({ ...u, [slot]: false }));
                     photos.current[slot] = image;
                     await post({ action: "doc", slot, image });
-                    unsureDocs.current[slot] = unsure;
+                    checkedDocs.current[slot] = !unsure;
                     setUploaded((u) => ({ ...u, [slot]: true }));
                     setUploadsVersion((v) => v + 1);
                   }}
