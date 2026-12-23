@@ -393,6 +393,9 @@ for (const [who, STAFF] of [["owner", ADMIN], ["manager", cookie("added@example.
   assert.equal(signed.code, 200, JSON.stringify(signed.body));
   let stored = (await store.get(id)).contract;
   assert.equal(stored.status, "guest_signed");
+  const early = res();
+  await h.admin({ method: "POST", headers: STAFF, body: { action: "send_signed", id } }, early);
+  assert.equal(early.code, 409, "only a signed contract is sent");
   assert.equal(stored.guestSignature.ip, "203.0.113.7");
   assert.equal(stored.guestSignature.acta.odometerKm, 48210);
   assert.equal(sent.signed.length, 0, "nothing is sent before the lessor signs");
@@ -435,6 +438,17 @@ for (const [who, STAFF] of [["owner", ADMIN], ["manager", cookie("added@example.
   const twice = res();
   await h.admin({ method: "POST", headers: STAFF, body: { action: "countersign", id, signature: fakePng() } }, twice);
   assert.equal(twice.code, 409);
+
+  // The signed contract once more by e-mail: the same PDF, noted in the history.
+  const resent = res();
+  await h.admin({ method: "POST", headers: STAFF, body: { action: "send_signed", id } }, resent);
+  assert.equal(resent.code, 200, JSON.stringify(resent.body));
+  assert.equal(sent.signed.length, 2);
+  assert.deepEqual(Buffer.from(sent.signed[1].pdf), Buffer.from(store.pdfs.get(id)));
+  assert.equal(sent.signed[1].link, token);
+  assert.equal((await store.get(id)).contract.audit.at(-1).ev, "signed_resent");
+  assert.equal((await store.get(id)).contract.status, "signed");
+  hidden(resent);
 
   const photo = res();
   await h.admin({ method: "GET", headers: { "x-admin-token": "admin-secret" }, query: { id, doc: "idFront" } }, photo);

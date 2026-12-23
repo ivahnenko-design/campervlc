@@ -29,7 +29,7 @@ test("SOAP envelope as in the ministry example; responses parsed", () => {
 
 const signedContract = (over = {}) => ({
   id: "c1", number: "20261210_X", status: "signed", vehicleId: "vlc-yearling", startDate: "2026-12-10", endDate: "2026-12-15",
-  pickupTime: "10:00", returnTime: "10:00", email: "a@b.com", phone: "+34600112233", source: "yescapa",
+  pickupTime: "10:00", returnTime: "10:00", email: "a@b.com", phone: "+34600112233", source: "yescapa", guestName: "Anna Smith",
   guestSignature: { at: Date.parse("2026-12-10T09:00:00Z") }, signed: { at: Date.parse("2026-12-10T09:10:00Z"),
     data: { fullName: "Anna Smith", sex: "F", docType: "passport", docNumber: "P123", birthDate: "1990-01-01", nationality: "United Kingdom",
       street: "1 High St", city: "London", postalCode: "N1 1AA", country: "United Kingdom", phone: "+447700900000", licenseNumber: "SMITH901", licenseExpiry: "2030-01-01" } },
@@ -78,4 +78,20 @@ test("daily check updates contracts still in process and reports rejected ones",
   assert.deepEqual(out, { checked: 1, ok: 0, error: 1 });
   assert.deepEqual(told, ["error"]);
   assert.equal((await store.get("c1")).contract.ses.status, "error");
+});
+
+test("a name checked by staff is sent and kept for the next try", async () => {
+  const sent = [];
+  const ses = { sendRental: async (x) => { sent.push(x); return { code: 0, lote: "L" }; } };
+  const c = signedContract({ guestName: "Ana Maria Garcia Lopez", guestSurname: "" });
+  Object.assign(c.signed.data, { fullName: "Ana Maria Garcia Lopez", surname: "" });
+  const first = await sesSendContract(c, { ses, kmPickup: 1, now: 1 });
+  assert.equal(first.status, "needs_data");
+  assert.equal(sent.length, 0, "a guess never goes to the ministry");
+  const names = { guest: { given: "Ana Maria", first: "Garcia", second: "Lopez" } };
+  const second = await sesSendContract({ ...c, ses: first }, { ses, kmPickup: null, names, now: 2 });
+  assert.equal(second.status, "needs_data");
+  const third = await sesSendContract({ ...c, ses: second }, { ses, kmPickup: 1, now: 3 });
+  assert.equal(third.status, "sent", JSON.stringify(third));
+  assert.match(sent[0], /<nombre>Ana Maria<\/nombre>/);
 });

@@ -1,7 +1,7 @@
 // Rental register required by Real Decreto 933/2021, art. 5 ("registro
 // informático" with the data of annex II, kept 3 years after the rental). One
 // row per signed contract; the admin shows it and downloads it for Excel.
-import { splitName } from "./ses-xml.js";
+import { extraReportName, reportName } from "./ses-xml.js";
 import { extraAsMain, hasExtraDriver } from "./extra-driver.js";
 
 const DOC = { dni: "DNI", nie: "NIE / TIE", passport: "Pasaporte", id_card: "Documento de identidad" };
@@ -14,8 +14,7 @@ const day = (ms) => (ms ? new Date(ms).toLocaleDateString("sv-SE", { timeZone: "
 const stamp = (ms) =>
   ms ? new Date(ms).toLocaleString("sv-SE", { timeZone: "Europe/Madrid", hour12: false }).slice(0, 16) : "";
 
-function person(prefix, d, surname, bookingName = "", bookingSurname = "") {
-  const n = splitName(d.fullName || "", surname || "", bookingName, bookingSurname);
+function person(prefix, d, n) {
   return [
     [`${prefix}: nombre`, n.given],
     [`${prefix}: primer apellido`, n.first],
@@ -80,8 +79,8 @@ export function registerRow(c, { vehicle = null, kmPickup = null, kmReturn = nul
     ["Km recogida", kmPickup ?? ""],
     ["Km devolución", kmReturn ?? ""],
     ["Arrendatario: correo electrónico", c.email || ""],
-    ...person("Arrendatario y conductor principal", d, d.surname, c.guestName, c.guestSurname),
-    ...person("Segundo conductor", x || {}, ""),
+    ...person("Arrendatario y conductor principal", d, reportName(c.ses?.names?.guest, d.fullName || "", d.surname || "", c.guestName, c.guestSurname || booking?.guestLastName)),
+    ...person("Segundo conductor", x || {}, extraReportName(c.ses?.names?.extra, x?.fullName || "")),
     ["Segundo conductor (datos antiguos)", oldExtra],
     ["Pago: tipo", PAY[c.source] || ""],
     ["Pago: medio", card?.last4 ? `${(card.brand || "tarjeta").toUpperCase()} **** ${card.last4} (Stripe)` : c.source === "yescapa" ? "Yescapa" : c.source === "web" ? "Stripe" : ""],

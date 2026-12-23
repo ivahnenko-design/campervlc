@@ -167,6 +167,7 @@ function bookingRow(b) {
     overpaid: overpaidOf(b),
     prepaymentOption: b.prepaymentOption,
     guestName: [b.guestFirstName, b.guestLastName].filter(Boolean).join(" "),
+    guestSurname: b.guestLastName || "",
     guestEmail: b.guestEmail || "",
     guestPhone: b.guestPhone || "",
     language: b.language || "",
@@ -266,7 +267,7 @@ export function createContractHandlers({
     await store.save(next, { etag: found.etag });
     return next;
   }
-  async function sesSend(contract, ine = {}) {
+  async function sesSend(contract, ine = {}, names = undefined) {
     // Test contracts ("TEST" in the guest name) never go to the ministry.
     if (/\bTEST\b/.test(contract.guestName || "")) {
       return saveSes(contract.id, { status: "skipped_test", at: now(), message: "Тестовый договор: в МВД не отправляется", problems: [], errors: [] });
@@ -279,7 +280,12 @@ export function createContractHandlers({
     const acta = actas ? (await actas.get(contract.id, "checkin").catch(() => null))?.acta : null;
     const back = actas ? (await actas.get(contract.id, "checkout").catch(() => null))?.acta : null;
     const kmPickup = acta?.odometerKm ?? contract.guestSignature?.acta?.odometerKm ?? null;
-    const rec = await sesSendContract(contract, { ses, kmPickup, kmReturn: back?.odometerKm ?? null, guestIne: ine.guest, extraIne: ine.extra, now: now() });
+    // Older contracts and those made by hand do not carry the surname of the booking.
+    let guestSurname = contract.guestSurname || "";
+    if (!guestSurname && contract.bookingRef) {
+      guestSurname = bookingOfContract(contract, await listBookings().catch(() => []))?.guestLastName || "";
+    }
+    const rec = await sesSendContract({ ...contract, guestSurname }, { ses, kmPickup, kmReturn: back?.odometerKm ?? null, guestIne: ine.guest, extraIne: ine.extra, names, now: now() });
     const saved = await saveSes(contract.id, rec);
     if (rec.status !== "sent") await onSesProblem(saved || contract, rec).catch((err) => console.error("ses email failed:", err.message));
     return saved;
@@ -594,6 +600,25 @@ export function createContractHandlers({
         );
         return reply(res, 200, { ok: true, docsHold: hold });
       }
+      // The signed contract once more to the guest (and the copy to the owner).
+      if (action === "send_signed") {
+        const found = await store.get(String(body.id || ""));
+        if (!found) return reply(res, 404, { error: "Not found", code: "not_found" });
+        const c = found.contract;
+        if (!canSee(staff, vehicleOf(c))) return forbidden(res);
+        if (c.status !== "signed") throw new ContractError("not_signed", "Only a signed contract can be sent", 409);
+        const pdf = await store.getPdf(c);
+        if (!pdf) return reply(res, 404, { error: "No signed PDF", code: "not_found" });
+        const [guest] = await sendSigned(c, pdf, openToken(c.tokenSeal, secret)).catch((err) => {
+          console.error("signed copy email failed:", err.message);
+          return [];
+        });
+        if (guest !== "fulfilled") return reply(res, 502, { error: "The email was not sent", code: "mail_failed" });
+        const next = { ...c, audit: [...(c.audit || []), { t: now(), ev: "signed_resent", by: staff.email || "admin-token" }] };
+        // Already sent: a failed note in the history must not look like a failed email.
+        await store.save(next, { etag: found.etag }).catch((err) => console.error("resend not recorded:", err.message));
+        return reply(res, 200, { contract: safe(adminDetail(next)) });
+      }
       // Interior Ministry report: send again (after fixing data / the INE code) or ask how it went.
       if (action === "ses_send" || action === "ses_check") {
         const found = await store.get(String(body.id || ""));
@@ -601,10 +626,14 @@ export function createContractHandlers({
         if (!canSee(staff, vehicleOf(found.contract))) return forbidden(res);
         if (!ses) return reply(res, 409, { error: "The ministry web service is not configured", code: "ses_off" });
         if (found.contract.status !== "signed") throw new ContractError("not_signed", "Only a signed contract is reported", 409);
+        const checkedName = (v) => {
+          const part = (s) => String(s || "").replace(/\s+/g, " ").trim().slice(0, 60);
+          return v && typeof v === "object" && part(v.given) && part(v.first) ? { given: part(v.given), first: part(v.first), second: part(v.second) } : undefined;
+        };
         const clean5 = (v) => (/^\d{5}$/.test(String(v || "")) ? String(v) : undefined);
         if (action === "ses_send") {
           if (found.contract.ses?.status === "ok") throw new ContractError("ses_done", "Already accepted by the ministry", 409);
-          const saved = await sesSend(found.contract, { guest: clean5(body.guestIne), extra: clean5(body.extraIne) });
+          const saved = await sesSend(found.contract, { guest: clean5(body.guestIne), extra: clean5(body.extraIne) }, { guest: checkedName(body.guestNames), extra: checkedName(body.extraNames) });
           return reply(res, 200, { contract: safe(adminDetail(saved || found.contract)) });
         }
         const rec = await sesCheckContract(found.contract, { ses, now: now() });

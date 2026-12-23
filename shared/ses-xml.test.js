@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildSesRentalXml, splitName } from "./ses-xml.js";
+import { buildSesRentalXml, extraReportName, splitName } from "./ses-xml.js";
 import { toIso3 } from "./iso3.js";
 import { getVehicle } from "./vehicles.js";
 
@@ -52,7 +52,7 @@ test("name without a surname from the document: the booking splits it; misread f
   const split = (full, sur, booked, bookedSurname) => { const n = splitName(full, sur, booked, bookedSurname); return [n.given, n.first, n.second, n.guessed]; };
   assert.deepEqual(split("Ana María García López", "", "Ana María García López", "García López"), ["Ana María", "García", "López", false]);
   // The guest typed the surname first.
-  assert.deepEqual(split("Petrenko Oleksii", "", "Oleksii Petrenko", "Petrenko"), ["Oleksii", "Petrenko", "", false]);
+  assert.deepEqual(split("Petrenko Oleksii", "", "Oleksii Petrenko", "Petrenko"), ["Oleksii", "Petrenko", "", true]);
   assert.deepEqual(split("Anna Smith", "", "", ""), ["Anna", "Smith", "", true]);
   // "<<<" read as letters on contracts already signed.
   assert.deepEqual(split("OLENA LLL LKL SHEVCHENKO", "SHEVCHENKO", "Olena Shevchenko"), ["OLENA", "SHEVCHENKO", "", false]);
@@ -99,11 +99,41 @@ test("additional driver goes as CS with his own data; rules apply to him too", a
     extraDriverPhone: "+380501112233", extraDriverLicense: "ABC123", extraDriverLicCountry: "Ukraine",
     extraDriverBSince: "2012-01-01", extraDriverLicExpiry: "2031-01-01",
   };
-  const { xml, problems } = buildSesRentalXml({ contract, data: { ...data, ...extra }, vehicle: getVehicle("vlc-yearling"), kmPickup: 1, guestIne: "28079" });
+  const { xml, problems } = buildSesRentalXml({ contract, data: { ...data, ...extra }, vehicle: getVehicle("vlc-yearling"), kmPickup: 1, guestIne: "28079", names: { extra: { given: "Ana", first: "Ruiz", second: "Gómez" } } });
   assert.deepEqual(problems, []);
+  assert.match(xml, /<nombre>Ana<\/nombre>\s*<apellido1>Ruiz<\/apellido1>\s*<apellido2>Gomez<\/apellido2>/);
   assert.match(xml, /<rol>CS<\/rol>/);
   assert.match(xml, /<nombreMunicipio>Kyiv<\/nombreMunicipio>/);
   assert.match(xml, /<nacionalidad>UKR<\/nacionalidad>/);
   const young = signRuleProblems({ ...data, ...extra, extraDriverBirthDate: "2005-01-01" }, { startDate: "2026-11-27", endDate: "2026-11-30", today: "2026-11-28" });
   assert.ok(young.some((p) => p.field === "extraDriverBirthDate" && p.code === "age_under_25"));
+});
+
+test("a guessed name is not reported until staff has checked it", () => {
+  const split = (...a) => { const n = splitName(...a); return [n.given, n.first, n.second, n.guessed]; };
+  // Known: the booking surname, or two words in the order of the booking.
+  assert.deepEqual(split("Anna Smith", "", "Anna Smith"), ["Anna", "Smith", "", false]);
+  assert.deepEqual(split("Hans Peter Müller", "", "Hans Peter Müller", "Müller"), ["Hans Peter", "Müller", "", false]);
+  // Not known: many words, the guest changed the order, another spelling, possible filler.
+  for (const a of [
+    ["Ana Maria Garcia Lopez", "", "Ana Maria Garcia Lopez"],
+    ["Hans Peter Müller", "", ""],
+    ["Oleksii Petrenko", "", "Petrenko Oleksii"],
+    ["Oleksii Petrenko", "", "Petrenko Oleksii", "Oleksii"],
+    ["Petrenko Oleksiy", "", "Oleksii Petrenko", "Petrenko"],
+    ["Petrenko Oleksii", "", "Олексій Петренко"],
+    ["OLENA KL SHEVCHENKO", "SHEVCHENKO", "Olena Shevchenko"],
+  ]) assert.equal(splitName(...a).guessed, true, a.join(" / "));
+  const d = { ...data, fullName: "Ana Maria Garcia Lopez", surname: "", docType: "nie" };
+  const build = (names) => buildSesRentalXml({ contract: { ...contract, guestName: "Ana Maria Garcia Lopez", guestSurname: "" }, data: d, vehicle: getVehicle("vlc-yearling"), kmPickup: 1, names });
+  assert.deepEqual(build(null).problems, ["проверка имени и фамилии по документу"]);
+  const checked = build({ guest: { given: "Ana Maria", first: "Garcia", second: "Lopez" } });
+  assert.deepEqual(checked.problems, []);
+  assert.match(checked.xml, /<nombre>Ana Maria<\/nombre>\s*<apellido1>Garcia<\/apellido1>\s*<apellido2>Lopez<\/apellido2>/);
+});
+
+test("additional driver: two words are clear, more need a check", () => {
+  assert.equal(extraReportName(null, "Bob Brown").guessed, false);
+  assert.equal(extraReportName(null, "Mary Ann Brown").guessed, true);
+  assert.deepEqual(extraReportName({ given: "Mary Ann", first: "Brown", second: "" }, "Mary Ann Brown"), { given: "Mary Ann", first: "Brown", second: "", guessed: false });
 });

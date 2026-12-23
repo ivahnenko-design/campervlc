@@ -6,7 +6,7 @@ import { ineFor, ineName } from "../../../shared/ine-lookup.js";
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { getVehicle } from "../../../shared/vehicles.js";
-import { buildSesRentalXml, splitName } from "../../../shared/ses-xml.js";
+import { buildSesRentalXml, extraReportName, reportName, type CheckedName } from "../../../shared/ses-xml.js";
 import { toIso3 } from "../../../shared/iso3.js";
 import { extraAsMain, hasExtraDriver } from "../../../shared/extra-driver.js";
 
@@ -59,6 +59,7 @@ export interface SesState {
   errors: string[];
   problems: string[];
   ine: { guest?: string; extra?: string };
+  names?: { guest?: CheckedName | null; extra?: CheckedName | null };
 }
 const SES_LABEL: Record<SesState["status"], [string, string]> = {
   ok: ["Принято МВД", "text-emerald-500"],
@@ -88,6 +89,75 @@ interface Row {
   guestSignedAt?: number | null;
 }
 
+const NAME_FIELDS: [keyof CheckedName, string][] = [
+  ["given", "Имя (nombre)"],
+  ["first", "Первая фамилия"],
+  ["second", "Вторая фамилия, если есть"],
+];
+
+/** Where the given name ends is not certain: staff checks it against the document. */
+function NameCheck({
+  title,
+  auto,
+  checked,
+  onChange,
+}: {
+  title: string;
+  auto: CheckedName;
+  checked: CheckedName | null;
+  onChange: (name: CheckedName | null) => void;
+}) {
+  const [draft, setDraft] = useState<CheckedName>({
+    given: checked?.given ?? auto.given,
+    first: checked?.first ?? auto.first,
+    second: checked?.second ?? auto.second,
+  });
+  // The ministry takes Latin letters only.
+  const ready = /[A-Za-z]/.test(draft.given) && /[A-Za-z]/.test(draft.first);
+  return (
+    <fieldset className="mt-3 rounded-xl border border-amber-500/60 p-3">
+      <legend className="px-1 text-sm font-semibold">{title}: проверьте по документу</legend>
+      <div className="grid gap-2 sm:grid-cols-3">
+        {NAME_FIELDS.map(([key, label]) => (
+          <label key={key} className="block text-xs">
+            <span className="text-muted-foreground">{label}</span>
+            <input
+              className="mt-1 w-full rounded-lg border border-border bg-background px-2 py-2 text-base"
+              maxLength={60}
+              autoCapitalize="characters"
+              value={draft[key]}
+              onChange={(e) => {
+                setDraft({ ...draft, [key]: e.target.value });
+                onChange(null);
+              }}
+            />
+          </label>
+        ))}
+      </div>
+      <label className="mt-2 flex min-h-11 items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          className="h-5 w-5"
+          disabled={!ready}
+          checked={!!checked}
+          onChange={(e) =>
+            onChange(
+              e.target.checked
+                ? {
+                    given: draft.given.trim(),
+                    first: draft.first.trim(),
+                    second: draft.second.trim(),
+                  }
+                : null,
+            )
+          }
+        />
+        Имя и фамилия латиницей, как в документе
+      </label>
+    </fieldset>
+  );
+}
+
 export function MirSummary({
   row,
   data,
@@ -110,6 +180,7 @@ export function MirSummary({
   onSes?: (
     action: "ses_send" | "ses_check",
     ine?: { guest: string; extra: string },
+    names?: { guest?: CheckedName; extra?: CheckedName },
   ) => Promise<void>;
 }) {
   const [copied, setCopied] = useState<string | null>(null);
@@ -118,22 +189,37 @@ export function MirSummary({
   const [xIne, setXIne] = useState(
     ses?.ine?.extra || ineFor(data?.extraDriverCity, data?.extraDriverPostalCode),
   );
+  // Names checked by staff; without a check an unclear name is not reported.
+  const [name, setName] = useState<CheckedName | null>(ses?.names?.guest || null);
+  const [xName, setXName] = useState<CheckedName | null>(ses?.names?.extra || null);
   const [busy, setBusy] = useState(false);
   const run = async (action: "ses_send" | "ses_check") => {
     if (!onSes) return;
     setBusy(true);
     try {
-      await onSes(action, { guest: ine.trim(), extra: xIne.trim() });
+      await onSes(
+        action,
+        { guest: ine.trim(), extra: xIne.trim() },
+        { guest: name || undefined, extra: xName || undefined },
+      );
     } finally {
       setBusy(false);
     }
   };
   const d = data || {};
   const v = getVehicle(row.vehicleId || "") || getVehicle("vlc-yearling");
-  const n = splitName(d.fullName || guestName, d.surname, guestName, row.guestSurname);
+  const auto = reportName(
+    null,
+    d.fullName || guestName,
+    d.surname,
+    guestName,
+    row.guestSurname,
+  );
+  const n = name ? { ...name, guessed: false } : auto;
   const address = [d.street, d.postalCode].filter(Boolean).join(", ");
   const x = hasExtraDriver(d) && d.extraDriverDocType ? extraAsMain(d) : null;
-  const xn = splitName(x?.fullName || "", "");
+  const xAuto = extraReportName(null, x?.fullName || "");
+  const xn = xName ? { ...xName, guessed: false } : xAuto;
   // "Número de soporte" belongs to the hotel guest report (parte de viajeros); the vehicle
   // rental report has no such field (instructions v1.2.0, section 5; personaTitularConductorType).
   // Shown when known, never counted as missing.
@@ -249,6 +335,7 @@ export function MirSummary({
     kmReturn,
     guestIne: ine.trim(),
     extraIne: xIne.trim(),
+    names: { guest: name, extra: xName },
   });
   const download = () => {
     const blob = new Blob([file.xml], { type: "application/xml" });
@@ -287,10 +374,11 @@ export function MirSummary({
         {row.createdAt ? ` (бронь в системе с ${esTime(row.createdAt)})` : ""} и ещё раз в течение
         24 ч после выдачи автодома. Нажмите на значение — оно скопируется.
       </p>
-      {n.guessed && (
-        <p className="mt-2 text-xs text-amber-500">
-          Имя и фамилии разделены по пробелам — проверьте по документу.
-        </p>
+      {(auto.guessed || !auto.given || name) && (
+        <NameCheck title="Имя клиента" auto={auto} checked={name} onChange={setName} />
+      )}
+      {x && (xAuto.guessed || !xAuto.given || xName) && (
+        <NameCheck title="Имя второго водителя" auto={xAuto} checked={xName} onChange={setXName} />
       )}
       {missing.length > 0 && (
         <p className="mt-2 text-xs text-destructive">Не хватает: {missing.join(", ")}.</p>

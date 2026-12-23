@@ -30,6 +30,7 @@ export interface OrderRow {
   numberDate?: string | null;
   status: string;
   guestName: string;
+  guestSurname?: string;
   email: string;
   phone: string;
   source: string;
@@ -48,6 +49,7 @@ export interface OrderRow {
 }
 export interface OrderBooking {
   bookingRef: string;
+  guestSurname?: string;
   startDate: string;
   endDate: string;
   pickupTime: string | null;
@@ -160,6 +162,8 @@ const EVENT: Record<string, string> = {
   guest_signed: "Клиент подписал",
   signed_without_code: "Подпись без кода из письма",
   signed: "Подписан обеими сторонами",
+  signed_resent: "Подписанный договор отправлен ещё раз",
+  name_corrected: "Исправлено имя клиента",
   cancelled: "Отменён",
   docs_read: "Распознавание документов",
   message: "Письмо клиенту",
@@ -382,6 +386,8 @@ export function OrderView({
     return () => made.forEach((u) => URL.revokeObjectURL(u));
   }, [load]);
 
+  const [resending, setResending] = useState(false);
+
   // Always open from the top (the list may have been scrolled).
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -393,6 +399,25 @@ export function OrderView({
   const start = row?.startDate || booking?.startDate || "";
   const end = row?.endDate || booking?.endDate || "";
   const status = row?.status || "none";
+  const resendSigned = async () => {
+    if (!window.confirm(`Отправить подписанный договор на ${email}? Копия придёт и вам.`)) return;
+    setResending(true);
+    try {
+      const r = await api("", {
+        method: "POST",
+        body: JSON.stringify({ action: "send_signed", id }),
+      });
+      const j = (await r.json().catch(() => ({}))) as { contract?: Detail };
+      if (r.ok && j.contract) {
+        setDetail(j.contract);
+        window.alert("Письмо с договором отправлено.");
+      } else window.alert("Письмо не ушло. Попробуйте ещё раз.");
+    } catch {
+      window.alert("Нет связи. Проверьте в «Истории», ушло ли письмо.");
+    } finally {
+      setResending(false);
+    }
+  };
   const unsigned = ["pending", "submitted", "verified", "guest_signed"].includes(status);
   const data =
     detail?.signed?.data ||
@@ -672,6 +697,16 @@ export function OrderView({
                 <ChevronRight className="h-5 w-5 text-muted-foreground" />
               </button>
             )}
+            {status === "signed" && (
+              <button
+                className={`${rowBtn} mt-2 disabled:opacity-40`}
+                disabled={resending}
+                onClick={() => void resendSigned()}
+              >
+                <span>{resending ? "Отправляем..." : "Отправить договор клиенту ещё раз"}</span>
+                <ChevronRight className="h-5 w-5 text-muted-foreground" />
+              </button>
+            )}
             {(status === "pending" || status === "submitted") && (
               <button className={`${rowBtn} mt-2`} onClick={onReissue}>
                 <span>Отправить клиенту ссылку ещё раз</span>
@@ -683,7 +718,7 @@ export function OrderView({
 
         {row && status !== "cancelled" && detail && (
           <MirSummary
-            row={row}
+            row={{ ...row, guestSurname: row.guestSurname || booking?.guestSurname }}
             data={data}
             guestName={name}
             kmPickup={actas?.checkin?.odometerKm ?? null}
@@ -691,10 +726,17 @@ export function OrderView({
             signed={status === "signed"}
             ses={detail.ses || null}
             sesOn={sesOn}
-            onSes={async (action, ine) => {
+            onSes={async (action, ine, names) => {
               const r = await api("", {
                 method: "POST",
-                body: JSON.stringify({ action, id, guestIne: ine?.guest, extraIne: ine?.extra }),
+                body: JSON.stringify({
+                  action,
+                  id,
+                  guestIne: ine?.guest,
+                  extraIne: ine?.extra,
+                  guestNames: names?.guest,
+                  extraNames: names?.extra,
+                }),
               });
               const j = (await r.json().catch(() => ({}))) as { contract?: Detail; error?: string };
               if (r.ok && j.contract) setDetail(j.contract);

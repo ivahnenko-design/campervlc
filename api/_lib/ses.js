@@ -190,9 +190,10 @@ export async function runSesChecks({ store, ses, notify = async () => {}, nowMs 
 // (could not reach the service; retry).
 
 /** Builds and sends the rental of a signed contract. Returns the new contract.ses. */
-export async function sesSendContract(contract, { ses, kmPickup, kmReturn = null, guestIne, extraIne, now = Date.now() }) {
+export async function sesSendContract(contract, { ses, kmPickup, kmReturn = null, guestIne, extraIne, names, now = Date.now() }) {
   const prev = contract.ses || {};
   const ine = { guest: guestIne ?? prev.ine?.guest ?? "", extra: extraIne ?? prev.ine?.extra ?? "" };
+  const checked = { guest: names?.guest ?? prev.names?.guest ?? null, extra: names?.extra ?? prev.names?.extra ?? null };
   const data = contract.signed?.data || contract.verification?.data || {};
   const { xml, problems } = buildSesRentalXml({
     contract: {
@@ -216,8 +217,9 @@ export async function sesSendContract(contract, { ses, kmPickup, kmReturn = null
     kmReturn,
     guestIne: ine.guest,
     extraIne: ine.extra,
+    names: checked,
   });
-  const base = { ...prev, ine, at: now, attempts: (prev.attempts || 0) + 1 };
+  const base = { ...prev, ine, names: checked, at: now, attempts: (prev.attempts || 0) + 1 };
   if (problems.length) return { ...base, status: "needs_data", problems, lote: null, errors: [] };
   try {
     const r = await ses.sendRental(xml);

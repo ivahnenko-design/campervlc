@@ -131,7 +131,7 @@ test("Valencia records: every read and change by the manager is refused", async 
   assert.equal((await call(p, "GET", { id: vlc, detail: "1" })).code, 403);
   assert.equal((await call(p, "GET", { id: vlc, pdf: "1" })).code, 403);
   assert.equal((await call(p, "GET", { id: vlc, doc: "idFront" })).code, 403);
-  for (const action of ["resend", "cancel", "docs_hold", "ses_send", "ses_check", "verify", "unverify", "kiosk", "countersign", "doc", "draft"]) {
+  for (const action of ["resend", "cancel", "docs_hold", "send_signed", "ses_send", "ses_check", "verify", "unverify", "kiosk", "countersign", "doc", "draft"]) {
     assert.equal((await call(p, "POST", {}, { action, id: vlc })).code, 403, action);
   }
 });

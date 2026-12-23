@@ -41,30 +41,46 @@ const sameWords = (a, b) => a.length === b.length && a.every((w, i) => wordKey(w
 
 /**
  * Given name and two surnames. In this order: the surname stored with the data
- * (older contracts), the order of the words on the booking, the booking's own
- * surname. Nothing of that: the first word is the given name (guessed: true).
+ * (older contracts), the booking's own surname, two words in the same order as
+ * on the booking. Anything else is a guess (guessed: true) and is not reported
+ * to the ministry until staff has checked it.
  * Older contracts may hold the whole name as the surname ("PETRENKO OLEKSII"):
- * if the booking does not settle it, the given name stays empty (staff is asked).
+ * the order of the words on the booking settles it, or the given name stays empty.
  */
 export function splitName(fullName, surname, bookingName = "", bookingSurname = "") {
   const full = nameWords(fullName);
   const sur = nameWords(surname);
+  const booked = nameWords(bookingName);
+  // "KL" may also be misread filler: only staff can tell.
+  const filler = full.some((w) => /^[KL]{2}$/i.test(w));
   const at = (i, guessed = false, surnames = full.slice(i)) => {
-    return { given: full.slice(0, i).join(" "), first: surnames[0] || "", second: surnames.slice(1).join(" "), guessed };
+    return { given: full.slice(0, i).join(" "), first: surnames[0] || "", second: surnames.slice(1).join(" "), guessed: guessed || filler };
   };
   const endsWith = (tail) => tail.length > 0 && tail.length < full.length && sameWords(full.slice(-tail.length), tail);
   if (endsWith(sur)) return at(full.length - sur.length, false, sur);
+  const tail = nameWords(bookingSurname);
+  const whole = sur.length > 0 && sameWords(full, sur);
+  if (!whole && endsWith(tail)) return at(full.length - tail.length);
   // The booking has exactly the same words with the end moved to the front, in one way only.
-  const booked = nameWords(bookingName);
   const cuts = full.map((_, i) => i).filter((i) => i > 0 && sameWords([...full.slice(i), ...full.slice(0, i)], booked));
   if (cuts.length === 1 && !sameWords(full, booked)) {
     const [i] = cuts;
-    return { given: full.slice(i).join(" "), first: full[0], second: full.slice(1, i).join(" "), guessed: false };
+    // Without the document's surname it may be the booking that had the words swapped.
+    return { given: full.slice(i).join(" "), first: full[0], second: full.slice(1, i).join(" "), guessed: !whole || filler };
   }
-  if (sur.length && sameWords(full, sur)) return at(0);
-  const tail = nameWords(bookingSurname);
-  if (endsWith(tail)) return at(full.length - tail.length);
-  return at(1, true);
+  if (whole) return at(0);
+  return at(1, !(full.length === 2 && !tail.length && sameWords(full, booked)));
+}
+
+/** The name staff checked against the document wins over any splitting. */
+export function reportName(checked, ...split) {
+  if (checked?.given && checked?.first) return { given: checked.given, first: checked.first, second: checked.second || "", guessed: false };
+  return splitName(...split);
+}
+
+/** The additional driver types the name once; two words are given name and surname. */
+export function extraReportName(checked, fullName) {
+  return reportName(checked, fullName, "", nameWords(fullName).length === 2 ? fullName : "");
 }
 
 function address(a, pad) {
@@ -85,9 +101,10 @@ function address(a, pad) {
  * @param {number|null} p.kmPickup  odometer at handover (acta)
  * @param {number|null} [p.kmReturn]
  * @param {string} [p.guestIne]  INE code of the guest's town when they live in Spain
+ * @param {{guest?: object|null, extra?: object|null}} [p.names]  names checked by staff: { given, first, second }
  * @returns {{ xml: string, problems: string[] }} problems: what the ministry will reject
  */
-export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn = null, guestIne = "", extraIne = "" }) {
+export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn = null, guestIne = "", extraIne = "", names = null }) {
   // Guests living in Spain: the INE code comes from their town and postal code
   // unless staff typed one (shared/ine-lookup.js).
   guestIne = guestIne || ineFor(data?.city, data?.postalCode);
@@ -99,7 +116,7 @@ export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn 
   const need = (ok, what) => {
     if (!ok) problems.push(what);
   };
-  const n = splitName(d.fullName, d.surname, contract.guestName, contract.guestSurname);
+  const n = reportName(names?.guest, d.fullName, d.surname, contract.guestName, contract.guestSurname);
   const nombre = latin(n.given);
   const ap1 = latin(n.first);
   const ap2 = latin(n.second);
@@ -119,6 +136,7 @@ export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn 
 
   need(signedAt, "договор ещё не подписан");
   need(nombre && ap1, "имя и фамилия");
+  need(!(nombre && ap1 && n.guessed), "проверка имени и фамилии по документу");
   need(tipoDoc === "NIF" ? !!ap2 : true, "вторая фамилия (обязательна для DNI)");
   need(tipoDoc && d.docNumber, "тип и номер документа");
   need(d.phone || contract.phone || contract.email, "телефон или e-mail");
@@ -171,7 +189,7 @@ export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn 
 
   // Additional driver (conductor secundario), same blocks as the main one.
   const personXml = (rol, x) => {
-    const xn = splitName(x.fullName, "");
+    const xn = extraReportName(names?.extra, x.fullName);
     const xpais = toIso3(x.country);
     return (
       `      <persona>\n        <datosPersona>\n` +
@@ -197,8 +215,9 @@ export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn 
   };
   const extra = hasExtraDriver(d) ? extraAsMain(d) : null;
   if (extra) {
-    const xn = splitName(extra.fullName, "");
+    const xn = extraReportName(names?.extra, extra.fullName);
     need(latin(xn.given) && latin(xn.first), "имя и фамилия второго водителя");
+    need(!(latin(xn.given) && latin(xn.first) && xn.guessed), "проверка имени и фамилии второго водителя по документу");
     need(DOC[extra.docType] !== "NIF" || latin(xn.second), "вторая фамилия второго водителя (DNI)");
     need(DOC[extra.docType] && extra.docNumber, "документ второго водителя");
     need(extra.street && extra.postalCode, "адрес второго водителя");
