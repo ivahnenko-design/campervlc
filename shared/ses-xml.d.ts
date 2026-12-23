@@ -2,6 +2,7 @@ export function splitName(
   fullName: string,
   surname?: string,
   bookingName?: string,
+  bookingSurname?: string,
 ): { given: string; first: string; second: string; guessed: boolean };
 export function buildSesRentalXml(p: {
   contract: {
@@ -14,6 +15,7 @@ export function buildSesRentalXml(p: {
     email?: string;
     phone?: string;
     guestName?: string;
+    guestSurname?: string;
     source?: string;
     signedAt?: number | null;
     guestSignedAt?: number | null;

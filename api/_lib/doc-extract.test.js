@@ -21,7 +21,7 @@ test("form fields from a reading; name mismatch is flagged", () => {
     licence: { present: true, issuingCountry: "Spain", surname: "IVAKHNENKO", givenNames: "SERHII", birthDate: "1983-12-23", number: "Y9433427Z", issueDate: "2024-04-11", expiryDate: "2034-04-11", categoryBDate: "2003-06-01" },
   });
   assert.equal(fields.docType, "nie");
-  assert.equal(fields.fullName, "SERGII IVAKHNENKO");
+  assert.ok(!("fullName" in fields) && !("surname" in fields), "the name is never taken from the photo");
   assert.equal(fields.licenseBSince, "2003-06-01");
   assert.deepEqual(warnings, []);
   const other = toFormFields({ identity: { kind: "passport", surname: "SMITH", birthDate: "1980-01-01", mrz: "" }, licence: { present: true, surname: "JONES", birthDate: "1981-01-01" } });

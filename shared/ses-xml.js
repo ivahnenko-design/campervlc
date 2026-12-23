@@ -34,37 +34,37 @@ const hhmm = (t) => (/^\d{1,2}:\d{2}$/.test(t || "") ? `${t.padStart(5, "0")}:00
 /** "+34 600 11 22 33" -> "+34600112233" */
 const phone = (p) => String(p || "").replace(/[^\d+]/g, "").slice(0, 20);
 
+/** Words of only K and L are "<<<" of the document misread by OCR ("LLL LKL"), not names. */
+const nameWords = (s) => String(s || "").trim().split(/\s+/).filter((w) => w && !/^[KL]{3,}$/i.test(w));
+const wordKey = (w) => latin(w).toUpperCase();
+const sameWords = (a, b) => a.length === b.length && a.every((w, i) => wordKey(w) && wordKey(w) === wordKey(b[i]));
+
 /**
- * Given name and two surnames from the full name and the surname read off the document.
- * Some documents are read with the whole name as the surname ("PETRENKO OLEKSII"):
- * then the name on the booking ("Oleksii Petrenko") tells where the given name
- * starts. If the booking does not have the same words in that order, the given name stays empty (staff is asked).
+ * Given name and two surnames. In this order: the surname stored with the data
+ * (older contracts), the order of the words on the booking, the booking's own
+ * surname. Nothing of that: the first word is the given name (guessed: true).
+ * Older contracts may hold the whole name as the surname ("PETRENKO OLEKSII"):
+ * if the booking does not settle it, the given name stays empty (staff is asked).
  */
-export function splitName(fullName, surname, bookingName = "") {
-  const full = String(fullName || "").trim().replace(/\s+/g, " ");
-  const sur = String(surname || "").trim().replace(/\s+/g, " ");
-  let given;
-  let surnames;
-  if (sur && full.toUpperCase() === sur.toUpperCase()) {
-    const words = full.split(" ");
-    const key = (w) => latin(w).toUpperCase();
-    const booked = String(bookingName || "").trim().split(/\s+/).map(key).join(" ");
-    // Exactly the same words with the end moved to the front, in one way only.
-    const cuts = words
-      .map((_, i) => i)
-      .filter((i) => i > 0 && [...words.slice(i), ...words.slice(0, i)].map(key).join(" ") === booked);
-    const at = cuts.length === 1 && words.every(key) && booked !== words.map(key).join(" ") ? cuts[0] : words.length;
-    given = words.slice(at).join(" ");
-    surnames = words.slice(0, at);
-  } else if (sur && full.toUpperCase().endsWith(sur.toUpperCase())) {
-    given = full.slice(0, full.length - sur.length).trim();
-    surnames = sur.split(" ");
-  } else {
-    const w = full.split(" ");
-    given = w[0] || "";
-    surnames = w.slice(1);
+export function splitName(fullName, surname, bookingName = "", bookingSurname = "") {
+  const full = nameWords(fullName);
+  const sur = nameWords(surname);
+  const at = (i, guessed = false, surnames = full.slice(i)) => {
+    return { given: full.slice(0, i).join(" "), first: surnames[0] || "", second: surnames.slice(1).join(" "), guessed };
+  };
+  const endsWith = (tail) => tail.length > 0 && tail.length < full.length && sameWords(full.slice(-tail.length), tail);
+  if (endsWith(sur)) return at(full.length - sur.length, false, sur);
+  // The booking has exactly the same words with the end moved to the front, in one way only.
+  const booked = nameWords(bookingName);
+  const cuts = full.map((_, i) => i).filter((i) => i > 0 && sameWords([...full.slice(i), ...full.slice(0, i)], booked));
+  if (cuts.length === 1 && !sameWords(full, booked)) {
+    const [i] = cuts;
+    return { given: full.slice(i).join(" "), first: full[0], second: full.slice(1, i).join(" "), guessed: false };
   }
-  return { given, first: surnames[0] || "", second: surnames.slice(1).join(" "), guessed: !sur };
+  if (sur.length && sameWords(full, sur)) return at(0);
+  const tail = nameWords(bookingSurname);
+  if (endsWith(tail)) return at(full.length - tail.length);
+  return at(1, true);
 }
 
 function address(a, pad) {
@@ -79,7 +79,7 @@ function address(a, pad) {
 
 /**
  * @param {object} p
- * @param {object} p.contract  number/id, startDate, endDate, pickupTime, returnTime, email, phone, guestName, source, signedAt/guestSignedAt (ms)
+ * @param {object} p.contract  number/id, startDate, endDate, pickupTime, returnTime, email, phone, guestName, guestSurname, source, signedAt/guestSignedAt (ms)
  * @param {Record<string,string>} p.data  the checked guest data (fullName, surname, sex, docType, docNumber, ...)
  * @param {object} p.vehicle  brand, model, plateDisplay, vin, color, sesBrand, sesPickup {direccion, codigoMunicipio, codigoPostal}
  * @param {number|null} p.kmPickup  odometer at handover (acta)
@@ -99,7 +99,7 @@ export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn 
   const need = (ok, what) => {
     if (!ok) problems.push(what);
   };
-  const n = splitName(d.fullName, d.surname, contract.guestName);
+  const n = splitName(d.fullName, d.surname, contract.guestName, contract.guestSurname);
   const nombre = latin(n.given);
   const ap1 = latin(n.first);
   const ap2 = latin(n.second);

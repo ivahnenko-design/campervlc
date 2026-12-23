@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseMrz, mrzToFields, refineNames } from "./mrz.js";
+import { parseMrz, mrzToFields } from "./mrz.js";
 
 const TD3 = "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10";
 const TD1 = "I<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<";
@@ -30,13 +30,13 @@ test("Spanish TIE: NIE taken from the optional data", () => {
   assert.equal(f.docType, "nie");
   assert.equal(f.docNumber, "Y9433427Z");
   assert.equal(f.nationality, "Ukraine");
-  assert.equal(f.fullName, "SERGII IVAKHNENKO");
+  assert.ok(!("fullName" in f) && !("surname" in f), "the name is never taken from the photo");
 });
 
 test("real Spanish TIE read by Tesseract: K/L filler and misread NIE letter", () => {
   const ocr = " IRESPE300343779Y94334277<<<<KL<\n8312239M2703040UKR<<<KLKLLLLKLKLK5\nIVAKHNENKO<<SERGII<<<<<<<<LL<LK ";
   const f = mrzToFields(parseMrz(ocr));
-  assert.deepEqual(f, { docType: "nie", docNumber: "Y9433427Z", fullName: "SERGII IVAKHNENKO", surname: "IVAKHNENKO", birthDate: "1983-12-23", docExpiry: "2027-03-04", nationality: "Ukraine" });
+  assert.deepEqual(f, { docType: "nie", docNumber: "Y9433427Z", birthDate: "1983-12-23", docExpiry: "2027-03-04", nationality: "Ukraine" });
 });
 
 test("the same TIE as read in the browser: extra digit in the NIE, K/L noise in the names", () => {
@@ -46,20 +46,7 @@ test("the same TIE as read in the browser: extra digit in the NIE, K/L noise in 
   ]) {
     const f = mrzToFields(parseMrz(ocr));
     assert.equal(f.docNumber, "Y9433427Z");
-    assert.equal(f.fullName, "SERGII IVAKHNENKO");
+    assert.equal(f.fullName, undefined);
     assert.equal(f.birthDate, "1983-12-23");
   }
-});
-
-test("name words checked across OCR passes", () => {
-  const texts = [
-    "IVAKHNENKOK<SERGII<K<K<LKLL",
-    "IVAKHNENKOK<SERGII<K<K<KLKL",
-    "IVAKHNENKO<K<KSERGII<K<K<K<",
-    "IVAKHNENKO<K<SERGII<<K<K<KL",
-  ];
-  const fixed = refineNames({ surname: "IVAKHNENKO", givenNames: "KSERGII" }, texts);
-  assert.equal(fixed.givenNames, "SERGII");
-  // A real name starting with K stays: both variants occur equally often.
-  assert.equal(refineNames({ surname: "SMITH", givenNames: "KATRIN" }, ["SMITH<<KATRIN<<"]).givenNames, "KATRIN");
 });

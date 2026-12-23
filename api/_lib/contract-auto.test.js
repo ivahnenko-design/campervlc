@@ -115,3 +115,12 @@ test("pickup alert: scheduled one hour before pickup for guests who sent nothing
   assert.deepEqual(out.pickupAlerts, ["a1"]);
   assert.ok(saved.some((x) => x.audit.some((a) => a.ev === "pickup_alert" && a.id === "rs_1")));
 });
+
+test("a contract made from a booking keeps the surname apart", async () => {
+  const { contractInputFromBooking } = await import("./contract-auto.js");
+  const { validateInvite } = await import("./contracts.js");
+  const input = contractInputFromBooking({ guestFirstName: "Ana María", guestLastName: " García López ", guestEmail: "a@b.com", startDate: "2027-02-01", endDate: "2027-02-05" });
+  const c = validateInvite(input);
+  assert.equal(c.guestSurname, "García López");
+  assert.equal(validateInvite({ ...input, guestSurname: undefined }).guestSurname, "");
+});

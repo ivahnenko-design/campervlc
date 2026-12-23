@@ -72,6 +72,7 @@ const SES_LABEL: Record<SesState["status"], [string, string]> = {
 
 interface Row {
   number?: string;
+  guestSurname?: string;
   id: string;
   email: string;
   phone: string;
@@ -129,7 +130,7 @@ export function MirSummary({
   };
   const d = data || {};
   const v = getVehicle(row.vehicleId || "") || getVehicle("vlc-yearling");
-  const n = splitName(d.fullName || guestName, d.surname, guestName);
+  const n = splitName(d.fullName || guestName, d.surname, guestName, row.guestSurname);
   const address = [d.street, d.postalCode].filter(Boolean).join(", ");
   const x = hasExtraDriver(d) && d.extraDriverDocType ? extraAsMain(d) : null;
   const xn = splitName(x?.fullName || "", "");

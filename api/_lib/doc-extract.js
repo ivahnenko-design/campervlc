@@ -130,7 +130,6 @@ export function toFormFields(read) {
     fields.docType =
       id.kind === "passport" ? "passport" : NIE.test(number) ? "nie" : spain && DNI.test(number) ? "dni" : "id_card";
     fields.docNumber = number;
-    fields.fullName = [id.givenNames, id.surname].filter(Boolean).join(" ").trim();
     fields.birthDate = mrz?.birthDate || iso(id.birthDate);
     fields.docExpiry = mrz?.expiryDate || iso(id.expiryDate);
     fields.nationality = id.nationality || "";
@@ -147,7 +146,7 @@ export function toFormFields(read) {
     fields.licenseIssued = iso(lic.issueDate);
     fields.licenseExpiry = iso(lic.expiryDate);
     fields.licenseBSince = iso(lic.categoryBDate);
-    if (!fields.fullName) fields.fullName = [lic.givenNames, lic.surname].filter(Boolean).join(" ").trim();
+    // The name is never filled from the photo: it comes from the booking.
     if (!fields.birthDate) fields.birthDate = iso(lic.birthDate);
     // The two documents must belong to the same person.
     if (id.surname && lic.surname && norm(id.surname) !== norm(lic.surname)) warnings.push("name_mismatch");

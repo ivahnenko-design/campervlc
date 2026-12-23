@@ -14,8 +14,8 @@ const day = (ms) => (ms ? new Date(ms).toLocaleDateString("sv-SE", { timeZone: "
 const stamp = (ms) =>
   ms ? new Date(ms).toLocaleString("sv-SE", { timeZone: "Europe/Madrid", hour12: false }).slice(0, 16) : "";
 
-function person(prefix, d, surname, bookingName = "") {
-  const n = splitName(d.fullName || "", surname || "", bookingName);
+function person(prefix, d, surname, bookingName = "", bookingSurname = "") {
+  const n = splitName(d.fullName || "", surname || "", bookingName, bookingSurname);
   return [
     [`${prefix}: nombre`, n.given],
     [`${prefix}: primer apellido`, n.first],
@@ -80,7 +80,7 @@ export function registerRow(c, { vehicle = null, kmPickup = null, kmReturn = nul
     ["Km recogida", kmPickup ?? ""],
     ["Km devolución", kmReturn ?? ""],
     ["Arrendatario: correo electrónico", c.email || ""],
-    ...person("Arrendatario y conductor principal", d, d.surname, c.guestName),
+    ...person("Arrendatario y conductor principal", d, d.surname, c.guestName, c.guestSurname),
     ...person("Segundo conductor", x || {}, ""),
     ["Segundo conductor (datos antiguos)", oldExtra],
     ["Pago: tipo", PAY[c.source] || ""],

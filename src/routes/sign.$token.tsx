@@ -202,7 +202,7 @@ const TEXT: Record<
     openContract: "Open the contract (PDF)",
     yourData: "Your details (as on your documents)",
     labels: {
-      fullName: "Full name",
+      fullName: "First and last name, as on your document",
       docType: "Document",
       docNumber: "Document number",
       docExpiry: "Document expiry date",
@@ -276,7 +276,7 @@ const TEXT: Record<
     openContract: "Abrir el contrato (PDF)",
     yourData: "Tus datos (como en tus documentos)",
     labels: {
-      fullName: "Nombre y apellidos",
+      fullName: "Nombre y apellidos, como en tu documento",
       docType: "Documento",
       docNumber: "Número de documento",
       docExpiry: "Caducidad del documento",
@@ -350,7 +350,7 @@ const TEXT: Record<
     openContract: "Открыть договор (PDF)",
     yourData: "Ваши данные (как в документах)",
     labels: {
-      fullName: "Фамилия и имя",
+      fullName: "Имя и фамилия латиницей, как в документе",
       docType: "Документ",
       docNumber: "Номер документа",
       docExpiry: "Срок действия документа",
@@ -423,7 +423,7 @@ const TEXT: Record<
     openContract: "Відкрити договір (PDF)",
     yourData: "Ваші дані (як у документах)",
     labels: {
-      fullName: "Прізвище та ім'я",
+      fullName: "Ім'я та прізвище латиницею, як у документі",
       docType: "Документ",
       docNumber: "Номер документа",
       docExpiry: "Термін дії документа",
@@ -496,7 +496,7 @@ const TEXT: Record<
     openContract: "Vertrag öffnen (PDF)",
     yourData: "Deine Angaben (wie in deinen Dokumenten)",
     labels: {
-      fullName: "Vor- und Nachname",
+      fullName: "Vor- und Nachname, wie im Ausweis",
       docType: "Dokument",
       docNumber: "Dokumentnummer",
       docExpiry: "Dokument gültig bis",
@@ -572,7 +572,7 @@ const TEXT: Record<
     openContract: "Apri il contratto (PDF)",
     yourData: "I tuoi dati (come nei documenti)",
     labels: {
-      fullName: "Nome e cognome",
+      fullName: "Nome e cognome, come sul documento",
       docType: "Documento",
       docNumber: "Numero del documento",
       docExpiry: "Scadenza del documento",
@@ -646,7 +646,7 @@ const TEXT: Record<
     openContract: "Contract openen (PDF)",
     yourData: "Je gegevens (zoals op je documenten)",
     labels: {
-      fullName: "Voor- en achternaam",
+      fullName: "Voor- en achternaam, zoals op je document",
       docType: "Document",
       docNumber: "Documentnummer",
       docExpiry: "Document geldig tot",
@@ -1106,7 +1106,7 @@ const MAIN_FIELDS = [
 const OPTIONAL_FIELDS = new Set<string>(["licenseNumber"]);
 const BASE_FIELDS = MAIN_FIELDS.filter((k) => !OPTIONAL_FIELDS.has(k));
 // What the phone may fill in from the guest's own contact card. Name and document
-// fields stay off: they must match the document and are read from its photo.
+// fields stay off: they must match the document (the name comes from the booking).
 const AUTOFILL: Record<string, string> = {
   country: "country",
   postalCode: "postal-code",
@@ -1179,8 +1179,6 @@ function SignPage() {
           return;
         }
         setForm((f) => ({ ...f, fullName: f.fullName ?? j.contract.guestName }));
-        // The admin typed this name; the name read from the passport may replace it.
-        autoFilled.current.add("fullName");
       })
       .catch(() => setLoadFailed(true));
   }, [token]);

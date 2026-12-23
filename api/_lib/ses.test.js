@@ -61,6 +61,15 @@ test("signed contract with a Cyrillic town and the whole name as surname is sent
   assert.equal(sent.length, 1);
 });
 
+test("the booking surname splits a double given name in the report", async () => {
+  let xml = "";
+  const ses = { sendRental: async (x) => { xml = x; return { code: 0, lote: "L" }; } };
+  const c = signedContract({ guestName: "Ana María García López", guestSurname: "García López" });
+  c.signed.data.fullName = "Ana María García López";
+  assert.equal((await sesSendContract(c, { ses, kmPickup: 1, now: 1 })).status, "sent");
+  assert.match(xml, /<nombre>Ana Maria<\/nombre>\s*<apellido1>Garcia<\/apellido1>\s*<apellido2>Lopez<\/apellido2>/);
+});
+
 test("daily check updates contracts still in process and reports rejected ones", async () => {
   const store = createMemoryContractStore([signedContract({ ses: { status: "sent", lote: "L1", at: 1 } })]);
   const ses = createSesClient({ user: "u", password: "p", arrendador: "1", request: async () => ({ status: 200, body: CHECK_ERR }) });

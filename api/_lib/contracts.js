@@ -111,6 +111,8 @@ export function validateInvite(input = {}) {
   return {
     vehicleId,
     guestName,
+    // Only from a site booking, where it is a field of its own (ministry report).
+    guestSurname: clean(input.guestSurname, 80),
     email,
     phone: clean(input.phone, 40),
     startDate,

@@ -33,6 +33,7 @@ export function daysBetween(today, date) {
 export function contractInputFromBooking(booking) {
   return {
     guestName: [booking.guestFirstName, booking.guestLastName].filter(Boolean).join(" "),
+    guestSurname: booking.guestLastName || "",
     email: booking.guestEmail,
     phone: booking.guestPhone || "",
     startDate: booking.startDate,

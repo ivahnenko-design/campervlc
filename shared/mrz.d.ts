@@ -14,4 +14,3 @@ export declare function checkDigit(s: string): string;
 export declare function parseMrz(raw: string): Mrz | null;
 export declare function countryName(code: string): string;
 export declare function mrzToFields(m: Mrz | null): Record<string, string>;
-export declare function refineNames(m: Mrz | null, texts: string[]): Mrz | null;

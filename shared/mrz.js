@@ -120,24 +120,6 @@ export function parseMrz(raw) {
   return null;
 }
 
-/**
- * Name words read in several OCR passes: a stray K / L glued to a word (a
- * misread "<") appears in fewer passes than the word itself. Each word is
- * replaced by its variant without leading / trailing K, L when that variant
- * occurs in more of the passes' texts; ties keep the word as read.
- */
-export function refineNames(m, texts) {
-  if (!m) return m;
-  const all = texts.map((t) => String(t).toUpperCase());
-  const count = (w) => all.filter((t) => t.includes(w)).length;
-  const best = (w) => {
-    const variants = [w, w.replace(/^[KL]/, ""), w.replace(/[KL]$/, ""), w.replace(/^[KL]/, "").replace(/[KL]$/, "")];
-    return variants.filter((v) => v.length >= 2).reduce((a, v) => (count(v) > count(a) ? v : a), w);
-  };
-  const fix = (s) => s.split(" ").filter(Boolean).map(best).join(" ");
-  return { ...m, surname: fix(m.surname), givenNames: fix(m.givenNames) };
-}
-
 const COUNTRY = {
   ESP: "Spain", UKR: "Ukraine", RUS: "Russia", BLR: "Belarus", POL: "Poland", DEU: "Germany", D: "Germany",
   FRA: "France", ITA: "Italy", PRT: "Portugal", NLD: "Netherlands", BEL: "Belgium", GBR: "United Kingdom",
@@ -169,9 +151,12 @@ function spanishId(v) {
   return null;
 }
 
-/** Form fields of the signing page from a parsed MRZ. */
+/**
+ * Form fields of the signing page from a parsed MRZ. Never the name (owner,
+ * 2026-12-23): the zone has no check digit for it and "<<<" was read as "LLL
+ * LKL" or lost, so the name comes from the booking and people correct it.
+ */
 export function mrzToFields(m) {
-  // (m.namesClean false: the name could not be split; the guest corrects it.)
   if (!m) return {};
   const personal = (m.personalNumber || "").replace(/\s/g, "");
   const spanish = m.issuingState === "ESP" && m.kind !== "passport" ? spanishId(personal) : null;
@@ -179,8 +164,6 @@ export function mrzToFields(m) {
   return {
     docType: m.kind === "passport" ? "passport" : NIE.test(number) ? "nie" : DNI.test(number) ? "dni" : "id_card",
     docNumber: number,
-    fullName: [m.givenNames, m.surname].filter(Boolean).join(" "),
-    surname: m.surname,
     birthDate: m.birthDate,
     docExpiry: m.expiryDate,
     nationality: countryName(m.nationality),

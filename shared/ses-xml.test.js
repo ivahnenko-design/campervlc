@@ -48,6 +48,17 @@ test("whole name read as the surname: the booking says which word is the given n
   assert.deepEqual(build("").problems, ["имя и фамилия"]);
 });
 
+test("name without a surname from the document: the booking splits it; misread filler is dropped", () => {
+  const split = (full, sur, booked, bookedSurname) => { const n = splitName(full, sur, booked, bookedSurname); return [n.given, n.first, n.second, n.guessed]; };
+  assert.deepEqual(split("Ana María García López", "", "Ana María García López", "García López"), ["Ana María", "García", "López", false]);
+  // The guest typed the surname first.
+  assert.deepEqual(split("Petrenko Oleksii", "", "Oleksii Petrenko", "Petrenko"), ["Oleksii", "Petrenko", "", false]);
+  assert.deepEqual(split("Anna Smith", "", "", ""), ["Anna", "Smith", "", true]);
+  // "<<<" read as letters on contracts already signed.
+  assert.deepEqual(split("OLENA LLL LKL SHEVCHENKO", "SHEVCHENKO", "Olena Shevchenko"), ["OLENA", "SHEVCHENKO", "", false]);
+  assert.deepEqual(split("KARL KOLK", "", "", ""), ["KARL", "KOLK", "", true]);
+});
+
 test("rental XML in the ministry's template order", () => {
   const { xml, problems } = buildSesRentalXml({ contract, data, vehicle: getVehicle("vlc-yearling"), kmPickup: 96885, guestIne: "28079" });
   assert.deepEqual(problems, []);

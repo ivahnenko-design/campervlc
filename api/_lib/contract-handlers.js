@@ -86,6 +86,7 @@ function adminRow(c) {
     vehicleId: vehicleOf(c),
     status: c.status,
     guestName: c.guestName,
+    guestSurname: c.guestSurname || "",
     email: c.email,
     phone: c.phone || "",
     source: c.source,

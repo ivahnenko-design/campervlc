@@ -392,8 +392,7 @@ export function HandoverWizard({
             setData((cur) => {
               const out = { ...cur };
               for (const [k, v] of Object.entries(f)) {
-                if (k !== "docType" && v && (!(cur[k] || "").trim() || k === "fullName"))
-                  out[k] = v;
+                if (k !== "docType" && v && !(cur[k] || "").trim()) out[k] = v;
               }
               return out;
             });
@@ -574,7 +573,7 @@ export function HandoverWizard({
           setData((d) => {
             const out = { ...d };
             for (const [k, v] of Object.entries(f)) {
-              if (k !== "docType" && v && (!(d[k] || "").trim() || k === "fullName")) out[k] = v;
+              if (k !== "docType" && v && !(d[k] || "").trim()) out[k] = v;
             }
             return out;
           });
