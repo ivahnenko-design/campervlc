@@ -707,7 +707,11 @@ function Admin() {
   async function cancel(r: Row) {
     if (!window.confirm(`Отменить договор для ${r.guestName}? Ссылка перестанет работать.`)) return;
     const res = await post({ action: "cancel", id: r.id });
-    if (!res?.ok) return setNotice({ kind: "err", text: "Не удалось отменить." });
+    if (!res?.ok)
+      return setNotice({
+        kind: "err",
+        text: "Не удалось отменить. Договор, по которому уже есть счет, отменить нельзя.",
+      });
     setNotice({ kind: "ok", text: "Договор отменён." });
     await load();
   }
@@ -723,7 +727,7 @@ function Admin() {
     if (!res?.ok) {
       setNotice({
         kind: "err",
-        text: "Не удалось удалить. Удалить можно только отменённый или тестовый (TEST) договор.",
+        text: "Не удалось удалить. Удалить можно только отменённый или тестовый (TEST) договор без счета.",
       });
       return false;
     }

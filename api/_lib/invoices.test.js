@@ -9,6 +9,7 @@ import { createMemoryContractStore } from "./contracts.js";
 import { createContractHandlers } from "./contract-handlers.js";
 import { autoCreateContract } from "./contract-auto.js";
 import { buildInvoiceEmail, createInvoiceStore, createMemoryInvoiceStore, invoiceContent, orderOf } from "./invoices.js";
+import { parseAmount } from "../../shared/amount.js";
 import { buildInvoicePdf } from "./invoice-pdf.js";
 
 const NOW = Date.UTC(2026, 11, 20, 10, 0);
@@ -41,7 +42,7 @@ async function setup(bookings, { now = NOW, contract = false, invoices = createM
   const clock = { now };
   const h = createContractHandlers({
     store: contracts, provider: { name: "own", invite: async () => {} }, loadBasePdf: async () => new Uint8Array(),
-    listBookings: () => store.listBookings(), bookings: store, invoices, sendInvoice: async (...a) => void mails.push(a),
+    listBookings: () => store.listBookings(), bookings: store, invoices, manage: async () => ({ changeBooking: () => assert.fail("changed") }), sendInvoice: async (...a) => void mails.push(a),
     adminToken: "tok", sessionSecret: SECRET, env: ENV, secret: "otp", now: () => clock.now,
   });
   const call = async (who, { body, query = {} }) => {
@@ -127,6 +128,15 @@ test("pressed twice at once: one order, one invoice; two orders, two numbers", a
   assert.deepEqual(saved, ["2026-013", "2026-014"]);
 });
 
+test("many orders at the same moment: every one gets its number", async () => {
+  const list = Array.from({ length: 12 }, (_, i) => makeBooking({ id: `cs_${i}`, bookingRef: `CVLC-B${i}` }));
+  const s = await setup(list);
+  const r = await Promise.all([...list, ...list].map((b) => s.issue(b)));
+  assert.ok(r.every((x) => x.code === 200));
+  const numbers = (await s.invoices.read(2026)).invoices.map((i) => i.number);
+  assert.deepEqual(numbers, list.map((_, i) => `2026-0${13 + i}`));
+});
+
 test("the real store saves with the version it read, a new year only if there is no file", async () => {
   const puts = [];
   const blob = { readJson: async () => null, put: async (...a) => void puts.push(a) };
@@ -186,6 +196,40 @@ test("an order without a site booking: one line with the amount the owner confir
   assert.match(invoice.lines[0].text, /reserva Yescapa nº 12345/);
 });
 
+test("a Yescapa contract made again is still the same trip; an invoiced contract is not cancelled", async () => {
+  const s = await setup([]);
+  const make = async (o = {}) => {
+    const r = await s.call(BOSS, {
+      body: { action: "create", guestName: "Ana Gil", email: "ana@example.com", source: "yescapa", bookingRef: "12345", language: "es", startDate: "2026-12-12", endDate: "2026-12-17", priceTotal: 800, vehicleId: "vlc-yearling", ...o },
+    });
+    assert.equal(r.code, 201);
+  };
+  await make();
+  const [first] = await s.contracts.list();
+  await make();
+  const second = (await s.contracts.list()).find((c) => c.id !== first.id);
+  const issue = (id) => s.call(BOSS, { body: { action: "invoice_issue", id, customer: CUSTOMER, total: 800 } });
+  assert.equal((await issue(first.id)).body.fresh, true);
+  assert.deepEqual([(await issue(second.id)).body.fresh, (await issue(second.id)).body.invoice.number], [false, "2026-013"]);
+  assert.equal((await s.call(BOSS, { body: { action: "cancel", id: first.id } })).body.code, "invoiced");
+  // A free note in the reference of a direct rental does not join two guests.
+  await make({ source: "other", bookingRef: "WhatsApp" });
+  await make({ source: "other", bookingRef: "WhatsApp" });
+  const direct = (await s.contracts.list()).filter((c) => c.source === "other");
+  assert.deepEqual([(await issue(direct[0].id)).body.fresh, (await issue(direct[1].id)).body.fresh], [true, true]);
+});
+
+test("an invoice made from the contract alone is found once the site booking is known", () => {
+  const b = makeBooking();
+  const c = { id: "c1", bookingRef: b.bookingRef, status: "signed", source: "web", startDate: b.startDate, endDate: b.endDate, guestName: "Ana" };
+  assert.deepEqual(orderOf({ id: "c1" }, { contracts: [c], bookings: [b] }).keys, ["b:cs_1", "c:c1"]);
+});
+
+test("amounts typed the Spanish way", () => {
+  const cases = [["1.200", 1200], ["1.234,50", 1234.5], ["12.345.678", 12345678], ["1 200", 1200], ["1200", 1200], ["799,99", 799.99], ["799.9", 799.9], ["1,200", NaN], ["1.2.3", NaN], ["12.34.567", NaN], ["", NaN], ["-5", NaN], ["1e3", NaN]];
+  for (const [text, want] of cases) assert.equal(parseAmount(text), want, text);
+});
+
 test("the booking and its contract are one order with one invoice", async () => {
   const b = makeBooking();
   const s = await setup([b], { contract: true });
@@ -196,12 +240,14 @@ test("the booking and its contract are one order with one invoice", async () => 
   assert.equal(second.body.fresh, false);
 });
 
-test("an invoiced booking takes no more payment marks", async () => {
+test("an invoiced booking takes no more payment marks or changes", async () => {
   const b = makeBooking();
   const s = await setup([b]);
   await s.issue(b);
   const r = await s.call(BOSS, { body: { action: "payment_void", bookingId: b.id, paymentId: "x".repeat(16) } });
   assert.deepEqual([r.code, r.body.code], [409, "invoiced"]);
+  const change = await s.call(BOSS, { body: { action: "booking_change", step: "preview", bookingId: b.id, change: { endDate: "2026-12-18" } } });
+  assert.deepEqual([change.code, change.body.code], [409, "invoiced"]);
 });
 
 test("sent only by the button, once per press, to the address of the order", async () => {

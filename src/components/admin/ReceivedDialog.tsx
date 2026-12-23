@@ -2,6 +2,7 @@
 // The mark changes only the balance; no card is charged.
 import { useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { parseAmount } from "../../../shared/amount.js";
 import { btn, btnPrimary, focusRing, money } from "./AdminNav";
 
 export interface Received {
@@ -72,7 +73,7 @@ export function ReceivedDialog<B>({
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (sending.current) return;
-    const value = Number(amount.replace(/\s/g, "").replace(",", "."));
+    const value = parseAmount(amount);
     if (!(value > 0)) return setError(ERROR.bad_amount);
     if (value > due) return setError(`Осталось взять ${money(due)}, больше отметить нельзя.`);
     sending.current = true;

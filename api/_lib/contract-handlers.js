@@ -252,10 +252,9 @@ export function createContractHandlers({
     res.setHeader("Content-Disposition", `inline; filename="${name}"`);
     return res.status(200).send(Buffer.from(pdf));
   };
-  /** An invoiced booking stays as it was invoiced. */
-  const refuseInvoiced = async (booking) => {
-    if (invoices && (await findInvoice(invoices, orderOf({ bookingId: booking.id }, { contracts: await store.list(), bookings: [booking] }).keys, now())))
-      throw new ContractError("invoiced", "The booking already has an invoice", 409);
+  /** An invoiced booking (`b:id`) or contract (`c:id`) stays as it was invoiced. */
+  const refuseInvoiced = async (...keys) => {
+    if (invoices && (await findInvoice(invoices, keys, now()))) throw new ContractError("invoiced", "Already has an invoice", 409);
   };
 
   /** Keeps the ministry report state on the contract (latest version). */
@@ -575,6 +574,7 @@ export function createContractHandlers({
         if (c.status !== "cancelled" && !/\bTEST\b/.test(c.guestName || "")) {
           throw new ContractError("not_deletable", "Only a cancelled or TEST contract can be deleted", 409);
         }
+        await refuseInvoiced(`c:${c.id}`);
         if (actas?.removeAll) await actas.removeAll(c.id);
         await store.remove(c.id);
         console.log("contract deleted:", c.id, c.number, staff.email || "owner");
@@ -628,7 +628,7 @@ export function createContractHandlers({
         const booking = (await listBookings()).find((b) => b.id === String(body.bookingId || ""));
         if (!booking) return reply(res, 404, { error: "Not found", code: "not_found" });
         if (!canSee(staff, vehicleOf(booking))) return forbidden(res);
-        await refuseInvoiced(booking);
+        await refuseInvoiced(`b:${booking.id}`);
         const mark = { by: staff.email || "admin-token", now: now() };
         const entry = action === "payment_add" ? cleanReceived(body) : null;
         const saved = await updateBooking(bookings, booking.id, (b) =>
@@ -651,7 +651,7 @@ export function createContractHandlers({
         if (!["preview", "apply"].includes(body.step)) return reply(res, 400, { error: "Unknown step", code: "invalid_action" });
         if (contractLocked(contractOfBooking(booking, await store.list())))
           return reply(res, 409, { error: "The contract is signed", code: "contract_signed" });
-        await refuseInvoiced(booking);
+        await refuseInvoiced(`b:${booking.id}`);
         return changeBooking(booking.id, { ...body, action: body.step }, res, { by: staff.email || "admin-token", owner });
       }
       // Invoice (factura) for a guest who asked: draft PDF, issue with a number, email it.
@@ -726,6 +726,7 @@ export function createContractHandlers({
         if (!canSee(staff, vehicleOf(found.contract))) return forbidden(res);
         if (action === "cancel") {
           if (!UNSIGNED_STATUSES.includes(found.contract.status)) throw new ContractError("not_pending", "Only an unsigned contract can be cancelled", 409);
+          await refuseInvoiced(`c:${found.contract.id}`);
           const cancelled = { ...found.contract, status: "cancelled", audit: [...found.contract.audit, { t: now(), ev: "cancelled" }] };
           await store.save(cancelled, { etag: found.etag });
           await onCancelled(cancelled).catch(() => {});

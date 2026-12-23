@@ -48,7 +48,14 @@ export async function buildInvoicePdf(invoice) {
     const out = [];
     let line = "";
     // A word longer than the line (a long street or company name without spaces) is cut.
-    const words = t(text).split(" ").flatMap((w) => (font.widthOfTextAtSize(w, size) > width ? w.match(/.{1,24}/g) : [w]));
+    const words = t(text).split(" ").flatMap((w) => {
+      const parts = [""];
+      for (const ch of w) {
+        if (font.widthOfTextAtSize(parts.at(-1) + ch, size) > width) parts.push("");
+        parts[parts.length - 1] += ch;
+      }
+      return parts;
+    });
     for (const w of words) {
       const next = line ? `${line} ${w}` : w;
       if (!line || font.widthOfTextAtSize(next, size) <= width) line = next;
@@ -125,10 +132,12 @@ export async function buildInvoicePdf(invoice) {
     [["Desde / From", dmy(r.startDate)], ["Hasta / To", dmy(r.endDate)]],
   ]) {
     put(a[0], M, y, { size: 8, color: GREY });
-    put(a[1], M + 94, y);
     put(b[0], x2, y, { size: 8, color: GREY });
-    put(b[1], x2 + 94, y);
-    y -= 15;
+    const left = wrap(a[1], 9, col - 94);
+    const right = wrap(b[1], 9, col - 94);
+    left.forEach((s, i) => put(s, M + 94, y - i * 12));
+    right.forEach((s, i) => put(s, x2 + 94, y - i * 12));
+    y -= 3 + 12 * Math.max(left.length, right.length);
   }
   y -= 6;
 

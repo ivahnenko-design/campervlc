@@ -13,7 +13,8 @@ import { ContractError } from "./contracts.js";
 import { esc, postToResend } from "./email.js";
 import { bookingOfContract } from "./staff.js";
 
-const PREFIX = process.env.INVOICES_BLOB_PREFIX || "campervlc-invoices/";
+// A Vercel preview must never take a real number.
+const PREFIX = process.env.INVOICES_BLOB_PREFIX || (process.env.VERCEL_ENV === "preview" ? "campervlc-invoices-preview/" : "campervlc-invoices/");
 /** Last number of the year made by hand, outside the admin. */
 const MADE_BY_HAND = { 2026: 12 };
 /** Every rental that ended by this day already has an invoice made by hand. */
@@ -56,11 +57,13 @@ export function createMemoryInvoiceStore() {
   };
 }
 
+const sameOrder = (invoice, orderKeys) => invoice.orderKeys.some((k) => orderKeys.includes(k));
+
 /** The invoice of an order, whatever the year it was issued in. */
 export async function findInvoice(store, orderKeys, nowMs) {
   const last = Number(madridDay(nowMs).slice(0, 4));
   for (let year = last; year >= FIRST_YEAR; year -= 1) {
-    const found = (await store.read(year)).invoices.find((i) => orderKeys.includes(i.orderKey));
+    const found = (await store.read(year)).invoices.find((i) => sameOrder(i, orderKeys));
     if (found) return found;
   }
   return null;
@@ -77,9 +80,13 @@ export function orderOf({ id, bookingId }, { contracts, bookings }) {
   return {
     contract,
     booking,
-    key: booking ? `b:${booking.id}` : `c:${contract.id}`,
-    // An invoice made from the contract alone stays the invoice of the order.
-    keys: [booking && `b:${booking.id}`, contract && `c:${contract.id}`].filter(Boolean),
+    // Any of these is the same trip: an invoice made from the contract alone stays with the
+    // order, and a Yescapa contract made again (same number) does not get a second one.
+    keys: [
+      booking && `b:${booking.id}`,
+      contract && `c:${contract.id}`,
+      contract?.source === "yescapa" && contract.bookingRef?.trim() && `y:${contract.bookingRef.trim().toUpperCase()}`,
+    ].filter(Boolean),
     vehicle: getVehicle(vehicleOf(booking || contract)),
     startDate: (booking || contract).startDate,
     endDate: (booking || contract).endDate,
@@ -237,14 +244,14 @@ export async function issueInvoice(store, order, { customer, content, by, nowMs 
     const found = await findInvoice(store, order.keys, nowMs);
     if (found) return { invoice: found, fresh: false };
     const { invoices, etag } = await store.read(year);
-    if (invoices.some((i) => order.keys.includes(i.orderKey))) continue;
+    if (invoices.some((i) => sameOrder(i, order.keys))) continue;
     const last = Math.max(MADE_BY_HAND[year] || 0, ...invoices.map((i) => Number(i.number.slice(5))));
     const invoice = {
       number: `${year}-${String(last + 1).padStart(3, "0")}`,
       date,
       issuedAt: nowMs,
       by,
-      orderKey: order.key,
+      orderKeys: order.keys,
       customer,
       ...content,
       sent: [],
@@ -254,7 +261,8 @@ export async function issueInvoice(store, order, { customer, content, by, nowMs 
       return { invoice, fresh: true };
     } catch (err) {
       if (!isConflict(err)) throw err;
-      if (round >= 4) throw new ContractError("conflict", "Try again", 409);
+      if (round >= 29) throw new ContractError("conflict", "Try again", 409);
+      await new Promise((r) => setTimeout(r, Math.random() * 100));
     }
   }
 }

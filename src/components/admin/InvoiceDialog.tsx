@@ -1,6 +1,7 @@
 // "Счет для гостя": the invoice (factura) of an order, only when the guest asks for one.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FileText, Loader2, Send, X } from "lucide-react";
+import { parseAmount } from "../../../shared/amount.js";
 import { btn, btnPrimary, focusRing, money } from "./AdminNav";
 
 type Customer = { name: string; doc: string; street: string; city: string; country: string };
@@ -31,7 +32,8 @@ const PROBLEM: Record<string, string> = {
 const ERROR: Record<string, string> = {
   ...PROBLEM,
   customer_incomplete: "Заполните имя, номер документа, адрес и город.",
-  bad_amount: "Проверьте сумму: больше нуля, не больше двух знаков после запятой.",
+  bad_amount: "Проверьте сумму. Например: 1200 или 1200,50.",
+  conflict: "Сейчас выставляется другой счет. Нажмите еще раз.",
   total_changed: "Сумма брони изменилась. Закройте окно и откройте его снова.",
   no_email: "В заказе нет почты гостя.",
   forbidden: "Счета выставляет только владелец.",
@@ -48,6 +50,8 @@ const newId = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
     b.toString(16).padStart(2, "0"),
   ).join("");
+const exact = (n: number) =>
+  `${n.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 const ruDate = (iso: string) => iso.split("-").reverse().join(".");
 
 export function InvoiceDialog({
@@ -91,7 +95,7 @@ export function InvoiceDialog({
     void load();
   }, [load]);
 
-  const amount = Number(total.replace(/\s/g, "").replace(",", "."));
+  const amount = view?.fixedTotal ? Number(view.total) : parseAmount(total);
 
   /** One request at a time; true when it worked. */
   async function run(what: string, job: () => Promise<Response>, done: (r: Response) => unknown) {
@@ -115,7 +119,9 @@ export function InvoiceDialog({
       setError(
         what === "send"
           ? "Нет связи. Нажмите еще раз: второе такое же письмо не уйдет."
-          : "Нет связи. Нажмите еще раз: второй счет не появится.",
+          : what === "issue"
+            ? "Нет связи. Нажмите еще раз: второй счет не появится."
+            : "Нет связи. Попробуйте еще раз.",
       );
     } finally {
       working.current = false;
@@ -143,9 +149,10 @@ export function InvoiceDialog({
 
   function issue(e: React.FormEvent) {
     e.preventDefault();
+    if (!(amount > 0)) return setError(ERROR.bad_amount);
     if (
       !window.confirm(
-        `Выставить счет на ${money(amount)}? Он получит номер, изменить или удалить его будет нельзя.`,
+        `Выставить счет на ${exact(amount)}? Он получит номер, изменить или удалить его будет нельзя.`,
       )
     )
       return;
