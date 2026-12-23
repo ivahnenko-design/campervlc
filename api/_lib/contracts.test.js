@@ -310,9 +310,10 @@ for (const [who, STAFF] of [["owner", ADMIN], ["manager", cookie("added@example.
   assert.ok((await store.get(id)).contract.audit.some((a) => a.ev === "contract_read"));
 
   const submit = res();
-  await h.guest({ method: "POST", headers: { "x-forwarded-for": "198.51.100.4" }, body: { token, action: "submit", data: SIGN_DATA } }, submit);
+  await h.guest({ method: "POST", headers: { "x-forwarded-for": "198.51.100.4" }, body: { token, action: "submit", data: SIGN_DATA, unsureDocs: ["licenseBack", "idBack", "<b>"] } }, submit);
   assert.equal(submit.code, 200, JSON.stringify(submit.body));
   assert.equal((await store.get(id)).contract.status, "submitted");
+  assert.deepEqual((await store.get(id)).contract.submission.unsureDocs, ["licenseBack"], "only known sides that were uploaded");
   assert.deepEqual(sent.submitted, [id]);
   const again = res();
   await h.guest({ method: "GET", query: { token } }, again);

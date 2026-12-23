@@ -76,7 +76,12 @@ export interface OrderBooking {
 interface Detail {
   note: string;
   signed: null | { at: number; data: Record<string, string>; guestAt?: number | null };
-  submission: null | { at: number; data: Record<string, string>; byStaff?: string | null };
+  submission: null | {
+    at: number;
+    data: Record<string, string>;
+    byStaff?: string | null;
+    unsureDocs?: string[];
+  };
   verification: null | { at: number; name: string; data: Record<string, string> };
   guestSignature: null | { at: number };
   staffDraft: Record<string, string> | null;
@@ -400,7 +405,12 @@ export function OrderView({
   const end = row?.endDate || booking?.endDate || "";
   const status = row?.status || "none";
   const resendSigned = async () => {
-    if (!window.confirm(`Отправить подписанный договор на ${email}? Копия придёт на почту владельца автодома.`)) return;
+    if (
+      !window.confirm(
+        `Отправить подписанный договор на ${email}? Копия придёт на почту владельца автодома.`,
+      )
+    )
+      return;
     setResending(true);
     try {
       const r = await api("", {
@@ -622,6 +632,15 @@ export function OrderView({
                     </a>
                   ))}
                 </div>
+              )}
+              {!detail.verification && !!detail.submission?.unsureDocs?.length && (
+                <p className="mt-2 text-sm text-amber-500">
+                  Посмотрите фото:{" "}
+                  {DOC_SLOTS.filter(([slot]) => detail.submission?.unsureDocs?.includes(slot))
+                    .map(([, label]) => label)
+                    .join("; ")}
+                  . Сайт не увидел там документа.
+                </p>
               )}
               {detail.docsPurgedAt ? (
                 <p className="mt-2 text-xs text-muted-foreground">

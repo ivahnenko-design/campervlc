@@ -34,6 +34,7 @@ interface Detail {
     data: Record<string, string>;
     docs: string[];
     byStaff?: string | null;
+    unsureDocs?: string[];
   };
   verification: null | { at: number; name: string; by: string; data: Record<string, string> };
   guestSignature: null | { at: number };
@@ -282,6 +283,8 @@ export function HandoverWizard({
   const [detail, setDetail] = useState<Detail | null>(null);
   const [acta, setActa] = useState<ActaInfo | null>(null);
   const [photos, setPhotos] = useState<Record<string, string>>({});
+  // Photos staff took again here: the "look at this photo" mark is gone for them.
+  const [retaken, setRetaken] = useState<string[]>([]);
   const [step, setStep] = useState(0);
   // Language of the client-facing fields (the guest often fills them on this phone).
   const [lang, setLang] = useState<WizardLang>("ru");
@@ -311,6 +314,7 @@ export function HandoverWizard({
   const status = detail?.status || "";
   const open = status === "pending" || status === "submitted";
   const docType = data.docType || "passport";
+  const unsure = (detail?.submission?.unsureDocs || []).filter((slot) => !retaken.includes(slot));
   const slots = slotsFor(docType);
   const docsDone = slots.every((s) => photos[s]);
   const actaReady = !!acta && Number.isInteger(acta.odometerKm) && Number.isInteger(acta.fuel);
@@ -534,6 +538,12 @@ export function HandoverWizard({
         );
         return;
       }
+      const { checkDocPhoto } = await import("@/components/doc-check");
+      if (
+        (await checkDocPhoto(image)) === "no" &&
+        !window.confirm("На этом фото не видно документа. Всё равно сохранить?")
+      )
+        return;
       const r = await api("", {
         method: "POST",
         body: JSON.stringify({ action: "doc", id: contractId, slot, image }),
@@ -542,6 +552,7 @@ export function HandoverWizard({
         setError("Фото не сохранилось. Попробуйте ещё раз.");
         return;
       }
+      setRetaken((s) => [...s, slot]);
       const next = { ...photos, [slot]: image };
       setPhotos(next);
       // The driving licence: dates, number and country read on this phone (free).
@@ -877,7 +888,7 @@ export function HandoverWizard({
                           ) : (
                             <Camera className="h-7 w-7" />
                           )}
-                          {busy === slot ? "Сохраняем…" : "Снять"}
+                          {busy === slot ? "Проверяем…" : "Снять"}
                         </span>
                       )}
                       <input
@@ -891,6 +902,11 @@ export function HandoverWizard({
                         }}
                       />
                     </label>
+                    {photos[slot] && unsure.includes(slot) && (
+                      <p className="mt-1 text-sm text-amber-500">
+                        Посмотрите фото: сайт не смог подтвердить, что на нём документ.
+                      </p>
+                    )}
                     {photos[slot] && open && (
                       <button
                         type="button"
@@ -915,6 +931,12 @@ export function HandoverWizard({
 
         {step === 1 && (
           <>
+            {!detail.verification && unsure.length > 0 && (
+              <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm">
+                Посмотрите фото на шаге «Документы»:{" "}
+                {unsure.map((slot) => SLOT_LABEL[slot]).join("; ")}. Сайт не увидел там документа.
+              </p>
+            )}
             {!open && !changedSinceVerify && (
               <p className="rounded-xl border border-emerald-600/40 bg-emerald-600/10 px-3 py-2 text-sm">
                 Данные сверены. Можно исправить поле ниже — тогда подтвердите сверку ещё раз.

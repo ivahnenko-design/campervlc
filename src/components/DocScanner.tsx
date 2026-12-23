@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { checkDocPhoto } from "@/components/doc-check";
 import { Camera, CheckCircle, ImageUp, Loader2, RotateCcw, X } from "lucide-react";
 
 // Photo of an ID document or a driving licence for the contract. On a phone
@@ -20,13 +21,16 @@ export interface ScanTexts {
   uploading: string;
   uploaded: string;
   failed: string;
+  checking: string;
+  notDocument: string;
+  useAnyway: string;
   frameHint: string;
   shoot: string;
   cancel: string;
   noCamera: string;
 }
 
-type State = "empty" | "busy" | "done" | "error";
+type State = "empty" | "checking" | "busy" | "done" | "error" | "refused";
 
 function toJpeg(
   source: CanvasImageSource,
@@ -66,25 +70,45 @@ export function DocScanner({
   missing = false,
   texts,
   onImage,
+  onRefused,
 }: {
   label: string;
   passport?: boolean;
   /** Outline in red: the guest tried to continue without this photo. */
   missing?: boolean;
   texts: ScanTexts;
-  /** Uploads the JPEG data URL; rejects on failure. */
-  onImage: (dataUrl: string) => Promise<void>;
+  /** Uploads the JPEG data URL; rejects on failure. unsure: no document was seen on it. */
+  onImage: (dataUrl: string, unsure: boolean) => Promise<void>;
+  /** No document on the photo: it is not uploaded. */
+  onRefused: () => void;
 }) {
   const [state, setState] = useState<State>("empty");
   const [preview, setPreview] = useState<string | null>(null);
   const [camera, setCamera] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  // Refused photos in a row: after the second one the guest may send it anyway.
+  const [refused, setRefused] = useState(0);
+  const waiting = state === "busy" || state === "checking";
+
   async function handle(dataUrl: string) {
     setPreview(dataUrl);
+    setState("checking");
+    const check = await checkDocPhoto(dataUrl);
+    if (check === "no") {
+      setRefused((n) => n + 1);
+      setState("refused");
+      onRefused();
+      return;
+    }
+    await upload(dataUrl, check === "unknown");
+  }
+
+  async function upload(dataUrl: string, unsure: boolean) {
     setState("busy");
     try {
-      await onImage(dataUrl);
+      await onImage(dataUrl, unsure);
+      setRefused(0);
       setState("done");
     } catch {
       setState("error");
@@ -116,9 +140,10 @@ export function DocScanner({
             <CheckCircle className="h-4 w-4" /> {texts.uploaded}
           </span>
         )}
-        {state === "busy" && (
+        {waiting && (
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> {texts.uploading}
+            <Loader2 className="h-4 w-4 animate-spin" />{" "}
+            {state === "checking" ? texts.checking : texts.uploading}
           </span>
         )}
       </div>
@@ -131,13 +156,27 @@ export function DocScanner({
         />
       )}
       {state === "error" && <p className="mt-2 text-xs text-destructive">{texts.failed}</p>}
+      {state === "refused" && (
+        <div role="alert" className="mt-2 text-sm text-destructive">
+          <p>{texts.notDocument}</p>
+          {refused > 1 && preview && (
+            <button
+              type="button"
+              onClick={() => void upload(preview, true)}
+              className="mt-1 min-h-11 text-left text-foreground underline underline-offset-4"
+            >
+              {texts.useAnyway}
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="mt-2 flex flex-wrap gap-2">
         {canUseCamera() && (
           <button
             type="button"
             onClick={() => setCamera(true)}
-            disabled={state === "busy"}
+            disabled={waiting}
             className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-60"
           >
             {preview ? <RotateCcw className="h-4 w-4" /> : <Camera className="h-4 w-4" />}
@@ -147,7 +186,7 @@ export function DocScanner({
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          disabled={state === "busy"}
+          disabled={waiting}
           className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-xs font-semibold disabled:opacity-60"
         >
           <ImageUp className="h-4 w-4" /> {texts.upload}

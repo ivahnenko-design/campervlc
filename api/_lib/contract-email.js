@@ -416,17 +416,21 @@ export async function sendSignedEmails(contract, pdfBytes, deps = {}) {
   return results.map((r) => r.status);
 }
 
+const DOC_RU = { idFront: "документ", idBack: "оборот документа", licenseFront: "права", licenseBack: "оборот прав" };
+
 /** Owner: the guest sent the data and the document photos; check them at pickup. */
 export async function sendSubmittedEmail(contract, deps = {}) {
   const send = deps.send || postToResend;
   const name = contract.submission?.data?.fullName || contract.guestName;
   const order = `${siteUrl()}/admin/contratos?id=${encodeURIComponent(contract.id)}`;
+  const unsure = (contract.submission?.unsureDocs || []).map((slot) => DOC_RU[slot]).filter(Boolean);
   await send({
     from: FROM,
     to: ownerOf(contract),
     subject: `Гость заполнил анкету: ${name} (выдача ${ruDay(contract.startDate)})`,
     html:
       `<p>${esc(name)} (${esc(contract.email)}): пришли данные и фото документов. Выдача ${esc([ruDay(contract.startDate), contract.pickupTime].filter(Boolean).join(" "))}.</p>` +
+      (unsure.length ? `<p><strong>Посмотрите фото: ${esc(unsure.join(", "))}.</strong> Сайт не увидел там документа.</p>` : "") +
       `<p>При выдаче: сверьте данные с оригиналами документов, заполните акт выдачи, дайте гостю подписать договор на вашем телефоне и подпишите сами.</p>` +
       `<p><a href="${esc(`${order}&start=1`)}" style="display:inline-block;background-color:${AMBER};background-image:linear-gradient(${AMBER},${AMBER});color:#0B1424;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none">Начать выдачу&nbsp;→</a></p>` +
       `<p><a href="${esc(order)}">Открыть заказ</a></p>`,

@@ -538,12 +538,12 @@ export const requiredChecks = (data) => VERIFY_KEYS.filter((k) => k !== "extraDr
 
 const audit = (c, ev, extra = {}) => [...(c.audit || []), { t: extra.t, ev, ...extra }];
 
-export function markSubmitted(contract, { data, docHashes = {}, ip, userAgent, now = Date.now() }) {
+export function markSubmitted(contract, { data, docHashes = {}, unsureDocs = [], ip, userAgent, now = Date.now() }) {
   if (!OPEN_STATUSES.includes(contract.status)) throw new ContractError("not_open", "The data is already being checked", 409);
   return {
     ...contract,
     status: "submitted",
-    submission: { at: now, data, docHashes, ip: clean(ip, 64), userAgent: clean(userAgent, 300) },
+    submission: { at: now, data, docHashes, unsureDocs, ip: clean(ip, 64), userAgent: clean(userAgent, 300) },
     audit: audit(contract, contract.status === "submitted" ? "resubmitted" : "submitted", { t: now, ip: clean(ip, 64) }),
   };
 }

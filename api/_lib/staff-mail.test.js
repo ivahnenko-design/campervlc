@@ -131,6 +131,10 @@ test("contract e-mails: Russian for staff, the guest's language for the guest", 
     pickupAlertEmail(contract),
   ];
   assert.equal(rest.length, 4);
+  assert.doesNotMatch(rest[0].html, /Посмотрите фото/);
+  const [unsure] = await collect((d) => sendSubmittedEmail({ ...contract, submission: { data: {}, unsureDocs: ["licenseBack"] } }, d));
+  assert.match(unsure.html, /Посмотрите фото: оборот прав/);
+  russian(unsure);
   rest.forEach(russian);
   assert.match(rest[0].html, /&start=1|&amp;start=1/);
 });

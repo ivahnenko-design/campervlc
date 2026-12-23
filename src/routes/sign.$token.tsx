@@ -738,6 +738,10 @@ const DOCS_TEXT: Record<
     scan: "Scan with camera",
     upload: "Upload photo",
     retake: "Retake",
+    checking: "Checking the photo…",
+    notDocument:
+      "We can't see the document in this photo. Put it on a table in good light, without glare, and take the photo again.",
+    useAnyway: "This is my document, send this photo",
     uploading: "Uploading…",
     uploaded: "Uploaded",
     failed: "The photo could not be uploaded. Try again.",
@@ -765,6 +769,10 @@ const DOCS_TEXT: Record<
     scan: "Escanear con la cámara",
     upload: "Subir foto",
     retake: "Repetir",
+    checking: "Comprobando la foto…",
+    notDocument:
+      "En esta foto no vemos el documento. Ponlo sobre una mesa, con buena luz y sin reflejos, y repite la foto.",
+    useAnyway: "Es mi documento, enviar esta foto",
     uploading: "Subiendo…",
     uploaded: "Subida",
     failed: "No se ha podido subir la foto. Inténtalo de nuevo.",
@@ -792,6 +800,10 @@ const DOCS_TEXT: Record<
     scan: "Сканировать камерой",
     upload: "Загрузить фото",
     retake: "Переснять",
+    checking: "Проверяем фото…",
+    notDocument:
+      "На этом фото не видно документа. Положите его на стол при хорошем свете, без бликов, и переснимите.",
+    useAnyway: "Это мой документ, отправить это фото",
     uploading: "Загрузка…",
     uploaded: "Загружено",
     failed: "Не удалось загрузить фото. Попробуйте ещё раз.",
@@ -819,6 +831,10 @@ const DOCS_TEXT: Record<
     scan: "Сканувати камерою",
     upload: "Завантажити фото",
     retake: "Перезняти",
+    checking: "Перевіряємо фото…",
+    notDocument:
+      "На цьому фото не видно документа. Покладіть його на стіл при хорошому світлі, без відблисків, і перезніміть.",
+    useAnyway: "Це мій документ, надіслати це фото",
     uploading: "Завантаження…",
     uploaded: "Завантажено",
     failed: "Не вдалося завантажити фото. Спробуйте ще раз.",
@@ -846,6 +862,10 @@ const DOCS_TEXT: Record<
     scan: "Mit Kamera scannen",
     upload: "Foto hochladen",
     retake: "Neu aufnehmen",
+    checking: "Foto wird geprüft…",
+    notDocument:
+      "Auf diesem Foto ist kein Dokument zu erkennen. Leg es bei gutem Licht und ohne Spiegelungen auf einen Tisch und nimm es neu auf.",
+    useAnyway: "Das ist mein Dokument, dieses Foto senden",
     uploading: "Wird hochgeladen…",
     uploaded: "Hochgeladen",
     failed: "Das Foto konnte nicht hochgeladen werden. Bitte erneut versuchen.",
@@ -873,6 +893,10 @@ const DOCS_TEXT: Record<
     scan: "Scansiona con la fotocamera",
     upload: "Carica foto",
     retake: "Rifai",
+    checking: "Controllo della foto…",
+    notDocument:
+      "In questa foto non vediamo il documento. Mettilo su un tavolo, con buona luce e senza riflessi, e rifai la foto.",
+    useAnyway: "È il mio documento, invia questa foto",
     uploading: "Caricamento…",
     uploaded: "Caricata",
     failed: "Non è stato possibile caricare la foto. Riprova.",
@@ -900,6 +924,10 @@ const DOCS_TEXT: Record<
     scan: "Scannen met camera",
     upload: "Foto uploaden",
     retake: "Opnieuw",
+    checking: "Foto controleren…",
+    notDocument:
+      "Op deze foto zien we geen document. Leg het bij goed licht en zonder weerspiegeling op een tafel en maak de foto opnieuw.",
+    useAnyway: "Dit is mijn document, deze foto versturen",
     uploading: "Uploaden…",
     uploaded: "Geüpload",
     failed: "De foto kon niet worden geüpload. Probeer het opnieuw.",
@@ -1141,6 +1169,8 @@ function SignPage() {
   const [done, setDone] = useState(false);
   const [lessor, setLessor] = useState<ContractView["lessor"]>(null);
   const [sent, setSent] = useState(false);
+  // Photos taken without seeing a document on them: staff look at these.
+  const unsureDocs = useRef<Partial<Record<DocSlot, boolean>>>({});
   const [uploaded, setUploaded] = useState<Partial<Record<DocSlot, boolean>>>({});
   // After a failed "send code" every missing item is outlined in red.
   const [tried, setTried] = useState(false);
@@ -1341,7 +1371,11 @@ function SignPage() {
       ]) {
         data[k] = (form[k] || "").trim();
       }
-      await post({ action: "submit", data });
+      await post({
+        action: "submit",
+        data,
+        unsureDocs: docSlotsFor(form.docType).filter((slot) => unsureDocs.current[slot]),
+      });
       setSent(true);
       window.scrollTo({ top: 0 });
     } catch (e) {
@@ -1794,10 +1828,12 @@ function SignPage() {
                   passport={slot === "idFront" && form.docType === "passport"}
                   missing={tried && !uploaded[slot]}
                   texts={d}
-                  onImage={async (image) => {
+                  onRefused={() => setUploaded((u) => ({ ...u, [slot]: false }))}
+                  onImage={async (image, unsure) => {
                     setUploaded((u) => ({ ...u, [slot]: false }));
                     photos.current[slot] = image;
                     await post({ action: "doc", slot, image });
+                    unsureDocs.current[slot] = unsure;
                     setUploaded((u) => ({ ...u, [slot]: true }));
                     setUploadsVersion((v) => v + 1);
                   }}
