@@ -51,6 +51,16 @@ test("signed contract: sent, then accepted or rejected; missing data is not sent
   assert.equal(sent.length, 2, "nothing sent without the mileage");
 });
 
+test("signed contract with a Cyrillic town and the whole name as surname is sent by itself", async () => {
+  const sent = [];
+  const ses = createSesClient({ user: "u", password: "p", arrendador: "1", request: async (body) => { sent.push(body); return { status: 200, body: OK_ALTA }; } });
+  const c = signedContract({ guestName: "Oleksii Petrenko" });
+  Object.assign(c.signed.data, { fullName: "PETRENKO OLEKSII", surname: "PETRENKO OLEKSII", city: "Аликанте", postalCode: "03012", country: "España" });
+  const rec = await sesSendContract(c, { ses, kmPickup: 1000, now: 1 });
+  assert.equal(rec.status, "sent", JSON.stringify(rec));
+  assert.equal(sent.length, 1);
+});
+
 test("daily check updates contracts still in process and reports rejected ones", async () => {
   const store = createMemoryContractStore([signedContract({ ses: { status: "sent", lote: "L1", at: 1 } })]);
   const ses = createSesClient({ user: "u", password: "p", arrendador: "1", request: async () => ({ status: 200, body: CHECK_ERR }) });

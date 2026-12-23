@@ -129,7 +129,7 @@ export function MirSummary({
   };
   const d = data || {};
   const v = getVehicle(row.vehicleId || "") || getVehicle("vlc-yearling");
-  const n = splitName(d.fullName || guestName, d.surname);
+  const n = splitName(d.fullName || guestName, d.surname, guestName);
   const address = [d.street, d.postalCode].filter(Boolean).join(", ");
   const x = hasExtraDriver(d) && d.extraDriverDocType ? extraAsMain(d) : null;
   const xn = splitName(x?.fullName || "", "");
@@ -241,7 +241,7 @@ export function MirSummary({
 
   const livesInSpain = toIso3(d.country) === "ESP";
   const file = buildSesRentalXml({
-    contract: row,
+    contract: { ...row, guestName },
     data: d,
     vehicle: v,
     kmPickup,

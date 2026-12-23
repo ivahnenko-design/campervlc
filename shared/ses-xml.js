@@ -34,13 +34,26 @@ const hhmm = (t) => (/^\d{1,2}:\d{2}$/.test(t || "") ? `${t.padStart(5, "0")}:00
 /** "+34 600 11 22 33" -> "+34600112233" */
 const phone = (p) => String(p || "").replace(/[^\d+]/g, "").slice(0, 20);
 
-/** Given name and two surnames from the full name and the surname read off the document. */
-export function splitName(fullName, surname) {
+/**
+ * Given name and two surnames from the full name and the surname read off the document.
+ * Some documents are read with the whole name as the surname ("PETRENKO OLEKSII"):
+ * then the name on the booking ("Oleksii Petrenko") tells which word is the given
+ * name. If the booking does not match, the given name stays empty (staff is asked).
+ */
+export function splitName(fullName, surname, bookingName = "") {
   const full = String(fullName || "").trim().replace(/\s+/g, " ");
   const sur = String(surname || "").trim().replace(/\s+/g, " ");
   let given;
   let surnames;
-  if (sur && full.toUpperCase().endsWith(sur.toUpperCase())) {
+  if (sur && full.toUpperCase() === sur.toUpperCase()) {
+    const words = full.split(" ");
+    const key = (w) => latin(w).toUpperCase();
+    const booked = String(bookingName || "").trim().split(/\s+/).map(key).filter(Boolean);
+    const same = booked.length > 1 && booked.every((b) => words.some((w) => key(w) === b));
+    const at = same ? words.findIndex((w) => key(w) === booked[0]) : -1;
+    given = at < 0 ? "" : words[at];
+    surnames = words.filter((_, i) => i !== at);
+  } else if (sur && full.toUpperCase().endsWith(sur.toUpperCase())) {
     given = full.slice(0, full.length - sur.length).trim();
     surnames = sur.split(" ");
   } else {
@@ -63,7 +76,7 @@ function address(a, pad) {
 
 /**
  * @param {object} p
- * @param {object} p.contract  number/id, startDate, endDate, pickupTime, returnTime, email, phone, source, signedAt/guestSignedAt (ms)
+ * @param {object} p.contract  number/id, startDate, endDate, pickupTime, returnTime, email, phone, guestName, source, signedAt/guestSignedAt (ms)
  * @param {Record<string,string>} p.data  the checked guest data (fullName, surname, sex, docType, docNumber, ...)
  * @param {object} p.vehicle  brand, model, plateDisplay, vin, color, sesBrand, sesPickup {direccion, codigoMunicipio, codigoPostal}
  * @param {number|null} p.kmPickup  odometer at handover (acta)
@@ -83,7 +96,7 @@ export function buildSesRentalXml({ contract, data, vehicle, kmPickup, kmReturn 
   const need = (ok, what) => {
     if (!ok) problems.push(what);
   };
-  const n = splitName(d.fullName, d.surname);
+  const n = splitName(d.fullName, d.surname, contract.guestName);
   const nombre = latin(n.given);
   const ap1 = latin(n.first);
   const ap2 = latin(n.second);

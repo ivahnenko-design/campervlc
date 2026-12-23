@@ -204,6 +204,7 @@ export async function sesSendContract(contract, { ses, kmPickup, kmReturn = null
       returnTime: contract.returnTime,
       email: contract.email,
       phone: contract.phone,
+      guestName: contract.guestName,
       source: contract.source,
       signedAt: contract.signed?.at || null,
       guestSignedAt: contract.guestSignature?.at || null,

@@ -27,6 +27,21 @@ test("name split by the surname read off the document", () => {
   assert.equal(splitName("Anna Maria Smith").guessed, true);
 });
 
+test("whole name read as the surname: the booking says which word is the given name", () => {
+  const whole = "PETRENKO OLEKSII";
+  assert.deepEqual(splitName(whole, whole, "Oleksii Petrenko"), { given: "OLEKSII", first: "PETRENKO", second: "", guessed: false });
+  assert.deepEqual(splitName("GARCIA LOPEZ ANA", "GARCIA LOPEZ ANA", "Ana García"), { given: "ANA", first: "GARCIA", second: "LOPEZ", guessed: false });
+  // Nothing to compare with, or another person: never a guess.
+  assert.equal(splitName(whole, whole, "").given, "");
+  assert.equal(splitName(whole, whole, "Anna Smith").given, "");
+  assert.equal(splitName(whole, whole, "Oleksii").given, "");
+  const d = { ...data, fullName: whole, surname: whole, docType: "nie" };
+  const build = (guestName) => buildSesRentalXml({ contract: { ...contract, guestName }, data: d, vehicle: getVehicle("vlc-yearling"), kmPickup: 1 });
+  assert.deepEqual(build("Oleksii Petrenko").problems, []);
+  assert.match(build("Oleksii Petrenko").xml, /<nombre>OLEKSII<\/nombre>\s*<apellido1>PETRENKO<\/apellido1>/);
+  assert.deepEqual(build("").problems, ["имя и фамилия"]);
+});
+
 test("rental XML in the ministry's template order", () => {
   const { xml, problems } = buildSesRentalXml({ contract, data, vehicle: getVehicle("vlc-yearling"), kmPickup: 96885, guestIne: "28079" });
   assert.deepEqual(problems, []);

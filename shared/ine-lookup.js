@@ -16,6 +16,32 @@ const norm = (s) =>
     .replace(/\s+/g, " ")
     .trim();
 
+const CYR = {
+  а: "a", б: "b", в: "b", г: "g", ґ: "g", д: "d", е: "e", є: "ie", ё: "io", ж: "h", з: "s", и: "i", і: "i", ї: "i", й: "i",
+  к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "s", ч: "ch", ш: "s",
+  щ: "s", ъ: "", ы: "i", ь: "", э: "e", ю: "iu", я: "ia",
+};
+/**
+ * How the name sounds, roughly: "Аликанте", "Alikante" and "Alicante" give the
+ * same key. Only used inside one province, and only when one town matches.
+ */
+const sound = (s) =>
+  norm(String(s || "").toLowerCase().replace(/[а-яёіїєґ]/g, (c) => CYR[c] ?? ""))
+    .replace(ARTICLES, "")
+    .replace(/[^a-zñ]/g, "")
+    .replace(/ñ/g, "n")
+    .replace(/t[cx]h?|ch/g, "1")
+    .replace(/qu|c(?![ei])/g, "k")
+    .replace(/gu(?=[ei])/g, "2")
+    .replace(/g(?=[ei])|[jx]/g, "h")
+    .replace(/2/g, "g")
+    .replace(/[cz]/g, "s")
+    .replace(/v/g, "b")
+    .replace(/y/g, "i")
+    .replace(/(.)\1+/g, "$1")
+    .replace(/i(?=[aeou])/g, "")
+    .replace(/(.)\1+/g, "$1");
+
 /** "Palmas de Gran Canaria, Las" / "Montcada/Moncada" -> every way people write it. */
 function variants(name) {
   const out = new Set();
@@ -51,6 +77,21 @@ const ALIASES = {
   burjasot: "burjassot",
 };
 
+const soundIndex = new Map(); // province -> Map(sound -> code, null when several towns)
+function soundsOf(prov) {
+  if (soundIndex.has(prov)) return soundIndex.get(prov);
+  const map = new Map();
+  const add = (name, code) => {
+    const k = sound(name);
+    if (k) map.set(k, map.has(k) && map.get(k) !== code ? null : code);
+  };
+  const exact = load().get(prov);
+  for (const [name, code] of exact) add(name, code); // null (two towns) stays null
+  for (const [name, official] of Object.entries(ALIASES)) if (exact.get(official)) add(name, exact.get(official));
+  soundIndex.set(prov, map);
+  return map;
+}
+
 let index = null; // province -> Map(variant -> code)
 function load() {
   if (index) return index;
@@ -79,11 +120,10 @@ export function ineFor(city, postalCode = "") {
   const base = norm(city);
   const n = ALIASES[base] || base;
   const keys = [n, n.replace(ARTICLES, ""), n.replace(/ /g, "")].filter(Boolean);
-  if (!keys.length) return "";
   const prov = /^\d{5}$/.test(String(postalCode).trim()) ? String(postalCode).trim().slice(0, 2) : "";
   const provinces = prov && idx.has(prov) ? [prov] : [...idx.keys()];
   const found = new Set();
-  for (const p of provinces) {
+  if (keys.length) for (const p of provinces) {
     const map = idx.get(p);
     for (const k of keys) {
       const c = map.get(k);
@@ -94,8 +134,10 @@ export function ineFor(city, postalCode = "") {
   if (found.size > 1 || !prov || !idx.has(prov)) return "";
   // "Castelló" for "Castelló de la Plana": the only town of the province starting so.
   const starts = new Set();
-  for (const [v, c] of idx.get(prov)) if (c && v.startsWith(`${n} `)) starts.add(c);
-  return starts.size === 1 ? [...starts][0] : "";
+  if (n) for (const [v, c] of idx.get(prov)) if (c && v.startsWith(`${n} `)) starts.add(c);
+  if (starts.size) return starts.size === 1 ? [...starts][0] : "";
+  // Written in Cyrillic or by ear ("Аликанте", "Alikante").
+  return soundsOf(prov).get(sound(city)) || "";
 }
 
 /** Official name of an INE code ("46171" -> "Montcada/Moncada"), "" if unknown. */
