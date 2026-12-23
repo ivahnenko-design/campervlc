@@ -2,16 +2,34 @@
 // contract with the annex II data, shown as a short list and downloaded whole
 // as a file Excel opens (CSV with ";"). Rows are kept 3 years after the rental.
 import { useEffect, useState } from "react";
-import { ArrowLeft, Download, Loader2 } from "lucide-react";
+import { ChevronRight, Download, Loader2 } from "lucide-react";
 import { registerCsv } from "../../../shared/ses-register.js";
-import { AdminMenu } from "@/components/admin/AdminNav";
+import { focusRing } from "@/components/admin/AdminNav";
 
 type Api = (path: string, init?: RequestInit) => Promise<Response>;
 type Row = [string, string | number][];
 
 const get = (r: Row, h: string) => String(r.find(([k]) => k === h)?.[1] ?? "");
 
-export function RentalRegister({ api, onBack }: { api: Api; onBack: () => void }) {
+/** The file for the police keeps the Spanish words; the screen speaks Russian. */
+const MIR_RU: Record<string, [string, string]> = {
+  Aceptada: ["принято", "text-emerald-500"],
+  Enviada: ["отправлено, ждём ответа", "text-amber-500"],
+  Rechazada: ["отклонено", "text-destructive"],
+  "Pendiente: faltan datos": ["не отправлено, не хватает данных", "text-destructive"],
+  "No enviada": ["не отправлено, нет связи", "text-destructive"],
+};
+
+export function RentalRegister({
+  api,
+  orderOf,
+  onOpen,
+}: {
+  api: Api;
+  /** The key of the order with this contract number; none for rentals before the admin. */
+  orderOf: (number: string) => string | null;
+  onOpen: (key: string) => void;
+}) {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -47,16 +65,7 @@ export function RentalRegister({ api, onBack }: { api: Api; onBack: () => void }
 
   return (
     <main className="mx-auto min-h-screen max-w-xl bg-background px-4 pb-24 pt-4 text-foreground">
-      <div className="flex items-center justify-between gap-2">
-        <button
-          onClick={onBack}
-          className="flex min-h-11 items-center gap-2 text-sm text-muted-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" /> Назад к заказам
-        </button>
-        <AdminMenu />
-      </div>
-      <h1 className="mt-3 font-display text-2xl">Журнал аренд (МВД)</h1>
+      <h1 className="font-display text-2xl">Журнал аренд (МВД)</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Registro documental, Real Decreto 933/2021: все подписанные договоры с данными для полиции.
         Хранится 3 года после аренды. Покажите или отправьте файл, если попросят Policía или Guardia
@@ -80,28 +89,53 @@ export function RentalRegister({ api, onBack }: { api: Api; onBack: () => void }
       )}
       {rows && rows.length > 0 && (
         <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
-          {rows.map((r) => (
-            <li key={get(r, "Nº contrato")} className="px-4 py-3 text-sm">
-              <div className="flex justify-between gap-3">
-                <span className="font-semibold">
-                  {get(r, "Arrendatario y conductor principal: nombre")}{" "}
-                  {get(r, "Arrendatario y conductor principal: primer apellido")}
+          {rows.map((r) => {
+            const number = get(r, "Nº contrato");
+            const key = orderOf(number);
+            const state = get(r, "Comunicación MIR: estado");
+            const [label, tone] = MIR_RU[state] || [state || "не отправлено", ""];
+            const body = (
+              <span className="block min-w-0 flex-1">
+                <span className="flex justify-between gap-3">
+                  <span className="font-semibold">
+                    {get(r, "Arrendatario y conductor principal: nombre")}{" "}
+                    {get(r, "Arrendatario y conductor principal: primer apellido")}
+                  </span>
+                  <span className="shrink-0 text-muted-foreground">{number}</span>
                 </span>
-                <span className="shrink-0 text-muted-foreground">{get(r, "Nº contrato")}</span>
-              </div>
-              <div className="text-muted-foreground">
-                {get(r, "Recogida: fecha y hora")} → {get(r, "Devolución: fecha y hora")} ·{" "}
-                {get(r, "Vehículo: matrícula")}
-              </div>
-              <div className="text-xs text-muted-foreground">
-                МВД: {get(r, "Comunicación MIR: estado") || "не отправлено"} · хранить до{" "}
-                {get(r, "Conservar hasta")}
-                {missing(r) > 0 && (
-                  <span className="text-amber-500"> · пустых важных полей: {missing(r)}</span>
+                <span className="block text-muted-foreground">
+                  {get(r, "Recogida: fecha y hora")} → {get(r, "Devolución: fecha y hora")} ·{" "}
+                  {get(r, "Vehículo: matrícula")}
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  МВД: <span className={tone}>{label}</span> · хранить до{" "}
+                  {get(r, "Conservar hasta")}
+                  {missing(r) > 0 && (
+                    <span className="text-amber-500"> · пустых важных полей: {missing(r)}</span>
+                  )}
+                </span>
+              </span>
+            );
+            return (
+              <li key={number} className="text-sm">
+                {key ? (
+                  <button
+                    type="button"
+                    onClick={() => onOpen(key)}
+                    className={`flex w-full items-center gap-2 px-4 py-3 text-left hover:bg-muted ${focusRing}`}
+                  >
+                    {body}
+                    <ChevronRight
+                      className="h-5 w-5 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                  </button>
+                ) : (
+                  <div className="px-4 py-3">{body}</div>
                 )}
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       )}
     </main>

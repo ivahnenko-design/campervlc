@@ -1,20 +1,44 @@
 // Section menu of the admin (sidebar from 1024 px, bottom bar below) and the small
 // styles and formatters its screens share.
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { CalendarDays, Ellipsis, House, ListChecks, Menu } from "lucide-react";
+import {
+  CalendarDays,
+  Ellipsis,
+  FileText,
+  House,
+  ListChecks,
+  Menu,
+  Settings,
+  Star,
+} from "lucide-react";
 import type { Order } from "@/lib/admin-orders";
 
-export type Section = "today" | "bookings" | "calendar" | "more";
+export type Section =
+  | "today"
+  | "bookings"
+  | "calendar"
+  | "more"
+  | "register"
+  | "reviews"
+  | "settings";
 
-const SECTIONS = [
+const MAIN = [
   { id: "today", label: "Сегодня", Icon: House },
   { id: "bookings", label: "Брони", Icon: ListChecks },
   { id: "calendar", label: "Календарь", Icon: CalendarDays },
-  { id: "more", label: "Еще", Icon: Ellipsis },
 ] as const;
+const EXTRA = [
+  { id: "register", label: "Журнал МВД", Icon: FileText },
+  { id: "reviews", label: "Оценки гостей", Icon: Star },
+  { id: "settings", label: "Настройки", Icon: Settings },
+] as const;
+/** The sidebar and the drop-down list show every section by name. */
+const SECTIONS = [...MAIN, ...EXTRA];
+/** Four buttons fit the phone's bottom bar: the rest is behind "Еще". */
+const BAR = [...MAIN, { id: "more", label: "Еще", Icon: Ellipsis }] as const;
 
 export const sectionOfHash = (hash: string): Section =>
-  SECTIONS.find((s) => `#${s.id}` === hash)?.id || "today";
+  [...SECTIONS, ...BAR].find((s) => `#${s.id}` === hash)?.id || "today";
 
 export const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -82,20 +106,23 @@ const NavContext = createContext<{ section: Section; onNavigate: () => void } | 
  * An order, a pickup or a report: the sidebar stays on a computer, on a phone the
  * sections open from <AdminMenu /> in the screen's header (the bottom is taken by actions).
  * `onNavigate` closes the open screen: the link may lead to the section already in the address.
+ * `bar`: a section of its own (journal, reviews) keeps the phone's bottom bar.
  */
 export function AdminShell({
   section,
   onNavigate,
+  bar = false,
   children,
 }: {
   section: Section;
   onNavigate: () => void;
+  bar?: boolean;
   children: ReactNode;
 }) {
   return (
     <NavContext.Provider value={{ section, onNavigate }}>
       <div className="flex min-h-screen bg-background text-foreground">
-        <AdminNav section={section} onNavigate={onNavigate} sidebarOnly />
+        <AdminNav section={section} onNavigate={onNavigate} sidebarOnly={!bar} />
         <div className="min-w-0 flex-1">{children}</div>
       </div>
     </NavContext.Provider>
@@ -158,6 +185,7 @@ export function AdminNav({
   onNavigate?: () => void;
   sidebarOnly?: boolean;
 }) {
+  const active = EXTRA.some((s) => s.id === section) ? "more" : section;
   return (
     <>
       <nav
@@ -184,14 +212,14 @@ export function AdminNav({
           aria-label="Разделы"
           className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
         >
-          {SECTIONS.map(({ id, label, Icon }) => (
+          {BAR.map(({ id, label, Icon }) => (
             <a
               key={id}
               href={`#${id}`}
               onClick={onNavigate}
-              aria-current={section === id ? "page" : undefined}
+              aria-current={active === id ? "page" : undefined}
               className={`flex min-h-16 flex-col items-center justify-center gap-1 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${
-                section === id ? "font-bold text-primary" : "text-muted-foreground"
+                active === id ? "font-bold text-primary" : "text-muted-foreground"
               }`}
             >
               <Icon className="h-5 w-5" aria-hidden="true" /> {label}

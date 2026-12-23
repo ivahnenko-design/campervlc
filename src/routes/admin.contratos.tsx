@@ -311,8 +311,6 @@ function Admin() {
   const [actaStatus, setActaStatus] = useState<Record<string, "draft" | "signed">>({});
   // The open order page: a contract id, or "b:<booking id>" for a booking without a contract.
   const [order, setOrder] = useState<string | null>(null);
-  const [registerOpen, setRegisterOpen] = useState(false);
-  const [reviewsOpen, setReviewsOpen] = useState(false);
   // The pickup wizard (full screen) of one contract.
   const [wizard, setWizard] = useState<string | null>(null);
   const [wizardStep, setWizardStep] = useState<number | undefined>();
@@ -395,8 +393,6 @@ function Admin() {
     setWizard(null);
     setWizardStep(undefined);
     setActaOpen(null);
-    setRegisterOpen(false);
-    setReviewsOpen(false);
     window.scrollTo(0, 0);
   }, []);
   useEffect(() => {
@@ -900,8 +896,8 @@ function Admin() {
               У аккаунта <strong>{auth.user?.email}</strong> нет доступа к админке.
             </p>
             <p className="mt-2 text-muted-foreground">
-              Попросите владельца добавить эту почту: «Еще» → «Настройки» → «Доступ к админке», либо
-              войдите другим аккаунтом.
+              Попросите владельца добавить эту почту: «Настройки» → «Доступ к админке», либо войдите
+              другим аккаунтом.
             </p>
             <button className={`${btn} mt-4`} onClick={logout}>
               <LogOut className="h-4 w-4" /> Выйти
@@ -987,8 +983,9 @@ function Admin() {
     />
   );
   // Every full screen below keeps the menu; choosing a section closes the screen.
-  const inShell = (screen: ReactNode) => (
+  const inShell = (screen: ReactNode, bar = false) => (
     <AdminShell
+      bar={bar}
       section={section}
       onNavigate={() => {
         if (wizard) void load();
@@ -999,12 +996,6 @@ function Admin() {
       {screen}
     </AdminShell>
   );
-  if (reviewsOpen) {
-    return inShell(<GuestReviews api={api} onBack={() => setReviewsOpen(false)} />);
-  }
-  if (registerOpen) {
-    return inShell(<RentalRegister api={api} onBack={() => setRegisterOpen(false)} />);
-  }
   if (actaOpen) {
     return inShell(
       <ActaEditor
@@ -1136,13 +1127,27 @@ function Admin() {
     </p>
   );
 
+  if (section === "reviews") return inShell(<GuestReviews api={api} />, true);
+  if (section === "register") {
+    return inShell(
+      <RentalRegister
+        api={api}
+        orderOf={(number) =>
+          orders.find((o) => o.row && (o.row.number || o.row.id) === number)?.key || null
+        }
+        onOpen={setOrder}
+      />,
+      true,
+    );
+  }
+
   return (
     <div className="flex min-h-screen bg-background text-foreground">
       <AdminNav section={section} />
       {mailDialog}
       {payDialog}
       <main className="min-w-0 flex-1 space-y-4 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 lg:px-7 lg:pb-16">
-        {/* Account and log out live in "Еще"; the today screen has its own header. */}
+        {/* Log out lives in "Настройки" and "Еще"; the today screen has its own header. */}
         {section !== "today" && (
           <div className="flex items-center justify-between gap-2">
             <p className="min-w-0 break-words text-xs text-muted-foreground">
@@ -1172,7 +1177,7 @@ function Admin() {
               >
                 <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
               </button>
-              {section === "more" && (
+              {(section === "more" || section === "settings") && (
                 <button className={btn} onClick={logout}>
                   <LogOut className="h-4 w-4" /> Выйти
                 </button>
@@ -1367,13 +1372,7 @@ function Admin() {
         {section === "more" ? (
           <div className="max-w-xl space-y-3">
             <h1 className="font-display text-2xl">Еще</h1>
-            <button className={`${btnPrimary} w-full`} onClick={openNewOrder}>
-              Новый заказ
-            </button>
-            <button className={`${btn} w-full`} onClick={openYescapa}>
-              Заказ с Yescapa (скриншот)
-            </button>
-            <button onClick={() => setRegisterOpen(true)} className={rowLink}>
+            <a href="#register" className={rowLink}>
               <span>
                 <span className="font-semibold">Журнал аренд (МВД)</span>
                 <span className="block text-xs text-muted-foreground">
@@ -1381,9 +1380,9 @@ function Admin() {
                 </span>
               </span>
               <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
-            </button>
+            </a>
 
-            <button onClick={() => setReviewsOpen(true)} className={rowLink}>
+            <a href="#reviews" className={rowLink}>
               <span>
                 <span className="font-semibold">Оценки гостей</span>
                 <span className="block text-xs text-muted-foreground">
@@ -1391,90 +1390,95 @@ function Admin() {
                 </span>
               </span>
               <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
-            </button>
+            </a>
 
-            {/* Rarely needed: everything that is set up once. */}
-            <details className={`${panel} text-sm`}>
-              <summary
-                className={`cursor-pointer py-3 font-semibold text-muted-foreground ${focusRing}`}
-              >
-                Настройки
-              </summary>
-              {feeds.length > 0 && (
-                <details className="mt-4 rounded-xl border border-border p-3 text-sm">
-                  <summary className={`cursor-pointer py-3 font-semibold ${focusRing}`}>
-                    Календарь броней сайта (для Yescapa)
-                  </summary>
-                  <p className="mt-2 text-muted-foreground">
-                    Закрытая ссылка: вставьте её в Yescapa (импорт календаря) или в календарь
-                    телефона. Никому больше не передавайте — по ней видны даты всех броней.
-                    {feeds.length > 1
-                      ? " У каждого автодома своя ссылка: вставьте её в объявление этого автодома."
-                      : ""}
-                  </p>
-                  {feeds.map((f) =>
-                    f.url ? (
-                      <div key={f.id} className="mt-2">
-                        {feeds.length > 1 && (
-                          <p className="mb-1 text-xs text-muted-foreground">{f.label}</p>
-                        )}
-                        <div className="flex gap-2">
-                          <input
-                            readOnly
-                            value={f.url}
-                            className="w-full rounded-md border border-border bg-background px-2 py-1 text-xs"
-                            onFocus={(e) => e.currentTarget.select()}
-                          />
-                          <button
-                            className={btn}
-                            onClick={() => {
-                              void navigator.clipboard?.writeText(f.url || "");
-                              setNotice({ kind: "ok", text: "Ссылка на календарь скопирована." });
-                            }}
-                          >
-                            Копировать
-                          </button>
-                        </div>
+            <a href="#settings" className={rowLink}>
+              <span>
+                <span className="font-semibold">Настройки</span>
+                <span className="block text-xs text-muted-foreground">
+                  Доступ менеджеров, подпись, календарь для Yescapa
+                </span>
+              </span>
+              <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+            </a>
+          </div>
+        ) : section === "settings" ? (
+          <div className="max-w-xl text-sm">
+            <h1 className="font-display text-2xl">Настройки</h1>
+            {feeds.length > 0 && (
+              <details className="mt-4 rounded-xl border border-border p-3 text-sm">
+                <summary className={`cursor-pointer py-3 font-semibold ${focusRing}`}>
+                  Календарь броней сайта (для Yescapa)
+                </summary>
+                <p className="mt-2 text-muted-foreground">
+                  Закрытая ссылка: вставьте её в Yescapa (импорт календаря) или в календарь
+                  телефона. Никому больше не передавайте — по ней видны даты всех броней.
+                  {feeds.length > 1
+                    ? " У каждого автодома своя ссылка: вставьте её в объявление этого автодома."
+                    : ""}
+                </p>
+                {feeds.map((f) =>
+                  f.url ? (
+                    <div key={f.id} className="mt-2">
+                      {feeds.length > 1 && (
+                        <p className="mb-1 text-xs text-muted-foreground">{f.label}</p>
+                      )}
+                      <div className="flex gap-2">
+                        <input
+                          readOnly
+                          value={f.url}
+                          className="w-full rounded-md border border-border bg-background px-2 py-1 text-xs"
+                          onFocus={(e) => e.currentTarget.select()}
+                        />
+                        <button
+                          className={btn}
+                          onClick={() => {
+                            void navigator.clipboard?.writeText(f.url || "");
+                            setNotice({ kind: "ok", text: "Ссылка на календарь скопирована." });
+                          }}
+                        >
+                          Копировать
+                        </button>
                       </div>
-                    ) : null,
-                  )}
-                </details>
-              )}
+                    </div>
+                  ) : null,
+                )}
+              </details>
+            )}
 
-              {me?.staff && (
-                <StaffAccess
-                  staff={me.staff}
-                  vehicles={me.vehicles}
-                  vehicleName={vehicleName}
-                  api={api}
-                  onChange={(added) =>
-                    setMe((m) => (m?.staff ? { ...m, staff: { ...m.staff, added } } : m))
-                  }
-                />
-              )}
-
-              {me && (
-                <OwnerSignature
-                  api={api}
-                  has={!!me.hasSignature}
-                  owner={me.role === "owner"}
-                  name={me.signerName || ""}
-                  onSaved={(ok) => {
-                    if (ok) setMe((m) => (m ? { ...m, hasSignature: true } : m));
-                    setNotice(
-                      ok
-                        ? { kind: "ok", text: "Подпись сохранена." }
-                        : { kind: "err", text: "Не удалось сохранить подпись." },
-                    );
-                  }}
-                />
-              )}
-
-              <GmailSetup
-                setup={importSetup}
-                onCopied={() => setNotice({ kind: "ok", text: "Код скрипта скопирован." })}
+            {me?.staff && (
+              <StaffAccess
+                staff={me.staff}
+                vehicles={me.vehicles}
+                vehicleName={vehicleName}
+                api={api}
+                onChange={(added) =>
+                  setMe((m) => (m?.staff ? { ...m, staff: { ...m.staff, added } } : m))
+                }
               />
-            </details>
+            )}
+
+            {me && (
+              <OwnerSignature
+                api={api}
+                has={!!me.hasSignature}
+                owner={me.role === "owner"}
+                name={me.signerName || ""}
+                onSaved={(ok) => {
+                  if (ok) setMe((m) => (m ? { ...m, hasSignature: true } : m));
+                  setNotice(
+                    ok
+                      ? { kind: "ok", text: "Подпись сохранена." }
+                      : { kind: "err", text: "Не удалось сохранить подпись." },
+                  );
+                }}
+              />
+            )}
+
+            <GmailSetup
+              setup={importSetup}
+              onCopied={() => setNotice({ kind: "ok", text: "Код скрипта скопирован." })}
+            />
           </div>
         ) : !loaded ? (
           waiting
