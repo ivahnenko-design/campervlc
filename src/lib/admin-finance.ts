@@ -23,6 +23,9 @@ export interface Move {
   cancelled?: boolean;
   owner?: Owner;
   type?: "salary" | "personal" | "tax";
+  /** The period of a company tax. */
+  from?: string;
+  to?: string;
   fileId?: string;
   /** Typed in by the owner: may be crossed out. */
   entryId?: string;

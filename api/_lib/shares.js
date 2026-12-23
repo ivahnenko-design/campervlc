@@ -64,8 +64,11 @@ export function sharesOf(rows, settings) {
       // What came before the start was shared out with the fee, whatever happened to the rental later.
       const withCleaning = r.date < settings.startDate || (!r.cancelled && !(settings.noCleaning || []).includes(r.rentalKey));
       const now = rentalShare(total, seen.terms, withCleaning);
-      parts.set(r.id, { a: now.a - seen.a, b: now.b - seen.b, fee: now.fee > seen.fee });
-      rentals.set(r.rentalKey, { ...seen, ...now, total });
+      // `fee` marks the line where the fee can be switched off: the one it came from, or,
+      // when that was before the start, the first payment after it.
+      const fee = now.fee > seen.fee || (now.fee > 0 && amount > 0 && !seen.marked && r.date >= settings.startDate);
+      parts.set(r.id, { a: now.a - seen.a, b: now.b - seen.b, fee });
+      rentals.set(r.rentalKey, { ...seen, ...now, total, marked: seen.marked || (fee && r.date >= settings.startDate) });
       continue;
     }
     const terms = termsOn(settings, r.date);

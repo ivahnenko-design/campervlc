@@ -254,6 +254,7 @@ test("whose and what: a salary needs a person, a tax needs a period, other incom
   assert.equal((await call(BOSS, expense({ owner: "c" }))).body.code, "bad_owner");
   assert.equal((await call(BOSS, expense({ type: "tax", from: "2026-12-10", to: "2026-12-01" }))).body.code, "bad_period");
   assert.equal((await call(BOSS, expense({ type: "tax", from: "2026-10-01", to: "2026-12-01" }))).code, 200);
+  assert.equal((await call(BOSS, expense({ type: "tax", owner: "shared" }))).body.code, "bad_owner");
   assert.equal((await call(BOSS, expense({ type: "tax", owner: "a", entryId: "9".repeat(32) }))).code, 200);
   const income = await call(BOSS, expense({ kind: "income", owner: "b", type: "personal", entryId: "f".repeat(32) }));
   assert.equal(income.body.rows.find((r) => r.id === "f".repeat(32)).amount, 64);
@@ -283,6 +284,10 @@ test("the entries file: the first save must not overwrite, later ones need the v
   await store.write([1], (await store.read()).etag);
   await store.write([1, 2], (await store.read()).etag);
   assert.deepEqual(puts.map(([path, , o]) => [path, o]), [["x/entries.json", { allowOverwrite: false }], ["x/entries.json", { ifMatch: "v1" }]]);
+  puts.length = 0;
+  await store.writeSettings({ a: 1 }, undefined);
+  await store.writeSettings({ a: 2 }, "v7");
+  assert.deepEqual(puts.map(([path, , o]) => [path, o]), [["x/settings.json", { allowOverwrite: false }], ["x/settings.json", { ifMatch: "v7" }]]);
 });
 
 test("strict reading throws where the lists leave an unreadable file out", async (t) => {

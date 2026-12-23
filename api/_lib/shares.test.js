@@ -88,6 +88,16 @@ test("a line from before the start is not called undivided; the fee is marked on
   assert.deepEqual([byRow[first.id].fee, byRow[second.id].fee], [undefined, true]);
 });
 
+test("a fee taken before the start can be switched off on the next payment, once", () => {
+  const s = settings({ startDate: "2026-02-03" });
+  const [old, next, last] = [rent(130), rent(100, { date: "2026-02-05" }), rent(100, { date: "2026-02-06" })];
+  const { byRow } = sharesOf([old, next, last], s);
+  assert.deepEqual([byRow[old.id], byRow[next.id].fee, byRow[last.id].fee], [undefined, true, undefined]);
+  // switched off: the 30 of the fee are shared 70/30 again
+  assert.deepEqual(add([old, next], s), [70, 30]);
+  assert.deepEqual(add([old, next], { ...s, noCleaning: ["k"] }), [61, 39]);
+});
+
 test("a shop refund is shared like the expense", () => {
   assert.deepEqual(add([row({ amount: 10 }), row({ amount: 10, vehicleId: "two" })]), [5, 15]);
 });

@@ -142,10 +142,13 @@ export function FinanceScreen({
 
   const split =
     view?.shares && view.settings ? { shares: view.shares, names: view.settings.names } : null;
-  const undivided = view?.shares
-    ? view.rows.filter((x) => view.shares!.undivided.includes(x.id)).map((x) => x.name)
-    : [];
   const start = view?.settings?.startDate || "";
+  const notShared = view?.shares
+    ? view.rows.filter((x) => view.shares!.undivided.includes(x.id))
+    : [];
+  const isEarly = (x: Move) => x.type === "tax" && !!x.from && x.from < start;
+  const early = notShared.filter(isEarly).map((x) => x.name);
+  const undivided = notShared.filter((x) => !isEarly(x)).map((x) => x.name);
   const feeUnknown = !!split && view!.rows.some((r) => r.noFee && r.date >= start);
   const cleaningOf = (row: Move) => {
     if (!view?.settings || !row.rentalKey || row.kind !== "in" || row.cancelled) return null;
@@ -271,6 +274,12 @@ export function FinanceScreen({
                 <p role="alert" className="mt-3 text-sm text-amber-500">
                   Комиссию Stripe по части оплат узнать не удалось, доли чуть завышены. Откройте
                   раздел позже.
+                </p>
+              )}
+              {early.length > 0 && (
+                <p role="alert" className="mt-3 text-sm text-amber-500">
+                  Не разделено: {early.join(", ")}. Период налога начался до начала учета.
+                  Зачеркните запись и внесите две: часть каждого через «Кто платит».
                 </p>
               )}
               {undivided.length > 0 && (
