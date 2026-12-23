@@ -23,7 +23,7 @@ import { ReceivedDialog, type Received } from "@/components/admin/ReceivedDialog
 import { TodayScreen } from "@/components/admin/TodayScreen";
 import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-orders";
 import { RentalRegister } from "@/components/admin/RentalRegister";
-import { FinanceScreen } from "@/components/admin/FinanceScreen";
+import { FinanceScreen, type FinanceFilter } from "@/components/admin/FinanceScreen";
 import { GuestReviews } from "@/components/admin/GuestReviews";
 import { createFileRoute } from "@tanstack/react-router";
 import { ActaEditor } from "@/components/admin/ActaEditor";
@@ -261,6 +261,7 @@ function Admin() {
   const [showToken, setShowToken] = useState(false);
   const [remember, setRemember] = useState(true);
   const [hashSection, setSection] = useState<Section>("today");
+  const [financeFilter, setFinanceFilter] = useState<FinanceFilter>({ month: "", vehicleId: "" });
   // The money is for the owner: a manager with this address sees the first screen.
   const section = hashSection === "finance" && me?.role !== "owner" ? "today" : hashSection;
   const [rows, setRows] = useState<Row[]>([]);
@@ -1137,6 +1138,8 @@ function Admin() {
       <FinanceScreen
         api={api}
         vehicles={myVehicles}
+        filter={financeFilter}
+        onFilter={setFinanceFilter}
         canOpen={(key) => orders.some((o) => o.key === key)}
         onOpen={setOrder}
       />,

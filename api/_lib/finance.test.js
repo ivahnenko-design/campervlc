@@ -79,11 +79,24 @@ test("another source counts by the order; a site contract is counted once, by it
   assert.equal(v.rows[1].orderKey, "f".repeat(12));
 });
 
+test("a site contract without its booking is reported, never left out in silence", () => {
+  const lost = contract({ source: "web", bookingRef: "CVLC-TYPO", number: "2026-09", vehicleId: "vlc-yearling" });
+  assert.deepEqual(view({ bookings: [booking()], contracts: [lost] }).mismatch, ["2026-09"]);
+  assert.deepEqual(view({ contracts: [{ ...lost, startDate: "2026-12-25" }, { ...lost, status: "cancelled" }] }).mismatch, []);
+});
+
+test("another source: only a signed contract is income, and not when the site booking already counts", () => {
+  assert.deepEqual(view({ contracts: [contract({ source: "other", status: "pending" })] }).rows, []);
+  const b = booking();
+  const tied = contract({ source: "other", vehicleId: "vlc-yearling", bookingRef: b.bookingRef, email: b.guestEmail, startDate: b.startDate });
+  assert.deepEqual(brief(view({ bookings: [b], contracts: [tied] }).rows), [["2026-12-01", "in", "задаток", 250]]);
+});
+
 // ── through the handler ─────────────────────────────────────────────────────
 
-function setup({ finance = createMemoryFinanceStore(), listBookings = async () => [booking()], contracts = [contract()] } = {}) {
+function setup({ finance = createMemoryFinanceStore(), listBookings = async () => [booking()], contracts = [contract()], store = createMemoryContractStore(contracts) } = {}) {
   const h = createContractHandlers({
-    store: createMemoryContractStore(contracts), provider: { name: "own", invite: async () => {} }, loadBasePdf: async () => new Uint8Array(),
+    store, provider: { name: "own", invite: async () => {} }, loadBasePdf: async () => new Uint8Array(),
     listBookings, finance, adminToken: "tok", sessionSecret: "s", env: { ADMIN_EMAILS: BOSS, MANAGER_EMAILS: `${PARTNER}:alc-partner` }, secret: "otp", now: () => NOW,
   });
   const call = async (who, body, query = {}) => {
@@ -153,7 +166,9 @@ test("a storage failure is an error, never a smaller sum", async () => {
   const seen = [];
   const { call } = setup({ listBookings: async (options) => { seen.push(options); throw new Error("Blob read failed: 500"); } });
   assert.equal((await call(BOSS, null, { view: "finance" })).code, 500);
-  assert.deepEqual(seen, [{ strict: true }]);
+  const store = { ...createMemoryContractStore(), list: async (options) => { seen.push(options); throw new Error("Blob read failed: 500"); } };
+  assert.equal((await setup({ store }).call(BOSS, null, { view: "finance" })).code, 500);
+  assert.deepEqual(seen, [{ strict: true }, { strict: true }]);
 });
 
 test("the entries file: the first save must not overwrite, later ones need the version read", async () => {

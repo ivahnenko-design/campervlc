@@ -19,6 +19,12 @@ interface View {
   waiting: Waiting[];
   mismatch: string[];
 }
+export interface FinanceFilter {
+  /** "2026-12"; empty: this month. */
+  month: string;
+  /** "" = all */
+  vehicleId: string;
+}
 interface Vehicle {
   id: string;
   name: string;
@@ -51,18 +57,24 @@ const signed = (n: number) => (n < 0 ? `−${money(-n)}` : money(n));
 export function FinanceScreen({
   api,
   vehicles,
+  filter,
+  onFilter,
   canOpen,
   onOpen,
 }: {
   api: Api;
   vehicles: Vehicle[];
+  /** Kept outside: coming back from an order shows the same month and camper. */
+  filter: FinanceFilter;
+  onFilter: (next: FinanceFilter) => void;
   canOpen: (key: string) => boolean;
   onOpen: (key: string) => void;
 }) {
   const [view, setView] = useState<View | null>(null);
   const [failed, setFailed] = useState(false);
-  const [month, setMonth] = useState(madridToday().slice(0, 7));
-  const [vehicleId, setVehicleId] = useState("");
+  const { vehicleId } = filter;
+  const month = filter.month || madridToday().slice(0, 7);
+  const setMonth = (next: string) => onFilter({ ...filter, month: next });
   const [adding, setAdding] = useState<Waiting | "expense" | null>(null);
   const [busyId, setBusyId] = useState("");
 
@@ -123,10 +135,17 @@ export function FinanceScreen({
           rental={adding === "expense" ? null : adding}
           vehicles={vehicles}
           vehicleId={vehicleId}
-          onClose={() => setAdding(null)}
-          onSaved={(next, date) => {
+          onClose={(unsure) => {
+            setAdding(null);
+            if (unsure) load(); // the answer was lost: the entry may be saved
+          }}
+          onSaved={(next, date, savedVehicle) => {
             setView(next);
-            setMonth(date.slice(0, 7)); // the new line is on the screen
+            // The new line has to be on the screen.
+            onFilter({
+              month: date.slice(0, 7),
+              vehicleId: savedVehicle === vehicleId ? vehicleId : "",
+            });
             setAdding(null);
           }}
         />
@@ -161,7 +180,7 @@ export function FinanceScreen({
             aria-label="Машина"
             className={`min-h-11 w-full rounded-lg border border-border bg-background px-3 text-base sm:w-auto ${focusRing}`}
             value={vehicleId}
-            onChange={(e) => setVehicleId(e.target.value)}
+            onChange={(e) => onFilter({ ...filter, vehicleId: e.target.value })}
           >
             <option value="">Все машины</option>
             {vehicles.map((v) => (
@@ -210,7 +229,7 @@ export function FinanceScreen({
           {view.mismatch.length > 0 && (
             <p role="alert" className="text-sm text-amber-500">
               Проверьте оплату в заказе: {view.mismatch.join(", ")}. Платежи не сходятся с суммой
-              брони.
+              брони, или бронь сайта не найдена.
             </p>
           )}
 
@@ -354,8 +373,9 @@ function EntryDialog({
   rental: Waiting | null;
   vehicles: Vehicle[];
   vehicleId: string;
-  onClose: () => void;
-  onSaved: (view: View, date: string) => void;
+  /** `unsure`: a save failed without a clear answer. */
+  onClose: (unsure: boolean) => void;
+  onSaved: (view: View, date: string, vehicleId: string) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [amount, setAmount] = useState("");
@@ -367,6 +387,7 @@ function EntryDialog({
   // One id per window: pressing again after a lost connection is the same entry.
   const entryId = useRef(newId());
   const sending = useRef(false);
+  const unsure = useRef(false);
 
   useEffect(() => {
     dialog.current?.showModal();
@@ -394,10 +415,12 @@ function EntryDialog({
         }),
       });
       const data = (await res.json().catch(() => ({}))) as View & { code?: string };
-      if (res.ok && data.rows) return onSaved(data, date);
-      setError(ERROR[data.code || ""] || "Не сохранено. Нажмите «Сохранить» еще раз.");
+      if (res.ok && data.rows) return onSaved(data, date, rental ? rental.vehicleId : vehicle);
+      if (!ERROR[data.code || ""]) throw new Error(String(res.status));
+      setError(ERROR[data.code || ""]);
     } catch {
-      setError("Нет связи. Нажмите «Сохранить» еще раз: вторая запись не появится.");
+      unsure.current = true;
+      setError("Нет ответа. Нажмите «Сохранить» еще раз: вторая запись не появится.");
     } finally {
       sending.current = false;
       setBusy(false);
@@ -412,7 +435,7 @@ function EntryDialog({
       onClose={() => {
         if (!dialog.current?.isConnected) return;
         if (sending.current) dialog.current.showModal();
-        else onClose();
+        else onClose(unsure.current);
       }}
       className="m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-md overflow-y-auto rounded-2xl border border-border bg-card p-4 text-foreground backdrop:bg-black/60 sm:p-5"
     >
@@ -488,7 +511,12 @@ function EntryDialog({
           </p>
         )}
         <div className="flex flex-wrap justify-end gap-2">
-          <button type="button" className={btn} onClick={onClose} disabled={busy}>
+          <button
+            type="button"
+            className={btn}
+            onClick={() => onClose(unsure.current)}
+            disabled={busy}
+          >
             Отмена
           </button>
           <button className={btnPrimary} disabled={busy}>
