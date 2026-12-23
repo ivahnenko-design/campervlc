@@ -15,6 +15,13 @@ async function cardOf(paymentIntentId) {
   if (!card) return null;
   return { brand: card.brand, last4: card.last4, expMonth: card.exp_month, expYear: card.exp_year, holder: ch.billing_details?.name || "" };
 }
+/** What Stripe kept of a payment, in euros; null while it is not known. */
+async function feeOf(paymentIntentId) {
+  if (!stripe) return null;
+  const pi = await stripe.paymentIntents.retrieve(paymentIntentId, { expand: ["latest_charge.balance_transaction"] }, { timeout: 4000, maxNetworkRetries: 0 });
+  const bt = pi.latest_charge?.balance_transaction;
+  return bt && bt.currency === "eur" ? bt.fee / 100 : null;
+}
 import { cancelPickupAlert, schedulePickupAlert, sendCodeEmail, sendSignedEmails, sendSubmittedEmail, signingLink, sendSesProblemEmail } from "./contract-email.js";
 import { createManagerStore } from "./managers.js";
 import { createActaStore } from "./actas.js";
@@ -29,6 +36,7 @@ import { createBlobStore } from "./store.js";
 import { createBlockStore } from "./blocks.js";
 import { activeHoldDays } from "./holds.js";
 import { createFinanceStore } from "./finance.js";
+import { readInvoice } from "./invoice-read.js";
 import { createInvoiceStore, sendInvoiceEmail } from "./invoices.js";
 import { createImportStore, gmailScript, importKey } from "./yescapa-import.js";
 
@@ -77,6 +85,8 @@ export const contractHandlers = createContractHandlers({
   sendMessage: sendGuestMessage,
   invoices: createInvoiceStore(),
   finance: createFinanceStore(),
+  feeOf,
+  readInvoice: process.env.ANTHROPIC_API_KEY ? readInvoice : null,
   sendInvoice: sendInvoiceEmail,
   loadBasePdf,
   listBookings: (options) => createBlobStore().listBookings(options),

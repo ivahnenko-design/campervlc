@@ -16,10 +16,51 @@ export interface Move {
   orderKey: string | null;
   /** Euros; money that went out is negative. */
   amount: number;
+  /** What Stripe kept (already taken off), or: not known yet. */
+  fee?: number;
+  noFee?: boolean;
+  rentalKey?: string;
+  cancelled?: boolean;
+  owner?: Owner;
+  type?: "salary" | "personal" | "tax";
+  fileId?: string;
   /** Typed in by the owner: may be crossed out. */
   entryId?: string;
   voided?: boolean;
 }
+
+export type Owner = "shared" | "a" | "b";
+
+export interface Terms {
+  from: string;
+  sharedA: number;
+  vehicles: Record<string, { incomeA: number; expenseA: number; cleaning: number }>;
+}
+export interface FinanceSettings {
+  startDate: string;
+  names: { a: string; b: string };
+  opening: { a: number; b: number };
+  terms: Terms[];
+  noCleaning: string[];
+}
+export interface Shares {
+  /** `fee`: the cleaning fee was taken from this line. */
+  byRow: Record<string, { a: number; b: number; fee?: boolean }>;
+  a: number;
+  b: number;
+  total: number;
+  undivided: string[];
+}
+
+/** Whose the last expense from the same seller was. */
+export const lastOwnerOf = (rows: Move[], seller: string): Owner | null => {
+  const key = seller.trim().toLowerCase();
+  if (!key) return null;
+  const row = rows.find(
+    (r) => r.kind === "expense" && !r.voided && !r.type && r.name.toLowerCase() === key,
+  );
+  return row?.owner || null;
+};
 
 export interface Waiting {
   contractId: string;
@@ -43,24 +84,34 @@ export const movesOf = (rows: Move[], month: string, vehicleId: string) =>
 /** In whole cents: euros with fractions do not add up exactly. */
 export function totalsOf(rows: Move[]) {
   const sum = (kind: Move["kind"]) =>
-    rows.reduce(
-      (s, r) => (r.voided || r.kind !== kind ? s : s + Math.round(Math.abs(r.amount) * 100)),
-      0,
-    );
+    rows.reduce((s, r) => (r.voided || r.kind !== kind ? s : s + Math.round(r.amount * 100)), 0) *
+    (kind === "in" ? 1 : -1);
   const [income, refunds, expenses] = [sum("in"), sum("refund"), sum("expense")];
   return {
     income: income / 100,
-    refunds: refunds / 100,
-    expenses: expenses / 100,
+    refunds: refunds / 100 || 0,
+    expenses: expenses / 100 || 0,
     left: (income - refunds - expenses) / 100,
   };
 }
 
 /** CSV for Excel, oldest first, with the sum at the end; crossed out entries stay out. */
-export function financeCsv(rows: Move[], vehicleName: (id: string) => string): string {
+export function financeCsv(
+  rows: Move[],
+  vehicleName: (id: string) => string,
+  split?: { shares: Shares; names: { a: string; b: string } } | null,
+): string {
   const live = rows.filter((r) => !r.voided).reverse();
   const lines: (string | number)[][] = [
-    ["Дата", "За что", "Подробно", "Машина", "Откуда", "Сумма, €"],
+    [
+      "Дата",
+      "За что",
+      "Подробно",
+      "Машина",
+      "Откуда",
+      "Сумма, €",
+      ...(split ? [split.names.a, split.names.b] : []),
+    ],
     ...live.map((r) => [
       r.date,
       r.name,
@@ -68,6 +119,7 @@ export function financeCsv(rows: Move[], vehicleName: (id: string) => string): s
       r.vehicleId ? vehicleName(r.vehicleId) : "Общее",
       r.via,
       r.amount,
+      ...(split ? [split.shares.byRow[r.id]?.a ?? "", split.shares.byRow[r.id]?.b ?? ""] : []),
     ]),
     ["Итого", "", "", "", "", totalsOf(live).left],
   ];

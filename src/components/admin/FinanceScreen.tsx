@@ -1,23 +1,30 @@
 // "Финансы" (owner only): what came in and went out in one month. Expenses and the
 // payouts from Yescapa are typed in here; everything else comes from the orders.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Download, Loader2, Plus } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight, Download, Loader2, Plus } from "lucide-react";
 import { parseAmount } from "../../../shared/amount.js";
 import {
   financeCsv,
+  lastOwnerOf,
   movesOf,
   shiftMonth,
   totalsOf,
+  type FinanceSettings,
   type Move,
+  type Owner,
+  type Shares,
   type Waiting,
 } from "@/lib/admin-finance";
 import { btn, btnPrimary, fmtDate, fmtRange, focusRing, madridToday, panel } from "./AdminNav";
+import { TermsDialog } from "./FinanceTerms";
 
 type Api = (path: string, init?: RequestInit) => Promise<Response>;
 interface View {
   rows: Move[];
   waiting: Waiting[];
   mismatch: string[];
+  settings?: FinanceSettings;
+  shares?: Shares;
 }
 export interface FinanceFilter {
   /** "2026-12"; empty: this month. */
@@ -36,7 +43,41 @@ const newId = () =>
     b.toString(16).padStart(2, "0"),
   ).join("");
 
+/** A photo is made smaller; a PDF goes as it is. */
+async function invoiceData(file: File): Promise<string> {
+  if (file.type === "application/pdf") {
+    if (file.size > 3_000_000) throw new Error("big");
+    return new Promise((done, fail) => {
+      const reader = new FileReader();
+      reader.onload = () =>
+        done(`data:application/pdf;base64,${String(reader.result).split(",")[1]}`);
+      reader.onerror = () => fail(new Error("read"));
+      reader.readAsDataURL(file);
+    });
+  }
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const scale = Math.min(1, 2200 / Math.max(bmp.width, bmp.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bmp.width * scale);
+  canvas.height = Math.round(bmp.height * scale);
+  canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  bmp.close();
+  return canvas.toDataURL("image/jpeg", 0.85);
+}
+
+const KINDS = {
+  expense: "Расход",
+  salary: "Зарплата или налог с нее",
+  tax: "Налог фирмы",
+  back: "Возврат от магазина, другой приход",
+  personal: "Взял себе",
+  income: "Внес свои деньги",
+} as const;
+type Kind = keyof typeof KINDS;
+
 const ERROR: Record<string, string> = {
+  bad_owner: "Выберите, чьи это деньги.",
+  bad_period: "Проверьте период налога.",
   bad_amount: "Проверьте сумму: больше нуля, не больше двух знаков после запятой.",
   bad_date: "Проверьте дату: она не может быть позже сегодняшней.",
   no_text: "Напишите, за что расход.",
@@ -75,6 +116,7 @@ export function FinanceScreen({
   const { vehicleId } = filter;
   const month = filter.month || madridToday().slice(0, 7);
   const setMonth = (next: string) => onFilter({ ...filter, month: next });
+  const [terms, setTerms] = useState(false);
   const [adding, setAdding] = useState<Waiting | "expense" | null>(null);
   const [busyId, setBusyId] = useState("");
 
@@ -98,8 +140,57 @@ export function FinanceScreen({
   const waiting = (view?.waiting || []).filter((w) => !vehicleId || w.vehicleId === vehicleId);
   const thisMonth = month >= madridToday().slice(0, 7);
 
+  const split =
+    view?.shares && view.settings ? { shares: view.shares, names: view.settings.names } : null;
+  const undivided = view?.shares
+    ? view.rows.filter((x) => view.shares!.undivided.includes(x.id)).map((x) => x.name)
+    : [];
+  const start = view?.settings?.startDate || "";
+  const feeUnknown = !!split && view!.rows.some((r) => r.noFee && r.date >= start);
+  const cleaningOf = (row: Move) => {
+    if (!view?.settings || !row.rentalKey || row.kind !== "in" || row.cancelled) return null;
+    const part = view.shares?.byRow[row.id];
+    if (!part) return null;
+    if (!view.settings.terms.some((t) => (t.vehicles[row.vehicleId || ""]?.cleaning || 0) > 0))
+      return null;
+    const off = view.settings.noCleaning.includes(row.rentalKey);
+    return off || part.fee ? { off } : null;
+  };
+
+  async function toggleCleaning(row: Move, off: boolean) {
+    setBusyId(row.id);
+    try {
+      const res = await api("", {
+        method: "POST",
+        body: JSON.stringify({ action: "finance_cleaning", rentalKey: row.rentalKey, off }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setView((await res.json()) as View);
+    } catch {
+      window.alert("Не получилось. Проверьте связь и попробуйте еще раз.");
+    } finally {
+      setBusyId("");
+    }
+  }
+
+  async function openFile(fileId: string) {
+    const tab = window.open("", "_blank"); // opened by the press itself, or the phone blocks it
+    try {
+      const res = await api(`view=finance-file&file=${fileId}`);
+      if (!res.ok) throw new Error(String(res.status));
+      const url = URL.createObjectURL(await res.blob());
+      if (tab) tab.location.href = url;
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch {
+      tab?.close();
+      window.alert("Не удалось открыть фактуру. Попробуйте еще раз.");
+    }
+  }
+
   const download = () => {
-    const blob = new Blob([financeCsv(rows, vehicleName)], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob([financeCsv(rows, vehicleName, split)], {
+      type: "text/csv;charset=utf-8",
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -135,6 +226,9 @@ export function FinanceScreen({
           rental={adding === "expense" ? null : adding}
           vehicles={vehicles}
           vehicleId={vehicleId}
+          rows={view?.rows || []}
+          names={view?.settings?.names || null}
+          startDate={start}
           onClose={(unsure) => {
             setAdding(null);
             if (unsure) load(); // the answer was lost: the entry may be saved
@@ -150,7 +244,52 @@ export function FinanceScreen({
           }}
         />
       )}
+      {terms && (
+        <TermsDialog<View>
+          api={api}
+          saved={view?.settings || null}
+          vehicles={vehicles}
+          onClose={() => setTerms(false)}
+          onSaved={(next) => {
+            setView(next);
+            setTerms(false);
+          }}
+        />
+      )}
       <h1 className="font-display text-2xl">Финансы</h1>
+
+      {view && !failed && (
+        <section aria-label="Доли" className={panel}>
+          {split ? (
+            <>
+              <dl className="grid gap-3 sm:grid-cols-3">
+                <Total label="Деньги фирмы сейчас" value={signed(split.shares.total)} />
+                <Total label={split.names.a} value={signed(split.shares.a)} strong />
+                <Total label={split.names.b} value={signed(split.shares.b)} strong />
+              </dl>
+              {feeUnknown && (
+                <p role="alert" className="mt-3 text-sm text-amber-500">
+                  Комиссию Stripe по части оплат узнать не удалось, доли чуть завышены. Откройте
+                  раздел позже.
+                </p>
+              )}
+              {undivided.length > 0 && (
+                <p role="alert" className="mt-3 text-sm text-amber-500">
+                  Пока не разделено: {undivided.join(", ")}. За этот период нет прибыли, или для
+                  машины не заданы проценты.
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              Чтобы видеть, сколько денег чьи, задайте условия деления.
+            </p>
+          )}
+          <button type="button" className={`${btn} mt-3`} onClick={() => setTerms(true)}>
+            Условия деления
+          </button>
+        </section>
+      )}
 
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-1">
@@ -277,6 +416,16 @@ export function FinanceScreen({
                     row={r}
                     vehicle={r.vehicleId ? vehicleName(r.vehicleId) : "Общее"}
                     busy={busyId === r.id}
+                    share={
+                      split?.shares.byRow[r.id]
+                        ? `${split.names.a} ${signed(split.shares.byRow[r.id].a)} · ${split.names.b} ${signed(split.shares.byRow[r.id].b)}`
+                        : split && !r.voided && r.date < start
+                          ? "До начала учета, в доли не входит"
+                          : ""
+                    }
+                    onFile={r.fileId ? () => void openFile(r.fileId!) : null}
+                    cleaning={cleaningOf(r)}
+                    onCleaning={(off) => void toggleCleaning(r, off)}
                     onOpen={r.orderKey && canOpen(r.orderKey) ? () => onOpen(r.orderKey!) : null}
                     onCross={r.entryId && !r.voided ? () => void cross(r) : null}
                   />
@@ -284,7 +433,10 @@ export function FinanceScreen({
               </ul>
             )}
             <p className="mt-2 text-xs text-muted-foreground">
-              Оплата картой показана до комиссии Stripe. Залоги сюда не входят.
+              {rows.some((r) => r.noFee)
+                ? "Комиссия Stripe вычтена не из всех оплат картой."
+                : "Комиссия Stripe из оплат картой уже вычтена."}{" "}
+              Залоги сюда не входят.
             </p>
           </section>
         </>
@@ -302,16 +454,26 @@ function Total({ label, value, strong }: { label: string; value: string; strong?
   );
 }
 
+const small = `min-h-11 shrink-0 px-3 text-xs text-muted-foreground underline ${focusRing}`;
+
 function MoveRow({
   row,
   vehicle,
   busy,
+  share,
+  onFile,
+  cleaning,
+  onCleaning,
   onOpen,
   onCross,
 }: {
   row: Move;
   vehicle: string;
   busy: boolean;
+  share: string;
+  onFile: (() => void) | null;
+  cleaning: { off: boolean } | null;
+  onCleaning: (off: boolean) => void;
   onOpen: (() => void) | null;
   onCross: (() => void) | null;
 }) {
@@ -325,6 +487,7 @@ function MoveRow({
         <span className="block text-muted-foreground">
           {fmtDate(row.date, { day: "numeric", month: "short" })} · {vehicle} · {row.via}
         </span>
+        {share && <span className="block text-muted-foreground">{share}</span>}
       </span>
       <span
         className={`shrink-0 tabular-nums ${row.voided ? "line-through opacity-60" : "font-semibold"}`}
@@ -334,7 +497,7 @@ function MoveRow({
     </>
   );
   return (
-    <li className="flex items-center text-sm">
+    <li className="flex flex-wrap items-center text-sm">
       {onOpen ? (
         <button
           type="button"
@@ -346,15 +509,29 @@ function MoveRow({
       ) : (
         <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3">{body}</div>
       )}
-      {onCross && (
-        <button
-          type="button"
-          onClick={onCross}
-          disabled={busy}
-          className={`min-h-11 shrink-0 px-3 text-xs text-muted-foreground underline ${focusRing}`}
-        >
-          {busy ? "…" : "Зачеркнуть"}
-        </button>
+      {(onFile || cleaning || onCross) && (
+        <span className="-mt-2 flex w-full px-1 pb-1">
+          {onFile && (
+            <button type="button" onClick={onFile} className={small}>
+              Фактура
+            </button>
+          )}
+          {cleaning && (
+            <button
+              type="button"
+              onClick={() => onCleaning(!cleaning.off)}
+              disabled={busy}
+              className={small}
+            >
+              {busy ? "…" : cleaning.off ? "Вернуть плату за уборку" : "Без платы за уборку"}
+            </button>
+          )}
+          {onCross && (
+            <button type="button" onClick={onCross} disabled={busy} className={small}>
+              {busy ? "…" : "Зачеркнуть"}
+            </button>
+          )}
+        </span>
       )}
     </li>
   );
@@ -366,6 +543,9 @@ function EntryDialog({
   rental,
   vehicles,
   vehicleId,
+  rows,
+  names,
+  startDate,
   onClose,
   onSaved,
 }: {
@@ -373,6 +553,10 @@ function EntryDialog({
   rental: Waiting | null;
   vehicles: Vehicle[];
   vehicleId: string;
+  rows: Move[];
+  /** Null until the terms are saved: then nobody is asked whose it is. */
+  names: { a: string; b: string } | null;
+  startDate: string;
   /** `unsure`: a save failed without a clear answer. */
   onClose: (unsure: boolean) => void;
   onSaved: (view: View, date: string, vehicleId: string) => void;
@@ -382,10 +566,19 @@ function EntryDialog({
   const [date, setDate] = useState(madridToday());
   const [text, setText] = useState("");
   const [vehicle, setVehicle] = useState(vehicleId);
+  const [kind, setKind] = useState<Kind>("expense");
+  const [owner, setOwner] = useState<Owner | "">("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [invoice, setInvoice] = useState<{ fileId: string; number: string } | null>(null);
+  const [reading, setReading] = useState(false);
+  const [note, setNote] = useState("");
+  const [twice, setTwice] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   // One id per window: pressing again after a lost connection is the same entry.
   const entryId = useRef(newId());
+  const byVehicle = kind === "expense" || kind === "back";
   const sending = useRef(false);
   const unsure = useRef(false);
 
@@ -393,11 +586,63 @@ function EntryDialog({
     dialog.current?.showModal();
   }, []);
 
+  async function attach(file: File | undefined) {
+    if (!file) return;
+    setReading(true);
+    setNote("");
+    setError("");
+    if (invoice) {
+      // Nothing of the previous invoice may stay under the new file.
+      setText("");
+      setAmount("");
+      setOwner("");
+    }
+    setDate("");
+    setInvoice(null);
+    setTwice(false);
+    try {
+      const res = await api("", {
+        method: "POST",
+        body: JSON.stringify({ action: "finance_file", file: await invoiceData(file) }),
+      });
+      if (!res.ok) throw new Error(res.status === 413 ? "big" : String(res.status));
+      const { fileId, read } = (await res.json()) as {
+        fileId: string;
+        read: { seller: string; date: string; total: number | null; number: string } | null;
+      };
+      setInvoice({ fileId, number: read?.number || "" });
+      if (read?.seller) {
+        setText(read.seller);
+        const before = lastOwnerOf(rows, read.seller);
+        if (before) setOwner(before);
+      }
+      if (read?.date && read.date <= madridToday()) setDate(read.date);
+      if (read?.total) setAmount(String(read.total).replace(".", ","));
+      setNote(
+        read?.seller && read.date && read.total
+          ? "Фактура прочитана. Проверьте поля."
+          : "Фактура сохранена, но прочиталась не вся. Заполните пустые поля.",
+      );
+    } catch (err) {
+      setError(
+        (err as Error).message === "big"
+          ? "Файл больше 3 МБ. Сфотографируйте фактуру или сожмите PDF."
+          : "Файл не загрузился. Нужны фото или PDF. Попробуйте еще раз.",
+      );
+    } finally {
+      setReading(false);
+    }
+  }
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (sending.current) return;
+    if (sending.current || reading) return;
     const value = parseAmount(amount);
     if (!(value > 0)) return setError(ERROR.bad_amount);
+    if (kind === "tax" && !owner && from < startDate)
+      return setError(
+        "Учет начат позже этого периода, прибыль за него неполная. Внесите налог двумя записями: в «Кто платит» выберите человека и впишите его часть.",
+      );
     sending.current = true;
     setBusy(true);
     setError("");
@@ -411,13 +656,28 @@ function EntryDialog({
           date,
           ...(rental
             ? { kind: "payout", contractId: rental.contractId }
-            : { kind: "expense", text, vehicleId: vehicle || null }),
+            : {
+                kind: kind === "income" || kind === "back" ? "income" : "expense",
+                text,
+                vehicleId: byVehicle ? vehicle || null : null,
+                ...(kind === "income" ? { type: "personal" } : byVehicle ? {} : { type: kind }),
+                ...(kind === "tax" && !owner ? { from, to } : owner ? { owner } : {}),
+                ...(invoice ? { fileId: invoice.fileId, invoiceNo: invoice.number } : {}),
+                twice,
+              }),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as View & { code?: string };
-      if (res.ok && data.rows) return onSaved(data, date, rental ? rental.vehicleId : vehicle);
+      if (res.ok && data.rows)
+        return onSaved(data, date, rental ? rental.vehicleId : byVehicle ? vehicle : "");
       if (res.status === 401)
         return setError("Вход закончился. Обновите страницу и войдите снова.");
+      if (data.code === "same_invoice") {
+        setTwice(true);
+        return setError(
+          "Эта фактура уже есть в списке. Если это другой расход, нажмите «Сохранить» еще раз.",
+        );
+      }
       if (!ERROR[data.code || ""]) throw new Error(String(res.status));
       setError(ERROR[data.code || ""]);
     } catch {
@@ -452,6 +712,51 @@ function EntryDialog({
             </p>
           )}
         </div>
+        {!rental && (
+          <label className={`${btn} w-full cursor-pointer`}>
+            {reading ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Camera className="h-4 w-4" aria-hidden="true" />
+            )}
+            {reading ? "Читаю фактуру…" : invoice ? "Заменить фактуру" : "Фото или PDF фактуры"}
+            <input
+              type="file"
+              accept="image/*,application/pdf"
+              className="sr-only"
+              disabled={busy || reading}
+              onChange={(e) => {
+                void attach(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+          </label>
+        )}
+        {note && (
+          <p role="status" className="text-sm text-muted-foreground">
+            {note}
+          </p>
+        )}
+        {!rental && names && (
+          <label className="block text-sm text-muted-foreground">
+            Что это
+            <select
+              className={field}
+              value={kind}
+              onChange={(e) => {
+                setKind(e.target.value as Kind);
+                setOwner("");
+              }}
+              disabled={busy}
+            >
+              {Object.entries(KINDS).map(([k, label]) => (
+                <option key={k} value={k}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         {!rental && (
           <label className="block text-sm text-muted-foreground">
             За что
@@ -489,7 +794,30 @@ function EntryDialog({
             required
           />
         </label>
-        {!rental && vehicles.length > 1 && (
+        {!rental && names && kind === "tax" && !owner && (
+          <div className="grid grid-cols-2 gap-3">
+            {(
+              [
+                ["За период с", from, setFrom],
+                ["по", to, setTo],
+              ] as const
+            ).map(([label, value, set]) => (
+              <label key={label} className="block text-sm text-muted-foreground">
+                {label}
+                <input
+                  type="date"
+                  className={field}
+                  value={value}
+                  max={madridToday()}
+                  onChange={(e) => set(e.target.value)}
+                  readOnly={busy}
+                  required
+                />
+              </label>
+            ))}
+          </div>
+        )}
+        {!rental && byVehicle && vehicles.length > 1 && (
           <label className="block text-sm text-muted-foreground">
             Машина
             <select
@@ -498,7 +826,7 @@ function EntryDialog({
               onChange={(e) => setVehicle(e.target.value)}
               disabled={busy}
             >
-              <option value="">Общий расход</option>
+              <option value="">Без машины</option>
               {vehicles.map((v) => (
                 <option key={v.id} value={v.id}>
                   {v.name}
@@ -506,6 +834,36 @@ function EntryDialog({
               ))}
             </select>
           </label>
+        )}
+        {!rental && names && (
+          <label className="block text-sm text-muted-foreground">
+            {kind === "expense" ? "Чей расход" : kind === "tax" ? "Кто платит" : "Чьи деньги"}
+            <select
+              className={field}
+              value={owner === "shared" && !vehicle ? "" : owner}
+              onChange={(e) => setOwner(e.target.value as Owner | "")}
+              disabled={busy}
+              required={!byVehicle && kind !== "tax"}
+            >
+              <option value="">
+                {kind === "tax"
+                  ? "Оба, по прибыли за период"
+                  : !byVehicle
+                    ? "Выберите"
+                    : vehicle
+                      ? "По условиям машины"
+                      : "Общий"}
+              </option>
+              {byVehicle && vehicle && <option value="shared">Общий</option>}
+              <option value="a">{names.a}</option>
+              <option value="b">{names.b}</option>
+            </select>
+          </label>
+        )}
+        {names && date && date < startDate && (
+          <p role="status" className="text-sm text-amber-500">
+            Это раньше начала учета: запись останется в списке, но доли не изменит.
+          </p>
         )}
         {error && (
           <p role="alert" className="text-sm text-destructive">
@@ -521,7 +879,7 @@ function EntryDialog({
           >
             Отмена
           </button>
-          <button className={btnPrimary} disabled={busy}>
+          <button className={btnPrimary} disabled={busy || reading}>
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}
             {busy ? "Сохраняю…" : "Сохранить"}
           </button>

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { financeCsv, movesOf, shiftMonth, totalsOf } from "./admin-finance.ts";
+import { financeCsv, lastOwnerOf, movesOf, shiftMonth, totalsOf } from "./admin-finance.ts";
 
 const row = (o) => ({ id: "1", date: "2026-12-10", kind: "in", name: "Ana", what: "задаток", via: "Карта, сайт", vehicleId: "a", orderKey: null, amount: 10, ...o });
 
@@ -27,4 +27,20 @@ test("CSV: oldest first, comma decimals, no formulas, the sum last", () => {
   assert.match(lines[1], /^"2026-12-10"/);
   assert.match(lines[2], /"'=SUM\(A1\)".*"1,5"$/);
   assert.match(lines[3], /^"Итого".*"3,5"$/);
+});
+
+test("the seller's last owner is offered, crossed out and special lines are not looked at", () => {
+  const e = (o) => row({ kind: "expense", name: "Taller", amount: -5, ...o });
+  assert.equal(lastOwnerOf([e({ owner: "b", voided: true }), e({ owner: "a", type: "salary" }), e({ owner: "shared" }), e({ owner: "a" })], " taller "), "shared");
+  assert.equal(lastOwnerOf([e({ owner: "a" })], "Otro"), null);
+});
+
+test("CSV with shares has a column for each participant", () => {
+  const csv = financeCsv([row({ amount: 3 })], () => "M", { shares: { byRow: { 1: { a: 2, b: 1 } } }, names: { a: "Ана", b: "Лео" } });
+  assert.match(csv.split("\r\n")[0], /"Ана";"Лео"$/);
+  assert.match(csv.split("\r\n")[1], /"3";"2";"1"$/);
+});
+
+test("a payment smaller than its Stripe fee lowers the income", () => {
+  assert.deepEqual(totalsOf([row({ amount: 98 }), row({ amount: -5 })]), { income: 93, refunds: 0, expenses: 0, left: 93 });
 });

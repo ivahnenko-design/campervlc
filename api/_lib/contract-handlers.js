@@ -57,7 +57,7 @@ import { contractLocked, contractOfBooking, followBooking } from "./booking-cont
 import { addReceived, cleanReceived, updateBooking, voidReceived } from "./received.js";
 import { cleanCustomer, customerOf, findInvoice, invoiceContent, invoiceFile, invoiceProblem, issueInvoice, noteSent, orderOf } from "./invoices.js";
 import { buildInvoicePdf } from "./invoice-pdf.js";
-import { addEntry, cleanEntry, financeView, voidEntry } from "./finance.js";
+import { addEntry, cleanEntry, cleanFile, cleanSettings, feesOf, fileType, financeView, updateSettings, voidEntry } from "./finance.js";
 
 function reply(res, status, body) {
   return res.status(status).json(body);
@@ -228,6 +228,8 @@ export function createContractHandlers({
   sendMessage = null, // (target, message, { staff }) => Promise, a free-text email to the guest
   invoices = null, // createInvoiceStore(): facturas issued from the orders
   finance = null, // createFinanceStore(): expenses and Yescapa payouts typed in by the owner
+  feeOf = null, // (paymentIntentId) => euros Stripe kept, or null
+  readInvoice = null, // ({ bytes, type }) => { seller, date, total, number } | null
   sendInvoice = null, // (invoice, pdf, target, { sendId }) => Promise
   onSigned = async () => {}, // (signedContract) => Promise, after the PDF is stored
   onSubmitted = async () => {}, // (contract) => Promise, the guest sent the data (owner notice)
@@ -255,7 +257,8 @@ export function createContractHandlers({
   /** Everything or an error: a sum made from half of the data would look right. */
   const financeNow = async (entries) => {
     const [bookings, contracts] = await Promise.all([listBookings({ strict: true }), store.list({ strict: true })]);
-    return financeView({ bookings, contracts, entries, nowMs: now() });
+    const [{ settings }, fees] = await Promise.all([finance.readSettings(), feesOf(finance, bookings, feeOf)]);
+    return financeView({ bookings, contracts, entries, settings, fees, nowMs: now() });
   };
   const sendPdf = (res, pdf, name) => {
     res.setHeader("Content-Type", "application/pdf");
@@ -424,6 +427,15 @@ export function createContractHandlers({
           if (!owner) return forbidden(res);
           if (!finance) return reply(res, 503, { error: "Not configured", code: "finance_off" });
           return reply(res, 200, await financeNow((await finance.read()).entries));
+        }
+        if (req.query?.view === "finance-file") {
+          if (!owner) return forbidden(res);
+          const type = fileType(req.query.file);
+          const bytes = type && finance ? await finance.getFile(req.query.file) : null;
+          if (!bytes) return reply(res, 404, { error: "No such file", code: "not_found" });
+          res.setHeader("Content-Type", type);
+          res.setHeader("Content-Disposition", "inline");
+          return res.status(200).send(bytes);
         }
         // Invoice of an order: what is issued, or what it would say. With &pdf=1 the issued PDF.
         if (req.query?.view === "invoice") {
@@ -737,13 +749,39 @@ export function createContractHandlers({
         if (Number(body.total) !== content.total) throw new ContractError("total_changed", "The total changed", 409);
         return reply(res, 200, await issueInvoice(invoices, order, { customer, content, by, nowMs: now() }));
       }
+      // A photo or a PDF of an expense: kept as it is, and read for the owner to check.
+      if (action === "finance_file") {
+        if (!owner) return forbidden(res);
+        if (!finance) return reply(res, 503, { error: "Not configured", code: "finance_off" });
+        const file = cleanFile(body.file);
+        await finance.putFile(file.id, file.bytes, file.type);
+        const read = readInvoice
+          ? await readInvoice(file).catch((err) => {
+              console.error("invoice reading failed:", err.message);
+              return null;
+            })
+          : null;
+        return reply(res, 200, { fileId: file.id, read });
+      }
+      if (action === "finance_settings" || action === "finance_cleaning") {
+        if (!owner) return forbidden(res);
+        if (!finance) return reply(res, 503, { error: "Not configured", code: "finance_off" });
+        await updateSettings(finance, (saved) => {
+          if (action === "finance_settings") return cleanSettings(body, saved, now());
+          const key = String(body.rentalKey ?? "").slice(0, 100);
+          if (!saved || !key) throw new ContractError("bad_terms", "No terms yet");
+          const others = saved.noCleaning.filter((k) => k !== key);
+          return { ...saved, noCleaning: body.off ? [...others, key] : others };
+        });
+        return reply(res, 200, await financeNow((await finance.read()).entries));
+      }
       if (action === "finance_add" || action === "finance_void") {
         if (!owner) return forbidden(res);
         if (!finance) return reply(res, 503, { error: "Not configured", code: "finance_off" });
         const who = { by: staff.email || "admin-token", nowMs: now() };
         const entries =
           action === "finance_add"
-            ? await addEntry(finance, cleanEntry(body, { contracts: body.kind === "payout" ? await store.list() : [], nowMs: now() }), who)
+            ? await addEntry(finance, cleanEntry(body, { contracts: body.kind === "payout" ? await store.list() : [], nowMs: now() }), { ...who, twice: body.twice === true })
             : await voidEntry(finance, body.entryId, who);
         return reply(res, 200, await financeNow(entries));
       }
