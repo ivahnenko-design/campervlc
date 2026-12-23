@@ -92,6 +92,12 @@ test("another source: only a signed contract is income, and not when the site bo
   assert.deepEqual(brief(view({ bookings: [b], contracts: [tied] }).rows), [["2026-12-01", "in", "задаток", 250]]);
 });
 
+test("a signed contract without an amount is reported; a deliberate zero is not", () => {
+  const free = (priceTotal) => view({ contracts: [contract({ source: "other", number: "2026-10", priceTotal })] });
+  assert.deepEqual([free(null).mismatch, free(null).rows], [["2026-10"], []]);
+  assert.deepEqual([free(0).mismatch, free(0).rows], [[], []]);
+});
+
 // ── through the handler ─────────────────────────────────────────────────────
 
 function setup({ finance = createMemoryFinanceStore(), listBookings = async () => [booking()], contracts = [contract()], store = createMemoryContractStore(contracts) } = {}) {

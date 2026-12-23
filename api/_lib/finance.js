@@ -147,7 +147,7 @@ function bookingMoves(b) {
 /**
  * Every movement (newest first), the Yescapa rentals whose payout is not typed in yet,
  * and what to check by eye: bookings whose payments do not add up to what they say was
- * paid, and site contracts whose booking is not found.
+ * paid, and site contracts whose booking is not found, contracts without an amount.
  */
 export function financeView({ bookings, contracts, entries, nowMs }) {
   const today = madridDay(nowMs);
@@ -174,6 +174,8 @@ export function financeView({ bookings, contracts, entries, nowMs }) {
       continue; // counted by the booking
     } else if (c.source === "web") {
       mismatch.push(c.number || c.guestName || c.id); // its payments are nowhere to be found
+    } else if (c.status === "signed" && c.priceTotal == null) {
+      mismatch.push(c.number || c.guestName || c.id);
     } else if (c.status === "signed" && c.priceTotal > 0) {
       rows.push({ ...row, id: `c:${c.id}`, kind: "in", what: "сумма заказа", via: "Другое", date: c.startDate, amount: c.priceTotal });
     }

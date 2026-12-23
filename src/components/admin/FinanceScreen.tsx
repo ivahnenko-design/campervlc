@@ -229,7 +229,7 @@ export function FinanceScreen({
           {view.mismatch.length > 0 && (
             <p role="alert" className="text-sm text-amber-500">
               Проверьте оплату в заказе: {view.mismatch.join(", ")}. Платежи не сходятся с суммой
-              брони, или бронь сайта не найдена.
+              брони, бронь сайта не найдена или в договоре нет суммы.
             </p>
           )}
 
@@ -416,6 +416,8 @@ function EntryDialog({
       });
       const data = (await res.json().catch(() => ({}))) as View & { code?: string };
       if (res.ok && data.rows) return onSaved(data, date, rental ? rental.vehicleId : vehicle);
+      if (res.status === 401)
+        return setError("Вход закончился. Обновите страницу и войдите снова.");
       if (!ERROR[data.code || ""]) throw new Error(String(res.status));
       setError(ERROR[data.code || ""]);
     } catch {
