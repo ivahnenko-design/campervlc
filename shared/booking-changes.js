@@ -123,6 +123,16 @@ function quoteFor(booking, { startDate, endDate, pickupTime, returnTime, extraId
   });
 }
 
+/** The price of the booking as it stands now, part by part. */
+export const quoteOf = (booking) =>
+  quoteFor(booking, {
+    startDate: booking.startDate,
+    endDate: booking.endDate,
+    pickupTime: pickupTimeOf(booking),
+    returnTime: returnTimeOf(booking),
+    extraIds: booking.extraIds || [],
+  });
+
 const PRICE_BY_ID = new Map(EXTRAS.map((e) => [e.id, e.price]));
 
 /**

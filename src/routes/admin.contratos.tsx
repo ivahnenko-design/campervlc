@@ -29,6 +29,7 @@ import { ActaEditor } from "@/components/admin/ActaEditor";
 import { OwnerSignature } from "@/components/admin/OwnerSignature";
 import { StaffAccess, type StaffList } from "@/components/admin/StaffAccess";
 import { HandoverWizard } from "@/components/admin/HandoverWizard";
+import { InvoiceDialog } from "@/components/admin/InvoiceDialog";
 import { OrderView } from "@/components/admin/OrderView";
 import {
   formFromParsed,
@@ -287,6 +288,7 @@ function Admin() {
   // The booking whose balance is being marked as received.
   const [paying, setPaying] = useState<Booking | null>(null);
   const [changing, setChanging] = useState<Booking | null>(null);
+  const [invoicing, setInvoicing] = useState<string | null>(null); // the order key
   // One link at a time: a second click would void the link just sent.
   const sending = useRef(false);
   // Kept here so that they survive opening an order and coming back.
@@ -822,7 +824,12 @@ function Admin() {
     const res = await post({ action: "payment_void", bookingId, paymentId });
     const data = res?.ok ? ((await res.json().catch(() => null)) as { booking: Booking }) : null;
     if (data?.booking) keepBooking(data.booking);
-    else window.alert("Отметка не отменена. Обновите страницу и попробуйте еще раз.");
+    else
+      window.alert(
+        res?.status === 409
+          ? "Отметка не отменена: по брони уже выставлен счет или идет возврат денег."
+          : "Отметка не отменена. Обновите страницу и попробуйте еще раз.",
+      );
   }
 
   function runTask(t: Task) {
@@ -1053,6 +1060,14 @@ function Admin() {
         {mailDialog}
         {payDialog}
         {changeDialog}
+        {invoicing === order && (
+          <InvoiceDialog
+            order={r ? { id: r.id } : { bookingId: booking?.id || "" }}
+            name={openOrder.name}
+            api={api}
+            onClose={() => setInvoicing(null)}
+          />
+        )}
         <OrderView
           key={`${order}-${mailsSent}`}
           onMessage={() => runAction("message", order)}
@@ -1065,6 +1080,7 @@ function Admin() {
               : null;
             return data?.url || null;
           }}
+          onInvoice={me?.role === "owner" ? () => setInvoicing(order) : undefined}
           onVoidPayment={(id, amount) => booking && void voidPayment(booking.id, id, amount)}
           api={api}
           actaApi={actaApi}

@@ -293,6 +293,7 @@ export function OrderView({
   onVoidPayment,
   onChange,
   onPayLink,
+  onInvoice,
   onWizard,
   onActa,
   onPdf,
@@ -314,6 +315,8 @@ export function OrderView({
   /** Dates, times and extras of the site booking. */
   onChange: () => void;
   onPayLink: () => Promise<string | null>;
+  /** Owner only; absent: no invoice button. */
+  onInvoice?: () => void;
   onWizard: () => void;
   onActa: (kind: "checkin" | "checkout") => void;
   onPdf: () => void;
@@ -854,6 +857,18 @@ export function OrderView({
             </a>
           )}
         </section>
+
+        {onInvoice && (
+          <section className={card}>
+            <h2 className="font-semibold">Счет для гостя</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Factura в PDF, если гость попросил.
+            </p>
+            <button type="button" className={`${chip} mt-3`} onClick={onInvoice}>
+              <FileText className="h-4 w-4" /> Открыть счет
+            </button>
+          </section>
+        )}
 
         {detail && detail.audit.length > 0 && (
           <details className={card}>

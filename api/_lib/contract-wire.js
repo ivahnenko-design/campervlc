@@ -28,6 +28,7 @@ import { contractPdfPathOf } from "./contracts.js";
 import { createBlobStore } from "./store.js";
 import { createBlockStore } from "./blocks.js";
 import { activeHoldDays } from "./holds.js";
+import { createInvoiceStore, sendInvoiceEmail } from "./invoices.js";
 import { createImportStore, gmailScript, importKey } from "./yescapa-import.js";
 
 async function loadBasePdf(contract) {
@@ -73,6 +74,8 @@ export const contractHandlers = createContractHandlers({
     return { changeBooking: handlers.changeBooking, payUrl: payUrlOf };
   },
   sendMessage: sendGuestMessage,
+  invoices: createInvoiceStore(),
+  sendInvoice: sendInvoiceEmail,
   loadBasePdf,
   listBookings: () => createBlobStore().listBookings(),
   bookings: createBlobStore(),

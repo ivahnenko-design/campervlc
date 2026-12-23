@@ -54,6 +54,8 @@ import { bookedDays, pendingChangeDays } from "./availability.js";
 import { balanceDueOf, occupiedDays, overpaidOf } from "../../shared/booking-changes.js";
 import { contractLocked, contractOfBooking, followBooking } from "./booking-contract.js";
 import { addReceived, cleanReceived, updateBooking, voidReceived } from "./received.js";
+import { cleanCustomer, customerOf, findInvoice, invoiceContent, invoiceFile, invoiceProblem, issueInvoice, noteSent, orderOf } from "./invoices.js";
+import { buildInvoicePdf } from "./invoice-pdf.js";
 
 function reply(res, status, body) {
   return res.status(status).json(body);
@@ -220,6 +222,8 @@ export function createContractHandlers({
   heldDays = async () => new Set(), // (vehicleId) => days in a checkout being paid right now
   manage = null, // async () => { changeBooking, payUrl }: dates and extras of a site booking, link to pay the rest
   sendMessage = null, // (target, message, { staff }) => Promise, a free-text email to the guest
+  invoices = null, // createInvoiceStore(): facturas issued from the orders
+  sendInvoice = null, // (invoice, pdf, target, { sendId }) => Promise
   onSigned = async () => {}, // (signedContract) => Promise, after the PDF is stored
   onSubmitted = async () => {}, // (contract) => Promise, the guest sent the data (owner notice)
   onCancelled = async () => {}, // (contract) => Promise, an unsigned contract was cancelled
@@ -241,6 +245,18 @@ export function createContractHandlers({
   now = () => Date.now(),
 }) {
   const whoIs = (req) => staffAccess(req, { store: managers, adminToken, sessionSecret, env, now: now() });
+
+  const invoiceOrder = async (ref) => orderOf(ref, { contracts: await store.list(), bookings: await listBookings() });
+  const sendPdf = (res, pdf, name) => {
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `inline; filename="${name}"`);
+    return res.status(200).send(Buffer.from(pdf));
+  };
+  /** An invoiced booking stays as it was invoiced. */
+  const refuseInvoiced = async (booking) => {
+    if (invoices && (await findInvoice(invoices, orderOf({ bookingId: booking.id }, { contracts: await store.list(), bookings: [booking] }).keys, now())))
+      throw new ContractError("invoiced", "The booking already has an invoice", 409);
+  };
 
   /** Keeps the ministry report state on the contract (latest version). */
   async function saveSes(id, rec) {
@@ -389,6 +405,28 @@ export function createContractHandlers({
           if (!png) return reply(res, 404, { error: "No signature yet", code: "not_found" });
           res.setHeader("Content-Type", "image/png");
           return res.status(200).send(png);
+        }
+        // Invoice of an order: what is issued, or what it would say. With &pdf=1 the issued PDF.
+        if (req.query?.view === "invoice") {
+          if (!owner) return forbidden(res);
+          if (!invoices) return reply(res, 503, { error: "Not configured", code: "invoices_off" });
+          const order = await invoiceOrder({ id, bookingId: req.query.bookingId });
+          if (!order) return reply(res, 404, { error: "Not found", code: "not_found" });
+          const invoice = await findInvoice(invoices, order.keys, now());
+          if (req.query.pdf) {
+            if (!invoice) return reply(res, 404, { error: "No invoice", code: "not_found" });
+            return sendPdf(res, await buildInvoicePdf(invoice), invoiceFile(invoice));
+          }
+          return reply(res, 200, {
+            invoice,
+            problem: invoice ? null : invoiceProblem(order, now()),
+            customer: customerOf(order),
+            // A site booking has its own total; for the rest the owner confirms the amount.
+            total: order.booking ? Number(order.booking.totalWithIva) || 0 : (order.contract.priceTotal ?? null),
+            fixedTotal: !!order.booking,
+            email: order.email,
+            language: order.language,
+          });
         }
         if (id && typeof req.query?.doc === "string") {
           if (!DOC_SLOTS.includes(req.query.doc)) return reply(res, 400, { error: "Unknown document", code: "bad_doc" });
@@ -590,6 +628,7 @@ export function createContractHandlers({
         const booking = (await listBookings()).find((b) => b.id === String(body.bookingId || ""));
         if (!booking) return reply(res, 404, { error: "Not found", code: "not_found" });
         if (!canSee(staff, vehicleOf(booking))) return forbidden(res);
+        await refuseInvoiced(booking);
         const mark = { by: staff.email || "admin-token", now: now() };
         const entry = action === "payment_add" ? cleanReceived(body) : null;
         const saved = await updateBooking(bookings, booking.id, (b) =>
@@ -612,7 +651,47 @@ export function createContractHandlers({
         if (!["preview", "apply"].includes(body.step)) return reply(res, 400, { error: "Unknown step", code: "invalid_action" });
         if (contractLocked(contractOfBooking(booking, await store.list())))
           return reply(res, 409, { error: "The contract is signed", code: "contract_signed" });
+        await refuseInvoiced(booking);
         return changeBooking(booking.id, { ...body, action: body.step }, res, { by: staff.email || "admin-token", owner });
+      }
+      // Invoice (factura) for a guest who asked: draft PDF, issue with a number, email it.
+      if (action === "invoice_draft" || action === "invoice_issue" || action === "invoice_send") {
+        if (!owner) return forbidden(res);
+        if (!invoices) return reply(res, 503, { error: "Not configured", code: "invoices_off" });
+        const order = await invoiceOrder({ id: body.id, bookingId: body.bookingId });
+        if (!order) return reply(res, 404, { error: "Not found", code: "not_found" });
+        const by = staff.email || "admin-token";
+        if (action === "invoice_send") {
+          const invoice = await findInvoice(invoices, order.keys, now());
+          if (!invoice) return reply(res, 404, { error: "No invoice", code: "not_found" });
+          const sendId = String(body.sendId || "");
+          if (!/^[\w-]{16,64}$/.test(sendId)) throw new ContractError("bad_send_id", "sendId is required");
+          if (!order.email) throw new ContractError("no_email", "The order has no email");
+          if (invoice.sent.some((s) => s.sendId === sendId)) return reply(res, 200, { invoice });
+          if (!sendInvoice) return reply(res, 503, { error: "Not configured", code: "mail_off" });
+          try {
+            await sendInvoice(invoice, await buildInvoicePdf(invoice), { email: order.email, language: order.language }, { sendId });
+          } catch (err) {
+            console.error("invoice email failed:", err.message);
+            return reply(res, 502, { error: "The email was not sent", code: "mail_failed" });
+          }
+          // Already sent: a failed note must not look like a failed email.
+          const noted = await noteSent(invoices, invoice.number, { at: now(), by, to: order.email, sendId }).catch((err) => console.error(err.message));
+          return reply(res, 200, { invoice: noted || invoice });
+        }
+        const customer = cleanCustomer(body.customer);
+        const content = invoiceContent(order, { total: body.total });
+        if (action === "invoice_draft") {
+          const date = new Date(now()).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+          return sendPdf(res, await buildInvoicePdf({ date, customer, ...content }), "Factura-borrador.pdf");
+        }
+        const existing = await findInvoice(invoices, order.keys, now());
+        if (existing) return reply(res, 200, { invoice: existing, fresh: false });
+        const problem = invoiceProblem(order, now());
+        if (problem) throw new ContractError(problem, "No invoice for this order now", 409);
+        // The owner agreed to the amount on the screen, not to one that changed since.
+        if (Number(body.total) !== content.total) throw new ContractError("total_changed", "The total changed", 409);
+        return reply(res, 200, await issueInvoice(invoices, order, { customer, content, by, nowMs: now() }));
       }
       // Free-text email to the guest. The address always comes from the order itself.
       if (action === "message") {
