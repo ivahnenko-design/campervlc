@@ -119,6 +119,9 @@ export function DocScanner({
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
+    // At once: preparing a big photo takes a moment, and the old one must not be sent meanwhile.
+    onStart();
+    setState("checking");
     try {
       await handle(await fileToJpeg(file));
     } catch {

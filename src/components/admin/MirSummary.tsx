@@ -380,10 +380,16 @@ export function MirSummary({
     }
   };
 
+  // The report has not gone: the send button must be in sight, not inside a closed block.
+  const notSent = sesOn && signed && (!ses || ["needs_data", "error", "failed"].includes(ses.status));
+
   return (
-    <details className="rounded-2xl border border-border bg-surface p-4">
+    <details open={notSent} className="rounded-2xl border border-border bg-surface p-4">
       <summary className="cursor-pointer font-semibold">
         Данные для МВД (SES.HOSPEDAJES)
+        {notSent && (
+          <span className="ml-2 text-xs font-normal text-destructive">отчёт не отправлен</span>
+        )}
         {missing.length > 0 && (
           <span className="ml-2 text-xs font-normal text-destructive">
             не хватает: {missing.length}
