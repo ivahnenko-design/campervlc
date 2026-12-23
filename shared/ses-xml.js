@@ -37,8 +37,8 @@ const phone = (p) => String(p || "").replace(/[^\d+]/g, "").slice(0, 20);
 /**
  * Given name and two surnames from the full name and the surname read off the document.
  * Some documents are read with the whole name as the surname ("PETRENKO OLEKSII"):
- * then the name on the booking ("Oleksii Petrenko") tells which word is the given
- * name. If the booking does not match, the given name stays empty (staff is asked).
+ * then the name on the booking ("Oleksii Petrenko") tells where the given name
+ * starts. If the booking does not have the same words in that order, the given name stays empty (staff is asked).
  */
 export function splitName(fullName, surname, bookingName = "") {
   const full = String(fullName || "").trim().replace(/\s+/g, " ");
@@ -48,11 +48,14 @@ export function splitName(fullName, surname, bookingName = "") {
   if (sur && full.toUpperCase() === sur.toUpperCase()) {
     const words = full.split(" ");
     const key = (w) => latin(w).toUpperCase();
-    const booked = String(bookingName || "").trim().split(/\s+/).map(key).filter(Boolean);
-    const same = booked.length > 1 && booked.every((b) => words.some((w) => key(w) === b));
-    const at = same ? words.findIndex((w) => key(w) === booked[0]) : -1;
-    given = at < 0 ? "" : words[at];
-    surnames = words.filter((_, i) => i !== at);
+    const booked = String(bookingName || "").trim().split(/\s+/).map(key).join(" ");
+    // Exactly the same words with the end moved to the front, in one way only.
+    const cuts = words
+      .map((_, i) => i)
+      .filter((i) => i > 0 && [...words.slice(i), ...words.slice(0, i)].map(key).join(" ") === booked);
+    const at = cuts.length === 1 && words.every(key) && booked !== words.map(key).join(" ") ? cuts[0] : words.length;
+    given = words.slice(at).join(" ");
+    surnames = words.slice(0, at);
   } else if (sur && full.toUpperCase().endsWith(sur.toUpperCase())) {
     given = full.slice(0, full.length - sur.length).trim();
     surnames = sur.split(" ");

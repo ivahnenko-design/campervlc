@@ -25,6 +25,7 @@ test("INE code when the guest wrote the town in Cyrillic or by ear", () => {
     ["Вильяхойоса", "03570", "03139"], ["Кастельон", "12001", "12040"], ["Гандия", "46701", "46131"],
   ];
   for (const [city, pc, code] of cases) assert.equal(ineFor(city, pc), code, city);
+  assert.equal(ineFor("Гильена", "41210"), "41049", "Guillena, not Gilena");
   // Never a guess: another province, no postal code, an unknown town.
   assert.equal(ineFor("Аликанте", "46013"), "");
   assert.equal(ineFor("Аликанте"), "");

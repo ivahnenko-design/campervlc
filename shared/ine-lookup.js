@@ -26,7 +26,7 @@ const CYR = {
  * same key. Only used inside one province, and only when one town matches.
  */
 const sound = (s) =>
-  norm(String(s || "").toLowerCase().replace(/[а-яёіїєґ]/g, (c) => CYR[c] ?? ""))
+  norm(String(s || "").toLowerCase().replace(/[гґ](?=[еиіїє])/g, "gu").replace(/[а-яёіїєґ]/g, (c) => CYR[c] ?? ""))
     .replace(ARTICLES, "")
     .replace(/[^a-zñ]/g, "")
     .replace(/ñ/g, "n")

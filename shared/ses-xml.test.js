@@ -30,7 +30,13 @@ test("name split by the surname read off the document", () => {
 test("whole name read as the surname: the booking says which word is the given name", () => {
   const whole = "PETRENKO OLEKSII";
   assert.deepEqual(splitName(whole, whole, "Oleksii Petrenko"), { given: "OLEKSII", first: "PETRENKO", second: "", guessed: false });
-  assert.deepEqual(splitName("GARCIA LOPEZ ANA", "GARCIA LOPEZ ANA", "Ana García"), { given: "ANA", first: "GARCIA", second: "LOPEZ", guessed: false });
+  assert.deepEqual(splitName("GARCIA LOPEZ ANA MARIA", "GARCIA LOPEZ ANA MARIA", "Ana María García López"), { given: "ANA MARIA", first: "GARCIA", second: "LOPEZ", guessed: false });
+  // The booking has the same order, fewer or more words: where the given name ends is not known.
+  for (const [doc, booking] of [
+    [whole, "Petrenko Oleksii"], ["GARCIA LOPEZ ANA", "Ana García"], ["GARCIA LOPEZ ANA", "Garcia Ana"],
+    ["GARCIA ANA MARIA", "Ana Maria"], ["MÜLLER HANS PETER", "Hans Müller"], ["PETRENKO", "Oleksii Petrenko"],
+    ["GARCIA ANA GARCIA ANA", "Ana Garcia Ana Garcia"],
+  ]) assert.equal(splitName(doc, doc, booking).given, "", `${doc} / ${booking}`);
   // Nothing to compare with, or another person: never a guess.
   assert.equal(splitName(whole, whole, "").given, "");
   assert.equal(splitName(whole, whole, "Anna Smith").given, "");
