@@ -3,7 +3,7 @@
 // copy it. Missing values are shown in red so they can be asked for before the
 // report (deadline: 24 h after the booking/contract and 24 h after pickup).
 import { ineFor, ineName } from "../../../shared/ine-lookup.js";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { getVehicle } from "../../../shared/vehicles.js";
 import { buildSesRentalXml, extraReportName, reportName, type CheckedName } from "../../../shared/ses-xml.js";
@@ -214,6 +214,20 @@ export function MirSummary({
   const [pending, setPending] = useState({ guest: false, extra: false });
   const unchecked = pending.guest || pending.extra;
   const [busy, setBusy] = useState(false);
+  // The report has not gone: the send button must be in sight, not inside a closed block.
+  // Rentals already over and test contracts are never reported (contract-handlers.js sesSend).
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+  const reportable = !(row.endDate && row.endDate < today) && !/\bTEST\b/.test(guestName);
+  const notSent =
+    sesOn &&
+    signed &&
+    reportable &&
+    (!ses || ["needs_data", "error", "failed"].includes(ses.status));
+  // Opens by itself, never closes by itself: the answer of the ministry stays on screen.
+  const [open, setOpen] = useState(notSent);
+  useEffect(() => {
+    if (notSent) setOpen(true);
+  }, [notSent]);
   const run = async (action: "ses_send" | "ses_check") => {
     if (!onSes) return;
     setBusy(true);
@@ -380,15 +394,21 @@ export function MirSummary({
     }
   };
 
-  // The report has not gone: the send button must be in sight, not inside a closed block.
-  const notSent = sesOn && signed && (!ses || ["needs_data", "error", "failed"].includes(ses.status));
-
   return (
-    <details open={notSent} className="rounded-2xl border border-border bg-surface p-4">
+    <details
+      open={open}
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+      className="rounded-2xl border border-border bg-surface p-4"
+    >
       <summary className="cursor-pointer font-semibold">
         Данные для МВД (SES.HOSPEDAJES)
-        {notSent && (
+        {notSent && !ses && (
           <span className="ml-2 text-xs font-normal text-destructive">отчёт не отправлен</span>
+        )}
+        {sesOn && signed && ses && (
+          <span className={`ml-2 text-xs font-normal ${SES_LABEL[ses.status]?.[1] || ""}`}>
+            {SES_LABEL[ses.status]?.[0] || ses.status}
+          </span>
         )}
         {missing.length > 0 && (
           <span className="ml-2 text-xs font-normal text-destructive">
