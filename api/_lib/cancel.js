@@ -10,6 +10,7 @@
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { cancellationQuote } from "../../shared/cancellation.js";
 import { allocateRefund, paymentsOf } from "../../shared/booking-changes.js";
+import { daysUntil } from "../../shared/dates.js";
 import { issueToken, verifyToken } from "./token.js";
 import { StoreConflictError } from "./store.js";
 import { refundLockedByOther } from "./manage.js";
@@ -21,6 +22,9 @@ export const CANCEL_CODE_MAX_ATTEMPTS = 5;
 const REF_PATTERN = /^CVLC-[0-9A-Z]{4,8}$/;
 const normEmail = (v) => (typeof v === "string" ? v.trim().toLowerCase().slice(0, 160) : "");
 const normRef = (v) => (typeof v === "string" ? v.trim().toUpperCase().slice(0, 20) : "");
+
+/** From the pickup day on (Madrid) the site no longer cancels: the guest writes to us. */
+const tripStarted = (booking, nowMs) => daysUntil(booking.startDate, nowMs) <= 0;
 
 function codeHash(secret, bookingId, code) {
   return createHmac("sha256", secret).update(`cancel:${bookingId}:${code}`).digest("hex");
@@ -77,6 +81,7 @@ export function createCancelHandler({ store, stripe, secret, sendCode, sendEmail
     if (!found) return res.status(404).json({ error: "not_found" });
     const { booking, etag } = found;
     if (booking.status === "cancelled") return res.status(409).json({ error: "already_cancelled" });
+    if (tripStarted(booking, now())) return res.status(409).json({ error: "trip_started" });
     const t = now();
     const prev = booking.cancelCode;
     if (prev && t - prev.sentAt < CANCEL_CODE_RESEND_MS) {
@@ -95,6 +100,7 @@ export function createCancelHandler({ store, stripe, secret, sendCode, sendEmail
     if (!found) return res.status(404).json({ error: "not_found" });
     const { booking, etag } = found;
     if (booking.status === "cancelled") return res.status(409).json({ error: "already_cancelled" });
+    if (tripStarted(booking, now())) return res.status(409).json({ error: "trip_started" });
     const c = booking.cancelCode;
     const t = now();
     if (!c || c.exp <= t) return res.status(400).json({ error: "code_expired" });
@@ -116,6 +122,8 @@ export function createCancelHandler({ store, stripe, secret, sendCode, sendEmail
     const { booking, etag } = found;
     if (booking.status === "cancelled") return res.status(409).json({ error: "already_cancelled" });
     const lockId = `cancel-${booking.id}`;
+    // A cancellation begun before midnight, with the refund half way, may still be finished.
+    if (tripStarted(booking, t) && booking.refundLock?.changeId !== lockId) return res.status(409).json({ error: "trip_started" });
     if (refundLockedByOther(booking, lockId, t)) return res.status(409).json({ error: "busy" });
 
     // Never trust a client amount: recompute, time may have passed since lookup.

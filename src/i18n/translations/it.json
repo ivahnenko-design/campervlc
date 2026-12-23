@@ -384,6 +384,7 @@
     "form_submit": "Ricevi il codice",
     "error_not_found": "Prenotazione non trovata. Controlla numero ed email.",
     "error_already_cancelled": "Questa prenotazione è già stata cancellata.",
+    "error_trip_started": "Dal giorno del ritiro non è più possibile cancellare sul sito. Scrivici su WhatsApp: +34 624 038 085.",
     "error_refund_failed": "Non siamo riusciti a elaborare il rimborso in questo momento. Riprova o contattaci.",
     "error_generic": "Qualcosa è andato storto. Riprova.",
     "quote_title": "Conferma cancellazione",

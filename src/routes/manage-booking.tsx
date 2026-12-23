@@ -8,6 +8,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Field, inputCls } from "@/components/GuestForm";
 import { EXCLUSIVE_EXTRA_GROUPS, EXTRAS, TIME_OPTIONS, extrasFor, asksMountainTrip, parseIsoDate } from "@/utils/pricing";
+import { todayInZone } from "../../shared/dates.js";
 
 export const Route = createFileRoute("/manage-booking")({
   validateSearch: (s: Record<string, unknown>): { ref?: string; change?: string } => ({
@@ -388,7 +389,7 @@ function ManageBookingPage() {
               </section>
             )}
 
-            {booking.status !== "cancelled" && (
+            {booking.status !== "cancelled" && booking.startDate > todayInZone(Date.now()) && (
               <Link
                 to="/cancel-booking"
                 search={{ ref: booking.bookingRef }}

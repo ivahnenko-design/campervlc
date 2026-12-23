@@ -384,6 +384,7 @@
     "form_submit": "Send me a code",
     "error_not_found": "Booking not found. Check the reference and email.",
     "error_already_cancelled": "This booking has already been cancelled.",
+    "error_trip_started": "From the pickup day on, you can no longer cancel on the website. Message us on WhatsApp: +34 624 038 085.",
     "error_refund_failed": "We couldn't process the refund right now. Please try again or contact us.",
     "error_generic": "Something went wrong. Please try again.",
     "quote_title": "Confirm Cancellation",

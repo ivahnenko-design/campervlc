@@ -384,6 +384,7 @@
     "form_submit": "Code anfordern",
     "error_not_found": "Buchung nicht gefunden. Prüfe Nummer und E-Mail.",
     "error_already_cancelled": "Diese Buchung wurde bereits storniert.",
+    "error_trip_started": "Ab dem Tag der Abholung kannst du nicht mehr auf der Website stornieren. Schreib uns per WhatsApp: +34 624 038 085.",
     "error_refund_failed": "Wir konnten die Rückerstattung gerade nicht verarbeiten. Bitte versuche es erneut oder kontaktiere uns.",
     "error_generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "quote_title": "Stornierung bestätigen",

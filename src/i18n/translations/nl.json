@@ -384,6 +384,7 @@
     "form_submit": "Code ontvangen",
     "error_not_found": "Boeking niet gevonden. Controleer nummer en e-mail.",
     "error_already_cancelled": "Deze boeking is al geannuleerd.",
+    "error_trip_started": "Vanaf de dag van het ophalen kun je niet meer annuleren op de website. Stuur ons een bericht via WhatsApp: +34 624 038 085.",
     "error_refund_failed": "We konden de terugbetaling nu niet verwerken. Probeer het opnieuw of neem contact met ons op.",
     "error_generic": "Er is iets misgegaan. Probeer het opnieuw.",
     "quote_title": "Annulering bevestigen",

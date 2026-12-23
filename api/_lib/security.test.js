@@ -162,6 +162,31 @@ test("cancel: wrong codes are limited, the right one gives a quote and a cancel 
   assert.equal(saved.cancelCode, null);
 });
 
+test("cancel: from the pickup day (Madrid) the site no longer cancels", async () => {
+  const id = { bookingRef: "CVLC-ABCD", email: "guest@example.com" };
+  const midnight = Date.UTC(2026, 11, 19, 23, 0); // 20 Dec 00:00 in Madrid
+  const { handler, codes, stripe, store } = cancelSetup();
+  clock = midnight - 60_000; // still the day before
+  assert.equal((await call(handler, { action: "request", ...id })).status, 200);
+  const ok = await call(handler, { action: "lookup", ...id, code: codes[0].code });
+  assert.equal(ok.status, 200);
+  for (clock of [midnight, Date.UTC(2027, 0, 10)]) {
+    const token = issueToken("cs_test_1", clock, SECRET, "cancel");
+    for (const body of [{ action: "request", ...id }, { action: "lookup", ...id, code: codes[0].code }, { action: "confirm", token }]) {
+      const r = await call(handler, body);
+      assert.deepEqual([r.status, r.json.error], [409, "trip_started"], body.action);
+    }
+  }
+  assert.equal(codes.length, 1);
+  assert.equal(stripe.calls.refunds.length, 0);
+  assert.notEqual((await store.getBooking("cs_test_1")).booking.status, "cancelled");
+  // A cancellation begun the day before (refund half way) may still be finished.
+  const { booking, etag } = await store.getBooking("cs_test_1");
+  clock = midnight;
+  await store.saveBooking({ ...booking, refundLock: { changeId: "cancel-cs_test_1", at: new Date(midnight - 1000).toISOString() } }, { etag });
+  assert.equal((await call(handler, { action: "confirm", token: issueToken("cs_test_1", clock, SECRET, "cancel") })).status, 200);
+});
+
 test("cancel: five wrong codes lock the code", async () => {
   clock = NOW;
   const { handler, codes } = cancelSetup();

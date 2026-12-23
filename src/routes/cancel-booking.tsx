@@ -62,6 +62,7 @@ async function post(body: Record<string, unknown>) {
 const ERROR_KEYS: Record<string, string> = {
   not_found: "cancelBooking.error_not_found",
   already_cancelled: "cancelBooking.error_already_cancelled",
+  trip_started: "cancelBooking.error_trip_started",
   refund_failed: "cancelBooking.error_refund_failed",
   no_payment_intent: "cancelBooking.error_refund_failed",
   code_wrong: "cancelBooking.error_code_wrong",
