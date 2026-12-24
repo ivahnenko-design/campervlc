@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import {
   CalendarDays,
+  Caravan,
   Ellipsis,
   Euro,
   FileText,
@@ -20,6 +21,7 @@ export type Section =
   | "calendar"
   | "more"
   | "finance"
+  | "campers"
   | "register"
   | "reviews"
   | "settings";
@@ -31,14 +33,16 @@ const MAIN = [
 ] as const;
 const EXTRA = [
   { id: "finance", label: "Финансы", Icon: Euro },
+  { id: "campers", label: "Автодома", Icon: Caravan },
   { id: "register", label: "Журнал МВД", Icon: FileText },
   { id: "reviews", label: "Оценки гостей", Icon: Star },
   { id: "settings", label: "Настройки", Icon: Settings },
 ] as const;
 /** The sidebar and the drop-down list show every section by name. */
 const SECTIONS = [...MAIN, ...EXTRA];
-/** Money is for the owner only. */
-const sectionsFor = (owner: boolean) => SECTIONS.filter((s) => owner || s.id !== "finance");
+/** Money and the camper cards of the site are for the owner only. */
+const sectionsFor = (owner: boolean) =>
+  SECTIONS.filter((s) => owner || (s.id !== "finance" && s.id !== "campers"));
 /** Four buttons fit the phone's bottom bar: the rest is behind "Еще". */
 const BAR = [...MAIN, { id: "more", label: "Еще", Icon: Ellipsis }] as const;
 

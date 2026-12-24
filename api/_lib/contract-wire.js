@@ -36,6 +36,7 @@ import { createBlobStore } from "./store.js";
 import { createBlockStore } from "./blocks.js";
 import { activeHoldDays } from "./holds.js";
 import { createFinanceStore } from "./finance.js";
+import { createFleetStore, translateTexts } from "./fleet.js";
 import { readInvoice } from "./invoice-read.js";
 import { createInvoiceStore, sendInvoiceEmail } from "./invoices.js";
 import { createImportStore, gmailScript, importKey } from "./yescapa-import.js";
@@ -87,6 +88,8 @@ export const contractHandlers = createContractHandlers({
   finance: createFinanceStore(),
   feeOf,
   readInvoice: process.env.ANTHROPIC_API_KEY ? readInvoice : null,
+  fleet: createFleetStore(),
+  translate: process.env.ANTHROPIC_API_KEY ? (texts) => translateTexts(texts) : null,
   sendInvoice: sendInvoiceEmail,
   loadBasePdf,
   listBookings: (options) => createBlobStore().listBookings(options),

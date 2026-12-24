@@ -6,32 +6,46 @@ import {
   PawPrint, Images, Ruler, PackageCheck, UtensilsCrossed,
   Gift, TreePalm, Thermometer, Droplets, Baby, SquareParking, CircleCheck,
   Flame, Sparkles, Gauge } from "lucide-react";
+import type { FleetContent } from "../../shared/fleet-content.js";
 import { type Camper } from "@/data/fleet";
+import { getter, viewFromCard, viewFromCode, type CardView } from "@/lib/fleet-view";
 import { MULTI_CAMPER, useChosenCamper } from "@/lib/vehicle-choice";
 import { CitySwitch } from "./CitySwitch";
 import { Lightbox } from "./Lightbox";
 import { Img } from "./Img";
 
-export function Fleet() {
+/** `cards`: what the owner published in the admin, by camper id; without a card the code's own texts are shown. */
+export function Fleet({ cards = {} }: { cards?: Record<string, FleetContent> }) {
   const { t } = useTranslation();
   const camper = useChosenCamper();
-  const [open, setOpen] = useState<Camper | null>(null);
-  const [galleryAt, setGalleryAt] = useState<number | null>(null);
-
   return (
     <section id="fleet" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader title={MULTI_CAMPER ? t("fleet.title_multi") : t("fleet.title")} subtitle={MULTI_CAMPER ? t("fleet.subtitle_multi") : t("fleet.subtitle")} />
         {/* Several campers: the guest picks the city first (same choice as the booking calendar). */}
         <CitySwitch className="mt-8" />
-        <Showcase key={camper.id} camper={camper} onDetails={() => setOpen(camper)} onPhoto={setGalleryAt} />
+        <CamperCard key={camper.id} camper={camper} card={cards[camper.id]} />
       </div>
-
-      {open && <SpecModal camper={open} onClose={() => setOpen(null)} />}
-      {galleryAt !== null && (
-        <Lightbox photos={camper.photos} start={galleryAt} alt={camper.name} closeLabel={t("fleet.close")} onClose={() => setGalleryAt(null)} />
-      )}
     </section>
+  );
+}
+
+/** One camper with its equipment window and photo viewer. The admin shows an unpublished card with it too. */
+export function CamperCard({ camper, card }: { camper: Camper; card?: FleetContent }) {
+  const { t, i18n } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [galleryAt, setGalleryAt] = useState<number | null>(null);
+  const view = card
+    ? viewFromCard(camper, card, i18n.language)
+    : viewFromCode(camper, getter(camper.textKey, (key) => (i18n.exists(key) ? t(key) : null)));
+  return (
+    <>
+      <Showcase camper={camper} view={view} onDetails={() => setOpen(true)} onPhoto={setGalleryAt} />
+      {open && <SpecModal camper={camper} view={view} onClose={() => setOpen(false)} />}
+      {galleryAt !== null && (
+        <Lightbox photos={view.photos} start={galleryAt} alt={camper.name} closeLabel={t("fleet.close")} onClose={() => setGalleryAt(null)} />
+      )}
+    </>
   );
 }
 
@@ -45,19 +59,19 @@ function useCamperText(camper: Camper) {
 }
 
 /** Big photo with headline, booking strip, three interior tiles. */
-function Showcase({ camper, onDetails, onPhoto }: { camper: Camper; onDetails: () => void; onPhoto: (i: number) => void }) {
+function Showcase({ camper, view, onDetails, onPhoto }: { camper: Camper; view: CardView; onDetails: () => void; onPhoto: (i: number) => void }) {
   const { t, i18n } = useTranslation();
   const vt = useCamperText(camper);
   // A camper that starts later says from when; afterwards it is just "available".
   const from = camper.vehicle.availableFrom;
   const startsLater = !!from && new Date(`${from}T00:00:00`) > new Date();
-  const tiles = camper.tiles.map((tile) => ({ src: tile.src, label: vt(`showcase.${tile.labelKey}`), at: tile.at }));
-  const photos = camper.photos;
+  const tiles = view.tiles.map((tile) => ({ ...tile, label: vt(`showcase.${tile.place}`) }));
+  const photos = view.photos;
   return (
     <div className="mt-12">
       <div className="relative overflow-hidden rounded-3xl border border-border/60">
         <button type="button" onClick={() => onPhoto(0)} className="block w-full cursor-zoom-in" aria-label={t("fleet.showcase.photos", { n: photos.length })}>
-          <Img src={camper.image} alt={camper.name} loading="lazy" sizes="(min-width: 1280px) 1216px, 100vw" className="h-[340px] w-full object-cover sm:h-[460px] lg:h-[520px]" />
+          <Img src={view.image} alt={camper.name} loading="lazy" sizes="(min-width: 1280px) 1216px, 100vw" className="h-[340px] w-full object-cover sm:h-[460px] lg:h-[520px]" />
         </button>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/80 via-background/10 to-background/80" />
         <button
@@ -74,7 +88,7 @@ function Showcase({ camper, onDetails, onPhoto }: { camper: Camper; onDetails: (
               : t("fleet.available")}
           </span>
           <h3 className="font-display max-w-2xl text-3xl leading-[1.05] text-foreground text-balance sm:text-5xl lg:text-6xl">
-            {vt("showcase.headline")}
+            {view.headline}
           </h3>
           <p className="mt-3 text-sm text-foreground/85 sm:text-base">{camper.name} · {t("fleet.capacity", { n: camper.capacity })}</p>
         </div>
@@ -134,18 +148,20 @@ function EquipCard({ icon, title, items }: { icon: React.ReactNode; title: strin
   );
 }
 
-function SpecModal({ camper, onClose }: { camper: Camper; onClose: () => void }) {
+const EQUIP_ICON: Record<string, React.ReactNode> = {
+  bedKit: <BedDouble className="h-4 w-4" />,
+  kitchen: <UtensilsCrossed className="h-4 w-4" />,
+  welcome: <Gift className="h-4 w-4" />,
+  outdoor: <TreePalm className="h-4 w-4" />,
+  climate: <Thermometer className="h-4 w-4" />,
+  solar: <SunMedium className="h-4 w-4" />,
+  water: <Droplets className="h-4 w-4" />,
+  tv: <Tv className="h-4 w-4" />,
+  child: <Baby className="h-4 w-4" />,
+};
+
+function SpecModal({ camper, view, onClose }: { camper: Camper; view: CardView; onClose: () => void }) {
   const vt = useCamperText(camper);
-  const { i18n } = useTranslation();
-  // Beds and equipment differ per camper: one with its own texts shows only what it lists.
-  const has = (key: string) => !camper.textKey || i18n.exists(`${camper.textKey}.${key}`);
-  const card = (key: string, icon: React.ReactNode, items?: string) =>
-    has(`equip.${key}`) ? (
-      <EquipCard icon={icon} title={vt(`equip.${key}`)} items={items && has(`equip.${items}`) ? vt(`equip.${items}`) : undefined} />
-    ) : null;
-
-  const beds = ["specs.bed1", "specs.bed2", "specs.bed3"].filter(has).map((k) => vt(k));
-
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm" onClick={onClose}>
       <motion.div
@@ -184,36 +200,31 @@ function SpecModal({ camper, onClose }: { camper: Camper; onClose: () => void })
               <h5 className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{vt("tech.vehicle")}</h5>
               <SpecRow label={vt("tech.brand")} value={camper.vehicle.brand} />
               <SpecRow label={vt("tech.model")} value={camper.vehicle.model} />
-              <SpecRow label={vt("tech.engine")} value={vt("tech.engineValue")} />
-              <SpecRow label={vt("tech.transmission")} value={vt("tech.transmissionValue")} />
+              <SpecRow label={vt("tech.engine")} value={view.engine} />
+              <SpecRow label={vt("tech.transmission")} value={view.gearbox} />
             </div>
             <div>
               <h5 className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{vt("tech.bedsCol")}</h5>
-              {beds.map((b) => (
+              {view.beds.map((b) => (
                 <p key={b} className="border-b border-border/40 py-1.5 text-sm text-foreground last:border-0">{b}</p>
               ))}
             </div>
             <div>
               <h5 className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">{vt("tech.capacityCol")}</h5>
-              <SpecRow label={vt("tech.freshWater")} value={vt("tech.freshWaterValue")} />
-              <p className="border-b border-border/40 py-1.5 text-sm text-foreground">{vt("tech.fridge")}</p>
-              {has("tech.sockets") && <p className="py-1.5 text-sm text-foreground">{vt("tech.sockets")}</p>}
+              <SpecRow label={vt("tech.freshWater")} value={view.water} />
+              <p className="border-b border-border/40 py-1.5 text-sm text-foreground">{view.fridge}</p>
+              {view.sockets && <p className="py-1.5 text-sm text-foreground">{view.sockets}</p>}
             </div>
           </div>
 
           {/* Equipment */}
           <h4 id="equipamiento" className="mt-8 scroll-mt-4 font-display text-xl text-primary">{vt("equip.title")}</h4>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {card("bedKit", <BedDouble className="h-4 w-4" />, "bedKitItems")}
-            {card("kitchen", <UtensilsCrossed className="h-4 w-4" />, "kitchenItems")}
-            {card("welcome", <Gift className="h-4 w-4" />, "welcomeItems")}
-            {card("outdoor", <TreePalm className="h-4 w-4" />, "outdoorItems")}
-            {card("climate", <Thermometer className="h-4 w-4" />, "climateItems")}
-            {card("solar", <SunMedium className="h-4 w-4" />)}
-            {card("water", <Droplets className="h-4 w-4" />)}
-            {card("tv", <Tv className="h-4 w-4" />)}
-            {card("child", <Baby className="h-4 w-4" />)}
-            {card("pet", <PawPrint className="h-4 w-4" />)}
+            {view.equip.map((e, i) => (
+              <EquipCard key={i} icon={EQUIP_ICON[e.icon] ?? <CircleCheck className="h-4 w-4" />} title={e.title} items={e.text ?? undefined} />
+            ))}
+            {/* The price of a pet lives with the other prices, not in the owner's card. */}
+            <EquipCard icon={<PawPrint className="h-4 w-4" />} title={vt("equip.pet")} />
           </div>
 
           {/* Free inclusions */}

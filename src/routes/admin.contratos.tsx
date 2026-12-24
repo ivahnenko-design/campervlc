@@ -23,6 +23,7 @@ import { ReceivedDialog, type Received } from "@/components/admin/ReceivedDialog
 import { TodayScreen } from "@/components/admin/TodayScreen";
 import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-orders";
 import { RentalRegister } from "@/components/admin/RentalRegister";
+import { CampersScreen } from "@/components/admin/CampersScreen";
 import { FinanceScreen, type FinanceFilter } from "@/components/admin/FinanceScreen";
 import { GuestReviews } from "@/components/admin/GuestReviews";
 import { createFileRoute } from "@tanstack/react-router";
@@ -263,7 +264,8 @@ function Admin() {
   const [hashSection, setSection] = useState<Section>("today");
   const [financeFilter, setFinanceFilter] = useState<FinanceFilter>({ month: "", vehicleId: "" });
   // The money is for the owner: a manager with this address sees the first screen.
-  const section = hashSection === "finance" && me?.role !== "owner" ? "today" : hashSection;
+  const ownerOnly = hashSection === "finance" || hashSection === "campers";
+  const section = ownerOnly && me?.role !== "owner" ? "today" : hashSection;
   const [rows, setRows] = useState<Row[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(false);
@@ -1146,6 +1148,7 @@ function Admin() {
       true,
     );
   }
+  if (section === "campers") return inShell(<CampersScreen api={api} />, true);
   if (section === "register") {
     return inShell(
       <RentalRegister

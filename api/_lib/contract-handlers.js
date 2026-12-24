@@ -2,6 +2,7 @@
 // a contract for a booking, e.g. from Yescapa, resend the link, download the
 // signed PDF) and the guest endpoint behind /sign/:token (read, email code, sign).
 // Dependencies are injected so tests run without Blob, Resend or the network.
+import { changeFleet, cleanTranslationRequest, fleetView, savePhoto } from "./fleet.js";
 import { madridInstant } from "./contract-auto.js";
 import {
   storedSignatureOf,
@@ -230,6 +231,8 @@ export function createContractHandlers({
   finance = null, // createFinanceStore(): expenses and Yescapa payouts typed in by the owner
   feeOf = null, // (paymentIntentId) => euros Stripe kept, or null
   readInvoice = null, // ({ bytes, type }) => { seller, date, total, number } | null
+  fleet = null, // createFleetStore(): photos and texts of the camper cards
+  translate = null, // (russian texts) => the same texts in the 7 site languages
   sendInvoice = null, // (invoice, pdf, target, { sendId }) => Promise
   onSigned = async () => {}, // (signedContract) => Promise, after the PDF is stored
   onSubmitted = async () => {}, // (contract) => Promise, the guest sent the data (owner notice)
@@ -422,6 +425,11 @@ export function createContractHandlers({
           if (!png) return reply(res, 404, { error: "No signature yet", code: "not_found" });
           res.setHeader("Content-Type", "image/png");
           return res.status(200).send(png);
+        }
+        if (req.query?.view === "fleet") {
+          if (!owner) return forbidden(res);
+          if (!fleet) return reply(res, 503, { error: "Not configured", code: "fleet_off" });
+          return reply(res, 200, await fleetView(fleet, req.query.vehicle));
         }
         if (req.query?.view === "finance") {
           if (!owner) return forbidden(res);
@@ -748,6 +756,25 @@ export function createContractHandlers({
         // The owner agreed to the amount on the screen, not to one that changed since.
         if (Number(body.total) !== content.total) throw new ContractError("total_changed", "The total changed", 409);
         return reply(res, 200, await issueInvoice(invoices, order, { customer, content, by, nowMs: now() }));
+      }
+      // The camper cards of the home page («Автодома»).
+      if (typeof action === "string" && action.startsWith("fleet_")) {
+        if (!owner) return forbidden(res);
+        if (!fleet) return reply(res, 503, { error: "Not configured", code: "fleet_off" });
+        if (action === "fleet_photo") return reply(res, 200, { photo: await savePhoto(fleet, body) });
+        if (action === "fleet_translate") {
+          const texts = cleanTranslationRequest(body.texts);
+          if (!translate) return reply(res, 503, { error: "Not configured", code: "translate_off" });
+          try {
+            return reply(res, 200, { texts: await translate(texts) });
+          } catch (err) {
+            console.error("translation failed:", err.message);
+            return reply(res, 502, { error: "No translation", code: "translate_failed" });
+          }
+        }
+        if (["fleet_draft", "fleet_publish", "fleet_undo"].includes(action)) {
+          return reply(res, 200, await changeFleet(fleet, body, { nowMs: now(), by: staff.email || "admin-token" }));
+        }
       }
       // A photo or a PDF of an expense: kept as it is, and read for the owner to check.
       if (action === "finance_file") {

@@ -1,5 +1,6 @@
 import type { ImgHTMLAttributes } from "react";
 import variants from "@/data/image-variants.json";
+import { UPLOADED, copyWidths, photoUrl } from "../../shared/fleet-content.js";
 
 /**
  * A site photo with its responsive copies: AVIF and WebP at the widths
@@ -20,6 +21,15 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "srcSet"> & {
 };
 
 export function Img({ src, sizes = "100vw", width, height, decoding = "async", ...rest }: Props) {
+  // Uploaded in the admin: JPEG copies made on the owner's device.
+  const up = UPLOADED.exec(src);
+  if (up) {
+    const own = Number(up[2]);
+    const srcSet = [...copyWidths(own), own].map((w) => `${photoUrl(up[1], w)} ${w}w`).join(", ");
+    return (
+      <img src={src} srcSet={srcSet} sizes={sizes} width={width} height={height} decoding={decoding} {...rest} />
+    );
+  }
   const v = VARIANTS[src];
   if (!v) return <img src={src} width={width} height={height} decoding={decoding} {...rest} />;
   const set = (ext: string) =>
