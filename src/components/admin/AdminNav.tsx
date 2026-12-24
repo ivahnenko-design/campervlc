@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import {
   CalendarDays,
+  ChartColumn,
   Caravan,
   Ellipsis,
   Euro,
@@ -22,6 +23,7 @@ export type Section =
   | "more"
   | "finance"
   | "campers"
+  | "stats"
   | "register"
   | "reviews"
   | "settings";
@@ -33,6 +35,7 @@ const MAIN = [
 ] as const;
 const EXTRA = [
   { id: "finance", label: "Финансы", Icon: Euro },
+  { id: "stats", label: "Статистика", Icon: ChartColumn },
   { id: "campers", label: "Автодома", Icon: Caravan },
   { id: "register", label: "Журнал МВД", Icon: FileText },
   { id: "reviews", label: "Оценки гостей", Icon: Star },
@@ -40,9 +43,9 @@ const EXTRA = [
 ] as const;
 /** The sidebar and the drop-down list show every section by name. */
 const SECTIONS = [...MAIN, ...EXTRA];
-/** Money and the camper cards of the site are for the owner only. */
-const sectionsFor = (owner: boolean) =>
-  SECTIONS.filter((s) => owner || (s.id !== "finance" && s.id !== "campers"));
+export const OWNER_ONLY: Section[] = ["finance", "stats", "campers"];
+/** Money, its statistics and the camper cards of the site are for the owner only. */
+const sectionsFor = (owner: boolean) => SECTIONS.filter((s) => owner || !OWNER_ONLY.includes(s.id));
 /** Four buttons fit the phone's bottom bar: the rest is behind "Еще". */
 const BAR = [...MAIN, { id: "more", label: "Еще", Icon: Ellipsis }] as const;
 

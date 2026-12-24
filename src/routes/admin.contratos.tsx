@@ -6,6 +6,7 @@ import {
   btnPrimary,
   focusRing,
   madridToday,
+  OWNER_ONLY,
   nights,
   panel,
   sectionOfHash,
@@ -23,6 +24,7 @@ import { ReceivedDialog, type Received } from "@/components/admin/ReceivedDialog
 import { TodayScreen } from "@/components/admin/TodayScreen";
 import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-orders";
 import { RentalRegister } from "@/components/admin/RentalRegister";
+import { StatsScreen, type StatsFilter } from "@/components/admin/StatsScreen";
 import { CampersScreen } from "@/components/admin/CampersScreen";
 import { FinanceScreen, type FinanceFilter } from "@/components/admin/FinanceScreen";
 import { GuestReviews } from "@/components/admin/GuestReviews";
@@ -262,10 +264,10 @@ function Admin() {
   const [showToken, setShowToken] = useState(false);
   const [remember, setRemember] = useState(true);
   const [hashSection, setSection] = useState<Section>("today");
+  const [statsFilter, setStatsFilter] = useState<StatsFilter>({ period: "", vehicleId: "" });
   const [financeFilter, setFinanceFilter] = useState<FinanceFilter>({ month: "", vehicleId: "" });
   // The money is for the owner: a manager with this address sees the first screen.
-  const ownerOnly = hashSection === "finance" || hashSection === "campers";
-  const section = ownerOnly && me?.role !== "owner" ? "today" : hashSection;
+  const section = OWNER_ONLY.includes(hashSection) && me?.role !== "owner" ? "today" : hashSection;
   const [rows, setRows] = useState<Row[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(false);
@@ -1145,6 +1147,45 @@ function Admin() {
         canOpen={(key) => orders.some((o) => o.key === key)}
         onOpen={setOrder}
       />,
+      true,
+    );
+  }
+  if (section === "stats") {
+    // Half of the data would give numbers that look right: better none.
+    if (!loadError && !loading && (bookingsFailed || blocksState === "failed")) {
+      return inShell(
+        <main className="mx-auto min-h-screen max-w-3xl space-y-4 px-4 pb-28 pt-4">
+          <h1 className="font-display text-2xl">Статистика</h1>
+          <p role="alert" className="text-sm text-destructive">
+            Не все данные загрузились, поэтому цифр нет.
+          </p>
+          <button
+            type="button"
+            className={btn}
+            onClick={() => {
+              void load();
+              void loadBlocks();
+            }}
+          >
+            Загрузить еще раз
+          </button>
+        </main>,
+        true,
+      );
+    }
+    return inShell(
+      waiting && (loadError || loading || blocksState === "loading") ? (
+        <main className="px-4 py-6">{waiting}</main>
+      ) : (
+        <StatsScreen
+          api={api}
+          orders={orders}
+          blocks={blocks}
+          vehicleIds={myVehicles.map((v) => v.id)}
+          filter={statsFilter}
+          onFilter={setStatsFilter}
+        />
+      ),
       true,
     );
   }
