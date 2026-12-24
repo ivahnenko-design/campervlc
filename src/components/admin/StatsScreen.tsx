@@ -290,7 +290,7 @@ export function StatsScreen({
               key={x.source}
               title={SOURCES[x.source] || x.source}
               note={`${rentalsText(x.rentals)}, ${nightsText(x.nights)}`}
-              value={euros(x.money)}
+              value={money === "ok" && !x.money ? "не вписано" : euros(x.money)}
               valueNote={
                 x.perNight !== null && money === "ok" ? `${euro(x.perNight)} за ночь` : undefined
               }
