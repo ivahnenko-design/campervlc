@@ -206,7 +206,7 @@ function Campers({ api }: { api: Api }) {
   /**
    * One request at a time: the version (`etag`) of the answer is needed for the next one.
    * After a refusal or a lost answer the card is read again: what was sent may be there already.
-   * Resolves to the saved state, or null; `fresh` then holds what another window saved.
+   * `fresh` holds what another window saved in the meantime.
    */
   async function send(
     label: string,
@@ -251,8 +251,9 @@ function Campers({ api }: { api: Api }) {
         setError(say(err));
         return changed ? { ok: false, fresh } : { ok: false };
       } catch {
-        if (!changed && action === "fleet_draft") lost.current = content;
-        setError(say(changed ? err : null));
+        // Unknown whether it was saved: the next try compares with what is there.
+        if (action === "fleet_draft") lost.current = content;
+        setError(say(null));
         return { ok: false };
       }
     } finally {
