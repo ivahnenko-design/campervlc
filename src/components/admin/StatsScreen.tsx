@@ -69,6 +69,8 @@ export function StatsScreen({
   api,
   orders,
   blocks,
+  imports,
+  importsFailed,
   vehicleIds,
   filter,
   onFilter,
@@ -76,6 +78,9 @@ export function StatsScreen({
   api: Api;
   orders: StatOrder[];
   blocks: Closed[];
+  /** Yescapa bookings from the mail that wait for "Проверить". */
+  imports: { vehicleId?: string | null; parsed: { startDate?: string; endDate?: string } }[];
+  importsFailed: boolean;
   vehicleIds: string[];
   filter: StatsFilter;
   onFilter: (next: StatsFilter) => void;
@@ -105,13 +110,17 @@ export function StatsScreen({
     orders,
     blocks,
     moves,
+    pending: imports.flatMap(({ vehicleId = null, parsed: { startDate, endDate } }) =>
+      startDate ? [{ vehicleId, start: startDate, end: endDate || startDate }] : [],
+    ),
     vehicleIds: filter.vehicleId ? [filter.vehicleId] : vehicleIds,
     period,
     today,
   };
   const s = statsOf(input);
   const yearAgo = isMonth ? statsOf({ ...input, period: shiftPeriod(period, -12) }) : null;
-  const gaps = isMonth ? gapsOf(input) : [];
+  const gaps = isMonth && !importsFailed ? gapsOf(input) : [];
+  const unpaid = Object.values(s.unpaid).reduce((a, b) => a + b, 0);
   const euros = (n: number | null) => (money === "ok" && n !== null ? euro(n) : "—");
   const orderCount = s.rentals + s.cancelled;
 
@@ -221,11 +230,17 @@ export function StatsScreen({
           </button>
         </div>
       )}
-      {s.unpaid > 0 && money === "ok" && (
-        <p className="text-sm text-amber-500">
-          Не все деньги вписаны: {rentalsText(s.unpaid)}. В цену за ночь они не входят. Впишите
-          выплату Yescapa или остаток в «Финансах».
-        </p>
+      {unpaid > 0 && money === "ok" && (
+        <div className="space-y-1 text-sm text-amber-500">
+          <p>Не все деньги вписаны: {rentalsText(unpaid)}. В цену за ночь они не входят.</p>
+          {!!s.unpaid.yescapa && <p>Yescapa, {s.unpaid.yescapa}: впишите выплату в «Финансах».</p>}
+          {!!s.unpaid.web && (
+            <p>Сайт, {s.unpaid.web}: откройте заказ и нажмите «Остаток получен».</p>
+          )}
+          {!!s.unpaid.other && (
+            <p>Вписаны вручную, {s.unpaid.other}: в договоре нужны сумма и подпись.</p>
+          )}
+        </div>
       )}
 
       {!isMonth && (
@@ -281,6 +296,18 @@ export function StatsScreen({
             />
           ))}
         </List>
+      )}
+      {isMonth && importsFailed && (
+        <p role="alert" className="text-sm text-destructive">
+          Новые брони Yescapa не загрузились, поэтому свободных дней здесь нет. Обновите страницу.
+        </p>
+      )}
+      {gaps.length > 0 && (
+        <p className="text-sm text-muted-foreground">
+          Дни, занятые только в Yescapa, здесь не видны, если бронь не перенесена в админку.
+          {imports.length > 0 &&
+            ` Броней Yescapa ждут проверки: ${imports.length}. Их дни свободными не считаются.`}
+        </p>
       )}
 
       {s.sources.length > 0 && (

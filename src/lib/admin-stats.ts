@@ -19,6 +19,8 @@ export interface Input {
   blocks: Closed[];
   /** Movements of "Финансы"; null when they could not be loaded. */
   moves: Move[] | null;
+  /** Yescapa bookings from the mail that wait for a check; camper null = not recognised. */
+  pending?: { vehicleId: string | null; start: string; end: string }[];
   vehicleIds: string[];
   /** "2027" or "2027-08". */
   period: string;
@@ -40,8 +42,8 @@ export interface Stats {
   pct: number | null;
   money: number;
   perNight: number | null;
-  /** Rentals that began, but their money is not known or not all of it came. */
-  unpaid: number;
+  /** By source: rentals that began, but their money is not known or not all of it came. */
+  unpaid: Record<string, number>;
   rentals: number;
   avgNights: number | null;
   cancelled: number;
@@ -89,9 +91,23 @@ function takenDays(orders: StatOrder[], blocks: Closed[], vehicleId: string): Se
   return days;
 }
 
+const refOf = (o: StatOrder) => o.booking?.bookingRef || o.row?.bookingRef || "";
+/** The same rental written twice: one camper and one booking number, or one guest and start. */
+function sameOrder(a: StatOrder, b: StatOrder): boolean {
+  if (a.vehicleId !== b.vehicleId) return false;
+  if (refOf(a) && refOf(a) === refOf(b)) return true;
+  return a.start === b.start && a.name.trim().toLowerCase() === b.name.trim().toLowerCase();
+}
+
 /** Money of a rental in euros, and whether all of it is there. */
-function moneyOf(o: StatOrder, moves: Move[]): { money: number; full: boolean } {
-  const keys = [o.row?.id, o.booking?.id].filter(Boolean);
+function moneyOf(
+  o: StatOrder,
+  moves: Move[],
+  orders: StatOrder[],
+): { money: number; full: boolean } {
+  // A contract made anew: the payout may be written on the cancelled one.
+  const old = orders.filter((x) => x.cancelled && sameOrder(x, o));
+  const keys = [o, ...old].flatMap((x) => [x.row?.id, x.booking?.id]).filter(Boolean);
   const own = moves.filter(
     (m) => m.kind !== "expense" && !m.voided && m.rentalKey && keys.includes(m.rentalKey),
   );
@@ -101,19 +117,13 @@ function moneyOf(o: StatOrder, moves: Move[]): { money: number; full: boolean } 
 
 /** Cancelled orders of the period; one that was made again, or is listed twice, counts once. */
 function cancelledOf(orders: StatOrder[], from: string, to: string): number {
-  const same = (a: StatOrder, b: StatOrder) => {
-    const ref = (o: StatOrder) => o.booking?.bookingRef || o.row?.bookingRef || "";
-    if (a.vehicleId !== b.vehicleId) return false;
-    if (ref(a) && ref(a) === ref(b)) return true;
-    return a.start === b.start && a.name.trim().toLowerCase() === b.name.trim().toLowerCase();
-  };
   const gone = orders.filter((o) => o.cancelled && !isTest(o.name));
   return gone.filter(
     (o, i) =>
       o.start >= from &&
       o.start < to &&
-      !orders.some((x) => isRental(x) && same(x, o)) &&
-      !gone.slice(0, i).some((x) => same(x, o)),
+      !orders.some((x) => isRental(x) && sameOrder(x, o)) &&
+      !gone.slice(0, i).some((x) => sameOrder(x, o)),
   ).length;
 }
 
@@ -129,7 +139,17 @@ const ranked = (keys: string[]): [string, number][] => {
 export function statsOf({ orders, blocks, moves, vehicleIds, period, today }: Input): Stats {
   const [from, to] = periodRange(period);
   const mine = orders.filter((o) => vehicleIds.includes(o.vehicleId));
-  const rentals = mine.filter(isRental);
+  // Two live contracts of one booking are one rental: the one that holds the booking stays.
+  const rentals = mine
+    .filter(isRental)
+    .sort((a, b) => Number(!!b.booking) - Number(!!a.booking))
+    .filter(
+      (o, i, all) =>
+        !refOf(o) ||
+        !all
+          .slice(0, i)
+          .some((x) => sameOrder(x, o) && refOf(x) === refOf(o) && x.start === o.start),
+    );
 
   // Nights per camper as sets of dates: two orders on one night are still one night.
   let nights = 0;
@@ -157,7 +177,7 @@ export function statsOf({ orders, blocks, moves, vehicleIds, period, today }: In
   }
 
   const sources = new Map<string, Source & { fullMoney: number; fullNights: number }>();
-  let unpaid = 0;
+  const unpaid: Record<string, number> = {};
   for (const o of rentals) {
     const n = nightsIn(o, from, to);
     if (!n) continue;
@@ -174,13 +194,13 @@ export function statsOf({ orders, blocks, moves, vehicleIds, period, today }: In
     s.nights += n;
     if (o.start >= from) s.rentals += 1;
     if (!moves) continue;
-    const { money, full } = moneyOf(o, moves);
+    const { money, full } = moneyOf(o, moves, mine);
     const part = (money * n) / between(o.start, o.end);
     s.money += part;
     if (full) {
       s.fullMoney += part;
       s.fullNights += n;
-    } else if (o.start <= today) unpaid += 1;
+    } else if (o.start <= today) unpaid[o.source] = (unpaid[o.source] || 0) + 1;
   }
   const list = [...sources.values()].sort((a, b) => b.nights - a.nights);
   const sum = (pick: (s: (typeof list)[number]) => number) => list.reduce((n, s) => n + pick(s), 0);
@@ -240,12 +260,15 @@ export interface Gap {
 const LOOK_AHEAD = 60;
 
 /** Free gaps of a month from tomorrow on, with their real ends, also outside the month. */
-export function gapsOf({ orders, blocks, vehicleIds, period, today }: Input): Gap[] {
+export function gapsOf({ orders, blocks, pending = [], vehicleIds, period, today }: Input): Gap[] {
   const [first, to] = periodRange(period);
   const begin = max(first, addDays(today, 1));
   const gaps: Gap[] = [];
   for (const vehicleId of vehicleIds) {
-    const taken = takenDays(orders, blocks, vehicleId);
+    const waiting = pending
+      .filter((p) => !p.vehicleId || p.vehicleId === vehicleId)
+      .map((p) => ({ vehicleId, startDate: p.start, endDate: p.end }));
+    const taken = takenDays(orders, [...blocks, ...waiting], vehicleId);
     let d = begin;
     while (d < to) {
       if (taken.has(d)) {

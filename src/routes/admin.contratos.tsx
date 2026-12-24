@@ -1159,14 +1159,7 @@ function Admin() {
           <p role="alert" className="text-sm text-destructive">
             Не все данные загрузились, поэтому цифр нет.
           </p>
-          <button
-            type="button"
-            className={btn}
-            onClick={() => {
-              void load();
-              void loadBlocks();
-            }}
-          >
+          <button type="button" className={btn} onClick={() => void load()}>
             Загрузить еще раз
           </button>
         </main>,
@@ -1181,6 +1174,8 @@ function Admin() {
           api={api}
           orders={orders}
           blocks={blocks}
+          imports={imports}
+          importsFailed={importsFailed}
           vehicleIds={myVehicles.map((v) => v.id)}
           filter={statsFilter}
           onFilter={setStatsFilter}

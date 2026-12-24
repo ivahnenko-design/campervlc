@@ -197,7 +197,21 @@ export function buildOrders<R extends OrderRow, B extends OrderBooking>(input: {
     const b =
       bookings.find((x) => x.status !== "cancelled" && contractFor(rows, x)?.id === r.id) || null;
     const returned = actaStatus[`${r.id}-checkout`] === "signed";
-    const cancelled = r.status === "cancelled";
+    // The guest cancelled on the site: only the booking knows, its contract stays as it was.
+    const dropped =
+      r.status !== "cancelled" &&
+      !b &&
+      !returned &&
+      actaStatus[`${r.id}-checkin`] !== "signed" &&
+      !!r.bookingRef &&
+      bookings.some(
+        (x) =>
+          x.status === "cancelled" &&
+          x.bookingRef === r.bookingRef &&
+          x.vehicleId === r.vehicleId &&
+          x.startDate === r.startDate,
+      );
+    const cancelled = dropped || r.status === "cancelled";
     list.push({
       key: r.id,
       row: r,
@@ -211,10 +225,11 @@ export function buildOrders<R extends OrderRow, B extends OrderBooking>(input: {
       source: r.source === "web" || r.source === "yescapa" ? r.source : "other",
       total: r.priceTotal ?? b?.totalWithIva ?? null,
       remaining: cancelled || returned ? null : (b?.remainingAmount ?? null),
-      badge: returned ? "Завершён" : STATUS_LABEL[r.status],
-      tone: returned ? "muted" : STATUS_TONE[r.status],
-      hint: hintOf(r, returned, today),
+      badge: returned ? "Завершён" : dropped ? "Бронь отменена" : STATUS_LABEL[r.status],
+      tone: returned || dropped ? "muted" : STATUS_TONE[r.status],
+      hint: dropped ? "Бронь на сайте отменена, договор остался" : hintOf(r, returned, today),
       given:
+        !dropped &&
         r.status === "signed" &&
         (r.startDate <= today || actaStatus[`${r.id}-checkin`] === "signed"),
       returned,

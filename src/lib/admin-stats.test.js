@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { buildOrders } from "./admin-orders.ts";
 import { count, gapsOf, periodRange, shiftPeriod, statsOf } from "./admin-stats.ts";
 
 const A = "vlc-yearling";
@@ -68,16 +69,16 @@ test("price per night: only rentals paid in full, refunds and crossed out lines 
   }));
   assert.equal(s.money, 1800);
   assert.equal(s.perNight, 1400 / 9);
-  assert.equal(s.unpaid, 2);
+  assert.deepEqual(s.unpaid, { web: 1, yescapa: 1 });
   assert.deepEqual(s.sources.map((x) => [x.source, x.rentals, x.nights, x.money, x.perNight]), [["web", 2, 10, 1400, 200], ["yescapa", 2, 9, 400, 100]]);
 });
 
 test("a rental that has not begun is not called unpaid; without finance there is no money", () => {
   const orders = [order("x", "2027-08-01", "2027-08-06")];
-  assert.equal(statsOf(run({ orders, today: "2027-07-31" })).unpaid, 0);
-  assert.equal(statsOf(run({ orders, today: "2027-08-01" })).unpaid, 1);
+  assert.equal(statsOf(run({ orders, today: "2027-07-31" })).unpaid.yescapa, undefined);
+  assert.equal(statsOf(run({ orders, today: "2027-08-01" })).unpaid.yescapa, 1);
   const s = statsOf(run({ orders, moves: null }));
-  assert.deepEqual([s.money, s.perNight, s.unpaid], [0, null, 0]);
+  assert.deepEqual([s.money, s.perNight, s.unpaid], [0, null, {}]);
 });
 
 test("a contract with its booking finds the money of both", () => {
@@ -132,6 +133,37 @@ test("free gaps: begin tomorrow, know closed days, end after 60 days; no gaps in
   assert.deepEqual(gaps({ today: "2027-09-01" }), []);
   // The gap that began the month before is shown whole, the cancelled order does not end it.
   assert.deepEqual(gaps({ orders: [order("x", "2027-07-10", "2027-07-28"), order("n", "2027-08-02", "2027-08-31"), order("g", "2027-07-30", "2027-07-31", { cancelled: true })] }), [["2027-07-29", "2027-08-01", 3, false]]);
+});
+
+test("free gaps: exactly the minimum can be sold, a TEST guest still takes the days", () => {
+  const o = [order("x", "2027-07-20", "2027-08-08"), order("Ana TEST", "2027-08-14", "2027-09-20")];
+  const [[, , nights, sells]] = gaps({ orders: o });
+  assert.deepEqual([nights, sells], [4, false]);
+  assert.deepEqual(gaps({ orders: [o[0], order("y", "2027-08-15", "2027-09-20")] }), [["2027-08-09", "2027-08-14", 5, true]]);
+});
+
+test("free gaps: Yescapa bookings waiting for a check take their days", () => {
+  const p = { start: "2027-08-05", end: "2027-08-31" };
+  const from = (vehicleId) => gaps({ today: "2027-07-31", pending: [{ ...p, vehicleId }] })[0].slice(0, 2);
+  assert.deepEqual(from(A), ["2027-08-01", "2027-08-04"]);
+  assert.deepEqual(from(null), ["2027-08-01", "2027-08-04"]);
+  assert.deepEqual(from(B), ["2027-08-01", "2027-09-30"]);
+});
+
+test("a cancelled site booking with a live contract, through the real order list", () => {
+  const row = { id: "c1", vehicleId: A, status: "submitted", guestName: "Eva", email: "e@example.com", phone: "", source: "web", bookingRef: "CR-9", startDate: "2027-08-01", endDate: "2027-08-06", language: "es" };
+  const b = { id: "k9", vehicleId: A, bookingRef: "CR-9", status: "cancelled", guestName: "Eva", guestEmail: "e@example.com", startDate: "2027-08-01", endDate: "2027-08-06", remainingAmount: 0 };
+  const s = statsOf(run({ orders: buildOrders({ rows: [row], bookings: [b], actaStatus: {}, today: "2027-08-10" }) }));
+  assert.deepEqual([s.nights, s.rentals, s.cancelled, s.unpaid], [0, 0, 1, {}]);
+});
+
+test("one booking with two live contracts is one rental; a payout on the remade contract is found", () => {
+  const twin = order("c2", "2027-08-01", "2027-08-06", { source: "web", row: { id: "c2", bookingRef: "CR-a", language: "es" } });
+  const s = statsOf(run({ orders: [twin, web("a", "2027-08-01", "2027-08-06")], moves: [paid("a", 500)] }));
+  assert.deepEqual([s.nights, s.rentals, s.perNight, s.unpaid], [5, 1, 100, {}]);
+  const old = order("Ana", "2027-08-01", "2027-08-06", { key: "o", cancelled: true, row: { id: "o" } });
+  const again = order("Ana", "2027-08-01", "2027-08-06", { key: "n", row: { id: "n" } });
+  assert.equal(statsOf(run({ orders: [old, again], moves: [paid("o", 500)] })).perNight, 100);
 });
 
 test("Russian counting words", () => {

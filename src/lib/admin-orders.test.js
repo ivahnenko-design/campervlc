@@ -456,6 +456,24 @@ test("buildOrders: a cancelled booking is not tied to a live contract", () => {
   assert.equal(list[0].total, null);
 });
 
+test("buildOrders: the guest cancelled on the site, the contract is still there", () => {
+  const c = row({ source: "web", bookingRef: "CR-1", status: "submitted", startDate: TODAY });
+  const off = booking({ status: "cancelled", startDate: TODAY });
+  const [o, ...rest] = build([c], [off]);
+  assert.equal(rest.length, 0);
+  assert.deepEqual([o.cancelled, o.todo, o.given, o.remaining, o.badge], [true, false, false, null, "Бронь отменена"]);
+  assert.deepEqual(tasksOf([o], [], TODAY), []);
+  // Signed and begun by date, but never handed over: cancelled too.
+  assert.deepEqual(build([{ ...c, status: "signed" }], [off]).map((x) => [x.cancelled, x.given]), [[true, false]]);
+  // The camper is with the guest: the rental goes on.
+  assert.equal(build([{ ...c, status: "signed" }], [off], { "c1-checkin": "signed" })[0].cancelled, false);
+  // Booked again under the same number, another camper, other dates, no number.
+  assert.equal(build([c], [off, booking({ id: "k2", startDate: TODAY })])[0].cancelled, false);
+  assert.equal(build([c], [{ ...off, vehicleId: "van-b" }])[0].cancelled, false);
+  assert.equal(build([c], [{ ...off, startDate: day(1) }])[0].cancelled, false);
+  assert.equal(build([{ ...c, bookingRef: "" }], [{ ...off, bookingRef: "" }])[0].cancelled, false);
+});
+
 test("buildOrders: without a contract price the total comes from the booking", () => {
   const [o] = build([row({ bookingRef: "CR-1", priceTotal: null })], [booking()]);
   assert.equal(o.total, 900);
