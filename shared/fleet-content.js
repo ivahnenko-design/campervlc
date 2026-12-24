@@ -24,11 +24,12 @@ const fail = (field) => {
   throw Object.assign(new Error(`Bad camper card: ${field}`), { field });
 };
 
-const line = (s) =>
+/** One line of text: straight quotes, no line breaks; the hard space of "1 281 €" stays. */
+export const line = (s) =>
   String(s ?? "")
     .replace(/[\u201c\u201d]/g, '"')
     .replace(/[\u2018\u2019]/g, "'")
-    .replace(/[\u0000-\u001f\u007f\s]+/g, " ")
+    .replace(/(?:[\u0000-\u001f\u007f]|[^\S\u00a0\u202f])+/g, " ")
     .trim();
 
 /** Most photos and beds of one card. */
@@ -111,7 +112,7 @@ export const sameCard = (a, b) => {
 export const withRussian = (text, ru) => (text && text.ru === line(ru) ? text : { ru: line(ru) });
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const ordered = (text) => text && FLEET_LANGS.map((l) => text[l] || "");
+export const ordered = (text) => text && FLEET_LANGS.map((l) => text[l] || "");
 
 /** How many things differ from what the site shows: photos count as one. */
 export function countChanges(now, site) {

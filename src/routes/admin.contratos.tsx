@@ -25,6 +25,7 @@ import { TodayScreen } from "@/components/admin/TodayScreen";
 import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-orders";
 import { RentalRegister } from "@/components/admin/RentalRegister";
 import { StatsScreen, type StatsFilter } from "@/components/admin/StatsScreen";
+import { ArticlesScreen } from "@/components/admin/ArticlesScreen";
 import { CampersScreen } from "@/components/admin/CampersScreen";
 import { FinanceScreen, type FinanceFilter } from "@/components/admin/FinanceScreen";
 import { GuestReviews } from "@/components/admin/GuestReviews";
@@ -1185,6 +1186,7 @@ function Admin() {
     );
   }
   if (section === "campers") return inShell(<CampersScreen api={api} />, true);
+  if (section === "articles") return inShell(<ArticlesScreen api={api} />, true);
   if (section === "register") {
     return inShell(
       <RentalRegister

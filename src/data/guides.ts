@@ -6,6 +6,7 @@ import it from "../../content/guides/it.json";
 import nl from "../../content/guides/nl.json";
 import ru from "../../content/guides/ru.json";
 import uk from "../../content/guides/uk.json";
+import type { GuidePhoto } from "@/data/guide-photos";
 import type { LanguageCode } from "@/i18n/language";
 
 export interface GuideSection {
@@ -13,7 +14,7 @@ export interface GuideSection {
   paragraphs: string[];
   list?: string[];
   /** Photo code from src/data/guide-photos.ts, shown after the section text. */
-  image?: string;
+  image?: string | GuidePhoto;
   /** Internal links shown after the section text: site path (e.g. "/rutas/andalucia") and anchor text. */
   links?: { href: string; text: string }[];
 }
@@ -22,7 +23,7 @@ export interface Guide {
   metaDescription: string;
   h1: string;
   /** Photo code from src/data/guide-photos.ts, shown under the title and used as og:image. */
-  heroImage?: string;
+  heroImage?: string | GuidePhoto;
   intro: string;
   updated: string;
   sections: GuideSection[];

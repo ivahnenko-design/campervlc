@@ -37,6 +37,14 @@ import nl from "@/i18n/translations/nl.json";
 import ru from "@/i18n/translations/ru.json";
 import uk from "@/i18n/translations/uk.json";
 import { stripLinks } from "@/lib/linked-text";
+import {
+  articleFromGuide,
+  articleFromRoute,
+  guideFromArticle,
+  routeFromArticle,
+} from "@/lib/article-view";
+import { publishedArticle, publishedHeads } from "@/lib/articles.server";
+import type { Article } from "../../shared/article-content.js";
 
 /** What a route's head() returns, built on the server. */
 export interface PageHead {
@@ -175,13 +183,27 @@ export interface GuidePageData {
   head: PageHead;
 }
 
-const guideLinks = (lang: LanguageCode): GuideLink[] =>
-  GUIDE_SLUGS.map((slug) => {
+async function guideLinks(lang: LanguageCode): Promise<GuideLink[]> {
+  const published = await publishedHeads();
+  return GUIDE_SLUGS.map((slug) => {
+    const now = published(slug, lang);
     const g = getGuide(lang, slug)!;
-    return { slug, h1: g.h1, metaDescription: g.metaDescription };
+    return {
+      slug,
+      h1: now?.title ?? g.h1,
+      metaDescription: now?.metaDescription ?? g.metaDescription,
+    };
   });
+}
 
-function guideHead(slug: string, lang: LanguageCode, guide: Guide, ui: GuidesUi): PageHead {
+function guideHead(
+  slug: string,
+  lang: LanguageCode,
+  guide: Guide,
+  ui: GuidesUi,
+  /** When the owner published it in the admin. */
+  changedAt?: string,
+): PageHead {
   const url = withLang(`/guias/${slug}`, lang);
   const hero = guidePhoto(guide.heroImage);
   const ogImage = hero ? `${SITE}${hero.src}` : `${SITE}/images/og-home.jpg`;
@@ -218,7 +240,7 @@ function guideHead(slug: string, lang: LanguageCode, guide: Guide, ui: GuidesUi)
             description: guide.metaDescription,
             lang,
             datePublished: dates?.published,
-            dateModified: dates?.modified ?? guideDateModified(slug),
+            dateModified: changedAt?.slice(0, 10) ?? dates?.modified ?? guideDateModified(slug),
             images: articleImages(
               hero ?? { src: "/images/og-home.jpg" },
               guide.sections.flatMap((s) => {
@@ -251,26 +273,30 @@ function guideHead(slug: string, lang: LanguageCode, guide: Guide, ui: GuidesUi)
 /** One guide in one language; null when the slug does not exist. */
 export const fetchGuidePage = createServerFn({ method: "GET" })
   .validator(validateSlug)
-  .handler(({ data: { slug, lang } }): GuidePageData | null => {
+  .handler(async ({ data: { slug, lang } }): Promise<GuidePageData | null> => {
     if (!GUIDE_SLUGS.includes(slug)) return null;
-    const guide = getGuide(lang, slug)!;
+    // Edited in the admin ("Статьи"), or the text of the code.
+    const [edited, links] = await Promise.all([publishedArticle(slug), guideLinks(lang)]);
+    const guide = edited
+      ? guideFromArticle(edited.content, lang, edited.at)
+      : getGuide(lang, slug)!;
     const ui = guidesUi(lang);
     return {
       lang,
       slug,
       guide,
       ui,
-      others: guideLinks(lang).filter((g) => g.slug !== slug),
-      head: guideHead(slug, lang, guide, ui),
+      others: links.filter((g) => g.slug !== slug),
+      head: guideHead(slug, lang, guide, ui, edited?.at),
     };
   });
 
 /** Titles and descriptions of every guide in one language, for /guias. */
 export const fetchGuideList = createServerFn({ method: "GET" })
   .validator(validateLang)
-  .handler(({ data: { lang } }): { lang: LanguageCode; guides: GuideLink[] } => ({
+  .handler(async ({ data: { lang } }): Promise<{ lang: LanguageCode; guides: GuideLink[] }> => ({
     lang,
-    guides: guideLinks(lang),
+    guides: await guideLinks(lang),
   }));
 
 // ─── Routes ──────────────────────────────────────────────────────────────────
@@ -314,14 +340,20 @@ export interface RoutePageData {
   head: PageHead;
 }
 
-const routeLinks = (lang: Lang): RouteLink[] =>
-  ROUTE_PAGES.map((r) => ({
-    slug: r.slug,
-    title: r.heroTitle[lang] ?? r.heroTitle.es,
-    metaDescription: r.metaDescription[lang] ?? r.metaDescription.es,
-  }));
+async function routeLinks(lang: Lang): Promise<RouteLink[]> {
+  const published = await publishedHeads();
+  return ROUTE_PAGES.map((r) => {
+    const now = published(r.slug, lang);
+    return {
+      slug: r.slug,
+      title: now?.title ?? r.heroTitle[lang] ?? r.heroTitle.es,
+      metaDescription:
+        now?.metaDescription ?? r.metaDescription[lang] ?? r.metaDescription.es,
+    };
+  });
+}
 
-function routeHead(route: RouteContent, lang: Lang): PageHead {
+function routeHead(route: RouteContent, lang: Lang, changedAt?: string): PageHead {
   const slug = route.slug;
   const langs: Lang[] = ["es", "en", "de", "it", "nl", "ru", "uk"];
   // Rendered in the visitor's language on the server, with that language's own
@@ -334,7 +366,8 @@ function routeHead(route: RouteContent, lang: Lang): PageHead {
   const heroTitle = route.heroTitle[lang] ?? route.heroTitle.es;
   const homeUrl = lang === DEFAULT_LANGUAGE ? `${SITE}/` : `${SITE}/?lang=${lang}`;
   const dates = META.routes[slug];
-  const heroSize = route.heroImage ? META.images[route.heroImage] : undefined;
+  const heroSize =
+    route.heroImageSize ?? (route.heroImage ? META.images[route.heroImage] : undefined);
   return {
     meta: [
       { title: metaTitle },
@@ -375,10 +408,10 @@ function routeHead(route: RouteContent, lang: Lang): PageHead {
             description: metaDescription,
             lang,
             datePublished: dates?.published,
-            dateModified: dates?.modified ?? ROUTE_DATE_MODIFIED,
+            dateModified: changedAt?.slice(0, 10) ?? dates?.modified ?? ROUTE_DATE_MODIFIED,
             images: articleImages(
               route.heroImage ? { src: route.heroImage, ...heroSize } : undefined,
-              route.days.flatMap((d) => (d.image ? [{ src: d.image, ...META.images[d.image] }] : [])),
+              route.days.flatMap((d) => (d.image ? [{ src: d.image, ...(d.imageSize ?? META.images[d.image]) }] : [])),
             ),
             breadcrumb: [
               { name: guidesUi(lang).breadcrumbHome, item: homeUrl },
@@ -408,23 +441,51 @@ function routeHead(route: RouteContent, lang: Lang): PageHead {
 /** One route in one language; null when the slug does not exist. */
 export const fetchRoutePage = createServerFn({ method: "GET" })
   .validator(validateSlug)
-  .handler(({ data: { slug, lang } }): RoutePageData | null => {
-    const route = getRouteBySlug(slug);
-    if (!route) return null;
+  .handler(async ({ data: { slug, lang } }): Promise<RoutePageData | null> => {
+    const code = getRouteBySlug(slug);
+    if (!code) return null;
+    // Edited in the admin ("Статьи"), or the text of the code.
+    const [edited, links] = await Promise.all([publishedArticle(slug), routeLinks(lang)]);
+    const route = edited ? routeFromArticle(edited.content, code) : code;
     return {
       lang,
       route: localize(route, lang),
       byline: route.byline ? (route.byline[lang] ?? route.byline.es) : (ROUTE_BYLINE[lang] ?? ROUTE_BYLINE.es),
       breadcrumbHome: guidesUi(lang).breadcrumbHome,
-      others: routeLinks(lang).filter((r) => r.slug !== slug),
-      head: routeHead(route, lang),
+      others: links.filter((r) => r.slug !== slug),
+      head: routeHead(route, lang, edited?.at),
     };
   });
 
 /** Titles and descriptions of every route in one language, for /rutas. */
 export const fetchRouteList = createServerFn({ method: "GET" })
   .validator(validateLang)
-  .handler(({ data: { lang } }): { lang: LanguageCode; routes: RouteLink[] } => ({
+  .handler(async ({ data: { lang } }): Promise<{ lang: LanguageCode; routes: RouteLink[] }> => ({
     lang,
-    routes: routeLinks(lang),
+    routes: await routeLinks(lang),
   }));
+
+// ─── The admin ("Статьи") ────────────────────────────────────────────────────
+
+/** An article as the code has it, in all languages: the owner's first edit starts from here. */
+export interface ArticleSource {
+  article: Article;
+  /** A route: what the preview needs besides the edited texts. */
+  route: RouteContent | null;
+  byline: string;
+}
+
+export const fetchArticleSource = createServerFn({ method: "GET" })
+  .validator(validateSlug)
+  .handler(({ data: { slug } }): ArticleSource | null => {
+    const route = getRouteBySlug(slug);
+    if (route) {
+      const byline = route.byline?.ru ?? ROUTE_BYLINE.ru;
+      return { article: articleFromRoute(route), route, byline };
+    }
+    if (!GUIDE_SLUGS.includes(slug)) return null;
+    const guides = Object.fromEntries(
+      LANGUAGE_CODES.map((l) => [l, getGuide(l, slug)!]),
+    ) as Record<LanguageCode, Guide>;
+    return { article: articleFromGuide(guides), route: null, byline: "" };
+  });

@@ -212,6 +212,8 @@ export const GUIDE_PHOTOS: Record<string, GuidePhoto> = {
   },
 };
 
-export function guidePhoto(code: string | undefined): GuidePhoto | undefined {
+/** A photo by its code; one uploaded in the admin comes as it is. */
+export function guidePhoto(code: string | GuidePhoto | undefined): GuidePhoto | undefined {
+  if (code && typeof code === "object") return code;
   return code ? GUIDE_PHOTOS[code] : undefined;
 }

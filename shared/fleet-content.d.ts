@@ -27,6 +27,8 @@ export function cleanFleetContent(raw: unknown, options?: { complete?: boolean }
 export function textsOf(c: FleetContent): FleetText[];
 export function isTranslated(text: FleetText): boolean;
 export function mapTexts(c: FleetContent, change: (t: FleetText) => FleetText): FleetContent;
+export function line(s: unknown): string;
+export function ordered(text: FleetText | undefined): string[] | undefined;
 export function withRussian(text: FleetText | undefined | null, ru: string): FleetText;
 export const MAX_PHOTOS: number;
 export const MAX_BEDS: number;

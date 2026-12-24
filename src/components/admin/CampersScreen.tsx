@@ -8,7 +8,6 @@ import { Loader2, Plus } from "lucide-react";
 import {
   MAX_BEDS,
   MAX_PHOTOS,
-  copyWidths,
   countChanges,
   fillFrom,
   isTranslated,
@@ -28,6 +27,7 @@ import { FLEET } from "@/data/fleet";
 import { cardFromCode } from "@/lib/fleet-view";
 import { CamperCard } from "@/components/Fleet";
 import { btn, btnPrimary, focusRing, panel } from "./AdminNav";
+import { ApiError, Dialog, LANGS, Line, danger, field, link, photoCopies } from "./site-editing";
 
 type Api = (path: string, init?: RequestInit) => Promise<Response>;
 interface Saved {
@@ -51,28 +51,6 @@ const PLACES: [PhotoPlace, string][] = [
   ["bedroom", "Спальня"],
   ["outside", "Снаружи"],
 ];
-const LANGS: [FleetLang, string][] = [
-  ["es", "Испанский"],
-  ["en", "Английский"],
-  ["de", "Немецкий"],
-  ["it", "Итальянский"],
-  ["nl", "Нидерландский"],
-  ["uk", "Украинский"],
-];
-const field = `mt-1 block min-h-11 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base text-foreground ${focusRing}`;
-const link = `min-h-11 shrink-0 px-1 text-sm font-medium text-primary ${focusRing}`;
-const danger = `${btn} text-destructive`;
-
-class ApiError extends Error {
-  constructor(
-    public code: string,
-    /** What exactly is wrong, for `bad_card`. */
-    public field = "",
-    public status = 0,
-  ) {
-    super(code);
-  }
-}
 const FIELDS: Record<string, string> = {
   ...Object.fromEntries(FACTS.map(([key, label]) => [key, label])),
   beds: "Кровати",
@@ -118,27 +96,6 @@ async function loadCodeCards(): Promise<Record<string, FleetContent>> {
     return typeof value === "string" ? value : null;
   };
   return Object.fromEntries(FLEET.map((c) => [c.id, cardFromCode(c, getFor)]));
-}
-
-/** The photo turned upright, without its GPS mark, as JPEG copies of 480, 960 and up to 1600 px. */
-async function photoCopies(file: File) {
-  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" }).catch(() => {
-    throw new ApiError("photo");
-  });
-  const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-  const w = Math.round(bmp.width * scale);
-  const h = Math.round(bmp.height * scale);
-  const copies: Record<number, string> = {};
-  for (const width of [...copyWidths(w), w]) {
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = Math.round((h * width) / w);
-    canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    copies[width] = canvas.toDataURL("image/jpeg", 0.82);
-  }
-  bmp.close();
-  if (w < 100 || h < 100) throw new ApiError("photo");
-  return { copies, w, h };
 }
 
 type Edit =
@@ -659,64 +616,6 @@ const titleOf = (e: Edit) =>
       : e.what === "equip"
         ? "Оборудование"
         : FACTS.find(([k]) => k === e.key)![1];
-
-function Line({
-  title,
-  note,
-  action,
-  onClick,
-}: {
-  title: string;
-  note?: string;
-  action: string;
-  onClick: () => void;
-}) {
-  return (
-    <li className="flex items-start justify-between gap-3 py-2">
-      <span className="min-w-0 py-1.5 text-sm">
-        <span className="block break-words font-medium">{title}</span>
-        {note && <span className="block break-words text-xs text-muted-foreground">{note}</span>}
-      </span>
-      <button type="button" className={link} aria-label={`${action}: ${title}`} onClick={onClick}>
-        {action}
-      </button>
-    </li>
-  );
-}
-
-function Dialog({
-  title,
-  busy,
-  onClose,
-  children,
-}: {
-  title: string;
-  busy: boolean;
-  onClose: () => void;
-  children: React.ReactNode;
-}) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    ref.current?.showModal();
-  }, []);
-  return (
-    <dialog
-      ref={ref}
-      aria-label={title}
-      onCancel={(e) => busy && e.preventDefault()}
-      onClose={() => ref.current?.isConnected && onClose()}
-      className="m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-4 text-foreground backdrop:bg-black/60 sm:p-5"
-    >
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">{title}</h2>
-        <button type="button" className={link} disabled={busy} onClick={onClose}>
-          Закрыть
-        </button>
-      </div>
-      {children}
-    </dialog>
-  );
-}
 
 function PhotoEdit({
   photos,

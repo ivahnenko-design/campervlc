@@ -10,6 +10,8 @@ export interface RouteDay {
   text: Record<Lang, string>;
   photoSlot: string;
   image?: string;
+  /** Pixels of a photo uploaded in the admin; the site's own are in content-meta.json. */
+  imageSize?: { width: number; height: number };
   /** Author · licence · source, for photos that require attribution (CC BY / BY-SA). */
   imageCredit?: string;
   imageCreditUrl?: string;
@@ -27,6 +29,7 @@ export interface RouteContent {
   heroTitle: Record<Lang, string>;
   heroSubtitle: Record<Lang, string>;
   heroImage?: string;
+  heroImageSize?: { width: number; height: number };
   heroImageCredit?: string;
   heroImageCreditUrl?: string;
   /** Placeholder id for the hero photo while no image file exists yet. */

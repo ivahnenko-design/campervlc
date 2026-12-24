@@ -2,6 +2,7 @@
 // a contract for a booking, e.g. from Yescapa, resend the link, download the
 // signed PDF) and the guest endpoint behind /sign/:token (read, email code, sign).
 // Dependencies are injected so tests run without Blob, Resend or the network.
+import { articleView, articlesView, changeArticle, cleanArticleTranslation } from "./articles.js";
 import { changeFleet, cleanTranslationRequest, fleetView, savePhoto } from "./fleet.js";
 import { madridInstant } from "./contract-auto.js";
 import {
@@ -231,6 +232,8 @@ export function createContractHandlers({
   finance = null, // createFinanceStore(): expenses and Yescapa payouts typed in by the owner
   feeOf = null, // (paymentIntentId) => euros Stripe kept, or null
   readInvoice = null, // ({ bytes, type }) => { seller, date, total, number } | null
+  articles = null, // createArticleStore(): guides and routes edited in the admin
+  translateArticle = null, // translateArticleTexts
   fleet = null, // createFleetStore(): photos and texts of the camper cards
   translate = null, // (russian texts) => the same texts in the 7 site languages
   sendInvoice = null, // (invoice, pdf, target, { sendId }) => Promise
@@ -430,6 +433,11 @@ export function createContractHandlers({
           if (!owner) return forbidden(res);
           if (!fleet) return reply(res, 503, { error: "Not configured", code: "fleet_off" });
           return reply(res, 200, await fleetView(fleet, req.query.vehicle));
+        }
+        if (req.query?.view === "articles" || req.query?.view === "article") {
+          if (!owner) return forbidden(res);
+          if (!articles) return reply(res, 503, { error: "Not configured", code: "articles_off" });
+          return reply(res, 200, req.query.view === "articles" ? await articlesView(articles) : await articleView(articles, req.query.slug));
         }
         if (req.query?.view === "finance") {
           if (!owner) return forbidden(res);
@@ -774,6 +782,24 @@ export function createContractHandlers({
         }
         if (["fleet_draft", "fleet_publish", "fleet_undo"].includes(action)) {
           return reply(res, 200, await changeFleet(fleet, body, { nowMs: now(), by: staff.email || "admin-token" }));
+        }
+      }
+      // Guides and routes («Статьи»).
+      if (typeof action === "string" && action.startsWith("article_")) {
+        if (!owner) return forbidden(res);
+        if (!articles) return reply(res, 503, { error: "Not configured", code: "articles_off" });
+        if (action === "article_translate") {
+          const request = cleanArticleTranslation(body);
+          if (!translateArticle) return reply(res, 503, { error: "Not configured", code: "translate_off" });
+          try {
+            return reply(res, 200, { texts: await translateArticle(request) });
+          } catch (err) {
+            console.error("article translation failed:", err.message);
+            return reply(res, 502, { error: "No translation", code: "translate_failed" });
+          }
+        }
+        if (["article_draft", "article_publish", "article_undo"].includes(action)) {
+          return reply(res, 200, await changeArticle(articles, body, { nowMs: now(), by: staff.email || "admin-token" }));
         }
       }
       // A photo or a PDF of an expense: kept as it is, and read for the owner to check.

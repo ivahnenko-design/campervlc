@@ -11,6 +11,7 @@ import {
   House,
   ListChecks,
   Menu,
+  Newspaper,
   Settings,
   Star,
 } from "lucide-react";
@@ -23,6 +24,7 @@ export type Section =
   | "more"
   | "finance"
   | "campers"
+  | "articles"
   | "stats"
   | "register"
   | "reviews"
@@ -37,14 +39,15 @@ const EXTRA = [
   { id: "finance", label: "Финансы", Icon: Euro },
   { id: "stats", label: "Статистика", Icon: ChartColumn },
   { id: "campers", label: "Автодома", Icon: Caravan },
+  { id: "articles", label: "Статьи", Icon: Newspaper },
   { id: "register", label: "Журнал МВД", Icon: FileText },
   { id: "reviews", label: "Оценки гостей", Icon: Star },
   { id: "settings", label: "Настройки", Icon: Settings },
 ] as const;
 /** The sidebar and the drop-down list show every section by name. */
 const SECTIONS = [...MAIN, ...EXTRA];
-export const OWNER_ONLY: Section[] = ["finance", "stats", "campers"];
-/** Money, its statistics and the camper cards of the site are for the owner only. */
+export const OWNER_ONLY: Section[] = ["finance", "stats", "campers", "articles"];
+/** Money, its statistics and the texts of the site are for the owner only. */
 const sectionsFor = (owner: boolean) => SECTIONS.filter((s) => owner || !OWNER_ONLY.includes(s.id));
 /** Four buttons fit the phone's bottom bar: the rest is behind "Еще". */
 const BAR = [...MAIN, { id: "more", label: "Еще", Icon: Ellipsis }] as const;
