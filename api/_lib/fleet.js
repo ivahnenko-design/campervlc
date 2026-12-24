@@ -122,6 +122,8 @@ export function createPhotoHandler({ store = createFleetStore() } = {}) {
 
 const FRESH_MS = 60_000;
 const WAIT_MS = 1200;
+/** After a failure the storage is left alone for a while, or every guest would wait for it. */
+const RETRY_MS = 15_000;
 
 /**
  * Published cards by camper id, for the home page. Kept for a minute; storage that is slow or
@@ -139,11 +141,21 @@ export function createFleetReader({ store = createFleetStore(), waitMs = WAIT_MS
         new Promise((_, no) => (timer = setTimeout(() => no(new Error("storage is slow")), waitMs))),
       ]);
       const next = {};
-      for (const [id, content] of pairs) if (content) next[id] = cleanFleetContent(content, { complete: true });
+      for (const [id, content] of pairs) {
+        if (!content) continue;
+        try {
+          next[id] = cleanFleetContent(content, { complete: true });
+        } catch (err) {
+          // One spoiled card does not take the other camper's card off the site.
+          console.error(`camper card ${id} is wrong -`, err.message);
+          if (last[id]) next[id] = last[id];
+        }
+      }
       last = next;
       at = now();
     } catch (err) {
       console.error("camper cards not read -", err.message);
+      at = now() - FRESH_MS + RETRY_MS;
     } finally {
       clearTimeout(timer);
     }

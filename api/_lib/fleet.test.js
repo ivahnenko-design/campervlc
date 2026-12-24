@@ -6,7 +6,7 @@ import { SESSION_COOKIE, newSession, sealValue } from "./auth.js";
 import { createMemoryContractStore } from "./contracts.js";
 import { createContractHandlers } from "./contract-handlers.js";
 import { changeFleet, createFleetReader, createMemoryFleetStore, createPhotoHandler, translateTexts } from "./fleet.js";
-import { FLEET_LANGS, cleanFleetContent, countChanges, mapTexts, textsOf, withRussian } from "../../shared/fleet-content.js";
+import { FLEET_LANGS, cleanFleetContent, countChanges, fillFrom, mapTexts, sameCard, textsOf, withRussian } from "../../shared/fleet-content.js";
 import { cardFromCode, getter, viewFromCard, viewFromCode } from "../../src/lib/fleet-view.ts";
 
 const SECRET = "session-secret";
@@ -169,6 +169,13 @@ test("cards: wrong content and unknown campers are refused", async () => {
   assert.equal((await view(BOSS, "nope")).body.code, "bad_vehicle");
 });
 
+test("cards: a translation may be longer than the Russian, up to twice", () => {
+  const text = (n) => ({ ...all("x"), ru: "я".repeat(90), it: "i".repeat(n) });
+  cleanFleetContent(card({ headline: text(180) }), { complete: true });
+  assert.throws(() => cleanFleetContent(card({ headline: text(181) })), { field: "headline" });
+  assert.throws(() => cleanFleetContent(card({ headline: { ...text(9), ru: "я".repeat(91) } })), { field: "headline" });
+});
+
 test("cards: only known fields are kept", () => {
   const c = cleanFleetContent({ ...card(), priceFrom: 1, plate: "X", equip: [{ icon: "bomb", title: all("  Две\n строки "), html: "<b>" }] });
   assert.equal("priceFrom" in c || "plate" in c, false);
@@ -242,6 +249,34 @@ test("site: slow or broken storage leaves the last known cards, or none", async 
   assert.deepEqual(await createFleetReader({ store: spoiled })(), {});
 });
 
+test("site: after a failure the storage is asked again only in 15 seconds", async () => {
+  let t = 0;
+  let asked = 0;
+  const read = createFleetReader({ store: { read: async () => { asked += 1; throw new Error("down"); } }, now: () => t });
+  await read();
+  const once = asked;
+  t = 14_999;
+  await read();
+  assert.equal(asked, once);
+  t = 15_000;
+  await read();
+  assert.equal(asked, once * 2);
+});
+
+test("site: a spoiled card of one camper leaves the other one, and its own last good version", async () => {
+  let t = 0;
+  const kept = { "alc-partner": card(), "vlc-yearling": card() };
+  const read = createFleetReader({ store: { read: async (id) => ({ record: { published: kept[id] } }) }, now: () => t });
+  kept["alc-partner"] = { photos: [] };
+  assert.deepEqual(Object.keys(await read()), ["vlc-yearling"]);
+  kept["alc-partner"] = card();
+  t += 61_000;
+  await read();
+  kept["alc-partner"] = { photos: [] };
+  t += 61_000;
+  assert.deepEqual(Object.keys(await read()).sort(), ["alc-partner", "vlc-yearling"]);
+});
+
 test("site: a publication shows after a minute, storage is asked once a minute", async () => {
   const store = createMemoryFleetStore();
   let t = 0;
@@ -285,6 +320,24 @@ test("changes: counted as the owner sees them; new Russian drops the old transla
   assert.equal(countChanges(card({ equip: [{ icon: "solar", title: { ru: "Панель 200" } }, site.equip[1]], beds: [all("Одна"), all("Две")] }), site), 2);
   assert.deepEqual(withRussian(site.engine, "Бензин"), { ru: "Бензин" });
   assert.equal(withRussian(site.engine, " Дизель "), site.engine);
+});
+
+test("a translation is taken only for the same Russian and only where it is missing", () => {
+  const known = all("Панель");
+  assert.deepEqual(fillFrom({ ru: "Панель", es: "mío" }, known), { ...known, es: "mío" });
+  assert.deepEqual(fillFrom({ ru: "Другое" }, known), { ru: "Другое" });
+  assert.deepEqual(fillFrom({ ru: "Другое" }, undefined), { ru: "Другое" });
+});
+
+test("same card: order of fields does not matter, texts, icons and photo places do", () => {
+  const turned = mapTexts(card(), (t) => Object.fromEntries(Object.entries(t).reverse()));
+  assert.equal(sameCard(card(), turned), true);
+  assert.equal(sameCard(null, null), true);
+  assert.equal(sameCard(card(), null), false);
+  const [a, b] = card().photos;
+  const [x, y] = card().equip;
+  for (const other of [{ photos: [b, a] }, { photos: [{ ...a, place: "outside" }, b] }, { beds: [all("Иначе")] }, { water: { ...all("100 л"), nl: "x" } }, { equip: [x] }, { equip: [x, { ...y, text: undefined }] }, { sockets: all("12 В") }])
+    assert.equal(sameCard(card(), card(other)), false, JSON.stringify(other).slice(0, 60));
 });
 
 const LANG = Object.fromEntries(FLEET_LANGS.map((l) => [l, JSON.parse(readFileSync(new URL(`../../src/i18n/translations/${l}.json`, import.meta.url), "utf8"))]));

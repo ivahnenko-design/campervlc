@@ -6,10 +6,14 @@ import { useTranslation, I18nextProvider } from "react-i18next";
 import type { i18n as I18n } from "i18next";
 import { Loader2, Plus } from "lucide-react";
 import {
+  MAX_BEDS,
+  MAX_PHOTOS,
   copyWidths,
   countChanges,
+  fillFrom,
   isTranslated,
   mapTexts,
+  sameCard,
   textsOf,
   withRussian,
   type FactKey,
@@ -60,18 +64,32 @@ const link = `min-h-11 shrink-0 px-1 text-sm font-medium text-primary ${focusRin
 const danger = `${btn} text-destructive`;
 
 class ApiError extends Error {
-  constructor(public code: string) {
+  constructor(
+    public code: string,
+    /** What exactly is wrong, for `bad_card`. */
+    public field = "",
+  ) {
     super(code);
   }
 }
+const FIELDS: Record<string, string> = {
+  ...Object.fromEntries(FACTS.map(([key, label]) => [key, label])),
+  beds: "Кровати",
+  equip: "Оборудование",
+};
 const say = (err: unknown) => {
   const code = err instanceof ApiError ? err.code : "";
   if (code === "changed")
-    return "Карточку уже изменили в другом окне. Показана последняя версия, повторите правку.";
+    return "Карточку изменили в другом окне. Показана последняя версия, проверьте ее и повторите.";
   if (code === "big_photo") return "Фото слишком большое. Попробуйте другое.";
   if (code === "bad_photo" || code === "photo")
     return "Этот файл не открылся. Нужна обычная фотография.";
-  if (code === "bad_card") return "Проверьте текст: он пустой или слишком длинный.";
+  if (code === "bad_card") {
+    const name = FIELDS[(err as ApiError).field];
+    return name
+      ? `Проверьте «${name}»: текст пустой или слишком длинный.`
+      : "Проверьте тексты: один из них пустой или слишком длинный.";
+  }
   if (code === "translate_failed" || code === "translate_off")
     return "Перевод сейчас не получился. Нажмите «Опубликовать» еще раз чуть позже.";
   if (code === "unauthorized") return "Вход закончился. Обновите страницу и войдите снова.";
@@ -148,12 +166,14 @@ function Campers({ api }: { api: Api }) {
   const [preview, setPreview] = useState(false);
   const [allPhotos, setAllPhotos] = useState(false);
   const wanted = useRef(camperId);
+  /** A draft that was sent and never answered: it may be saved. */
+  const lost = useRef<FleetContent | null>(null);
 
   const call = useCallback(
     async (body: Record<string, unknown>) => {
       const res = await api("", { method: "POST", body: JSON.stringify(body) });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new ApiError(data.code || String(res.status));
+      if (!res.ok) throw new ApiError(data.code || String(res.status), data.error);
       return data;
     },
     [api],
@@ -183,37 +203,82 @@ function Campers({ api }: { api: Api }) {
   const changes = card && site ? countChanges(card, site) : 0;
   const camper = FLEET.find((c) => c.id === camperId)!;
 
-  /** One request at a time: the version (`etag`) of the answer is needed for the next one. */
-  async function send(label: string, body: Record<string, unknown>): Promise<boolean> {
-    if (busy || !saved) return false;
+  /**
+   * One request at a time: the version (`etag`) of the answer is needed for the next one.
+   * After a refusal or a lost answer the card is read again: what was sent may be there already.
+   * Resolves to the saved state, or null; `fresh` then holds what another window saved.
+   */
+  async function send(
+    label: string,
+    body: { action: string; content?: FleetContent | null },
+  ): Promise<{ ok: boolean; fresh?: Saved }> {
+    if (busy || !saved) return { ok: false };
+    const { action, content = null } = body;
+    const landed = (s: Saved) =>
+      action === "fleet_draft"
+        ? sameCard(s.draft, content)
+        : action === "fleet_publish" && !s.draft && sameCard(s.published, content);
+    const post = async (etag: string | null) =>
+      setSaved((await call({ vehicleId: camperId, etag, ...body })) as Saved);
     setBusy(label);
     setError("");
     try {
-      setSaved((await call({ vehicleId: camperId, etag: saved.etag, ...body })) as Saved);
-      return true;
+      await post(saved.etag);
+      lost.current = null;
+      return { ok: true };
     } catch (err) {
-      setError(say(err));
-      if (err instanceof ApiError && err.code === "changed") {
-        setEdit(null);
-        setChecking(false);
-        await load(camperId);
+      const changed = err instanceof ApiError && err.code === "changed";
+      if (err instanceof ApiError && !changed) {
+        setError(say(err));
+        return { ok: false };
       }
-      return false;
+      try {
+        const res = await api(`view=fleet&vehicle=${camperId}`);
+        if (!res.ok) throw new Error(String(res.status));
+        const fresh = (await res.json()) as Saved;
+        if (landed(fresh)) {
+          setSaved(fresh);
+          lost.current = null;
+          return { ok: true };
+        }
+        // Our own earlier save whose answer was lost: this one replaces it.
+        if (changed && lost.current && sameCard(fresh.draft, lost.current)) {
+          await post(fresh.etag);
+          lost.current = null;
+          return { ok: true };
+        }
+        setSaved(fresh);
+        setError(say(err));
+        return changed ? { ok: false, fresh } : { ok: false };
+      } catch {
+        if (!changed && action === "fleet_draft") lost.current = content;
+        setError(say(changed ? err : null));
+        return { ok: false };
+      }
     } finally {
       setBusy("");
     }
   }
-  const saveDraft = (next: FleetContent) =>
-    send("Сохраняю…", {
+  async function saveDraft(next: FleetContent) {
+    // The old wording typed again gets its checked translation back.
+    const known = new Map(site ? textsOf(site).map((t) => [t.ru, t]) : []);
+    const content = mapTexts(next, (t) => fillFrom(t, known.get(t.ru)));
+    return send("Сохраняю…", {
       action: "fleet_draft",
-      content: site && countChanges(next, site) === 0 ? null : next,
+      content: site && countChanges(content, site) === 0 ? null : content,
     });
+  }
 
   async function addPhotos(files: File[]) {
     if (!card || !files.length || busy) return;
     const added: FleetPhoto[] = [];
     let problem = "";
+    const room = MAX_PHOTOS - card.photos.length;
     for (const [i, file] of files.entries()) {
+      if (added.length >= room) {
+        problem = `Больше ${MAX_PHOTOS} фото у машины быть не может, уберите лишние.`;
+        break;
+      }
       setBusy(files.length > 1 ? `Загружаю фото ${i + 1} из ${files.length}…` : "Загружаю фото…");
       try {
         const { photo } = await call({ action: "fleet_photo", ...(await photoCopies(file)) });
@@ -243,17 +308,25 @@ function Campers({ api }: { api: Api }) {
     if (missing.length) {
       setBusy("Готовлю перевод…");
       setError("");
-      let texts: FleetText[];
-      try {
-        texts = (await call({ action: "fleet_translate", texts: missing })).texts;
-      } catch (err) {
-        setBusy("");
-        return setError(say(err));
-      }
+      // In parts: a long card in one go would not be ready in time. What is ready is kept.
+      const parts: string[][] = [];
+      for (let i = 0; i < missing.length; i += 12) parts.push(missing.slice(i, i + 12));
+      const got = await Promise.allSettled(
+        parts.map((texts) => call({ action: "fleet_translate", texts })),
+      );
       setBusy("");
-      const ready = new Map(texts.map((t) => [t.ru, t]));
-      const next = mapTexts(card, (t) => (isTranslated(t) ? t : ready.get(t.ru) || t));
-      if (await saveDraft(next)) setChecking(true);
+      const ready = new Map<string, FleetText>();
+      let failure: unknown = null;
+      for (const g of got) {
+        if (g.status === "rejected") failure = g.reason;
+        else for (const t of g.value.texts as FleetText[]) ready.set(t.ru, t);
+      }
+      if (ready.size) {
+        const { ok } = await saveDraft(mapTexts(card, (t) => fillFrom(t, ready.get(t.ru))));
+        if (!ok) return;
+      }
+      if (failure) setError(say(failure));
+      else setChecking(true);
       return;
     }
     if (changedTexts(card, site).length) return setChecking(true);
@@ -283,9 +356,34 @@ function Campers({ api }: { api: Api }) {
         site={site}
         busy={busy}
         error={error}
-        onBack={() => setChecking(false)}
-        onPublish={async (content) => {
-          if (await send("Публикую…", { action: "fleet_publish", content })) setChecking(false);
+        onBack={async (fix) => {
+          const next = mapTexts(card, fix);
+          if (sameCard(next, card) || (await saveDraft(next)).ok) setChecking(false);
+        }}
+        onPublish={async (fix) => {
+          const { ok, fresh } = await send("Публикую…", {
+            action: "fleet_publish",
+            content: mapTexts(card, fix),
+          });
+          if (ok) return setChecking(false);
+          if (!fresh) return;
+          // Changed elsewhere: the corrections typed here go into the latest version.
+          const latest = fresh.draft || fresh.published || code![camperId];
+          const merged = mapTexts(latest, fix);
+          try {
+            if (!sameCard(merged, latest))
+              setSaved(
+                (await call({
+                  action: "fleet_draft",
+                  vehicleId: camperId,
+                  etag: fresh.etag,
+                  content: merged,
+                })) as Saved,
+              );
+            setChecking(false);
+          } catch (err) {
+            setError(say(err));
+          }
         }}
       />
     );
@@ -299,7 +397,11 @@ function Campers({ api }: { api: Api }) {
     setError("");
   };
   const finish = async (next: FleetContent) => {
-    if (await saveDraft(next)) setEdit(null);
+    const { ok, fresh } = await saveDraft(next);
+    if (ok) return setEdit(null);
+    if (!fresh) return;
+    if (edit?.what === "photo") return setEdit(null); // its place in the list may be another now
+    setError("Карточку изменили в другом окне. Ваш текст остался здесь: нажмите «Готово» еще раз.");
   };
 
   return (
@@ -317,6 +419,7 @@ function Campers({ api }: { api: Api }) {
               setSaved(null);
               setError("");
               setAllPhotos(false);
+              lost.current = null;
               setCamperId(c.id);
             }}
             className={`min-h-11 rounded-lg px-2 text-sm font-medium ${focusRing} ${c.id === camperId ? "bg-card text-foreground" : "text-muted-foreground"}`}
@@ -521,7 +624,9 @@ function Campers({ api }: { api: Api }) {
               at={edit.at}
               busy={!!busy}
               onChange={async (photos, at) => {
-                if (await saveDraft({ ...card, photos })) setEdit({ what: "photo", at });
+                const { ok, fresh } = await saveDraft({ ...card, photos });
+                if (ok) setEdit({ what: "photo", at });
+                else if (fresh) setEdit(null);
               }}
               onRemove={() =>
                 void finish({ ...card, photos: card.photos.filter((_, i) => i !== edit.at) })
@@ -706,7 +811,14 @@ function TextEdit({
   busy: boolean;
   onSave: (next: FleetContent) => void;
 }) {
-  const old = edit.what === "equip" ? card.equip[edit.at] : undefined;
+  // Kept from the opening: the list may change in another window while this one is open.
+  const [old] = useState(() => (edit.what === "equip" ? card.equip[edit.at] : undefined));
+  const [problem, setProblem] = useState("");
+  const place = () => {
+    if (!old) return -1;
+    const exact = card.equip.findIndex((e) => JSON.stringify(e) === JSON.stringify(old));
+    return exact >= 0 ? exact : card.equip.findIndex((e) => e.title.ru === old.title.ru);
+  };
   const [text, setText] = useState(
     edit.what === "fact"
       ? card[edit.key]?.ru || ""
@@ -721,9 +833,10 @@ function TextEdit({
       : edit.what === "fact" && edit.key === "sockets" && !!card.sockets;
 
   function remove() {
-    if (edit.what === "equip")
-      onSave({ ...card, equip: card.equip.filter((_, i) => i !== edit.at) });
-    else {
+    if (edit.what === "equip") {
+      const at = place();
+      onSave({ ...card, equip: card.equip.filter((_, i) => i !== at) });
+    } else {
       const { sockets: _gone, ...rest } = card;
       onSave(rest);
     }
@@ -741,16 +854,22 @@ function TextEdit({
           const fresh = withRussian(null, l);
           return card.beds.find((b) => b.ru === fresh.ru) || fresh;
         });
-      return onSave({ ...card, beds: beds.slice(0, 6) });
+      if (beds.length > MAX_BEDS)
+        return setProblem(
+          `Можно указать не больше ${MAX_BEDS} кроватей. Сейчас строк: ${beds.length}.`,
+        );
+      setProblem("");
+      return onSave({ ...card, beds });
     }
     const item: FleetEquip = {
       icon: old?.icon || "other",
       title: withRussian(old?.title, text),
       ...(more.trim() ? { text: withRussian(old?.text, more) } : {}),
     };
+    const at = place();
     onSave({
       ...card,
-      equip: old ? card.equip.map((x, i) => (i === edit.at ? item : x)) : [...card.equip, item],
+      equip: at >= 0 ? card.equip.map((x, i) => (i === at ? item : x)) : [...card.equip, item],
     });
   }
 
@@ -799,6 +918,11 @@ function TextEdit({
           />
         </label>
       )}
+      {problem && (
+        <p role="alert" className="text-sm text-destructive">
+          {problem}
+        </p>
+      )}
       <div className={`grid gap-2 ${removable ? "grid-cols-2" : ""}`}>
         {removable && (
           <button type="button" className={danger} disabled={busy} onClick={remove}>
@@ -834,12 +958,17 @@ function CheckTranslation({
   site: FleetContent;
   busy: string;
   error: string;
-  onBack: () => void;
-  onPublish: (content: FleetContent) => void;
+  /** `fix` puts the corrected translations in place of the shown ones. */
+  onBack: (fix: (t: FleetText) => FleetText) => void;
+  onPublish: (fix: (t: FleetText) => FleetText) => void;
 }) {
   const [texts] = useState(() => changedTexts(card, site));
   const [fixed, setFixed] = useState(() => texts.map((t) => ({ ...t })));
   const [editing, setEditing] = useState(-1);
+  const fix = (t: FleetText) => {
+    const i = texts.findIndex((x) => key(x) === key(t));
+    return i < 0 ? t : fixed[i];
+  };
   const ready = fixed.every((t) => LANGS.every(([l]) => t[l]?.trim()));
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -850,8 +979,7 @@ function CheckTranslation({
       onSubmit={(e) => {
         e.preventDefault();
         if (busy || !ready) return;
-        const next = new Map(texts.map((t, i) => [key(t), fixed[i]]));
-        onPublish(mapTexts(card, (t) => next.get(key(t)) || t));
+        onPublish(fix);
       }}
     >
       <h1 className="font-display text-2xl">Проверьте перевод</h1>
@@ -865,7 +993,7 @@ function CheckTranslation({
                 <textarea
                   className={field}
                   rows={1}
-                  maxLength={300}
+                  maxLength={600}
                   value={t[l] || ""}
                   readOnly={!!busy}
                   required
@@ -900,7 +1028,12 @@ function CheckTranslation({
       <button className={`${btnPrimary} w-full`} disabled={!!busy || !ready}>
         {busy && <Loader2 className="h-4 w-4 animate-spin" />} {busy || "Опубликовать на сайте"}
       </button>
-      <button type="button" className={`${btn} w-full`} disabled={!!busy} onClick={onBack}>
+      <button
+        type="button"
+        className={`${btn} w-full`}
+        disabled={!!busy}
+        onClick={() => onBack(fix)}
+      >
         Назад
       </button>
     </form>
