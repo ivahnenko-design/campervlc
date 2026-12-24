@@ -113,6 +113,9 @@ test("articles: nothing half translated, too long or foreign is published", asyn
     await assert.rejects(publish(article({ photo: { src } })), { message: "photo" }, src);
   }
   await assert.rejects(changeArticle(store, { action: "article_publish", slug: "../index", content: article() }, who), { code: "bad_article" });
+  // A translation may be twice as long as the Russian.
+  assert.ok(cleanArticle(article({ title: { ...all("Да"), de: "ä".repeat(240) } })));
+  assert.throws(() => cleanArticle(article({ title: { ...all("Да"), de: "ä".repeat(241) } })));
   // Unknown fields do not reach the storage; a draft may wait for its translation.
   assert.equal(cleanArticle({ ...article(), secret: 1 }).secret, undefined);
   assert.ok((await act(store, "article_draft", { content: article({ title: { ru: "Черновик" } }), etag: null })).draft);
@@ -178,6 +181,13 @@ test("reader: storage that is down or slow leaves the last known text, a spoiled
     assert.equal((await reader.article("costa-blanca")).content.title.ru, "Один", mode);
   }
   assert.equal(await reader.article("toString"), null);
+  // A newer version replaces the known one within a minute.
+  mode = "ok";
+  clock += 61_000;
+  const now = await act(base, "article_draft", { content: null, etag: null });
+  await act(base, "article_publish", { content: titled("Два"), etag: now.etag, version: now.version });
+  assert.equal((await reader.article("costa-blanca")).content.title.ru, "Два");
+  clock += 61_000;
   mode = "spoiled";
   assert.equal(await createArticleReader({ store, waitMs: 20 }).article("costa-blanca"), null);
   mode = "slow";

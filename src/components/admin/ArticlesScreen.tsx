@@ -25,7 +25,7 @@ import { GuideArticle } from "@/components/GuideArticle";
 import { RouteArticle } from "@/components/RouteArticle";
 import { guidePhoto } from "@/data/guide-photos";
 import { guidesUi } from "@/data/guides-ui";
-import { guideFromArticle, routeFromArticle } from "@/lib/article-view";
+import { bylineOn, guideFromArticle, routeFromArticle } from "@/lib/article-view";
 import {
   fetchArticleSource,
   fetchGuideList,
@@ -489,7 +489,7 @@ function Editor({ api, chosen, onClose }: { api: Api; chosen: Chosen; onClose: (
     article[key] && (
       <Line
         key={key}
-        title={article[key]!.ru}
+        title={short(article[key]!.ru)}
         note={FIELDS[key]}
         action="Изменить"
         onClick={() => open({ what: "text", key })}
@@ -1267,7 +1267,7 @@ function Preview({
         <RouteArticle
           route={routeFromArticle(article, source.route)}
           lang="ru"
-          byline={source.byline}
+          byline={bylineOn(source.byline, now, "ru")}
         />
       ) : (
         <main className="mx-auto max-w-3xl px-4 py-8">

@@ -295,6 +295,7 @@ export function OrderView({
   actaApi,
   row,
   booking,
+  dropped = false,
   vehicle,
   onBack,
   onMessage,
@@ -316,6 +317,8 @@ export function OrderView({
   /** The contract of the order; null: a site booking without a contract yet. */
   row: OrderRow | null;
   booking: OrderBooking | null;
+  /** The guest cancelled the booking on the site, the contract is still there. */
+  dropped?: boolean;
   vehicle: string;
   onBack: () => void;
   onMessage: () => void;
@@ -482,7 +485,13 @@ export function OrderView({
             Создать договор →
           </button>
         )}
-        {unsigned && (
+        {dropped && (
+          <p className="rounded-xl bg-muted px-4 py-3 text-sm">
+            Гость отменил бронь на сайте, выдавать машину не нужно.
+            {unsigned && " Договор можно отменить внизу страницы."}
+          </p>
+        )}
+        {unsigned && !dropped && (
           <button className={primary} onClick={onWizard}>
             {
               [
@@ -495,7 +504,7 @@ export function OrderView({
             }
           </button>
         )}
-        {status === "signed" && actas && actas.checkout?.status !== "signed" && (
+        {status === "signed" && !dropped && actas && actas.checkout?.status !== "signed" && (
           <button className={primary} onClick={() => onActa("checkout")}>
             {actas.checkout ? "Продолжить возврат →" : "Оформить возврат →"}
           </button>
@@ -726,7 +735,7 @@ export function OrderView({
                 <ChevronRight className="h-5 w-5 text-muted-foreground" />
               </button>
             )}
-            {(status === "pending" || status === "submitted") && (
+            {!dropped && (status === "pending" || status === "submitted") && (
               <button className={`${rowBtn} mt-2`} onClick={onReissue}>
                 <span>Отправить клиенту ссылку ещё раз</span>
                 <ChevronRight className="h-5 w-5 text-muted-foreground" />
@@ -765,7 +774,7 @@ export function OrderView({
         )}
 
         {/* ── handover reports ── */}
-        {row && status !== "cancelled" && actas && (
+        {row && !dropped && status !== "cancelled" && actas && (
           <>
             <ActaCard
               title="Акт выдачи"

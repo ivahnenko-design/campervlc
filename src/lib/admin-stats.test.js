@@ -166,6 +166,17 @@ test("one booking with two live contracts is one rental; a payout on the remade 
   assert.equal(statsOf(run({ orders: [old, again], moves: [paid("o", 500)] })).perNight, 100);
 });
 
+test("cancelled and booked again for the same days: what was kept is not the price of the new rental", () => {
+  const old = web("a", "2027-08-01", "2027-08-06", { name: "Ana", cancelled: true });
+  const again = web("b", "2027-08-01", "2027-08-06", { name: "Ana" });
+  const kept = [paid("a", 500, { cancelled: true }), paid("a", -250, { cancelled: true, kind: "refund" })];
+  const s = statsOf(run({ orders: [old, again], moves: [...kept, paid("b", 500)] }));
+  assert.deepEqual([s.money, s.perNight, s.cancelled], [500, 100, 0]);
+  // Picked up already, its booking cancelled later: the rental keeps its money.
+  const driven = order("Ana", "2027-08-01", "2027-08-06", { key: "c", row: { id: "c", bookingRef: "CR-a" } });
+  assert.equal(statsOf(run({ orders: [old, driven], moves: [paid("a", 500, { cancelled: true })] })).money, 500);
+});
+
 test("Russian counting words", () => {
   const n = (x) => count(x, "ночь", "ночи", "ночей");
   assert.deepEqual([0, 1, 2, 5, 11, 12, 21, 24, 111].map(n), ["0 ночей", "1 ночь", "2 ночи", "5 ночей", "11 ночей", "12 ночей", "21 ночь", "24 ночи", "111 ночей"]);

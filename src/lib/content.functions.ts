@@ -40,6 +40,8 @@ import { stripLinks } from "@/lib/linked-text";
 import {
   articleFromGuide,
   articleFromRoute,
+  bylineOn,
+  dayOf,
   guideFromArticle,
   routeFromArticle,
 } from "@/lib/article-view";
@@ -240,7 +242,7 @@ function guideHead(
             description: guide.metaDescription,
             lang,
             datePublished: dates?.published,
-            dateModified: changedAt?.slice(0, 10) ?? dates?.modified ?? guideDateModified(slug),
+            dateModified: (changedAt && dayOf(changedAt)) ?? dates?.modified ?? guideDateModified(slug),
             images: articleImages(
               hero ?? { src: "/images/og-home.jpg" },
               guide.sections.flatMap((s) => {
@@ -408,7 +410,7 @@ function routeHead(route: RouteContent, lang: Lang, changedAt?: string): PageHea
             description: metaDescription,
             lang,
             datePublished: dates?.published,
-            dateModified: changedAt?.slice(0, 10) ?? dates?.modified ?? ROUTE_DATE_MODIFIED,
+            dateModified: (changedAt && dayOf(changedAt)) ?? dates?.modified ?? ROUTE_DATE_MODIFIED,
             images: articleImages(
               route.heroImage ? { src: route.heroImage, ...heroSize } : undefined,
               route.days.flatMap((d) => (d.image ? [{ src: d.image, ...(d.imageSize ?? META.images[d.image]) }] : [])),
@@ -447,10 +449,11 @@ export const fetchRoutePage = createServerFn({ method: "GET" })
     // Edited in the admin ("Статьи"), or the text of the code.
     const [edited, links] = await Promise.all([publishedArticle(slug), routeLinks(lang)]);
     const route = edited ? routeFromArticle(edited.content, code) : code;
+    const byline = (route.byline ?? ROUTE_BYLINE)[lang] ?? (route.byline ?? ROUTE_BYLINE).es;
     return {
       lang,
       route: localize(route, lang),
-      byline: route.byline ? (route.byline[lang] ?? route.byline.es) : (ROUTE_BYLINE[lang] ?? ROUTE_BYLINE.es),
+      byline: edited ? bylineOn(byline, edited.at, lang) : byline,
       breadcrumbHome: guidesUi(lang).breadcrumbHome,
       others: links.filter((r) => r.slug !== slug),
       head: routeHead(route, lang, edited?.at),

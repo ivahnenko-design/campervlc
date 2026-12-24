@@ -109,7 +109,13 @@ function moneyOf(
   const old = orders.filter((x) => x.cancelled && sameOrder(x, o));
   const keys = [o, ...old].flatMap((x) => [x.row?.id, x.booking?.id]).filter(Boolean);
   const own = moves.filter(
-    (m) => m.kind !== "expense" && !m.voided && m.rentalKey && keys.includes(m.rentalKey),
+    // What was kept from a cancelled booking is not the price of the new one.
+    (m) =>
+      m.kind !== "expense" &&
+      !m.voided &&
+      !(m.cancelled && o.booking) &&
+      m.rentalKey &&
+      keys.includes(m.rentalKey),
   );
   const money = own.reduce((s, m) => s + cents(m.amount), 0) / 100;
   return { money, full: money > 0 && !(o.booking && o.booking.remainingAmount > 0) };

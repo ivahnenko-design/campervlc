@@ -54,6 +54,14 @@ export const updatedOn = (at: string, lang: Lang) =>
     .format(new Date(at))
     .replace(/\s*[гр]\.$/, "");
 
+/** The line under a route title ends with ": <month>": the month of the owner's publication. */
+export const bylineOn = (byline: string, at: string, lang: Lang) =>
+  byline.replace(/: [^:]*$/, `: ${updatedOn(at, lang)}`);
+
+/** The day in Spain, for search engines. */
+export const dayOf = (at: string) =>
+  new Date(at).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+
 /** A language still without translation (a draft in the preview) falls back to the Russian. */
 export function guideFromArticle(a: Article, lang: Lang, at: string): Guide {
   const t = (x: ArticleText) => x[lang] || x.ru;

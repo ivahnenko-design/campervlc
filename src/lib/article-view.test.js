@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ROUTE_PAGES } from "../data/routes-content.ts";
+import { ROUTE_BYLINE, ROUTE_PAGES } from "../data/routes-content.ts";
 import { cleanArticle, sameArticle, textsOfArticle } from "../../shared/article-content.js";
 import { isTranslated } from "../../shared/fleet-content.js";
-import { articleFromGuide, articleFromRoute, guideFromArticle, routeFromArticle, updatedOn } from "./article-view.ts";
+import { articleFromGuide, articleFromRoute, bylineOn, dayOf, guideFromArticle, routeFromArticle, updatedOn } from "./article-view.ts";
 
 const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
 const FILES = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(readFileSync(new URL(`../../content/guides/${l}.json`, import.meta.url), "utf8")).guides]));
@@ -44,12 +44,26 @@ test("a route with a new photo and one day less: no old credit, no old caption, 
   assert.equal(now.days[0].title.es, r.days[1].title.es);
   assert.equal(now.slug, r.slug);
   // Photos taken away, questions and "check before" too.
-  const bare = routeFromArticle(cleanArticle({ ...a, photo: null, faq: [], check: undefined }), r);
-  assert.deepEqual([bare.heroImage, bare.faq, bare.checkBefore], [undefined, undefined, undefined]);
+  const full = ROUTE_PAGES.find((x) => x.faq && x.checkBefore && x.days[0].altText);
+  const b = articleFromRoute(full);
+  const bare = routeFromArticle({ ...b, photo: null, faq: [], check: undefined, blocks: b.blocks.map((x) => ({ ...x, photo: null })) }, full);
+  assert.deepEqual([bare.heroImage, bare.faq, bare.checkBefore, bare.days[0].altText], [undefined, undefined, undefined, undefined]);
 });
 
 test("the date of the last change is written as the guides write it", () => {
   assert.deepEqual(LANGS.map((l) => updatedOn("2026-12-31T23:30:00Z", l)), ["enero de 2027", "January 2027", "Januar 2027", "gennaio 2027", "januari 2027", "январь 2027", "січень 2027"]);
+});
+
+test("a published route says when it was updated, whatever its byline", () => {
+  for (const byline of [ROUTE_BYLINE, ...ROUTE_PAGES.map((r) => r.byline).filter(Boolean)]) {
+    for (const l of LANGS) {
+      const now = bylineOn(byline[l], "2027-02-10T10:00:00Z", l);
+      assert.ok(now.endsWith(`: ${updatedOn("2027-02-10T10:00:00Z", l)}`), now);
+      assert.equal(now.split(": ")[0], byline[l].split(": ")[0]);
+      assert.match(byline[l], /: [^:]*2026$/);
+    }
+  }
+  assert.equal(dayOf("2026-12-24T23:30:00Z"), "2026-12-25");
 });
 
 test("a language without translation shows the Russian in the preview", () => {

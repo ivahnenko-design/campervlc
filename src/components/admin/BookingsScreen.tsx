@@ -311,6 +311,8 @@ function OrderCard({
 }) {
   const status = o.row?.status;
   const unsigned = !!status && status !== "signed" && status !== "cancelled";
+  // Cancelled on the site while its contract is still open.
+  const dropped = o.cancelled && status !== "cancelled";
   const phone = o.row?.phone || o.booking?.guestPhone || "";
   const email = o.row?.email || o.booking?.guestEmail || "";
   const extras = (o.row?.extras?.length ? o.row.extras : o.booking?.extraIds || [])
@@ -354,6 +356,7 @@ function OrderCard({
       {!!o.remaining && action("payment", "Остаток получен")}
       {!o.row && !o.cancelled && action("contract", "Создать договор")}
       {unsigned &&
+        !dropped &&
         action(
           "wizard",
           status === "guest_signed"
@@ -362,7 +365,8 @@ function OrderCard({
               ? "Продолжить выдачу"
               : "Оформить выдачу",
         )}
-      {(status === "pending" || status === "submitted") &&
+      {!dropped &&
+        (status === "pending" || status === "submitted") &&
         action(
           "remind",
           status === "pending" ? "Напомнить о договоре" : "Отправить ссылку еще раз",

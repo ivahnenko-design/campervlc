@@ -1091,6 +1091,7 @@ function Admin() {
           actaApi={actaApi}
           row={r}
           booking={booking}
+          dropped={!!r && openOrder.cancelled && r.status !== "cancelled"}
           vehicle={showVehicle ? vehicleName(openOrder.vehicleId) : ""}
           onBack={() => (gestorBack ? window.location.assign(gestorBack) : setOrder(null))}
           onWizard={() => r && setWizard(r.id)}
