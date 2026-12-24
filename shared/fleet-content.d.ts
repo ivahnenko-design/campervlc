@@ -28,4 +28,8 @@ export function textsOf(c: FleetContent): FleetText[];
 export function isTranslated(text: FleetText): boolean;
 export function mapTexts(c: FleetContent, change: (t: FleetText) => FleetText): FleetContent;
 export function withRussian(text: FleetText | undefined | null, ru: string): FleetText;
+export const MAX_PHOTOS: number;
+export const MAX_BEDS: number;
+export function fillFrom(text: FleetText, known: FleetText | undefined): FleetText;
+export function sameCard(a: FleetContent | null, b: FleetContent | null): boolean;
 export function countChanges(now: FleetContent, site: FleetContent): number;
