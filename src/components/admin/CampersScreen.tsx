@@ -68,6 +68,7 @@ class ApiError extends Error {
     public code: string,
     /** What exactly is wrong, for `bad_card`. */
     public field = "",
+    public status = 0,
   ) {
     super(code);
   }
@@ -173,7 +174,7 @@ function Campers({ api }: { api: Api }) {
     async (body: Record<string, unknown>) => {
       const res = await api("", { method: "POST", body: JSON.stringify(body) });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new ApiError(data.code || String(res.status), data.error);
+      if (!res.ok) throw new ApiError(data.code || String(res.status), data.error, res.status);
       return data;
     },
     [api],
@@ -217,7 +218,9 @@ function Campers({ api }: { api: Api }) {
     const landed = (s: Saved) =>
       action === "fleet_draft"
         ? sameCard(s.draft, content)
-        : action === "fleet_publish" && !s.draft && sameCard(s.published, content);
+        : action === "fleet_undo"
+          ? !sameCard(s.published, saved.published)
+          : action === "fleet_publish" && !s.draft && sameCard(s.published, content);
     const post = async (etag: string | null) =>
       setSaved((await call({ vehicleId: camperId, etag, ...body })) as Saved);
     setBusy(label);
@@ -228,7 +231,8 @@ function Campers({ api }: { api: Api }) {
       return { ok: true };
     } catch (err) {
       const changed = err instanceof ApiError && err.code === "changed";
-      if (err instanceof ApiError && !changed) {
+      // A refusal is final; a server or network failure may hide a save that went through.
+      if (err instanceof ApiError && !changed && err.status < 500) {
         setError(say(err));
         return { ok: false };
       }
