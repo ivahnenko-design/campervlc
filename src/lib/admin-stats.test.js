@@ -97,6 +97,9 @@ test("cancelled: a remade or doubly listed order counts once or not at all", () 
     order("Eva", "2028-01-01", "2028-01-05", off),
   ] }));
   assert.equal(s.cancelled, 3);
+  // The same guest moved to the other camper: this one did lose a booking.
+  const moved = [order("Leo", "2027-07-01", "2027-07-05", off), order("Leo", "2027-07-01", "2027-07-05", { vehicleId: B })];
+  assert.equal(statsOf(run({ orders: moved, vehicleIds: [A, B] })).cancelled, 1);
 });
 
 test("how early they book: borders, by the day in Madrid; hand typed orders are left out", () => {
