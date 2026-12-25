@@ -1,6 +1,6 @@
 # Condiciones de alquiler y tarifas
 
-Estas son las condiciones del contrato que firmarás al recoger la autocaravana. Las publicamos para que conozcas antes de reservar qué incluye el precio, qué se cobra aparte y cómo funcionan la cancelación, la fianza y el seguro. Versión de noviembre de 2026.
+Estas son las condiciones del contrato que firmarás al recoger la autocaravana. Las publicamos para que conozcas antes de reservar qué incluye el precio, qué se cobra aparte y cómo funcionan la cancelación, la fianza y el seguro. Versión de diciembre de 2026.
 
 ## Qué incluye el precio
 

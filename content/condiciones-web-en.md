@@ -1,6 +1,6 @@
 # Rental conditions and rates
 
-These are the terms of the contract you will sign when you collect the motorhome. We publish them so that, before booking, you know what the price includes, what is charged separately and how cancellation, the security deposit and the insurance work. Version of November 2026.
+These are the terms of the contract you will sign when you collect the motorhome. We publish them so that, before booking, you know what the price includes, what is charged separately and how cancellation, the security deposit and the insurance work. Version of December 2026.
 
 > This translation is for information; the Spanish version prevails.
 

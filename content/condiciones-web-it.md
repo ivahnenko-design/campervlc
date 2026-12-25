@@ -1,6 +1,6 @@
 # Condizioni di noleggio e tariffe
 
-Queste sono le condizioni del contratto che firmerai al ritiro del camper. Le pubblichiamo affinché tu sappia, prima di prenotare, che cosa comprende il prezzo, che cosa si paga a parte e come funzionano la cancellazione, la cauzione e l'assicurazione. Versione di novembre 2026.
+Queste sono le condizioni del contratto che firmerai al ritiro del camper. Le pubblichiamo affinché tu sappia, prima di prenotare, che cosa comprende il prezzo, che cosa si paga a parte e come funzionano la cancellazione, la cauzione e l'assicurazione. Versione di dicembre 2026.
 
 > Questa traduzione è fornita a titolo informativo; prevale la versione spagnola.
 

@@ -1,6 +1,6 @@
 # Mietbedingungen und Preise
 
-Dies sind die Vertragsbedingungen, die Sie bei der Abholung des Wohnmobils unterzeichnen. Wir veröffentlichen sie, damit Sie schon vor der Buchung wissen, was im Preis enthalten ist, was gesondert berechnet wird und wie Stornierung, Kaution und Versicherung geregelt sind. Fassung vom November 2026.
+Dies sind die Vertragsbedingungen, die Sie bei der Abholung des Wohnmobils unterzeichnen. Wir veröffentlichen sie, damit Sie schon vor der Buchung wissen, was im Preis enthalten ist, was gesondert berechnet wird und wie Stornierung, Kaution und Versicherung geregelt sind. Fassung vom Dezember 2026.
 
 > Diese Übersetzung dient nur zur Information; es gilt die spanische Fassung.
 

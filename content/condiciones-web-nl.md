@@ -1,6 +1,6 @@
 # Huurvoorwaarden en tarieven
 
-Dit zijn de voorwaarden van het contract dat je ondertekent wanneer je de camper ophaalt. We publiceren ze zodat je vóór het boeken weet wat er in de prijs is inbegrepen, wat apart in rekening wordt gebracht en hoe annulering, borg en verzekering werken. Versie van november 2026.
+Dit zijn de voorwaarden van het contract dat je ondertekent wanneer je de camper ophaalt. We publiceren ze zodat je vóór het boeken weet wat er in de prijs is inbegrepen, wat apart in rekening wordt gebracht en hoe annulering, borg en verzekering werken. Versie van december 2026.
 
 > Deze vertaling is uitsluitend ter informatie; de Spaanse versie prevaleert.
 
