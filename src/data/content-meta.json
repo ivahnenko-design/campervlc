@@ -48,7 +48,7 @@
   "routes": {
     "costa-blanca": {
       "published": "2026-08-11",
-      "modified": "2026-12-14"
+      "modified": "2026-12-25"
     },
     "valencia-barcelona": {
       "published": "2026-08-11",
@@ -93,9 +93,37 @@
     "toledo-avila-segovia": {
       "published": "2026-12-14",
       "modified": "2026-12-14"
+    },
+    "provincia-alicante": {
+      "published": "2026-12-25",
+      "modified": "2026-12-25"
     }
   },
   "images": {
+    "/images/routes/alc-dia-1-villajoyosa.jpg": {
+      "width": 1300,
+      "height": 803
+    },
+    "/images/routes/alc-dia-2-algar.jpg": {
+      "width": 1300,
+      "height": 891
+    },
+    "/images/routes/alc-dia-3-calpe.jpg": {
+      "width": 1300,
+      "height": 866
+    },
+    "/images/routes/alc-dia-4-cava-gran.jpg": {
+      "width": 1300,
+      "height": 975
+    },
+    "/images/routes/alc-dia-5-covetes.jpg": {
+      "width": 1300,
+      "height": 975
+    },
+    "/images/routes/alc-dia-6-villena.jpg": {
+      "width": 1300,
+      "height": 975
+    },
     "/images/routes/andorra-dia-1-montblanc.jpg": {
       "width": 1300,
       "height": 731
@@ -403,6 +431,10 @@
     "/images/routes/portugal-sur-hero.jpg": {
       "width": 1600,
       "height": 1068
+    },
+    "/images/routes/provincia-alicante-hero.jpg": {
+      "width": 1920,
+      "height": 912
     },
     "/images/routes/rocanrola-alicante.jpg": {
       "width": 1400,
