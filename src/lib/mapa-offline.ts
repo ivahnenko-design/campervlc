@@ -28,6 +28,20 @@ export function mapWorkerUrl(url: string): string {
   return URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
 }
 
+/**
+ * For a rollback of the offline mode: call this on /mapa instead of keepOffline(), so that
+ * visitors who already have the service worker lose it and its caches. Unused until then.
+ */
+export async function unregisterMapaOffline(): Promise<void> {
+  try {
+    for (const reg of (await navigator.serviceWorker?.getRegistrations()) ?? [])
+      if (new URL(reg.scope).pathname === "/mapa") await reg.unregister();
+    for (const name of await caches.keys()) if (name.startsWith("mapa-")) await caches.delete(name);
+  } catch {
+    // no service workers or closed storage: there is nothing to remove
+  }
+}
+
 export function keepOffline(lang: string): () => void {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return () => {};
   let dead = false;

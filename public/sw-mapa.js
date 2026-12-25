@@ -6,7 +6,9 @@ const SHELL = `mapa-shell-${VERSION}`; // the page and the build's files; new wi
 const DATA = "mapa-data-v1";
 const TILES = "mapa-tiles-v1";
 const TILE_HOST = "tiles.openfreemap.org";
-const TILE_LIMIT = 1500;
+// The oldest entries beyond these go. One visit needs about 55 files of the build.
+const LIMITS = { [TILES]: 600, [SHELL]: 120 };
+const TRIM_EVERY = 20;
 
 self.addEventListener("install", () => self.skipWaiting());
 
@@ -20,6 +22,8 @@ self.addEventListener("activate", (event) => {
       } catch {
         // storage closed: nothing to clean
       }
+      await trim(SHELL);
+      await trim(TILES);
       await self.clients.claim();
     })(),
   );
@@ -44,22 +48,33 @@ const lookup = async (name, key) => {
     return undefined;
   }
 };
-let puts = 0;
+const puts = {};
 const store = async (name, key, response) => {
   // Tiles come from another origin with CORS, so their status is readable too.
   if (!response.ok || response.redirected) return;
   try {
     const cache = await caches.open(name);
     await cache.put(key, response);
-    if (name === TILES && ++puts % 50 === 0) await trim(cache);
+    // The first write of this worker's life too: the browser stops and restarts workers,
+    // so a count in memory alone might never reach the next trim.
+    puts[name] = (puts[name] ?? 0) + 1;
+    if (puts[name] % TRIM_EVERY === 1) await trim(name);
   } catch {
     // full or closed storage
   }
 };
-/** Oldest first: keys come in the order they were added. */
-async function trim(cache) {
-  const keys = await cache.keys();
-  for (const key of keys.slice(0, Math.max(0, keys.length - TILE_LIMIT))) await cache.delete(key);
+/** Oldest first: keys come in the order they were written. The page itself always stays. */
+async function trim(name) {
+  if (!LIMITS[name]) return;
+  try {
+    const cache = await caches.open(name);
+    const keys = await cache.keys();
+    const spare = keys.filter((key) => !isPage(new URL(key.url)));
+    for (const key of spare.slice(0, Math.max(0, keys.length - LIMITS[name])))
+      await cache.delete(key);
+  } catch {
+    // storage closed
+  }
 }
 
 async function fetchAndStore(name, request) {
@@ -68,19 +83,21 @@ async function fetchAndStore(name, request) {
   return response;
 }
 
+/** One copy of the page per language: the filters are in the address, the page applies them. */
+function pageKey(url) {
+  const lang = url.searchParams.get("lang");
+  return `${url.origin}/mapa${lang ? `?lang=${encodeURIComponent(lang)}` : ""}`;
+}
+
 /** The page: fresh when there is a network, the last copy when there is none. */
 async function page(request) {
   const url = new URL(request.url);
   try {
     const response = await fetch(request);
-    await store(SHELL, request.url, response.clone());
+    await store(SHELL, pageKey(url), response.clone());
     return response;
   } catch (error) {
-    const lang = url.searchParams.get("lang");
-    const copy =
-      (await lookup(SHELL, request.url)) ??
-      // The filters are in the address and applied by the page itself.
-      (await lookup(SHELL, `${url.origin}/mapa${lang ? `?lang=${lang}` : ""}`));
+    const copy = await lookup(SHELL, pageKey(url));
     if (copy) return copy;
     try {
       const any = await (
@@ -137,8 +154,9 @@ self.addEventListener("message", (event) => {
         try {
           const url = new URL(raw, self.location.origin);
           const name = isPage(url) ? SHELL : bucket(url);
-          if (!name || (await lookup(name, url.href))) continue;
-          await store(name, url.href, await fetch(url.href));
+          const key = isPage(url) ? pageKey(url) : url.href;
+          if (!name || (await lookup(name, key))) continue;
+          await store(name, key, await fetch(url.href));
         } catch {
           // one file less offline
         }
