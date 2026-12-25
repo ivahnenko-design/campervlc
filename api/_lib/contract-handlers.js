@@ -234,6 +234,7 @@ export function createContractHandlers({
   readInvoice = null, // ({ bytes, type }) => { seller, date, total, number } | null
   articles = null, // createArticleStore(): guides and routes edited in the admin
   translateArticle = null, // translateArticleTexts
+  placesUgc = null, // createPlacesUgc(): places and reviews added by guests on /mapa
   fleet = null, // createFleetStore(): photos and texts of the camper cards
   translate = null, // (russian texts) => the same texts in the 7 site languages
   sendInvoice = null, // (invoice, pdf, target, { sendId }) => Promise
@@ -438,6 +439,12 @@ export function createContractHandlers({
           if (!owner) return forbidden(res);
           if (!articles) return reply(res, 503, { error: "Not configured", code: "articles_off" });
           return reply(res, 200, req.query.view === "articles" ? await articlesView(articles) : await articleView(articles, req.query.slug));
+        }
+        // Places and reviews from guests («Места от гостей»).
+        if (req.query?.view === "places-ugc") {
+          if (!owner) return forbidden(res);
+          if (!placesUgc) return reply(res, 503, { error: "Not configured", code: "places_off" });
+          return reply(res, 200, await placesUgc.queue());
         }
         if (req.query?.view === "finance") {
           if (!owner) return forbidden(res);
@@ -801,6 +808,16 @@ export function createContractHandlers({
         if (["article_draft", "article_publish", "article_undo"].includes(action)) {
           return reply(res, 200, await changeArticle(articles, body, { nowMs: now(), by: staff.email || "admin-token" }));
         }
+      }
+      // Places and reviews from guests.
+      if (action === "ugc_decide" || action === "ugc_delete_user") {
+        if (!owner) return forbidden(res);
+        if (!placesUgc) return reply(res, 503, { error: "Not configured", code: "places_off" });
+        if (action === "ugc_delete_user") {
+          await placesUgc.removeAll(body.userId);
+          return reply(res, 200, { ok: true });
+        }
+        return reply(res, 200, { ok: true, item: await placesUgc.decide(body.userId, body.id, body.decision) });
       }
       // A photo or a PDF of an expense: kept as it is, and read for the owner to check.
       if (action === "finance_file") {
