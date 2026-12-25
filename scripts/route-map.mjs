@@ -51,6 +51,10 @@ async function getJson(url, init) {
 }
 
 // Public Overpass servers; the main one is often at capacity, so the others are tried in turn.
+// Places OpenStreetMap lists but we do not send guests to: Molí de l'Ombria does not take motorhomes,
+// Área Natur Playa Muchavista opens on 1 March 2027, and we could not confirm that the Villajoyosa one exists.
+const LEFT_OUT = new Set(["Molí de l'Ombria", "Área Natur Playa Muchavista", "La VillajoYosa Camperplaats"]);
+
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
 async function overpass(q) {
   for (let round = 0; round < 3; round++) {
@@ -137,6 +141,7 @@ async function build(slug) {
   const pois = [];
   for (const el of over.elements) {
     const t = el.tags || {};
+    if (LEFT_OUT.has(t.name)) continue;
     if (t.access === "private" || t.access === "no" || t.disused === "yes") continue;
     const lon = el.lon ?? el.center?.lon, lat = el.lat ?? el.center?.lat;
     if (lon == null) continue;

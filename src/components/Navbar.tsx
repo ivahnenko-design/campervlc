@@ -99,8 +99,8 @@ export function Navbar() {
     >
       <MemberStrip />
       <LoginDialog />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-3 sm:gap-6">
+      <div className="mx-auto max-w-7xl px-4 max-[359px]:px-2.5 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-3 max-[359px]:gap-1.5 sm:gap-6">
           <Link to="/" className="flex shrink-0 items-center gap-2 text-foreground">
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#0d1b2a] text-[#f4a827]">
               <BrandMark className="h-7 w-7" strokeWidth={7} />
