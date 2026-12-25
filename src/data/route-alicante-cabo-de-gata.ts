@@ -275,6 +275,18 @@ export const alicanteCaboDeGata: RouteContent = {
     },
     {
       photoSlot: "gata-dia-7-bolnuevo",
+      image: "/images/routes/gata-dia-7-bolnuevo.jpg",
+      imageCredit: "Martinvl · CC BY-SA 4.0 · Wikimedia Commons",
+      imageCreditUrl: WIKI(74526306),
+      altText: {
+        es: "Erosiones de Bolnuevo, frente a la playa",
+        en: "The Bolnuevo erosions, facing the beach",
+        de: "Felsformationen von Bolnuevo gegenüber dem Strand",
+        it: "Erosioni di Bolnuevo, di fronte alla spiaggia",
+        nl: "Erosies van Bolnuevo, tegenover het strand",
+        ru: "Выветренные скалы Больнуэво напротив пляжа",
+        uk: "Вивітрені скелі Больнуево навпроти пляжу",
+      },
       title: {
         es: "Día 7: Cabo de Gata → Bolnuevo (155 km)",
         en: "Day 7: Cabo de Gata → Bolnuevo (155 km)",
