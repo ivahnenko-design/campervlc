@@ -60,7 +60,7 @@
     },
     "andalucia": {
       "published": "2026-08-12",
-      "modified": "2026-12-14"
+      "modified": "2026-12-25"
     },
     "costa-cantabrica": {
       "published": "2026-11-23",
@@ -95,6 +95,10 @@
       "modified": "2026-12-14"
     },
     "provincia-alicante": {
+      "published": "2026-12-25",
+      "modified": "2026-12-25"
+    },
+    "alicante-cabo-de-gata": {
       "published": "2026-12-25",
       "modified": "2026-12-25"
     }
