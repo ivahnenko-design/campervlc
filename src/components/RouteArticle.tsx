@@ -19,6 +19,19 @@ const HOME_ANCHOR: Record<Lang, string> = {
   uk: "Оренда автодома у Валенсії",
 };
 
+// Routes that start in Alicante, where the Knaus is handed over: the place name, the booking
+// link and the last block speak about Alicante instead of Valencia.
+const FROM_ALICANTE = new Set(["provincia-alicante"]);
+const ALICANTE_CTA: Record<Lang, { line: string; anchor: string }> = {
+  es: { line: "Elige tus fechas y recoge la camper en Alicante.", anchor: "Alquiler de autocaravanas en Alicante" },
+  en: { line: "Choose your dates and pick up the campervan in Alicante.", anchor: "Motorhome and campervan hire in Alicante" },
+  de: { line: "Wähle deine Termine und hol den Camper in Alicante ab.", anchor: "Wohnmobil mieten in Alicante" },
+  it: { line: "Scegli le date e ritira il camper ad Alicante.", anchor: "Noleggio camper ad Alicante" },
+  nl: { line: "Kies je data en haal de camper op in Alicante.", anchor: "Camper huren in Alicante" },
+  ru: { line: "Выберите даты и заберите кемпер в Аликанте.", anchor: "Аренда автодома в Аликанте" },
+  uk: { line: "Оберіть дати й заберіть кемпер в Аліканте.", anchor: "Оренда автодома в Аліканте" },
+};
+
 // Extra link to a related guide, shown next to the home link on selected routes.
 const RELATED_GUIDE: Partial<Record<string, { path: string; text: Record<Lang, string> }>> = {
   "costa-blanca": {
@@ -69,6 +82,7 @@ export function RouteArticle({
 }) {
   const t = <T extends Record<Lang, string>>(field: T): string =>
     field[lang] ?? field.es;
+  const alicante = FROM_ALICANTE.has(route.slug) ? (ALICANTE_CTA[lang] ?? ALICANTE_CTA.es) : null;
 
   return (
     <>
@@ -85,7 +99,7 @@ export function RouteArticle({
 
           <div className="flex items-center gap-2 text-sm text-primary/80 mb-4">
             <MapPin className="h-4 w-4" />
-            <span>Valencia, España</span>
+            <span>{alicante ? "Alicante, España" : "Valencia, España"}</span>
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl text-foreground leading-tight text-balance">
@@ -214,7 +228,9 @@ export function RouteArticle({
               {route.faq.map((item, i) => (
                 <div key={i} className="px-5 py-4">
                   <h3 className="font-display text-base sm:text-lg text-foreground">{t(item.q)}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t(item.a)}</p>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                    <LinkedText text={t(item.a)} lang={lang} />
+                  </p>
                 </div>
               ))}
             </div>
@@ -227,14 +243,14 @@ export function RouteArticle({
             {lang === "ru" ? "Готовы к путешествию?" : lang === "uk" ? "Готові до подорожі?" : lang === "de" ? "Bereit für die Reise?" : lang === "it" ? "Pronti per il viaggio?" : lang === "nl" ? "Klaar voor de reis?" : lang === "en" ? "Ready for your trip?" : "¿Listo para el viaje?"}
           </h2>
           <p className="text-muted-foreground mb-4 max-w-lg mx-auto">
-            {lang === "ru" ? "Забронируйте свои даты в Валенсии и отправляйтесь в путь." : lang === "uk" ? "Забронюйте свої дати у Валенсії та вирушайте в дорогу." : lang === "de" ? "Buche dein Wohnmobil in Valencia und mach dich auf den Weg." : lang === "it" ? "Prenota il tuo camper a Valencia e mettiti in viaggio." : lang === "nl" ? "Boek je camper in Valencia en ga op pad." : lang === "en" ? "Book your campervan in Valencia and hit the road." : "Alquiler autocaravana Valencia — reserva tu autocaravana y ponte en ruta."}
+            {alicante ? alicante.line : lang === "ru" ? "Забронируйте свои даты в Валенсии и отправляйтесь в путь." : lang === "uk" ? "Забронюйте свої дати у Валенсії та вирушайте в дорогу." : lang === "de" ? "Buche dein Wohnmobil in Valencia und mach dich auf den Weg." : lang === "it" ? "Prenota il tuo camper a Valencia e mettiti in viaggio." : lang === "nl" ? "Boek je camper in Valencia en ga op pad." : lang === "en" ? "Book your campervan in Valencia and hit the road." : "Alquiler autocaravana Valencia — reserva tu autocaravana y ponte en ruta."}
           </p>
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto text-sm">
             {t(route.ctaText)}
           </p>
           <p className="mb-8 text-sm">
-            <a href={hrefWithLanguage("/", lang)} className="text-primary underline underline-offset-4 hover:brightness-110">
-              {HOME_ANCHOR[lang] ?? HOME_ANCHOR.es}
+            <a href={hrefWithLanguage(alicante ? "/guias/alquiler-autocaravanas-alicante" : "/", lang)} className="text-primary underline underline-offset-4 hover:brightness-110">
+              {alicante ? alicante.anchor : (HOME_ANCHOR[lang] ?? HOME_ANCHOR.es)}
             </a>
           </p>
           {RELATED_GUIDE[route.slug] && (
@@ -248,7 +264,7 @@ export function RouteArticle({
             </p>
           )}
           <a
-            href={hrefWithLanguage("/#booking", lang)}
+            href={hrefWithLanguage(alicante ? "/?city=alicante#booking" : "/#booking", lang)}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground glow-amber hover:brightness-110 transition"
           >
             {t(route.ctaButton)} <ArrowRight className="h-4 w-4" />

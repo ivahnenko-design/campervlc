@@ -283,8 +283,8 @@ export const provinciaAlicante: RouteContent = {
         de: "Budget: Fünf Nächte mit unserem Camper aus Alicante kosten in der Nebensaison 605 € inklusive MwSt. und Reinigung, zum Beispiel vom 2. bis 7. Februar 2027. Darin sind 1.000 km enthalten, die Route hat etwa 350. Dazu kommen Diesel, Übernachtungen und Eintritte.",
         it: "Budget: cinque notti con il nostro camper di Alicante costano 605 € con IVA e pulizia in bassa stagione, per esempio dal 2 al 7 febbraio 2027. Sono inclusi 1.000 km e l'itinerario è di circa 350. Aggiungi gasolio, soste e biglietti.",
         nl: "Budget: vijf nachten met onze camper uit Alicante kosten in het laagseizoen 605 € inclusief btw en schoonmaak, bijvoorbeeld van 2 tot 7 februari 2027. Daar zit 1.000 km bij, en de route is ongeveer 350. Reken daarbij diesel, overnachtingen en toegangskaartjes.",
-        ru: "Бюджет: пять ночей на нашем кемпере из Аликанте стоят 605 € с НДС и уборкой в низкий сезон, например со 2 по 7 февраля 2027 года. В цену входит 1.000 км, а в маршруте около 350. Прибавьте дизель, ночёвки и билеты.",
-        uk: "Бюджет: п'ять ночей на нашому кемпері з Аліканте коштують 605 € з ПДВ і прибиранням у низький сезон, наприклад з 2 по 7 лютого 2027 року. До ціни входить 1.000 км, а в маршруті близько 350. Додайте дизель, ночівлі та квитки.",
+        ru: "Бюджет: пять ночей на нашем кемпере из Аликанте стоят 605 € с НДС и уборкой в низкий сезон, например со 2 по 7 февраля 2027 года. В цену входит 1000 км, а в маршруте около 350. Прибавьте дизель, ночёвки и билеты.",
+        uk: "Бюджет: п'ять ночей на нашому кемпері з Аліканте коштують 605 € з ПДВ і прибиранням у низький сезон, наприклад з 2 по 7 лютого 2027 року. До ціни входить 1000 км, а в маршруті близько 350. Додайте дизель, ночівлі та квитки.",
       },
     },
     {
