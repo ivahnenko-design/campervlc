@@ -804,5 +804,94 @@
     "type": "end"
    }
   ]
+ },
+ "alicante-cabo-de-gata": {
+  "stops": [
+   {
+    "name": "Alicante",
+    "lon": -0.4882,
+    "lat": 38.3436,
+    "day": 1
+   },
+   {
+    "name": "San Pedro del Pinatar",
+    "lon": -0.778198,
+    "lat": 37.835687,
+    "day": 1
+   },
+   {
+    "name": "Santiago de la Ribera",
+    "lon": -0.815844,
+    "lat": 37.804168,
+    "day": 1
+   },
+   {
+    "name": "Cabo de Palos",
+    "lon": -0.690059,
+    "lat": 37.634936,
+    "day": 2
+   },
+   {
+    "name": "Cartagena",
+    "lon": -0.9843,
+    "lat": 37.5993,
+    "day": 2
+   },
+   {
+    "name": "Águilas",
+    "lon": -1.5829,
+    "lat": 37.4063,
+    "day": 3
+   },
+   {
+    "name": "Mojácar",
+    "lon": -1.8513,
+    "lat": 37.1401,
+    "day": 4
+   },
+   {
+    "name": "Camping Cabo de Gata",
+    "lon": -2.2454,
+    "lat": 36.80095,
+    "day": 4
+   },
+   {
+    "name": "San José",
+    "lon": -2.1097,
+    "lat": 36.764,
+    "day": 5
+   },
+   {
+    "name": "La Isleta del Moro",
+    "lon": -2.053578,
+    "lat": 36.813889,
+    "day": 5
+   },
+   {
+    "name": "Rodalquilar",
+    "lon": -2.042071,
+    "lat": 36.846856,
+    "day": 5
+   },
+   {
+    "name": "Faro de Cabo de Gata",
+    "lon": -2.192926,
+    "lat": 36.72168,
+    "day": 6
+   },
+   {
+    "name": "Bolnuevo",
+    "lon": -1.3025,
+    "lat": 37.5629,
+    "day": 7
+   },
+   {
+    "name": "Alicante",
+    "lon": -0.4882,
+    "lat": 38.3436,
+    "day": 8,
+    "type": "end"
+   }
+  ]
  }
 }

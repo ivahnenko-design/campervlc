@@ -21,7 +21,7 @@ const HOME_ANCHOR: Record<Lang, string> = {
 
 // Routes that start in Alicante, where the Knaus is handed over: the place name, the booking
 // link and the last block speak about Alicante instead of Valencia.
-const FROM_ALICANTE = new Set(["provincia-alicante"]);
+const FROM_ALICANTE = new Set(["provincia-alicante", "alicante-cabo-de-gata"]);
 const ALICANTE_CTA: Record<Lang, { line: string; anchor: string }> = {
   es: { line: "Elige tus fechas y recoge la camper en Alicante.", anchor: "Alquiler de autocaravanas en Alicante" },
   en: { line: "Choose your dates and pick up the campervan in Alicante.", anchor: "Motorhome and campervan hire in Alicante" },
@@ -55,6 +55,53 @@ const RELATED_LINKS: Partial<Record<string, { path: string; text: Record<Lang, s
       nl: "Start je in Alicante? Bekijk de route van 6 dagen langs de kust en door de Sierra de Mariola.",
       ru: "Выезжаете из Аликанте? Посмотрите маршрут на 6 дней вдоль моря и через Сьерра-де-Мариола.",
       uk: "Вирушаєте з Аліканте? Подивіться маршрут на 6 днів уздовж моря та через Сьєрра-де-Маріола.",
+    },
+  }],
+  "provincia-alicante": [{
+    path: "/rutas/alicante-cabo-de-gata",
+    text: {
+      es: "¿Sales de Alicante con más días? Mira la ruta de 8 días a Cabo de Gata por Cartagena y Águilas.",
+      en: "Starting in Alicante with more days? See the 8-day route to Cabo de Gata via Cartagena and Águilas.",
+      de: "Du startest in Alicante und hast mehr Tage? Sieh dir die 8-Tage-Route nach Cabo de Gata über Cartagena und Águilas an.",
+      it: "Parti da Alicante e hai più giorni? Guarda l'itinerario di 8 giorni fino a Cabo de Gata passando per Cartagena e Águilas.",
+      nl: "Start je in Alicante en heb je meer dagen? Bekijk de route van 8 dagen naar Cabo de Gata via Cartagena en Águilas.",
+      ru: "Выезжаете из Аликанте и есть больше дней? Посмотрите маршрут на 8 дней до Кабо-де-Гата через Картахену и Агилас.",
+      uk: "Вирушаєте з Аліканте й маєте більше днів? Подивіться маршрут на 8 днів до Кабо-де-Гата через Картахену й Агілас.",
+    },
+  }],
+  "alicante-cabo-de-gata": [{
+    path: "/rutas/provincia-alicante",
+    text: {
+      es: "¿Tienes menos días? Mira la ruta de 6 días por la provincia de Alicante.",
+      en: "Fewer days? See the 6-day route around Alicante province.",
+      de: "Weniger Tage? Sieh dir die 6-Tage-Route durch die Provinz Alicante an.",
+      it: "Hai meno giorni? Guarda l'itinerario di 6 giorni nella provincia di Alicante.",
+      nl: "Minder dagen? Bekijk de route van 6 dagen door de provincie Alicante.",
+      ru: "Меньше дней? Посмотрите маршрут на 6 дней по провинции Аликанте.",
+      uk: "Менше днів? Подивіться маршрут на 6 днів провінцією Аліканте.",
+    },
+  }, {
+    path: "/guias/pernoctar-autocaravana-normas",
+    text: {
+      es: "Antes de salir, lee las normas para pernoctar en autocaravana en España.",
+      en: "Before you leave, read the rules for overnight stays in a motorhome in Spain.",
+      de: "Lies vor der Abfahrt die Regeln für das Übernachten im Wohnmobil in Spanien.",
+      it: "Prima di partire, leggi le regole per pernottare in camper in Spagna.",
+      nl: "Lees voor vertrek de regels voor overnachten met de camper in Spanje.",
+      ru: "Перед поездкой прочитайте правила ночёвки на автодоме в Испании.",
+      uk: "Перед поїздкою прочитайте правила ночівлі на автодомі в Іспанії.",
+    },
+  }],
+  andalucia: [{
+    path: "/rutas/alicante-cabo-de-gata",
+    text: {
+      es: "¿Solo te interesa Cabo de Gata y la costa de Murcia? Hay una ruta de 8 días desde Alicante.",
+      en: "Only interested in Cabo de Gata and the Murcia coast? There is an 8-day route from Alicante.",
+      de: "Dich interessieren nur Cabo de Gata und die Küste von Murcia? Es gibt eine 8-Tage-Route ab Alicante.",
+      it: "Ti interessano solo Cabo de Gata e la costa di Murcia? C'è un itinerario di 8 giorni da Alicante.",
+      nl: "Alleen interesse in Cabo de Gata en de kust van Murcia? Er is een route van 8 dagen vanuit Alicante.",
+      ru: "Интересны только Кабо-де-Гата и побережье Мурсии? Есть маршрут на 8 дней из Аликанте.",
+      uk: "Цікавлять лише Кабо-де-Гата й узбережжя Мурсії? Є маршрут на 8 днів з Аліканте.",
     },
   }],
 };

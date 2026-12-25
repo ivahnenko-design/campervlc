@@ -124,6 +124,10 @@
       "width": 1300,
       "height": 975
     },
+    "/images/routes/alicante-cabo-de-gata-hero.jpg": {
+      "width": 1920,
+      "height": 912
+    },
     "/images/routes/andorra-dia-1-montblanc.jpg": {
       "width": 1300,
       "height": 731
@@ -335,6 +339,30 @@
     "/images/routes/fib-benicassim.jpg": {
       "width": 1400,
       "height": 891
+    },
+    "/images/routes/gata-dia-1-salinas.jpg": {
+      "width": 1300,
+      "height": 803
+    },
+    "/images/routes/gata-dia-2-palos.jpg": {
+      "width": 1300,
+      "height": 803
+    },
+    "/images/routes/gata-dia-3-teatro.jpg": {
+      "width": 1300,
+      "height": 803
+    },
+    "/images/routes/gata-dia-4-mojacar.jpg": {
+      "width": 1300,
+      "height": 803
+    },
+    "/images/routes/gata-dia-5-isleta.jpg": {
+      "width": 1300,
+      "height": 803
+    },
+    "/images/routes/gata-dia-6-sirenas.jpg": {
+      "width": 1300,
+      "height": 803
     },
     "/images/routes/hero-andalucia.jpg": {
       "width": 1920,

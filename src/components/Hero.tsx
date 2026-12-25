@@ -13,7 +13,7 @@ export const SLOGAN = "Rent. Retreat. Repeat.";
 /** dy: vertical label nudge in map px, for stops that sit almost on top of each other. */
 type Stop = { name: string; lat: number; lng: number; side?: "l" | "r"; dy?: number };
 type HeroRoute = {
-  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10" | "r11" | "r12" | "r13";
+  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10" | "r11" | "r12" | "r13" | "r14";
   slug: string;
   /** Nights used for the "whole trip from" price; null = no fixed trip (festivals). */
   nights: number | null;
@@ -60,6 +60,21 @@ const ROUTES: HeroRoute[] = [
       { name: "Jávea", lat: 38.79, lng: 0.17 },
       { name: "Bocairent", lat: 38.77, lng: -0.61, side: "l" },
       { name: "Villena", lat: 38.63, lng: -0.86, side: "l" },
+    ],
+  },
+  {
+    id: "r14",
+    slug: "alicante-cabo-de-gata",
+    nights: 7,
+    vehicleId: "alc-partner",
+    path: true,
+    photo: "/images/routes/alicante-cabo-de-gata-hero-map.jpg",
+    stops: [
+      { name: "Alicante", lat: 38.35, lng: -0.48 },
+      { name: "Cartagena", lat: 37.6, lng: -0.98 },
+      { name: "Águilas", lat: 37.41, lng: -1.58, side: "l" },
+      { name: "Mojácar", lat: 37.14, lng: -1.85, side: "l" },
+      { name: "Cabo de Gata", lat: 36.72, lng: -2.19, side: "l" },
     ],
   },
   {
@@ -277,6 +292,7 @@ const CARD_PHOTO: Record<HeroRoute["id"], string> = {
   r11: "/images/routes/cordoba-sevilla-granada-hero.jpg",
   r12: "/images/routes/toledo-avila-segovia-hero.jpg",
   r13: "/images/routes/provincia-alicante-hero.jpg",
+  r14: "/images/routes/alicante-cabo-de-gata-hero.jpg",
 };
 
 export function Hero() {
