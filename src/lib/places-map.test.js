@@ -115,7 +115,7 @@ test("sights: read from every source, one id each, a broken source is skipped", 
   const src = (pois) => () => Promise.resolve({ default: { pois } });
   const castle = { k: "sight", n: "Castell de Càrcer", p: [-0.33, 39.74], u: "https://example.org" };
   const got = await m.loadSights([src([castle, { k: "area", n: "A", p: [0, 0] }]), () => Promise.reject(new Error("offline")), src([castle])]);
-  assert.deepEqual(got, [{ id: "sight-castell-de-carcer", name: "Castell de Càrcer", lat: 39.74, lon: -0.33, url: "https://example.org" }]);
+  assert.deepEqual(got, [{ id: "sight-castell-de-carcer", name: "Castell de Càrcer", lat: 39.74, lon: -0.33, url: "https://example.org", photo: null }]);
   const real = await m.loadSights();
   assert.ok(real.length > 10);
   assert.equal(new Set(real.map((s) => s.id)).size, real.length);
@@ -140,5 +140,25 @@ test("the Alicante guide says the number of places its list shows", async () => 
   for (const l of ["es", "en", "de", "it", "nl", "ru", "uk"]) {
     const g = JSON.parse(readFileSync(new URL(`../../content/guides/${l}.json`, import.meta.url)));
     assert.match(g.guides["areas-autocaravanas-alicante"].intro, new RegExp(`\\b${n}\\b`), l);
+  }
+});
+
+test("search finds a town by its Spanish, Valencian and Cyrillic names", () => {
+  const n = (q) => m.select(SERVICE_PLACES, state({ q })).length;
+  const calp = SERVICE_PLACES.filter((p) => p.town === "Calp").length;
+  for (const q of ["calp", "calpe", "Кальпе"]) assert.equal(n(q), calp, q);
+  for (const q of ["Дения", "Денія", "denia", "Villajoyosa", "Вильяхойоса", "Хавеа", "Бенидорм"]) assert.ok(n(q) > 0, q);
+  for (const q of ["Аликанте", "Аліканте", "alicante"]) assert.equal(n(q), 48, q);
+  assert.equal(n("zzz"), 0);
+});
+
+test("every sight photo has a file, an author, a free licence and its Commons page", () => {
+  const photos = JSON.parse(readFileSync(new URL("../data/sight-photos.json", import.meta.url), "utf8"));
+  assert.ok(Object.keys(photos).length > 40);
+  for (const [id, p] of Object.entries(photos)) {
+    assert.ok(readFileSync(new URL(`../../public/images/sights/${id}.webp`, import.meta.url)).length > 1000, id);
+    assert.match(p.lic, /^(CC0|CC BY|Public domain)/, id);
+    assert.match(p.page, /^https:\/\/commons\.wikimedia\.org\//, id);
+    assert.ok(p.by && p.w && p.h, id);
   }
 });

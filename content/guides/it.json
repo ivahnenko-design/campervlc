@@ -782,7 +782,7 @@
         },
         {
           "q": "Quando costa meno noleggiare un camper ad Alicante?",
-          "a": "In bassa stagione, a 90 € a notte più IVA: da fine ottobre a inizio dicembre e da gennaio a metà marzo. Da 7 notti c'è uno sconto del 5 % e da 14 notti del 10 %."
+          "a": "In bassa stagione, a 90 € a notte più IVA: da fine ottobre a inizio dicembre e dal 7 gennaio a metà marzo, tranne i ponti. Da 7 notti c'è uno sconto del 5 % e da 14 notti del 10 %."
         },
         {
           "q": "Che patente serve?",
@@ -935,9 +935,9 @@
             "Le aree comunali più economiche sono nell'interno. Hanno pochi posti e non tutte accettano prenotazioni, quindi tieni pronto un piano B."
           ],
           "list": [
-            "Biar: gratis, 8 posti, massimo 72 ore. Quando parcheggi devi avvisare la polizia locale.",
+            "Biar: gratis secondo OpenStreetMap, 8 posti, massimo 72 ore. Quando parcheggi devi avvisare la polizia locale.",
             "Castalla: 3 € al giorno, 9 posti con corrente, massimo 7 giorni.",
-            "Guadalest, parcheggio P2: 6 € per 24 ore, senza acqua né scarico."
+            "Guadalest, parcheggio P2: 6 € per 24 ore, senza scarico. Non contare sull'acqua."
           ]
         },
         {
@@ -963,7 +963,7 @@
       "faq": [
         {
           "q": "Dove dormire gratis in camper ad Alicante?",
-          "a": "Vicino alla città le aree sono a pagamento, da 15 € a notte. Quella gratuita che abbiamo potuto confermare è a Biar, nell'interno, per un massimo di 72 ore. A Castalla paghi 3 € al giorno."
+          "a": "Vicino alla città le aree sono a pagamento, da 15 € a notte. Nell'interno, l'area comunale di Biar è gratuita secondo OpenStreetMap, per un massimo di 72 ore. Verificalo sui cartelli. A Castalla paghi 3 € al giorno."
         },
         {
           "q": "C'è un'area sosta camper nella città di Alicante?",

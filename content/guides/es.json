@@ -782,7 +782,7 @@
         },
         {
           "q": "¿Cuándo sale más barato alquilar una camper en Alicante?",
-          "a": "En temporada baja, a 90 € por noche más IVA: de finales de octubre a principios de diciembre y de enero a mediados de marzo. A partir de 7 noches hay un 5 % de descuento y a partir de 14, un 10 %."
+          "a": "En temporada baja, a 90 € por noche más IVA: de finales de octubre a principios de diciembre y del 7 de enero a mediados de marzo, salvo puentes. A partir de 7 noches hay un 5 % de descuento y a partir de 14, un 10 %."
         },
         {
           "q": "¿Qué carnet hace falta?",
@@ -935,9 +935,9 @@
             "Las áreas municipales más baratas están en el interior. Tienen pocas plazas y no admiten reserva en todos los casos, así que lleva un plan B."
           ],
           "list": [
-            "Biar: gratis, 8 plazas, máximo 72 horas. Al aparcar hay que avisar a la Policía Local.",
+            "Biar: gratis según OpenStreetMap, 8 plazas, máximo 72 horas. Al aparcar hay que avisar a la Policía Local.",
             "Castalla: 3 € al día, 9 plazas con luz, máximo 7 días.",
-            "Guadalest, parking P2: 6 € por 24 horas, sin agua ni vaciado."
+            "Guadalest, parking P2: 6 € por 24 horas, sin vaciado. No cuentes con agua."
           ]
         },
         {
@@ -963,7 +963,7 @@
       "faq": [
         {
           "q": "¿Dónde pernoctar gratis con autocaravana en Alicante?",
-          "a": "Cerca de la ciudad las áreas son de pago, desde 15 € por noche. La gratuita que hemos podido confirmar está en Biar, en el interior, con un máximo de 72 horas. En Castalla pagas 3 € al día."
+          "a": "Cerca de la ciudad las áreas son de pago, desde 15 € por noche. En el interior, el área municipal de Biar es gratuita según OpenStreetMap, con un máximo de 72 horas. Confírmalo en los carteles. En Castalla pagas 3 € al día."
         },
         {
           "q": "¿Hay un área de autocaravanas en la ciudad de Alicante?",

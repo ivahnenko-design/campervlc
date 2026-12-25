@@ -782,7 +782,7 @@
         },
         {
           "q": "When is it cheapest to hire a campervan in Alicante?",
-          "a": "In low season, at 90 € per night plus VAT: from late October to early December and from January to mid-March. There is a 5% discount from 7 nights and 10% from 14."
+          "a": "In low season, at 90 € per night plus VAT: from late October to early December and from 7 January to mid-March, except long weekends. There is a 5% discount from 7 nights and 10% from 14."
         },
         {
           "q": "Which licence do I need?",
@@ -935,9 +935,9 @@
             "The cheapest municipal areas are inland. They have few pitches and not all of them take bookings, so have a plan B."
           ],
           "list": [
-            "Biar: free, 8 pitches, maximum 72 hours. You have to tell the local police when you park.",
+            "Biar: free according to OpenStreetMap, 8 pitches, maximum 72 hours. You have to tell the local police when you park.",
             "Castalla: 3 € per day, 9 pitches with electricity, maximum 7 days.",
-            "Guadalest, car park P2: 6 € for 24 hours, no water or waste disposal."
+            "Guadalest, car park P2: 6 € for 24 hours, no waste disposal. Do not count on water."
           ]
         },
         {
@@ -963,7 +963,7 @@
       "faq": [
         {
           "q": "Where can I stay overnight for free with a motorhome in Alicante?",
-          "a": "Near the city the areas charge, from 15 € per night. The free one we could confirm is in Biar, inland, with a maximum of 72 hours. In Castalla you pay 3 € per day."
+          "a": "Near the city the areas charge, from 15 € per night. Inland, the municipal area in Biar is free according to OpenStreetMap, with a maximum of 72 hours. Check the signs there. In Castalla you pay 3 € per day."
         },
         {
           "q": "Is there a motorhome area in the city of Alicante?",

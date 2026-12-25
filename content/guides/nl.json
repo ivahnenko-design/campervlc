@@ -782,7 +782,7 @@
         },
         {
           "q": "Wanneer is een camper huren in Alicante het goedkoopst?",
-          "a": "In het laagseizoen, voor 90 € per nacht plus btw: van eind oktober tot begin december en van januari tot half maart. Vanaf 7 nachten krijg je 5% korting en vanaf 14 nachten 10%."
+          "a": "In het laagseizoen, voor 90 € per nacht plus btw: van eind oktober tot begin december en van 7 januari tot half maart, behalve in lange weekenden. Vanaf 7 nachten krijg je 5% korting en vanaf 14 nachten 10%."
         },
         {
           "q": "Welk rijbewijs heb ik nodig?",
@@ -935,9 +935,9 @@
             "De goedkoopste gemeentelijke camperplaatsen liggen in het binnenland. Ze hebben weinig plekken en je kunt niet overal reserveren, dus houd een plan B achter de hand."
           ],
           "list": [
-            "Biar: gratis, 8 plekken, maximaal 72 uur. Als je parkeert, moet je de lokale politie inlichten.",
+            "Biar: gratis volgens OpenStreetMap, 8 plekken, maximaal 72 uur. Als je parkeert, moet je de lokale politie inlichten.",
             "Castalla: 3 € per dag, 9 plekken met stroom, maximaal 7 dagen.",
-            "Guadalest, parkeerplaats P2: 6 € voor 24 uur, zonder water of loosplaats."
+            "Guadalest, parkeerplaats P2: 6 € voor 24 uur, zonder loosplaats. Reken niet op water."
           ]
         },
         {
@@ -963,7 +963,7 @@
       "faq": [
         {
           "q": "Waar kun je in Alicante gratis overnachten met de camper?",
-          "a": "Dicht bij de stad betaal je vanaf 15 € per nacht. De gratis plek die we konden bevestigen ligt in Biar, in het binnenland, voor maximaal 72 uur. In Castalla betaal je 3 € per dag."
+          "a": "Dicht bij de stad betaal je vanaf 15 € per nacht. In het binnenland is de gemeentelijke camperplaats van Biar volgens OpenStreetMap gratis, voor maximaal 72 uur. Controleer het op de borden. In Castalla betaal je 3 € per dag."
         },
         {
           "q": "Is er een camperplaats in de stad Alicante?",

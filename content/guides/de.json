@@ -782,7 +782,7 @@
         },
         {
           "q": "Wann ist ein Camper in Alicante am günstigsten?",
-          "a": "In der Nebensaison für 90 € pro Nacht zzgl. MwSt.: von Ende Oktober bis Anfang Dezember und von Januar bis Mitte März. Ab 7 Nächten gibt es 5 % Rabatt, ab 14 Nächten 10 %."
+          "a": "In der Nebensaison für 90 € pro Nacht zzgl. MwSt.: von Ende Oktober bis Anfang Dezember und vom 7. Januar bis Mitte März, außer an langen Wochenenden. Ab 7 Nächten gibt es 5 % Rabatt, ab 14 Nächten 10 %."
         },
         {
           "q": "Welchen Führerschein brauche ich?",
@@ -935,9 +935,9 @@
             "Die günstigsten städtischen Stellplätze liegen im Hinterland. Sie haben wenige Plätze, und nicht überall kannst du reservieren. Halte also einen Plan B bereit."
           ],
           "list": [
-            "Biar: kostenlos, 8 Plätze, höchstens 72 Stunden. Beim Parken musst du der Ortspolizei Bescheid geben.",
+            "Biar: laut OpenStreetMap kostenlos, 8 Plätze, höchstens 72 Stunden. Beim Parken musst du der Ortspolizei Bescheid geben.",
             "Castalla: 3 € pro Tag, 9 Plätze mit Strom, höchstens 7 Tage.",
-            "Guadalest, Parkplatz P2: 6 € für 24 Stunden, ohne Wasser und Entsorgung."
+            "Guadalest, Parkplatz P2: 6 € für 24 Stunden, ohne Entsorgung. Rechne nicht mit Wasser."
           ]
         },
         {
@@ -963,7 +963,7 @@
       "faq": [
         {
           "q": "Wo kann ich in Alicante kostenlos im Wohnmobil übernachten?",
-          "a": "Nahe der Stadt kosten die Stellplätze Geld, ab 15 € pro Nacht. Der kostenlose Platz, den wir bestätigen konnten, liegt in Biar im Hinterland, höchstens 72 Stunden. In Castalla zahlst du 3 € pro Tag."
+          "a": "Nahe der Stadt kosten die Stellplätze Geld, ab 15 € pro Nacht. Im Hinterland ist der städtische Stellplatz in Biar laut OpenStreetMap kostenlos, höchstens 72 Stunden. Prüfe es vor Ort auf den Schildern. In Castalla zahlst du 3 € pro Tag."
         },
         {
           "q": "Gibt es einen Wohnmobilstellplatz in der Stadt Alicante?",

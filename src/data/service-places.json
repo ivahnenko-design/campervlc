@@ -2641,13 +2641,13 @@
    ],
    "checked": "2026-12-25",
    "note": {
-    "es": "Área municipal gratuita para 8 vehículos, con agua y vaciado y un máximo de 72 horas. Cuando aparques, avisa a la Policía Local. No cuentes con la luz: la prensa la anunció en 2023 y OpenStreetMap dice que no hay.",
-    "en": "Free municipal area for 8 vehicles, with water and emptying, 72 hours maximum. Let the local police know once you have parked. Do not count on electricity: the press announced it in 2023 and OpenStreetMap says there is none.",
-    "de": "Kostenloser kommunaler Stellplatz für 8 Fahrzeuge, mit Wasser und Entsorgung, maximal 72 Stunden. Melde dich nach dem Parken bei der Policía Local. Rechne nicht mit Strom: die Presse kündigte ihn 2023 an, laut OpenStreetMap gibt es keinen.",
-    "it": "Area comunale gratuita per 8 mezzi, con acqua e scarico, massimo 72 ore. Quando parcheggi, avvisa la Policía Local. Non contare sulla corrente: la stampa l'ha annunciata nel 2023 e OpenStreetMap dice che non c'è.",
-    "nl": "Gratis gemeentelijke camperplaats voor 8 voertuigen, met water en lozen, maximaal 72 uur. Meld je na het parkeren bij de Policía Local. Reken niet op stroom: de pers kondigde die in 2023 aan en volgens OpenStreetMap is die er niet.",
-    "ru": "Бесплатная муниципальная стоянка на 8 машин, есть вода и слив, максимум 72 часа. Когда припаркуетесь, сообщите в местную полицию. На электричество не рассчитывайте: пресса обещала его в 2023 году, а по данным OpenStreetMap его нет.",
-    "uk": "Безкоштовна муніципальна стоянка на 8 авто, є вода і злив, максимум 72 години. Коли припаркуєтеся, повідомте місцеву поліцію. На електрику не розраховуйте: преса анонсувала її у 2023 році, а за даними OpenStreetMap її немає."
+    "es": "Área municipal gratuita para 8 vehículos, con agua y vaciado y un máximo de 72 horas. Cuando aparques, avisa a la Policía Local. No cuentes con la luz: la prensa la anunció en 2023 y OpenStreetMap dice que no hay. Que es gratuita también viene solo de OpenStreetMap.",
+    "en": "Free municipal area for 8 vehicles, with water and emptying, 72 hours maximum. Let the local police know once you have parked. Do not count on electricity: the press announced it in 2023 and OpenStreetMap says there is none. That it is free also comes only from OpenStreetMap.",
+    "de": "Kostenloser kommunaler Stellplatz für 8 Fahrzeuge, mit Wasser und Entsorgung, maximal 72 Stunden. Melde dich nach dem Parken bei der Policía Local. Rechne nicht mit Strom: die Presse kündigte ihn 2023 an, laut OpenStreetMap gibt es keinen. Auch dass der Platz kostenlos ist, steht nur in OpenStreetMap.",
+    "it": "Area comunale gratuita per 8 mezzi, con acqua e scarico, massimo 72 ore. Quando parcheggi, avvisa la Policía Local. Non contare sulla corrente: la stampa l'ha annunciata nel 2023 e OpenStreetMap dice che non c'è. Anche la gratuità risulta solo da OpenStreetMap.",
+    "nl": "Gratis gemeentelijke camperplaats voor 8 voertuigen, met water en lozen, maximaal 72 uur. Meld je na het parkeren bij de Policía Local. Reken niet op stroom: de pers kondigde die in 2023 aan en volgens OpenStreetMap is die er niet. Ook dat het gratis is, staat alleen op OpenStreetMap.",
+    "ru": "Бесплатная муниципальная стоянка на 8 машин, есть вода и слив, максимум 72 часа. Когда припаркуетесь, сообщите в местную полицию. На электричество не рассчитывайте: пресса обещала его в 2023 году, а по данным OpenStreetMap его нет. То, что стоянка бесплатная, тоже известно только оттуда.",
+    "uk": "Безкоштовна муніципальна стоянка на 8 авто, є вода і злив, максимум 72 години. Коли припаркуєтеся, повідомте місцеву поліцію. На електрику не розраховуйте: преса анонсувала її у 2023 році, а за даними OpenStreetMap її немає. Те, що стоянка безкоштовна, теж відомо лише звідти."
    }
   },
   {

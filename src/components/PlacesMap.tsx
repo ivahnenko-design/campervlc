@@ -343,6 +343,7 @@ export function PlacesMap({
                 },
               }),
           attributionControl: false,
+          locale: { "NavigationControl.ZoomIn": t.zoomIn, "NavigationControl.ZoomOut": t.zoomOut },
         });
         mapRef.current = map;
         // Not folded: the credit for the map data has to be readable.
@@ -605,7 +606,7 @@ export function PlacesMap({
             }}
           >
             <Bookmark className="mr-1 inline h-3.5 w-3.5 -translate-y-px" />
-            {t.saved} ({saved.length})
+            {t.saved} ({SERVICE_PLACES.filter((p) => saved.includes(p.id)).length})
           </button>
         </div>
         <div className="mt-1 flex gap-2 lg:mt-2">
@@ -634,7 +635,12 @@ export function PlacesMap({
 
       <div className="relative min-h-0 flex-1 lg:contents">
         <div className="absolute inset-0 bg-[#1c4651] lg:relative lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div ref={box} role="region" aria-label={t.mapLabel} className="h-full w-full" />
+          <div
+            ref={box}
+            role="region"
+            aria-label={t.mapLabel}
+            className="h-full w-full [&_.maplibregl-ctrl-attrib]:text-slate-900"
+          />
           {(failed || !ready) && (
             <p
               role="status"
@@ -741,6 +747,28 @@ export function PlacesMap({
                 )}
                 <ShareButton id={picked.id} name={picked.name} lang={lang} t={t} />
               </div>
+              {sight?.photo && (
+                <figure className="mt-4">
+                  <img
+                    src={`/images/sights/${sight.id}.webp`}
+                    alt={sight.name}
+                    width={sight.photo.w}
+                    height={sight.photo.h}
+                    decoding="async"
+                    className="max-h-80 w-full rounded-2xl bg-muted/40 object-contain"
+                  />
+                  <figcaption className="mt-1.5 text-xs text-muted-foreground">
+                    <a
+                      href={sight.photo.page}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`underline underline-offset-2 hover:text-primary ${ring}`}
+                    >
+                      {t.photo}: {sight.photo.by} · {sight.photo.lic} · Wikimedia Commons
+                    </a>
+                  </figcaption>
+                </figure>
+              )}
               {place && <Facts p={place} t={t} pt={pt} lang={lang} />}
               {place && (
                 <>
@@ -865,7 +893,19 @@ export function PlacesMap({
                       key={s.id}
                       className="relative flex gap-3 rounded-2xl border border-border/60 bg-surface p-3 hover:border-primary/60 focus-within:ring-2 focus-within:ring-primary"
                     >
-                      <Pin kind="sight" />
+                      {s.photo ? (
+                        <img
+                          src={`/images/sights/${s.id}.webp`}
+                          alt=""
+                          width={64}
+                          height={64}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-16 w-16 shrink-0 rounded-xl object-cover"
+                        />
+                      ) : (
+                        <Pin kind="sight" />
+                      )}
                       <div className="min-w-0">
                         <h3 className="text-sm font-semibold text-foreground">
                           <button

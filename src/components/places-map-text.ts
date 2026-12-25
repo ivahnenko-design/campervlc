@@ -48,6 +48,9 @@ export interface PlacesMapText {
   stayNo: string;
   stayUnknown: string;
   sources: string;
+  photo: string;
+  zoomIn: string;
+  zoomOut: string;
 }
 
 export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
@@ -98,6 +101,9 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     stayNo: "Aquí no se puede pasar la noche.",
     stayUnknown: "No sabemos si se puede pasar la noche. Mira las señales antes de quedarte.",
     sources: "Fuentes",
+    photo: "Foto",
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
   },
   en: {
     nav: "Map",
@@ -146,6 +152,9 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     stayNo: "You cannot stay overnight here.",
     stayUnknown: "We do not know if you can stay overnight. Check the signs before you stay.",
     sources: "Sources",
+    photo: "Photo",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
   },
   de: {
     nav: "Karte",
@@ -194,6 +203,9 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     stayNo: "Übernachten ist hier nicht erlaubt.",
     stayUnknown: "Wir wissen nicht, ob Übernachten erlaubt ist. Prüfe vorher die Beschilderung.",
     sources: "Quellen",
+    photo: "Foto",
+    zoomIn: "Vergrößern",
+    zoomOut: "Verkleinern",
   },
   it: {
     nav: "Mappa",
@@ -242,6 +254,9 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     stayNo: "Qui non si può passare la notte.",
     stayUnknown: "Non sappiamo se si può passare la notte. Controlla i cartelli prima di fermarti.",
     sources: "Fonti",
+    photo: "Foto",
+    zoomIn: "Ingrandisci",
+    zoomOut: "Riduci",
   },
   nl: {
     nav: "Kaart",
@@ -290,6 +305,9 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     stayNo: "Je mag hier niet overnachten.",
     stayUnknown: "We weten niet of overnachten mag. Controleer de borden voor je blijft.",
     sources: "Bronnen",
+    photo: "Foto",
+    zoomIn: "Inzoomen",
+    zoomOut: "Uitzoomen",
   },
   ru: {
     nav: "Карта",
@@ -338,6 +356,9 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     stayNo: "Ночевать здесь нельзя.",
     stayUnknown: "Неизвестно, можно ли здесь ночевать. Проверьте знаки на месте.",
     sources: "Источники",
+    photo: "Фото",
+    zoomIn: "Приблизить",
+    zoomOut: "Отдалить",
   },
   uk: {
     nav: "Карта",
@@ -386,6 +407,9 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     stayNo: "Ночувати тут не можна.",
     stayUnknown: "Невідомо, чи можна тут ночувати. Перевірте знаки на місці.",
     sources: "Джерела",
+    photo: "Фото",
+    zoomIn: "Наблизити",
+    zoomOut: "Віддалити",
   },
 };
 

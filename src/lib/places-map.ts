@@ -1,6 +1,7 @@
 // The logic of the /mapa page, apart from anything on screen: filters, search, distance,
 // the state kept in the URL, saved places and the sights layer. Tested in places-map.test.js.
 import { BASES, km, matches, type ServicePlace, type Zone } from "../data/service-places.ts";
+import { searchNames } from "../data/town-names.ts";
 
 export type Chip =
   | "water"
@@ -81,7 +82,7 @@ export function select(
     .filter(
       (p) =>
         state.filters.every((chip) => passes(p, chip)) &&
-        found(state.q, p.name, p.town) &&
+        found(state.q, p.name, p.town, searchNames(p)) &&
         (!saved || saved.includes(p.id)),
     )
     .map((p) => ({ p, d: km(origin, p) }))
@@ -161,6 +162,16 @@ export interface Sight {
   lat: number;
   lon: number;
   url: string | null;
+  /** Free-licence photo from Wikimedia Commons: /images/sights/<id>.webp. */
+  photo: SightPhoto | null;
+}
+export interface SightPhoto {
+  w: number;
+  h: number;
+  by: string;
+  lic: string;
+  /** The file's page on Commons: author, licence and the original. */
+  page: string;
 }
 type SightSource = () => Promise<{ default: { pois: unknown[] } }>;
 
@@ -172,6 +183,9 @@ const SIGHT_SOURCES: SightSource[] = [
 
 export async function loadSights(sources: SightSource[] = SIGHT_SOURCES): Promise<Sight[]> {
   const byId = new Map<string, Sight>();
+  const photos: Record<string, SightPhoto> = await import("../data/sight-photos.json")
+    .then((f) => f.default)
+    .catch(() => ({}));
   for (const file of await Promise.allSettled(sources.map((load) => load()))) {
     if (file.status !== "fulfilled") continue;
     for (const raw of file.value.default.pois) {
@@ -181,7 +195,7 @@ export async function loadSights(sources: SightSource[] = SIGHT_SOURCES): Promis
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
       const id = `sight-${slug}`;
-      byId.set(id, { id, name: poi.n, lat: poi.p[1], lon: poi.p[0], url: poi.u ?? null });
+      byId.set(id, { id, name: poi.n, lat: poi.p[1], lon: poi.p[0], url: poi.u ?? null, photo: photos[id] ?? null });
     }
   }
   return [...byId.values()];
