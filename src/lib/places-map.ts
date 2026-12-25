@@ -167,6 +167,7 @@ type SightSource = () => Promise<{ default: { pois: unknown[] } }>;
 // Sights come from the route map files; another area is one more line here.
 const SIGHT_SOURCES: SightSource[] = [
   () => import("../data/route-maps/areas-autocaravanas-valencia.json"),
+  () => import("../data/route-maps/costa-blanca.json"),
 ];
 
 export async function loadSights(sources: SightSource[] = SIGHT_SOURCES): Promise<Sight[]> {
