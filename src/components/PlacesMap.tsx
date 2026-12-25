@@ -20,9 +20,12 @@ import {
   Waves,
   X,
 } from "lucide-react";
+import OSM_META from "@/data/osm-places-meta.json";
 import { SERVICE_PLACES, km, type ServicePlace } from "@/data/service-places";
 import { hrefWithLanguage, type LanguageCode } from "@/i18n/language";
 import { googleLook, setSatellite } from "@/lib/map-look";
+import { mapWorkerUrl, remember } from "@/lib/mapa-offline";
+import { osmUrl, toPlace, type OsmPlace, type OsmRaw } from "@/lib/osm-places";
 import {
   CHIPS,
   ORIGINS,
@@ -34,6 +37,7 @@ import {
   select,
   toggleChip,
   toggleSaved,
+  withOsm,
   writeSaved,
   type Chip,
   type LatLon,
@@ -49,7 +53,22 @@ import { PLACES_TEXT, type PlacesText } from "./service-places-text";
 // page works without it. State that can be shared by link lives in the URL (the route).
 
 type MapLibre = typeof import("maplibre-gl");
-type Kind = "free" | "area" | "camping" | "service" | "day_parking" | "sight";
+type Kind =
+  | "free"
+  | "area"
+  | "camping"
+  | "service"
+  | "day_parking"
+  | "sight"
+  | "osm_parking"
+  | "osm_camping"
+  | "osm_service";
+type Place = ServicePlace | OsmPlace;
+const isOsm = (p: Place): p is OsmPlace => "osm" in p;
+/** The colour of everything taken from OpenStreetMap and not checked by us. */
+const OSM_COLOR = "#22d3ee";
+/** How many places the list shows at a time once the OpenStreetMap ones are in it. */
+const PAGE = 50;
 
 const COLOR: Record<Kind, string> = {
   free: "#34d399",
@@ -58,8 +77,19 @@ const COLOR: Record<Kind, string> = {
   service: "#fb7185",
   day_parking: "#93c5fd",
   sight: "#f8fafc",
+  osm_parking: OSM_COLOR,
+  osm_camping: OSM_COLOR,
+  osm_service: OSM_COLOR,
 };
-const kindOf = (p: ServicePlace): Kind => (p.kind === "area" && p.night === 0 ? "free" : p.kind);
+const kindOf = (p: Place): Kind => {
+  if (isOsm(p))
+    return p.kind === "camping"
+      ? "osm_camping"
+      : p.kind === "service"
+        ? "osm_service"
+        : "osm_parking";
+  return p.kind === "area" && p.night === 0 ? "free" : p.kind;
+};
 const storage = () => window.localStorage;
 const PHONE = "(max-width: 1023px)";
 
@@ -86,7 +116,7 @@ function badge(kind: Kind): ImageData {
   g.stroke();
   g.fillStyle = "#0D1B2A";
   g.lineCap = g.lineJoin = "round";
-  if (kind === "camping") {
+  if (kind === "camping" || kind === "osm_camping") {
     g.beginPath();
     g.moveTo(15, 45);
     g.lineTo(32, 17);
@@ -95,7 +125,7 @@ function badge(kind: Kind): ImageData {
     g.moveTo(32, 45);
     g.lineTo(32, 33);
     g.stroke();
-  } else if (kind === "service") {
+  } else if (kind === "service" || kind === "osm_service") {
     g.beginPath();
     g.moveTo(32, 15);
     g.lineTo(32, 37);
@@ -124,14 +154,15 @@ function badge(kind: Kind): ImageData {
 }
 
 function Pin({ kind }: { kind: Kind }) {
-  const Icon = kind === "camping" ? Tent : kind === "service" ? ArrowDownToLine : Star;
+  const tent = kind === "camping" || kind === "osm_camping";
+  const Icon = tent ? Tent : kind.endsWith("service") ? ArrowDownToLine : Star;
   return (
     <span
       aria-hidden
       className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold text-[#0D1B2A]"
       style={{ background: COLOR[kind] }}
     >
-      {kind === "camping" || kind === "service" || kind === "sight" ? (
+      {tent || kind.endsWith("service") || kind === "sight" ? (
         <Icon className="h-3.5 w-3.5" />
       ) : (
         "P"
@@ -185,6 +216,37 @@ export function PlacesMap({
     if (wantsSights && !sights.length) void loadSights().then(setSights);
   }, [wantsSights, sights.length]);
 
+  // The OpenStreetMap file is loaded only when something on screen needs it.
+  const hasOsm = OSM_META.count > 0;
+  const osmOn = hasOsm && state.osm;
+  const wantsOsm =
+    hasOsm &&
+    (state.osm ||
+      !!state.place?.startsWith("osm-") ||
+      (savedOnly && saved.some((id) => id.startsWith("osm-"))));
+  const [osmRaw, setOsmRaw] = useState<OsmRaw[] | null>(null);
+  const [osmStatus, setOsmStatus] = useState<"" | "loading" | "fail">("");
+  const loading = useRef(false);
+  useEffect(() => {
+    if (!wantsOsm || osmRaw || loading.current) return;
+    loading.current = true;
+    setOsmStatus("loading");
+    fetch("/data/osm-places-es.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((file: { places: OsmRaw[] }) => {
+        if (!Array.isArray(file.places)) throw new Error("bad file");
+        setOsmRaw(file.places);
+        setOsmStatus("");
+      })
+      .catch(() => setOsmStatus("fail"))
+      .finally(() => (loading.current = false));
+    // A new tap on the switch or a new card tries again after a failure.
+  }, [wantsOsm, state.osm, state.place, osmRaw]);
+  const osm = useMemo(
+    () => (osmRaw ?? []).map((r) => toPlace(r, (type) => t.osmType[type])),
+    [osmRaw, t],
+  );
+
   // Typing stays local and reaches the URL a moment later.
   const [q, setQ] = useState(state.q);
   const sent = useRef(state.q);
@@ -202,10 +264,15 @@ export function PlacesMap({
     return () => window.clearTimeout(timer);
   }, [q, onChange]);
 
-  const list = useMemo(
-    () => select(SERVICE_PLACES, { ...state, q }, { me, saved: savedOnly ? saved : null }),
-    [state, q, me, savedOnly, saved],
-  );
+  const list = useMemo(() => {
+    const only = savedOnly ? saved : null;
+    const pool = withOsm<ServicePlace, OsmPlace>(SERVICE_PLACES, osm, osmOn, only);
+    return select<Place>(pool, { ...state, q }, { me, saved: only });
+  }, [state, q, me, savedOnly, saved, osm, osmOn]);
+  // With the OpenStreetMap places the list is long: shown 50 at a time.
+  const [pages, setPages] = useState(1);
+  useEffect(() => setPages(1), [q, me, savedOnly, osmOn, state.from, state.filters.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rows = osmOn || list.length > SERVICE_PLACES.length ? list.slice(0, pages * PAGE) : list;
   const origin = distanceFrom(state.from, me);
   const near = useMemo(
     () =>
@@ -218,9 +285,16 @@ export function PlacesMap({
     [state.sights, savedOnly, sights, q, origin],
   );
 
-  const place = state.place ? (SERVICE_PLACES.find((p) => p.id === state.place) ?? null) : null;
+  const place: Place | null = state.place
+    ? (SERVICE_PLACES.find((p) => p.id === state.place) ??
+      osm.find((p) => p.id === state.place) ??
+      null)
+    : null;
+  /** The same card, when it is one we checked ourselves. */
+  const own = place && !isOsm(place) ? place : null;
+  const unverified = place && isOsm(place) ? place : null;
   const sight = state.place ? (sights.find((s) => s.id === state.place) ?? null) : null;
-  const picked: ServicePlace | Sight | null = place ?? sight;
+  const picked: Place | Sight | null = place ?? sight;
 
   // Focus follows the card: into it when the visitor opens one, back to the list after.
   const opener = useRef<HTMLElement | null>(null);
@@ -269,6 +343,12 @@ export function PlacesMap({
     setSaved(next);
     writeSaved(storage, next);
   };
+
+  const savedCount = saved.filter((id) =>
+    id.startsWith("osm-")
+      ? hasOsm && (!osmRaw || osm.some((p) => p.id === id))
+      : SERVICE_PLACES.some((p) => p.id === id),
+  ).length;
 
   const filtered = state.filters.length > 0 || !!q || savedOnly;
   const reset = () => {
@@ -319,7 +399,7 @@ export function PlacesMap({
           import("maplibre-gl/dist/maplibre-gl.css"),
         ]);
         if (dead) return;
-        maplibregl.setWorkerUrl(workerUrl);
+        maplibregl.setWorkerUrl(mapWorkerUrl(workerUrl));
         libRef.current = maplibregl;
         const { place: first, from } = startRef.current;
         const bounds = new maplibregl.LngLatBounds();
@@ -343,6 +423,11 @@ export function PlacesMap({
                 },
               }),
           attributionControl: false,
+          // Seen here so that the looked-at parts of the map are there offline.
+          transformRequest: (url) => {
+            remember(url);
+            return { url };
+          },
           locale: { "NavigationControl.ZoomIn": t.zoomIn, "NavigationControl.ZoomOut": t.zoomOut },
         });
         mapRef.current = map;
@@ -369,6 +454,7 @@ export function PlacesMap({
             data: points([]),
             cluster: true,
             clusterRadius: 44,
+            // Thousands of OpenStreetMap points merge into clusters on the way.
             clusterMaxZoom: 11,
           });
           map.addSource("pm-sel", { type: "geojson", data: points([]) });
@@ -401,7 +487,7 @@ export function PlacesMap({
             filter: ["has", "point_count"],
             paint: {
               "circle-color": "#F4A827",
-              "circle-radius": ["step", ["get", "point_count"], 17, 10, 21, 30, 26],
+              "circle-radius": ["step", ["get", "point_count"], 17, 10, 21, 30, 26, 1000, 32],
               "circle-stroke-color": "#0D1B2A",
               "circle-stroke-width": 2.5,
             },
@@ -492,7 +578,7 @@ export function PlacesMap({
 
   const source = (id: string) =>
     mapRef.current?.getSource(id) as import("maplibre-gl").GeoJSONSource | undefined;
-  const shown = list.map((x) => x.p.id).join();
+  const shown = useMemo(() => list.map((x) => x.p.id).join(), [list]);
   useEffect(() => {
     if (!ready) return;
     source("pm-places")?.setData(points(list.map(({ p }) => ({ ...p, icon: `pm-${kindOf(p)}` }))));
@@ -576,6 +662,16 @@ export function PlacesMap({
           aria-label={t.filtersLabel}
           className="-mx-3 mt-1 flex gap-2 overflow-x-auto px-3 py-1 lg:mx-0 lg:mt-2 lg:flex-wrap lg:overflow-visible lg:px-0"
         >
+          {hasOsm && (
+            <button
+              type="button"
+              aria-pressed={state.osm}
+              className={chip(state.osm)}
+              onClick={() => onChange({ osm: !state.osm, place: null })}
+            >
+              {t.osm}
+            </button>
+          )}
           {CHIPS.map((c) => (
             <button
               key={c}
@@ -606,7 +702,7 @@ export function PlacesMap({
             }}
           >
             <Bookmark className="mr-1 inline h-3.5 w-3.5 -translate-y-px" />
-            {t.saved} ({SERVICE_PLACES.filter((p) => saved.includes(p.id)).length})
+            {t.saved} ({savedCount})
           </button>
         </div>
         <div className="mt-1 flex gap-2 lg:mt-2">
@@ -694,9 +790,10 @@ export function PlacesMap({
                   >
                     {picked.name}
                   </h2>
+                  {unverified && <Unverified t={t} />}
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    {place ? `${pt.kinds[place.kind]} · ${place.town}` : t.sight} ·{" "}
-                    {distance(km(origin, picked))} {fromLabel}
+                    {place ? placeLine(place, t, pt) : t.sight} · {distance(km(origin, picked))}{" "}
+                    {fromLabel}
                   </p>
                 </div>
                 <button
@@ -718,16 +815,40 @@ export function PlacesMap({
                   <Navigation className="h-4 w-4" /> {pt.route}
                 </a>
                 <a
-                  href={onGoogle(place ? `${place.name}, ${place.town}` : picked.name)}
+                  href={onGoogle(
+                    unverified
+                      ? // A generic title would not find anything: the point itself does.
+                        osmRaw?.find((r) => `osm-${r.i}` === unverified.id)?.n
+                        ? [unverified.name, unverified.town].filter(Boolean).join(", ")
+                        : `${unverified.lat},${unverified.lon}`
+                      : own
+                        ? `${own.name}, ${own.town}`
+                        : picked.name,
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={action}
                 >
                   <Star className="h-4 w-4" /> {pt.google}
                 </a>
-                {picked.url && (
-                  <a href={picked.url} target="_blank" rel="noopener noreferrer" className={action}>
-                    <ExternalLink className="h-4 w-4" /> {place ? pt.site : t.more}
+                {(own ?? sight)?.url && (
+                  <a
+                    href={(own ?? sight)!.url!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={action}
+                  >
+                    <ExternalLink className="h-4 w-4" /> {own ? pt.site : t.more}
+                  </a>
+                )}
+                {unverified && (
+                  <a
+                    href={osmUrl(unverified.id)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={action}
+                  >
+                    <ExternalLink className="h-4 w-4" /> {t.osmObject}
                   </a>
                 )}
                 {place && (
@@ -745,7 +866,12 @@ export function PlacesMap({
                     {saved.includes(place.id) ? t.isSaved : t.save}
                   </button>
                 )}
-                <ShareButton id={picked.id} name={picked.name} lang={lang} t={t} />
+                <ShareButton
+                  path={`/mapa?${unverified ? "o=1&" : ""}place=${picked.id}`}
+                  name={picked.name}
+                  lang={lang}
+                  t={t}
+                />
               </div>
               {sight?.photo && (
                 <figure className="mt-4">
@@ -770,11 +896,16 @@ export function PlacesMap({
                 </figure>
               )}
               {place && <Facts p={place} t={t} pt={pt} lang={lang} />}
-              {place && (
+              {unverified && (
+                <p className="mt-4 text-xs text-muted-foreground">
+                  {t.osmNote}. <OsmCredit />
+                </p>
+              )}
+              {own && (
                 <>
                   <p className="mt-4 text-xs text-muted-foreground">
-                    {pt.checked}: {date(place.checked)} · {t.sources}:{" "}
-                    {place.sources.map((url, i) => (
+                    {pt.checked}: {date(own.checked)} · {t.sources}:{" "}
+                    {own.sources.map((url, i) => (
                       <span key={url}>
                         {i > 0 && ", "}
                         <a
@@ -840,6 +971,19 @@ export function PlacesMap({
                 </button>
               )}
             </div>
+            {osmOn && (
+              <p className="mt-1 text-xs text-muted-foreground">
+                <OsmCredit />
+              </p>
+            )}
+            {wantsOsm && osmStatus && (
+              <p
+                role="status"
+                className={`mt-2 text-sm ${osmStatus === "fail" ? "text-amber-200" : "text-muted-foreground"}`}
+              >
+                {osmStatus === "fail" ? t.osmFail : t.osmLoading}
+              </p>
+            )}
             {list.length === 0 && (
               <div className="mt-3 rounded-2xl border border-border/60 bg-surface p-4 text-sm text-foreground">
                 <p>{savedOnly && !saved.length ? t.savedEmpty : pt.none}</p>
@@ -849,7 +993,7 @@ export function PlacesMap({
               </div>
             )}
             <ul className="mt-2 space-y-2">
-              {list.map(({ p, d }) => (
+              {rows.map(({ p, d }) => (
                 <li
                   key={p.id}
                   className="relative flex gap-3 rounded-2xl border border-border/60 bg-surface p-3 hover:border-primary/60 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary"
@@ -866,7 +1010,7 @@ export function PlacesMap({
                       </button>
                     </h3>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                      {pt.kinds[p.kind]} · {p.town} · {distance(d)} {fromLabel}
+                      {placeLine(p, t, pt)} · {distance(d)} {fromLabel}
                       {saved.includes(p.id) && (
                         <BookmarkCheck
                           className="ml-1 inline h-3.5 w-3.5 text-primary"
@@ -874,8 +1018,9 @@ export function PlacesMap({
                         />
                       )}
                     </p>
+                    {isOsm(p) && <Unverified t={t} />}
                     <Badges p={p} pt={pt} />
-                    {(p.note[lang] ?? p.note.es) && (
+                    {!isOsm(p) && (p.note[lang] ?? p.note.es) && (
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-foreground/80">
                         {p.note[lang] ?? p.note.es}
                       </p>
@@ -884,6 +1029,15 @@ export function PlacesMap({
                 </li>
               ))}
             </ul>
+            {rows.length < list.length && (
+              <button
+                type="button"
+                onClick={() => setPages(pages + 1)}
+                className={`${action} mt-3 w-full justify-center`}
+              >
+                {t.showMore}
+              </button>
+            )}
             {near.length > 0 && (
               <>
                 <h2 className="mt-5 text-sm font-semibold text-foreground">{t.sightsTitle}</h2>
@@ -943,7 +1097,37 @@ export function PlacesMap({
   );
 }
 
-function Badges({ p, pt }: { p: ServicePlace; pt: PlacesText }) {
+/** "Campsite · Town"; an unnamed OpenStreetMap place already has its type as the name. */
+function placeLine(p: Place, t: PlacesMapText, pt: PlacesText) {
+  const type = isOsm(p) ? t.osmType[p.osm] : pt.kinds[p.kind];
+  return p.town ? `${type} · ${p.town}` : type;
+}
+
+function Unverified({ t }: { t: PlacesMapText }) {
+  return (
+    <span
+      className="mt-1 inline-block rounded-full border px-2 py-0.5 text-[11px]"
+      style={{ borderColor: OSM_COLOR, color: OSM_COLOR }}
+    >
+      {t.unverified}
+    </span>
+  );
+}
+
+function OsmCredit() {
+  return (
+    <a
+      href="https://www.openstreetmap.org/copyright"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative underline hover:text-foreground"
+    >
+      © OpenStreetMap contributors (ODbL)
+    </a>
+  );
+}
+
+function Badges({ p, pt }: { p: Place; pt: PlacesText }) {
   const tag = "inline-flex items-center gap-1 rounded-full border px-2 py-0.5";
   const info = `${tag} border-sky-400/30 bg-sky-400/10 text-sky-200`;
   const price =
@@ -1001,7 +1185,7 @@ function Facts({
   pt,
   lang,
 }: {
-  p: ServicePlace;
+  p: Place;
   t: PlacesMapText;
   pt: PlacesText;
   lang: LanguageCode;
@@ -1021,7 +1205,7 @@ function Facts({
     [pt.filters.black, p.black],
     [pt.electricity, p.electricity],
   ];
-  const note = p.note[lang] ?? p.note.es;
+  const note = isOsm(p) ? "" : (p.note[lang] ?? p.note.es);
   return (
     <>
       <p
@@ -1055,7 +1239,29 @@ function Facts({
             </dd>
           </div>
         ))}
-        {(p.overnight === "yes" || p.night !== null) && (
+        {isOsm(p) && (
+          <>
+            <div className="flex justify-between gap-3 border-b border-border/40 py-1.5">
+              <dt className="text-foreground/85">{t.paid}</dt>
+              <dd className="text-foreground">
+                {p.fee === null ? t.unknown : p.fee ? t.yes : t.no}
+              </dd>
+            </div>
+            {[[t.maxHeight, p.maxheight] as const, [t.maxLength, p.maxlength] as const].map(
+              ([label, value]) =>
+                value !== null && (
+                  <div
+                    key={label}
+                    className="flex justify-between gap-3 border-b border-border/40 py-1.5"
+                  >
+                    <dt className="text-foreground/85">{label}</dt>
+                    <dd className="text-foreground">{value} m</dd>
+                  </div>
+                ),
+            )}
+          </>
+        )}
+        {!isOsm(p) && (p.overnight === "yes" || p.night !== null) && (
           <div className="flex justify-between gap-3 border-b border-border/40 py-1.5">
             <dt className="text-foreground/85">
               {t.price}: {p.overnight === "yes" ? t.priceNight : pt.dayOnly}
@@ -1063,7 +1269,7 @@ function Facts({
             <dd className="text-foreground">{money(p.night)}</dd>
           </div>
         )}
-        {(p.service !== null || p.overnight !== "yes") && (
+        {!isOsm(p) && (p.service !== null || p.overnight !== "yes") && (
           <div className="flex justify-between gap-3 border-b border-border/40 py-1.5">
             <dt className="text-foreground/85">
               {t.price}: {t.priceService}
@@ -1079,18 +1285,18 @@ function Facts({
 
 /** The phone's own share sheet, else the clipboard, else the link on screen. */
 function ShareButton({
-  id,
+  path,
   name,
   lang,
   t,
 }: {
-  id: string;
+  path: string;
   name: string;
   lang: LanguageCode;
   t: PlacesMapText;
 }) {
   const [status, setStatus] = useState<"" | "copied" | "fail">("");
-  const link = () => window.location.origin + hrefWithLanguage(`/mapa?place=${id}`, lang);
+  const link = () => window.location.origin + hrefWithLanguage(path, lang);
   const share = async () => {
     const url = link();
     try {

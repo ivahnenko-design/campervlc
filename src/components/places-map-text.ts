@@ -1,6 +1,7 @@
 // Texts of the /mapa page that the checked list under the guides does not have already
 // (those stay in service-places-text.ts).
 import type { LanguageCode } from "@/i18n/language";
+import type { OsmType } from "@/lib/osm-places";
 import type { Origin } from "@/lib/places-map";
 
 export interface PlacesMapText {
@@ -51,6 +52,17 @@ export interface PlacesMapText {
   photo: string;
   zoomIn: string;
   zoomOut: string;
+  osm: string;
+  osmType: Record<OsmType, string>;
+  unverified: string;
+  osmNote: string;
+  osmObject: string;
+  osmLoading: string;
+  osmFail: string;
+  showMore: string;
+  paid: string;
+  maxHeight: string;
+  maxLength: string;
 }
 
 export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
@@ -104,6 +116,23 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     photo: "Foto",
     zoomIn: "Acercar",
     zoomOut: "Alejar",
+    osm: "Toda España (OpenStreetMap)",
+    osmType: {
+      area: "Área de autocaravanas",
+      camping: "Camping",
+      dump: "Punto de vaciado",
+      water: "Punto de agua",
+      parking: "Aparcamiento para autocaravanas",
+    },
+    unverified: "Sin comprobar por nosotros",
+    osmNote: "Datos de OpenStreetMap, sin comprobar por nosotros",
+    osmObject: "Ver en OpenStreetMap",
+    osmLoading: "Cargando los lugares de OpenStreetMap…",
+    osmFail: "Los datos de OpenStreetMap no se han cargado. Los lugares comprobados siguen aquí.",
+    showMore: "Mostrar más",
+    paid: "De pago",
+    maxHeight: "Altura máxima",
+    maxLength: "Longitud máxima",
   },
   en: {
     nav: "Map",
@@ -155,6 +184,23 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     photo: "Photo",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
+    osm: "All Spain (OpenStreetMap)",
+    osmType: {
+      area: "Motorhome area",
+      camping: "Campsite",
+      dump: "Dump station",
+      water: "Water point",
+      parking: "Motorhome parking",
+    },
+    unverified: "Not verified by us",
+    osmNote: "OpenStreetMap data, not verified by us",
+    osmObject: "View on OpenStreetMap",
+    osmLoading: "Loading the OpenStreetMap places…",
+    osmFail: "The OpenStreetMap data did not load. The checked places are still here.",
+    showMore: "Show more",
+    paid: "Paid",
+    maxHeight: "Maximum height",
+    maxLength: "Maximum length",
   },
   de: {
     nav: "Karte",
@@ -206,6 +252,23 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     photo: "Foto",
     zoomIn: "Vergrößern",
     zoomOut: "Verkleinern",
+    osm: "Ganz Spanien (OpenStreetMap)",
+    osmType: {
+      area: "Wohnmobilstellplatz",
+      camping: "Campingplatz",
+      dump: "Entsorgungsstation",
+      water: "Wasserstelle",
+      parking: "Wohnmobilparkplatz",
+    },
+    unverified: "Von uns nicht geprüft",
+    osmNote: "Daten von OpenStreetMap, von uns nicht geprüft",
+    osmObject: "Bei OpenStreetMap ansehen",
+    osmLoading: "Orte aus OpenStreetMap werden geladen…",
+    osmFail: "Die Daten von OpenStreetMap wurden nicht geladen. Die geprüften Orte sind weiter da.",
+    showMore: "Mehr anzeigen",
+    paid: "Kostenpflichtig",
+    maxHeight: "Maximale Höhe",
+    maxLength: "Maximale Länge",
   },
   it: {
     nav: "Mappa",
@@ -257,6 +320,23 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     photo: "Foto",
     zoomIn: "Ingrandisci",
     zoomOut: "Riduci",
+    osm: "Tutta la Spagna (OpenStreetMap)",
+    osmType: {
+      area: "Area sosta camper",
+      camping: "Campeggio",
+      dump: "Punto di scarico",
+      water: "Punto acqua",
+      parking: "Parcheggio camper",
+    },
+    unverified: "Non verificato da noi",
+    osmNote: "Dati di OpenStreetMap, non verificati da noi",
+    osmObject: "Apri in OpenStreetMap",
+    osmLoading: "Caricamento dei luoghi di OpenStreetMap…",
+    osmFail: "I dati di OpenStreetMap non si sono caricati. I luoghi verificati restano.",
+    showMore: "Mostra altri",
+    paid: "A pagamento",
+    maxHeight: "Altezza massima",
+    maxLength: "Lunghezza massima",
   },
   nl: {
     nav: "Kaart",
@@ -308,6 +388,24 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     photo: "Foto",
     zoomIn: "Inzoomen",
     zoomOut: "Uitzoomen",
+    osm: "Heel Spanje (OpenStreetMap)",
+    osmType: {
+      area: "Camperplaats",
+      camping: "Camping",
+      dump: "Loosstation",
+      water: "Waterpunt",
+      parking: "Camperparkeerplaats",
+    },
+    unverified: "Niet door ons gecontroleerd",
+    osmNote: "Gegevens van OpenStreetMap, niet door ons gecontroleerd",
+    osmObject: "Bekijken op OpenStreetMap",
+    osmLoading: "Plekken uit OpenStreetMap laden…",
+    osmFail:
+      "De gegevens van OpenStreetMap zijn niet geladen. De gecontroleerde plekken staan er nog.",
+    showMore: "Meer tonen",
+    paid: "Betaald",
+    maxHeight: "Maximale hoogte",
+    maxLength: "Maximale lengte",
   },
   ru: {
     nav: "Карта",
@@ -359,6 +457,23 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     photo: "Фото",
     zoomIn: "Приблизить",
     zoomOut: "Отдалить",
+    osm: "Вся Испания (OpenStreetMap)",
+    osmType: {
+      area: "Зона для автодомов",
+      camping: "Кемпинг",
+      dump: "Пункт слива",
+      water: "Точка воды",
+      parking: "Парковка для автодомов",
+    },
+    unverified: "Не проверено нами",
+    osmNote: "Данные OpenStreetMap, не проверено нами",
+    osmObject: "Объект в OpenStreetMap",
+    osmLoading: "Загружаем места из OpenStreetMap…",
+    osmFail: "Данные OpenStreetMap не загрузились. Проверенные места работают.",
+    showMore: "Показать ещё",
+    paid: "Платно",
+    maxHeight: "Максимальная высота",
+    maxLength: "Максимальная длина",
   },
   uk: {
     nav: "Карта",
@@ -410,6 +525,23 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     photo: "Фото",
     zoomIn: "Наблизити",
     zoomOut: "Віддалити",
+    osm: "Уся Іспанія (OpenStreetMap)",
+    osmType: {
+      area: "Зона для автодомів",
+      camping: "Кемпінг",
+      dump: "Пункт зливу",
+      water: "Точка води",
+      parking: "Паркінг для автодомів",
+    },
+    unverified: "Не перевірено нами",
+    osmNote: "Дані OpenStreetMap, не перевірено нами",
+    osmObject: "Об'єкт в OpenStreetMap",
+    osmLoading: "Завантажуємо місця з OpenStreetMap…",
+    osmFail: "Дані OpenStreetMap не завантажилися. Перевірені місця працюють.",
+    showMore: "Показати ще",
+    paid: "Платно",
+    maxHeight: "Максимальна висота",
+    maxLength: "Максимальна довжина",
   },
 };
 

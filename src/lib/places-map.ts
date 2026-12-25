@@ -31,21 +31,28 @@ export const ORIGINS = BASES;
 export interface MapState {
   filters: Chip[];
   sights: boolean;
+  /** The all-Spain layer from OpenStreetMap. */
+  osm: boolean;
   from: Origin;
   q: string;
   place: string | null;
 }
 
+/** What the list holds: our checked places, and OpenStreetMap ones, which have no zone. */
+export type Listed = Omit<ServicePlace, "zone" | "note" | "sources" | "checked" | "url"> & {
+  zone?: Zone;
+};
+
 /** Free: the night costs nothing; without a night, using the service point costs nothing. */
-const isFree = (p: ServicePlace) =>
+const isFree = (p: Listed) =>
   p.night === 0 || (p.overnight !== "yes" && p.night === null && p.service === 0);
 
 /** Only a confirmed fact passes: null ("unknown") never does. */
-export function passes(p: ServicePlace, chip: Chip): boolean {
+export function passes(p: Listed, chip: Chip): boolean {
   if (chip === "camping") return p.kind === "camping";
   if (chip === "free") return isFree(p);
   if (chip === "electricity") return p.electricity === true;
-  return matches(p, chip);
+  return matches(p as ServicePlace, chip);
 }
 
 export function toggleChip(list: Chip[], chip: Chip): Chip[] {
@@ -71,19 +78,32 @@ export function found(q: string, ...texts: string[]): boolean {
 
 export const distanceFrom = (from: Origin, me?: LatLon | null) => me ?? ORIGINS[from];
 
+/** The pool of the list: OpenStreetMap places with the layer on, or those the visitor saved. */
+export function withOsm<P extends Listed, O extends Listed>(
+  places: P[],
+  osm: O[],
+  on: boolean,
+  saved: string[] | null,
+): (P | O)[] {
+  const more = on ? osm : saved ? osm.filter((p) => saved.includes(p.id)) : [];
+  return more.length ? [...places, ...more] : places;
+}
+
 /** The places of the list, nearest first. `saved` given = only those. */
-export function select(
-  places: ServicePlace[],
+export function select<P extends Listed>(
+  places: P[],
   state: MapState,
   { me = null, saved = null }: { me?: LatLon | null; saved?: string[] | null } = {},
-): { p: ServicePlace; d: number }[] {
+): { p: P; d: number }[] {
   const origin = distanceFrom(state.from, me);
+  const keep = saved && new Set(saved);
   return places
     .filter(
       (p) =>
+        (!keep || keep.has(p.id)) &&
         state.filters.every((chip) => passes(p, chip)) &&
-        found(state.q, p.name, p.town, searchNames(p)) &&
-        (!saved || saved.includes(p.id)),
+        // Skipped without a query: thousands of places, on every change.
+        (!state.q || found(state.q, p.name, p.town, searchNames({ town: p.town, zone: p.zone! }))),
     )
     .map((p) => ({ p, d: km(origin, p) }))
     .sort((a, b) => a.d - b.d);
@@ -91,7 +111,7 @@ export function select(
 
 const text = (v: unknown) => (typeof v === "string" || typeof v === "number" ? String(v) : "");
 
-/** Reads ?f=water,grey&s=1&from=alicante&q=…&place=…; anything else is ignored. */
+/** Reads ?f=water,grey&s=1&o=1&from=alicante&q=…&place=…; anything else is ignored. */
 export function decodeState(search: Record<string, unknown>): MapState {
   let filters: Chip[] = [];
   for (const raw of text(search.f).split(",")) {
@@ -105,18 +125,20 @@ export function decodeState(search: Record<string, unknown>): MapState {
   return {
     filters,
     sights: text(search.s) === "1",
+    osm: text(search.o) === "1",
     from: text(search.from) === "alicante" ? "alicante" : "valencia",
     q: text(search.q).slice(0, 60),
     place: /^[a-z0-9-]{1,100}$/.test(place) ? place : null,
   };
 }
 
-export type MapSearch = { f?: string; s?: number; from?: Origin; q?: string; place?: string };
+export type MapSearch = { f?: string; s?: number; o?: number; from?: Origin; q?: string; place?: string };
 
 export function encodeState(s: MapState): MapSearch {
   return {
     ...(s.filters.length ? { f: s.filters.join(",") } : {}),
     ...(s.sights ? { s: 1 } : {}),
+    ...(s.osm ? { o: 1 } : {}),
     ...(s.from !== "valencia" ? { from: s.from } : {}),
     ...(s.q ? { q: s.q } : {}),
     ...(s.place ? { place: s.place } : {}),

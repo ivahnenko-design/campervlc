@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/Navbar";
@@ -21,6 +21,7 @@ import {
   type MapSearch,
   type MapState,
 } from "@/lib/places-map";
+import { keepOffline } from "@/lib/mapa-offline";
 
 // Map of the checked motorhome places. Filters and the open card are in the URL, so a
 // shared link shows the same thing; the canonical address is the page without them.
@@ -77,6 +78,9 @@ function MapPage() {
     },
     [navigate],
   );
+
+  // The page works offline on the next visit (public/sw-mapa.js).
+  useEffect(() => keepOffline(lang), [lang]);
 
   return (
     <div className="bg-background text-foreground min-h-screen">

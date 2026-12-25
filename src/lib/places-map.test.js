@@ -18,7 +18,7 @@ const place = (id, o = {}) => ({
   electricity: null, overnight: null, night: null, service: null, ...o,
 });
 const ids = (rows) => rows.map((r) => r.p.id);
-const state = (o = {}) => ({ filters: [], sights: false, from: "valencia", q: "", place: null, ...o });
+const state = (o = {}) => ({ filters: [], sights: false, osm: false, from: "valencia", q: "", place: null, ...o });
 
 test("unknown (null) never passes a service filter", () => {
   for (const chip of m.CHIPS) assert.equal(m.passes(place("a"), chip), false, chip);
@@ -86,6 +86,26 @@ test("URL state: unknown and broken values are ignored", () => {
   // the router reads ?q=46026 and ?s=1 as numbers
   assert.deepEqual(m.decodeState({ q: 46026, s: 1 }), state({ q: "46026", sights: true }));
   assert.equal(m.decodeState({ place: "<script>" }).place, null);
+});
+
+test("URL state: o=1 switches the all-Spain layer on", () => {
+  assert.equal(m.decodeState({ o: 1 }).osm, true);
+  assert.equal(m.decodeState({ o: "1" }).osm, true);
+  assert.equal(m.decodeState({ o: "yes" }).osm, false);
+  assert.deepEqual(m.encodeState(state({ osm: true })), { o: 1 });
+  assert.equal(m.decodeState({ place: "osm-w456" }).place, "osm-w456");
+});
+
+test("OpenStreetMap places join the list only when asked, or when saved", () => {
+  const own = [place("a", { lat: 39.5 })];
+  const osm = [place("osm-n1", { lat: 39.44, zone: undefined, water: true }), place("osm-n2", { lat: 41 })];
+  assert.deepEqual(m.withOsm(own, osm, false, null), own);
+  assert.equal(m.withOsm(own, osm, true, null).length, 3);
+  assert.deepEqual(m.withOsm(own, osm, false, ["osm-n2", "a"]).map((p) => p.id), ["a", "osm-n2"]);
+  const all = m.withOsm(own, osm, true, null);
+  assert.deepEqual(ids(m.select(all, state())), ["osm-n1", "a", "osm-n2"]);
+  assert.deepEqual(ids(m.select(all, state({ filters: ["water"] }))), ["osm-n1"]);
+  assert.deepEqual(ids(m.select(all, state({ q: "osm-n2" }))), ["osm-n2"]);
 });
 
 test("saved list survives a closed or broken storage", () => {
