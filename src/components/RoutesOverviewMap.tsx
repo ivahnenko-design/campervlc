@@ -26,6 +26,7 @@ interface Overview {
 /** Line colour of each route, shared with the cards under the map. */
 export const ROUTE_COLOR: Record<string, string> = {
   "costa-blanca": "#34d399",
+  "provincia-alicante": "#c084fc",
   "valencia-barcelona": "#f472b6",
   "valencia-madrid": "#f87171",
   "pais-vasco": "#a78bfa",

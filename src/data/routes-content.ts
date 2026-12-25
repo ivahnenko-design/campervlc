@@ -1,6 +1,7 @@
 import { andorraFrancia } from "./route-andorra-francia.ts";
 import { valenciaMadrid } from "./route-valencia-madrid.ts";
 import { cordobaSevillaGranada } from "./route-cordoba-sevilla-granada.ts";
+import { provinciaAlicante } from "./route-provincia-alicante.ts";
 import { toledoAvilaSegovia } from "./route-toledo-avila-segovia.ts";
 
 export type Lang = "es" | "en" | "de" | "it" | "nl" | "ru" | "uk";
@@ -220,13 +221,13 @@ const costaBlanca: RouteContent = {
         uk: "День 4: Альтеа → Racó de Conill → Вільяхойоса (25 км)",
       },
       text: {
-        es: "Un día de playas secretas. Entre Benidorm y Villajoyosa se esconde el Racó de Conill — cala de aguas cristalinas sin chiringuito ni música. Llega pronto. Parte de la cala es zona nudista, ambiente tranquilo. Si viajáis con niños, os recomendamos el Aqualandia de Benidorm (aqualandiabenidorm.com) — las entradas online son más baratas que en taquilla. Por la tarde, Playa Paradís en Villajoyosa: arena dorada, aguas poco profundas para los niños, mucho menos masificada que Benidorm. En Villajoyosa hay casas de colores frente al mar y la fábrica de chocolate Valor, con museo gratuito y degustación. Noche: área de Villajoyosa, a 5 minutos a pie de la playa.",
-        en: "A day for secret beaches. Tucked between Benidorm and Villajoyosa lies Racó de Conill — a crystal-clear cove with no bar or music. Arrive early. Part of the cove is a naturist zone; the atmosphere is calm throughout. Travelling with children? We recommend Aqualandia waterpark in Benidorm (aqualandiabenidorm.com) — tickets bought online are cheaper than at the gate. In the afternoon, Playa Paradís in Villajoyosa: golden sand, shallow water great for children, and far fewer people than Benidorm. Villajoyosa has rows of colourful houses along the seafront and the Valor chocolate factory, with a free museum and tasting. Overnight: Villajoyosa stopover, 5 minutes' walk to the beach.",
-        de: "Ein Tag für Geheimstrände. Zwischen Benidorm und Villajoyosa versteckt sich Racó de Conill — eine Bucht mit kristallklarem Wasser, ohne Bar oder Musik. Früh ankommen lohnt sich. Ein Teil der Bucht ist FKK-Zone, die Atmosphäre ist überall ruhig. Mit Kindern unterwegs? Wir empfehlen den Aqualandia Wasserpark in Benidorm (aqualandiabenidorm.com) — Tickets online sind guenstiger als an der Kasse. Am Nachmittag: Playa Paradís in Villajoyosa — goldener Sand, flaches Wasser für Kinder, deutlich weniger Betrieb als in Benidorm. In Villajoyosa stehen bunte Häuser direkt am Meer, dazu die Schokoladenfabrik Valor mit kostenlosem Museum und Verkostung. Übernachtung: Stellplatz Villajoyosa, 5 Gehminuten zum Strand.",
-        it: "Una giornata dedicata alle spiagge segrete. Tra Benidorm e Villajoyosa si nasconde Racó de Conill — una cala dalle acque cristalline senza bar né musica. Arrivate presto. Parte della cala è zona naturista; l'atmosfera è tranquilla ovunque. Viaggiate con bambini? Vi consigliamo il parco acquatico Aqualandia a Benidorm (aqualandiabenidorm.com) — i biglietti online costano meno che alla cassa. Nel pomeriggio, Playa Paradís a Villajoyosa: sabbia dorata, acque basse ideali per i bambini, molto meno affollata di Benidorm. A Villajoyosa ci sono le case colorate sul mare e la fabbrica di cioccolato Valor, con museo gratuito e degustazione. Pernottamento: area di Villajoyosa, 5 minuti a piedi dalla spiaggia.",
-        nl: "Een dag voor geheime stranden. Tussen Benidorm en Villajoyosa verstopt zich Racó de Conill — een baai met kristalhelder water, zonder bar of muziek. Kom vroeg. Een deel van de baai is naturistenzone; de sfeer is overal rustig. Reizen jullie met kinderen? Wij raden Aqualandia waterpark in Benidorm aan (aqualandiabenidorm.com) — online tickets zijn goedkoper dan aan de kassa. 's Middags: Playa Paradís in Villajoyosa — goudkleurig zand, ondiep water voor kinderen en veel minder mensen dan in Benidorm. In Villajoyosa staan kleurrijke huizen aan zee en vind je de chocoladefabriek Valor met een gratis museum en proeverij. Overnachting: camperplaats Villajoyosa, 5 minuten lopen naar het strand.",
-        ru: "День секретных пляжей. Между Бенидормом и Вильяхойосой прячется Racó de Conill — бухта с кристально чистой водой без чирингито и музыки. Приезжайте пораньше. Часть бухты — зона натуристов, атмосфера спокойная. Путешествуете с детьми? Наша рекомендация — аквапарк Aqualandia в Бенидорме (aqualandiabenidorm.com). Билеты онлайн дешевле, чем на входе. Во второй половине дня — Playa Paradís в Вильяхойосе: золотой песок, мелководье для детей, гораздо меньше людей, чем в Бенидорме. В Вильяхойосе разноцветные дома стоят прямо у моря, а на шоколадной фабрике Valor есть бесплатный музей и дегустация. Ночёвка: площадка Вильяхойосы, 5 минут пешком до пляжа.",
-        uk: "День секретних пляжів. Між Бенідормом і Вільяхойосою ховається Racó de Conill — бухта з кришталево чистою водою без чірінгіто та музики. Приїжджайте раніше. Частина бухти — зона нудистів, атмосфера спокійна. Подорожуєте з дітьми? Рекомендуємо аквапарк Aqualandia у Бенідормі (aqualandiabenidorm.com). Квитки онлайн дешевші, ніж на вході. У другій половині дня — Playa Paradís у Вільяхойосі: золотий пісок, мілководдя для дітей, набагато менше людей, ніж у Бенідормі. У Вільяхойосі різнобарвні будинки стоять просто біля моря, а на шоколадній фабриці Valor є безкоштовний музей і дегустація. Ночівля: майданчик Вільяхойоси, 5 хвилин пішки до пляжу.",
+        es: "Un día de playas secretas. Entre Benidorm y Villajoyosa se esconde el Racó de Conill — cala de aguas cristalinas sin chiringuito ni música. Llega pronto. Parte de la cala es zona nudista, ambiente tranquilo. Si viajáis con niños, os recomendamos el Aqualandia de Benidorm (aqualandiabenidorm.com) — las entradas online son más baratas que en taquilla. Por la tarde, Playa Paradís en Villajoyosa: arena dorada, aguas poco profundas para los niños, mucho menos masificada que Benidorm. En Villajoyosa hay casas de colores frente al mar y la fábrica de chocolate Valor, con museo y degustación. Noche: Camping El Torres, junto a la playa del Torres.",
+        en: "A day for secret beaches. Tucked between Benidorm and Villajoyosa lies Racó de Conill — a crystal-clear cove with no bar or music. Arrive early. Part of the cove is a naturist zone; the atmosphere is calm throughout. Travelling with children? We recommend Aqualandia waterpark in Benidorm (aqualandiabenidorm.com) — tickets bought online are cheaper than at the gate. In the afternoon, Playa Paradís in Villajoyosa: golden sand, shallow water great for children, and far fewer people than Benidorm. Villajoyosa has rows of colourful houses along the seafront and the Valor chocolate factory, with a museum and tasting. Overnight: Camping El Torres, by Torres beach.",
+        de: "Ein Tag für Geheimstrände. Zwischen Benidorm und Villajoyosa versteckt sich Racó de Conill — eine Bucht mit kristallklarem Wasser, ohne Bar oder Musik. Früh ankommen lohnt sich. Ein Teil der Bucht ist FKK-Zone, die Atmosphäre ist überall ruhig. Mit Kindern unterwegs? Wir empfehlen den Aqualandia Wasserpark in Benidorm (aqualandiabenidorm.com) — Tickets online sind guenstiger als an der Kasse. Am Nachmittag: Playa Paradís in Villajoyosa — goldener Sand, flaches Wasser für Kinder, deutlich weniger Betrieb als in Benidorm. In Villajoyosa stehen bunte Häuser direkt am Meer, dazu die Schokoladenfabrik Valor mit Museum und Verkostung. Übernachtung: Camping El Torres, direkt am Strand El Torres.",
+        it: "Una giornata dedicata alle spiagge segrete. Tra Benidorm e Villajoyosa si nasconde Racó de Conill — una cala dalle acque cristalline senza bar né musica. Arrivate presto. Parte della cala è zona naturista; l'atmosfera è tranquilla ovunque. Viaggiate con bambini? Vi consigliamo il parco acquatico Aqualandia a Benidorm (aqualandiabenidorm.com) — i biglietti online costano meno che alla cassa. Nel pomeriggio, Playa Paradís a Villajoyosa: sabbia dorata, acque basse ideali per i bambini, molto meno affollata di Benidorm. A Villajoyosa ci sono le case colorate sul mare e la fabbrica di cioccolato Valor, con museo e degustazione. Pernottamento: Camping El Torres, vicino alla spiaggia El Torres.",
+        nl: "Een dag voor geheime stranden. Tussen Benidorm en Villajoyosa verstopt zich Racó de Conill — een baai met kristalhelder water, zonder bar of muziek. Kom vroeg. Een deel van de baai is naturistenzone; de sfeer is overal rustig. Reizen jullie met kinderen? Wij raden Aqualandia waterpark in Benidorm aan (aqualandiabenidorm.com) — online tickets zijn goedkoper dan aan de kassa. 's Middags: Playa Paradís in Villajoyosa — goudkleurig zand, ondiep water voor kinderen en veel minder mensen dan in Benidorm. In Villajoyosa staan kleurrijke huizen aan zee en vind je de chocoladefabriek Valor met een museum en proeverij. Overnachting: Camping El Torres, bij het strand El Torres.",
+        ru: "День секретных пляжей. Между Бенидормом и Вильяхойосой прячется Racó de Conill — бухта с кристально чистой водой без чирингито и музыки. Приезжайте пораньше. Часть бухты — зона натуристов, атмосфера спокойная. Путешествуете с детьми? Наша рекомендация — аквапарк Aqualandia в Бенидорме (aqualandiabenidorm.com). Билеты онлайн дешевле, чем на входе. Во второй половине дня — Playa Paradís в Вильяхойосе: золотой песок, мелководье для детей, гораздо меньше людей, чем в Бенидорме. В Вильяхойосе разноцветные дома стоят прямо у моря, а на шоколадной фабрике Valor есть музей и дегустация. Ночёвка: Camping El Torres, у пляжа Эль-Торрес.",
+        uk: "День секретних пляжів. Між Бенідормом і Вільяхойосою ховається Racó de Conill — бухта з кришталево чистою водою без чірінгіто та музики. Приїжджайте раніше. Частина бухти — зона нудистів, атмосфера спокійна. Подорожуєте з дітьми? Рекомендуємо аквапарк Aqualandia у Бенідормі (aqualandiabenidorm.com). Квитки онлайн дешевші, ніж на вході. У другій половині дня — Playa Paradís у Вільяхойосі: золотий пісок, мілководдя для дітей, набагато менше людей, ніж у Бенідормі. У Вільяхойосі різнобарвні будинки стоять просто біля моря, а на шоколадній фабриці Valor є музей і дегустація. Ночівля: Camping El Torres, біля пляжу Ель-Торрес.",
       },
     },
     {
@@ -265,13 +266,13 @@ const costaBlanca: RouteContent = {
   tips: [
     {
       tip: {
-        es: "Agua y vaciado: las áreas de Gandía, Altea y Villajoyosa tienen servicio completo. En los campings está incluido en el precio.",
-        en: "Water and waste disposal: the stopovers in Gandía, Altea and Villajoyosa offer full service. At campsites it is included in the price.",
-        de: "Wasser und Entsorgung: die Stellplätze in Gandía, Altea und Villajoyosa bieten Vollservice. Auf Campingplätzen ist es im Preis inbegriffen.",
-        it: "Acqua e scarico: le aree di Gandía, Altea e Villajoyosa hanno servizio completo. Nei campeggi è incluso nel prezzo.",
-        nl: "Water en afvoer: de camperplaatsen in Gandía, Altea en Villajoyosa bieden volledige service. Op campings is het inbegrepen in de prijs.",
-        ru: "Вода и слив: площадки Гандии, Альтеи и Вильяхойосы имеют полный сервис. В кемпингах включено в стоимость.",
-        uk: "Вода та злив: майданчики Гандії, Альтеї та Вільяхойоси мають повний сервіс. У кемпінгах включено у вартість.",
+        es: "Agua y vaciado: las áreas de Gandía y Altea tienen servicio completo. En los campings está incluido en el precio.",
+        en: "Water and waste disposal: the stopovers in Gandía and Altea offer full service. At campsites it is included in the price.",
+        de: "Wasser und Entsorgung: die Stellplätze in Gandía und Altea bieten Vollservice. Auf Campingplätzen ist es im Preis inbegriffen.",
+        it: "Acqua e scarico: le aree di Gandía e Altea hanno servizio completo. Nei campeggi è incluso nel prezzo.",
+        nl: "Water en afvoer: de camperplaatsen in Gandía en Altea bieden volledige service. Op campings is het inbegrepen in de prijs.",
+        ru: "Вода и слив: площадки Гандии и Альтеи имеют полный сервис. В кемпингах включено в стоимость.",
+        uk: "Вода та злив: майданчики Гандії та Альтеї мають повний сервіс. У кемпінгах включено у вартість.",
       },
     },
     {
@@ -342,13 +343,13 @@ const costaBlanca: RouteContent = {
         uk: "Де ночувати на автодомі на Коста-Бланці?",
       },
       a: {
-        es: "En esta ruta, en el área de Gandía (agua, vaciado y electricidad) o el Camping La Naranja, el Wecamp Jávea, el área de Altea o el Camping Cap Blanch, y el área de Villajoyosa, a 5 minutos a pie de la playa.",
-        en: "On this route, at the Gandía area (water, waste disposal and electricity) or Camping La Naranja, Wecamp Jávea, the Altea area or Camping Cap Blanch, and the Villajoyosa area, a 5-minute walk from the beach.",
-        de: "Auf dieser Route auf dem Stellplatz in Gandía (Wasser, Entsorgung und Strom) oder dem Camping La Naranja, dem Wecamp Jávea, dem Stellplatz in Altea oder dem Camping Cap Blanch sowie auf dem Stellplatz in Villajoyosa, 5 Gehminuten vom Strand entfernt.",
-        it: "Su questo itinerario, nell'area di Gandía (acqua, scarico ed elettricità) o al Camping La Naranja, al Wecamp Jávea, nell'area di Altea o al Camping Cap Blanch, e nell'area di Villajoyosa, a 5 minuti a piedi dalla spiaggia.",
-        nl: "Op deze route op de camperplaats in Gandía (water, afvoer en elektriciteit) of op Camping La Naranja, Wecamp Jávea, de camperplaats in Altea of Camping Cap Blanch, en op de camperplaats in Villajoyosa, op 5 minuten lopen van het strand.",
-        ru: "На этом маршруте это площадка в Гандии (вода, слив и электричество) или кемпинг La Naranja, Wecamp Jávea, площадка в Альтеа или кемпинг Cap Blanch, а также площадка в Вильяхойосе, в 5 минутах пешком от пляжа.",
-        uk: "На цьому маршруті це майданчик у Гандії (вода, злив і електрика) або кемпінг La Naranja, Wecamp Jávea, майданчик в Альтеї або кемпінг Cap Blanch, а також майданчик у Вільяхойосі, за 5 хвилин пішки від пляжу.",
+        es: "En esta ruta, en el área de Gandía (agua, vaciado y electricidad) o el Camping La Naranja, el Wecamp Jávea, el área de Altea o el Camping Cap Blanch, y el Camping El Torres de Villajoyosa, junto a la playa.",
+        en: "On this route, at the Gandía area (water, waste disposal and electricity) or Camping La Naranja, Wecamp Jávea, the Altea area or Camping Cap Blanch, and Camping El Torres in Villajoyosa, by the beach.",
+        de: "Auf dieser Route auf dem Stellplatz in Gandía (Wasser, Entsorgung und Strom) oder dem Camping La Naranja, dem Wecamp Jávea, dem Stellplatz in Altea oder dem Camping Cap Blanch sowie dem Camping El Torres in Villajoyosa, direkt am Strand.",
+        it: "Su questo itinerario, nell'area di Gandía (acqua, scarico ed elettricità) o al Camping La Naranja, al Wecamp Jávea, nell'area di Altea o al Camping Cap Blanch, e al Camping El Torres di Villajoyosa, vicino alla spiaggia.",
+        nl: "Op deze route op de camperplaats in Gandía (water, afvoer en elektriciteit) of op Camping La Naranja, Wecamp Jávea, de camperplaats in Altea of Camping Cap Blanch, en Camping El Torres in Villajoyosa, bij het strand.",
+        ru: "На этом маршруте это площадка в Гандии (вода, слив и электричество) или кемпинг La Naranja, Wecamp Jávea, площадка в Альтеа или кемпинг Cap Blanch, а также Camping El Torres в Вильяхойосе, у пляжа.",
+        uk: "На цьому маршруті це майданчик у Гандії (вода, злив і електрика) або кемпінг La Naranja, Wecamp Jávea, майданчик в Альтеї або кемпінг Cap Blanch, а також Camping El Torres у Вільяхойосі, біля пляжу.",
       },
     },
     {
@@ -362,13 +363,13 @@ const costaBlanca: RouteContent = {
         uk: "Де припаркувати автодім у Бенідормі?",
       },
       a: {
-        es: "En esta ruta no dormimos en Benidorm. El día 4 pasas cerca, por el Racó de Conill y el Aqualandia, y la noche es en el área de Villajoyosa.",
-        en: "On this route we do not sleep in Benidorm. On day 4 you pass close by, near the Racó de Conill and Aqualandia, and the night is at the Villajoyosa area.",
-        de: "Auf dieser Route übernachten wir nicht in Benidorm. An Tag 4 kommst du in der Nähe vorbei, am Racó de Conill und am Aqualandia, und die Nacht verbringst du auf dem Stellplatz in Villajoyosa.",
-        it: "Su questo itinerario non dormiamo a Benidorm. Il giorno 4 passate vicino, dal Racó de Conill e dall'Aqualandia, e la notte è nell'area di Villajoyosa.",
-        nl: "Op deze route overnachten we niet in Benidorm. Op dag 4 kom je er vlakbij langs, bij de Racó de Conill en Aqualandia, en de nacht is op de camperplaats in Villajoyosa.",
-        ru: "На этом маршруте мы в Бенидорме не ночуем. На 4-й день вы проезжаете рядом, мимо Racó de Conill и Aqualandia, а ночь проводите на площадке в Вильяхойосе.",
-        uk: "На цьому маршруті ми в Бенідормі не ночуємо. На 4-й день ви проїжджаєте поруч, повз Racó de Conill і Aqualandia, а ніч проводите на майданчику у Вільяхойосі.",
+        es: "En esta ruta no dormimos en Benidorm. El día 4 pasas cerca, por el Racó de Conill y el Aqualandia, y la noche es en el Camping El Torres, en Villajoyosa.",
+        en: "On this route we do not sleep in Benidorm. On day 4 you pass close by, near the Racó de Conill and Aqualandia, and the night is at Camping El Torres in Villajoyosa.",
+        de: "Auf dieser Route übernachten wir nicht in Benidorm. An Tag 4 kommst du in der Nähe vorbei, am Racó de Conill und am Aqualandia, und die Nacht verbringst du auf dem Camping El Torres in Villajoyosa.",
+        it: "Su questo itinerario non dormiamo a Benidorm. Il giorno 4 passate vicino, dal Racó de Conill e dall'Aqualandia, e la notte è al Camping El Torres di Villajoyosa.",
+        nl: "Op deze route overnachten we niet in Benidorm. Op dag 4 kom je er vlakbij langs, bij de Racó de Conill en Aqualandia, en de nacht is op Camping El Torres in Villajoyosa.",
+        ru: "На этом маршруте мы в Бенидорме не ночуем. На 4-й день вы проезжаете рядом, мимо Racó de Conill и Aqualandia, а ночь проводите в Camping El Torres в Вильяхойосе.",
+        uk: "На цьому маршруті ми в Бенідормі не ночуємо. На 4-й день ви проїжджаєте поруч, повз Racó de Conill і Aqualandia, а ніч проводите в Camping El Torres у Вільяхойосі.",
       },
     },
     {
@@ -3072,7 +3073,7 @@ const festivales2027: RouteContent = {
   },
 };
 
-export const ROUTE_PAGES: RouteContent[] = [costaBlanca, valenciaBarcalona, valenciaMadrid, toledoAvilaSegovia, paisVasco, andalucia, cordobaSevillaGranada, costaCantabrica, portugalNorte, portugalSur, andorraFrancia, festivales2027];
+export const ROUTE_PAGES: RouteContent[] = [costaBlanca, provinciaAlicante, valenciaBarcalona, valenciaMadrid, toledoAvilaSegovia, paisVasco, andalucia, cordobaSevillaGranada, costaCantabrica, portugalNorte, portugalSur, andorraFrancia, festivales2027];
 
 /** Date of the last editorial review of the route guides (ISO 8601, used for Article.dateModified). */
 export const ROUTE_DATE_MODIFIED = "2026-12-01";

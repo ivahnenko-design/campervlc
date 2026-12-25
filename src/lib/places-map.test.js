@@ -147,7 +147,7 @@ test("search finds a town by its Spanish, Valencian and Cyrillic names", () => {
   const n = (q) => m.select(SERVICE_PLACES, state({ q })).length;
   const calp = SERVICE_PLACES.filter((p) => p.town === "Calp").length;
   for (const q of ["calp", "calpe", "Кальпе"]) assert.equal(n(q), calp, q);
-  for (const q of ["Дения", "Денія", "denia", "Villajoyosa", "Вильяхойоса", "Хавеа", "Бенидорм"]) assert.ok(n(q) > 0, q);
+  for (const q of ["Дения", "Денія", "denia", "Villajoyosa", "Вильяхойоса", "Хавеа", "Бенидорм", "Бениса", "Montanejos", "Монтанехос"]) assert.ok(n(q) > 0, q);
   for (const q of ["Аликанте", "Аліканте", "alicante"]) assert.equal(n(q), 48, q);
   assert.equal(n("zzz"), 0);
 });

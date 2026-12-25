@@ -30,7 +30,7 @@ export function LanguageSwitcher() {
         className="flex items-center gap-1.5 rounded-full border border-border/60 bg-surface/60 px-3 py-1.5 text-sm font-medium text-foreground hover:border-primary/50 transition-colors"
         aria-label={`${current.label}, change language`}
       >
-        <Globe className="h-3.5 w-3.5 text-muted-foreground" />
+        <Globe className="hidden h-3.5 w-3.5 text-muted-foreground sm:block" />
         <span className="text-base leading-none">{current.flag}</span>
         <span className="font-mono-num text-xs tracking-wider">{current.label}</span>
       </button>

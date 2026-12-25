@@ -13,7 +13,7 @@ export const SLOGAN = "Rent. Retreat. Repeat.";
 /** dy: vertical label nudge in map px, for stops that sit almost on top of each other. */
 type Stop = { name: string; lat: number; lng: number; side?: "l" | "r"; dy?: number };
 type HeroRoute = {
-  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10" | "r11" | "r12";
+  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10" | "r11" | "r12" | "r13";
   slug: string;
   /** Nights used for the "whole trip from" price; null = no fixed trip (festivals). */
   nights: number | null;
@@ -42,6 +42,21 @@ const ROUTES: HeroRoute[] = [
       { name: "Altea", lat: 38.6, lng: -0.05 },
       { name: "Villajoyosa", lat: 38.51, lng: -0.23 },
       { name: "Alicante", lat: 38.35, lng: -0.48 },
+    ],
+  },
+  {
+    id: "r13",
+    slug: "provincia-alicante",
+    nights: 5,
+    path: true,
+    photo: "/images/routes/provincia-alicante-hero-map.jpg",
+    photoCredit: "Diego Delso · CC BY-SA 4.0",
+    stops: [
+      { name: "Alicante", lat: 38.35, lng: -0.48 },
+      { name: "Guadalest", lat: 38.68, lng: -0.2 },
+      { name: "Jávea", lat: 38.79, lng: 0.17 },
+      { name: "Bocairent", lat: 38.77, lng: -0.61, side: "l" },
+      { name: "Villena", lat: 38.63, lng: -0.86, side: "l" },
     ],
   },
   {
@@ -258,6 +273,7 @@ const CARD_PHOTO: Record<HeroRoute["id"], string> = {
   r10: "/images/routes/valencia-madrid-hero.jpg",
   r11: "/images/routes/cordoba-sevilla-granada-hero.jpg",
   r12: "/images/routes/toledo-avila-segovia-hero.jpg",
+  r13: "/images/routes/provincia-alicante-hero.jpg",
 };
 
 export function Hero() {

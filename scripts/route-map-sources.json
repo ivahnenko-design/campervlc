@@ -747,5 +747,62 @@
     "type": "end"
    }
   ]
+ },
+ "provincia-alicante": {
+  "stops": [
+   {
+    "name": "Alicante",
+    "q": "Alicante, España"
+   },
+   {
+    "name": "Villajoyosa",
+    "q": "La Vila Joiosa, Alicante"
+   },
+   {
+    "name": "Guadalest",
+    "q": "El Castell de Guadalest, Alicante"
+   },
+   {
+    "name": "Fonts de l'Algar",
+    "q": "Fonts de l'Algar, Callosa d'en Sarrià"
+   },
+   {
+    "name": "Altea",
+    "q": "Altea, Alicante"
+   },
+   {
+    "name": "Calpe",
+    "q": "Calp, Alicante"
+   },
+   {
+    "name": "Jávea",
+    "q": "Xàbia, Alicante"
+   },
+   {
+    "name": "Alfafara",
+    "q": "Alfafara, Alicante"
+   },
+   {
+    "name": "Bocairent",
+    "q": "Bocairent, Valencia"
+   },
+   {
+    "name": "Banyeres",
+    "q": "Banyeres de Mariola, Alicante"
+   },
+   {
+    "name": "Biar",
+    "q": "Biar, Alicante"
+   },
+   {
+    "name": "Villena",
+    "q": "Villena, Alicante"
+   },
+   {
+    "name": "Alicante",
+    "q": "Alicante, España",
+    "type": "end"
+   }
+  ]
  }
 }
