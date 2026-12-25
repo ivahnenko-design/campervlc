@@ -1,0 +1,127 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { registerHooks } from "node:module";
+
+// The data files are imported as plain JSON (that is how vite reads them).
+registerHooks({
+  load(url, context, nextLoad) {
+    if (!url.endsWith(".json")) return nextLoad(url, context);
+    return { format: "module", source: `export default ${readFileSync(new URL(url), "utf8")}`, shortCircuit: true };
+  },
+});
+const m = await import("./places-map.ts");
+const { SERVICE_PLACES } = await import("../data/service-places.ts");
+
+const place = (id, o = {}) => ({
+  id, name: id, town: "Town", lat: 39.43, lon: -0.36, kind: "area", water: null, grey: null, black: null,
+  electricity: null, overnight: null, night: null, service: null, ...o,
+});
+const ids = (rows) => rows.map((r) => r.p.id);
+const state = (o = {}) => ({ filters: [], sights: false, from: "valencia", q: "", place: null, ...o });
+
+test("unknown (null) never passes a service filter", () => {
+  for (const chip of m.CHIPS) assert.equal(m.passes(place("a"), chip), false, chip);
+});
+
+test("chips combine with AND", () => {
+  const list = [place("both", { water: true, grey: true }), place("water", { water: true, grey: false })];
+  assert.deepEqual(ids(m.select(list, state({ filters: ["water", "grey"] }))), ["both"]);
+  assert.equal(m.select(list, state({ filters: ["water"] })).length, 2);
+});
+
+test("camping, electricity and free", () => {
+  assert.equal(m.passes(place("a", { kind: "camping" }), "camping"), true);
+  assert.equal(m.passes(place("a", { electricity: true }), "electricity"), true);
+  assert.equal(m.passes(place("a", { overnight: "yes", night: 0 }), "free"), true);
+  // free water at a service point
+  assert.equal(m.passes(place("a", { overnight: null, service: 0 }), "free"), true);
+  // the night costs money, or its price is unknown: not free, whatever the service costs
+  assert.equal(m.passes(place("a", { overnight: "yes", night: 6, service: 0 }), "free"), false);
+  assert.equal(m.passes(place("a", { overnight: "yes", night: null, service: 0 }), "free"), false);
+});
+
+test("night and day only exclude each other; a second tap switches off", () => {
+  assert.deepEqual(m.toggleChip(["water", "night"], "day"), ["water", "day"]);
+  assert.deepEqual(m.toggleChip(["day"], "night"), ["night"]);
+  assert.deepEqual(m.toggleChip(["night"], "night"), []);
+});
+
+test("search by town or name ignores accents, case and word order", () => {
+  const list = [place("x", { name: "Camping Coll Vert", town: "València (Pinedo)" }), place("y", { name: "Área Bellús", town: "Bellús" })];
+  assert.deepEqual(ids(m.select(list, state({ q: "valencia" }))), ["x"]);
+  assert.deepEqual(ids(m.select(list, state({ q: "  BELLUS area " }))), ["y"]);
+  assert.deepEqual(ids(m.select(list, state({ q: "pinedo coll" }))), ["x"]);
+  assert.equal(m.select(list, state({ q: "madrid" })).length, 0);
+});
+
+test("sorted by distance from the chosen origin", () => {
+  const list = [place("north", { lat: 39.5, lon: -0.36 }), place("south", { lat: 38.4, lon: -0.48 })];
+  assert.deepEqual(ids(m.select(list, state())), ["north", "south"]);
+  assert.deepEqual(ids(m.select(list, state({ from: "alicante" }))), ["south", "north"]);
+  const me = { lat: 38.41, lon: -0.48 };
+  assert.deepEqual(ids(m.select(list, state(), { me })), ["south", "north"]);
+  assert.ok(m.select(list, state(), { me })[0].d < 2);
+  assert.deepEqual(m.ORIGINS.alicante, { lat: 38.36188, lon: -0.47378 });
+  assert.deepEqual(m.ORIGINS.valencia, { lat: 39.4324, lon: -0.35992 });
+});
+
+test("saved only", () => {
+  const list = [place("a"), place("b")];
+  assert.deepEqual(ids(m.select(list, state(), { saved: ["b", "gone"] })), ["b"]);
+  assert.equal(m.select(list, state(), { saved: [] }).length, 0);
+});
+
+test("URL state: round trip, defaults leave no parameters", () => {
+  const s = state({ filters: ["water", "night"], sights: true, from: "alicante", q: "Dénia", place: "area-pego" });
+  assert.deepEqual(m.decodeState(m.encodeState(s)), s);
+  assert.deepEqual(m.encodeState(state()), {});
+});
+
+test("URL state: unknown and broken values are ignored", () => {
+  assert.deepEqual(
+    m.decodeState({ f: "water,pool,water,night,day", s: "yes", from: "madrid", q: ["x"], place: { a: 1 }, utm: "1" }),
+    state({ filters: ["water", "night"] }),
+  );
+  // the router reads ?q=46026 and ?s=1 as numbers
+  assert.deepEqual(m.decodeState({ q: 46026, s: 1 }), state({ q: "46026", sights: true }));
+  assert.equal(m.decodeState({ place: "<script>" }).place, null);
+});
+
+test("saved list survives a closed or broken storage", () => {
+  const closed = () => { throw new Error("SecurityError"); };
+  assert.deepEqual(m.readSaved(closed), []);
+  assert.equal(m.writeSaved(closed, ["a"]), false);
+  const box = new Map();
+  const ok = () => ({ getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v) });
+  assert.deepEqual(m.readSaved(ok), []);
+  assert.equal(m.writeSaved(ok, m.toggleSaved([], "a")), true);
+  assert.deepEqual(m.readSaved(ok), ["a"]);
+  assert.deepEqual(m.toggleSaved(["a", "b"], "a"), ["b"]);
+  for (const bad of ["{", '{"a":1}', '[1,"a",null]']) {
+    box.set([...box.keys()][0], bad);
+    assert.deepEqual(m.readSaved(ok), bad.startsWith("[") ? ["a"] : [], bad);
+  }
+});
+
+test("areas come from the data: a base counts only with places close to it", () => {
+  const near = (o, n) => Array.from({ length: n }, (_, i) => place(`p${i}`, { lat: o.lat, lon: o.lon }));
+  assert.deepEqual(m.areasCovered(near(m.ORIGINS.valencia, 3)), ["valencia"]);
+  assert.deepEqual(m.areasCovered([...near(m.ORIGINS.valencia, 3), ...near(m.ORIGINS.alicante, 3)]), ["valencia", "alicante"]);
+  assert.deepEqual(m.areasCovered(near(m.ORIGINS.alicante, 2)), []);
+});
+
+test("sights: read from every source, one id each, a broken source is skipped", async () => {
+  const src = (pois) => () => Promise.resolve({ default: { pois } });
+  const castle = { k: "sight", n: "Castell de Càrcer", p: [-0.33, 39.74], u: "https://example.org" };
+  const got = await m.loadSights([src([castle, { k: "area", n: "A", p: [0, 0] }]), () => Promise.reject(new Error("offline")), src([castle])]);
+  assert.deepEqual(got, [{ id: "sight-castell-de-carcer", name: "Castell de Càrcer", lat: 39.74, lon: -0.33, url: "https://example.org" }]);
+  const real = await m.loadSights();
+  assert.ok(real.length > 10);
+  assert.equal(new Set(real.map((s) => s.id)).size, real.length);
+});
+
+test("real data: every place can be shared by its id", () => {
+  for (const p of SERVICE_PLACES) assert.equal(m.decodeState({ place: p.id }).place, p.id);
+  assert.ok(m.areasCovered(SERVICE_PLACES).includes("valencia"));
+});

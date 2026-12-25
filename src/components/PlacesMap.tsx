@@ -1,0 +1,1075 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowDownToLine,
+  Bookmark,
+  BookmarkCheck,
+  ChevronDown,
+  ChevronUp,
+  Droplet,
+  ExternalLink,
+  LocateFixed,
+  Moon,
+  Navigation,
+  Plug,
+  Search,
+  Share2,
+  Star,
+  Sun,
+  Tent,
+  Toilet,
+  Waves,
+  X,
+} from "lucide-react";
+import { SERVICE_PLACES, km, type ServicePlace } from "@/data/service-places";
+import { hrefWithLanguage, type LanguageCode } from "@/i18n/language";
+import { googleLook, setSatellite } from "@/lib/map-look";
+import {
+  CHIPS,
+  ORIGINS,
+  areasCovered,
+  distanceFrom,
+  found,
+  loadSights,
+  readSaved,
+  select,
+  toggleChip,
+  toggleSaved,
+  writeSaved,
+  type Chip,
+  type LatLon,
+  type MapState,
+  type Origin,
+  type Sight,
+} from "@/lib/places-map";
+import { PLACES_MAP_TEXT, areaNames, type PlacesMapText } from "./places-map-text";
+import { PLACES_TEXT, type PlacesText } from "./service-places-text";
+
+// The /mapa page: chips, search and list beside (phone: a sheet over) a map with clustering.
+// The list is plain HTML rendered on the server; the map is added in the browser and the
+// page works without it. State that can be shared by link lives in the URL (the route).
+
+type MapLibre = typeof import("maplibre-gl");
+type Kind = "free" | "area" | "camping" | "service" | "day_parking" | "sight";
+
+const COLOR: Record<Kind, string> = {
+  free: "#34d399",
+  area: "#facc15",
+  camping: "#a78bfa",
+  service: "#fb7185",
+  day_parking: "#93c5fd",
+  sight: "#f8fafc",
+};
+const kindOf = (p: ServicePlace): Kind => (p.kind === "area" && p.night === 0 ? "free" : p.kind);
+const storage = () => window.localStorage;
+const PHONE = "(max-width: 1023px)";
+
+const directions = (p: LatLon) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
+const onGoogle = (query: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+const date = (iso: string) => iso.split("-").reverse().join(".");
+const distance = (d: number) => d.toFixed(d < 10 ? 1 : 0);
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+/** Round badge with a dark pictogram, the same look as on the route maps. */
+function badge(kind: Kind): ImageData {
+  const S = 64;
+  const c = document.createElement("canvas");
+  c.width = c.height = S;
+  const g = c.getContext("2d")!;
+  g.beginPath();
+  g.arc(32, 32, 27, 0, Math.PI * 2);
+  g.fillStyle = COLOR[kind];
+  g.fill();
+  g.lineWidth = 5;
+  g.strokeStyle = "#0D1B2A";
+  g.stroke();
+  g.fillStyle = "#0D1B2A";
+  g.lineCap = g.lineJoin = "round";
+  if (kind === "camping") {
+    g.beginPath();
+    g.moveTo(15, 45);
+    g.lineTo(32, 17);
+    g.lineTo(49, 45);
+    g.closePath();
+    g.moveTo(32, 45);
+    g.lineTo(32, 33);
+    g.stroke();
+  } else if (kind === "service") {
+    g.beginPath();
+    g.moveTo(32, 15);
+    g.lineTo(32, 37);
+    g.moveTo(22, 28);
+    g.lineTo(32, 38);
+    g.lineTo(42, 28);
+    g.moveTo(19, 47);
+    g.lineTo(45, 47);
+    g.stroke();
+  } else if (kind === "sight") {
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? 8 : 18;
+      const a = (Math.PI / 5) * i - Math.PI / 2;
+      g[i ? "lineTo" : "moveTo"](32 + r * Math.cos(a), 33 + r * Math.sin(a));
+    }
+    g.closePath();
+    g.fill();
+  } else {
+    g.font = "bold 36px Arial, sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText("P", 32, 34);
+  }
+  return g.getImageData(0, 0, S, S);
+}
+
+function Pin({ kind }: { kind: Kind }) {
+  const Icon = kind === "camping" ? Tent : kind === "service" ? ArrowDownToLine : Star;
+  return (
+    <span
+      aria-hidden
+      className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold text-[#0D1B2A]"
+      style={{ background: COLOR[kind] }}
+    >
+      {kind === "camping" || kind === "service" || kind === "sight" ? (
+        <Icon className="h-3.5 w-3.5" />
+      ) : (
+        "P"
+      )}
+    </span>
+  );
+}
+
+const points = (items: { id: string; lat: number; lon: number; icon: string }[]) => ({
+  type: "FeatureCollection" as const,
+  features: items.map((x) => ({
+    type: "Feature" as const,
+    properties: { id: x.id, icon: x.icon },
+    geometry: { type: "Point" as const, coordinates: [x.lon, x.lat] },
+  })),
+});
+
+const ring =
+  "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const chip = (active: boolean) =>
+  `shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-sm transition lg:px-2.5 lg:py-1 lg:text-[13px] ${ring} ${
+    active
+      ? "border-primary bg-primary text-primary-foreground"
+      : "border-border/60 bg-surface text-foreground/85 hover:border-primary/60"
+  }`;
+const action = `inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-surface px-3 py-2 text-sm text-foreground hover:border-primary/60 ${ring}`;
+
+export function PlacesMap({
+  lang,
+  state,
+  onChange,
+}: {
+  lang: LanguageCode;
+  state: MapState;
+  onChange: (patch: Partial<MapState>) => void;
+}) {
+  const t = PLACES_MAP_TEXT[lang] ?? PLACES_MAP_TEXT.es;
+  const pt = PLACES_TEXT[lang] ?? PLACES_TEXT.es;
+  const areas = areaNames(t, areasCovered(SERVICE_PLACES));
+
+  const [me, setMe] = useState<LatLon | null>(null);
+  const [locating, setLocating] = useState<"" | "busy" | "fail">("");
+  const [saved, setSaved] = useState<string[]>([]);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [full, setFull] = useState(false);
+  const [sights, setSights] = useState<Sight[]>([]);
+  useEffect(() => setSaved(readSaved(storage)), []);
+
+  const wantsSights = state.sights || !!state.place?.startsWith("sight-");
+  useEffect(() => {
+    if (wantsSights && !sights.length) void loadSights().then(setSights);
+  }, [wantsSights, sights.length]);
+
+  // Typing stays local and reaches the URL a moment later.
+  const [q, setQ] = useState(state.q);
+  const sent = useRef(state.q);
+  useEffect(() => {
+    if (state.q === sent.current) return;
+    sent.current = state.q;
+    setQ(state.q);
+  }, [state.q]);
+  useEffect(() => {
+    if (q === sent.current) return;
+    const timer = window.setTimeout(() => {
+      sent.current = q;
+      onChange({ q, place: null });
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [q, onChange]);
+
+  const list = useMemo(
+    () => select(SERVICE_PLACES, { ...state, q }, { me, saved: savedOnly ? saved : null }),
+    [state, q, me, savedOnly, saved],
+  );
+  const origin = distanceFrom(state.from, me);
+  const near = useMemo(
+    () =>
+      state.sights && !savedOnly
+        ? sights
+            .filter((s) => found(q, s.name))
+            .map((s) => ({ s, d: km(origin, s) }))
+            .sort((a, b) => a.d - b.d)
+        : [],
+    [state.sights, savedOnly, sights, q, origin],
+  );
+
+  const place = state.place ? (SERVICE_PLACES.find((p) => p.id === state.place) ?? null) : null;
+  const sight = state.place ? (sights.find((s) => s.id === state.place) ?? null) : null;
+  const picked: ServicePlace | Sight | null = place ?? sight;
+
+  // Focus follows the card: into it when the visitor opens one, back to the list after.
+  const opener = useRef<HTMLElement | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const wantFocus = useRef(false);
+  const [failed, setFailed] = useState(false);
+  const open = (id: string, from?: HTMLElement) => {
+    opener.current = from ?? null;
+    wantFocus.current = true;
+    setFull(failed); // the map comes back into view, unless there is none
+    onChange({ place: id });
+  };
+  const close = () => {
+    onChange({ place: null });
+    const back = opener.current;
+    opener.current = null;
+    requestAnimationFrame(() => back?.focus({ preventScroll: true }));
+  };
+  useEffect(() => {
+    if (!picked || !wantFocus.current) return;
+    wantFocus.current = false;
+    heading.current?.focus({ preventScroll: true });
+  }, [picked]);
+  useEffect(() => {
+    if (!picked) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const locate = () => {
+    if (!("geolocation" in navigator)) return setLocating("fail");
+    setLocating("busy");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setMe({ lat: pos.coords.latitude, lon: pos.coords.longitude });
+        setLocating("");
+      },
+      () => setLocating("fail"),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
+    );
+  };
+
+  const save = (id: string) => {
+    const next = toggleSaved(saved, id);
+    setSaved(next);
+    writeSaved(storage, next);
+  };
+
+  const filtered = state.filters.length > 0 || !!q || savedOnly;
+  const reset = () => {
+    setSavedOnly(false);
+    setQ("");
+    sent.current = "";
+    onChange({ filters: [], q: "", place: null });
+  };
+  const chipLabel: Record<Chip, string> = {
+    water: pt.filters.water,
+    grey: pt.filters.grey,
+    black: pt.filters.black,
+    night: pt.filters.night,
+    day: pt.filters.day,
+    camping: pt.kinds.camping,
+    free: pt.free,
+    electricity: pt.electricity,
+  };
+  const fromLabel = me ? pt.fromYou : t.fromBase(t.areas[state.from]);
+
+  // ---------------------------------------------------------------- the map
+
+  const box = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<import("maplibre-gl").Map | null>(null);
+  const libRef = useRef<MapLibre | null>(null);
+  const [ready, setReady] = useState(false);
+  const [sat, setSat] = useState(false);
+  const openRef = useRef(open);
+  openRef.current = open;
+  const startRef = useRef({ place, from: state.from });
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let dead = false;
+    let timer = 0;
+    const fail = () => {
+      if (dead) return;
+      setFailed(true);
+      setFull(true);
+    };
+    void (async () => {
+      try {
+        if (!document.createElement("canvas").getContext("webgl2")) return fail();
+        const [maplibregl, { default: workerUrl }] = await Promise.all([
+          import("maplibre-gl"),
+          import("maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url"),
+          import("maplibre-gl/dist/maplibre-gl.css"),
+        ]);
+        if (dead) return;
+        maplibregl.setWorkerUrl(workerUrl);
+        libRef.current = maplibregl;
+        const { place: first, from } = startRef.current;
+        const bounds = new maplibregl.LngLatBounds();
+        SERVICE_PLACES.forEach((p) => bounds.extend([p.lon, p.lat]));
+        const at = first ?? (from === "alicante" ? ORIGINS.alicante : null);
+        const phone = window.matchMedia(PHONE).matches;
+        const map = new maplibregl.Map({
+          container: el,
+          style: "https://tiles.openfreemap.org/styles/fiord",
+          ...(at
+            ? { center: [at.lon, at.lat] as [number, number], zoom: first ? 12 : 9 }
+            : {
+                bounds,
+                fitBoundsOptions: {
+                  padding: {
+                    top: 50,
+                    left: 30,
+                    right: 30,
+                    bottom: phone ? el.clientHeight * 0.4 : 30,
+                  },
+                },
+              }),
+          attributionControl: false,
+        });
+        mapRef.current = map;
+        // Not folded: the credit for the map data has to be readable.
+        map.addControl(new maplibregl.AttributionControl({ compact: false }), "top-left");
+        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+        // No style after this long, or an error before it arrived: say so, the list stays.
+        timer = window.setTimeout(fail, 15000);
+        let styled = false;
+        map.on("styledata", () => (styled = true));
+        map.on("error", () => {
+          if (!styled) fail();
+        });
+        map.on("load", () => {
+          if (dead) return;
+          window.clearTimeout(timer);
+          setFailed(false);
+          googleLook(map, lang);
+          for (const k of Object.keys(COLOR) as Kind[])
+            map.addImage(`pm-${k}`, badge(k), { pixelRatio: 2 });
+          map.addSource("pm-sights", { type: "geojson", data: points([]) });
+          map.addSource("pm-places", {
+            type: "geojson",
+            data: points([]),
+            cluster: true,
+            clusterRadius: 44,
+            clusterMaxZoom: 11,
+          });
+          map.addSource("pm-sel", { type: "geojson", data: points([]) });
+          map.addSource("pm-me", { type: "geojson", data: points([]) });
+          map.addLayer({
+            id: "pm-sights",
+            type: "symbol",
+            source: "pm-sights",
+            layout: {
+              "icon-image": ["get", "icon"],
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 7, 0.55, 12, 0.9],
+              "icon-allow-overlap": true,
+            },
+          });
+          map.addLayer({
+            id: "pm-sel",
+            type: "circle",
+            source: "pm-sel",
+            paint: {
+              "circle-radius": 23,
+              "circle-color": "rgba(244,168,39,0.35)",
+              "circle-stroke-color": "#F4A827",
+              "circle-stroke-width": 3,
+            },
+          });
+          map.addLayer({
+            id: "pm-cluster",
+            type: "circle",
+            source: "pm-places",
+            filter: ["has", "point_count"],
+            paint: {
+              "circle-color": "#F4A827",
+              "circle-radius": ["step", ["get", "point_count"], 17, 10, 21, 30, 26],
+              "circle-stroke-color": "#0D1B2A",
+              "circle-stroke-width": 2.5,
+            },
+          });
+          map.addLayer({
+            id: "pm-count",
+            type: "symbol",
+            source: "pm-places",
+            filter: ["has", "point_count"],
+            layout: {
+              "text-field": ["get", "point_count_abbreviated"],
+              "text-font": ["Noto Sans Regular"],
+              "text-size": 14,
+              "text-allow-overlap": true,
+            },
+            paint: { "text-color": "#0D1B2A" },
+          });
+          map.addLayer({
+            id: "pm-point",
+            type: "symbol",
+            source: "pm-places",
+            filter: ["!", ["has", "point_count"]],
+            layout: {
+              "icon-image": ["get", "icon"],
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 7, 0.8, 12, 1.1],
+              "icon-allow-overlap": true,
+            },
+          });
+          // The chosen one on top: places next door to each other overlap.
+          map.addLayer({
+            id: "pm-sel-icon",
+            type: "symbol",
+            source: "pm-sel",
+            layout: {
+              "icon-image": ["get", "icon"],
+              "icon-size": 1.15,
+              "icon-allow-overlap": true,
+            },
+          });
+          map.addLayer({
+            id: "pm-me",
+            type: "circle",
+            source: "pm-me",
+            paint: {
+              "circle-radius": 8,
+              "circle-color": "#3b82f6",
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-width": 3,
+            },
+          });
+          for (const layer of ["pm-cluster", "pm-point", "pm-sights"]) {
+            map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
+            map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
+          }
+          map.on("click", (e) => {
+            // A finger is not a pixel: look in a small box around the tap.
+            const r = 10;
+            const hit = map.queryRenderedFeatures(
+              [
+                [e.point.x - r, e.point.y - r],
+                [e.point.x + r, e.point.y + r],
+              ],
+              { layers: ["pm-point", "pm-cluster", "pm-sights"] },
+            )[0];
+            if (!hit || hit.geometry.type !== "Point") return;
+            const center = hit.geometry.coordinates as [number, number];
+            if (hit.layer.id === "pm-cluster") {
+              const source = map.getSource("pm-places") as import("maplibre-gl").GeoJSONSource;
+              void source
+                .getClusterExpansionZoom(Number(hit.properties.cluster_id))
+                .then((zoom) => map.easeTo({ center, zoom: zoom + 0.3 }));
+            } else openRef.current(String(hit.properties.id));
+          });
+          setReady(true);
+        });
+      } catch {
+        fail();
+      }
+    })();
+    return () => {
+      dead = true;
+      window.clearTimeout(timer);
+      mapRef.current?.remove();
+      mapRef.current = null;
+      setReady(false);
+    };
+  }, [lang]);
+
+  const source = (id: string) =>
+    mapRef.current?.getSource(id) as import("maplibre-gl").GeoJSONSource | undefined;
+  const shown = list.map((x) => x.p.id).join();
+  useEffect(() => {
+    if (!ready) return;
+    source("pm-places")?.setData(points(list.map(({ p }) => ({ ...p, icon: `pm-${kindOf(p)}` }))));
+  }, [ready, shown]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!ready) return;
+    source("pm-sights")?.setData(points(near.map(({ s }) => ({ ...s, icon: "pm-sight" }))));
+  }, [ready, near]);
+  useEffect(() => {
+    if (!ready) return;
+    source("pm-me")?.setData(points(me ? [{ id: "me", icon: "", ...me }] : []));
+  }, [ready, me]);
+
+  /** Keeps what we show above the phone's sheet. */
+  const lift = (part: number): [number, number] => [
+    0,
+    window.matchMedia(PHONE).matches ? -(box.current?.clientHeight ?? 0) * part : 0,
+  ];
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    const icon = place ? `pm-${kindOf(place)}` : "pm-sight";
+    source("pm-sel")?.setData(points(picked ? [{ ...picked, icon }] : []));
+    if (picked)
+      map.easeTo({
+        center: [picked.lon, picked.lat],
+        zoom: Math.max(map.getZoom(), 12),
+        offset: lift(0.33),
+      });
+  }, [ready, picked?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Only a change the visitor made moves the map, not the first drawing.
+  const moved = useRef(`${state.from}|`);
+  useEffect(() => {
+    const key = `${state.from}|${me ? `${me.lat},${me.lon}` : ""}`;
+    if (!ready || moved.current === key) return;
+    moved.current = key;
+    mapRef.current?.easeTo({
+      center: [origin.lon, origin.lat],
+      zoom: me ? 10 : 9,
+      offset: lift(0.18),
+    });
+  }, [ready, state.from, me]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const map = mapRef.current;
+    const lib = libRef.current;
+    if (!ready || !map || !lib || !q.trim() || !list.length || state.place) return;
+    const b = new lib.LngLatBounds();
+    list.forEach(({ p }) => b.extend([p.lon, p.lat]));
+    const phone = window.matchMedia(PHONE).matches;
+    const bottom = phone ? (box.current?.clientHeight ?? 0) * 0.4 : 40;
+    map.fitBounds(b, { padding: { top: 60, left: 40, right: 40, bottom }, maxZoom: 12 });
+  }, [ready, q, shown]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A filter that leaves nothing on screen: move to what it found.
+  useEffect(() => {
+    const map = mapRef.current;
+    const lib = libRef.current;
+    if (!ready || !map || !lib || !list.length || !(state.filters.length || savedOnly)) return;
+    const view = map.getBounds();
+    if (list.some(({ p }) => view.contains([p.lon, p.lat]))) return;
+    const b = new lib.LngLatBounds();
+    list.forEach(({ p }) => b.extend([p.lon, p.lat]));
+    const phone = window.matchMedia(PHONE).matches;
+    const bottom = phone ? (box.current?.clientHeight ?? 0) * 0.4 : 40;
+    map.fitBounds(b, { padding: { top: 60, left: 40, right: 40, bottom }, maxZoom: 12 });
+  }, [ready, state.filters.join(), savedOnly]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------------------------------------------------------------- the page
+
+  const height = full ? "h-full" : picked ? "h-[68%]" : "h-[38%]";
+
+  return (
+    <div className="flex h-[100dvh] min-h-[36rem] flex-col pt-[6.25rem] lg:grid lg:grid-cols-[28rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)]">
+      <div className="min-w-0 border-b border-border/60 px-3 py-2 lg:col-start-1 lg:row-start-1 lg:border-r lg:px-4 lg:py-3">
+        <h1 className="font-display text-lg leading-snug text-foreground text-balance lg:text-2xl">
+          {t.title(areas)}
+        </h1>
+        <div
+          role="group"
+          aria-label={t.filtersLabel}
+          className="-mx-3 mt-1 flex gap-2 overflow-x-auto px-3 py-1 lg:mx-0 lg:mt-2 lg:flex-wrap lg:overflow-visible lg:px-0"
+        >
+          {CHIPS.map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={state.filters.includes(c)}
+              className={chip(state.filters.includes(c))}
+              onClick={() => onChange({ filters: toggleChip(state.filters, c), place: null })}
+            >
+              {chipLabel[c]}
+            </button>
+          ))}
+          <button
+            type="button"
+            aria-pressed={state.sights}
+            className={chip(state.sights)}
+            onClick={() => onChange({ sights: !state.sights, place: null })}
+          >
+            <Star className="mr-1 inline h-3.5 w-3.5 -translate-y-px" />
+            {t.sights}
+          </button>
+          <button
+            type="button"
+            aria-pressed={savedOnly}
+            className={chip(savedOnly)}
+            onClick={() => {
+              setSavedOnly(!savedOnly);
+              onChange({ place: null });
+            }}
+          >
+            <Bookmark className="mr-1 inline h-3.5 w-3.5 -translate-y-px" />
+            {t.saved} ({saved.length})
+          </button>
+        </div>
+        <div className="mt-1 flex gap-2 lg:mt-2">
+          <label className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <span className="sr-only">{t.search}</span>
+            <input
+              type="search"
+              value={q}
+              maxLength={60}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={t.search}
+              // 16px: smaller text makes iPhones zoom into the field.
+              className={`w-full rounded-full border border-border/60 bg-surface py-2 pl-9 pr-3 text-base text-foreground lg:text-sm ${ring}`}
+            />
+          </label>
+          <button type="button" onClick={locate} className={`${action} shrink-0`}>
+            <LocateFixed className="h-4 w-4 text-primary" />
+            {locating === "busy" ? pt.nearBusy : t.nearMe}
+          </button>
+        </div>
+        <p role="status" className="text-xs text-amber-200">
+          {locating === "fail" ? t.nearFail : ""}
+        </p>
+      </div>
+
+      <div className="relative min-h-0 flex-1 lg:contents">
+        <div className="absolute inset-0 bg-[#1c4651] lg:relative lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div ref={box} role="region" aria-label={t.mapLabel} className="h-full w-full" />
+          {(failed || !ready) && (
+            <p
+              role="status"
+              className="absolute inset-x-4 top-14 z-[1] mx-auto max-w-sm rounded-xl border border-border/60 bg-background/95 px-4 py-3 text-center text-sm text-foreground"
+            >
+              {failed ? t.mapFail : t.loading}
+            </p>
+          )}
+          {ready && (
+            <button
+              type="button"
+              aria-pressed={sat}
+              className={`${action} absolute right-2 top-24 z-[1] px-3 py-1.5 text-xs`}
+              onClick={() => {
+                setSatellite(mapRef.current!, !sat);
+                setSat(!sat);
+              }}
+            >
+              {sat ? t.map : t.satellite}
+            </button>
+          )}
+        </div>
+
+        <div
+          className={`absolute inset-x-0 bottom-0 z-10 flex flex-col rounded-t-2xl border-t border-border bg-background shadow-2xl transition-[height] motion-reduce:transition-none ${height} lg:static lg:col-start-1 lg:row-start-2 lg:h-auto lg:min-h-0 lg:rounded-none lg:border-r lg:border-t-0 lg:shadow-none`}
+        >
+          <button
+            type="button"
+            hidden={failed}
+            aria-expanded={full}
+            onClick={() => setFull(!full)}
+            className={`flex shrink-0 items-center justify-center gap-2 rounded-t-2xl py-2 text-xs text-muted-foreground lg:hidden ${failed ? "hidden" : ""} ${ring}`}
+          >
+            {full ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
+            {full ? t.collapse : t.expand}
+          </button>
+
+          {picked && (
+            <article
+              key={picked.id}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-6 pt-1 lg:pt-3"
+              aria-labelledby="pm-card-title"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h2
+                    id="pm-card-title"
+                    ref={heading}
+                    tabIndex={-1}
+                    className="font-display text-xl text-foreground focus:outline-none"
+                  >
+                    {picked.name}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {place ? `${pt.kinds[place.kind]} · ${place.town}` : t.sight} ·{" "}
+                    {distance(km(origin, picked))} {fromLabel}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={close}
+                  aria-label={t.close}
+                  className={`${action} shrink-0 p-2`}
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a
+                  href={directions(picked)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:brightness-110 ${ring}`}
+                >
+                  <Navigation className="h-4 w-4" /> {pt.route}
+                </a>
+                <a
+                  href={onGoogle(place ? `${place.name}, ${place.town}` : picked.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={action}
+                >
+                  <Star className="h-4 w-4" /> {pt.google}
+                </a>
+                {picked.url && (
+                  <a href={picked.url} target="_blank" rel="noopener noreferrer" className={action}>
+                    <ExternalLink className="h-4 w-4" /> {place ? pt.site : t.more}
+                  </a>
+                )}
+                {place && (
+                  <button
+                    type="button"
+                    aria-pressed={saved.includes(place.id)}
+                    onClick={() => save(place.id)}
+                    className={action}
+                  >
+                    {saved.includes(place.id) ? (
+                      <BookmarkCheck className="h-4 w-4 text-primary" />
+                    ) : (
+                      <Bookmark className="h-4 w-4" />
+                    )}
+                    {saved.includes(place.id) ? t.isSaved : t.save}
+                  </button>
+                )}
+                <ShareButton id={picked.id} name={picked.name} lang={lang} t={t} />
+              </div>
+              {place && <Facts p={place} t={t} pt={pt} lang={lang} />}
+              {place && (
+                <>
+                  <p className="mt-4 text-xs text-muted-foreground">
+                    {pt.checked}: {date(place.checked)} · {t.sources}:{" "}
+                    {place.sources.map((url, i) => (
+                      <span key={url}>
+                        {i > 0 && ", "}
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline hover:text-foreground"
+                        >
+                          {host(url)}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                  <p className="mt-2 text-xs text-muted-foreground">{pt.warn}</p>
+                </>
+              )}
+            </article>
+          )}
+
+          {/* Stays in the page while a card is open: the scroll position and the text for search engines. */}
+          <div
+            className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-6 lg:px-4 lg:pt-3 ${picked ? "hidden" : ""}`}
+          >
+            {/* On a phone the full sheet covers the message drawn over the map. */}
+            {failed && (
+              <p role="status" className="mb-2 pt-2 text-sm text-amber-200 lg:hidden">
+                {t.mapFail}
+              </p>
+            )}
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {t.intro(SERVICE_PLACES.length, areas)}
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+              <span>{t.from}</span>
+              {(Object.keys(ORIGINS) as Origin[]).map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  aria-pressed={!me && state.from === o}
+                  className={`${chip(!me && state.from === o)} px-2.5 py-1 text-xs`}
+                  onClick={() => {
+                    setMe(null);
+                    setLocating("");
+                    onChange({ from: o });
+                  }}
+                >
+                  {t.areas[o]}
+                </button>
+              ))}
+              {me && <span className="text-foreground">· {t.nearMe}</span>}
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <h2 className="text-sm font-semibold text-foreground" aria-live="polite">
+                {t.count(list.length)}
+              </h2>
+              {filtered && (
+                <button
+                  type="button"
+                  onClick={reset}
+                  className={`rounded text-xs text-primary underline ${ring}`}
+                >
+                  {t.clear}
+                </button>
+              )}
+            </div>
+            {list.length === 0 && (
+              <div className="mt-3 rounded-2xl border border-border/60 bg-surface p-4 text-sm text-foreground">
+                <p>{savedOnly && !saved.length ? t.savedEmpty : pt.none}</p>
+                <button type="button" onClick={reset} className={`${action} mt-3`}>
+                  {t.clear}
+                </button>
+              </div>
+            )}
+            <ul className="mt-2 space-y-2">
+              {list.map(({ p, d }) => (
+                <li
+                  key={p.id}
+                  className="relative flex gap-3 rounded-2xl border border-border/60 bg-surface p-3 hover:border-primary/60 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary"
+                >
+                  <Pin kind={kindOf(p)} />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-semibold text-foreground">
+                      <button
+                        type="button"
+                        className="text-left after:absolute after:inset-0 focus:outline-none"
+                        onClick={(e) => open(p.id, e.currentTarget)}
+                      >
+                        {p.name}
+                      </button>
+                    </h3>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {pt.kinds[p.kind]} · {p.town} · {distance(d)} {fromLabel}
+                      {saved.includes(p.id) && (
+                        <BookmarkCheck
+                          className="ml-1 inline h-3.5 w-3.5 text-primary"
+                          aria-label={t.isSaved}
+                        />
+                      )}
+                    </p>
+                    <Badges p={p} pt={pt} />
+                    {(p.note[lang] ?? p.note.es) && (
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-foreground/80">
+                        {p.note[lang] ?? p.note.es}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {near.length > 0 && (
+              <>
+                <h2 className="mt-5 text-sm font-semibold text-foreground">{t.sightsTitle}</h2>
+                <ul className="mt-2 space-y-2">
+                  {near.map(({ s, d }) => (
+                    <li
+                      key={s.id}
+                      className="relative flex gap-3 rounded-2xl border border-border/60 bg-surface p-3 hover:border-primary/60 focus-within:ring-2 focus-within:ring-primary"
+                    >
+                      <Pin kind="sight" />
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-semibold text-foreground">
+                          <button
+                            type="button"
+                            className="text-left after:absolute after:inset-0 focus:outline-none"
+                            onClick={(e) => open(s.id, e.currentTarget)}
+                          >
+                            {s.name}
+                          </button>
+                        </h3>
+                        <p className="text-xs text-muted-foreground">
+                          {distance(d)} {fromLabel}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="mt-4 text-xs text-muted-foreground">{pt.warn}</p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-foreground"
+              >
+                © OpenStreetMap contributors
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Badges({ p, pt }: { p: ServicePlace; pt: PlacesText }) {
+  const tag = "inline-flex items-center gap-1 rounded-full border px-2 py-0.5";
+  const info = `${tag} border-sky-400/30 bg-sky-400/10 text-sky-200`;
+  const price =
+    p.overnight === "yes" && p.night !== null
+      ? p.night === 0
+        ? pt.free
+        : `${p.night} ${pt.perNight}`
+      : null;
+  return (
+    <p className="mt-1.5 flex flex-wrap gap-1 text-[11px]">
+      {p.overnight === "yes" && (
+        <span className={`${tag} border-emerald-400/30 bg-emerald-400/10 text-emerald-200`}>
+          <Moon className="h-3 w-3" /> {pt.night}
+        </span>
+      )}
+      {p.overnight === "day_only" && (
+        <span className={`${tag} border-amber-400/40 bg-amber-400/10 text-amber-200`}>
+          <Sun className="h-3 w-3" /> {pt.dayOnly}
+        </span>
+      )}
+      {p.overnight === "no" && (
+        <span className={`${tag} border-border/60 text-muted-foreground`}>{pt.noNight}</span>
+      )}
+      {p.water && (
+        <span className={info}>
+          <Droplet className="h-3 w-3" /> {pt.filters.water}
+        </span>
+      )}
+      {p.grey && (
+        <span className={info}>
+          <Waves className="h-3 w-3" /> {pt.filters.grey}
+        </span>
+      )}
+      {p.black && (
+        <span className={info}>
+          <Toilet className="h-3 w-3" /> {pt.filters.black}
+        </span>
+      )}
+      {p.electricity && (
+        <span className={info}>
+          <Plug className="h-3 w-3" /> {pt.electricity}
+        </span>
+      )}
+      {price && (
+        <span className={`${tag} border-primary/40 bg-primary/10 text-foreground`}>{price}</span>
+      )}
+    </p>
+  );
+}
+
+/** The facts of a card: yes, no and unknown are three different answers. */
+function Facts({
+  p,
+  t,
+  pt,
+  lang,
+}: {
+  p: ServicePlace;
+  t: PlacesMapText;
+  pt: PlacesText;
+  lang: LanguageCode;
+}) {
+  const stay =
+    p.overnight === "yes"
+      ? pt.night
+      : p.overnight === "day_only"
+        ? t.stayDay
+        : p.overnight === "no"
+          ? t.stayNo
+          : t.stayUnknown;
+  const money = (v: number | null) => (v === null ? t.unknown : v === 0 ? pt.free : `${v} €`);
+  const services: [string, boolean | null][] = [
+    [pt.filters.water, p.water],
+    [pt.filters.grey, p.grey],
+    [pt.filters.black, p.black],
+    [pt.electricity, p.electricity],
+  ];
+  const note = p.note[lang] ?? p.note.es;
+  return (
+    <>
+      <p
+        className={`mt-3 flex items-start gap-2 rounded-xl border px-3 py-2 text-sm ${
+          p.overnight === "yes"
+            ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-100"
+            : "border-amber-400/40 bg-amber-400/10 text-amber-100"
+        }`}
+      >
+        {p.overnight === "yes" ? (
+          <Moon className="mt-0.5 h-4 w-4 shrink-0" />
+        ) : (
+          <Sun className="mt-0.5 h-4 w-4 shrink-0" />
+        )}
+        {stay}
+      </p>
+      <dl className="mt-3 text-sm">
+        {services.map(([label, value]) => (
+          <div key={label} className="flex justify-between gap-3 border-b border-border/40 py-1.5">
+            <dt className="text-foreground/85">{label}</dt>
+            <dd
+              className={
+                value === true
+                  ? "font-medium text-emerald-300"
+                  : value === false
+                    ? "text-rose-300"
+                    : "text-muted-foreground"
+              }
+            >
+              {value === true ? t.yes : value === false ? t.no : t.unknown}
+            </dd>
+          </div>
+        ))}
+        {(p.overnight === "yes" || p.night !== null) && (
+          <div className="flex justify-between gap-3 border-b border-border/40 py-1.5">
+            <dt className="text-foreground/85">
+              {t.price}: {p.overnight === "yes" ? t.priceNight : pt.dayOnly}
+            </dt>
+            <dd className="text-foreground">{money(p.night)}</dd>
+          </div>
+        )}
+        {(p.service !== null || p.overnight !== "yes") && (
+          <div className="flex justify-between gap-3 border-b border-border/40 py-1.5">
+            <dt className="text-foreground/85">
+              {t.price}: {t.priceService}
+            </dt>
+            <dd className="text-foreground">{money(p.service)}</dd>
+          </div>
+        )}
+      </dl>
+      {note && <p className="mt-3 text-sm leading-relaxed text-foreground/90">{note}</p>}
+    </>
+  );
+}
+
+/** The phone's own share sheet, else the clipboard, else the link on screen. */
+function ShareButton({
+  id,
+  name,
+  lang,
+  t,
+}: {
+  id: string;
+  name: string;
+  lang: LanguageCode;
+  t: PlacesMapText;
+}) {
+  const [status, setStatus] = useState<"" | "copied" | "fail">("");
+  const link = () => window.location.origin + hrefWithLanguage(`/mapa?place=${id}`, lang);
+  const share = async () => {
+    const url = link();
+    try {
+      if (navigator.share) return await navigator.share({ title: name, url });
+      await navigator.clipboard.writeText(url);
+      setStatus("copied");
+    } catch (err) {
+      // Closing the share sheet is not a failure.
+      if ((err as Error).name !== "AbortError") setStatus("fail");
+    }
+  };
+  return (
+    <>
+      <button type="button" onClick={() => void share()} className={action}>
+        <Share2 className="h-4 w-4" /> {t.share}
+      </button>
+      <span role="status" className="w-full select-all break-all text-xs text-muted-foreground">
+        {status === "copied" ? t.copied : status === "fail" ? `${t.copyFail} ${link()}` : ""}
+      </span>
+    </>
+  );
+}

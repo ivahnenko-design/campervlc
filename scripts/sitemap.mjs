@@ -25,6 +25,7 @@ const PAGES = [
   ...ROUTE_PAGES.map((r) => ({ path: `/rutas/${r.slug}`, sources: ["src/data/routes-content.ts"], priority: "0.8", freq: "monthly" })),
   { path: "/guias", sources: ["content/guides"], priority: "0.7", freq: "monthly" },
   ...Object.keys(guides).map((slug) => ({ path: `/guias/${slug}`, sources: ["content/guides"], priority: "0.8", freq: "monthly" })),
+  { path: "/mapa", sources: ["src/data/service-places.json", "src/routes/mapa.tsx"], priority: "0.8", freq: "monthly" },
   { path: "/condiciones", sources: ["content"], priority: "0.4", freq: "monthly" },
 ];
 

@@ -5,6 +5,7 @@ import { Check, Gift, LayoutDashboard, Menu, X } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { guidesUi } from "@/data/guides-ui";
+import { PLACES_MAP_TEXT } from "./places-map-text";
 
 /** Guide with the season calendar and nightly prices, linked from the menu. */
 const PRICES_GUIDE = "mejor-epoca-autocaravana-valencia";
@@ -58,6 +59,7 @@ export function Navbar() {
     void loadAuth();
   }, []);
   const guidesLabel = guidesUi(normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE).label;
+  const mapLabel = PLACES_MAP_TEXT[normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE].nav;
   const [scrolled, setScrolled] = useState(false);
   const linkTone = scrolled
     ? "text-muted-foreground"
@@ -131,6 +133,12 @@ export function Navbar() {
             >
               {guidesLabel}
             </Link>
+            <Link
+              to="/mapa"
+              className={`text-sm hover:text-foreground transition-colors ${linkTone}`}
+            >
+              {mapLabel}
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -187,6 +195,13 @@ export function Navbar() {
               className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-surface/70"
             >
               {guidesLabel}
+            </Link>
+            <Link
+              to="/mapa"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-surface/70"
+            >
+              {mapLabel}
             </Link>
             {user?.staff && (
               <a
