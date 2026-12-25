@@ -70,6 +70,27 @@ export function Line({
   );
 }
 
+let unsaved: (() => boolean) | null = null;
+/** Asked before the section is left: true = nothing typed is lost, or the owner agreed. */
+export const mayLeave = () => !unsaved?.() || window.confirm("Уйти без сохранения? Правки пропадут.");
+
+/** While `isDirty()` is true, leaving the section or closing the page asks first. */
+export function useUnsaved(isDirty: () => boolean) {
+  const now = useRef(isDirty);
+  now.current = isDirty;
+  useEffect(() => {
+    const before = unsaved;
+    const check = () => now.current() || !!before?.();
+    const onUnload = (e: BeforeUnloadEvent) => check() && e.preventDefault();
+    unsaved = check;
+    window.addEventListener("beforeunload", onUnload);
+    return () => {
+      unsaved = before;
+      window.removeEventListener("beforeunload", onUnload);
+    };
+  }, []);
+}
+
 export function Dialog({
   title,
   busy,
@@ -92,6 +113,12 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-label={title}
+      onKeyDown={(e) => {
+        // Chrome lets a page refuse only the first Esc: the key itself is handled here.
+        if (e.key !== "Escape") return;
+        e.preventDefault();
+        if (!busy && mayClose()) onClose();
+      }}
       onCancel={(e) => (busy || !mayClose()) && e.preventDefault()}
       onClose={() => ref.current?.isConnected && onClose()}
       className="m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-4 text-foreground backdrop:bg-black/60 sm:p-5"

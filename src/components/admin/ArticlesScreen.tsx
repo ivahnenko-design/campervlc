@@ -11,6 +11,7 @@ import {
   mapArticle,
   portions,
   sameArticle,
+  shareTranslations,
   textsOfArticle,
   untranslated,
   withLines,
@@ -33,7 +34,7 @@ import {
   type ArticleSource,
 } from "@/lib/content.functions";
 import { btn, btnPrimary, focusRing, panel } from "./AdminNav";
-import { ApiError, Dialog, LANGS, Line, danger, field, link, photoCopies } from "./site-editing";
+import { ApiError, Dialog, LANGS, Line, danger, field, link, photoCopies, useUnsaved } from "./site-editing";
 
 type Api = (path: string, init?: RequestInit) => Promise<Response>;
 type Kind = "route" | "guide";
@@ -226,6 +227,7 @@ function Editor({ api, chosen, onClose }: { api: Api; chosen: Chosen; onClose: (
   const lost = useRef<Article | null>(null);
   /** Text typed in the open dialog and not saved yet. */
   const typed = useRef(false);
+  useUnsaved(() => !!edit && typed.current);
 
   const call = useCallback(
     async (body: Record<string, unknown>) => {
@@ -314,13 +316,9 @@ function Editor({ api, chosen, onClose }: { api: Api; chosen: Chosen; onClose: (
     }
   }
 
-  /** The old wording typed again gets its checked translation back. */
-  const known = (a: Article) => {
-    const old = new Map(site ? textsOfArticle(site).map((x) => [x.text.ru, x.text]) : []);
-    return mapArticle(a, (t) => fillFrom(t, old.get(t.ru)));
-  };
   function saveDraft(next: Article) {
-    const content = known(next);
+    // The old wording typed again gets its checked translation back.
+    const content = site ? shareTranslations(next, site) : next;
     return send("Сохраняю…", {
       action: "article_draft",
       content: site && sameArticle(content, site) ? null : content,
@@ -349,10 +347,11 @@ function Editor({ api, chosen, onClose }: { api: Api; chosen: Chosen; onClose: (
   /** Missing translations first, then the owner looks at them; photos alone go straight out. */
   async function publish() {
     if (!article || !site || busy) return;
-    const missing = untranslated(article, site);
+    const start = shareTranslations(article, site);
+    const missing = untranslated(start, site);
     if (missing.length) {
       setError("");
-      const have = new Map(textsOfArticle(article).map((x) => [x.text.ru, x.text]));
+      const have = new Map(textsOfArticle(start).map((x) => [x.text.ru, x.text]));
       const jobs = LANGS.flatMap(([lang]) =>
         portions(missing.filter((m) => !have.get(m.ru)?.[lang])).map((part) => ({ lang, part })),
       );
@@ -388,13 +387,14 @@ function Editor({ api, chosen, onClose }: { api: Api; chosen: Chosen; onClose: (
       };
       await Promise.all(Array.from({ length: 6 }, worker));
       setBusy("");
-      const next = mapArticle(article, (t) => fillFrom(t, ready.get(t.ru)));
+      const next = mapArticle(start, (t) => fillFrom(t, ready.get(t.ru)));
       if (!sameArticle(next, article) && !(await saveDraft(next)).ok) return;
       if (failure) setError(say(failure));
       else setChecking(true);
       return;
     }
-    if (changedTexts(article, site).length) return setChecking(true);
+    if (!sameArticle(start, article) && !(await saveDraft(start)).ok) return;
+    if (changedTexts(start, site).length) return setChecking(true);
     await send("Публикую…", { action: "article_publish", content: article });
   }
 
@@ -956,6 +956,18 @@ function Buttons({
   );
 }
 
+/** Where the opened block is now; -1: a new one, or removed in another window. */
+function placeOf(blocks: ArticleBlock[], old: ArticleBlock | undefined, at: number, count: number) {
+  if (!old) return -1;
+  if (blocks[at]?.title.ru === old.title.ru) return at;
+  const byTitle = blocks.findIndex((b) => b.title.ru === old.title.ru);
+  if (byTitle >= 0) return byTitle;
+  // Renamed there: the same text, or the same place in a list of the same length.
+  const body = (b: ArticleBlock) => [...b.paragraphs, ...b.list].map((t) => t.ru).join("\n");
+  const byText = blocks.findIndex((b) => body(b) === body(old));
+  return byText >= 0 || blocks.length !== count ? byText : at;
+}
+
 /** A day of a route or a section of a guide. */
 function BlockEdit({
   article,
@@ -975,18 +987,19 @@ function BlockEdit({
   onPhoto: (file: File, put: (photo: ArticlePhoto) => Article) => Promise<boolean>;
 }) {
   const isNew = at < 0;
-  // Found again by its title as it was at the opening: another window may have moved it.
-  const [oldTitle, setOldTitle] = useState(isNew ? "" : article.blocks[at].title.ru);
-  const place = isNew
-    ? -1
-    : article.blocks[at]?.title.ru === oldTitle
-      ? at
-      : article.blocks.findIndex((b) => b.title.ru === oldTitle);
+  // As it was at the opening: another window may have moved or renamed it meanwhile.
+  const [old, setOld] = useState(() => ({
+    block: article.blocks[at] as ArticleBlock | undefined,
+    count: article.blocks.length,
+  }));
+  const place = placeOf(article.blocks, old.block, at, old.count);
   const block: ArticleBlock | undefined = article.blocks[place];
   const [title, setTitle] = useState(block?.title.ru || "");
   const [body, setBody] = useState(block?.paragraphs.map((p) => p.ru).join("\n\n") || "");
   const [list, setList] = useState(block?.list.map((p) => p.ru).join("\n") || "");
-  const [to, setTo] = useState(isNew ? article.blocks.length : at);
+  /** null: stays where it is, also when that place has moved. */
+  const [moved, setTo] = useState<number | null>(null);
+  const to = moved ?? (place < 0 ? article.blocks.length : place);
   const [problem, setProblem] = useState("");
   const change =
     <T,>(set: (v: T) => void) =>
@@ -1013,7 +1026,8 @@ function BlockEdit({
       items.map((p) => wrong(short(p.ru).slice(0, 30), p.ru, LIMITS.item, true)).find(Boolean) ||
       (!line(title) ? "Напишите заголовок." : "") ||
       (!paragraphs.length && !items.length ? "Напишите текст." : "") ||
-      (article.blocks.some((b, i) => i !== place && b.title.ru === line(title))
+      (line(title) !== block?.title.ru &&
+      article.blocks.some((b, i) => i !== place && b.title.ru === line(title))
         ? "Такой заголовок уже есть в статье."
         : "") ||
       "";
@@ -1039,7 +1053,7 @@ function BlockEdit({
     const { alt: _old, ...rest } = b;
     return placed({ ...rest, photo });
   };
-  const total = article.blocks.length + (isNew ? 1 : 0);
+  const total = article.blocks.length + (place < 0 ? 1 : 0);
 
   return (
     <form
@@ -1097,7 +1111,11 @@ function BlockEdit({
               void onPhoto(file, (photo) => ({
                 ...next,
                 blocks: next.blocks.map((b, i) => (i === to ? { ...b, photo } : b)),
-              })).then((ok) => ok && setOldTitle(next.blocks[to].title.ru));
+              })).then((ok) => {
+                if (!ok) return;
+                setOld({ block: next.blocks[to], count: next.blocks.length });
+                setTo(null);
+              });
           }}
           onRemove={() => {
             const next = withPhoto(null);
@@ -1164,6 +1182,7 @@ function CheckTranslation({
   const [texts] = useState(() => changedTexts(article, site));
   const [fixed, setFixed] = useState(() => texts.map((x) => ({ ...x.text })));
   const [editing, setEditing] = useState(-1);
+  useUnsaved(() => fixed.some((t, i) => keyOf(t) !== keyOf(texts[i].text)));
   const at = new Map(texts.map((x, i) => [keyOf(x.text), i]));
   const fix = (t: ArticleText) => fixed[at.get(keyOf(t)) ?? -1] || t;
   const ready = fixed.every(isTranslated);

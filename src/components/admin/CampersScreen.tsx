@@ -27,7 +27,7 @@ import { FLEET } from "@/data/fleet";
 import { cardFromCode } from "@/lib/fleet-view";
 import { CamperCard } from "@/components/Fleet";
 import { btn, btnPrimary, focusRing, panel } from "./AdminNav";
-import { ApiError, Dialog, LANGS, Line, danger, field, link, photoCopies } from "./site-editing";
+import { ApiError, Dialog, LANGS, Line, danger, field, link, photoCopies, useUnsaved } from "./site-editing";
 
 type Api = (path: string, init?: RequestInit) => Promise<Response>;
 interface Saved {
@@ -869,6 +869,7 @@ function CheckTranslation({
   const [texts] = useState(() => changedTexts(card, site));
   const [fixed, setFixed] = useState(() => texts.map((t) => ({ ...t })));
   const [editing, setEditing] = useState(-1);
+  useUnsaved(() => fixed.some((t, i) => key(t) !== key(texts[i])));
   const fix = (t: FleetText) => {
     const i = texts.findIndex((x) => key(x) === key(t));
     return i < 0 ? t : fixed[i];

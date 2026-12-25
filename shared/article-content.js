@@ -1,7 +1,7 @@
 // Articles of the site (guides and routes) as the owner edits them in the admin («Статьи»):
 // one shape for both kinds, every text in the 7 site languages. Used by the server (checks
 // what is saved, shows the page) and by the browser (edits it).
-import { FLEET_LANGS, UPLOADED, isTranslated, line, ordered, withRussian } from "./fleet-content.js";
+import { FLEET_LANGS, UPLOADED, fillFrom, isTranslated, line, ordered, withRussian } from "./fleet-content.js";
 
 export const SLUG = /^[a-z0-9-]{3,80}$/;
 export const MAX_BLOCKS = 45;
@@ -135,6 +135,13 @@ export function withLines(old, lines) {
   });
 }
 
+/** The same Russian translated once, on the site or in another place here, is not translated again. */
+export function shareTranslations(now, site) {
+  const known = new Map();
+  for (const { text: t } of [...textsOfArticle(now), ...textsOfArticle(site)]) known.set(t.ru, fillFrom(known.get(t.ru) || { ru: t.ru }, t));
+  return mapArticle(now, (t) => fillFrom(t, known.get(t.ru)));
+}
+
 /**
  * What to translate: every text without all languages, with the wording it replaces
  * (the closest one of the site's article), so that a small edit stays small in 6 languages.
@@ -160,12 +167,12 @@ export function untranslated(now, site) {
 }
 
 /** Lists of texts that one request can finish in time. */
-export function portions(items, max = 2600) {
+export function portions(items, max = 2600, most = 40) {
   const out = [];
   let size = Infinity;
   for (const item of items) {
     const n = item.ru.length + (item.was?.ru.length || 0);
-    if (size + n > max) {
+    if (size + n > max || out.at(-1).length >= most) {
       out.push([]);
       size = 0;
     }

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ROUTE_PAGES } from "../../src/data/routes-content.ts";
 import { articleFromRoute } from "../../src/lib/article-view.ts";
-import { brokenLink, changedParts, cleanArticle, lostIn, portions, sameArticle, textsOfArticle, untranslated, withLines } from "../../shared/article-content.js";
+import { brokenLink, changedParts, cleanArticle, lostIn, portions, sameArticle, shareTranslations, textsOfArticle, untranslated, withLines } from "../../shared/article-content.js";
 import { FLEET_LANGS } from "../../shared/fleet-content.js";
 import { changeArticle, cleanArticleTranslation, createArticleReader, createArticleStore, createMemoryArticleStore, translateArticleTexts } from "./articles.js";
 import { createContractHandlers } from "./contract-handlers.js";
@@ -221,6 +221,19 @@ test("a small edit: only that text is translated, starting from its old translat
   assert.deepEqual(untranslated(site, site), []);
 });
 
+test("the same words in two places are translated once, also in parts", () => {
+  const site = article();
+  const done = { ...all("Общий"), de: undefined };
+  const now = shareTranslations({ ...site, title: { ru: "Общий" }, metaTitle: done, intro: { ru: "Описание" }, ctaText: { ru: "Общий", de: "Allgemein" } }, site);
+  assert.deepEqual(now.title, { ...all("Общий"), de: "Allgemein" });
+  assert.equal(now.metaTitle.de, "Allgemein");
+  assert.equal(now.intro.es, "Описание es"); // known from the site
+  assert.deepEqual(untranslated(now, site), []);
+  assert.equal(shareTranslations({ ...site, title: { ru: "Новое" } }, site).title.es, undefined);
+  // A complete translation of its own is not replaced.
+  assert.equal(shareTranslations({ ...site, title: { ...all("Описание"), es: "Mi" } }, site).title.es, "Mi");
+});
+
 test("changes are counted as the owner sees them", () => {
   const a = article();
   const [x, y, z] = a.blocks;
@@ -259,6 +272,10 @@ test("long translations go in parts, none is lost", () => {
   assert.deepEqual(parts.map((p) => p.length), [1, 2, 1, 1]);
   assert.deepEqual(parts.flat(), items);
   assert.deepEqual(portions([]), []);
+  const many = Array.from({ length: 95 }, (_, i) => ({ ru: `п${i}`, kind: "text", was: null }));
+  const small = portions(many);
+  assert.deepEqual(small.map((p) => p.length), [40, 40, 15]);
+  for (const p of small) cleanArticleTranslation({ lang: "de", texts: p.map(({ ru, kind }) => ({ ru, kind })) });
 });
 
 test("translation: checked request, answers in the asked order, an incomplete one is refused", async () => {

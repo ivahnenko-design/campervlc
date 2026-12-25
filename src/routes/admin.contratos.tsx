@@ -26,6 +26,7 @@ import { buildOrders, tasksOf, type OrderFilter, type Task } from "@/lib/admin-o
 import { RentalRegister } from "@/components/admin/RentalRegister";
 import { StatsScreen, type StatsFilter } from "@/components/admin/StatsScreen";
 import { ArticlesScreen } from "@/components/admin/ArticlesScreen";
+import { mayLeave } from "@/components/admin/site-editing";
 import { CampersScreen } from "@/components/admin/CampersScreen";
 import { FinanceScreen, type FinanceFilter } from "@/components/admin/FinanceScreen";
 import { GuestReviews } from "@/components/admin/GuestReviews";
@@ -405,8 +406,16 @@ function Admin() {
     window.scrollTo(0, 0);
   }, []);
   useEffect(() => {
-    setSection(sectionOfHash(window.location.hash));
+    let shown = window.location.hash;
+    setSection(sectionOfHash(shown));
     const onHash = () => {
+      if (window.location.hash === shown) return;
+      if (!mayLeave()) {
+        const { pathname, search } = window.location;
+        window.history.replaceState(window.history.state, "", pathname + search + shown);
+        return;
+      }
+      shown = window.location.hash;
       setSection(sectionOfHash(window.location.hash));
       closeScreens();
     };

@@ -36,7 +36,8 @@ export function textsOfArticle(a: Article): { text: ArticleText; kind: TextKind 
 export function sameArticle(a: Article | null, b: Article | null): boolean;
 export function changedParts(now: Article, site: Article): number;
 export function withLines(old: ArticleText[], lines: string[]): ArticleText[];
+export function shareTranslations(now: Article, site: Article): Article;
 export function untranslated(now: Article, site: Article): ToTranslate[];
-export function portions(items: ToTranslate[], max?: number): ToTranslate[][];
+export function portions(items: ToTranslate[], max?: number, most?: number): ToTranslate[][];
 export function lostIn(ru: string, translated: string): ("figures" | "links")[];
 export function brokenLink(s: string): boolean;
