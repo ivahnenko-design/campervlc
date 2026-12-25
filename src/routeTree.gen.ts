@@ -17,6 +17,7 @@ import { Route as CondicionesRouteImport } from './routes/condiciones'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as GestorRouteImport } from './routes/gestor'
 import { Route as ManageBookingRouteImport } from './routes/manage-booking'
+import { Route as MapaRouteImport } from './routes/mapa'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -65,6 +66,11 @@ const GestorRoute = GestorRouteImport.update({
 const ManageBookingRoute = ManageBookingRouteImport.update({
   id: '/manage-booking',
   path: '/manage-booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapaRoute = MapaRouteImport.update({
+  id: '/mapa',
+  path: '/mapa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/gestor': typeof GestorRoute
   '/manage-booking': typeof ManageBookingRoute
+  '/mapa': typeof MapaRoute
   '/privacy': typeof PrivacyRoute
   '/review': typeof ReviewRoute
   '/terms': typeof TermsRoute
@@ -141,6 +148,7 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/gestor': typeof GestorRoute
   '/manage-booking': typeof ManageBookingRoute
+  '/mapa': typeof MapaRoute
   '/privacy': typeof PrivacyRoute
   '/review': typeof ReviewRoute
   '/terms': typeof TermsRoute
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/gestor': typeof GestorRoute
   '/manage-booking': typeof ManageBookingRoute
+  '/mapa': typeof MapaRoute
   '/privacy': typeof PrivacyRoute
   '/review': typeof ReviewRoute
   '/terms': typeof TermsRoute
@@ -182,6 +191,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/gestor'
     | '/manage-booking'
+    | '/mapa'
     | '/privacy'
     | '/review'
     | '/terms'
@@ -201,6 +211,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/gestor'
     | '/manage-booking'
+    | '/mapa'
     | '/privacy'
     | '/review'
     | '/terms'
@@ -220,6 +231,7 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/gestor'
     | '/manage-booking'
+    | '/mapa'
     | '/privacy'
     | '/review'
     | '/terms'
@@ -240,6 +252,7 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   GestorRoute: typeof GestorRoute
   ManageBookingRoute: typeof ManageBookingRoute
+  MapaRoute: typeof MapaRoute
   PrivacyRoute: typeof PrivacyRoute
   ReviewRoute: typeof ReviewRoute
   TermsRoute: typeof TermsRoute
@@ -307,6 +320,13 @@ declare module '@tanstack/react-router' {
       path: '/manage-booking'
       fullPath: '/manage-booking'
       preLoaderRoute: typeof ManageBookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mapa': {
+      id: '/mapa'
+      path: '/mapa'
+      fullPath: '/mapa'
+      preLoaderRoute: typeof MapaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -384,6 +404,7 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   GestorRoute: GestorRoute,
   ManageBookingRoute: ManageBookingRoute,
+  MapaRoute: MapaRoute,
   PrivacyRoute: PrivacyRoute,
   ReviewRoute: ReviewRoute,
   TermsRoute: TermsRoute,

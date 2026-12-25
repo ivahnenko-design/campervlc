@@ -9,6 +9,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { BrandMark } from "./BrandMark";
 import { SLOGAN } from "./Hero";
 import { guidesUi } from "@/data/guides-ui";
+import { PLACES_MAP_TEXT } from "./places-map-text";
 import { DEFAULT_LANGUAGE, normalizeLanguage } from "@/i18n/language";
 import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
 
@@ -32,6 +33,7 @@ export function Footer() {
           <ul className="text-sm text-muted-foreground space-y-2 md:justify-self-center">
             <li><Link to="/rutas" className="hover:text-foreground transition-colors">{routesUi(lang).label}</Link></li>
             <li><Link to="/guias" className="hover:text-foreground transition-colors">{guidesLabel}</Link></li>
+            <li><Link to="/mapa" className="hover:text-foreground transition-colors">{PLACES_MAP_TEXT[lang].anchor}</Link></li>
             {PRACTICAL_GUIDES.map((g) => (
               <li key={g.slug} className="pl-3">
                 <Link to="/guias/$slug" params={{ slug: g.slug }} className="hover:text-foreground transition-colors">{g.text[lang] ?? g.text.es}</Link>

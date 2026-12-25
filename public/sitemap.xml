@@ -2453,6 +2453,104 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/guias/carnet-autocaravana-permiso-b"/>
   </url>
   <url>
+    <loc>https://campervlc.com/mapa</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/mapa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/mapa?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/mapa?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/mapa?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/mapa?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/mapa?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/mapa?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/mapa"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/mapa?lang=en</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/mapa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/mapa?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/mapa?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/mapa?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/mapa?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/mapa?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/mapa?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/mapa"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/mapa?lang=de</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/mapa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/mapa?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/mapa?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/mapa?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/mapa?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/mapa?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/mapa?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/mapa"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/mapa?lang=it</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/mapa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/mapa?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/mapa?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/mapa?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/mapa?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/mapa?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/mapa?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/mapa"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/mapa?lang=nl</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/mapa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/mapa?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/mapa?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/mapa?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/mapa?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/mapa?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/mapa?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/mapa"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/mapa?lang=ru</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/mapa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/mapa?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/mapa?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/mapa?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/mapa?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/mapa?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/mapa?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/mapa"/>
+  </url>
+  <url>
+    <loc>https://campervlc.com/mapa?lang=uk</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://campervlc.com/mapa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://campervlc.com/mapa?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://campervlc.com/mapa?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://campervlc.com/mapa?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://campervlc.com/mapa?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://campervlc.com/mapa?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://campervlc.com/mapa?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://campervlc.com/mapa"/>
+  </url>
+  <url>
     <loc>https://campervlc.com/condiciones</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
