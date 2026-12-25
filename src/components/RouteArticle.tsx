@@ -32,9 +32,9 @@ const ALICANTE_CTA: Record<Lang, { line: string; anchor: string }> = {
   uk: { line: "Оберіть дати й заберіть кемпер в Аліканте.", anchor: "Оренда автодома в Аліканте" },
 };
 
-// Extra link to a related guide, shown next to the home link on selected routes.
-const RELATED_GUIDE: Partial<Record<string, { path: string; text: Record<Lang, string> }>> = {
-  "costa-blanca": {
+// Extra links to related pages, shown next to the home link on selected routes.
+const RELATED_LINKS: Partial<Record<string, { path: string; text: Record<Lang, string> }[]>> = {
+  "costa-blanca": [{
     path: "/guias/alquiler-autocaravanas-alicante",
     text: {
       es: "¿Vives en Alicante o quieres empezar por allí? Lee cómo alquilar una autocaravana para Alicante y la Costa Blanca.",
@@ -45,7 +45,18 @@ const RELATED_GUIDE: Partial<Record<string, { path: string; text: Record<Lang, s
       ru: "Живёте в Аликанте или хотите начать поездку оттуда? Прочитайте, как арендовать автодом для Аликанте и Коста-Бланки.",
       uk: "Живете в Аліканте або хочете почати подорож звідти? Прочитайте, як орендувати автобудинок для Аліканте та Коста-Бланки.",
     },
-  },
+  }, {
+    path: "/rutas/provincia-alicante",
+    text: {
+      es: "¿Sales de Alicante? Mira la ruta de 6 días por la costa y la Sierra de Mariola.",
+      en: "Starting in Alicante? See the 6-day route along the coast and through the Sierra de Mariola.",
+      de: "Du startest in Alicante? Sieh dir die 6-Tage-Route an der Küste und durch die Sierra de Mariola an.",
+      it: "Parti da Alicante? Guarda l'itinerario di 6 giorni tra la costa e la Sierra de Mariola.",
+      nl: "Start je in Alicante? Bekijk de route van 6 dagen langs de kust en door de Sierra de Mariola.",
+      ru: "Выезжаете из Аликанте? Посмотрите маршрут на 6 дней вдоль моря и через Сьерра-де-Мариола.",
+      uk: "Вирушаєте з Аліканте? Подивіться маршрут на 6 днів уздовж моря та через Сьєрра-де-Маріола.",
+    },
+  }],
 };
 
 // Headings of the "check before you go" block and the questions block (only routes that have them).
@@ -253,16 +264,16 @@ export function RouteArticle({
               {alicante ? alicante.anchor : (HOME_ANCHOR[lang] ?? HOME_ANCHOR.es)}
             </a>
           </p>
-          {RELATED_GUIDE[route.slug] && (
-            <p className="mb-8 text-sm">
+          {(RELATED_LINKS[route.slug] ?? []).map((link) => (
+            <p key={link.path} className="mb-8 text-sm">
               <a
-                href={hrefWithLanguage(RELATED_GUIDE[route.slug]!.path, lang)}
+                href={hrefWithLanguage(link.path, lang)}
                 className="text-primary underline underline-offset-4 hover:brightness-110"
               >
-                {RELATED_GUIDE[route.slug]!.text[lang] ?? RELATED_GUIDE[route.slug]!.text.es}
+                {link.text[lang] ?? link.text.es}
               </a>
             </p>
-          )}
+          ))}
           <a
             href={hrefWithLanguage(alicante ? "/?city=alicante#booking" : "/#booking", lang)}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground glow-amber hover:brightness-110 transition"

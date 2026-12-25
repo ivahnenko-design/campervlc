@@ -763,6 +763,7 @@
           "h2": "Qué ver con la camper desde Alicante",
           "paragraphs": [
             "La Costa Blanca se recorre bien en 3-5 días: Villajoyosa, Altea, Calpe, Jávea y Dénia quedan a menos de una hora entre sí, con áreas de autocaravanas y campings abiertos todo el año. En [nuestra ruta por la Costa Blanca](/rutas/costa-blanca) hay un mapa con las áreas, los puntos de agua y los de vaciado.",
+            "Si quieres sumar montaña, [la ruta de 6 días por la provincia de Alicante](/rutas/provincia-alicante) sale de la ciudad, sube por la costa hasta Jávea y vuelve por la Sierra de Mariola y Villena: unos 350 km.",
             "Para dormir y vaciar en ruta, mira [las áreas de autocaravanas en Alicante](/guias/areas-autocaravanas-alicante): 48 sitios comprobados con precios."
           ]
         }
@@ -938,6 +939,12 @@
             "Biar: gratis según OpenStreetMap, 8 plazas, máximo 72 horas. Al aparcar hay que avisar a la Policía Local.",
             "Castalla: 3 € al día, 9 plazas con luz, máximo 7 días.",
             "Guadalest, parking P2: 6 € por 24 horas, sin vaciado. No cuentes con agua."
+          ],
+          "links": [
+            {
+              "href": "/rutas/provincia-alicante",
+              "text": "Ruta de 6 días por Alicante con noches en Altea, Alfafara y Biar"
+            }
           ]
         },
         {

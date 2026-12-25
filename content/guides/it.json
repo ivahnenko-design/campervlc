@@ -763,6 +763,7 @@
           "h2": "Cosa vedere partendo da Alicante",
           "paragraphs": [
             "La Costa Blanca si visita bene in 3-5 giorni: Villajoyosa, Altea, Calpe, Jávea e Dénia sono a meno di un'ora l'una dall'altra, con aree di sosta e campeggi aperti tutto l'anno. Nel [nostro itinerario sulla Costa Blanca](/rutas/costa-blanca) trovi una mappa con le aree, i punti acqua e quelli di scarico.",
+            "Se vuoi aggiungere la montagna, [l'itinerario di 6 giorni nella provincia di Alicante](/rutas/provincia-alicante) parte dalla città, sale lungo la costa fino a Jávea e torna per la Sierra de Mariola e Villena: circa 350 km.",
             "Per dormire e scaricare lungo la strada guarda [le aree sosta camper ad Alicante](/guias/areas-autocaravanas-alicante): 48 luoghi verificati con i prezzi."
           ]
         }
@@ -938,6 +939,12 @@
             "Biar: gratis secondo OpenStreetMap, 8 posti, massimo 72 ore. Quando parcheggi devi avvisare la polizia locale.",
             "Castalla: 3 € al giorno, 9 posti con corrente, massimo 7 giorni.",
             "Guadalest, parcheggio P2: 6 € per 24 ore, senza scarico. Non contare sull'acqua."
+          ],
+          "links": [
+            {
+              "href": "/rutas/provincia-alicante",
+              "text": "Itinerario di 6 giorni ad Alicante con notti ad Altea, Alfafara e Biar"
+            }
           ]
         },
         {

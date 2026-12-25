@@ -763,6 +763,7 @@
           "h2": "Wat je vanuit Alicante kunt zien",
           "paragraphs": [
             "Voor de Costa Blanca heb je aan 3-5 dagen genoeg: Villajoyosa, Altea, Calpe, Jávea en Dénia liggen minder dan een uur uit elkaar, met camperplaatsen en campings die het hele jaar open zijn. Bij [onze route langs de Costa Blanca](/rutas/costa-blanca) staat een kaart met camperplaatsen, waterpunten en loosplaatsen.",
+            "Wil je ook de bergen in, dan start [de route van 6 dagen door de provincie Alicante](/rutas/provincia-alicante) in de stad, volgt de kust tot Jávea en gaat terug via de Sierra de Mariola en Villena: zo'n 350 km.",
             "Waar je onderweg slaapt en loost, zie je bij de [camperplaatsen in Alicante](/guias/areas-autocaravanas-alicante): 48 gecontroleerde plekken met prijzen."
           ]
         }
@@ -938,6 +939,12 @@
             "Biar: gratis volgens OpenStreetMap, 8 plekken, maximaal 72 uur. Als je parkeert, moet je de lokale politie inlichten.",
             "Castalla: 3 € per dag, 9 plekken met stroom, maximaal 7 dagen.",
             "Guadalest, parkeerplaats P2: 6 € voor 24 uur, zonder loosplaats. Reken niet op water."
+          ],
+          "links": [
+            {
+              "href": "/rutas/provincia-alicante",
+              "text": "Route van 6 dagen door Alicante met nachten in Altea, Alfafara en Biar"
+            }
           ]
         },
         {

@@ -763,6 +763,7 @@
           "h2": "What to see from Alicante",
           "paragraphs": [
             "The Costa Blanca takes a comfortable 3-5 days: Villajoyosa, Altea, Calpe, Jávea and Dénia are less than an hour apart, with motorhome areas and campsites open all year. [Our Costa Blanca route](/rutas/costa-blanca) has a map of the areas, water points and waste disposal points.",
+            "To add some mountains, [the 6-day route around Alicante province](/rutas/provincia-alicante) leaves the city, follows the coast up to Jávea and comes back through the Sierra de Mariola and Villena: about 350 km.",
             "For places to sleep and empty tanks on the way, see [motorhome areas in Alicante](/guias/areas-autocaravanas-alicante): 48 checked places with prices."
           ]
         }
@@ -938,6 +939,12 @@
             "Biar: free according to OpenStreetMap, 8 pitches, maximum 72 hours. You have to tell the local police when you park.",
             "Castalla: 3 € per day, 9 pitches with electricity, maximum 7 days.",
             "Guadalest, car park P2: 6 € for 24 hours, no waste disposal. Do not count on water."
+          ],
+          "links": [
+            {
+              "href": "/rutas/provincia-alicante",
+              "text": "6-day Alicante route with nights in Altea, Alfafara and Biar"
+            }
           ]
         },
         {

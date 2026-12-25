@@ -763,6 +763,7 @@
           "h2": "Was du ab Alicante sehen kannst",
           "paragraphs": [
             "Für die Costa Blanca reichen 3-5 Tage gut aus: Villajoyosa, Altea, Calpe, Jávea und Dénia liegen weniger als eine Stunde auseinander, Stellplätze und Campingplätze haben ganzjährig geöffnet. In [unserer Route an der Costa Blanca](/rutas/costa-blanca) findest du eine Karte mit Stellplätzen, Wasser- und Entsorgungsstellen.",
+            "Wenn du auch in die Berge willst: [Die 6-Tage-Route durch die Provinz Alicante](/rutas/provincia-alicante) startet in der Stadt, führt an der Küste bis Jávea und über die Sierra de Mariola und Villena zurück, rund 350 km.",
             "Wo du unterwegs übernachtest und entsorgst, steht bei den [Wohnmobilstellplätzen in Alicante](/guias/areas-autocaravanas-alicante): 48 geprüfte Orte mit Preisen."
           ]
         }
@@ -938,6 +939,12 @@
             "Biar: laut OpenStreetMap kostenlos, 8 Plätze, höchstens 72 Stunden. Beim Parken musst du der Ortspolizei Bescheid geben.",
             "Castalla: 3 € pro Tag, 9 Plätze mit Strom, höchstens 7 Tage.",
             "Guadalest, Parkplatz P2: 6 € für 24 Stunden, ohne Entsorgung. Rechne nicht mit Wasser."
+          ],
+          "links": [
+            {
+              "href": "/rutas/provincia-alicante",
+              "text": "6-Tage-Route durch Alicante mit Nächten in Altea, Alfafara und Biar"
+            }
           ]
         },
         {
