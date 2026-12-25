@@ -10,7 +10,7 @@
     },
     "autocaravana-5-plazas-valencia": {
       "published": "2026-10-08",
-      "modified": "2026-12-14"
+      "modified": "2026-12-15"
     },
     "paises-autocaravana-alquiler": {
       "published": "2026-11-19",
@@ -18,11 +18,15 @@
     },
     "alquiler-autocaravanas-alicante": {
       "published": "2026-12-02",
-      "modified": "2026-12-14"
+      "modified": "2026-12-25"
     },
     "areas-autocaravanas-valencia": {
       "published": "2026-12-02",
       "modified": "2026-12-07"
+    },
+    "areas-autocaravanas-alicante": {
+      "published": "2026-12-25",
+      "modified": "2026-12-25"
     },
     "vaciar-aguas-autocaravana-valencia": {
       "published": "2026-12-04",
@@ -34,7 +38,7 @@
     },
     "alquiler-autocaravana-espana": {
       "published": "2026-12-05",
-      "modified": "2026-12-14"
+      "modified": "2026-12-15"
     },
     "carnet-autocaravana-permiso-b": {
       "published": "2026-12-05",
