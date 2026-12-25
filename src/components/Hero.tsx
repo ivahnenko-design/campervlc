@@ -17,6 +17,8 @@ type HeroRoute = {
   slug: string;
   /** Nights used for the "whole trip from" price; null = no fixed trip (festivals). */
   nights: number | null;
+  /** Camper the trip starts with, for its price; the default one is handed over in Valencia. */
+  vehicleId?: string;
   /** Draw a line through the stops (false = separate venues). */
   path: boolean;
   /** Photo from the route article (src/data/routes-content.ts), shown in a free corner of the map. */
@@ -48,6 +50,7 @@ const ROUTES: HeroRoute[] = [
     id: "r13",
     slug: "provincia-alicante",
     nights: 5,
+    vehicleId: "alc-partner",
     path: true,
     photo: "/images/routes/provincia-alicante-hero-map.jpg",
     photoCredit: "Diego Delso · CC BY-SA 4.0",
@@ -238,8 +241,8 @@ const CLEANING = EXTRAS.find((e) => e.id === "cleaning_fee")?.price ?? 0;
 const LOW_NIGHT = pricesFor(DEFAULT_VEHICLE_ID).low;
 
 /** Whole trip at the low-season rate: nights, long-stay discount, cleaning, IVA. */
-function tripPrice(nights: number) {
-  const subtotal = LOW_NIGHT * nights;
+function tripPrice(nights: number, vehicleId: string = DEFAULT_VEHICLE_ID) {
+  const subtotal = pricesFor(vehicleId).low * nights;
   const discounted = subtotal - Math.round(subtotal * (longStayDiscountPct(nights) / 100));
   return withIva(discounted + CLEANING);
 }
@@ -412,7 +415,7 @@ export function Hero() {
                       <span className="flex shrink-0 items-center gap-1.5">
                         <span className="font-poster text-lg text-primary [word-spacing:0.18em]">
                           {r.nights
-                            ? t("hero.tripFrom", { price: groupThousands(tripPrice(r.nights)) })
+                            ? t("hero.tripFrom", { price: groupThousands(tripPrice(r.nights, r.vehicleId)) })
                             : t("hero.tripFrom", { price: groupThousands(FESTIVAL_FROM) })}
                         </span>
                         <ArrowRight className="h-4 w-4 text-foreground/70 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
