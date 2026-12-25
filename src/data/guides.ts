@@ -75,6 +75,8 @@ const GUIDE_DATE_MODIFIED: Record<string, string> = {
   "areas-autocaravanas-valencia": "2026-12-04",
   "vaciar-aguas-autocaravana-valencia": "2026-12-04",
   "pernoctar-autocaravana-normas": "2026-12-04",
+  "alquiler-autocaravanas-alicante": "2026-12-25",
+  "areas-autocaravanas-alicante": "2026-12-25",
   "alquiler-autocaravana-espana": "2026-12-15",
   "autocaravana-5-plazas-valencia": "2026-12-15",
 };

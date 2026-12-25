@@ -762,7 +762,8 @@
         {
           "h2": "What to see from Alicante",
           "paragraphs": [
-            "The Costa Blanca takes a comfortable 3-5 days: Villajoyosa, Altea, Calpe, Jávea and Dénia are less than an hour apart, with motorhome areas and campsites open all year. [Our Costa Blanca route](/rutas/costa-blanca) has a map of the areas, water points and waste disposal points."
+            "The Costa Blanca takes a comfortable 3-5 days: Villajoyosa, Altea, Calpe, Jávea and Dénia are less than an hour apart, with motorhome areas and campsites open all year. [Our Costa Blanca route](/rutas/costa-blanca) has a map of the areas, water points and waste disposal points.",
+            "For places to sleep and empty tanks on the way, see [motorhome areas in Alicante](/guias/areas-autocaravanas-alicante): 48 checked places with prices."
           ]
         }
       ],
@@ -892,6 +893,94 @@
       "cta": {
         "text": "If you don't have a motorhome yet, rent ours in Valencia. The list opens on your phone, so it comes with you on the road.",
         "button": "See dates and price"
+      }
+    },
+    "areas-autocaravanas-alicante": {
+      "metaTitle": "Motorhome stopovers in Alicante: where to sleep and empty",
+      "metaDescription": "48 checked places in Alicante province: motorhome areas for overnight stays, campsites, water, grey water and toilet cassette disposal, with prices.",
+      "h1": "Motorhome areas in Alicante: where to stay overnight, empty tanks and fill up with water",
+      "heroImage": "OWN-alicante",
+      "intro": "The motorhome areas closest to Alicante are in El Campello, about 7-10 km from the centre, by Muchavista beach. We have checked 48 places in the province one by one, on their own websites, in public sources or on OpenStreetMap. The map and the list with prices and services are below.",
+      "updated": "December 2026",
+      "sections": [
+        {
+          "h2": "Where to sleep in a motorhome near Alicante",
+          "paragraphs": [
+            "We could not confirm any open municipal area inside the city. The practical option is to sleep in El Campello and take the TRAM into the centre.",
+            "These areas are near the beach and publish their prices:"
+          ],
+          "list": [
+            "Camper Area 7: 15 € per night, 500 m from the beach. Electricity is extra.",
+            "Camper Área Campello Beach: 16 € per night for stays of 1 to 3 days, 200 m from the beach.",
+            "Camper Park Alicante: 16 to 20 € depending on vehicle length, emptying included.",
+            "Sunset Camper Area: from 16 € per night, with the TRAM 5 minutes away on foot."
+          ]
+        },
+        {
+          "h2": "Areas along the coast: from Dénia to Torrevieja",
+          "paragraphs": [
+            "Almost every larger town on the Costa Blanca has a motorhome area or a campsite. Book ahead in summer: some campsites ask for a minimum stay.",
+            "Published prices per night in normal season, without electricity where it is charged separately:"
+          ],
+          "list": [
+            "Calp, Paraíso Camper: 16 to 22 € depending on the season, 800 m from the beach.",
+            "Altea, San Antonio Camper Park: 25 €.",
+            "Finestrat, Área Camperalia: 18 €, 800 m from La Cala.",
+            "San Fulgencio, Camper Park: 12 €, electricity and showers included."
+          ]
+        },
+        {
+          "h2": "Free and cheap areas inland",
+          "paragraphs": [
+            "The cheapest municipal areas are inland. They have few pitches and not all of them take bookings, so have a plan B."
+          ],
+          "list": [
+            "Biar: free, 8 pitches, maximum 72 hours. You have to tell the local police when you park.",
+            "Castalla: 3 € per day, 9 pitches with electricity, maximum 7 days.",
+            "Guadalest, car park P2: 6 € for 24 hours, no water or waste disposal."
+          ]
+        },
+        {
+          "h2": "Where to empty and fill up without staying the night",
+          "paragraphs": [
+            "If you only need to empty grey water and the toilet cassette and fill up with water, these places charge for the service alone. In the list, the filters for drinking water, grey water and chemical toilet show the rest."
+          ],
+          "list": [
+            "El Campello, Camper Área Campello Beach: 5 €.",
+            "Polop, Camper Ponoig: 5 €, with 25 minutes to do it.",
+            "Finestrat, Área Camperalia: 6 €.",
+            "Benissa: free municipal point. This comes only from OpenStreetMap, so confirm it on arrival."
+          ]
+        },
+        {
+          "h2": "Sleeping on the street or by the beach",
+          "paragraphs": [
+            "In Spain, a properly parked motorhome with nothing outside and no water draining out counts as parked, not camping. We explain it in [our guide to overnight parking rules](/guias/pernoctar-autocaravana-normas). Town halls can add their own limits.",
+            "Dénia is a good example. Its traffic bylaw (art. 34) bans parking motorhomes on the beachfront and using them as accommodation outside authorised campsites. The police warn you first and give you two hours to leave; after that they fine you. Always check the signs and, if in doubt, sleep in a motorhome area."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Where can I stay overnight for free with a motorhome in Alicante?",
+          "a": "Near the city the areas charge, from 15 € per night. The free one we could confirm is in Biar, inland, with a maximum of 72 hours. In Castalla you pay 3 € per day."
+        },
+        {
+          "q": "Is there a motorhome area in the city of Alicante?",
+          "a": "We could not confirm any open one inside the city. The closest are in El Campello, about 7-10 km from the centre and on the TRAM line."
+        },
+        {
+          "q": "Where can I empty the toilet cassette near Alicante?",
+          "a": "At Camper Área Campello Beach in El Campello, for 5 € without staying the night. Switch on the chemical toilet filter in the list to see the other points."
+        },
+        {
+          "q": "Can you sleep in a motorhome at the beach?",
+          "a": "It depends on the town and the signs. In Dénia, parking motorhomes on the beachfront is banned. To sleep near the sea, choose a motorhome area or a campsite."
+        }
+      ],
+      "cta": {
+        "text": "No motorhome yet? In Alicante you can pick up our Knaus campervan for 4 people, from 90 € per night + VAT.",
+        "button": "See dates and prices"
       }
     },
     "vaciar-aguas-autocaravana-valencia": {

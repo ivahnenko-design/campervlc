@@ -125,3 +125,20 @@ test("real data: every place can be shared by its id", () => {
   for (const p of SERVICE_PLACES) assert.equal(m.decodeState({ place: p.id }).place, p.id);
   assert.ok(m.areasCovered(SERVICE_PLACES).includes("valencia"));
 });
+
+test("places are split into two zones and ids do not repeat", () => {
+  const zones = new Set(SERVICE_PLACES.map((p) => p.zone));
+  assert.deepEqual([...zones].sort(), ["alicante", "valencia"]);
+  assert.equal(SERVICE_PLACES.filter((p) => p.zone === "valencia").length, 40);
+  assert.equal(SERVICE_PLACES.filter((p) => p.zone === "alicante").length, 48);
+  assert.equal(new Set(SERVICE_PLACES.map((p) => p.id)).size, SERVICE_PLACES.length);
+});
+
+test("the Alicante guide says the number of places its list shows", async () => {
+  const { readFileSync } = await import("node:fs");
+  const n = SERVICE_PLACES.filter((p) => p.zone === "alicante").length;
+  for (const l of ["es", "en", "de", "it", "nl", "ru", "uk"]) {
+    const g = JSON.parse(readFileSync(new URL(`../../content/guides/${l}.json`, import.meta.url)));
+    assert.match(g.guides["areas-autocaravanas-alicante"].intro, new RegExp(`\\b${n}\\b`), l);
+  }
+});

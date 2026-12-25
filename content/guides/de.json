@@ -762,7 +762,8 @@
         {
           "h2": "Was du ab Alicante sehen kannst",
           "paragraphs": [
-            "Für die Costa Blanca reichen 3-5 Tage gut aus: Villajoyosa, Altea, Calpe, Jávea und Dénia liegen weniger als eine Stunde auseinander, Stellplätze und Campingplätze haben ganzjährig geöffnet. In [unserer Route an der Costa Blanca](/rutas/costa-blanca) findest du eine Karte mit Stellplätzen, Wasser- und Entsorgungsstellen."
+            "Für die Costa Blanca reichen 3-5 Tage gut aus: Villajoyosa, Altea, Calpe, Jávea und Dénia liegen weniger als eine Stunde auseinander, Stellplätze und Campingplätze haben ganzjährig geöffnet. In [unserer Route an der Costa Blanca](/rutas/costa-blanca) findest du eine Karte mit Stellplätzen, Wasser- und Entsorgungsstellen.",
+            "Wo du unterwegs übernachtest und entsorgst, steht bei den [Wohnmobilstellplätzen in Alicante](/guias/areas-autocaravanas-alicante): 48 geprüfte Orte mit Preisen."
           ]
         }
       ],
@@ -892,6 +893,94 @@
       "cta": {
         "text": "Du hast noch kein Wohnmobil? Dann miete unseres in Valencia. Die Liste öffnet sich auf dem Handy, du hast sie also unterwegs dabei.",
         "button": "Termine und Preis ansehen"
+      }
+    },
+    "areas-autocaravanas-alicante": {
+      "metaTitle": "Wohnmobilstellplätze in Alicante: übernachten, entsorgen",
+      "metaDescription": "48 geprüfte Orte in der Provinz Alicante: Wohnmobilstellplätze zum Übernachten, Campingplätze, Wasser, Entsorgung von Grauwasser und Toilette, mit Preisen.",
+      "h1": "Wohnmobilstellplätze in Alicante: übernachten, entsorgen und Wasser tanken",
+      "heroImage": "OWN-alicante",
+      "intro": "Die nächsten Wohnmobilstellplätze bei Alicante liegen in El Campello, etwa 7-10 km vom Zentrum, am Strand von Muchavista. Wir haben 48 Orte in der Provinz einzeln geprüft: auf ihrer Website, in öffentlichen Quellen oder in OpenStreetMap. Unten findest du die Karte und die Liste mit Preisen und Ausstattung.",
+      "updated": "Dezember 2026",
+      "sections": [
+        {
+          "h2": "Wo du bei Alicante im Wohnmobil übernachtest",
+          "paragraphs": [
+            "In der Stadt selbst konnten wir keinen geöffneten städtischen Stellplatz bestätigen. Praktisch ist es, in El Campello zu übernachten und mit der TRAM ins Zentrum zu fahren.",
+            "Diese Stellplätze liegen nah am Strand und veröffentlichen ihre Preise:"
+          ],
+          "list": [
+            "Camper Area 7: 15 € pro Nacht, 500 m vom Strand. Strom kostet extra.",
+            "Camper Área Campello Beach: 16 € pro Nacht bei Aufenthalten von 1 bis 3 Tagen, 200 m vom Strand.",
+            "Camper Park Alicante: 16 bis 20 € je nach Fahrzeuglänge, Entsorgung inklusive.",
+            "Sunset Camper Area: ab 16 € pro Nacht, zur TRAM sind es 5 Minuten zu Fuß."
+          ]
+        },
+        {
+          "h2": "Stellplätze an der Küste: von Dénia bis Torrevieja",
+          "paragraphs": [
+            "Fast jeder größere Ort an der Costa Blanca hat einen Stellplatz oder Campingplatz. Reserviere im Sommer vorher: Einige Campingplätze verlangen einen Mindestaufenthalt.",
+            "Veröffentlichte Preise pro Nacht in der normalen Saison, ohne Strom, wenn er extra kostet:"
+          ],
+          "list": [
+            "Calp, Paraíso Camper: 16 bis 22 € je nach Saison, 800 m vom Strand.",
+            "Altea, San Antonio Camper Park: 25 €.",
+            "Finestrat, Área Camperalia: 18 €, 800 m von La Cala.",
+            "San Fulgencio, Camper Park: 12 €, Strom und Duschen inklusive."
+          ]
+        },
+        {
+          "h2": "Kostenlose und günstige Stellplätze im Hinterland",
+          "paragraphs": [
+            "Die günstigsten städtischen Stellplätze liegen im Hinterland. Sie haben wenige Plätze, und nicht überall kannst du reservieren. Halte also einen Plan B bereit."
+          ],
+          "list": [
+            "Biar: kostenlos, 8 Plätze, höchstens 72 Stunden. Beim Parken musst du der Ortspolizei Bescheid geben.",
+            "Castalla: 3 € pro Tag, 9 Plätze mit Strom, höchstens 7 Tage.",
+            "Guadalest, Parkplatz P2: 6 € für 24 Stunden, ohne Wasser und Entsorgung."
+          ]
+        },
+        {
+          "h2": "Entsorgen und Wasser tanken ohne Übernachtung",
+          "paragraphs": [
+            "Willst du nur Grauwasser und Toilettenkassette leeren und Wasser tanken, zahlst du hier nur den Service. In der Liste zeigen die Filter für Trinkwasser, Grauwasser und Toilettenkassette die übrigen Orte."
+          ],
+          "list": [
+            "El Campello, Camper Área Campello Beach: 5 €.",
+            "Polop, Camper Ponoig: 5 €, du hast 25 Minuten Zeit.",
+            "Finestrat, Área Camperalia: 6 €.",
+            "Benissa: kostenlose städtische Station. Die Angabe stammt nur aus OpenStreetMap, prüfe sie vor Ort."
+          ]
+        },
+        {
+          "h2": "Auf der Straße oder am Strand schlafen",
+          "paragraphs": [
+            "In Spanien gilt ein richtig geparktes Wohnmobil, bei dem nichts draußen steht und kein Wasser ausläuft, als geparkt und nicht als Camping. Mehr dazu in [unserem Ratgeber zu den Regeln fürs Übernachten](/guias/pernoctar-autocaravana-normas). Gemeinden können eigene Grenzen setzen.",
+            "Dénia ist ein gutes Beispiel. Die Verkehrsordnung (Art. 34) verbietet, Wohnmobile in der ersten Strandreihe zu parken und sie außerhalb zugelassener Campingplätze als Unterkunft zu nutzen. Die Polizei verwarnt zuerst und gibt dir zwei Stunden zum Wegfahren, danach kostet es Bußgeld. Achte immer auf die Schilder und schlafe im Zweifel auf einem Stellplatz."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wo kann ich in Alicante kostenlos im Wohnmobil übernachten?",
+          "a": "Nahe der Stadt kosten die Stellplätze Geld, ab 15 € pro Nacht. Der kostenlose Platz, den wir bestätigen konnten, liegt in Biar im Hinterland, höchstens 72 Stunden. In Castalla zahlst du 3 € pro Tag."
+        },
+        {
+          "q": "Gibt es einen Wohnmobilstellplatz in der Stadt Alicante?",
+          "a": "Wir konnten keinen geöffneten in der Stadt bestätigen. Die nächsten liegen in El Campello, etwa 7-10 km vom Zentrum und an der TRAM."
+        },
+        {
+          "q": "Wo kann ich bei Alicante die Toilettenkassette leeren?",
+          "a": "Bei Camper Área Campello Beach in El Campello, für 5 € ohne Übernachtung. Schalte in der Liste den Filter Toilettenkassette ein, dann siehst du die anderen Orte."
+        },
+        {
+          "q": "Darf man am Strand im Wohnmobil schlafen?",
+          "a": "Das hängt von der Gemeinde und den Schildern ab. In Dénia ist das Parken von Wohnmobilen in der ersten Strandreihe verboten. Willst du nah am Meer schlafen, nimm einen Stellplatz oder Campingplatz."
+        }
+      ],
+      "cta": {
+        "text": "Noch kein Wohnmobil? In Alicante holst du unseren Camper Knaus für 4 Personen ab, ab 90 € pro Nacht + MwSt.",
+        "button": "Termine und Preise ansehen"
       }
     },
     "vaciar-aguas-autocaravana-valencia": {

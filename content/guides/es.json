@@ -762,7 +762,8 @@
         {
           "h2": "Qué ver con la camper desde Alicante",
           "paragraphs": [
-            "La Costa Blanca se recorre bien en 3-5 días: Villajoyosa, Altea, Calpe, Jávea y Dénia quedan a menos de una hora entre sí, con áreas de autocaravanas y campings abiertos todo el año. En [nuestra ruta por la Costa Blanca](/rutas/costa-blanca) hay un mapa con las áreas, los puntos de agua y los de vaciado."
+            "La Costa Blanca se recorre bien en 3-5 días: Villajoyosa, Altea, Calpe, Jávea y Dénia quedan a menos de una hora entre sí, con áreas de autocaravanas y campings abiertos todo el año. En [nuestra ruta por la Costa Blanca](/rutas/costa-blanca) hay un mapa con las áreas, los puntos de agua y los de vaciado.",
+            "Para dormir y vaciar en ruta, mira [las áreas de autocaravanas en Alicante](/guias/areas-autocaravanas-alicante): 48 sitios comprobados con precios."
           ]
         }
       ],
@@ -892,6 +893,94 @@
       "cta": {
         "text": "Si todavía no tienes autocaravana, alquila la nuestra en Valencia. Esta lista se abre en el móvil, así que la llevas en ruta.",
         "button": "Ver fechas y precio"
+      }
+    },
+    "areas-autocaravanas-alicante": {
+      "metaTitle": "Áreas de autocaravanas en Alicante: dónde dormir y vaciar",
+      "metaDescription": "48 sitios comprobados en la provincia de Alicante: áreas de autocaravanas para pernoctar, campings, agua, vaciado de grises y WC químico, con precios.",
+      "h1": "Áreas de autocaravanas en Alicante: dónde pernoctar, vaciar y cargar agua",
+      "heroImage": "OWN-alicante",
+      "intro": "Las áreas de autocaravanas más cercanas a Alicante están en El Campello, a unos 7-10 km del centro, junto a la playa de Muchavista. Hemos comprobado 48 sitios en la provincia, uno por uno, en su web, en fuentes públicas o en OpenStreetMap. Abajo tienes el mapa y la lista con precios y servicios.",
+      "updated": "diciembre 2026",
+      "sections": [
+        {
+          "h2": "Dónde dormir con autocaravana cerca de Alicante",
+          "paragraphs": [
+            "Dentro de la ciudad no hemos podido confirmar ningún área municipal abierta. Lo práctico es dormir en El Campello y bajar al centro en TRAM.",
+            "Estas áreas abren cerca de la playa y publican sus precios:"
+          ],
+          "list": [
+            "Camper Area 7: 15 € por noche, a 500 m de la playa. La luz va aparte.",
+            "Camper Área Campello Beach: 16 € por noche para estancias de 1 a 3 días, a 200 m de la playa.",
+            "Camper Park Alicante: de 16 a 20 € según el largo del vehículo, con el vaciado incluido.",
+            "Sunset Camper Area: desde 16 € por noche, con el TRAM a 5 minutos a pie."
+          ]
+        },
+        {
+          "h2": "Áreas en la costa: de Dénia a Torrevieja",
+          "paragraphs": [
+            "En la Costa Blanca hay un área o un camping en casi cada pueblo grande. En verano reserva antes: algunos campings piden una estancia mínima.",
+            "Precios publicados por noche en temporada normal, sin contar la luz cuando se cobra aparte:"
+          ],
+          "list": [
+            "Calp, Paraíso Camper: de 16 a 22 € según la temporada, a 800 m de la playa.",
+            "Altea, San Antonio Camper Park: 25 €.",
+            "Finestrat, Área Camperalia: 18 €, a 800 m de La Cala.",
+            "San Fulgencio, Camper Park: 12 €, con luz y duchas incluidas."
+          ]
+        },
+        {
+          "h2": "Áreas gratuitas y baratas en el interior",
+          "paragraphs": [
+            "Las áreas municipales más baratas están en el interior. Tienen pocas plazas y no admiten reserva en todos los casos, así que lleva un plan B."
+          ],
+          "list": [
+            "Biar: gratis, 8 plazas, máximo 72 horas. Al aparcar hay que avisar a la Policía Local.",
+            "Castalla: 3 € al día, 9 plazas con luz, máximo 7 días.",
+            "Guadalest, parking P2: 6 € por 24 horas, sin agua ni vaciado."
+          ]
+        },
+        {
+          "h2": "Dónde vaciar y cargar agua sin quedarte a dormir",
+          "paragraphs": [
+            "Si solo necesitas vaciar grises y WC químico y llenar agua, estos sitios cobran el servicio suelto. En la lista, los filtros Agua potable, Aguas grises y WC químico muestran el resto."
+          ],
+          "list": [
+            "El Campello, Camper Área Campello Beach: 5 €.",
+            "Polop, Camper Ponoig: 5 €, con 25 minutos para hacerlo.",
+            "Finestrat, Área Camperalia: 6 €.",
+            "Benissa: punto municipal gratuito. El dato viene solo de OpenStreetMap, confírmalo al llegar."
+          ]
+        },
+        {
+          "h2": "Dormir en la calle o junto a la playa",
+          "paragraphs": [
+            "En España, una autocaravana bien aparcada, sin nada fuera y sin verter agua, está estacionada y no acampada. Lo explicamos en [la guía de normas para pernoctar](/guias/pernoctar-autocaravana-normas). Los ayuntamientos pueden añadir sus propios límites.",
+            "Dénia es un buen ejemplo. Su ordenanza de tráfico (art. 34) prohíbe estacionar autocaravanas en la primera línea de playa y usarlas como alojamiento fuera de los campings autorizados. La policía avisa primero y da dos horas para marcharse; después multa. Mira siempre las señales y, si dudas, duerme en un área."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Dónde pernoctar gratis con autocaravana en Alicante?",
+          "a": "Cerca de la ciudad las áreas son de pago, desde 15 € por noche. La gratuita que hemos podido confirmar está en Biar, en el interior, con un máximo de 72 horas. En Castalla pagas 3 € al día."
+        },
+        {
+          "q": "¿Hay un área de autocaravanas en la ciudad de Alicante?",
+          "a": "No hemos podido confirmar ninguna abierta dentro de la ciudad. Las más cercanas están en El Campello, a unos 7-10 km del centro y con TRAM."
+        },
+        {
+          "q": "¿Dónde vaciar el WC químico cerca de Alicante?",
+          "a": "En Camper Área Campello Beach, en El Campello, por 5 € sin quedarte a dormir. En la lista, activa el filtro WC químico para ver los demás puntos."
+        },
+        {
+          "q": "¿Se puede dormir en autocaravana en la playa?",
+          "a": "Depende del municipio y de las señales. En Dénia está prohibido estacionar autocaravanas en la primera línea de playa. Para dormir cerca del mar, elige un área o un camping."
+        }
+      ],
+      "cta": {
+        "text": "¿Todavía no tienes autocaravana? En Alicante recoges nuestra camper Knaus para 4 personas, desde 90 € por noche + IVA.",
+        "button": "Ver fechas y precios"
       }
     },
     "vaciar-aguas-autocaravana-valencia": {

@@ -762,7 +762,8 @@
         {
           "h2": "Wat je vanuit Alicante kunt zien",
           "paragraphs": [
-            "Voor de Costa Blanca heb je aan 3-5 dagen genoeg: Villajoyosa, Altea, Calpe, Jávea en Dénia liggen minder dan een uur uit elkaar, met camperplaatsen en campings die het hele jaar open zijn. Bij [onze route langs de Costa Blanca](/rutas/costa-blanca) staat een kaart met camperplaatsen, waterpunten en loosplaatsen."
+            "Voor de Costa Blanca heb je aan 3-5 dagen genoeg: Villajoyosa, Altea, Calpe, Jávea en Dénia liggen minder dan een uur uit elkaar, met camperplaatsen en campings die het hele jaar open zijn. Bij [onze route langs de Costa Blanca](/rutas/costa-blanca) staat een kaart met camperplaatsen, waterpunten en loosplaatsen.",
+            "Waar je onderweg slaapt en loost, zie je bij de [camperplaatsen in Alicante](/guias/areas-autocaravanas-alicante): 48 gecontroleerde plekken met prijzen."
           ]
         }
       ],
@@ -892,6 +893,94 @@
       "cta": {
         "text": "Heb je nog geen camper? Huur dan de onze in Valencia. De lijst opent op je telefoon, dus je hebt hem onderweg bij je.",
         "button": "Bekijk data en prijs"
+      }
+    },
+    "areas-autocaravanas-alicante": {
+      "metaTitle": "Camperplaatsen in Alicante: overnachten en lozen",
+      "metaDescription": "48 gecontroleerde plekken in de provincie Alicante: camperplaatsen om te overnachten, campings, water, lozen van grijs water en toiletcassette, met prijzen.",
+      "h1": "Camperplaatsen in Alicante: overnachten, lozen en water tanken",
+      "heroImage": "OWN-alicante",
+      "intro": "De camperplaatsen het dichtst bij Alicante liggen in El Campello, ongeveer 7-10 km van het centrum, bij het strand van Muchavista. We hebben 48 plekken in de provincie een voor een gecontroleerd: op hun eigen website, in openbare bronnen of op OpenStreetMap. Hieronder vind je de kaart en de lijst met prijzen en voorzieningen.",
+      "updated": "december 2026",
+      "sections": [
+        {
+          "h2": "Waar je bij Alicante met de camper overnacht",
+          "paragraphs": [
+            "In de stad zelf konden we geen geopende gemeentelijke camperplaats bevestigen. Het handigst is overnachten in El Campello en met de TRAM naar het centrum gaan.",
+            "Deze camperplaatsen liggen dicht bij het strand en zetten hun prijzen online:"
+          ],
+          "list": [
+            "Camper Area 7: 15 € per nacht, op 500 m van het strand. Stroom betaal je apart.",
+            "Camper Área Campello Beach: 16 € per nacht bij een verblijf van 1 tot 3 dagen, op 200 m van het strand.",
+            "Camper Park Alicante: 16 tot 20 € afhankelijk van de lengte van je camper, lozen inbegrepen.",
+            "Sunset Camper Area: vanaf 16 € per nacht, met de TRAM op 5 minuten lopen."
+          ]
+        },
+        {
+          "h2": "Camperplaatsen aan de kust: van Dénia tot Torrevieja",
+          "paragraphs": [
+            "Aan de Costa Blanca heeft bijna elke grotere plaats een camperplaats of camping. Reserveer in de zomer vooraf: sommige campings vragen een minimumverblijf.",
+            "Gepubliceerde prijzen per nacht in het normale seizoen, zonder stroom als je die apart betaalt:"
+          ],
+          "list": [
+            "Calp, Paraíso Camper: 16 tot 22 € afhankelijk van het seizoen, op 800 m van het strand.",
+            "Altea, San Antonio Camper Park: 25 €.",
+            "Finestrat, Área Camperalia: 18 €, op 800 m van La Cala.",
+            "San Fulgencio, Camper Park: 12 €, stroom en douches inbegrepen."
+          ]
+        },
+        {
+          "h2": "Gratis en goedkope camperplaatsen in het binnenland",
+          "paragraphs": [
+            "De goedkoopste gemeentelijke camperplaatsen liggen in het binnenland. Ze hebben weinig plekken en je kunt niet overal reserveren, dus houd een plan B achter de hand."
+          ],
+          "list": [
+            "Biar: gratis, 8 plekken, maximaal 72 uur. Als je parkeert, moet je de lokale politie inlichten.",
+            "Castalla: 3 € per dag, 9 plekken met stroom, maximaal 7 dagen.",
+            "Guadalest, parkeerplaats P2: 6 € voor 24 uur, zonder water of loosplaats."
+          ]
+        },
+        {
+          "h2": "Lozen en water tanken zonder te overnachten",
+          "paragraphs": [
+            "Wil je alleen grijs water en de toiletcassette legen en water tanken, dan betaal je hier alleen de service. In de lijst laten de filters voor drinkwater, grijs water en chemisch toilet de andere plekken zien."
+          ],
+          "list": [
+            "El Campello, Camper Área Campello Beach: 5 €.",
+            "Polop, Camper Ponoig: 5 €, je hebt 25 minuten de tijd.",
+            "Finestrat, Área Camperalia: 6 €.",
+            "Benissa: gratis gemeentelijk punt. Dit staat alleen op OpenStreetMap, dus controleer het ter plaatse."
+          ]
+        },
+        {
+          "h2": "Slapen op straat of bij het strand",
+          "paragraphs": [
+            "In Spanje geldt een goed geparkeerde camper, met niets buiten en zonder water te lozen, als geparkeerd en niet als kamperen. We leggen het uit in [onze gids over de regels voor overnachten](/guias/pernoctar-autocaravana-normas). Gemeenten mogen eigen grenzen stellen.",
+            "Dénia is een goed voorbeeld. De verkeersverordening (art. 34) verbiedt campers direct aan het strand te parkeren en ze buiten toegestane campings als onderdak te gebruiken. De politie waarschuwt eerst en geeft je twee uur om te vertrekken, daarna volgt een boete. Kijk altijd naar de borden en slaap bij twijfel op een camperplaats."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Waar kun je in Alicante gratis overnachten met de camper?",
+          "a": "Dicht bij de stad betaal je vanaf 15 € per nacht. De gratis plek die we konden bevestigen ligt in Biar, in het binnenland, voor maximaal 72 uur. In Castalla betaal je 3 € per dag."
+        },
+        {
+          "q": "Is er een camperplaats in de stad Alicante?",
+          "a": "We konden er geen bevestigen die open is in de stad. De dichtstbijzijnde liggen in El Campello, ongeveer 7-10 km van het centrum en bereikbaar met de TRAM."
+        },
+        {
+          "q": "Waar kan ik bij Alicante de toiletcassette legen?",
+          "a": "Bij Camper Área Campello Beach in El Campello, voor 5 € zonder te overnachten. Zet in de lijst het filter chemisch toilet aan om de andere punten te zien."
+        },
+        {
+          "q": "Mag je met de camper aan het strand slapen?",
+          "a": "Dat hangt af van de gemeente en de borden. In Dénia mag je campers niet direct aan het strand parkeren. Wil je dicht bij zee slapen, kies dan een camperplaats of camping."
+        }
+      ],
+      "cta": {
+        "text": "Nog geen camper? In Alicante haal je onze Knaus voor 4 personen op, vanaf 90 € per nacht + btw.",
+        "button": "Bekijk data en prijzen"
       }
     },
     "vaciar-aguas-autocaravana-valencia": {

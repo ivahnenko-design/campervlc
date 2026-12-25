@@ -1,4 +1,4 @@
-// Checked list of motorhome service points and stopovers around Valencia (owner, 2026-12-04:
+// Checked list of motorhome service points and stopovers around Valencia and Alicante (owner, 2026-12-04:
 // guests keep asking where to fill water, empty grey water and the toilet cassette, and where
 // they may sleep or only park by day). Facts come from the places' own sites, town halls and
 // OpenStreetMap, each with its sources and the date it was checked; the notes are our own text.
@@ -9,9 +9,12 @@ import type { LanguageCode } from "@/i18n/language";
 
 export type PlaceKind = "area" | "camping" | "service" | "day_parking";
 export type Overnight = "yes" | "day_only" | "no";
+/** Which pickup city the place belongs to: guides show one zone, the map shows them all. */
+export type Zone = "valencia" | "alicante";
 
 export interface ServicePlace {
   id: string;
+  zone: Zone;
   name: string;
   town: string;
   lat: number;
@@ -32,11 +35,23 @@ export interface ServicePlace {
   note: Record<LanguageCode, string>;
 }
 
-export const SERVICE_PLACES = raw.places as ServicePlace[];
+/** Places without a zone in the file are the first list, around Valencia. */
+export const SERVICE_PLACES = raw.places.map((p) => ({
+  zone: "valencia",
+  ...p,
+})) as ServicePlace[];
 export const SERVICE_PLACES_CHECKED = raw.checked as string;
 
 /** Our pickup point (Camí del Ribàs 23): the default origin for distances. */
 export const BASE = { lat: 39.4324, lon: -0.35992 };
+/**
+ * Pickup point in Alicante: Calle Bailarín José Espadero on OpenStreetMap (way 22869482);
+ * shared/vehicles.js has only its address.
+ */
+export const BASES: Record<Zone, { lat: number; lon: number }> = {
+  valencia: BASE,
+  alicante: { lat: 38.36188, lon: -0.47378 },
+};
 
 export function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
   const r = Math.PI / 180;

@@ -7,7 +7,7 @@ import { SeasonCalendar } from "@/components/SeasonCalendar";
 import { ServicePlaces } from "@/components/ServicePlaces";
 import { guidePhoto } from "@/data/guide-photos";
 import type { Guide, GuidesUi } from "@/data/guides";
-import type { PlaceFilter } from "@/data/service-places";
+import type { PlaceFilter, Zone } from "@/data/service-places";
 import { hrefWithLanguage, type LanguageCode } from "@/i18n/language";
 
 // Guides that show the checked list of service points, with the filters on at opening.
@@ -15,7 +15,9 @@ const PLACES_LIST: Record<string, PlaceFilter[]> = {
   "areas-autocaravanas-valencia": [],
   "vaciar-aguas-autocaravana-valencia": ["black"],
   "pernoctar-autocaravana-normas": ["night"],
+  "areas-autocaravanas-alicante": [],
 };
+const PLACES_ZONE: Record<string, Zone> = { "areas-autocaravanas-alicante": "alicante" };
 
 export function GuideArticle({
   slug,
@@ -67,7 +69,9 @@ export function GuideArticle({
               <RouteMap slug={slug} lang={lang} area />
             </div>
           )}
-          {PLACES_LIST[slug] && <ServicePlaces lang={lang} initial={PLACES_LIST[slug]} />}
+          {PLACES_LIST[slug] && (
+            <ServicePlaces lang={lang} zone={PLACES_ZONE[slug]} initial={PLACES_LIST[slug]} />
+          )}
 
           {guide.sections.map((s) => {
             const photo = guidePhoto(s.image);

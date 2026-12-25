@@ -762,7 +762,8 @@
         {
           "h2": "Cosa vedere partendo da Alicante",
           "paragraphs": [
-            "La Costa Blanca si visita bene in 3-5 giorni: Villajoyosa, Altea, Calpe, Jávea e Dénia sono a meno di un'ora l'una dall'altra, con aree di sosta e campeggi aperti tutto l'anno. Nel [nostro itinerario sulla Costa Blanca](/rutas/costa-blanca) trovi una mappa con le aree, i punti acqua e quelli di scarico."
+            "La Costa Blanca si visita bene in 3-5 giorni: Villajoyosa, Altea, Calpe, Jávea e Dénia sono a meno di un'ora l'una dall'altra, con aree di sosta e campeggi aperti tutto l'anno. Nel [nostro itinerario sulla Costa Blanca](/rutas/costa-blanca) trovi una mappa con le aree, i punti acqua e quelli di scarico.",
+            "Per dormire e scaricare lungo la strada guarda [le aree sosta camper ad Alicante](/guias/areas-autocaravanas-alicante): 48 luoghi verificati con i prezzi."
           ]
         }
       ],
@@ -892,6 +893,94 @@
       "cta": {
         "text": "Se non hai ancora un camper, noleggia il nostro a Valencia. L'elenco si apre sul telefono, quindi lo hai con te in viaggio.",
         "button": "Vedi date e prezzo"
+      }
+    },
+    "areas-autocaravanas-alicante": {
+      "metaTitle": "Aree sosta camper ad Alicante: dove dormire e scaricare",
+      "metaDescription": "48 luoghi verificati in provincia di Alicante: aree sosta camper per la notte, campeggi, acqua, scarico delle grigie e del WC chimico, con i prezzi.",
+      "h1": "Aree sosta camper ad Alicante: dove dormire, scaricare e caricare acqua",
+      "heroImage": "OWN-alicante",
+      "intro": "Le aree sosta camper più vicine ad Alicante sono a El Campello, a circa 7-10 km dal centro, vicino alla spiaggia di Muchavista. Abbiamo verificato 48 luoghi della provincia, uno per uno, sul loro sito, in fonti pubbliche o su OpenStreetMap. Sotto trovi la mappa e la lista con prezzi e servizi.",
+      "updated": "dicembre 2026",
+      "sections": [
+        {
+          "h2": "Dove dormire in camper vicino ad Alicante",
+          "paragraphs": [
+            "In città non siamo riusciti a confermare nessuna area comunale aperta. Conviene dormire a El Campello e andare in centro con il TRAM.",
+            "Queste aree sono vicine alla spiaggia e pubblicano i prezzi:"
+          ],
+          "list": [
+            "Camper Area 7: 15 € a notte, a 500 m dalla spiaggia. La corrente si paga a parte.",
+            "Camper Área Campello Beach: 16 € a notte per soste da 1 a 3 giorni, a 200 m dalla spiaggia.",
+            "Camper Park Alicante: da 16 a 20 € secondo la lunghezza del mezzo, scarico incluso.",
+            "Sunset Camper Area: da 16 € a notte, con il TRAM a 5 minuti a piedi."
+          ]
+        },
+        {
+          "h2": "Aree sulla costa: da Dénia a Torrevieja",
+          "paragraphs": [
+            "Sulla Costa Blanca quasi ogni paese grande ha un'area sosta o un campeggio. In estate prenota prima: alcuni campeggi chiedono un soggiorno minimo.",
+            "Prezzi pubblicati a notte in stagione normale, senza la corrente quando si paga a parte:"
+          ],
+          "list": [
+            "Calp, Paraíso Camper: da 16 a 22 € secondo la stagione, a 800 m dalla spiaggia.",
+            "Altea, San Antonio Camper Park: 25 €.",
+            "Finestrat, Área Camperalia: 18 €, a 800 m da La Cala.",
+            "San Fulgencio, Camper Park: 12 €, corrente e docce incluse."
+          ]
+        },
+        {
+          "h2": "Aree gratuite ed economiche nell'interno",
+          "paragraphs": [
+            "Le aree comunali più economiche sono nell'interno. Hanno pochi posti e non tutte accettano prenotazioni, quindi tieni pronto un piano B."
+          ],
+          "list": [
+            "Biar: gratis, 8 posti, massimo 72 ore. Quando parcheggi devi avvisare la polizia locale.",
+            "Castalla: 3 € al giorno, 9 posti con corrente, massimo 7 giorni.",
+            "Guadalest, parcheggio P2: 6 € per 24 ore, senza acqua né scarico."
+          ]
+        },
+        {
+          "h2": "Dove scaricare e caricare acqua senza dormire",
+          "paragraphs": [
+            "Se devi solo scaricare le grigie e il WC chimico e caricare acqua, qui paghi soltanto il servizio. Nella lista, i filtri per acqua potabile, acque grigie e WC chimico mostrano gli altri punti."
+          ],
+          "list": [
+            "El Campello, Camper Área Campello Beach: 5 €.",
+            "Polop, Camper Ponoig: 5 €, con 25 minuti di tempo.",
+            "Finestrat, Área Camperalia: 6 €.",
+            "Benissa: punto comunale gratuito. Il dato viene solo da OpenStreetMap, verificalo sul posto."
+          ]
+        },
+        {
+          "h2": "Dormire in strada o vicino alla spiaggia",
+          "paragraphs": [
+            "In Spagna un camper parcheggiato bene, senza niente fuori e senza scaricare acqua, è in sosta e non in campeggio. Lo spieghiamo nella [guida alle regole per la sosta notturna](/guias/pernoctar-autocaravana-normas). I comuni possono aggiungere limiti propri.",
+            "Dénia è un buon esempio. La sua ordinanza sul traffico (art. 34) vieta di parcheggiare i camper sul lungomare in prima linea e di usarli come alloggio fuori dai campeggi autorizzati. La polizia prima avvisa e dà due ore per andarsene, poi fa la multa. Guarda sempre i cartelli e, nel dubbio, dormi in un'area sosta."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Dove dormire gratis in camper ad Alicante?",
+          "a": "Vicino alla città le aree sono a pagamento, da 15 € a notte. Quella gratuita che abbiamo potuto confermare è a Biar, nell'interno, per un massimo di 72 ore. A Castalla paghi 3 € al giorno."
+        },
+        {
+          "q": "C'è un'area sosta camper nella città di Alicante?",
+          "a": "Non siamo riusciti a confermarne nessuna aperta in città. Le più vicine sono a El Campello, a circa 7-10 km dal centro e servite dal TRAM."
+        },
+        {
+          "q": "Dove scaricare il WC chimico vicino ad Alicante?",
+          "a": "Da Camper Área Campello Beach, a El Campello, per 5 € senza dormire lì. Nella lista attiva il filtro WC chimico per vedere gli altri punti."
+        },
+        {
+          "q": "Si può dormire in camper in spiaggia?",
+          "a": "Dipende dal comune e dai cartelli. A Dénia è vietato parcheggiare i camper in prima linea sul mare. Per dormire vicino al mare scegli un'area sosta o un campeggio."
+        }
+      ],
+      "cta": {
+        "text": "Non hai ancora un camper? Ad Alicante ritiri il nostro Knaus per 4 persone, da 90 € a notte + IVA.",
+        "button": "Vedi date e prezzi"
       }
     },
     "vaciar-aguas-autocaravana-valencia": {

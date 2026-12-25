@@ -1,14 +1,18 @@
 // Draws the checked service points (src/data/service-places.json) on the guide maps, so the
 // map and the list under it show the same places:
 //   areas-autocaravanas-valencia.json: every checked place + the sights already on the map;
-//   vaciar-aguas-autocaravana-valencia.json: only the places with water or waste disposal.
+//   vaciar-aguas-autocaravana-valencia.json: only the places with water or waste disposal;
+//   areas-autocaravanas-alicante.json: every checked place of the Alicante zone.
 // Run after editing service-places.json:  node scripts/service-places.mjs
 // (scripts/route-map.mjs area mode would put the raw OpenStreetMap points back: run this after it.)
 import { readFileSync, writeFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), "utf8"));
-const { places } = read("src/data/service-places.json");
+const all = read("src/data/service-places.json").places;
+// Places without a zone are the first list, around Valencia.
+const places = all.filter((x) => !x.zone);
+const alicante = all.filter((x) => x.zone === "alicante");
 const areaPath = "src/data/route-maps/areas-autocaravanas-valencia.json";
 const area = read(areaPath);
 
@@ -46,4 +50,11 @@ write("src/data/route-maps/vaciar-aguas-autocaravana-valencia.json", {
   slug: "vaciar-aguas-autocaravana-valencia",
   pois: places.filter((x) => x.water || x.grey || x.black).map(poiOf),
 });
-console.log(`map: ${checked.length} checked places, ${sights.length} sights kept`);
+write("src/data/route-maps/areas-autocaravanas-alicante.json", {
+  slug: "areas-autocaravanas-alicante",
+  km: 0,
+  line: area.line,
+  stops: [{ n: "Camper Retreat VLC (Alicante)", p: [-0.47378, 38.36188], t: "stop" }],
+  pois: alicante.map(poiOf),
+});
+console.log(`map: ${alicante.length} Alicante + ${checked.length} checked places, ${sights.length} sights kept`);

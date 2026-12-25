@@ -1,6 +1,6 @@
 // The logic of the /mapa page, apart from anything on screen: filters, search, distance,
 // the state kept in the URL, saved places and the sights layer. Tested in places-map.test.js.
-import { BASE, km, matches, type ServicePlace } from "../data/service-places.ts";
+import { BASES, km, matches, type ServicePlace, type Zone } from "../data/service-places.ts";
 
 export type Chip =
   | "water"
@@ -23,15 +23,9 @@ export const CHIPS: Chip[] = [
 ];
 
 export type LatLon = { lat: number; lon: number };
-export type Origin = "valencia" | "alicante";
-/**
- * Our two pickup points, the starting points for distances. Alicante: Calle Bailarín José
- * Espadero on OpenStreetMap (way 22869482); shared/vehicles.js has only its address.
- */
-export const ORIGINS: Record<Origin, LatLon> = {
-  valencia: BASE,
-  alicante: { lat: 38.36188, lon: -0.47378 },
-};
+export type Origin = Zone;
+/** Our two pickup points, the starting points for distances. */
+export const ORIGINS = BASES;
 
 export interface MapState {
   filters: Chip[];

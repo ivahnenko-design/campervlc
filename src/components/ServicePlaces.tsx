@@ -1,14 +1,17 @@
 import { useMemo, useState } from "react";
-import { Droplet, ExternalLink, LocateFixed, Moon, Navigation, Plug, Star, Sun, Toilet, Waves } from "lucide-react";
+import { Droplet, ExternalLink, LocateFixed, Map as MapIcon, Moon, Navigation, Plug, Star, Sun, Toilet, Waves } from "lucide-react";
 import {
-  BASE,
+  BASES,
   SERVICE_PLACES,
   km,
   matches,
   type PlaceFilter,
   type ServicePlace,
+  type Zone,
 } from "@/data/service-places";
 import type { LanguageCode } from "@/i18n/language";
+import { hrefWithLanguage } from "@/i18n/language";
+import { PLACES_MAP_TEXT } from "./places-map-text";
 import { PLACES_TEXT } from "./service-places-text";
 
 // The checked list of service points under the guide map: filter chips (all must match),
@@ -24,9 +27,11 @@ const onGoogle = (p: ServicePlace) =>
 
 export function ServicePlaces({
   lang,
+  zone = "valencia",
   initial = [],
 }: {
   lang: LanguageCode;
+  zone?: Zone;
   /** Filters switched on when the page opens (e.g. the waste guide starts on grey + toilet). */
   initial?: PlaceFilter[];
 }) {
@@ -36,11 +41,11 @@ export function ServicePlaces({
   const [locating, setLocating] = useState<"" | "busy" | "fail">("");
 
   const list = useMemo(() => {
-    const from = origin ?? BASE;
-    return SERVICE_PLACES.filter((p) => on.every((f) => matches(p, f)))
+    const from = origin ?? BASES[zone];
+    return SERVICE_PLACES.filter((p) => p.zone === zone && on.every((f) => matches(p, f)))
       .map((p) => ({ p, d: km(from, p) }))
       .sort((a, b) => a.d - b.d);
-  }, [on, origin]);
+  }, [on, origin, zone]);
 
   const toggle = (f: PlaceFilter) =>
     setOn((cur) => {
@@ -95,6 +100,13 @@ export function ServicePlaces({
           <LocateFixed className="h-4 w-4" />
           {locating === "busy" ? t.nearBusy : t.near}
         </button>
+        <a
+          href={hrefWithLanguage(zone === "valencia" ? "/mapa" : `/mapa?from=${zone}`, lang)}
+          className="inline-flex items-center gap-2 rounded-full border border-primary/50 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10"
+        >
+          <MapIcon className="h-4 w-4" />
+          {PLACES_MAP_TEXT[lang].anchor}
+        </a>
         {locating === "fail" && <span className="text-xs text-muted-foreground">{t.nearFail}</span>}
       </div>
 
