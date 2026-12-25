@@ -30,6 +30,7 @@ import { mayLeave } from "@/components/admin/site-editing";
 import { CampersScreen } from "@/components/admin/CampersScreen";
 import { FinanceScreen, type FinanceFilter } from "@/components/admin/FinanceScreen";
 import { GuestReviews } from "@/components/admin/GuestReviews";
+import { GuestPlacesScreen } from "@/components/admin/GuestPlacesScreen";
 import { createFileRoute } from "@tanstack/react-router";
 import { ActaEditor } from "@/components/admin/ActaEditor";
 import { OwnerSignature } from "@/components/admin/OwnerSignature";
@@ -1148,6 +1149,7 @@ function Admin() {
   );
 
   if (section === "reviews") return inShell(<GuestReviews api={api} />, true);
+  if (section === "places-ugc") return inShell(<GuestPlacesScreen api={api} />, true);
   if (section === "finance") {
     return inShell(
       <FinanceScreen

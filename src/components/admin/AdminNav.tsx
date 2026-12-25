@@ -10,6 +10,7 @@ import {
   FileText,
   House,
   ListChecks,
+  MapPin,
   Menu,
   Newspaper,
   Settings,
@@ -28,6 +29,7 @@ export type Section =
   | "stats"
   | "register"
   | "reviews"
+  | "places-ugc"
   | "settings";
 
 const MAIN = [
@@ -42,11 +44,12 @@ const EXTRA = [
   { id: "articles", label: "Статьи", Icon: Newspaper },
   { id: "register", label: "Журнал МВД", Icon: FileText },
   { id: "reviews", label: "Оценки гостей", Icon: Star },
+  { id: "places-ugc", label: "Места от гостей", Icon: MapPin },
   { id: "settings", label: "Настройки", Icon: Settings },
 ] as const;
 /** The sidebar and the drop-down list show every section by name. */
 const SECTIONS = [...MAIN, ...EXTRA];
-export const OWNER_ONLY: Section[] = ["finance", "stats", "campers", "articles"];
+export const OWNER_ONLY: Section[] = ["finance", "stats", "campers", "articles", "places-ugc"];
 /** Money, its statistics and the texts of the site are for the owner only. */
 const sectionsFor = (owner: boolean) => SECTIONS.filter((s) => owner || !OWNER_ONLY.includes(s.id));
 /** Four buttons fit the phone's bottom bar: the rest is behind "Еще". */
