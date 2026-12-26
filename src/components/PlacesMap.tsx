@@ -20,13 +20,18 @@ import {
   Waves,
   X,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import OSM_META from "@/data/osm-places-meta.json";
 import { SERVICE_PLACES, km, type ServicePlace } from "@/data/service-places";
 import { hrefWithLanguage, type LanguageCode } from "@/i18n/language";
 import { googleLook, setSatellite } from "@/lib/map-look";
 import { mapWorkerUrl, remember } from "@/lib/mapa-offline";
 import { osmUrl, toPlace, type OsmPlace, type OsmRaw } from "@/lib/osm-places";
+import { CORRIDOR_KM, alongRoute } from "@/lib/route-corridor";
+import { loadRouteLine, type RouteLine } from "@/lib/route-lines";
+import { activeVehicles } from "../../shared/vehicles.js";
 import {
+  CAMPER_KEYS,
   CHIPS,
   ORIGINS,
   areasCovered,
@@ -45,6 +50,7 @@ import {
   type Origin,
   type Sight,
 } from "@/lib/places-map";
+import { LimitNote } from "./LimitNote";
 import { PLACES_MAP_TEXT, areaNames, type PlacesMapText } from "./places-map-text";
 import { PLACES_TEXT, type PlacesText } from "./service-places-text";
 
@@ -180,6 +186,12 @@ const points = (items: { id: string; lat: number; lon: number; icon: string }[])
   })),
 });
 
+const lineData = (coordinates: number[][]) => ({
+  type: "Feature" as const,
+  properties: {},
+  geometry: { type: "LineString" as const, coordinates },
+});
+
 const ring =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const chip = (active: boolean) =>
@@ -202,6 +214,22 @@ export function PlacesMap({
   const t = PLACES_MAP_TEXT[lang] ?? PLACES_MAP_TEXT.es;
   const pt = PLACES_TEXT[lang] ?? PLACES_TEXT.es;
   const areas = areaNames(t, areasCovered(SERVICE_PLACES));
+  const { t: ui } = useTranslation();
+  /** The camper of ?v=, for the height and length marks. */
+  const camper = activeVehicles().find((v) => v.brand.toLowerCase() === state.camper);
+
+  // ?r=: the line of the route; an unknown slug leaves all places.
+  const [route, setRoute] = useState<(RouteLine & { slug: string }) | null>(null);
+  useEffect(() => {
+    let dead = false;
+    const slug = state.route;
+    if (!slug) return setRoute(null);
+    void loadRouteLine(slug).then((r) => !dead && setRoute(r && { ...r, slug }));
+    return () => {
+      dead = true;
+    };
+  }, [state.route]);
+  const along = route && route.slug === state.route ? route : null;
 
   const [me, setMe] = useState<LatLon | null>(null);
   const [locating, setLocating] = useState<"" | "busy" | "fail">("");
@@ -267,11 +295,21 @@ export function PlacesMap({
   const list = useMemo(() => {
     const only = savedOnly ? saved : null;
     const pool = withOsm<ServicePlace, OsmPlace>(SERVICE_PLACES, osm, osmOn, only);
-    return select<Place>(pool, { ...state, q }, { me, saved: only });
-  }, [state, q, me, savedOnly, saved, osm, osmOn]);
+    const all = select<Place>(pool, { ...state, q }, { me, saved: only });
+    if (!along) return all;
+    // Along the route: only the places near its line, ours first, in driving order; the
+    // distance shown is the one from the line.
+    const [near] = alongRoute<Place>(
+      along.line,
+      [],
+      all.flatMap(({ p }) => (isOsm(p) ? [] : [p])),
+      all.flatMap(({ p }) => (isOsm(p) ? [p] : [])),
+    );
+    return near.places.map(({ p, off }) => ({ p, d: off }));
+  }, [state, q, me, savedOnly, saved, osm, osmOn, along]);
   // With the OpenStreetMap places the list is long: shown 50 at a time.
   const [pages, setPages] = useState(1);
-  useEffect(() => setPages(1), [q, me, savedOnly, osmOn, state.from, state.filters.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => setPages(1), [q, me, savedOnly, osmOn, along, state.from, state.filters.join()]); // eslint-disable-line react-hooks/exhaustive-deps
   const rows = osmOn || list.length > SERVICE_PLACES.length ? list.slice(0, pages * PAGE) : list;
   const origin = distanceFrom(state.from, me);
   const near = useMemo(
@@ -368,6 +406,9 @@ export function PlacesMap({
     electricity: pt.electricity,
   };
   const fromLabel = me ? pt.fromYou : t.fromBase(t.areas[state.from]);
+  /** "3.2 km from Valencia", or along a route "3.2 km off the route". */
+  const howFar = (d: number) =>
+    along ? ui("alongRoute.off", { km: distance(d) }) : `${distance(d)} ${fromLabel}`;
 
   // ---------------------------------------------------------------- the map
 
@@ -448,6 +489,14 @@ export function PlacesMap({
           googleLook(map, lang);
           for (const k of Object.keys(COLOR) as Kind[])
             map.addImage(`pm-${k}`, badge(k), { pixelRatio: 2 });
+          map.addSource("pm-route", { type: "geojson", data: lineData([]) });
+          map.addLayer({
+            id: "pm-route",
+            type: "line",
+            source: "pm-route",
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": "#F4A827", "line-width": 3, "line-opacity": 0.85 },
+          });
           map.addSource("pm-sights", { type: "geojson", data: points([]) });
           map.addSource("pm-places", {
             type: "geojson",
@@ -610,6 +659,19 @@ export function PlacesMap({
       });
   }, [ready, picked?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    const map = mapRef.current;
+    const lib = libRef.current;
+    if (!ready || !map || !lib) return;
+    source("pm-route")?.setData(lineData(along?.line ?? []));
+    if (!along || state.place) return;
+    const b = new lib.LngLatBounds();
+    along.line.forEach((p) => b.extend([p[0], p[1]]));
+    const phone = window.matchMedia(PHONE).matches;
+    const bottom = phone ? (box.current?.clientHeight ?? 0) * 0.4 : 40;
+    map.fitBounds(b, { padding: { top: 60, left: 40, right: 40, bottom } });
+  }, [ready, along]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Only a change the visitor made moves the map, not the first drawing.
   const moved = useRef(`${state.from}|`);
   useEffect(() => {
@@ -672,6 +734,19 @@ export function PlacesMap({
               {t.osm}
             </button>
           )}
+          <span role="group" aria-label={ui("alongRoute.camper")} className="contents">
+            {CAMPER_KEYS.map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={state.camper === key}
+                className={chip(state.camper === key)}
+                onClick={() => onChange({ camper: state.camper === key ? null : key })}
+              >
+                {activeVehicles().find((v) => v.brand.toLowerCase() === key)?.brand}
+              </button>
+            ))}
+          </span>
           {CHIPS.map((c) => (
             <button
               key={c}
@@ -795,6 +870,7 @@ export function PlacesMap({
                     {place ? placeLine(place, t, pt) : t.sight} · {distance(km(origin, picked))}{" "}
                     {fromLabel}
                   </p>
+                  {place && camper && <LimitNote place={place} vehicleId={camper.id} />}
                 </div>
                 <button
                   type="button"
@@ -957,6 +1033,24 @@ export function PlacesMap({
               ))}
               {me && <span className="text-foreground">· {t.nearMe}</span>}
             </div>
+            {along && (
+              <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-primary/40 bg-surface p-3 text-sm text-foreground">
+                <span>{ui("alongRoute.banner", { km: CORRIDOR_KM })}</span>
+                <a
+                  href={hrefWithLanguage(`/rutas/${along.slug}`, lang)}
+                  className="text-primary underline underline-offset-4"
+                >
+                  {ui("alongRoute.aboutRoute")}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onChange({ route: null, place: null })}
+                  className={`rounded text-primary underline underline-offset-4 ${ring}`}
+                >
+                  {ui("alongRoute.allPlaces")}
+                </button>
+              </p>
+            )}
             <div className="mt-3 flex items-center justify-between gap-3">
               <h2 className="text-sm font-semibold text-foreground" aria-live="polite">
                 {t.count(list.length)}
@@ -1010,7 +1104,7 @@ export function PlacesMap({
                       </button>
                     </h3>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                      {placeLine(p, t, pt)} · {distance(d)} {fromLabel}
+                      {placeLine(p, t, pt)} · {howFar(d)}
                       {saved.includes(p.id) && (
                         <BookmarkCheck
                           className="ml-1 inline h-3.5 w-3.5 text-primary"
@@ -1020,6 +1114,7 @@ export function PlacesMap({
                     </p>
                     {isOsm(p) && <Unverified t={t} />}
                     <Badges p={p} pt={pt} />
+                    {camper && <LimitNote place={p} vehicleId={camper.id} />}
                     {!isOsm(p) && (p.note[lang] ?? p.note.es) && (
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-foreground/80">
                         {p.note[lang] ?? p.note.es}

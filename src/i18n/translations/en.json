@@ -646,5 +646,41 @@
     "sections": {
       "note": "Pick-up at Calle Bailarín José Espadero, 7A, 03015 Alicante, every day from 9:00 to 20:00. Full walkthrough at handover."
     }
+  },
+  "alongRoute": {
+    "title": "Where to stop on the way",
+    "lead": "Places to sleep, fill up water and empty tanks within {{km}} km of the route line, checked by us.",
+    "leadOsm": "After them, places from OpenStreetMap that we have not checked.",
+    "openMap": "Show on the map",
+    "day": "Day {{n}}",
+    "whole": "The whole route",
+    "checked": "Checked by us",
+    "unverified": "OpenStreetMap, not checked",
+    "off": "{{km}} km off the route",
+    "more": "Show more ({{n}})",
+    "empty": "No places on this stretch.",
+    "nearest": "Nearest: {{name}}, {{km}} km off the route",
+    "inPT": "Part of this stretch is in Portugal: we have no OpenStreetMap places there.",
+    "inFR": "Part of this stretch is in France: we have no OpenStreetMap places there.",
+    "inAD": "Part of this stretch is in Andorra: we have no OpenStreetMap places there.",
+    "limitHeight": "Height limit {{m}} m",
+    "limitLength": "Length limit {{m}} m",
+    "blockedHeight": "Will not fit: height {{m}} m",
+    "blockedLength": "Will not fit: length {{m}} m",
+    "limitUnknown": "Limit unknown",
+    "limitLater": "The check for the {{camper}} will come later",
+    "camper": "Camper",
+    "banner": "Places within {{km}} km of the route",
+    "aboutRoute": "Read the route",
+    "allPlaces": "All places",
+    "planValencia": "3-day plan from Valencia",
+    "planAlicante": "3-day plan from Alicante",
+    "planLead": "Three nights at places we have checked. Distances are measured along the route line and do not include the way back.",
+    "planDay": "Day {{n}}: {{towns}}, about {{km}} km",
+    "planNight": "Night:",
+    "book": "Book the {{camper}} for 3 nights",
+    "bookNote": "Nearest dates: {{start}} to {{end}}. If they are taken, choose others in the calendar.",
+    "bookAny": "Book the {{camper}}",
+    "bookMin": "The nearest dates have a minimum of {{n}} nights: choose your dates in the calendar."
   }
 }

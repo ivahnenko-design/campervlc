@@ -49,6 +49,8 @@
 ## Реклама и поиск
 GA4 и Google Tag Manager (только после согласия на cookie), Google Ads, профиль компании в Google, Search Console. Карты: MapLibre с тайлами OpenFreeMap и EOX. Если встанут, брони работают.
 
+Места: `/mapa` и блок «Где остановиться по пути» на страницах маршрутов (места не дальше 10 км от линии из `src/data/route-maps/`). Высота и длина машин для отметок: `shared/vehicles.js`.
+
 ## Выкладка
 `npm run deploy`: проверки, копия данных, push в `main`, ожидание Vercel, проверка живого сайта, откат новым коммитом при сбое. Журнал `../deploy-log.md` (вне репозитория). Ручной откат: Vercel → Deployments → Instant Rollback.
 

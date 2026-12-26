@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { AlongRoute } from "@/components/AlongRoute";
 import { RouteArticle } from "@/components/RouteArticle";
 import { resolveLanguage } from "@/i18n/language";
 import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
@@ -34,6 +35,7 @@ function RoutePageComponent() {
       <Navbar />
 
       <RouteArticle route={route} lang={lang} byline={byline}>
+        <AlongRoute slug={route.slug} lang={lang} />
         {/* Links to the other routes and the practical guides: no route page depends on the home page alone. */}
         <nav className="mt-16 grid gap-10 sm:grid-cols-2">
           <div>

@@ -18,7 +18,7 @@ const place = (id, o = {}) => ({
   electricity: null, overnight: null, night: null, service: null, ...o,
 });
 const ids = (rows) => rows.map((r) => r.p.id);
-const state = (o = {}) => ({ filters: [], sights: false, osm: false, from: "valencia", q: "", place: null, ...o });
+const state = (o = {}) => ({ filters: [], sights: false, osm: false, from: "valencia", q: "", place: null, route: null, camper: null, ...o });
 
 test("unknown (null) never passes a service filter", () => {
   for (const chip of m.CHIPS) assert.equal(m.passes(place("a"), chip), false, chip);
@@ -76,6 +76,15 @@ test("URL state: round trip, defaults leave no parameters", () => {
   const s = state({ filters: ["water", "night"], sights: true, from: "alicante", q: "Dénia", place: "area-pego" });
   assert.deepEqual(m.decodeState(m.encodeState(s)), s);
   assert.deepEqual(m.encodeState(state()), {});
+});
+
+test("URL state: route and camper (?r=&v=), nonsense is ignored", () => {
+  const s = state({ route: "costa-blanca", camper: "knaus" });
+  assert.deepEqual(m.encodeState(s), { r: "costa-blanca", v: "knaus" });
+  assert.deepEqual(m.decodeState(m.encodeState(s)), s);
+  const bad = m.decodeState({ r: "../etc", v: "fiat" });
+  assert.equal(bad.route, null);
+  assert.equal(bad.camper, null);
 });
 
 test("URL state: unknown and broken values are ignored", () => {

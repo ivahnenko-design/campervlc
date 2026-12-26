@@ -646,5 +646,41 @@
     "sections": {
       "note": "Ophalen: Calle Bailarín José Espadero, 7A, 03015 Alicante, elke dag van 9:00 tot 20:00 uur. Overdracht met volledige uitleg."
     }
+  },
+  "alongRoute": {
+    "title": "Waar je onderweg kunt stoppen",
+    "lead": "Plekken om te slapen, water te tanken en te lozen binnen {{km}} km van de routelijn, door ons gecontroleerd.",
+    "leadOsm": "Daarna plekken uit OpenStreetMap die we niet hebben gecontroleerd.",
+    "openMap": "Op de kaart tonen",
+    "day": "Dag {{n}}",
+    "whole": "De hele route",
+    "checked": "Door ons gecontroleerd",
+    "unverified": "OpenStreetMap, niet gecontroleerd",
+    "off": "{{km}} km van de route",
+    "more": "Meer tonen ({{n}})",
+    "empty": "Op dit stuk zijn geen plekken.",
+    "nearest": "Dichtstbij: {{name}}, {{km}} km van de route",
+    "inPT": "Een deel van dit stuk ligt in Portugal: daar hebben we geen plekken uit OpenStreetMap.",
+    "inFR": "Een deel van dit stuk ligt in Frankrijk: daar hebben we geen plekken uit OpenStreetMap.",
+    "inAD": "Een deel van dit stuk ligt in Andorra: daar hebben we geen plekken uit OpenStreetMap.",
+    "limitHeight": "Hoogtebeperking {{m}} m",
+    "limitLength": "Lengtebeperking {{m}} m",
+    "blockedHeight": "Past niet: hoogte {{m}} m",
+    "blockedLength": "Past niet: lengte {{m}} m",
+    "limitUnknown": "Beperking onbekend",
+    "limitLater": "De controle voor de {{camper}} volgt later",
+    "camper": "Camper",
+    "banner": "Plekken binnen {{km}} km van de route",
+    "aboutRoute": "Route lezen",
+    "allPlaces": "Alle plekken",
+    "planValencia": "3-daags plan vanuit Valencia",
+    "planAlicante": "3-daags plan vanuit Alicante",
+    "planLead": "Drie nachten op plekken die we hebben gecontroleerd. Afstanden zijn gemeten langs de routelijn, zonder de terugweg.",
+    "planDay": "Dag {{n}}: {{towns}}, ongeveer {{km}} km",
+    "planNight": "Nacht:",
+    "book": "{{camper}} boeken voor 3 nachten",
+    "bookNote": "Eerstvolgende data: {{start}} tot {{end}}. Zijn die bezet, kies dan andere in de kalender.",
+    "bookAny": "{{camper}} boeken",
+    "bookMin": "Voor de eerstvolgende data geldt een minimum van {{n}} nachten: kies je data in de kalender."
   }
 }

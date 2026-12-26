@@ -36,7 +36,15 @@ export interface MapState {
   from: Origin;
   q: string;
   place: string | null;
+  /** Route slug: only the places along its line. */
+  route: string | null;
+  /** The camper the height and length limits are checked for. */
+  camper: CamperKey | null;
 }
+
+/** ?v=: the camper by its brand, as in shared/vehicles.js. */
+export const CAMPER_KEYS = ["mclouis", "knaus"] as const;
+export type CamperKey = (typeof CAMPER_KEYS)[number];
 
 /** What the list holds: our checked places, and OpenStreetMap ones, which have no zone. */
 export type Listed = Omit<ServicePlace, "zone" | "note" | "sources" | "checked" | "url"> & {
@@ -111,7 +119,7 @@ export function select<P extends Listed>(
 
 const text = (v: unknown) => (typeof v === "string" || typeof v === "number" ? String(v) : "");
 
-/** Reads ?f=water,grey&s=1&o=1&from=alicante&q=…&place=…; anything else is ignored. */
+/** Reads ?f=water,grey&s=1&o=1&from=alicante&q=…&place=…&r=…&v=…; anything else is ignored. */
 export function decodeState(search: Record<string, unknown>): MapState {
   let filters: Chip[] = [];
   for (const raw of text(search.f).split(",")) {
@@ -122,6 +130,7 @@ export function decodeState(search: Record<string, unknown>): MapState {
     filters = [...filters, chip];
   }
   const place = text(search.place);
+  const route = text(search.r);
   return {
     filters,
     sights: text(search.s) === "1",
@@ -129,10 +138,21 @@ export function decodeState(search: Record<string, unknown>): MapState {
     from: text(search.from) === "alicante" ? "alicante" : "valencia",
     q: text(search.q).slice(0, 60),
     place: /^[a-z0-9-]{1,100}$/.test(place) ? place : null,
+    route: /^[a-z0-9-]{1,100}$/.test(route) ? route : null,
+    camper: CAMPER_KEYS.find((k) => k === text(search.v)) ?? null,
   };
 }
 
-export type MapSearch = { f?: string; s?: number; o?: number; from?: Origin; q?: string; place?: string };
+export type MapSearch = {
+  f?: string;
+  s?: number;
+  o?: number;
+  from?: Origin;
+  q?: string;
+  place?: string;
+  r?: string;
+  v?: CamperKey;
+};
 
 export function encodeState(s: MapState): MapSearch {
   return {
@@ -142,6 +162,8 @@ export function encodeState(s: MapState): MapSearch {
     ...(s.from !== "valencia" ? { from: s.from } : {}),
     ...(s.q ? { q: s.q } : {}),
     ...(s.place ? { place: s.place } : {}),
+    ...(s.route ? { r: s.route } : {}),
+    ...(s.camper ? { v: s.camper } : {}),
   };
 }
 

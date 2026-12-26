@@ -646,5 +646,41 @@
     "sections": {
       "note": "Ritiro in Calle Bailarín José Espadero, 7A, 03015 Alicante, tutti i giorni dalle 9:00 alle 20:00. Consegna con spiegazione completa."
     }
+  },
+  "alongRoute": {
+    "title": "Dove fermarsi lungo la strada",
+    "lead": "Posti per dormire, fare acqua e scaricare entro {{km}} km dalla linea dell'itinerario, verificati da noi.",
+    "leadOsm": "Poi i posti di OpenStreetMap che non abbiamo verificato.",
+    "openMap": "Vedi sulla mappa",
+    "day": "Giorno {{n}}",
+    "whole": "Tutto l'itinerario",
+    "checked": "Verificato da noi",
+    "unverified": "OpenStreetMap, non verificato",
+    "off": "a {{km}} km dall'itinerario",
+    "more": "Mostra altri ({{n}})",
+    "empty": "In questo tratto non ci sono posti.",
+    "nearest": "Il più vicino: {{name}}, a {{km}} km dall'itinerario",
+    "inPT": "Parte del tratto passa in Portogallo: lì non abbiamo posti di OpenStreetMap.",
+    "inFR": "Parte del tratto passa in Francia: lì non abbiamo posti di OpenStreetMap.",
+    "inAD": "Parte del tratto passa in Andorra: lì non abbiamo posti di OpenStreetMap.",
+    "limitHeight": "Altezza limitata a {{m}} m",
+    "limitLength": "Lunghezza limitata a {{m}} m",
+    "blockedHeight": "Non passa: altezza {{m}} m",
+    "blockedLength": "Non passa: lunghezza {{m}} m",
+    "limitUnknown": "Limite sconosciuto",
+    "limitLater": "La verifica per {{camper}} arriverà più avanti",
+    "camper": "Camper",
+    "banner": "Posti entro {{km}} km dall'itinerario",
+    "aboutRoute": "Leggi l'itinerario",
+    "allPlaces": "Tutti i posti",
+    "planValencia": "Piano di 3 giorni da Valencia",
+    "planAlicante": "Piano di 3 giorni da Alicante",
+    "planLead": "Tre notti in posti che abbiamo verificato. Le distanze sono misurate lungo la linea dell'itinerario e non comprendono il ritorno.",
+    "planDay": "Giorno {{n}}: {{towns}}, circa {{km}} km",
+    "planNight": "Notte:",
+    "book": "Prenota {{camper}} per 3 notti",
+    "bookNote": "Prime date: dal {{start}} al {{end}}. Se sono occupate, scegline altre nel calendario.",
+    "bookAny": "Prenota {{camper}}",
+    "bookMin": "Per le prime date il minimo è di {{n}} notti: scegli le date nel calendario."
   }
 }
