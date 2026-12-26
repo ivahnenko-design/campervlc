@@ -161,7 +161,10 @@ export function RoutePlaces({
       <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">{t.title}</h2>
       {places.length ? (
         <>
-          <p className="text-sm text-foreground mb-1">{t.coverage}</p>
+          {/* The second sentence sends to the OpenStreetMap layer: only once its data is there. */}
+          <p className="text-sm text-foreground mb-1">
+            {osm ? t.coverage : t.coverage.split(/(?<=\.)\s/)[0]}
+          </p>
           <p className="text-sm text-muted-foreground">{t.lead}</p>
         </>
       ) : (
