@@ -731,7 +731,7 @@ export function PlacesMap({
         </h1>
         {state.r && (
           <p className="mt-1 flex items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 py-1 pl-3 pr-1 text-xs text-foreground lg:text-sm">
-            <span className="min-w-0 flex-1">
+            <span className="min-w-0 flex-1 truncate" title={`${t.alongRoute}: ${routeName}`}>
               {t.alongRoute}: {routeName}
             </span>
             <button

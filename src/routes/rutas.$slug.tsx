@@ -3,7 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { RouteArticle } from "@/components/RouteArticle";
 import { RoutePlaces } from "@/components/RoutePlaces";
-import type { RoutePlace } from "@/lib/route-places";
+import type { RoutePlacesData } from "@/lib/route-places";
 import { resolveLanguage } from "@/i18n/language";
 import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
 import { fetchRoutePage, type RoutePageData } from "@/lib/content.functions";
@@ -34,7 +34,7 @@ function RoutePageComponent() {
   // Texts come reduced to the page's language (`lang`); the loader throws
   // notFound() for an unknown slug, so the route is always present here.
   const { route, lang, byline, others, places } = Route.useLoaderData() as RoutePageData & {
-    places: RoutePlace[] | null;
+    places: RoutePlacesData | null;
   };
 
   return (
@@ -45,7 +45,7 @@ function RoutePageComponent() {
         route={route}
         lang={lang}
         byline={byline}
-        afterDays={places && <RoutePlaces slug={route.slug} lang={lang} places={places} />}
+        afterDays={places && <RoutePlaces slug={route.slug} lang={lang} data={places} />}
       >
         {/* Links to the other routes and the practical guides: no route page depends on the home page alone. */}
         <nav className="mt-16 grid gap-10 sm:grid-cols-2">
