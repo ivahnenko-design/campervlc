@@ -63,6 +63,14 @@ export interface PlacesMapText {
   paid: string;
   maxHeight: string;
   maxLength: string;
+  route: string;
+  routeNo: string;
+  alongRoute: string;
+  routeClear: string;
+  fromRoute: string;
+  routeLoading: string;
+  routeFail: string;
+  routeNone: string;
 }
 
 export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
@@ -133,6 +141,14 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "De pago",
     maxHeight: "Altura máxima",
     maxLength: "Longitud máxima",
+    route: "Ruta",
+    routeNo: "Sin ruta",
+    alongRoute: "A lo largo de la ruta",
+    routeClear: "Quitar la ruta",
+    fromRoute: "km de la ruta",
+    routeLoading: "Cargando la ruta…",
+    routeFail: "No se ha podido cargar la ruta.",
+    routeNone: "Aún no hay lugares a lo largo de esta ruta.",
   },
   en: {
     nav: "Map",
@@ -201,6 +217,14 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Paid",
     maxHeight: "Maximum height",
     maxLength: "Maximum length",
+    route: "Route",
+    routeNo: "No route",
+    alongRoute: "Along the route",
+    routeClear: "Clear the route",
+    fromRoute: "km from the route",
+    routeLoading: "Loading the route…",
+    routeFail: "The route could not be loaded.",
+    routeNone: "No places along this route yet.",
   },
   de: {
     nav: "Karte",
@@ -269,6 +293,14 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Kostenpflichtig",
     maxHeight: "Maximale Höhe",
     maxLength: "Maximale Länge",
+    route: "Route",
+    routeNo: "Ohne Route",
+    alongRoute: "Entlang der Route",
+    routeClear: "Route entfernen",
+    fromRoute: "km von der Route",
+    routeLoading: "Route wird geladen…",
+    routeFail: "Die Route konnte nicht geladen werden.",
+    routeNone: "Entlang dieser Route gibt es noch keine Orte.",
   },
   it: {
     nav: "Mappa",
@@ -337,6 +369,14 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "A pagamento",
     maxHeight: "Altezza massima",
     maxLength: "Lunghezza massima",
+    route: "Itinerario",
+    routeNo: "Nessun itinerario",
+    alongRoute: "Lungo l'itinerario",
+    routeClear: "Togli l'itinerario",
+    fromRoute: "km dall'itinerario",
+    routeLoading: "Caricamento dell'itinerario…",
+    routeFail: "Non è stato possibile caricare l'itinerario.",
+    routeNone: "Lungo questo itinerario non ci sono ancora luoghi.",
   },
   nl: {
     nav: "Kaart",
@@ -406,6 +446,14 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Betaald",
     maxHeight: "Maximale hoogte",
     maxLength: "Maximale lengte",
+    route: "Route",
+    routeNo: "Geen route",
+    alongRoute: "Langs de route",
+    routeClear: "Route wissen",
+    fromRoute: "km van de route",
+    routeLoading: "Route wordt geladen…",
+    routeFail: "De route kon niet worden geladen.",
+    routeNone: "Langs deze route zijn nog geen plekken.",
   },
   ru: {
     nav: "Карта",
@@ -474,6 +522,14 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Платно",
     maxHeight: "Максимальная высота",
     maxLength: "Максимальная длина",
+    route: "Маршрут",
+    routeNo: "Без маршрута",
+    alongRoute: "Вдоль маршрута",
+    routeClear: "Сбросить маршрут",
+    fromRoute: "км от маршрута",
+    routeLoading: "Загружаем маршрут…",
+    routeFail: "Не удалось загрузить маршрут.",
+    routeNone: "Вдоль этого маршрута мест пока нет.",
   },
   uk: {
     nav: "Карта",
@@ -542,6 +598,14 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Платно",
     maxHeight: "Максимальна висота",
     maxLength: "Максимальна довжина",
+    route: "Маршрут",
+    routeNo: "Без маршруту",
+    alongRoute: "Уздовж маршруту",
+    routeClear: "Прибрати маршрут",
+    fromRoute: "км від маршруту",
+    routeLoading: "Завантажуємо маршрут…",
+    routeFail: "Не вдалося завантажити маршрут.",
+    routeNone: "Уздовж цього маршруту місць поки немає.",
   },
 };
 

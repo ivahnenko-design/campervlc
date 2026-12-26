@@ -2,6 +2,8 @@
 // the state kept in the URL, saved places and the sights layer. Tested in places-map.test.js.
 import { BASES, km, matches, type ServicePlace, type Zone } from "../data/service-places.ts";
 import { searchNames } from "../data/town-names.ts";
+// The routes that have a line, with their titles (a test keeps them equal to heroTitle).
+import ROUTE_NAMES from "../data/route-names.json";
 
 export type Chip =
   | "water"
@@ -36,7 +38,11 @@ export interface MapState {
   from: Origin;
   q: string;
   place: string | null;
+  /** The list and the map show only the places along this route. */
+  r: string | null;
 }
+
+export { ROUTE_NAMES };
 
 /** What the list holds: our checked places, and OpenStreetMap ones, which have no zone. */
 export type Listed = Omit<ServicePlace, "zone" | "note" | "sources" | "checked" | "url"> & {
@@ -89,29 +95,41 @@ export function withOsm<P extends Listed, O extends Listed>(
   return more.length ? [...places, ...more] : places;
 }
 
-/** The places of the list, nearest first. `saved` given = only those. */
+/**
+ * The places of the list, nearest first. `saved` given = only those. `corridor` given (places
+ * along a route, by id) = only those, in route order, with the distance from the route.
+ */
 export function select<P extends Listed>(
   places: P[],
   state: MapState,
-  { me = null, saved = null }: { me?: LatLon | null; saved?: string[] | null } = {},
+  {
+    me = null,
+    saved = null,
+    corridor = null,
+  }: {
+    me?: LatLon | null;
+    saved?: string[] | null;
+    corridor?: Map<string, { at: number; off: number }> | null;
+  } = {},
 ): { p: P; d: number }[] {
   const origin = distanceFrom(state.from, me);
   const keep = saved && new Set(saved);
   return places
     .filter(
       (p) =>
+        (!corridor || corridor.has(p.id)) &&
         (!keep || keep.has(p.id)) &&
         state.filters.every((chip) => passes(p, chip)) &&
         // Skipped without a query: thousands of places, on every change.
         (!state.q || found(state.q, p.name, p.town, searchNames({ town: p.town, zone: p.zone! }))),
     )
-    .map((p) => ({ p, d: km(origin, p) }))
-    .sort((a, b) => a.d - b.d);
+    .map((p) => ({ p, d: corridor?.get(p.id)!.off ?? km(origin, p) }))
+    .sort((a, b) => (corridor ? corridor.get(a.p.id)!.at - corridor.get(b.p.id)!.at : a.d - b.d));
 }
 
 const text = (v: unknown) => (typeof v === "string" || typeof v === "number" ? String(v) : "");
 
-/** Reads ?f=water,grey&s=1&o=1&from=alicante&q=…&place=…; anything else is ignored. */
+/** Reads ?f=water,grey&s=1&o=1&from=alicante&q=…&place=…&r=…; anything else is ignored. */
 export function decodeState(search: Record<string, unknown>): MapState {
   let filters: Chip[] = [];
   for (const raw of text(search.f).split(",")) {
@@ -122,6 +140,7 @@ export function decodeState(search: Record<string, unknown>): MapState {
     filters = [...filters, chip];
   }
   const place = text(search.place);
+  const r = text(search.r);
   return {
     filters,
     sights: text(search.s) === "1",
@@ -129,10 +148,11 @@ export function decodeState(search: Record<string, unknown>): MapState {
     from: text(search.from) === "alicante" ? "alicante" : "valencia",
     q: text(search.q).slice(0, 60),
     place: /^[a-z0-9-]{1,100}$/.test(place) ? place : null,
+    r: Object.hasOwn(ROUTE_NAMES, r) ? r : null,
   };
 }
 
-export type MapSearch = { f?: string; s?: number; o?: number; from?: Origin; q?: string; place?: string };
+export type MapSearch = { f?: string; s?: number; o?: number; from?: Origin; q?: string; place?: string; r?: string };
 
 export function encodeState(s: MapState): MapSearch {
   return {
@@ -142,6 +162,7 @@ export function encodeState(s: MapState): MapSearch {
     ...(s.from !== "valencia" ? { from: s.from } : {}),
     ...(s.q ? { q: s.q } : {}),
     ...(s.place ? { place: s.place } : {}),
+    ...(s.r ? { r: s.r } : {}),
   };
 }
 

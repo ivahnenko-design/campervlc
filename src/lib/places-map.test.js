@@ -18,7 +18,7 @@ const place = (id, o = {}) => ({
   electricity: null, overnight: null, night: null, service: null, ...o,
 });
 const ids = (rows) => rows.map((r) => r.p.id);
-const state = (o = {}) => ({ filters: [], sights: false, osm: false, from: "valencia", q: "", place: null, ...o });
+const state = (o = {}) => ({ filters: [], sights: false, osm: false, from: "valencia", q: "", place: null, r: null, ...o });
 
 test("unknown (null) never passes a service filter", () => {
   for (const chip of m.CHIPS) assert.equal(m.passes(place("a"), chip), false, chip);
@@ -181,4 +181,36 @@ test("every sight photo has a file, an author, a free licence and its Commons pa
     assert.match(p.page, /^https:\/\/commons\.wikimedia\.org\//, id);
     assert.ok(p.by && p.w && p.h, id);
   }
+});
+
+test("r: only a route that has a line stays in the address", () => {
+  assert.equal(m.decodeState({ r: "costa-blanca" }).r, "costa-blanca");
+  assert.deepEqual(m.encodeState(state({ r: "costa-blanca" })), { r: "costa-blanca" });
+  for (const r of ["festivales-2027", "nowhere", "toString", "__proto__", "", 5, ["costa-blanca"]])
+    assert.equal(m.decodeState({ r }).r, null, String(r));
+});
+
+test("along a route: only its corridor, in route order, filters still apply", () => {
+  const list = [place("far"), place("second", { water: true }), place("first")];
+  const corridor = new Map([["second", { at: 50, off: 2 }], ["first", { at: 10, off: 8 }]]);
+  const rows = m.select(list, state(), { corridor });
+  assert.deepEqual(ids(rows), ["first", "second"]);
+  assert.deepEqual(rows.map((x) => x.d), [8, 2]);
+  assert.deepEqual(ids(m.select(list, state({ filters: ["water"] }), { corridor })), ["second"]);
+});
+
+test("route names of /mapa are the titles of the routes that have a line", async () => {
+  const { ROUTE_PAGES } = await import("../data/routes-content.ts");
+  const want = {};
+  for (const r of ROUTE_PAGES) {
+    let line = [];
+    try {
+      line = JSON.parse(readFileSync(new URL(`../data/route-maps/${r.slug}.json`, import.meta.url))).line;
+    } catch {
+      // no map file: no line
+    }
+    if (line.length > 1) want[r.slug] = r.heroTitle;
+  }
+  const names = JSON.parse(readFileSync(new URL("../data/route-names.json", import.meta.url)));
+  assert.deepEqual(names, want, "regenerate src/data/route-names.json from heroTitle");
 });

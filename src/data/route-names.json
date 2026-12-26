@@ -1,0 +1,119 @@
+{
+  "costa-blanca": {
+    "es": "Ruta en autocaravana por la Costa Blanca: de Valencia a Alicante en 3-5 días",
+    "en": "Costa Blanca Campervan Route: Valencia to Alicante in 3-5 Days",
+    "de": "Wohnmobil-Route Costa Blanca: Von Valencia nach Alicante in 3-5 Tagen",
+    "it": "Itinerario Camper Costa Blanca: Da Valencia ad Alicante in 3-5 Giorni",
+    "nl": "Camperroute Costa Blanca: Van Valencia naar Alicante in 3-5 Dagen",
+    "ru": "Маршрут на автодоме по Коста-Бланке: из Валенсии в Аликанте за 3-5 дней",
+    "uk": "Маршрут на автодомі по Коста-Бланці: з Валенсії до Аліканте за 3-5 днів"
+  },
+  "provincia-alicante": {
+    "es": "Ruta en autocaravana por Alicante: 6 días entre la costa y la Sierra de Mariola",
+    "en": "Alicante by Motorhome: 6 Days Between the Coast and the Sierra de Mariola",
+    "de": "Alicante mit dem Wohnmobil: 6 Tage zwischen Küste und Sierra de Mariola",
+    "it": "Alicante in camper: 6 giorni tra la costa e la Sierra de Mariola",
+    "nl": "Alicante met de camper: 6 dagen tussen de kust en de Sierra de Mariola",
+    "ru": "По Аликанте на автодоме: 6 дней от моря до гор Сьерра-де-Мариола",
+    "uk": "Аліканте на автодомі: 6 днів від моря до гір Сьєрра-де-Маріола"
+  },
+  "alicante-cabo-de-gata": {
+    "es": "Cabo de Gata en autocaravana desde Alicante: 8 días por el Mar Menor, Cartagena y Águilas",
+    "en": "Cabo de Gata by Motorhome from Alicante: 8 Days via the Mar Menor, Cartagena and Águilas",
+    "de": "Cabo de Gata mit dem Wohnmobil ab Alicante: 8 Tage über Mar Menor, Cartagena und Águilas",
+    "it": "Cabo de Gata in camper da Alicante: 8 giorni tra Mar Menor, Cartagena e Águilas",
+    "nl": "Cabo de Gata met de camper vanuit Alicante: 8 dagen langs de Mar Menor, Cartagena en Águilas",
+    "ru": "Кабо-де-Гата на автодоме из Аликанте: 8 дней через Мар-Менор, Картахену и Агилас",
+    "uk": "Кабо-де-Гата на автодомі з Аліканте: 8 днів через Мар-Менор, Картахену й Агілас"
+  },
+  "valencia-barcelona": {
+    "es": "Ruta autocaravana Valencia–Barcelona: delta del Ebro y Costa Dorada en 4-5 días",
+    "en": "Valencia to Barcelona Campervan Route: Northern Coast in 4-5 Days",
+    "de": "Wohnmobil-Route Valencia–Barcelona: Nordküste in 4-5 Tagen",
+    "it": "Itinerario Camper Valencia–Barcellona: Costa Nord in 4-5 Giorni",
+    "nl": "Camperroute Valencia–Barcelona: Noordkust in 4-5 Dagen",
+    "ru": "Путешествие на автодоме из Валенсии в Барселону: северное побережье за 4-5 дней",
+    "uk": "Подорож на автодомі з Валенсії до Барселони: північне узбережжя за 4-5 днів"
+  },
+  "valencia-madrid": {
+    "es": "Ruta en autocaravana Valencia–Madrid: Cuenca, Madrid, Toledo y Consuegra en 5 días",
+    "en": "Valencia to Madrid by Campervan: Cuenca, Madrid, Toledo and Consuegra in 5 Days",
+    "de": "Wohnmobil-Route Valencia–Madrid: Cuenca, Madrid, Toledo und Consuegra in 5 Tagen",
+    "it": "Itinerario in camper Valencia–Madrid: Cuenca, Madrid, Toledo e Consuegra in 5 giorni",
+    "nl": "Camperroute Valencia–Madrid: Cuenca, Madrid, Toledo en Consuegra in 5 dagen",
+    "ru": "Из Валенсии в Мадрид на автодоме: Куэнка, Мадрид, Толедо и Консуэгра за 5 дней",
+    "uk": "З Валенсії до Мадрида на автодомі: Куенка, Мадрид, Толедо і Консуегра за 5 днів"
+  },
+  "toledo-avila-segovia": {
+    "es": "Ruta en autocaravana por Castilla: Toledo, Ávila, Segovia, Pedraza y Sigüenza en 6 días",
+    "en": "Castile by Campervan: Toledo, Ávila, Segovia, Pedraza and Sigüenza in 6 Days",
+    "de": "Kastilien mit dem Wohnmobil: Toledo, Ávila, Segovia, Pedraza und Sigüenza in 6 Tagen",
+    "it": "In camper in Castiglia: Toledo, Ávila, Segovia, Pedraza e Sigüenza in 6 giorni",
+    "nl": "Met de camper door Castilië: Toledo, Ávila, Segovia, Pedraza en Sigüenza in 6 dagen",
+    "ru": "По Кастилии на автодоме: Толедо, Авила, Сеговия, Педраса и Сигуэнса за 6 дней",
+    "uk": "Кастилією на автодомі: Толедо, Авіла, Сеговія, Педраса і Сігуенса за 6 днів"
+  },
+  "pais-vasco": {
+    "es": "Ruta en autocaravana por el norte de España: de Valencia al País Vasco en 10-12 días",
+    "en": "Northern Spain Campervan Route: Valencia to the Basque Country in 10-12 Days",
+    "de": "Nordspanien per Wohnmobil: Von Valencia ins Baskenland in 10-12 Tagen",
+    "it": "Spagna del Nord in Camper: da Valencia ai Paesi Baschi in 10-12 Giorni",
+    "nl": "Noord-Spanje per Camper: Van Valencia naar het Baskenland in 10-12 Dagen",
+    "ru": "Большое путешествие на автодоме: из Валенсии в Страну Басков за 10-12 дней",
+    "uk": "Велика подорож на автодомі: з Валенсії до Країни Басків за 10-12 днів"
+  },
+  "andalucia": {
+    "es": "Ruta autocaravana Andalucía: de Valencia al sur de España en 10-12 días",
+    "en": "Andalusia Campervan Route: Valencia to Southern Spain in 10-12 Days",
+    "de": "Andalusien per Wohnmobil: Von Valencia in den Süden Spaniens in 10-12 Tagen",
+    "it": "Percorso Camper in Andalusia: da Valencia al Sud della Spagna in 10-12 Giorni",
+    "nl": "Camperroute door Andalusië: Van Valencia naar Zuid-Spanje in 10-12 Dagen",
+    "ru": "Большой южный маршрут на автодоме: из Валенсии по Андалусии за 10-12 дней",
+    "uk": "Великий південний маршрут на автодомі: з Валенсії Андалусією за 10-12 днів"
+  },
+  "cordoba-sevilla-granada": {
+    "es": "Ruta en autocaravana por Andalucía: Córdoba, Sevilla, Granada y Sierra Nevada en 7 días",
+    "en": "Andalusia by Campervan: Córdoba, Seville, Granada and Sierra Nevada in 7 Days",
+    "de": "Andalusien mit dem Wohnmobil: Córdoba, Sevilla, Granada und Sierra Nevada in 7 Tagen",
+    "it": "In camper in Andalusia: Córdoba, Siviglia, Granada e Sierra Nevada in 7 giorni",
+    "nl": "Met de camper door Andalusië: Córdoba, Sevilla, Granada en de Sierra Nevada in 7 dagen",
+    "ru": "По Андалусии на автодоме: Кордова, Севилья, Гранада и Сьерра-Невада за 7 дней",
+    "uk": "Андалусією на автодомі: Кордова, Севілья, Гранада і Сьєрра-Невада за 7 днів"
+  },
+  "costa-cantabrica": {
+    "es": "Cantabria y Asturias en autocaravana: Bilbao, Santander y Oviedo en 7 días",
+    "en": "Cantabria and Asturias by motorhome: Bilbao, Santander and Oviedo in 7 days",
+    "de": "Kantabrien und Asturien mit dem Wohnmobil: Bilbao, Santander und Oviedo in 7 Tagen",
+    "it": "Cantabria e Asturie in camper: Bilbao, Santander e Oviedo in 7 giorni",
+    "nl": "Cantabrië en Asturië met de camper: Bilbao, Santander en Oviedo in 7 dagen",
+    "ru": "Кантабрия и Астурия на автодоме: Бильбао, Сантандер и Овьедо за 7 дней",
+    "uk": "Кантабрія та Астурія на автодомі: Більбао, Сантандер і Ов'єдо за 7 днів"
+  },
+  "portugal-norte": {
+    "es": "Ruta en autocaravana por Portugal desde Valencia: Lisboa, Oporto y el Duero en 11 días",
+    "en": "Portugal by motorhome from Valencia: Lisbon, Porto and the Douro in 11 days",
+    "de": "Portugal mit dem Wohnmobil ab Valencia: Lissabon, Porto und der Douro in 11 Tagen",
+    "it": "Portogallo in camper da Valencia: Lisbona, Porto e il Douro in 11 giorni",
+    "nl": "Portugal met de camper vanuit Valencia: Lissabon, Porto en de Douro in 11 dagen",
+    "ru": "Португалия на автодоме из Валенсии: Лиссабон, Порту и Дору за 11 дней",
+    "uk": "Португалія на автодомі з Валенсії: Лісабон, Порту і Дору за 11 днів"
+  },
+  "portugal-sur": {
+    "es": "El Algarve en autocaravana desde Valencia: Sevilla y el sur de Portugal en 8 días",
+    "en": "The Algarve by motorhome from Valencia: Seville and southern Portugal in 8 days",
+    "de": "Die Algarve mit dem Wohnmobil ab Valencia: Sevilla und Südportugal in 8 Tagen",
+    "it": "L'Algarve in camper da Valencia: Siviglia e il sud del Portogallo in 8 giorni",
+    "nl": "De Algarve met de camper vanuit Valencia: Sevilla en Zuid-Portugal in 8 dagen",
+    "ru": "Алгарве на автодоме из Валенсии: Севилья и юг Португалии за 8 дней",
+    "uk": "Алгарве на автодомі з Валенсії: Севілья і південь Португалії за 8 днів"
+  },
+  "andorra-francia": {
+    "es": "Andorra y el sur de Francia en autocaravana: 8 días desde Valencia",
+    "en": "Andorra and Southern France by Campervan: 8 Days from Valencia",
+    "de": "Andorra und Südfrankreich im Wohnmobil: 8 Tage ab Valencia",
+    "it": "Andorra e il sud della Francia in camper: 8 giorni da Valencia",
+    "nl": "Andorra en Zuid-Frankrijk met de camper: 8 dagen vanuit Valencia",
+    "ru": "Андорра и юг Франции на автодоме: 8 дней из Валенсии",
+    "uk": "Андорра і південь Франції на автодомі: 8 днів з Валенсії"
+  }
+}

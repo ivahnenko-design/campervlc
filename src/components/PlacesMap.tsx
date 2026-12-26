@@ -5,19 +5,15 @@ import {
   BookmarkCheck,
   ChevronDown,
   ChevronUp,
-  Droplet,
   ExternalLink,
   LocateFixed,
   Moon,
   Navigation,
-  Plug,
   Search,
   Share2,
   Star,
   Sun,
   Tent,
-  Toilet,
-  Waves,
   X,
 } from "lucide-react";
 import OSM_META from "@/data/osm-places-meta.json";
@@ -29,6 +25,7 @@ import { osmUrl, toPlace, type OsmPlace, type OsmRaw } from "@/lib/osm-places";
 import {
   CHIPS,
   ORIGINS,
+  ROUTE_NAMES,
   areasCovered,
   distanceFrom,
   found,
@@ -45,6 +42,9 @@ import {
   type Origin,
   type Sight,
 } from "@/lib/places-map";
+import { loadRouteLine, type RouteLine } from "@/lib/route-lines";
+import { along } from "@/lib/route-corridor";
+import { Badges } from "./PlaceBadges";
 import { PLACES_MAP_TEXT, areaNames, type PlacesMapText } from "./places-map-text";
 import { PLACES_TEXT, type PlacesText } from "./service-places-text";
 
@@ -180,6 +180,19 @@ const points = (items: { id: string; lat: number; lon: number; icon: string }[])
   })),
 });
 
+const routeData = (line: RouteLine["line"] | null) => ({
+  type: "FeatureCollection" as const,
+  features: line
+    ? [
+        {
+          type: "Feature" as const,
+          properties: {},
+          geometry: { type: "LineString" as const, coordinates: line },
+        },
+      ]
+    : [],
+});
+
 const ring =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const chip = (active: boolean) =>
@@ -247,6 +260,29 @@ export function PlacesMap({
     [osmRaw, t],
   );
 
+  // The line of the chosen route, loaded on its own when one is chosen.
+  const [route, setRoute] = useState<{ slug: string; data: RouteLine | null } | null>(null);
+  useEffect(() => {
+    const slug = state.r;
+    if (!slug) return;
+    let dead = false;
+    void loadRouteLine(slug)
+      .catch(() => null)
+      .then((data) => dead || setRoute({ slug, data }));
+    return () => {
+      dead = true;
+    };
+  }, [state.r]);
+  const loaded = state.r && route?.slug === state.r ? route : null;
+  const line = loaded?.data?.line ?? null;
+  /** Places and sights along the route, by id; empty until its line is there. */
+  const corridor = useMemo(() => {
+    if (!state.r) return null;
+    const all = line ? along([...SERVICE_PLACES, ...osm, ...sights], line) : [];
+    return new Map(all.map((x) => [x.p.id, x]));
+  }, [state.r, line, osm, sights]);
+  const routeName = state.r ? (ROUTE_NAMES[state.r as keyof typeof ROUTE_NAMES][lang] ?? "") : "";
+
   // Typing stays local and reaches the URL a moment later.
   const [q, setQ] = useState(state.q);
   const sent = useRef(state.q);
@@ -267,22 +303,24 @@ export function PlacesMap({
   const list = useMemo(() => {
     const only = savedOnly ? saved : null;
     const pool = withOsm<ServicePlace, OsmPlace>(SERVICE_PLACES, osm, osmOn, only);
-    return select<Place>(pool, { ...state, q }, { me, saved: only });
-  }, [state, q, me, savedOnly, saved, osm, osmOn]);
+    return select<Place>(pool, { ...state, q }, { me, saved: only, corridor });
+  }, [state, q, me, savedOnly, saved, osm, osmOn, corridor]);
   // With the OpenStreetMap places the list is long: shown 50 at a time.
   const [pages, setPages] = useState(1);
-  useEffect(() => setPages(1), [q, me, savedOnly, osmOn, state.from, state.filters.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => setPages(1), [q, me, savedOnly, osmOn, state.r, state.from, state.filters.join()]); // eslint-disable-line react-hooks/exhaustive-deps
   const rows = osmOn || list.length > SERVICE_PLACES.length ? list.slice(0, pages * PAGE) : list;
   const origin = distanceFrom(state.from, me);
   const near = useMemo(
     () =>
       state.sights && !savedOnly
         ? sights
-            .filter((s) => found(q, s.name))
-            .map((s) => ({ s, d: km(origin, s) }))
-            .sort((a, b) => a.d - b.d)
+            .filter((s) => found(q, s.name) && (!corridor || corridor.has(s.id)))
+            .map((s) => ({ s, d: corridor?.get(s.id)!.off ?? km(origin, s) }))
+            .sort((a, b) =>
+              corridor ? corridor.get(a.s.id)!.at - corridor.get(b.s.id)!.at : a.d - b.d,
+            )
         : [],
-    [state.sights, savedOnly, sights, q, origin],
+    [state.sights, savedOnly, sights, q, origin, corridor],
   );
 
   const place: Place | null = state.place
@@ -367,7 +405,15 @@ export function PlacesMap({
     free: pt.free,
     electricity: pt.electricity,
   };
-  const fromLabel = me ? pt.fromYou : t.fromBase(t.areas[state.from]);
+  const fromLabel = state.r
+    ? t.fromRoute
+    : me
+      ? pt.fromYou
+      : t.fromBase(t.areas[state.from]);
+  /** The open card may lie off the chosen route: then the distance is from the base, as usual. */
+  const onRoute = picked ? corridor?.get(picked.id) : undefined;
+  const pickedFrom =
+    state.r && !onRoute ? (me ? pt.fromYou : t.fromBase(t.areas[state.from])) : fromLabel;
 
   // ---------------------------------------------------------------- the map
 
@@ -448,6 +494,18 @@ export function PlacesMap({
           googleLook(map, lang);
           for (const k of Object.keys(COLOR) as Kind[])
             map.addImage(`pm-${k}`, badge(k), { pixelRatio: 2 });
+          map.addSource("pm-route", { type: "geojson", data: routeData(null) });
+          for (const [id, color, width] of [
+            ["pm-route-edge", "#0D1B2A", 7],
+            ["pm-route", "#F4A827", 3.5],
+          ] as const)
+            map.addLayer({
+              id,
+              type: "line",
+              source: "pm-route",
+              layout: { "line-cap": "round", "line-join": "round" },
+              paint: { "line-color": color, "line-width": width },
+            });
           map.addSource("pm-sights", { type: "geojson", data: points([]) });
           map.addSource("pm-places", {
             type: "geojson",
@@ -592,6 +650,20 @@ export function PlacesMap({
     source("pm-me")?.setData(points(me ? [{ id: "me", icon: "", ...me }] : []));
   }, [ready, me]);
 
+  // A chosen route is drawn and brought into view, unless a card is open.
+  useEffect(() => {
+    const map = mapRef.current;
+    const lib = libRef.current;
+    if (!ready || !map || !lib) return;
+    source("pm-route")?.setData(routeData(line));
+    if (!line || state.place) return;
+    const b = new lib.LngLatBounds();
+    line.forEach((p) => b.extend([p[0], p[1]]));
+    const phone = window.matchMedia(PHONE).matches;
+    const bottom = phone ? (box.current?.clientHeight ?? 0) * 0.4 : 40;
+    map.fitBounds(b, { padding: { top: 60, left: 40, right: 40, bottom }, maxZoom: 12 });
+  }, [ready, line]); // eslint-disable-line react-hooks/exhaustive-deps
+
   /** Keeps what we show above the phone's sheet. */
   const lift = (part: number): [number, number] => [
     0,
@@ -657,6 +729,21 @@ export function PlacesMap({
         <h1 className="font-display text-lg leading-snug text-foreground text-balance lg:text-2xl">
           {t.title(areas)}
         </h1>
+        {state.r && (
+          <p className="mt-1 flex items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 py-1 pl-3 pr-1 text-xs text-foreground lg:text-sm">
+            <span className="min-w-0 flex-1">
+              {t.alongRoute}: {routeName}
+            </span>
+            <button
+              type="button"
+              onClick={() => onChange({ r: null, place: null })}
+              aria-label={t.routeClear}
+              className={`shrink-0 rounded-full p-1.5 hover:text-primary ${ring}`}
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </p>
+        )}
         <div
           role="group"
           aria-label={t.filtersLabel}
@@ -792,8 +879,8 @@ export function PlacesMap({
                   </h2>
                   {unverified && <Unverified t={t} />}
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    {place ? placeLine(place, t, pt) : t.sight} · {distance(km(origin, picked))}{" "}
-                    {fromLabel}
+                    {place ? placeLine(place, t, pt) : t.sight} · {distance(onRoute?.off ?? km(origin, picked))}{" "}
+                    {pickedFrom}
                   </p>
                 </div>
                 <button
@@ -938,25 +1025,43 @@ export function PlacesMap({
             <p className="text-sm leading-relaxed text-muted-foreground">
               {t.intro(SERVICE_PLACES.length, areas)}
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <span>{t.from}</span>
-              {(Object.keys(ORIGINS) as Origin[]).map((o) => (
-                <button
-                  key={o}
-                  type="button"
-                  aria-pressed={!me && state.from === o}
-                  className={`${chip(!me && state.from === o)} px-2.5 py-1 text-xs`}
-                  onClick={() => {
-                    setMe(null);
-                    setLocating("");
-                    onChange({ from: o });
-                  }}
-                >
-                  {t.areas[o]}
-                </button>
-              ))}
-              {me && <span className="text-foreground">· {t.nearMe}</span>}
-            </div>
+            {!state.r && (
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <span>{t.from}</span>
+                {(Object.keys(ORIGINS) as Origin[]).map((o) => (
+                  <button
+                    key={o}
+                    type="button"
+                    aria-pressed={!me && state.from === o}
+                    className={`${chip(!me && state.from === o)} px-2.5 py-1 text-xs`}
+                    onClick={() => {
+                      setMe(null);
+                      setLocating("");
+                      onChange({ from: o });
+                    }}
+                  >
+                    {t.areas[o]}
+                  </button>
+                ))}
+                {me && <span className="text-foreground">· {t.nearMe}</span>}
+              </div>
+            )}
+            <label className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
+              <span className="shrink-0">{t.route}</span>
+              <select
+                value={state.r ?? ""}
+                onChange={(e) => onChange({ r: e.target.value || null, place: null })}
+                // 16px: smaller text makes iPhones zoom into the field.
+                className={`min-w-0 flex-1 truncate rounded-full border border-border/60 bg-surface px-3 py-1.5 text-base text-foreground lg:text-sm ${ring}`}
+              >
+                <option value="">{t.routeNo}</option>
+                {Object.entries(ROUTE_NAMES).map(([slug, name]) => (
+                  <option key={slug} value={slug}>
+                    {name[lang] ?? name.es}
+                  </option>
+                ))}
+              </select>
+            </label>
             <div className="mt-3 flex items-center justify-between gap-3">
               <h2 className="text-sm font-semibold text-foreground" aria-live="polite">
                 {t.count(list.length)}
@@ -984,11 +1089,29 @@ export function PlacesMap({
                 {osmStatus === "fail" ? t.osmFail : t.osmLoading}
               </p>
             )}
-            {list.length === 0 && (
+            {state.r && !line && (
+              <p
+                role="status"
+                className={`mt-2 text-sm ${loaded ? "text-amber-200" : "text-muted-foreground"}`}
+              >
+                {loaded ? t.routeFail : t.routeLoading}
+              </p>
+            )}
+            {list.length === 0 && (!state.r || line) && (
               <div className="mt-3 rounded-2xl border border-border/60 bg-surface p-4 text-sm text-foreground">
-                <p>{savedOnly && !saved.length ? t.savedEmpty : pt.none}</p>
-                <button type="button" onClick={reset} className={`${action} mt-3`}>
-                  {t.clear}
+                <p>
+                  {savedOnly && !saved.length
+                    ? t.savedEmpty
+                    : state.r && !filtered
+                      ? t.routeNone
+                      : pt.none}
+                </p>
+                <button
+                  type="button"
+                  onClick={state.r && !filtered ? () => onChange({ r: null, place: null }) : reset}
+                  className={`${action} mt-3`}
+                >
+                  {state.r && !filtered ? t.routeClear : t.clear}
                 </button>
               </div>
             )}
@@ -1124,57 +1247,6 @@ function OsmCredit() {
     >
       © OpenStreetMap contributors (ODbL)
     </a>
-  );
-}
-
-function Badges({ p, pt }: { p: Place; pt: PlacesText }) {
-  const tag = "inline-flex items-center gap-1 rounded-full border px-2 py-0.5";
-  const info = `${tag} border-sky-400/30 bg-sky-400/10 text-sky-200`;
-  const price =
-    p.overnight === "yes" && p.night !== null
-      ? p.night === 0
-        ? pt.free
-        : `${p.night} ${pt.perNight}`
-      : null;
-  return (
-    <p className="mt-1.5 flex flex-wrap gap-1 text-[11px]">
-      {p.overnight === "yes" && (
-        <span className={`${tag} border-emerald-400/30 bg-emerald-400/10 text-emerald-200`}>
-          <Moon className="h-3 w-3" /> {pt.night}
-        </span>
-      )}
-      {p.overnight === "day_only" && (
-        <span className={`${tag} border-amber-400/40 bg-amber-400/10 text-amber-200`}>
-          <Sun className="h-3 w-3" /> {pt.dayOnly}
-        </span>
-      )}
-      {p.overnight === "no" && (
-        <span className={`${tag} border-border/60 text-muted-foreground`}>{pt.noNight}</span>
-      )}
-      {p.water && (
-        <span className={info}>
-          <Droplet className="h-3 w-3" /> {pt.filters.water}
-        </span>
-      )}
-      {p.grey && (
-        <span className={info}>
-          <Waves className="h-3 w-3" /> {pt.filters.grey}
-        </span>
-      )}
-      {p.black && (
-        <span className={info}>
-          <Toilet className="h-3 w-3" /> {pt.filters.black}
-        </span>
-      )}
-      {p.electricity && (
-        <span className={info}>
-          <Plug className="h-3 w-3" /> {pt.electricity}
-        </span>
-      )}
-      {price && (
-        <span className={`${tag} border-primary/40 bg-primary/10 text-foreground`}>{price}</span>
-      )}
-    </p>
   );
 }
 
