@@ -176,6 +176,7 @@ function Day({
 
 function Plan({ plan, route, lang }: { plan: ThreeDayPlan; route: RouteLine; lang: LanguageCode }) {
   const { t } = useTranslation();
+  const router = useRouter();
   const camper = activeVehicles().find((v) => v.city.slug === plan.city);
   // The dates depend on today: filled in the browser only (the whole block is).
   const [dates] = useState(() => nextNights(DEFAULT_PICKUP_TIME));
@@ -183,7 +184,6 @@ function Plan({ plan, route, lang }: { plan: ThreeDayPlan; route: RouteLine; lan
   const legs = legsAlong(route.line, route.km, nights);
   if (!camper) return null;
   const shortDate = (iso: string) => iso.split("-").reverse().join(".");
-  const router = useRouter();
   /** More than the plan's three in high season: then the guest picks the dates. */
   const minNights = getMinNights(new Date(`${dates.start}T12:00:00`));
   const bookPath = `${camper.id === defaultVehicle()!.id ? "/" : `/?city=${camper.city.slug}`}#booking`;
