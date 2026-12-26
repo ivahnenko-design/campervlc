@@ -43,6 +43,10 @@ export const VEHICLES = [
     sesPickup: { direccion: "Camí del Ribàs, 23", codigoMunicipio: "46250", codigoPostal: "46026", provincia: "Valencia/València", municipio: "Valencia" },
     name: "McLouis Yearling 89G",
     capacity: 5,
+    // Metres. The technical sheet says 2.96 high without the roof air conditioner this camper
+    // has: the owner gives 3.28 with it. Length from the sheet (ficha técnica, F.6).
+    heightM: 3.28,
+    lengthM: 7.48,
     // Who gets this camper's bookings, cancellations and signed contracts.
     // "owner" is the company owner himself (OWNER_EMAIL / CONTRACT_OWNER_EMAIL).
     ownerKey: "owner",
@@ -85,6 +89,10 @@ export const VEHICLES = [
     model: "Boxlife 600 DQ Platinum Selection",
     name: "Knaus Boxlife 600 DQ",
     capacity: 4,
+    // Metres, from the technical sheet. The sheet says 2.84 high, "may grow to 2.92 with a
+    // roof air conditioner": 2.92 is taken, to be on the safe side.
+    heightM: 2.92,
+    lengthM: 5.998,
     ownerKey: "partner",
     yescapaIcalEnv: "YESCAPA_ICS_URL_ALC",
     contractPdfPath: "/contracts/contrato-v10-knaus.pdf", // own blank: Knaus header, 200 km, Alicante (build.py v10-knaus)

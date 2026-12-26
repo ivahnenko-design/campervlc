@@ -28,6 +28,9 @@ export interface Vehicle {
   sesPickup: { provincia: string; municipio: string; direccion: string; codigoMunicipio: string; codigoPostal: string } | null;
   name: string;
   capacity: number;
+  /** Metres; null while unknown. */
+  heightM: number | null;
+  lengthM: number | null;
   ownerKey: "owner" | "partner" | string;
   yescapaIcalEnv: string | null;
   contractPdfPath: string;
