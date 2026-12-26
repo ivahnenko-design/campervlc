@@ -54,7 +54,7 @@ function setup({ store = createMemoryUgcStore() } = {}) {
   const act = (body, email = "boss@example.com") => run(admin, { method: "POST", headers: as(email), query: {}, body });
   const decide = (item, decision = "approve", userId = userIdFor("anna@example.com")) =>
     act({ action: "ugc_decide", userId, id: item.id, decision });
-  return { store, get, post, pub, queue, act, decide, tick: (ms) => (clock += ms) };
+  return { store, ugc, get, post, pub, queue, act, decide, tick: (ms) => (clock += ms) };
 }
 
 const review = (over = {}) => ({ placeId: PLACE, lang: "es", rating: 5, text: "Agua limpia y sitio tranquilo.", ...over });
@@ -278,4 +278,54 @@ test("two submissions at once both count: the second write does not overwrite th
   assert.equal(b.code, 200);
   assert.equal((await s.get("mine", GUEST)).body.items.length, 2);
   assert.equal(s.store.sentCount(userIdFor("anna@example.com")), 2);
+});
+
+test("the daily run deletes rejected entries 12 months after the decision, and nothing else", async () => {
+  const s = setup();
+  const anna = userIdFor("anna@example.com");
+  const old = (await s.post("review", review())).body.item;
+  const approved = (await s.post("check", { placeId: PLACE, lang: "es" })).body.item;
+  const waiting = (await s.post("place", newPlace())).body.item;
+  await s.decide(old, "reject");
+  await s.decide(approved);
+  s.tick(2 * DAY);
+  const fresh = (await s.post("review", review(), OTHER)).body.item;
+  await s.decide(fresh, "reject", userIdFor("bob@example.com"));
+  const ids = async (id) => (await s.ugc.mine(id)).map((i) => i.id).sort();
+
+  s.tick(Date.parse("2027-12-25T09:00:00Z") - T0 - 2 * DAY); // an hour short of 12 months
+  assert.deepEqual(await s.ugc.purgeRejected(), { purged: 0, failed: 0 });
+  assert.equal((await ids(anna)).length, 3);
+
+  s.tick(2 * 3_600_000);
+  assert.deepEqual(await s.ugc.purgeRejected(), { purged: 1, failed: 0 });
+  assert.deepEqual(await ids(anna), [approved.id, waiting.id].sort());
+  assert.deepEqual(await ids(userIdFor("bob@example.com")), [fresh.id]);
+  assert.equal(s.store.sentCount(anna), 3, "the times of sending stay");
+  assert.equal((await s.pub()).checks[PLACE].name, "Anna");
+});
+
+test("the purge keeps a parallel write and goes on after a broken guest file", async () => {
+  const store = createMemoryUgcStore();
+  const s = setup({ store });
+  const anna = userIdFor("anna@example.com");
+  const old = (await s.post("review", review())).body.item;
+  await s.decide(old, "reject");
+  s.tick(400 * DAY);
+  const { getUser, saveUser, listUserIds } = store;
+  let raced = false;
+  store.saveUser = async (id, doc, etag) => {
+    if (!raced) {
+      raced = true;
+      await s.ugc.submit({ userId: anna, name: "Anna" }, "check", { placeId: PLACE, lang: "es" });
+    }
+    return saveUser(id, doc, etag);
+  };
+  store.listUserIds = async () => ["broken", ...(await listUserIds())];
+  store.getUser = async (id) => {
+    if (id === "broken") throw new Error("not JSON");
+    return getUser(id);
+  };
+  assert.deepEqual(await s.ugc.purgeRejected(), { purged: 1, failed: 1 });
+  assert.deepEqual((await s.ugc.mine(anna)).map((i) => i.kind), ["check"]);
 });

@@ -8,6 +8,8 @@ import { ContractError } from "./contracts.js";
 
 const PREFIX = process.env.PLACES_UGC_BLOB_PREFIX || "campervlc-places-ugc/";
 export const DAILY_LIMIT = 10;
+/** How long a rejected entry is kept (privacy policy). */
+const REJECTED_MONTHS = 12;
 const DAY_MS = 24 * 3_600_000;
 const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
 const KINDS = ["area", "camping", "service", "day_parking"];
@@ -170,6 +172,31 @@ export function createPlacesUgc({ store, knownIds = new Set(), now = () => Date.
 
   const api = {
     publicView,
+
+    /** Daily run: rejected entries go 12 months after the decision. Rejected ones are never public. */
+    async purgeRejected() {
+      const limit = new Date(now());
+      limit.setUTCMonth(limit.getUTCMonth() - REJECTED_MONTHS);
+      const expired = (i) => i.status === "rejected" && i.moderatedAt < limit.getTime();
+      let purged = 0;
+      let failed = 0;
+      for (const userId of await store.listUserIds()) {
+        // One broken guest file must not stop the others.
+        try {
+          if (!(await readDoc(userId)).items.some(expired)) continue;
+          const { result } = await mutate(userId, (d) => {
+            const before = d.items.length;
+            d.items = d.items.filter((i) => !expired(i));
+            return before - d.items.length;
+          });
+          purged += result;
+        } catch (err) {
+          failed += 1;
+          console.error("places-ugc purge failed for one guest:", err?.message);
+        }
+      }
+      return { purged, failed };
+    },
 
     async mine(userId) {
       checkUser(userId);
