@@ -130,11 +130,14 @@ export function RouteArticle({
   route,
   lang,
   byline,
+  afterDays,
   children,
 }: {
   route: RouteContent;
   lang: Lang;
   byline: string;
+  /** A block between the days and the tips. */
+  afterDays?: ReactNode;
   /** Links under the article. */
   children?: ReactNode;
 }) {
@@ -241,6 +244,8 @@ export function RouteArticle({
             </section>
           ))}
         </div>
+
+        {afterDays}
 
         {/* Tips */}
         {route.tips.length > 0 && (
