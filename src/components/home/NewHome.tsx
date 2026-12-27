@@ -145,7 +145,7 @@ function Dia({ cards }: Props) {
         <div className={`${WRAP} flex flex-col`}>
           <DateBar className="order-2 mt-6 rounded-3xl bg-white sm:relative sm:order-none sm:-mt-11 sm:shadow-[0_18px_40px_-18px_rgba(16,40,58,0.35)]" />
           <div className="mt-7 grid gap-4 sm:mt-12 sm:grid-cols-[1.5fr_1fr] sm:items-end sm:gap-10">
-            <h1 className="font-display text-[2.9rem] leading-[1.02] sm:text-7xl lg:text-[5.4rem]">
+            <h1 className="font-display text-[2.9rem] leading-[1.02] max-[359px]:text-[2.5rem] sm:text-7xl lg:text-[5.4rem]">
               <Keyword className="mb-2 text-muted-foreground" />
               {tx.wake}
             </h1>
@@ -243,10 +243,10 @@ function Carretera({ cards, days }: Props) {
                               {f.name}
                             </span>
                             <span className="mt-0.5 block text-muted-foreground">{f.line}</span>
+                            <span className="block text-sm text-muted-foreground">{f.covers}</span>
                           </span>
-                          <span className="shrink-0 text-right">
-                            <span className="block text-lg font-extrabold">{f.price}</span>
-                            <span className="block text-sm text-muted-foreground">{f.nights}</span>
+                          <span className="shrink-0 text-right text-lg font-extrabold">
+                            {f.price}
                           </span>
                           <ArrowRight
                             className="hidden h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 sm:block"

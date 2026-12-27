@@ -151,7 +151,7 @@ export function Navbar() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className={`flex items-center gap-2 ${fresh ? "max-[359px]:gap-1" : ""}`}>
             <LanguageSwitcher />
             {user?.staff && (
               <a
@@ -170,7 +170,7 @@ export function Navbar() {
               {t("nav.cta")}
             </a>
             <button
-              className={`grid place-items-center rounded-md border border-border/60 text-foreground ${fresh ? "h-11 w-11 lg:hidden" : "h-9 w-9 xl:hidden"}`}
+              className={`grid place-items-center rounded-md border border-border/60 text-foreground ${fresh ? "h-11 w-11 max-[359px]:w-8 lg:hidden" : "h-9 w-9 xl:hidden"}`}
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="menu"
             >
