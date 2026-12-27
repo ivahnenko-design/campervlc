@@ -63,6 +63,59 @@ export interface PlacesMapText {
   paid: string;
   maxHeight: string;
   maxLength: string;
+  guest: GuestText;
+}
+
+/** Guests' reviews, marks and places (PlaceGuestNotes.tsx). */
+export interface GuestText {
+  title: string;
+  checkedBy: string;
+  works: string;
+  broken: string;
+  checkButton: string;
+  reviewButton: string;
+  anonymous: string;
+  stars: (n: number) => string;
+  rating: string;
+  reviewText: string;
+  send: string;
+  sending: string;
+  cancel: string;
+  sent: string;
+  replaces: string;
+  errors: Record<
+    | "too_many"
+    | "links_not_allowed"
+    | "storage_unavailable"
+    | "bad_input"
+    | "login_required"
+    | "default",
+    string
+  >;
+  addPlace: string;
+  addedBy: string;
+  pickPoint: string;
+  outside: string;
+  myLocation: string;
+  locationFail: string;
+  point: string;
+  type: string;
+  name: string;
+  town: string;
+  night: string;
+  fee: string;
+  free: string;
+  priceEur: string;
+  description: string;
+  mine: string;
+  mineEmpty: string;
+  mineFail: string;
+  kinds: Record<"review" | "check" | "place", string>;
+  status: Record<"pending" | "approved" | "rejected", string>;
+  remove: string;
+  removeAll: string;
+  removeConfirm: string;
+  removeAllConfirm: string;
 }
 
 export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
@@ -133,6 +186,63 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "De pago",
     maxHeight: "Altura máxima",
     maxLength: "Longitud máxima",
+    guest: {
+      title: "De los viajeros",
+      checkedBy: "Comprobado por un viajero",
+      works: "Funciona",
+      broken: "No funciona",
+      checkButton: "Comprobado hoy",
+      reviewButton: "Dejar una opinión",
+      anonymous: "Viajero",
+      stars: (n) => `${n} de 5`,
+      rating: "Valoración",
+      reviewText: "Tu opinión (opcional)",
+      send: "Enviar",
+      sending: "Enviando…",
+      cancel: "Cancelar",
+      sent: "Enviado. Se verá cuando lo revisemos.",
+      replaces: "Si ya enviaste algo sobre este lugar, se sustituye.",
+      errors: {
+        too_many: "Has llegado al límite de envíos de hoy. Prueba mañana.",
+        links_not_allowed: "El texto no puede llevar enlaces ni correos.",
+        storage_unavailable: "Ahora no se puede guardar. Tu texto sigue aquí, prueba más tarde.",
+        bad_input: "Revisa los campos.",
+        login_required: "Vuelve a entrar en tu cuenta.",
+        default: "No se ha enviado. Comprueba la conexión e inténtalo de nuevo.",
+      },
+      addPlace: "Añadir un lugar",
+      addedBy: "Añadido por un viajero",
+      pickPoint: "Toca el mapa para marcar el punto.",
+      outside: "El punto tiene que estar en España.",
+      myLocation: "Mi ubicación",
+      locationFail: "Sin acceso a tu ubicación. Marca el punto en el mapa.",
+      point: "Punto",
+      type: "Tipo",
+      name: "Nombre",
+      town: "Pueblo",
+      night: "Se puede pasar la noche",
+      fee: "Pago",
+      free: "Gratis",
+      priceEur: "Precio por noche, €",
+      description: "Descripción breve",
+      mine: "Mis aportaciones",
+      mineEmpty: "Aún no has enviado nada.",
+      mineFail: "No se han podido cargar.",
+      kinds: {
+        review: "Opinión",
+        check: "Comprobación",
+        place: "Lugar nuevo",
+      },
+      status: {
+        pending: "En revisión",
+        approved: "Publicado",
+        rejected: "No publicado",
+      },
+      remove: "Borrar",
+      removeAll: "Borrar todas mis aportaciones",
+      removeConfirm: "¿Borrar esta aportación?",
+      removeAllConfirm: "¿Borrar todas tus aportaciones?",
+    },
   },
   en: {
     nav: "Map",
@@ -201,6 +311,63 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Paid",
     maxHeight: "Maximum height",
     maxLength: "Maximum length",
+    guest: {
+      title: "From travellers",
+      checkedBy: "Checked by a traveller",
+      works: "Works",
+      broken: "Does not work",
+      checkButton: "Checked today",
+      reviewButton: "Write a review",
+      anonymous: "Traveller",
+      stars: (n) => `${n} out of 5`,
+      rating: "Rating",
+      reviewText: "Your review (optional)",
+      send: "Send",
+      sending: "Sending…",
+      cancel: "Cancel",
+      sent: "Sent. It will appear after we check it.",
+      replaces: "If you already sent one for this place, it is replaced.",
+      errors: {
+        too_many: "You have reached today's limit. Try again tomorrow.",
+        links_not_allowed: "The text cannot contain links or email addresses.",
+        storage_unavailable: "We cannot save it right now. Your text is still here, try later.",
+        bad_input: "Check the fields.",
+        login_required: "Log in to your account again.",
+        default: "Not sent. Check your connection and try again.",
+      },
+      addPlace: "Add a place",
+      addedBy: "Added by a traveller",
+      pickPoint: "Tap the map to mark the point.",
+      outside: "The point has to be in Spain.",
+      myLocation: "My location",
+      locationFail: "No access to your location. Mark the point on the map.",
+      point: "Point",
+      type: "Type",
+      name: "Name",
+      town: "Town",
+      night: "Overnight stay allowed",
+      fee: "Payment",
+      free: "Free",
+      priceEur: "Price per night, €",
+      description: "Short description",
+      mine: "My contributions",
+      mineEmpty: "You have not sent anything yet.",
+      mineFail: "Could not load them.",
+      kinds: {
+        review: "Review",
+        check: "Check",
+        place: "New place",
+      },
+      status: {
+        pending: "Waiting for review",
+        approved: "Published",
+        rejected: "Not published",
+      },
+      remove: "Delete",
+      removeAll: "Delete all my contributions",
+      removeConfirm: "Delete this contribution?",
+      removeAllConfirm: "Delete all your contributions?",
+    },
   },
   de: {
     nav: "Karte",
@@ -269,6 +436,64 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Kostenpflichtig",
     maxHeight: "Maximale Höhe",
     maxLength: "Maximale Länge",
+    guest: {
+      title: "Von Reisenden",
+      checkedBy: "Von einem Reisenden geprüft",
+      works: "Funktioniert",
+      broken: "Funktioniert nicht",
+      checkButton: "Heute geprüft",
+      reviewButton: "Bewertung schreiben",
+      anonymous: "Gast",
+      stars: (n) => `${n} von 5`,
+      rating: "Bewertung",
+      reviewText: "Deine Bewertung (optional)",
+      send: "Senden",
+      sending: "Wird gesendet…",
+      cancel: "Abbrechen",
+      sent: "Gesendet. Es erscheint nach unserer Prüfung.",
+      replaces: "Hast du zu diesem Ort schon etwas gesendet, wird es ersetzt.",
+      errors: {
+        too_many: "Das Tageslimit ist erreicht. Versuch es morgen wieder.",
+        links_not_allowed: "Der Text darf keine Links oder E-Mail-Adressen enthalten.",
+        storage_unavailable:
+          "Speichern geht gerade nicht. Dein Text bleibt hier, versuch es später.",
+        bad_input: "Prüfe die Felder.",
+        login_required: "Melde dich erneut an.",
+        default: "Nicht gesendet. Prüfe die Verbindung und versuch es noch einmal.",
+      },
+      addPlace: "Ort hinzufügen",
+      addedBy: "Von einem Reisenden hinzugefügt",
+      pickPoint: "Tippe auf die Karte, um den Punkt zu setzen.",
+      outside: "Der Punkt muss in Spanien liegen.",
+      myLocation: "Mein Standort",
+      locationFail: "Kein Zugriff auf deinen Standort. Setze den Punkt auf der Karte.",
+      point: "Punkt",
+      type: "Art",
+      name: "Name",
+      town: "Ort",
+      night: "Übernachten erlaubt",
+      fee: "Bezahlung",
+      free: "Kostenlos",
+      priceEur: "Preis pro Nacht, €",
+      description: "Kurze Beschreibung",
+      mine: "Meine Beiträge",
+      mineEmpty: "Du hast noch nichts gesendet.",
+      mineFail: "Laden nicht möglich.",
+      kinds: {
+        review: "Bewertung",
+        check: "Prüfung",
+        place: "Neuer Ort",
+      },
+      status: {
+        pending: "Wird geprüft",
+        approved: "Veröffentlicht",
+        rejected: "Nicht veröffentlicht",
+      },
+      remove: "Löschen",
+      removeAll: "Alle meine Beiträge löschen",
+      removeConfirm: "Diesen Beitrag löschen?",
+      removeAllConfirm: "Alle deine Beiträge löschen?",
+    },
   },
   it: {
     nav: "Mappa",
@@ -337,6 +562,63 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "A pagamento",
     maxHeight: "Altezza massima",
     maxLength: "Lunghezza massima",
+    guest: {
+      title: "Dai viaggiatori",
+      checkedBy: "Verificato da un viaggiatore",
+      works: "Funziona",
+      broken: "Non funziona",
+      checkButton: "Verificato oggi",
+      reviewButton: "Scrivi una recensione",
+      anonymous: "Ospite",
+      stars: (n) => `${n} su 5`,
+      rating: "Voto",
+      reviewText: "La tua recensione (facoltativa)",
+      send: "Invia",
+      sending: "Invio…",
+      cancel: "Annulla",
+      sent: "Inviato. Comparirà dopo il nostro controllo.",
+      replaces: "Se hai già inviato qualcosa per questo luogo, viene sostituito.",
+      errors: {
+        too_many: "Hai raggiunto il limite di oggi. Riprova domani.",
+        links_not_allowed: "Il testo non può contenere link o indirizzi e-mail.",
+        storage_unavailable: "Ora non è possibile salvare. Il testo resta qui, riprova più tardi.",
+        bad_input: "Controlla i campi.",
+        login_required: "Accedi di nuovo al tuo account.",
+        default: "Non inviato. Controlla la connessione e riprova.",
+      },
+      addPlace: "Aggiungi un luogo",
+      addedBy: "Aggiunto da un viaggiatore",
+      pickPoint: "Tocca la mappa per segnare il punto.",
+      outside: "Il punto deve essere in Spagna.",
+      myLocation: "La mia posizione",
+      locationFail: "Nessun accesso alla tua posizione. Segna il punto sulla mappa.",
+      point: "Punto",
+      type: "Tipo",
+      name: "Nome",
+      town: "Paese",
+      night: "Si può pernottare",
+      fee: "Pagamento",
+      free: "Gratis",
+      priceEur: "Prezzo a notte, €",
+      description: "Breve descrizione",
+      mine: "I miei contributi",
+      mineEmpty: "Non hai ancora inviato nulla.",
+      mineFail: "Caricamento non riuscito.",
+      kinds: {
+        review: "Recensione",
+        check: "Verifica",
+        place: "Nuovo luogo",
+      },
+      status: {
+        pending: "In controllo",
+        approved: "Pubblicato",
+        rejected: "Non pubblicato",
+      },
+      remove: "Elimina",
+      removeAll: "Elimina tutti i miei contributi",
+      removeConfirm: "Eliminare questo contributo?",
+      removeAllConfirm: "Eliminare tutti i tuoi contributi?",
+    },
   },
   nl: {
     nav: "Kaart",
@@ -406,6 +688,63 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Betaald",
     maxHeight: "Maximale hoogte",
     maxLength: "Maximale lengte",
+    guest: {
+      title: "Van reizigers",
+      checkedBy: "Gecontroleerd door een reiziger",
+      works: "Werkt",
+      broken: "Werkt niet",
+      checkButton: "Vandaag gecontroleerd",
+      reviewButton: "Review schrijven",
+      anonymous: "Gast",
+      stars: (n) => `${n} van 5`,
+      rating: "Beoordeling",
+      reviewText: "Je review (niet verplicht)",
+      send: "Versturen",
+      sending: "Versturen…",
+      cancel: "Annuleren",
+      sent: "Verstuurd. Het verschijnt nadat wij het hebben gecontroleerd.",
+      replaces: "Heb je al iets over deze plek verstuurd, dan wordt het vervangen.",
+      errors: {
+        too_many: "Je hebt de limiet van vandaag bereikt. Probeer het morgen weer.",
+        links_not_allowed: "De tekst mag geen links of e-mailadressen bevatten.",
+        storage_unavailable: "Opslaan lukt nu niet. Je tekst blijft hier staan, probeer het later.",
+        bad_input: "Controleer de velden.",
+        login_required: "Log opnieuw in op je account.",
+        default: "Niet verstuurd. Controleer de verbinding en probeer het opnieuw.",
+      },
+      addPlace: "Plek toevoegen",
+      addedBy: "Toegevoegd door een reiziger",
+      pickPoint: "Tik op de kaart om het punt te zetten.",
+      outside: "Het punt moet in Spanje liggen.",
+      myLocation: "Mijn locatie",
+      locationFail: "Geen toegang tot je locatie. Zet het punt op de kaart.",
+      point: "Punt",
+      type: "Soort",
+      name: "Naam",
+      town: "Plaats",
+      night: "Overnachten toegestaan",
+      fee: "Betaling",
+      free: "Gratis",
+      priceEur: "Prijs per nacht, €",
+      description: "Korte omschrijving",
+      mine: "Mijn bijdragen",
+      mineEmpty: "Je hebt nog niets verstuurd.",
+      mineFail: "Laden is niet gelukt.",
+      kinds: {
+        review: "Review",
+        check: "Controle",
+        place: "Nieuwe plek",
+      },
+      status: {
+        pending: "Wordt gecontroleerd",
+        approved: "Gepubliceerd",
+        rejected: "Niet gepubliceerd",
+      },
+      remove: "Verwijderen",
+      removeAll: "Al mijn bijdragen verwijderen",
+      removeConfirm: "Deze bijdrage verwijderen?",
+      removeAllConfirm: "Al je bijdragen verwijderen?",
+    },
   },
   ru: {
     nav: "Карта",
@@ -474,6 +813,64 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Платно",
     maxHeight: "Максимальная высота",
     maxLength: "Максимальная длина",
+    guest: {
+      title: "От гостей",
+      checkedBy: "Проверено гостем",
+      works: "Работает",
+      broken: "Не работает",
+      checkButton: "Проверено сегодня",
+      reviewButton: "Оставить отзыв",
+      anonymous: "Гость",
+      stars: (n) => `${n} из 5`,
+      rating: "Оценка",
+      reviewText: "Ваш отзыв (необязательно)",
+      send: "Отправить",
+      sending: "Отправляем…",
+      cancel: "Отмена",
+      sent: "Отправлено. Появится после нашей проверки.",
+      replaces: "Если вы уже отправляли это для этого места, прежнее заменится.",
+      errors: {
+        too_many: "Лимит отправок на сегодня исчерпан. Попробуйте завтра.",
+        links_not_allowed: "В тексте не должно быть ссылок и адресов почты.",
+        storage_unavailable:
+          "Сейчас не получается сохранить. Текст остался здесь, попробуйте позже.",
+        bad_input: "Проверьте поля.",
+        login_required: "Войдите в аккаунт ещё раз.",
+        default: "Не отправлено. Проверьте связь и попробуйте снова.",
+      },
+      addPlace: "Добавить место",
+      addedBy: "Добавлено гостем",
+      pickPoint: "Нажмите на карту, чтобы отметить точку.",
+      outside: "Точка должна быть в Испании.",
+      myLocation: "Моё место",
+      locationFail: "Нет доступа к местоположению. Отметьте точку на карте.",
+      point: "Точка",
+      type: "Тип",
+      name: "Название",
+      town: "Город",
+      night: "Можно ночевать",
+      fee: "Оплата",
+      free: "Бесплатно",
+      priceEur: "Цена за ночь, €",
+      description: "Короткое описание",
+      mine: "Мои отметки",
+      mineEmpty: "Вы пока ничего не отправляли.",
+      mineFail: "Не удалось загрузить.",
+      kinds: {
+        review: "Отзыв",
+        check: "Проверка",
+        place: "Новое место",
+      },
+      status: {
+        pending: "Ждёт проверки",
+        approved: "Опубликовано",
+        rejected: "Не опубликовано",
+      },
+      remove: "Удалить",
+      removeAll: "Удалить все мои отметки",
+      removeConfirm: "Удалить эту отметку?",
+      removeAllConfirm: "Удалить все ваши отметки?",
+    },
   },
   uk: {
     nav: "Карта",
@@ -542,6 +939,63 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Платно",
     maxHeight: "Максимальна висота",
     maxLength: "Максимальна довжина",
+    guest: {
+      title: "Від гостей",
+      checkedBy: "Перевірено гостем",
+      works: "Працює",
+      broken: "Не працює",
+      checkButton: "Перевірено сьогодні",
+      reviewButton: "Залишити відгук",
+      anonymous: "Гість",
+      stars: (n) => `${n} з 5`,
+      rating: "Оцінка",
+      reviewText: "Ваш відгук (необов'язково)",
+      send: "Надіслати",
+      sending: "Надсилаємо…",
+      cancel: "Скасувати",
+      sent: "Надіслано. З'явиться після нашої перевірки.",
+      replaces: "Якщо ви вже надсилали це для цього місця, попереднє заміниться.",
+      errors: {
+        too_many: "Ліміт надсилань на сьогодні вичерпано. Спробуйте завтра.",
+        links_not_allowed: "У тексті не повинно бути посилань і адрес пошти.",
+        storage_unavailable: "Зараз не вдається зберегти. Текст залишився тут, спробуйте пізніше.",
+        bad_input: "Перевірте поля.",
+        login_required: "Увійдіть в акаунт ще раз.",
+        default: "Не надіслано. Перевірте зв'язок і спробуйте знову.",
+      },
+      addPlace: "Додати місце",
+      addedBy: "Додано гостем",
+      pickPoint: "Натисніть на карту, щоб позначити точку.",
+      outside: "Точка має бути в Іспанії.",
+      myLocation: "Моє місце",
+      locationFail: "Немає доступу до місцезнаходження. Позначте точку на карті.",
+      point: "Точка",
+      type: "Тип",
+      name: "Назва",
+      town: "Місто",
+      night: "Можна ночувати",
+      fee: "Оплата",
+      free: "Безкоштовно",
+      priceEur: "Ціна за ніч, €",
+      description: "Короткий опис",
+      mine: "Мої позначки",
+      mineEmpty: "Ви ще нічого не надсилали.",
+      mineFail: "Не вдалося завантажити.",
+      kinds: {
+        review: "Відгук",
+        check: "Перевірка",
+        place: "Нове місце",
+      },
+      status: {
+        pending: "Чекає перевірки",
+        approved: "Опубліковано",
+        rejected: "Не опубліковано",
+      },
+      remove: "Видалити",
+      removeAll: "Видалити всі мої позначки",
+      removeConfirm: "Видалити цю позначку?",
+      removeAllConfirm: "Видалити всі ваші позначки?",
+    },
   },
 };
 

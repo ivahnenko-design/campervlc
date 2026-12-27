@@ -619,26 +619,27 @@
    "lat": 39.18724,
    "lon": -1.07629,
    "kind": "area",
-   "water": null,
+   "water": true,
    "grey": true,
    "black": true,
    "electricity": false,
    "overnight": "yes",
    "night": 0,
    "service": 0,
-   "url": null,
+   "url": "https://www.jalance.es/pagina/parking-autocaravanas",
    "sources": [
+    "https://www.jalance.es/pagina/parking-autocaravanas",
     "https://www.openstreetmap.org/way/560649165"
    ],
-   "checked": "2026-12-04",
+   "checked": "2026-12-27",
    "note": {
-    "es": "Parada de unas 12 plazas en el Valle de Ayora-Cofrentes. Que sea gratuita y tenga vaciado consta solo en OpenStreetMap: confírmalo al llegar.",
-    "en": "Stop with about 12 places in the Ayora-Cofrentes valley. That it is free and has a dump station comes from OpenStreetMap only: confirm on arrival.",
-    "de": "Stellplatz mit etwa 12 Plätzen im Tal von Ayora-Cofrentes. Dass er gratis ist und eine Entsorgung hat, steht nur in OpenStreetMap: vor Ort prüfen.",
-    "it": "Sosta da circa 12 posti nella Valle di Ayora-Cofrentes. Che sia gratuita e con scarico risulta solo da OpenStreetMap: verifica all'arrivo.",
-    "nl": "Camperplaats met circa 12 plekken in de vallei van Ayora-Cofrentes. Dat hij gratis is en een loospunt heeft, staat alleen in OpenStreetMap: check ter plaatse.",
-    "ru": "Стоянка примерно на 12 мест в долине Айора-Кофрентес. То, что она бесплатная и со сливом, указано только в OpenStreetMap: проверьте на месте.",
-    "uk": "Стоянка приблизно на 12 місць у долині Айора-Кофрентес. Те, що вона безкоштовна і зі зливом, вказано лише в OpenStreetMap: перевірте на місці."
+    "es": "Área asfaltada del Ayuntamiento junto a la piscina, en el Valle de Ayora-Cofrentes. Agua y vaciado, máximo 48 horas, sin toldo ni mesas. Los catálogos la dan como gratuita.",
+    "en": "Tarmac area run by the town hall next to the swimming pool, in the Ayora-Cofrentes valley. Water and waste disposal, 48 hours maximum, no awning or tables. Directories list it as free.",
+    "de": "Asphaltierter Stellplatz der Gemeinde neben dem Schwimmbad im Tal von Ayora-Cofrentes. Wasser und Entsorgung, höchstens 48 Stunden, ohne Markise und Tische. In Verzeichnissen steht er als kostenlos.",
+    "it": "Area asfaltata del Comune accanto alla piscina, nella Valle di Ayora-Cofrentes. Acqua e scarico, massimo 48 ore, senza tendalino né tavoli. Le guide la danno come gratuita.",
+    "nl": "Geasfalteerde camperplaats van de gemeente naast het zwembad, in de vallei van Ayora-Cofrentes. Water en afvoer, maximaal 48 uur, zonder luifel of tafels. In campergidsen staat hij als gratis.",
+    "ru": "Асфальтированная стоянка мэрии у бассейна, в долине Айора-Кофрентес. Вода и слив, максимум 48 часов, без маркизы и столов. В каталогах указана как бесплатная.",
+    "uk": "Асфальтована стоянка мерії біля басейну, у долині Айора-Кофрентес. Вода та злив, щонайбільше 48 годин, без маркізи й столів. У каталогах зазначена як безкоштовна."
    }
   },
   {

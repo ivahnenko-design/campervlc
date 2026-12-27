@@ -2,6 +2,7 @@
 //  - ?scope=auth   guest accounts: email code, Google, passkeys, session (see _lib/auth-handlers.js)
 //  - ?scope=import Yescapa booking emails from the owner's Gmail script (x-import-key)
 //  - ?scope=admin&view=register  rental register for the police (RD 933/2021), incl. Stripe card data
+//  - ?scope=places places and reviews added by guests on /mapa (see _lib/places-ugc-handlers.js)
 //  - ?scope=promo  is a promo code valid? -> { pct } (the codes themselves never reach the browser)
 //  - ?scope=admin  staff (site account in ADMIN_EMAILS / MANAGER_EMAILS, see _lib/staff.js)
 //                  or the legacy x-admin-token header: contracts, bookings, Yescapa imports
@@ -11,6 +12,7 @@
 import { contractHandlers } from "./_lib/contract-wire.js";
 import { actaHandler } from "./_lib/acta-wire.js";
 import { authHandler } from "./_lib/auth-wire.js";
+import { placesHandler } from "./_lib/places-ugc-wire.js";
 import { promoPctAt } from "../shared/promo-codes.js";
 import { createPhotoHandler } from "./_lib/fleet.js";
 import { createImportHandler } from "./_lib/yescapa-import.js";
@@ -26,6 +28,7 @@ function promoHandler(req, res) {
 
 export default function handler(req, res) {
   if (req.query?.scope === "auth") return authHandler(req, res);
+  if (req.query?.scope === "places") return placesHandler(req, res);
   if (req.query?.scope === "photo") return photoHandler(req, res);
   if (req.query?.scope === "promo") return promoHandler(req, res);
   if (req.query?.scope === "import") return importHandler(req, res);

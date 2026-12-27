@@ -893,5 +893,89 @@
     "type": "end"
    }
   ]
+ },
+ "valencia-interior": {
+  "stops": [
+   {
+    "name": "Valencia",
+    "lon": -0.3763,
+    "lat": 39.4699,
+    "day": 1
+   },
+   {
+    "name": "Coves de Sant Josep",
+    "lon": -0.25021,
+    "lat": 39.82351,
+    "day": 1
+   },
+   {
+    "name": "Chelva",
+    "lon": -0.9961,
+    "lat": 39.7498,
+    "day": 2
+   },
+   {
+    "name": "Hecu Camping, Tuéjar",
+    "lon": -1.04381,
+    "lat": 39.78144,
+    "day": 2
+   },
+   {
+    "name": "Peña Cortada",
+    "lon": -0.97086,
+    "lat": 39.75082,
+    "day": 3,
+    "via": false
+   },
+   {
+    "name": "Chelva (vuelta)",
+    "lon": -0.9961,
+    "lat": 39.7498,
+    "shape": true
+   },
+   {
+    "name": "A-3",
+    "lon": -0.7195,
+    "lat": 39.4715,
+    "shape": true
+   },
+   {
+    "name": "Requena",
+    "lon": -1.08879,
+    "lat": 39.48728,
+    "shape": true
+   },
+   {
+    "name": "Jalance",
+    "lon": -1.07629,
+    "lat": 39.18724,
+    "day": 3
+   },
+   {
+    "name": "Embarcadero de Cofrentes",
+    "lon": -1.0336,
+    "lat": 39.2416,
+    "day": 4
+   },
+   {
+    "name": "Bellús",
+    "lon": -0.48035,
+    "lat": 38.94097,
+    "day": 4
+   },
+   {
+    "name": "Xàtiva",
+    "lon": -0.5147,
+    "lat": 38.995,
+    "day": 5
+   },
+   {
+    "name": "Valencia",
+    "lon": -0.3763,
+    "lat": 39.4699,
+    "day": 5,
+    "type": "end"
+   }
+  ]
  }
 }

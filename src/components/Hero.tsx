@@ -13,7 +13,7 @@ export const SLOGAN = "Rent. Retreat. Repeat.";
 /** dy: vertical label nudge in map px, for stops that sit almost on top of each other. */
 type Stop = { name: string; lat: number; lng: number; side?: "l" | "r"; dy?: number };
 type HeroRoute = {
-  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10" | "r11" | "r12" | "r13" | "r14";
+  id: "r1" | "r2" | "r3" | "r4" | "r5" | "r6" | "r7" | "r8" | "r9" | "r10" | "r11" | "r12" | "r13" | "r14" | "r15";
   slug: string;
   /** Nights used for the "whole trip from" price; null = no fixed trip (festivals). */
   nights: number | null;
@@ -75,6 +75,21 @@ const ROUTES: HeroRoute[] = [
       { name: "Águilas", lat: 37.41, lng: -1.58, side: "l" },
       { name: "Mojácar", lat: 37.14, lng: -1.85, side: "l" },
       { name: "Cabo de Gata", lat: 36.72, lng: -2.19, side: "l" },
+    ],
+  },
+  {
+    id: "r15",
+    slug: "valencia-interior",
+    nights: 4,
+    path: true,
+    photo: "/images/routes/valencia-interior-hero-map.jpg",
+    photoCredit: "Falconaumanni · CC BY-SA 3.0",
+    stops: [
+      { name: "Valencia", lat: 39.47, lng: -0.38 },
+      { name: "La Vall d'Uixó", lat: 39.82, lng: -0.23 },
+      { name: "Chelva", lat: 39.75, lng: -1.0, side: "l" },
+      { name: "Cofrentes", lat: 39.23, lng: -1.06, side: "l" },
+      { name: "Xàtiva", lat: 38.99, lng: -0.52 },
     ],
   },
   {
@@ -293,6 +308,7 @@ const CARD_PHOTO: Record<HeroRoute["id"], string> = {
   r12: "/images/routes/toledo-avila-segovia-hero.jpg",
   r13: "/images/routes/provincia-alicante-hero.jpg",
   r14: "/images/routes/alicante-cabo-de-gata-hero.jpg",
+  r15: "/images/routes/valencia-interior-hero.jpg",
 };
 
 export function Hero() {

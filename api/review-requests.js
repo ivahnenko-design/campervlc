@@ -9,6 +9,7 @@ import { buildCommentEmail, createReviewAnswerHandler, runReviewRequests } from 
 import { ownerTo } from "./_lib/vehicles.js";
 import { vehicleOf } from "../shared/vehicles.js";
 import { createContractStore, runDocsPurge } from "./_lib/contracts.js";
+import { createPlacesUgc, createUgcStore } from "./_lib/places-ugc.js";
 import { runSesChecks, sesClientFromEnv } from "./_lib/ses.js";
 import { sendSesProblemEmail } from "./_lib/contract-email.js";
 import { getSigningProvider } from "./_lib/signing-provider.js";
@@ -62,6 +63,14 @@ export default async function handler(req, res) {
     } catch (err) {
       console.error("docs-purge failed:", err.message);
     }
+    // Same daily run: delete rejected guest places and reviews past their retention (privacy policy).
+    let ugc = null;
+    try {
+      ugc = await createPlacesUgc({ store: createUgcStore() }).purgeRejected();
+      console.log("places-ugc-purge:", JSON.stringify(ugc));
+    } catch (err) {
+      console.error("places-ugc-purge failed:", err.message);
+    }
     // Same daily run: how the Interior Ministry processed the rentals reported after signing.
     let mir = null;
     try {
@@ -70,7 +79,7 @@ export default async function handler(req, res) {
     } catch (err) {
       console.error("ses-checks failed:", err.message);
     }
-    return res.status(200).json({ ...result, contracts, docs, mir });
+    return res.status(200).json({ ...result, contracts, docs, ugc, mir });
   } catch (err) {
     console.error("review-requests failed:", err.message);
     return res.status(500).json({ error: "failed" });

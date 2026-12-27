@@ -56,6 +56,40 @@ const RELATED_LINKS: Partial<Record<string, { path: string; text: Record<Lang, s
       ru: "Выезжаете из Аликанте? Посмотрите маршрут на 6 дней вдоль моря и через Сьерра-де-Мариола.",
       uk: "Вирушаєте з Аліканте? Подивіться маршрут на 6 днів уздовж моря та через Сьєрра-де-Маріола.",
     },
+  }, {
+    path: "/rutas/valencia-interior",
+    text: {
+      es: "¿Prefieres montaña? Mira la ruta de 5 días por el interior de Valencia.",
+      en: "Prefer the mountains? See the 5-day route through inland Valencia.",
+      de: "Lieber Berge? Sieh dir die 5-Tage-Route durchs Hinterland von Valencia an.",
+      it: "Preferisci la montagna? Guarda l'itinerario di 5 giorni nell'entroterra di Valencia.",
+      nl: "Liever de bergen in? Bekijk de route van 5 dagen door het binnenland van Valencia.",
+      ru: "Больше нравятся горы? Посмотрите маршрут на 5 дней по внутренней Валенсии.",
+      uk: "Більше подобаються гори? Подивіться маршрут на 5 днів внутрішньою Валенсією.",
+    },
+  }],
+  "valencia-interior": [{
+    path: "/rutas/costa-blanca",
+    text: {
+      es: "¿Prefieres mar? Mira la ruta por la Costa Blanca desde Valencia.",
+      en: "Prefer the sea? See the Costa Blanca route from Valencia.",
+      de: "Lieber ans Meer? Sieh dir die Route an der Costa Blanca ab Valencia an.",
+      it: "Preferisci il mare? Guarda l'itinerario sulla Costa Blanca da Valencia.",
+      nl: "Liever naar zee? Bekijk de route langs de Costa Blanca vanuit Valencia.",
+      ru: "Больше нравится море? Посмотрите маршрут по Коста-Бланке из Валенсии.",
+      uk: "Більше подобається море? Подивіться маршрут Коста-Бланкою з Валенсії.",
+    },
+  }, {
+    path: "/guias/pernoctar-autocaravana-normas",
+    text: {
+      es: "Antes de salir, lee las normas para pernoctar en autocaravana en España.",
+      en: "Before you leave, read the rules for overnight stays in a motorhome in Spain.",
+      de: "Lies vor der Abfahrt die Regeln für das Übernachten im Wohnmobil in Spanien.",
+      it: "Prima di partire, leggi le regole per pernottare in camper in Spagna.",
+      nl: "Lees voor vertrek de regels voor overnachten met de camper in Spanje.",
+      ru: "Перед поездкой прочитайте правила ночёвки на автодоме в Испании.",
+      uk: "Перед поїздкою прочитайте правила ночівлі на автодомі в Іспанії.",
+    },
   }],
   "provincia-alicante": [{
     path: "/rutas/alicante-cabo-de-gata",
