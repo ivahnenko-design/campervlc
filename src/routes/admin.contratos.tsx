@@ -28,6 +28,7 @@ import { StatsScreen, type StatsFilter } from "@/components/admin/StatsScreen";
 import { ArticlesScreen } from "@/components/admin/ArticlesScreen";
 import { mayLeave } from "@/components/admin/site-editing";
 import { CampersScreen } from "@/components/admin/CampersScreen";
+import { DesignScreen } from "@/components/admin/DesignScreen";
 import { FinanceScreen, type FinanceFilter } from "@/components/admin/FinanceScreen";
 import { GuestReviews } from "@/components/admin/GuestReviews";
 import { GuestPlacesScreen } from "@/components/admin/GuestPlacesScreen";
@@ -1248,6 +1249,7 @@ function Admin() {
     );
   }
   if (section === "campers") return inShell(<CampersScreen api={api} />, true);
+  if (section === "design") return inShell(<DesignScreen api={api} />, true);
   if (section === "articles") return inShell(<ArticlesScreen api={api} />, true);
   if (section === "register") {
     return inShell(
@@ -1498,6 +1500,12 @@ function Admin() {
                 {me?.role === "owner" && (
                   <a href="#finance" className={rowLink}>
                     <span className="font-semibold">Финансы</span>
+                    <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+                  </a>
+                )}
+                {me?.role === "owner" && (
+                  <a href="#design" className={rowLink}>
+                    <span className="font-semibold">Дизайн сайта</span>
                     <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
                   </a>
                 )}

@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { PhotoIndex } from "@/components/PhotoIndex";
+import { useDesign } from "@/lib/design";
 import { guidesUi } from "@/data/guides-ui";
 import { fetchGuideList } from "@/lib/content.functions";
 import {
@@ -43,6 +45,21 @@ export const Route = createFileRoute("/guias/")({
 function GuidesIndex() {
   const { lang, guides } = Route.useLoaderData();
   const ui = guidesUi(lang);
+  const design = useDesign();
+  if (design !== "actual")
+    return (
+      <div className="bg-background text-foreground min-h-screen">
+        <Navbar />
+        <PhotoIndex
+          kind="guias"
+          home={ui.breadcrumbHome}
+          title={ui.indexTitle}
+          description={ui.indexDescription}
+          items={guides.map((r) => ({ slug: r.slug, title: r.h1, text: r.metaDescription, image: r.image }))}
+        />
+        <Footer />
+      </div>
+    );
   return (
     <div className="bg-background text-foreground min-h-screen">
       <Navbar />

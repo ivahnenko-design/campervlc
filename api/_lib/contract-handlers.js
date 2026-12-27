@@ -3,6 +3,7 @@
 // signed PDF) and the guest endpoint behind /sign/:token (read, email code, sign).
 // Dependencies are injected so tests run without Blob, Resend or the network.
 import { articleView, articlesView, changeArticle, cleanArticleTranslation } from "./articles.js";
+import { changeDesign, designView } from "./design.js";
 import { changeFleet, cleanTranslationRequest, fleetView, savePhoto } from "./fleet.js";
 import { madridInstant } from "./contract-auto.js";
 import {
@@ -239,6 +240,7 @@ export function createContractHandlers({
   translateArticle = null, // translateArticleTexts
   placesUgc = null, // createPlacesUgc(): places and reviews added by guests on /mapa
   fleet = null, // createFleetStore(): photos and texts of the camper cards
+  design = null, // createDesignStore(): which look the public site wears
   translate = null, // (russian texts) => the same texts in the 7 site languages
   sendInvoice = null, // (invoice, pdf, target, { sendId }) => Promise
   onSigned = async () => {}, // (signedContract) => Promise, after the PDF is stored
@@ -437,6 +439,11 @@ export function createContractHandlers({
           if (!owner) return forbidden(res);
           if (!fleet) return reply(res, 503, { error: "Not configured", code: "fleet_off" });
           return reply(res, 200, await fleetView(fleet, req.query.vehicle));
+        }
+        if (req.query?.view === "design") {
+          if (!owner) return forbidden(res);
+          if (!design) return reply(res, 503, { error: "Not configured", code: "design_off" });
+          return reply(res, 200, await designView(design));
         }
         if (req.query?.view === "articles" || req.query?.view === "article") {
           if (!owner) return forbidden(res);
@@ -809,6 +816,12 @@ export function createContractHandlers({
         if (["fleet_draft", "fleet_publish", "fleet_undo"].includes(action)) {
           return reply(res, 200, await changeFleet(fleet, body, { nowMs: now(), by: staff.email || "admin-token" }));
         }
+      }
+      // The look of the public site («Дизайн»).
+      if (action === "design_set") {
+        if (!owner) return forbidden(res);
+        if (!design) return reply(res, 503, { error: "Not configured", code: "design_off" });
+        return reply(res, 200, await changeDesign(design, body, { nowMs: now(), by: staff.email || "admin-token" }));
       }
       // Guides and routes («Статьи»).
       if (typeof action === "string" && action.startsWith("article_")) {

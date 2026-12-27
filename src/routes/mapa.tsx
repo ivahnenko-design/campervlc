@@ -85,7 +85,7 @@ function MapPage() {
   return (
     <div className="bg-background text-foreground min-h-screen">
       <Navbar />
-      <main>
+      <main className="dark-island bg-background text-foreground">
         <PlacesMap lang={lang} state={state} onChange={onChange} />
       </main>
       <Footer />
