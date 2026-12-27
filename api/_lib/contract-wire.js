@@ -39,6 +39,7 @@ import { loadBlockedDates } from "./availability.js";
 import { createFinanceStore } from "./finance.js";
 import { createArticleStore, translateArticleTexts } from "./articles.js";
 import { placesUgc } from "./places-ugc-wire.js";
+import { createDesignStore } from "./design.js";
 import { createFleetStore, translateTexts } from "./fleet.js";
 import { readInvoice } from "./invoice-read.js";
 import { createInvoiceStore, sendInvoiceEmail } from "./invoices.js";
@@ -95,6 +96,7 @@ export const contractHandlers = createContractHandlers({
   placesUgc,
   translateArticle: process.env.ANTHROPIC_API_KEY ? (request) => translateArticleTexts(request) : null,
   fleet: createFleetStore(),
+  design: createDesignStore(),
   translate: process.env.ANTHROPIC_API_KEY ? (texts) => translateTexts(texts) : null,
   sendInvoice: sendInvoiceEmail,
   loadBasePdf,

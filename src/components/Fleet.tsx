@@ -160,7 +160,7 @@ const EQUIP_ICON: Record<string, React.ReactNode> = {
   child: <Baby className="h-4 w-4" />,
 };
 
-function SpecModal({ camper, view, onClose }: { camper: Camper; view: CardView; onClose: () => void }) {
+export function SpecModal({ camper, view, onClose }: { camper: Camper; view: CardView; onClose: () => void }) {
   const vt = useCamperText(camper);
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm" onClick={onClose}>
@@ -178,7 +178,7 @@ function SpecModal({ camper, view, onClose }: { camper: Camper; view: CardView; 
           <X className="h-4 w-4" />
         </button>
         <div className="p-6 sm:p-8">
-          <h3 className="font-display text-3xl text-foreground">{camper.name}</h3>
+          <h3 className="font-display text-3xl text-foreground [[data-design]_&]:pr-8">{camper.name}</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             {vt("capacity", { n: camper.capacity })} · {camper.location}
           </p>

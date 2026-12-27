@@ -13,6 +13,7 @@ import {
   MapPin,
   Menu,
   Newspaper,
+  Palette,
   Settings,
   Star,
 } from "lucide-react";
@@ -26,6 +27,7 @@ export type Section =
   | "finance"
   | "campers"
   | "articles"
+  | "design"
   | "stats"
   | "register"
   | "reviews"
@@ -42,6 +44,7 @@ const EXTRA = [
   { id: "stats", label: "Статистика", Icon: ChartColumn },
   { id: "campers", label: "Автодома", Icon: Caravan },
   { id: "articles", label: "Статьи", Icon: Newspaper },
+  { id: "design", label: "Дизайн", Icon: Palette },
   { id: "register", label: "Журнал МВД", Icon: FileText },
   { id: "reviews", label: "Оценки гостей", Icon: Star },
   { id: "places-ugc", label: "Места от гостей", Icon: MapPin },
@@ -49,7 +52,7 @@ const EXTRA = [
 ] as const;
 /** The sidebar and the drop-down list show every section by name. */
 const SECTIONS = [...MAIN, ...EXTRA];
-export const OWNER_ONLY: Section[] = ["finance", "stats", "campers", "articles", "places-ugc"];
+export const OWNER_ONLY: Section[] = ["finance", "stats", "campers", "articles", "design", "places-ugc"];
 /** Money, its statistics and the texts of the site are for the owner only. */
 const sectionsFor = (owner: boolean) => SECTIONS.filter((s) => owner || !OWNER_ONLY.includes(s.id));
 /** Four buttons fit the phone's bottom bar: the rest is behind "Еще". */

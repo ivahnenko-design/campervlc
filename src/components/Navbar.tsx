@@ -13,6 +13,8 @@ import { DEFAULT_LANGUAGE, hrefWithLanguage, normalizeLanguage } from "@/i18n/la
 import { LoginDialog } from "./LoginDialog";
 import { BrandMark } from "./BrandMark";
 import { loadAuth, logout, openLogin, useAuth } from "@/lib/auth";
+import { routesUi } from "@/data/routes-index-ui";
+import { useDesign } from "@/lib/design";
 
 const SECTIONS = ["fleet", "booking", "routes", "reviews", "faq", "contact"] as const;
 
@@ -61,7 +63,10 @@ export function Navbar() {
   const guidesLabel = guidesUi(normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE).label;
   const mapLabel = PLACES_MAP_TEXT[normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE].nav;
   const [scrolled, setScrolled] = useState(false);
-  const linkTone = scrolled
+  // The new designs: the menu never lies on a photo and has five links instead of nine.
+  const fresh = useDesign() !== "actual";
+  const solid = scrolled || fresh;
+  const linkTone = solid
     ? "text-muted-foreground"
     : "text-foreground/90 [text-shadow:0_1px_6px_rgba(0,0,0,0.7)]";
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -92,7 +97,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled || mobileOpen
+        solid || mobileOpen
           ? "bg-background/95 backdrop-blur-xl border-b border-border/60"
           : "bg-gradient-to-b from-black/70 via-black/35 to-transparent"
       }`}
@@ -110,8 +115,13 @@ export function Navbar() {
             </span>
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap">
-            {SECTIONS.map((s) => (
+          <nav className={`hidden ${fresh ? "lg:flex [&>a]:text-base" : "xl:flex"} items-center gap-4 2xl:gap-6 whitespace-nowrap`}>
+            {fresh && (
+              <Link to="/rutas" className={`text-base hover:text-foreground transition-colors ${linkTone}`}>
+                {routesUi(normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE).label}
+              </Link>
+            )}
+            {(fresh ? (["fleet"] as const) : SECTIONS).map((s) => (
               <a
                 key={s}
                 href={hrefWithLanguage(`/#${s}`, i18n.language)}
@@ -141,7 +151,7 @@ export function Navbar() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className={`flex items-center gap-2 ${fresh ? "max-[359px]:gap-1" : ""}`}>
             <LanguageSwitcher />
             {user?.staff && (
               <a
@@ -160,7 +170,7 @@ export function Navbar() {
               {t("nav.cta")}
             </a>
             <button
-              className="xl:hidden grid h-9 w-9 place-items-center rounded-md border border-border/60 text-foreground"
+              className={`grid place-items-center rounded-md border border-border/60 text-foreground ${fresh ? "h-11 w-11 max-[359px]:w-8 lg:hidden" : "h-9 w-9 xl:hidden"}`}
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="menu"
             >
@@ -170,8 +180,17 @@ export function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="xl:hidden pb-4 flex flex-col gap-1 max-h-[calc(100dvh-6.25rem)] overflow-y-auto">
-            {SECTIONS.map((s) => (
+          <div className={`${fresh ? "lg:hidden [&>a]:min-h-11 [&>a]:text-base" : "xl:hidden"} pb-4 flex flex-col gap-1 max-h-[calc(100dvh-6.25rem)] overflow-y-auto`}>
+            {fresh && (
+              <Link
+                to="/rutas"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-surface/70"
+              >
+                {routesUi(normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE).label}
+              </Link>
+            )}
+            {(fresh ? (["fleet"] as const) : SECTIONS).map((s) => (
               <a
                 key={s}
                 href={hrefWithLanguage(`/#${s}`, i18n.language)}

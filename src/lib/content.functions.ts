@@ -6,6 +6,7 @@
 //
 // The head (title, description, canonical, hreflang, JSON-LD) of these pages is built
 // here too, from the same data, and handed to head() through the loader data.
+import { DEFAULT_DESIGN, isDesign } from "../../shared/site-design.js";
 import { createServerFn } from "@tanstack/react-start";
 import {
   DEFAULT_LANGUAGE,
@@ -83,6 +84,10 @@ const T = { es, en, de, it, nl, ru, uk } as const;
  * paints in it without waiting for the stylesheet: Archivo for Latin scripts,
  * Roboto Condensed for the Cyrillic title (Archivo has no Cyrillic). src/fonts.css.
  */
+const FONT_FILE = {
+  dia: { latin: "/fonts/onest-v11-latin.woff2", cyrillic: "/fonts/onest-v11-cyrillic.woff2" },
+  carretera: { latin: "/fonts/overpass-v19-latin.woff2", cyrillic: "/fonts/overpass-v19-cyrillic.woff2" },
+};
 const HERO_FONT: Record<LanguageCode, string> = {
   es: "/fonts/archivo-v25-latin-900.woff2",
   en: "/fonts/archivo-v25-latin-900.woff2",
@@ -94,9 +99,16 @@ const HERO_FONT: Record<LanguageCode, string> = {
 };
 
 export const fetchHomeHead = createServerFn({ method: "GET" })
-  .validator(validateLang)
-  .handler(({ data: { lang } }): { lang: LanguageCode; head: PageHead } => {
+  .validator((data: { lang: LanguageCode; design?: string }) => ({
+    ...validateLang(data),
+    design: isDesign(data.design) ? data.design : DEFAULT_DESIGN,
+  }))
+  .handler(({ data: { lang, design } }): { lang: LanguageCode; head: PageHead } => {
     const { title, description } = T[lang].meta;
+    const font =
+      design === "dia" || design === "carretera"
+        ? FONT_FILE[design][lang === "ru" || lang === "uk" ? "cyrillic" : "latin"]
+        : HERO_FONT[lang];
     const url = lang === DEFAULT_LANGUAGE ? `${SITE}/` : `${SITE}/?${LANGUAGE_QUERY_PARAM}=${lang}`;
     const faq = T[lang].faq as Record<string, string>;
     // FAQPage data in the page's language: the same questions the FAQ section shows.
@@ -123,7 +135,7 @@ export const fetchHomeHead = createServerFn({ method: "GET" })
         ],
         scripts: [{ type: "application/ld+json", children: JSON.stringify(faqSchema) }],
         links: [
-          { rel: "preload", as: "font", type: "font/woff2", href: HERO_FONT[lang], crossOrigin: "anonymous" },
+          { rel: "preload", as: "font", type: "font/woff2", href: font, crossOrigin: "anonymous" },
           { rel: "canonical", href: url },
           ...alternates((l) => (l === DEFAULT_LANGUAGE ? `${SITE}/` : `${SITE}/?${LANGUAGE_QUERY_PARAM}=${l}`)),
         ],
@@ -169,10 +181,18 @@ const META = contentMeta as {
   images: Record<string, { width: number; height: number } | undefined>;
 };
 
+/** Photo of an article in the lists of the new designs. */
+export interface ArticleImage {
+  src: string;
+  credit?: string;
+  creditUrl?: string;
+}
+
 export interface GuideLink {
   slug: string;
   h1: string;
   metaDescription: string;
+  image?: ArticleImage;
 }
 
 export interface GuidePageData {
@@ -190,7 +210,9 @@ async function guideLinks(lang: LanguageCode): Promise<GuideLink[]> {
   return GUIDE_SLUGS.map((slug) => {
     const now = published(slug, lang);
     const g = getGuide(lang, slug)!;
+    const photo = guidePhoto(g.heroImage);
     return {
+      image: photo && { src: photo.src, credit: photo.credit, creditUrl: photo.creditUrl },
       slug,
       h1: now?.title ?? g.h1,
       metaDescription: now?.metaDescription ?? g.metaDescription,
@@ -330,6 +352,7 @@ export interface RouteLink {
   slug: string;
   title: string;
   metaDescription: string;
+  image?: ArticleImage;
 }
 
 export interface RoutePageData {
@@ -347,6 +370,9 @@ async function routeLinks(lang: Lang): Promise<RouteLink[]> {
   return ROUTE_PAGES.map((r) => {
     const now = published(r.slug, lang);
     return {
+      image: r.heroImage
+        ? { src: r.heroImage, credit: r.heroImageCredit, creditUrl: r.heroImageCreditUrl }
+        : undefined,
       slug: r.slug,
       title: now?.title ?? r.heroTitle[lang] ?? r.heroTitle.es,
       metaDescription:
@@ -467,6 +493,31 @@ export const fetchRouteList = createServerFn({ method: "GET" })
     lang,
     routes: await routeLinks(lang),
   }));
+
+/** The first days of the Costa Blanca route, for the home page of the design «Дорожный». */
+export interface DayPhoto {
+  title: string;
+  image: string;
+  alt: string;
+}
+export const fetchRouteDays = createServerFn({ method: "GET" })
+  .validator(validateLang)
+  .handler(async ({ data: { lang } }): Promise<DayPhoto[]> => {
+    const slug = "costa-blanca";
+    const code = ROUTE_PAGES.find((r) => r.slug === slug);
+    if (!code) return [];
+    const edited = await publishedArticle(slug);
+    const route = edited ? routeFromArticle(edited.content, code) : code;
+    // A photo with a licence line would need its credit here: the route's own photos do not.
+    return route.days
+      .filter((d) => d.image && !d.imageCredit)
+      .slice(0, 3)
+      .map((d) => ({
+        title: d.title[lang] ?? d.title.es,
+        image: d.image!,
+        alt: d.altText?.[lang] ?? d.altText?.es ?? "",
+      }));
+  });
 
 // ─── The admin ("Статьи") ────────────────────────────────────────────────────
 

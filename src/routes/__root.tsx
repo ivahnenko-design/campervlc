@@ -17,6 +17,10 @@ import { PRICES } from "../../shared/pricing.js";
 import { LanguageSuggestion } from "../components/LanguageSuggestion";
 import { StickyBookButton } from "@/components/StickyBookButton";
 import { CookieBanner } from "../components/CookieBanner";
+import { DesignPreviewBar } from "../components/DesignPreviewBar";
+import { fetchDesign } from "@/lib/design.functions";
+import { designOfRoot, useDesign } from "@/lib/design";
+import { DEFAULT_DESIGN, keepsDefault, type SiteDesign } from "../../shared/site-design.js";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import {
   getI18nForLanguage,
@@ -26,6 +30,14 @@ import {
   readStoredLanguage,
   resolveLanguage,
 } from "../i18n";
+
+/** The bar of the phone's browser takes the colour of the page. */
+const THEME_COLOR: Record<SiteDesign, string> = {
+  actual: "#0f1b2d",
+  noche: "#0f1b2d",
+  dia: "#ffffff",
+  carretera: "#f3f5f7",
+};
 
 function NotFoundComponent() {
   return (
@@ -96,7 +108,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     return lang && lang !== "es" ? { lang } : {};
   },
   search: { middlewares: [retainSearchParams(["lang"])] },
-  head: () => ({
+  // Which look the site wears («Дизайн» in the admin). Read once per visit, with the page.
+  loader: () => fetchDesign().catch(() => ({ design: DEFAULT_DESIGN, preview: false })),
+  staleTime: Infinity,
+  head: ({ loaderData, matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -111,7 +126,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:description", content: "Alquila nuestra autocaravana McLouis para hasta 5 personas desde 99 €/noche. Menaje, gas y seguro a todo riesgo incluidos. Reserva online en minutos. Valencia, España." },
       { property: "og:image", content: "https://campervlc.com/images/og-home.jpg" },
       { name: "twitter:image", content: "https://campervlc.com/images/og-home.jpg" },
-      { name: "theme-color", content: "#0f1b2d" },
+      {
+        name: "theme-color",
+        content: THEME_COLOR[keepsDefault(matches.at(-1)?.pathname ?? "") ? DEFAULT_DESIGN : designOfRoot(loaderData)],
+      },
     ],
     scripts: [
       // Consent mode first: Google tags set no cookies until the visitor accepts
@@ -219,9 +237,10 @@ function RootShell({ children }: { children: ReactNode }) {
   // Resolved from the request on the server and from <html lang> on the client,
   // so the server markup and the first client render always agree.
   const lang = resolveLanguage();
+  const design = useDesign();
 
   return (
-    <html lang={lang}>
+    <html lang={lang} data-design={design === DEFAULT_DESIGN ? undefined : design}>
       <head>
         <Head />
       </head>
@@ -247,6 +266,7 @@ function RootComponent() {
         <LanguageSuggestion />
         <StickyBookButton />
         <CookieBanner />
+        <DesignPreviewBar />
       </QueryClientProvider>
     </I18nextProvider>
   );

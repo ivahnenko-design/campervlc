@@ -7,6 +7,8 @@ import { LinkedText } from "@/components/LinkedText";
 import { RouteMap, hasRouteMap } from "@/components/RouteMap";
 import type { Lang, RouteContent } from "@/data/routes-content";
 import { hrefWithLanguage } from "@/i18n/language";
+import { useDesign } from "@/lib/design";
+import { RouteHero, RouteDays } from "@/components/RouteFresh";
 
 // Anchor text of the link back to the home page: the rental query people search in each language.
 const HOME_ANCHOR: Record<Lang, string> = {
@@ -200,10 +202,17 @@ export function RouteArticle({
   const t = <T extends Record<Lang, string>>(field: T): string =>
     field[lang] ?? field.es;
   const alicante = FROM_ALICANTE.has(route.slug) ? (ALICANTE_CTA[lang] ?? ALICANTE_CTA.es) : null;
+  const design = useDesign();
+  const fresh = design !== "actual";
+  // The new designs keep the reading column narrow and the map after the days.
+  const column = fresh ? "mx-auto max-w-3xl" : "";
+  const map = <RouteMap slug={route.slug} lang={lang} />;
 
   return (
     <>
+      {fresh && <RouteHero route={route} lang={lang} byline={byline} />}
       {/* Hero */}
+      {!fresh && (
       <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 border-b border-border/40">
         <div className="mx-auto w-full px-4 sm:px-6 lg:w-[90%] lg:px-0">
           <Link
@@ -230,9 +239,10 @@ export function RouteArticle({
           </p>
         </div>
       </section>
+      )}
 
       {/* Hero photo */}
-      {route.heroImage ? (
+      {fresh ? null : route.heroImage ? (
         <div className="relative w-full aspect-[16/6] overflow-hidden border-b border-border/40">
           <Img
             src={route.heroImage}
@@ -256,18 +266,20 @@ export function RouteArticle({
         </div>
       )}
 
-      <main className="mx-auto w-full px-4 sm:px-6 lg:w-[90%] lg:px-0 py-16 sm:py-24">
+      <main className={fresh ? "mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8" : "mx-auto w-full px-4 sm:px-6 lg:w-[90%] lg:px-0 py-16 sm:py-24"}>
 
         {/* Intro */}
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-16 max-w-3xl">
+        <p className={`text-base sm:text-lg text-muted-foreground leading-relaxed ${fresh ? "mb-12" : "mb-16"} max-w-3xl ${column}`}>
           <LinkedText text={t(route.intro)} lang={lang} />
         </p>
 
         {/* Interactive map: route line, stops, motorhome areas, water and waste points */}
-        <RouteMap slug={route.slug} lang={lang} />
+        {!fresh && map}
+        {fresh && <RouteDays route={route} lang={lang} line={design === "carretera"} />}
+        {fresh && <div className="dark-island mt-14 overflow-hidden rounded-xl bg-background text-foreground [&>section]:mb-0 [&>section]:p-4 sm:[&>section]:p-6">{map}</div>}
 
         {/* Day-by-day */}
-        <div className="space-y-20">
+        {!fresh && <div className="space-y-20">
           {route.days.map((day, i) => (
             <section key={i}>
               <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-4">
@@ -299,10 +311,18 @@ export function RouteArticle({
               )}
             </section>
           ))}
-        </div>
+        </div>}
 
-        {afterDays}
+        {/* The place badges are drawn for a dark page, like the map above. */}
+        {fresh && afterDays ? (
+          <div className="dark-island mt-14 rounded-xl bg-background p-4 text-foreground sm:p-6 [&>section]:mt-0">
+            {afterDays}
+          </div>
+        ) : (
+          afterDays
+        )}
 
+        <div className={column}>
         {/* Tips */}
         {route.tips.length > 0 && (
           <section className="mt-20">
@@ -356,6 +376,8 @@ export function RouteArticle({
           </section>
         )}
 
+        </div>
+
         {/* CTA */}
         <div className="mt-20 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/5 via-surface to-coral/5 p-8 sm:p-12 text-center">
           <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">
@@ -397,7 +419,7 @@ export function RouteArticle({
 }
 
 /** Attribution line for CC BY / BY-SA photos. */
-function PhotoCredit({ text, href, overlay }: { text: string; href?: string; overlay?: boolean }) {
+export function PhotoCredit({ text, href, overlay }: { text: string; href?: string; overlay?: boolean }) {
   const cls = overlay
     ? "absolute bottom-2 right-3 rounded bg-background/70 px-2 py-0.5 text-[11px] text-foreground/80 backdrop-blur"
     : "mt-2 text-right text-[11px] text-muted-foreground";

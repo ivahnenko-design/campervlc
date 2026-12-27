@@ -11,6 +11,7 @@ import { SLOGAN } from "./Hero";
 import { guidesUi } from "@/data/guides-ui";
 import { PLACES_MAP_TEXT } from "./places-map-text";
 import { DEFAULT_LANGUAGE, normalizeLanguage } from "@/i18n/language";
+import { useDesign } from "@/lib/design";
 import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
 
 export function Footer() {
@@ -18,8 +19,10 @@ export function Footer() {
   const { t, i18n } = useTranslation();
   const lang = normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE;
   const guidesLabel = guidesUi(lang).label;
+  const design = useDesign();
+  const brand = design === "dia" || design === "carretera" ? "brand-panel text-foreground" : "";
   return (
-    <footer className="border-t border-border/60 bg-background py-12">
+    <footer className={`border-t border-border/60 bg-background py-12 ${brand}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3 items-start">
           <div>

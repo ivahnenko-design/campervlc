@@ -32,13 +32,14 @@
   --color-amber-glow: var(--amber-glow);
   --color-coral: var(--coral);
   --color-surface: var(--surface);
-  --font-display: "Playfair Display", serif;
-  --font-sans: "Inter", "Inter Fallback", sans-serif;
-  --font-mono: "DM Mono", monospace;
-  --font-poster: "Archivo", "Roboto Condensed", "Inter", sans-serif;
+  --font-display: var(--site-display);
+  --font-sans: var(--site-sans);
+  --font-mono: var(--site-mono);
+  --font-poster: var(--site-poster);
 }
 
-:root {
+/* .dark-island: a part of a light page that stays dark (the maps are drawn in dark colours). */
+:root, .dark-island {
   --radius: 0.75rem;
   /* Brand palette */
   --background: oklch(0.18 0.04 250);          /* #0D1B2A midnight navy */
@@ -50,6 +51,7 @@
   --popover-foreground: oklch(0.95 0.01 80);
   --primary: oklch(0.78 0.16 70);              /* #F4A827 sunset amber */
   --primary-foreground: oklch(0.18 0.04 250);
+  --primary-text: var(--primary);
   --amber-glow: oklch(0.85 0.18 75);
   --coral: oklch(0.66 0.18 35);                /* #E05C3A terracotta */
   --secondary: oklch(0.28 0.04 250);
@@ -65,6 +67,120 @@
   --ring: oklch(0.78 0.16 70);
 }
 
+/* ── Designs of the site («Дизайн» in the admin) ──────────────────────────────
+   <html data-design> is set in __root.tsx; without it the page is the one below untouched. */
+:root {
+  --site-sans: "Inter", "Inter Fallback", sans-serif;
+  --site-display: "Playfair Display", serif;
+  --site-poster: "Archivo", "Roboto Condensed", "Inter", sans-serif;
+  --site-mono: "DM Mono", monospace;
+}
+
+[data-design="noche"] {
+  --site-display: "Archivo", "Roboto Condensed", "Inter", sans-serif;
+  --site-mono: var(--site-sans);
+}
+[data-design="dia"] {
+  --site-sans: "Onest", "Inter Fallback", sans-serif;
+  --background: #ffffff;
+  --foreground: #10283a;
+  --surface: #eaf4f9;
+  --muted-foreground: #4c6474;
+  --primary-foreground: #10283a;
+  --primary-text: #0a5f86;
+  --secondary: #dcebf3;
+  --border: #b9d0dc;
+  --cta-radius: 1rem;
+}
+[data-design="carretera"] {
+  --site-sans: "Overpass", "Inter Fallback", sans-serif;
+  --background: #f3f5f7;
+  --foreground: #14202b;
+  --surface: #ffffff;
+  --muted-foreground: #4a5a68;
+  --primary-foreground: #14202b;
+  --primary-text: #0b4a9e;
+  --secondary: #e3e8ed;
+  --border: #b4c0ca;
+  --cta-radius: 0.5rem;
+}
+[data-design="dia"], [data-design="carretera"] {
+  --site-display: var(--site-sans);
+  --site-poster: var(--site-sans);
+  --site-mono: var(--site-sans);
+  --primary: #f4a827;
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --accent-foreground: #ffffff;
+  --coral: #b23c1b;
+  --accent: #b23c1b;
+  --destructive: #b91c1c;
+  --input: var(--border);
+  --ring: var(--primary-text);
+  /* Pale status colours are for a dark page: here they have to be dark to be read. */
+  --color-emerald-200: #065f46;
+  --color-emerald-300: #065f46;
+  --color-emerald-400: #047857;
+  --color-emerald-500: #047857;
+  --color-green-500: #15803d;
+  --color-amber-200: #7c4a03;
+  --color-sky-200: #075985;
+  --color-rose-300: #9f1239;
+  --color-rose-500: #be123c;
+}
+[data-design] .dark-island {
+  --color-emerald-200: oklch(90.5% 0.093 164.15);
+  --color-emerald-300: oklch(84.5% 0.143 164.978);
+  --color-emerald-400: oklch(76.5% 0.177 163.223);
+  --color-emerald-500: oklch(69.6% 0.17 162.48);
+  --color-green-500: oklch(72.3% 0.219 149.579);
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+  --color-sky-200: oklch(90.1% 0.058 230.902);
+  --color-rose-300: oklch(81% 0.117 11.638);
+  --color-rose-500: oklch(64.5% 0.246 16.439);
+}
+/* Footer and road sign of the light designs: white on the brand colour. */
+.brand-panel {
+  --foreground: #ffffff;
+  --muted-foreground: #dbe7f3;
+  --primary-text: #ffc04d;
+  --surface: transparent;
+}
+[data-design="dia"] .brand-panel { --background: #10283a; --border: #45596a; }
+[data-design="carretera"] .brand-panel { --background: #0b4a9e; --border: #7fa3d3; }
+
+@layer components {
+  [data-design] :is(h1, h2, h3, h4, .font-display) { text-wrap: balance; }
+  [data-design="noche"] :is(h1, h2, h3, h4, .font-display) { font-weight: 900; font-stretch: 78%; letter-spacing: -0.01em; }
+  [data-design="noche"] h1 { text-transform: uppercase; }
+  [data-design="dia"] :is(h1, h2, h3, h4, .font-display) { font-weight: 700; letter-spacing: -0.03em; }
+  [data-design="carretera"] :is(h1, h2, h3, h4, .font-display) { font-weight: 800; letter-spacing: -0.015em; }
+}
+:is([data-design="dia"], [data-design="carretera"]) :is(a, button:not([role="radio"])).bg-primary.rounded-full { border-radius: var(--cta-radius); }
+:is([data-design="dia"], [data-design="carretera"]) .glow-amber { box-shadow: none; }
+:is([data-design="dia"], [data-design="carretera"]) #booking .font-mono-num.text-primary { filter: none; }
+[data-design] .text-muted-foreground\/80 { color: var(--muted-foreground); }
+/* Amber words on a light page cannot be read: there they are blue (--primary-text). */
+:is([data-design="dia"], [data-design="carretera"]) :is(
+  .text-primary, .text-primary\/80, .text-primary\/60, .hover\:text-primary:hover,
+  .group:hover .group-hover\:text-primary, .marker\:text-primary\/70 li::marker
+) { color: var(--primary-text); }
+:is([data-design="dia"], [data-design="carretera"]) .lucide-star.text-primary { color: var(--primary); }
+:is([data-design="dia"], [data-design="carretera"]) .season-cell:is(:hover, [aria-expanded="true"]) { box-shadow: 0 0 0 2px var(--foreground); }
+/* Guides: lines of a comfortable length; photos, maps and lists keep the width. */
+[data-design] article > :is(h1, p), [data-design] article > section:not(#lista) > :is(h2, p, ul) { max-width: 50rem; }
+/* The sections the new home page takes from the old one stand closer together. */
+.home-shared > section { padding-block: 4rem; }
+/* A link to a section stops below the fixed menu. */
+.home-shared > section:not(#booking) { scroll-margin-top: 4rem; }
+@media (min-width: 640px) { .home-shared > section { padding-block: 5rem; } }
+/* The strip of season prices belongs to the calendar above it. */
+.home-shared > section.max-w-5xl { max-width: 80rem; padding-top: 0; }
+
 .dark {
   --background: oklch(0.18 0.04 250);
   --foreground: oklch(0.95 0.01 80);
@@ -76,15 +192,15 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: var(--font-sans);
+    font-family: var(--site-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1, h2, h3, h4 { font-family: var(--site-display); letter-spacing: -0.02em; }
 }
 
-@utility font-display { font-family: var(--font-display); }
-@utility font-poster { font-family: var(--font-poster); font-stretch: 78%; font-weight: 900; letter-spacing: -0.01em; }
-@utility font-mono-num { font-family: var(--font-mono); font-feature-settings: "tnum"; }
+@utility font-display { font-family: var(--site-display); }
+@utility font-poster { font-family: var(--site-poster); font-stretch: 78%; font-weight: 900; letter-spacing: -0.01em; }
+@utility font-mono-num { font-family: var(--site-mono); font-feature-settings: "tnum"; }
 
 @utility text-balance { text-wrap: balance; }
 
