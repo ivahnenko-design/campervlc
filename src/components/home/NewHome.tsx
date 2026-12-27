@@ -8,7 +8,6 @@ import type { FleetContent } from "../../../shared/fleet-content.js";
 import type { SiteDesign } from "../../../shared/site-design.js";
 import type { DayPhoto } from "@/lib/content.functions";
 import { REVIEWS } from "@/data/reviews";
-import { FROM_NIGHT } from "@/data/route-cards";
 import { DEFAULT_LANGUAGE, normalizeLanguage } from "@/i18n/language";
 import { BookingCalendar } from "@/components/BookingCalendar";
 import { SeasonStrip } from "@/components/SeasonStrip";
@@ -28,8 +27,10 @@ import {
   Rating,
   RouteCard,
   RouteTile,
+  RoutesMap,
   WRAP,
   featuredRoutes,
+  useCityTop,
   useRouteFacts,
 } from "./parts";
 
@@ -43,18 +44,19 @@ export function NewHome({ design, ...props }: Props & { design: SiteDesign }) {
 
 /** The search phrase is part of the H1 in every design. */
 function Keyword({ className = "" }: { className?: string }) {
-  const { t } = useTranslation();
+  const { keyword } = useCityTop();
   return (
     <span
       className={`block font-sans text-base font-semibold normal-case tracking-normal [font-stretch:100%] ${className}`}
     >
-      {t("hero.h1Keyword")}
+      {keyword}
     </span>
   );
 }
 
 function Noche({ cards }: Props) {
   const { t, i18n } = useTranslation();
+  const top = useCityTop();
   const tx = homeText(i18n.language);
   const [big, ...rest] = featuredRoutes;
   return (
@@ -75,16 +77,16 @@ function Noche({ cards }: Props) {
           <div className="flex min-h-[29rem] max-w-[34rem] flex-col pt-6 sm:min-h-[36rem] sm:justify-center sm:pb-10 sm:pt-0">
             <h1 className="font-display text-[2.7rem] leading-[0.98] sm:text-7xl lg:text-[5.4rem]">
               <Keyword className="mb-3" />
-              {t("hero.question")}
+              {top.question}
             </h1>
             <div className="hidden sm:block">
-              <p className="mt-5 text-lg">{t("hero.fromNight", FROM_NIGHT)}</p>
+              <p className="mt-5 text-lg">{top.fromNight}</p>
               <Rating />
             </div>
           </div>
           <DateBar className="rounded-xl" />
           <div className="mt-4 sm:hidden">
-            <p>{t("hero.fromNight", FROM_NIGHT)}</p>
+            <p>{top.fromNight}</p>
             <Rating />
           </div>
         </div>
@@ -95,6 +97,7 @@ function Noche({ cards }: Props) {
           <Heading title={t("routes.title")} note={tx.priceNote}>
             <AllRoutes />
           </Heading>
+          <RoutesMap className="mt-8" />
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
             <RouteTile
               route={big}
@@ -128,6 +131,7 @@ function Noche({ cards }: Props) {
 
 function Dia({ cards }: Props) {
   const { t, i18n } = useTranslation();
+  const top = useCityTop();
   const tx = homeText(i18n.language);
   return (
     <>
@@ -150,7 +154,7 @@ function Dia({ cards }: Props) {
               {tx.wake}
             </h1>
             <div>
-              <p className="text-lg text-muted-foreground">{t("hero.fromNight", FROM_NIGHT)}</p>
+              <p className="text-lg text-muted-foreground">{top.fromNight}</p>
               <Rating />
             </div>
           </div>
@@ -179,6 +183,7 @@ function Dia({ cards }: Props) {
           <Heading title={t("routes.title")} note={tx.priceNote}>
             <AllRoutes />
           </Heading>
+          <RoutesMap className="mt-8" />
           <div className="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {featuredRoutes.map((r) => (
               <RouteCard
@@ -200,6 +205,7 @@ function Dia({ cards }: Props) {
 
 function Carretera({ cards, days }: Props) {
   const { t, i18n } = useTranslation();
+  const top = useCityTop();
   const tx = homeText(i18n.language);
   const facts = useRouteFacts();
   return (
@@ -209,7 +215,7 @@ function Carretera({ cards, days }: Props) {
           <div className="grid gap-4 sm:grid-cols-[1.5fr_1fr] sm:items-end sm:gap-10">
             <h1 className="font-display text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl">
               <Keyword className="mb-2 text-muted-foreground" />
-              {t("hero.question")}
+              {top.question}
             </h1>
             <div>
               <p className="text-lg text-muted-foreground">{tx.chooseRoute}</p>
@@ -304,6 +310,7 @@ function Carretera({ cards, days }: Props) {
               </ol>
             </>
           )}
+          <RoutesMap className={days.length > 0 ? "mt-12" : ""} />
           <OtherRoutes />
         </div>
       </section>

@@ -1,8 +1,8 @@
 // Small pieces the three designs share.
-import type { MouseEvent, ReactNode } from "react";
+import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, MapPin, Star } from "lucide-react";
 import {
   CARD_CREDIT,
   CARD_PHOTO,
@@ -13,12 +13,19 @@ import {
   type HeroRoute,
 } from "@/data/route-cards";
 import { Img } from "@/components/Img";
-import { hrefWithLanguage } from "@/i18n/language";
+import { RoutesOverviewMap } from "@/components/RoutesOverviewMap";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { DEFAULT_LANGUAGE, hrefWithLanguage, normalizeLanguage } from "@/i18n/language";
 import { FLEET } from "@/data/fleet";
 import { chooseCamper, useChosenCamper } from "@/lib/vehicle-choice";
 import { cityName } from "../../../shared/vehicles.js";
 import { track } from "@/lib/analytics";
-import { kmPerNightFor } from "../../../shared/pricing.js";
+import { MIN_NIGHTS, kmPerNightFor, pricesFor, withIva } from "../../../shared/pricing.js";
 import { homeText } from "./home-text";
 
 export const WRAP = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -69,6 +76,47 @@ export function Rating() {
   );
 }
 
+/** Title and lowest price for the city the guest picked. The server always writes Valencia. */
+export function useCityTop() {
+  const { t, i18n } = useTranslation();
+  const chosen = useChosenCamper();
+  const alicante = chosen.vehicle.city.slug === "alicante";
+  const words = homeText(i18n.language).alicante;
+  return {
+    keyword: alicante ? words.keyword : t("hero.h1Keyword"),
+    question: alicante ? words.question : t("hero.question"),
+    fromNight: t("hero.fromNight", {
+      price: withIva(pricesFor(chosen.id).low),
+      n: MIN_NIGHTS.low,
+    }),
+  };
+}
+
+/** All routes on one map, the same as in the old look; it is drawn for a dark page. */
+export function RoutesMap({ className = "" }: { className?: string }) {
+  const { t, i18n } = useTranslation();
+  const [active, setActive] = useState<string | null>(null);
+  // The festivals are separate venues, not a trip: no line.
+  const names = useMemo(
+    () =>
+      Object.fromEntries(
+        ROUTES.filter((r) => r.path).map((r) => [r.slug, t(`routes.${r.id}_name`)]),
+      ),
+    [t],
+  );
+  return (
+    <div className={`dark-island text-foreground ${className}`}>
+      <RoutesOverviewMap
+        lang={normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE}
+        names={names}
+        active={active}
+        onActive={setActive}
+        below
+      />
+    </div>
+  );
+}
+
 /** Pick-up city and the way to the calendar, which knows the free days. */
 export function DateBar({ className = "" }: { className?: string }) {
   const { i18n } = useTranslation();
@@ -81,20 +129,48 @@ export function DateBar({ className = "" }: { className?: string }) {
     <div
       className={`grid border border-border/70 bg-surface p-2 sm:grid-cols-[1fr_1fr_1fr_auto] ${className}`}
     >
-      <label className={cell}>
-        <span className="text-sm text-muted-foreground">{tx.pickup}</span>
-        <select
-          value={chosen.id}
-          onChange={(e) => chooseCamper(e.target.value)}
-          className="-ml-1 min-h-7 w-full cursor-pointer bg-transparent font-semibold text-foreground"
+      {/* Not modal: a modal one hides the scrollbar and the page jumps sideways. */}
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger
+          className={`group ${cell} w-full cursor-pointer rounded-lg text-left outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary`}
         >
-          {FLEET.map((c) => (
-            <option key={c.id} value={c.id} className="bg-surface text-foreground">
-              {cityName(c.vehicle, i18n.language)}
-            </option>
-          ))}
-        </select>
-      </label>
+          <span className="text-sm text-muted-foreground">{tx.pickup}</span>
+          <span className="flex items-center justify-between gap-3 font-semibold text-foreground">
+            {cityName(chosen.vehicle, i18n.language)}
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-primary transition-transform group-data-[state=open]:rotate-180"
+              aria-hidden="true"
+            />
+          </span>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="start"
+          sideOffset={8}
+          className="w-(--radix-dropdown-menu-trigger-width) min-w-60 rounded-xl border-border bg-surface p-1.5 text-foreground shadow-2xl"
+        >
+          {FLEET.map((c) => {
+            const on = c.id === chosen.id;
+            return (
+              <DropdownMenuItem
+                key={c.id}
+                role="menuitemradio"
+                aria-checked={on}
+                onSelect={() => chooseCamper(c.id)}
+                className={`min-h-14 cursor-pointer gap-3 rounded-lg px-3 py-2 text-base text-foreground focus:bg-foreground/10 focus:text-foreground ${on ? "bg-primary/10" : ""}`}
+              >
+                <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold leading-tight">
+                    {cityName(c.vehicle, i18n.language)}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">{c.name}</span>
+                </span>
+                {on && <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />}
+              </DropdownMenuItem>
+            );
+          })}
+        </DropdownMenuContent>
+      </DropdownMenu>
       {[tx.start, tx.end].map((label) => (
         <a
           key={label}

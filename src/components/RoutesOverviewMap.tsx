@@ -91,12 +91,15 @@ export function RoutesOverviewMap({
   names,
   active,
   onActive,
+  below = false,
 }: {
   lang: Lang;
   /** slug -> route name, for the routes to draw. */
   names: Record<string, string>;
   active: string | null;
   onActive: (slug: string | null) => void;
+  /** The map is not on the first screen: its picture waits for the scroll. */
+  below?: boolean;
 }) {
   const tx = TEXT[lang] ?? TEXT.es;
   const box = useRef<HTMLDivElement>(null);
@@ -276,7 +279,8 @@ export function RoutesOverviewMap({
               alt={tx.label}
               width={1214}
               height={560}
-              fetchPriority="high"
+              fetchPriority={below ? "auto" : "high"}
+              loading={below ? "lazy" : "eager"}
               decoding="async"
               className="h-full w-full object-cover"
             />

@@ -2,6 +2,8 @@
 import { DEFAULT_LANGUAGE, normalizeLanguage, type LanguageCode } from "@/i18n/language";
 
 interface HomeText {
+  /** The two lines of the title when the guest picks Alicante; for Valencia they are in the translation files. */
+  alicante: { keyword: string; question: string };
   /** Title of the design «Дневной»; the search phrase stands above it. */
   wake: string;
   campers: string;
@@ -36,6 +38,10 @@ interface HomeText {
 
 const TEXT: Record<LanguageCode, HomeText> = {
   es: {
+    alicante: {
+      keyword: "Alquiler de autocaravanas en Alicante",
+      question: "¿A dónde vamos desde Alicante?",
+    },
     wake: "Despierta junto al mar",
     campers: "Dos autocaravanas, dos ciudades",
     included: "Sube tus maletas y arranca",
@@ -65,6 +71,10 @@ const TEXT: Record<LanguageCode, HomeText> = {
     photo: "Foto",
   },
   en: {
+    alicante: {
+      keyword: "Campervan & motorhome hire in Alicante",
+      question: "Where to from Alicante?",
+    },
     wake: "Wake up by the sea",
     campers: "Two motorhomes, two cities",
     included: "Load your bags and go",
@@ -94,6 +104,7 @@ const TEXT: Record<LanguageCode, HomeText> = {
     photo: "Photo",
   },
   de: {
+    alicante: { keyword: "Wohnmobil mieten in Alicante", question: "Wohin geht's ab Alicante?" },
     wake: "Aufwachen am Meer",
     campers: "Zwei Wohnmobile, zwei Städte",
     included: "Koffer einladen und losfahren",
@@ -124,6 +135,7 @@ const TEXT: Record<LanguageCode, HomeText> = {
     photo: "Foto",
   },
   it: {
+    alicante: { keyword: "Noleggio camper ad Alicante", question: "Dove andiamo da Alicante?" },
     wake: "Svegliati in riva al mare",
     campers: "Due camper, due città",
     included: "Carica le valigie e parti",
@@ -154,6 +166,7 @@ const TEXT: Record<LanguageCode, HomeText> = {
     photo: "Foto",
   },
   nl: {
+    alicante: { keyword: "Camper huren in Alicante", question: "Waarheen vanuit Alicante?" },
     wake: "Word wakker aan zee",
     campers: "Twee campers, twee steden",
     included: "Laad je koffers in en vertrek",
@@ -183,6 +196,7 @@ const TEXT: Record<LanguageCode, HomeText> = {
     photo: "Foto",
   },
   ru: {
+    alicante: { keyword: "Аренда автодома в Аликанте", question: "Куда поедем из Аликанте?" },
     wake: "Просыпайтесь у моря",
     campers: "Два автодома, два города",
     included: "Загрузите чемоданы и поезжайте",
@@ -212,6 +226,7 @@ const TEXT: Record<LanguageCode, HomeText> = {
     photo: "Фото",
   },
   uk: {
+    alicante: { keyword: "Оренда автобудинку в Аліканте", question: "Куди поїдемо з Аліканте?" },
     wake: "Прокидайтеся біля моря",
     campers: "Два автобудинки, два міста",
     included: "Завантажте валізи та вирушайте",
