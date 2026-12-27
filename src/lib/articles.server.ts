@@ -1,12 +1,13 @@
 // Articles published in the admin, read by the page loaders (server only).
 import type { Lang } from "@/data/routes-content";
 import type { PublishedHead } from "../../api/_lib/articles.js";
+import { storageReady } from "../../shared/storage-ready.js";
 
 type Reader = ReturnType<typeof import("../../api/_lib/articles.js").createArticleReader>;
 let reader: Reader | null = null;
 
 async function open(): Promise<Reader | null> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return null;
+  if (!storageReady()) return null;
   reader ??= (await import("../../api/_lib/articles.js")).createArticleReader();
   return reader;
 }

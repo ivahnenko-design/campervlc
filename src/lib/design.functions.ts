@@ -8,6 +8,7 @@ import {
   isDesign,
   type SiteDesign,
 } from "../../shared/site-design.js";
+import { storageReady } from "../../shared/storage-ready.js";
 
 export interface DesignState {
   design: SiteDesign;
@@ -20,7 +21,7 @@ export const fetchDesign = createServerFn({ method: "GET" }).handler(
   async (): Promise<DesignState> => {
     const wanted = getCookie(PREVIEW_COOKIE);
     if (isDesign(wanted)) return { design: wanted, preview: true };
-    if (!process.env.BLOB_READ_WRITE_TOKEN) return { design: DEFAULT_DESIGN, preview: false };
+    if (!storageReady()) return { design: DEFAULT_DESIGN, preview: false };
     try {
       reader ??= (await import("../../api/_lib/design.js")).createDesignReader();
       return { design: await reader(), preview: false };

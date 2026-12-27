@@ -1,11 +1,13 @@
 // The look of the site: who may switch it, what guests get, and what happens when storage fails.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
 import { SESSION_COOKIE, newSession, sealValue } from "./auth.js";
 import { createMemoryContractStore } from "./contracts.js";
 import { createContractHandlers } from "./contract-handlers.js";
 import { createDesignReader, createMemoryDesignStore } from "./design.js";
 import { DESIGNS, isDesign, keepsDefault } from "../../shared/site-design.js";
+import { storageReady } from "../../shared/storage-ready.js";
 
 const SECRET = "session-secret";
 const as = (email) => ({
@@ -126,4 +128,17 @@ test("design: the admin, the manager's page and the contract never change their 
     assert.equal(keepsDefault(path), false, path);
   assert.equal(isDesign("dia"), true);
   assert.equal(isDesign("toString"), false);
+});
+
+// 28.12.2026: the owner switched the look on, guests kept seeing the old one. The pages
+// waited for a token that Vercel does not have, so they never opened the storage.
+test("storage: pages open it on Vercel, where only the store id is set", () => {
+  assert.equal(storageReady({ BLOB_STORE_ID: "store_x" }), true);
+  assert.equal(storageReady({ BLOB_READ_WRITE_TOKEN: "t" }), true);
+  assert.equal(storageReady({}), false);
+  const lib = new URL("../../src/lib/", import.meta.url);
+  const own = readdirSync(lib).filter((f) =>
+    /BLOB_(READ_WRITE_TOKEN|STORE_ID)/.test(readFileSync(new URL(f, lib), "utf8")),
+  );
+  assert.deepEqual(own, [], "ask storageReady() instead");
 });
