@@ -53,7 +53,9 @@ async function getJson(url, init) {
 // Public Overpass servers; the main one is often at capacity, so the others are tried in turn.
 // Places OpenStreetMap lists but we do not send guests to: Molí de l'Ombria does not take motorhomes,
 // Área Natur Playa Muchavista opens on 1 March 2027, and we could not confirm that the Villajoyosa one exists.
-const LEFT_OUT = new Set(["Molí de l'Ombria", "Área Natur Playa Muchavista", "La VillajoYosa Camperplaats", "Camping Tau"]);
+const LEFT_OUT = new Set(["Molí de l'Ombria", "Área Natur Playa Muchavista", "La VillajoYosa Camperplaats", "Camping Tau", "Zona de acampada libre de la Cueva de las Palomas"]);
+// Prices the owner of the place publishes, where OpenStreetMap has another one.
+const CHARGE = { "Área Auto Caravanas Bellús": "3 € / 7 €" };
 
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
 async function overpass(q) {
@@ -110,6 +112,7 @@ async function build(slug) {
   // "area" sources have no driving line: every place within a radius of a centre.
   let full = [], coarse = [], line = [], distance = 0;
   if (!src.area) {
+    // via: false = shown on the map but not driven to; shape: true = only bends the line, not shown.
     const via = src.stops.filter((s) => s.via !== false);
     const coords = via.map((s) => `${s.lon},${s.lat}`).join(";");
     const osrm = await getJson(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`);
@@ -167,7 +170,7 @@ async function build(slug) {
     const fee = t.fee === "no" ? 0 : t.fee === "yes" ? 1 : undefined;
     pois.push({ k: kind, n: t.name || "", p, ...(fee !== undefined && { f: fee }), ...(kind !== "dump" && kind !== "water" && dump && { d: 1 }), ...(kind !== "water" && water && { w: 1 }), ...(t.capacity && /^\d+$/.test(t.capacity) && { c: +t.capacity }),
       ...(kind === "day" && t.maxstay && t.maxstay.length < 30 && { ms: t.maxstay }),
-      ...(t.charge && t.charge.length < 40 && { ch: t.charge }),
+      ...((CHARGE[t.name] || (t.charge && t.charge.length < 40)) && { ch: CHARGE[t.name] || t.charge }),
       ...(t.opening_hours && t.opening_hours.length < 60 && { h: t.opening_hours }),
       ...(site && { u: site }),
       ...((t.power_supply === "yes" || (t.power_supply && t.power_supply !== "no")) && { e: 1 }),
@@ -197,7 +200,7 @@ async function build(slug) {
     slug,
     km: Math.round(distance / 1000),
     line,
-    stops: src.stops.map((s) => ({ n: s.name, p: [s.lon, s.lat], t: s.type || "stop", ...(s.day && { day: s.day }) })),
+    stops: src.stops.filter((s) => !s.shape).map((s) => ({ n: s.name, p: [s.lon, s.lat], t: s.type || "stop", ...(s.day && { day: s.day }) })),
     pois,
     ...(picks.length && { picks }),
   };
