@@ -52,6 +52,8 @@ export const SAME_PLACE_KM = 0.15;
 
 const YES = ["yes", "customers"];
 const bit = (yes: boolean, no: boolean): Bit | undefined => (yes ? 1 : no ? 0 : undefined);
+/** "Merida (closed!!!)": only in brackets, since "Cerrado" is also a part of place names. */
+const CLOSED = /\([^)]*\b(closed|cerrad[oa]|clausurad[oa]|tancat)\b[^)]*\)/i;
 const r5 = (n: number) => Math.round(n * 1e5) / 1e5;
 const clean = (s: string | undefined) => s?.replace(/\s+/g, " ").trim().slice(0, 80) || undefined;
 
@@ -80,8 +82,9 @@ export function fromElement(el: OverpassElement): OsmRaw | null {
   if (!k || lat === undefined || lon === undefined) return null;
   // Not open to travellers.
   if (t.access === "private" || t.access === "no" || t.disused === "yes") return null;
-  const out: OsmRaw = { i: `${el.type[0]}${el.id}`, k, p: [r5(lat), r5(lon)] };
   const name = clean(t.name);
+  if (name && CLOSED.test(name)) return null;
+  const out: OsmRaw = { i: `${el.type[0]}${el.id}`, k, p: [r5(lat), r5(lon)] };
   const town = clean(t["addr:city"] ?? t["addr:town"] ?? t["addr:village"]);
   if (name) out.n = name;
   if (town) out.t = town;
