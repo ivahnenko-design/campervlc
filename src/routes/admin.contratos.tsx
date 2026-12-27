@@ -110,6 +110,7 @@ interface Booking {
   endDate: string;
   pickupTime: string | null;
   returnTime: string | null;
+  returnedOn?: string | null;
   nights: number;
   totalWithIva: number;
   depositAmount: number;
@@ -836,6 +837,35 @@ function Admin() {
       void reissue(r);
   }
 
+  /** Owner: the camper came back early (day) or the mark is taken off (null). */
+  async function markReturned(bookingId: string, day: string | null): Promise<string | null> {
+    const res = await post({ action: "booking_return", bookingId, returnedOn: day || "" });
+    const data = (await res?.json().catch(() => null)) as {
+      booking?: Booking;
+      code?: string;
+      dates?: string[];
+    } | null;
+    if (res?.ok && data?.booking) {
+      keepBooking(data.booking);
+      return null;
+    }
+    if (data?.code === "dates_booked") {
+      const taken = (data.dates || []).map((d) => d.split("-").reverse().join("."));
+      return `Нельзя: эти дни уже заняты (${taken.join(", ")}).`;
+    }
+    const why: Record<string, string> = {
+      return_date: "Нужна дата от начала аренды до сегодня, раньше дня возврата по брони.",
+      availability_unavailable:
+        "Не удалось проверить календарь Yescapa. Ничего не изменено, попробуйте позже.",
+      conflict: "Бронь только что изменилась. Обновите страницу и повторите.",
+      busy: "По брони идет возврат денег. Попробуйте позже.",
+      not_signed: "Договор не подписан.",
+      booking_cancelled: "Бронь отменена.",
+      not_started: "Аренда еще не началась.",
+    };
+    return why[data?.code || ""] || "Не сохранилось. Обновите страницу и попробуйте еще раз.";
+  }
+
   const keepBooking = (b: Booking) => setBookings((all) => all.map((x) => (x.id === b.id ? b : x)));
 
   async function voidPayment(bookingId: string, paymentId: string, amount: number) {
@@ -1096,6 +1126,9 @@ function Admin() {
             return data?.url || null;
           }}
           onInvoice={me?.role === "owner" ? () => setInvoicing(order) : undefined}
+          onReturned={
+            me?.role === "owner" && booking ? (day) => markReturned(booking.id, day) : undefined
+          }
           onVoidPayment={(id, amount) => booking && void voidPayment(booking.id, id, amount)}
           api={api}
           actaApi={actaApi}
