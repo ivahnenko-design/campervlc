@@ -318,6 +318,46 @@ test("an earlier day needs no calendar; a later one does", async () => {
   assert.equal(res.body.code, "availability_unavailable");
 });
 
+test("days that Yescapa or a closed date still holds are named after the mark", async () => {
+  const s = setup({
+    yescapa: ["2026-12-26", "2026-12-28", "2026-12-30"],
+    blocks: [
+      { id: "b1", vehicleId: "vlc-yearling", startDate: "2027-01-01", endDate: "2027-01-03" },
+    ],
+  });
+  const res = await s.mark("2026-12-27");
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body.stillClosed, ["2026-12-28", "2026-12-30", "2027-01-01"]);
+  assert.equal(res.body.calendarOk, true);
+  assert.equal((await s.get()).returnedOn, "2026-12-27");
+
+  assert.deepEqual((await setup().mark("2026-12-27")).body.stillClosed, []);
+  const blind = await setup({ yescapaOk: false }).mark("2026-12-27");
+  assert.equal(blind.statusCode, 200);
+  assert.equal(blind.body.calendarOk, false);
+});
+
+test("a signed contract without the booking number counts, as in the admin", async () => {
+  const booking = makeBooking({ guestEmail: "Guest@Example.test" });
+  const mine = {
+    ...contractOf(booking),
+    id: "bbbbbbbbbbbb",
+    bookingRef: "",
+    email: "guest@example.test",
+  };
+  for (const [contract, status] of [
+    [mine, 200],
+    [{ ...mine, status: "guest_signed" }, 409],
+    [{ ...mine, email: "other@example.test" }, 409],
+    [{ ...mine, startDate: "2026-12-25" }, 409],
+    [{ ...mine, vehicleId: "alc-partner" }, 409],
+  ]) {
+    const s = setup({ booking, contract: null });
+    await s.contracts.save(contract);
+    assert.equal((await s.mark("2026-12-27")).statusCode, status, JSON.stringify(contract));
+  }
+});
+
 test("a booking saved in between: conflict, nothing overwritten", async () => {
   const s = setup();
   const save = s.store.saveBooking;

@@ -728,7 +728,12 @@ export function createContractHandlers({
           { bookings, contracts: store, listBookings, loadBlocked, heldDays, nowMs: now() },
         );
         if (result.dates) return reply(res, 409, { error: "Already booked", code: "dates_booked", dates: result.dates });
-        return reply(res, 200, { ok: true, booking: bookingRow(result.booking) });
+        return reply(res, 200, {
+          ok: true,
+          booking: bookingRow(result.booking),
+          stillClosed: result.stillClosed,
+          calendarOk: result.calendarOk,
+        });
       }
       // Dates, times and extras of a site booking changed by staff; the link to pay what is left.
       if (action === "booking_change" || action === "pay_link") {

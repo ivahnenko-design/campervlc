@@ -236,13 +236,14 @@ function EarlyReturn({
   booking: OrderBooking;
   /** Started, signed and not cancelled. */
   canMark: boolean;
-  /** Owner only. Returns what went wrong, or null. */
-  onReturned?: (day: string | null) => Promise<string | null>;
+  /** Owner only. Says whether it was saved and what the owner should know. */
+  onReturned?: (day: string | null) => Promise<{ ok: boolean; message: string }>;
 }) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
+  const [note, setNote] = useState("");
   const marked = booking.returnedOn || "";
   // Not later than today and before the last day: there is nothing to free after it.
   const lastNight = new Date(Date.parse(`${booking.endDate}T12:00:00Z`) - 86_400_000)
@@ -260,10 +261,11 @@ function EarlyReturn({
       : `Снять отметку? Даты снова будут заняты до ${short(booking.endDate)}.`;
     if (!onReturned || !window.confirm(question)) return;
     setBusy(true);
-    const failed = await onReturned(next);
+    const { ok, message } = await onReturned(next);
     setBusy(false);
-    setProblem(failed || "");
-    if (!failed) setOpen(false);
+    setProblem(ok ? "" : message);
+    setNote(ok ? message : "");
+    if (ok) setOpen(false);
   }
 
   return (
@@ -271,7 +273,7 @@ function EarlyReturn({
       {marked && (
         <p className="font-semibold">
           Вернулся {short(marked)}
-          {marked < booking.endDate && ". Дни после этой даты свободны."}
+          {marked < booking.endDate && ". Бронь больше не занимает дни после этой даты."}
         </p>
       )}
       {allowed && !open && (
@@ -319,6 +321,11 @@ function EarlyReturn({
             Отмена
           </button>
         </div>
+      )}
+      {note && (
+        <p role="status" className="mt-2">
+          {note}
+        </p>
       )}
       {problem && (
         <p role="alert" className="mt-2 text-destructive">
@@ -434,7 +441,7 @@ export function OrderView({
   onChange: () => void;
   onPayLink: () => Promise<string | null>;
   /** Owner only; absent: the early return can not be marked. */
-  onReturned?: (day: string | null) => Promise<string | null>;
+  onReturned?: (day: string | null) => Promise<{ ok: boolean; message: string }>;
   /** Owner only; absent: no invoice button. */
   onInvoice?: () => void;
   onWizard: () => void;
