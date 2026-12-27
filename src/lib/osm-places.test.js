@@ -62,10 +62,14 @@ test("grey water and cassette only from tags that say so", () => {
   assert.equal(fromElement(node(3, { tourism: "caravan_site" })).b, undefined);
 });
 
-test("heights and lengths: metres only", () => {
+test("heights and lengths: metres, or feet and inches", () => {
   assert.equal(meters("3"), 3);
   assert.equal(meters("2.85 m"), 2.85);
-  for (const bad of [undefined, "default", "none", "10'6\"", "0", "abc"]) assert.equal(meters(bad), null, bad);
+  assert.equal(meters("3,5 m"), 3.5);
+  assert.equal(meters("3'6\""), 1.07);
+  assert.equal(meters("10'6\""), 3.2);
+  assert.equal(meters("9'"), 2.74);
+  for (const bad of [undefined, "default", "none", "0", "abc", "0'", "3'14\"", "6\"", "3 ft"]) assert.equal(meters(bad), null, bad);
 });
 
 test("overnight is 'yes' only for motorhome areas and campsites", () => {

@@ -55,10 +55,16 @@ const bit = (yes: boolean, no: boolean): Bit | undefined => (yes ? 1 : no ? 0 : 
 const r5 = (n: number) => Math.round(n * 1e5) / 1e5;
 const clean = (s: string | undefined) => s?.replace(/\s+/g, " ").trim().slice(0, 80) || undefined;
 
-/** "3", "3.5 m", "3,5" → metres; anything else (feet, "default", "none") → null. */
+/** "3", "3.5 m", "3,5", "10'6\"" → metres; anything else ("default", "none") → null. */
 export function meters(value: string | undefined): number | null {
-  const m = /^(\d{1,2}(?:[.,]\d{1,2})?)\s*m?$/.exec(value?.trim() ?? "");
-  const n = m ? Number(m[1].replace(",", ".")) : 0;
+  const v = value?.trim() ?? "";
+  const m = /^(\d{1,2}(?:[.,]\d{1,2})?)\s*m?$/.exec(v);
+  const ft = /^(\d{1,3})'\s*(?:(\d|1[01])")?$/.exec(v);
+  const n = m
+    ? Number(m[1].replace(",", "."))
+    : ft
+      ? Math.round((Number(ft[1]) * 12 + Number(ft[2] ?? 0)) * 2.54) / 100
+      : 0;
   return n > 0 ? n : null;
 }
 
