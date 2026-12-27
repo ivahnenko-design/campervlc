@@ -18,7 +18,7 @@ const place = (id, o = {}) => ({
   electricity: null, overnight: null, night: null, service: null, ...o,
 });
 const ids = (rows) => rows.map((r) => r.p.id);
-const state = (o = {}) => ({ filters: [], sights: false, osm: false, from: "valencia", q: "", place: null, r: null, ...o });
+const state = (o = {}) => ({ filters: [], sights: false, osm: false, from: "valencia", q: "", place: null, r: null, v: null, ...o });
 
 test("unknown (null) never passes a service filter", () => {
   for (const chip of m.CHIPS) assert.equal(m.passes(place("a"), chip), false, chip);
@@ -213,4 +213,46 @@ test("route names of /mapa are the titles of the routes that have a line", async
   }
   const names = JSON.parse(readFileSync(new URL("../data/route-names.json", import.meta.url)));
   assert.deepEqual(names, want, "regenerate src/data/route-names.json from heroTitle");
+});
+
+test("v: only a camper we rent stays in the address", () => {
+  for (const v of ["vlc-yearling", "alc-partner"]) {
+    assert.equal(m.decodeState({ v }).v, v);
+    assert.deepEqual(m.encodeState(state({ v })), { v });
+  }
+  for (const v of ["knaus", "toString", "__proto__", "", 5, ["alc-partner"]])
+    assert.equal(m.decodeState({ v }).v, null, String(v));
+});
+
+test("blocked: only a known limit the camper exceeds", () => {
+  const big = { heightM: 3.3, lengthM: 7.48 };
+  const small = { heightM: 2.84, lengthM: 6 };
+  const p = (maxheight, maxlength = null) => place("a", { maxheight, maxlength });
+  assert.deepEqual(m.blocked(p(3), big), { height: 3 });
+  assert.equal(m.blocked(p(3), small), null);
+  assert.deepEqual(m.blocked(p(2.5), small), { height: 2.5 });
+  assert.deepEqual(m.blocked(p(null, 7), big), { length: 7 });
+  assert.equal(m.blocked(p(null, 6), small), null);
+  assert.deepEqual(m.blocked(p(2.5, 6), big), { height: 2.5, length: 6 });
+  // exactly the limit passes
+  assert.equal(m.blocked(p(3.3, 7.48), big), null);
+  // no data: never blocked (the page says "unknown", not "fits")
+  assert.equal(m.blocked(p(null, null), big), null);
+  assert.equal(m.blocked(place("a"), big), null);
+});
+
+test("hiding places a camper does not fit keeps those without data", () => {
+  const list = [place("low", { maxheight: 2.5 }), place("mid", { maxheight: 3 }), place("none")];
+  const hide = (v) => ids(m.select(list, state(), { fits: v })).sort();
+  assert.deepEqual(hide({ heightM: 3.3, lengthM: 7.48 }), ["none"]);
+  assert.deepEqual(hide({ heightM: 2.84, lengthM: 6 }), ["mid", "none"]);
+  assert.equal(m.select(list, state(), { fits: null }).length, 3);
+});
+
+test("metres are written the way the language does", () => {
+  assert.equal(m.metres(3, "es", 1), "3,0");
+  assert.equal(m.metres(3, "en", 1), "3.0");
+  assert.equal(m.metres(2.85, "ru", 1), "2,85");
+  for (const l of ["es", "de", "it", "nl", "ru", "uk"]) assert.equal(m.metres(7.48, l), "7,48", l);
+  assert.equal(m.metres(6, "de"), "6");
 });

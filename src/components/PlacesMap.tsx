@@ -16,6 +16,7 @@ import {
   Tent,
   X,
 } from "lucide-react";
+import { activeVehicles, getVehicle } from "../../shared/vehicles.js";
 import OSM_META from "@/data/osm-places-meta.json";
 import { SERVICE_PLACES, km, type ServicePlace } from "@/data/service-places";
 import { hrefWithLanguage, type LanguageCode } from "@/i18n/language";
@@ -27,9 +28,11 @@ import {
   ORIGINS,
   ROUTE_NAMES,
   areasCovered,
+  blocked,
   distanceFrom,
   found,
   loadSights,
+  metres,
   readSaved,
   select,
   toggleChip,
@@ -41,6 +44,7 @@ import {
   type MapState,
   type Origin,
   type Sight,
+  type Size,
 } from "@/lib/places-map";
 import { loadRouteLine, type RouteLine } from "@/lib/route-lines";
 import { along } from "@/lib/route-corridor";
@@ -220,6 +224,10 @@ export function PlacesMap({
   const [locating, setLocating] = useState<"" | "busy" | "fail">("");
   const [saved, setSaved] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
+  const [hideBlocked, setHideBlocked] = useState(false);
+  const camper = state.v ? getVehicle(state.v) : null;
+  /** Set only while places the camper can't enter are to be hidden. */
+  const fits = hideBlocked ? camper : null;
   const [full, setFull] = useState(false);
   const [sights, setSights] = useState<Sight[]>([]);
   useEffect(() => setSaved(readSaved(storage)), []);
@@ -303,11 +311,14 @@ export function PlacesMap({
   const list = useMemo(() => {
     const only = savedOnly ? saved : null;
     const pool = withOsm<ServicePlace, OsmPlace>(SERVICE_PLACES, osm, osmOn, only);
-    return select<Place>(pool, { ...state, q }, { me, saved: only, corridor });
-  }, [state, q, me, savedOnly, saved, osm, osmOn, corridor]);
+    return select<Place>(pool, { ...state, q }, { me, saved: only, corridor, fits });
+  }, [state, q, me, savedOnly, saved, osm, osmOn, corridor, fits]);
   // With the OpenStreetMap places the list is long: shown 50 at a time.
   const [pages, setPages] = useState(1);
-  useEffect(() => setPages(1), [q, me, savedOnly, osmOn, state.r, state.from, state.filters.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(
+    () => setPages(1),
+    [q, me, savedOnly, fits, osmOn, state.r, state.from, state.filters.join()], // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const rows = osmOn || list.length > SERVICE_PLACES.length ? list.slice(0, pages * PAGE) : list;
   const origin = distanceFrom(state.from, me);
   const near = useMemo(
@@ -388,9 +399,10 @@ export function PlacesMap({
       : SERVICE_PLACES.some((p) => p.id === id),
   ).length;
 
-  const filtered = state.filters.length > 0 || !!q || savedOnly;
+  const filtered = state.filters.length > 0 || !!q || savedOnly || !!fits;
   const reset = () => {
     setSavedOnly(false);
+    setHideBlocked(false);
     setQ("");
     sent.current = "";
     onChange({ filters: [], q: "", place: null });
@@ -982,6 +994,7 @@ export function PlacesMap({
                   </figcaption>
                 </figure>
               )}
+              {place && camper && <Fit p={place} camper={camper} t={t} lang={lang} />}
               {place && <Facts p={place} t={t} pt={pt} lang={lang} />}
               {unverified && (
                 <p className="mt-4 text-xs text-muted-foreground">
@@ -1062,6 +1075,31 @@ export function PlacesMap({
                 ))}
               </select>
             </label>
+            <label className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+              <span className="shrink-0">{t.camper}</span>
+              <select
+                value={state.v ?? ""}
+                onChange={(e) => onChange({ v: e.target.value || null })}
+                className={`min-w-0 flex-1 truncate rounded-full border border-border/60 bg-surface px-3 py-1.5 text-base text-foreground lg:text-sm ${ring}`}
+              >
+                <option value="">{t.camperNone}</option>
+                {activeVehicles().map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {camper && (
+              <button
+                type="button"
+                aria-pressed={hideBlocked}
+                className={`${chip(hideBlocked)} mt-2 whitespace-normal text-left`}
+                onClick={() => setHideBlocked(!hideBlocked)}
+              >
+                {t.hideBlocked}
+              </button>
+            )}
             <div className="mt-3 flex items-center justify-between gap-3">
               <h2 className="text-sm font-semibold text-foreground" aria-live="polite">
                 {t.count(list.length)}
@@ -1142,6 +1180,7 @@ export function PlacesMap({
                       )}
                     </p>
                     {isOsm(p) && <Unverified t={t} />}
+                    {camper && <WontFit p={p} camper={camper} t={t} lang={lang} />}
                     <Badges p={p} pt={pt} />
                     {!isOsm(p) && (p.note[lang] ?? p.note.es) && (
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-foreground/80">
@@ -1237,6 +1276,44 @@ function Unverified({ t }: { t: PlacesMapText }) {
   );
 }
 
+/** The red mark of a place whose known limit the camper exceeds. */
+function WontFit({
+  p,
+  camper,
+  t,
+  lang,
+}: {
+  p: Place;
+  camper: Size;
+  t: PlacesMapText;
+  lang: LanguageCode;
+}) {
+  const over = isOsm(p) ? blocked(p, camper) : null;
+  if (!over) return null;
+  const limits = [
+    over.height && t.limitHeight(metres(over.height, lang, 1)),
+    over.length && t.limitLength(metres(over.length, lang)),
+  ]
+    .filter(Boolean)
+    .join(", ");
+  return (
+    <span className="mr-1 mt-1 inline-block rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-semibold text-white">
+      {t.wontFit(limits)}
+    </span>
+  );
+}
+
+/** The card: the red mark, and a plain "unknown" where there is no height limit in the data. */
+function Fit(props: { p: Place; camper: Size; t: PlacesMapText; lang: LanguageCode }) {
+  const known = isOsm(props.p) && props.p.maxheight !== null;
+  return (
+    <div className="mt-3">
+      <WontFit {...props} />
+      {!known && <p className="text-sm text-amber-200">{props.t.heightUnknown}</p>}
+    </div>
+  );
+}
+
 function OsmCredit() {
   return (
     <a
@@ -1327,7 +1404,11 @@ function Facts({
                     className="flex justify-between gap-3 border-b border-border/40 py-1.5"
                   >
                     <dt className="text-foreground/85">{label}</dt>
-                    <dd className="text-foreground">{value} m</dd>
+                    <dd className="text-foreground">
+                      {lang === "ru" || lang === "uk"
+                        ? `${metres(value, lang)} м`
+                        : `${metres(value, lang)} m`}
+                    </dd>
                   </div>
                 ),
             )}

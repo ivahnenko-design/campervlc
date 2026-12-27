@@ -71,6 +71,14 @@ export interface PlacesMapText {
   routeLoading: string;
   routeFail: string;
   routeNone: string;
+  camper: string;
+  camperNone: string;
+  /** `limits` = "height 3.0 m", "length 6 m" or both. */
+  wontFit: (limits: string) => string;
+  limitHeight: (m: string) => string;
+  limitLength: (m: string) => string;
+  heightUnknown: string;
+  hideBlocked: string;
 }
 
 export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
@@ -149,6 +157,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     routeLoading: "Cargando la ruta…",
     routeFail: "No se ha podido cargar la ruta.",
     routeNone: "Aún no hay lugares a lo largo de esta ruta.",
+    camper: "Autocaravana",
+    camperNone: "Sin elegir",
+    wontFit: (limits) => `No cabe: ${limits}`,
+    limitHeight: (m) => `altura ${m} m`,
+    limitLength: (m) => `longitud ${m} m`,
+    heightUnknown: "Límite de altura desconocido",
+    hideBlocked: "Ocultar los lugares donde no cabe",
   },
   en: {
     nav: "Map",
@@ -225,6 +240,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     routeLoading: "Loading the route…",
     routeFail: "The route could not be loaded.",
     routeNone: "No places along this route yet.",
+    camper: "Camper",
+    camperNone: "Not chosen",
+    wontFit: (limits) => `Too big: ${limits}`,
+    limitHeight: (m) => `height ${m} m`,
+    limitLength: (m) => `length ${m} m`,
+    heightUnknown: "Height limit unknown",
+    hideBlocked: "Hide places the camper does not fit",
   },
   de: {
     nav: "Karte",
@@ -301,6 +323,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     routeLoading: "Route wird geladen…",
     routeFail: "Die Route konnte nicht geladen werden.",
     routeNone: "Entlang dieser Route gibt es noch keine Orte.",
+    camper: "Wohnmobil",
+    camperNone: "Nicht gewählt",
+    wontFit: (limits) => `Passt nicht: ${limits}`,
+    limitHeight: (m) => `Höhe ${m} m`,
+    limitLength: (m) => `Länge ${m} m`,
+    heightUnknown: "Höhenbegrenzung unbekannt",
+    hideBlocked: "Orte ausblenden, an denen er nicht passt",
   },
   it: {
     nav: "Mappa",
@@ -377,6 +406,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     routeLoading: "Caricamento dell'itinerario…",
     routeFail: "Non è stato possibile caricare l'itinerario.",
     routeNone: "Lungo questo itinerario non ci sono ancora luoghi.",
+    camper: "Camper",
+    camperNone: "Non scelto",
+    wontFit: (limits) => `Non ci passa: ${limits}`,
+    limitHeight: (m) => `altezza ${m} m`,
+    limitLength: (m) => `lunghezza ${m} m`,
+    heightUnknown: "Limite di altezza non noto",
+    hideBlocked: "Nascondi i luoghi dove non ci passa",
   },
   nl: {
     nav: "Kaart",
@@ -454,6 +490,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     routeLoading: "Route wordt geladen…",
     routeFail: "De route kon niet worden geladen.",
     routeNone: "Langs deze route zijn nog geen plekken.",
+    camper: "Camper",
+    camperNone: "Niet gekozen",
+    wontFit: (limits) => `Past niet: ${limits}`,
+    limitHeight: (m) => `hoogte ${m} m`,
+    limitLength: (m) => `lengte ${m} m`,
+    heightUnknown: "Hoogtebeperking onbekend",
+    hideBlocked: "Plekken verbergen waar hij niet past",
   },
   ru: {
     nav: "Карта",
@@ -530,6 +573,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     routeLoading: "Загружаем маршрут…",
     routeFail: "Не удалось загрузить маршрут.",
     routeNone: "Вдоль этого маршрута мест пока нет.",
+    camper: "Автодом",
+    camperNone: "Не выбрано",
+    wontFit: (limits) => `Не проедет: ${limits}`,
+    limitHeight: (m) => `высота ${m} м`,
+    limitLength: (m) => `длина ${m} м`,
+    heightUnknown: "Ограничение по высоте неизвестно",
+    hideBlocked: "Скрыть места, куда не проедет",
   },
   uk: {
     nav: "Карта",
@@ -606,6 +656,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     routeLoading: "Завантажуємо маршрут…",
     routeFail: "Не вдалося завантажити маршрут.",
     routeNone: "Уздовж цього маршруту місць поки немає.",
+    camper: "Автодім",
+    camperNone: "Не вибрано",
+    wontFit: (limits) => `Не проїде: ${limits}`,
+    limitHeight: (m) => `висота ${m} м`,
+    limitLength: (m) => `довжина ${m} м`,
+    heightUnknown: "Обмеження за висотою невідоме",
+    hideBlocked: "Сховати місця, куди не проїде",
   },
 };
 
