@@ -9,6 +9,7 @@ import { hrefWithLanguage } from "@/i18n/language";
 import { Img } from "@/components/Img";
 import { LinkedText } from "@/components/LinkedText";
 import { PhotoCredit } from "@/components/RouteArticle";
+import { homeText } from "@/components/home/home-text";
 import { useRouteFacts } from "@/components/home/parts";
 
 export function RouteHero({
@@ -61,10 +62,10 @@ export function RouteHero({
         {f && (
           <div className="mt-6 rounded-xl border border-border bg-surface p-4 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:px-6">
             <ul className="flex flex-wrap gap-x-10 gap-y-3">
-              {/* The festivals: how many there are is in the note of the price. */}
+              {/* The festivals are not one trip: no length. */}
               {card.nights && <Fact value={f.days} />}
               {f.km && <Fact value={f.km} />}
-              <Fact value={f.price} note={f.priceNote} />
+              <Fact value={f.price} note={f.covers} />
             </ul>
             <a
               href={hrefWithLanguage(alicante ? "/?city=alicante#booking" : "/#booking", lang)}
@@ -73,6 +74,9 @@ export function RouteHero({
               {t("hero.chooseDates")}
             </a>
           </div>
+        )}
+        {card?.nights && (
+          <p className="mt-3 text-sm text-muted-foreground">{homeText(lang).priceNote}</p>
         )}
         <p className="mt-5 flex items-start gap-1.5 text-sm text-muted-foreground">
           <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />

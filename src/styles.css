@@ -175,6 +175,8 @@
 [data-design] article > :is(h1, p), [data-design] article > section:not(#lista) > :is(h2, p, ul) { max-width: 50rem; }
 /* The sections the new home page takes from the old one stand closer together. */
 .home-shared > section { padding-block: 4rem; }
+/* A link to a section stops below the fixed menu. */
+.home-shared > section:not(#booking) { scroll-margin-top: 4rem; }
 @media (min-width: 640px) { .home-shared > section { padding-block: 5rem; } }
 /* The strip of season prices belongs to the calendar above it. */
 .home-shared > section.max-w-5xl { max-width: 80rem; padding-top: 0; }

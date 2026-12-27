@@ -29,6 +29,7 @@ export function PhotoIndex({
   description: string;
   items: IndexItem[];
 }) {
+  const { i18n } = useTranslation();
   return (
     <main className="mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 sm:pt-36 lg:px-8">
       <Link
@@ -40,6 +41,9 @@ export function PhotoIndex({
       </Link>
       <h1 className="max-w-4xl font-display text-4xl leading-[1.05] sm:text-6xl">{title}</h1>
       <p className="mt-4 max-w-3xl text-lg text-muted-foreground">{description}</p>
+      {kind === "rutas" && (
+        <p className="mt-3 max-w-3xl text-muted-foreground">{homeText(i18n.language).priceNote}</p>
+      )}
       <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, i) => (
           <li key={item.slug}>
@@ -95,9 +99,12 @@ function Facts({ slug }: { slug: string }) {
   if (!route) return null;
   const f = facts(route);
   return (
-    <span className="mt-1 flex flex-wrap gap-x-4 font-semibold">
-      <span>{f.line}</span>
-      <span>{f.price}</span>
+    <span className="mt-1 block">
+      <span className="flex flex-wrap gap-x-4 font-semibold">
+        {route.nights && <span>{f.line}</span>}
+        <span>{f.price}</span>
+      </span>
+      <span className="block text-sm text-muted-foreground">{f.covers}</span>
     </span>
   );
 }

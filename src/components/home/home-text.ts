@@ -26,6 +26,10 @@ interface HomeText {
   chooseRoute: string;
   dayByDay: string;
   priceNote: string;
+  /** What the price of a route covers. */
+  nights: string;
+  kmIncluded: string;
+  festivalNote: string;
   km: string;
   photo: string;
 }
@@ -50,9 +54,13 @@ const TEXT: Record<LanguageCode, HomeText> = {
     night: "desde {p} la noche, IVA incluido",
     pickupIn: "Recogida en {city}",
     departures: "Salidas desde Valencia y Alicante",
-    chooseRoute: "Elige una ruta y mira el viaje día a día, con las paradas y el precio completo.",
+    chooseRoute: "Elige una ruta y mira el viaje día a día: paradas, kilómetros y precio.",
     dayByDay: "Así es una ruta",
-    priceNote: "Precio en temporada baja, con limpieza e IVA",
+    priceNote:
+      "Precio en temporada baja por las noches indicadas, con limpieza e IVA. Los kilómetros que superen los incluidos se pagan aparte.",
+    nights: "{n} noches",
+    kmIncluded: "{km} km incluidos",
+    festivalNote: "3 noches en temporada alta, con suplemento de festival, limpieza e IVA",
     km: "km",
     photo: "Foto",
   },
@@ -75,9 +83,13 @@ const TEXT: Record<LanguageCode, HomeText> = {
     night: "from {p} a night, VAT included",
     pickupIn: "Pick-up in {city}",
     departures: "Departures from Valencia and Alicante",
-    chooseRoute: "Choose a route and see the trip day by day, with its stops and the full price.",
+    chooseRoute: "Choose a route and see the trip day by day: stops, kilometres and price.",
     dayByDay: "What a route looks like",
-    priceNote: "Low-season price, cleaning and VAT included",
+    priceNote:
+      "Low-season price for the nights shown, cleaning and VAT included. Kilometres beyond those included cost extra.",
+    nights: "{n} nights",
+    kmIncluded: "{km} km included",
+    festivalNote: "3 nights in high season, with the festival fee, cleaning and VAT",
     km: "km",
     photo: "Photo",
   },
@@ -101,9 +113,13 @@ const TEXT: Record<LanguageCode, HomeText> = {
     pickupIn: "Abholung in {city}",
     departures: "Abfahrten ab Valencia und Alicante",
     chooseRoute:
-      "Wähle eine Route und sieh dir die Reise Tag für Tag an, mit Stopps und Gesamtpreis.",
+      "Wähle eine Route und sieh dir die Reise Tag für Tag an: Stopps, Kilometer und Preis.",
     dayByDay: "So sieht eine Route aus",
-    priceNote: "Preis in der Nebensaison, mit Reinigung und MwSt.",
+    priceNote:
+      "Preis in der Nebensaison für die angegebenen Nächte, mit Reinigung und MwSt. Mehrkilometer kosten extra.",
+    nights: "{n} Nächte",
+    kmIncluded: "{km} km inklusive",
+    festivalNote: "3 Nächte in der Hochsaison, mit Festivalzuschlag, Reinigung und MwSt.",
     km: "km",
     photo: "Foto",
   },
@@ -127,9 +143,13 @@ const TEXT: Record<LanguageCode, HomeText> = {
     pickupIn: "Ritiro a {city}",
     departures: "Partenze da Valencia e Alicante",
     chooseRoute:
-      "Scegli un itinerario e guarda il viaggio giorno per giorno, con le tappe e il prezzo completo.",
+      "Scegli un itinerario e guarda il viaggio giorno per giorno: tappe, chilometri e prezzo.",
     dayByDay: "Ecco com'è un itinerario",
-    priceNote: "Prezzo in bassa stagione, con pulizia e IVA",
+    priceNote:
+      "Prezzo in bassa stagione per le notti indicate, con pulizia e IVA. I chilometri oltre quelli inclusi si pagano a parte.",
+    nights: "{n} notti",
+    kmIncluded: "{km} km inclusi",
+    festivalNote: "3 notti in alta stagione, con supplemento festival, pulizia e IVA",
     km: "km",
     photo: "Foto",
   },
@@ -152,9 +172,13 @@ const TEXT: Record<LanguageCode, HomeText> = {
     night: "vanaf {p} per nacht, incl. btw",
     pickupIn: "Ophalen in {city}",
     departures: "Vertrek vanuit Valencia en Alicante",
-    chooseRoute: "Kies een route en bekijk de reis dag voor dag, met de stops en de totaalprijs.",
+    chooseRoute: "Kies een route en bekijk de reis dag voor dag: stops, kilometers en prijs.",
     dayByDay: "Zo ziet een route eruit",
-    priceNote: "Prijs in het laagseizoen, met schoonmaak en btw",
+    priceNote:
+      "Prijs in het laagseizoen voor de vermelde nachten, met schoonmaak en btw. Extra kilometers betaal je apart.",
+    nights: "{n} nachten",
+    kmIncluded: "{km} km inbegrepen",
+    festivalNote: "3 nachten in het hoogseizoen, met festivaltoeslag, schoonmaak en btw",
     km: "km",
     photo: "Foto",
   },
@@ -177,9 +201,13 @@ const TEXT: Record<LanguageCode, HomeText> = {
     night: "от {p} за ночь с НДС",
     pickupIn: "Выдача: {city}",
     departures: "Выезд из Валенсии и Аликанте",
-    chooseRoute: "Выберите маршрут и посмотрите поездку по дням: остановки и цена целиком.",
+    chooseRoute: "Выберите маршрут и посмотрите поездку по дням: остановки, километры и цена.",
     dayByDay: "Как выглядит маршрут",
-    priceNote: "Цена в низкий сезон, с уборкой и НДС",
+    priceNote:
+      "Цена в низкий сезон за указанное число ночей, с уборкой и НДС. Километры сверх включенных оплачиваются отдельно.",
+    nights: "Ночей: {n}",
+    kmIncluded: "{km} км включено",
+    festivalNote: "3 ночи в высокий сезон, с фестивальным сбором, уборкой и НДС",
     km: "км",
     photo: "Фото",
   },
@@ -202,9 +230,13 @@ const TEXT: Record<LanguageCode, HomeText> = {
     night: "від {p} за ніч з ПДВ",
     pickupIn: "Видача: {city}",
     departures: "Виїзд із Валенсії та Аліканте",
-    chooseRoute: "Оберіть маршрут і подивіться подорож по днях: зупинки та ціна повністю.",
+    chooseRoute: "Оберіть маршрут і подивіться подорож по днях: зупинки, кілометри та ціна.",
     dayByDay: "Який вигляд має маршрут",
-    priceNote: "Ціна в низький сезон, з прибиранням і ПДВ",
+    priceNote:
+      "Ціна в низький сезон за вказану кількість ночей, з прибиранням і ПДВ. Кілометри понад включені оплачуються окремо.",
+    nights: "Ночей: {n}",
+    kmIncluded: "{km} км включено",
+    festivalNote: "3 ночі у високий сезон, з фестивальним збором, прибиранням і ПДВ",
     km: "км",
     photo: "Фото",
   },

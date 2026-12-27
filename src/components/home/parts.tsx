@@ -18,6 +18,7 @@ import { FLEET } from "@/data/fleet";
 import { chooseCamper, useChosenCamper } from "@/lib/vehicle-choice";
 import { cityName } from "../../../shared/vehicles.js";
 import { track } from "@/lib/analytics";
+import { kmPerNightFor } from "../../../shared/pricing.js";
 import { homeText } from "./home-text";
 
 export const WRAP = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -48,7 +49,7 @@ export function Heading({
     <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
       <div>
         <h2 className={H2}>{title}</h2>
-        {note && <p className="mt-2 text-muted-foreground">{note}</p>}
+        {note && <p className="mt-2 max-w-3xl text-muted-foreground">{note}</p>}
       </div>
       {children}
     </div>
@@ -127,19 +128,24 @@ export const featuredRoutes = FEATURED.flatMap((slug) => ROUTES.find((r) => r.sl
 /** Name, length and price of a route in the page's words. */
 export function useRouteFacts() {
   const { t, i18n } = useTranslation();
-  const { km: unit, priceNote } = homeText(i18n.language);
+  const tx = homeText(i18n.language);
   return (r: HeroRoute) => {
+    const nights = tx.nights.replace("{n}", String(r.nights ?? 3));
+    const included = r.nights
+      ? tx.kmIncluded.replace("{km}", groupThousands(r.nights * kmPerNightFor(r.vehicleId)))
+      : null;
     const days = `${t(`routes.${r.id}_dur`)} ${t(`routes.${r.id}_unit`, { defaultValue: t("routes.days") })}`;
     const total = ROUTE_KM[r.slug];
-    const km = total ? `${groupThousands(total)} ${unit}` : null;
+    const km = total ? `${groupThousands(total)} ${tx.km}` : null;
     return {
       name: t(`routes.${r.id}_name`),
       days,
       km,
       line: km ? `${days}, ${km}` : days,
+      nights,
+      /** What the price covers: "3 nights · 300 km included". */
+      covers: included ? `${nights} · ${included}` : tx.festivalNote,
       price: t("hero.tripFrom", { price: groupThousands(tripFrom(r)) }),
-      // The festival price is a high-season one, with the festival fee.
-      priceNote: r.nights ? priceNote : t("hero.festNote"),
       photo: CARD_PHOTO[r.id],
       credit: CARD_CREDIT[r.slug],
     };
@@ -184,6 +190,7 @@ export function RouteTile({
           <span>{f.line}</span>
           <span className="font-bold text-[#f4a827]">{f.price}</span>
         </span>
+        <span className="block text-sm">{f.covers}</span>
         {f.credit && (
           <span className="mt-1 block text-[11px] text-white/80">
             {homeText(i18n.language).photo}: {f.credit}
@@ -214,6 +221,7 @@ export function RouteCard({ route, sizes }: { route: HeroRoute; sizes: string })
       </span>
       <span className="mt-1 block text-muted-foreground">{f.line}</span>
       <span className="block font-bold">{f.price}</span>
+      <span className="block text-sm text-muted-foreground">{f.covers}</span>
       {f.credit && (
         <span className="mt-0.5 block text-[11px] text-muted-foreground">
           {homeText(i18n.language).photo}: {f.credit}
@@ -251,7 +259,9 @@ export function OtherRoutes() {
                 className="flex min-h-12 items-center justify-between gap-3 py-2 hover:text-primary"
               >
                 <span className="font-medium">{f.name}</span>
-                <span className="shrink-0 text-sm text-muted-foreground">{f.days}</span>
+                <span className="shrink-0 text-sm text-muted-foreground">
+                  {r.nights ? f.days : f.nights}
+                </span>
               </Link>
             </li>
           );

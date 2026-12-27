@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import type { FleetContent } from "../../../shared/fleet-content.js";
 import type { SiteDesign } from "../../../shared/site-design.js";
 import type { DayPhoto } from "@/lib/content.functions";
@@ -15,6 +15,7 @@ import { SeasonStrip } from "@/components/SeasonStrip";
 import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
 import { Img } from "@/components/Img";
+import { buildWhatsAppLink } from "@/lib/constants";
 import { Campers } from "./Campers";
 import { homeText } from "./home-text";
 import {
@@ -173,7 +174,7 @@ function Dia({ cards }: Props) {
           </div>
         </div>
       </section>
-      <section id="routes" className="scroll-mt-20 pb-16 sm:pb-24">
+      <section id="routes" className="scroll-mt-32 pb-16 sm:pb-24">
         <div className={WRAP}>
           <Heading title={t("routes.title")} note={tx.priceNote}>
             <AllRoutes />
@@ -243,7 +244,10 @@ function Carretera({ cards, days }: Props) {
                             </span>
                             <span className="mt-0.5 block text-muted-foreground">{f.line}</span>
                           </span>
-                          <span className="shrink-0 text-lg font-extrabold">{f.price}</span>
+                          <span className="shrink-0 text-right">
+                            <span className="block text-lg font-extrabold">{f.price}</span>
+                            <span className="block text-sm text-muted-foreground">{f.nights}</span>
+                          </span>
                           <ArrowRight
                             className="hidden h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 sm:block"
                             aria-hidden="true"
@@ -385,6 +389,11 @@ function Reviews({ boxed }: { boxed?: boolean }) {
               hidden={!all && i > 2}
               className={boxed ? "rounded-3xl bg-surface p-6" : "border-t-2 border-border pt-5"}
             >
+              <p className="mb-3 flex gap-0.5" aria-hidden="true">
+                {Array.from({ length: r.rating }, (_, j) => (
+                  <Star key={j} className="h-4 w-4 fill-primary text-primary" />
+                ))}
+              </p>
               <p lang={r.lang} className="leading-relaxed">
                 {r.text}
               </p>
@@ -403,14 +412,21 @@ function Reviews({ boxed }: { boxed?: boolean }) {
             </li>
           ))}
         </ul>
-        <button
-          type="button"
-          onClick={() => setAll(!all)}
-          aria-expanded={all}
-          className={`${LINK} mt-5`}
-        >
-          {all ? tx.fewer : tx.allReviews.replace("{n}", String(REVIEWS.length))}
-        </button>
+        <div className="mt-5 flex flex-wrap gap-x-8">
+          <button type="button" onClick={() => setAll(!all)} aria-expanded={all} className={LINK}>
+            {all ? tx.fewer : tx.allReviews.replace("{n}", String(REVIEWS.length))}
+          </button>
+          <a
+            href={buildWhatsAppLink(
+              "Hola, ya viajé con Camper Retreat VLC y me gustaría dejar una reseña.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            {t("reviews.cta")}
+          </a>
+        </div>
       </div>
     </section>
   );
