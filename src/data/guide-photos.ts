@@ -18,6 +18,14 @@ export const GUIDE_PHOTOS: Record<string, GuidePhoto> = {
   "OWN-areas": { src: "/images/guides/own/areas.jpg", width: 1600, height: 900 },
   "OWN-noche": { src: "/images/guides/own/noche.jpg", width: 1600, height: 900 },
   "OWN-vaciado": { src: "/images/guides/own/vaciado.jpg", width: 1600, height: 900 },
+  // Photo of our route, reused by the 3-day plan from Alicante.
+  "R-provincia-alicante": {
+    src: "/images/routes/provincia-alicante-hero.jpg",
+    width: 1920,
+    height: 912,
+    credit: "Diego Delso · CC BY-SA 4.0 · Wikimedia Commons",
+    creditUrl: "https://commons.wikimedia.org/w/index.php?curid=136806258",
+  },
   "H-1": { src: "/images/guides/paises/h-1.jpg", width: 1920, height: 1280 },
   "FR-1": { src: "/images/guides/paises/fr-1.jpg", width: 1600, height: 1067 },
   "AD-2": { src: "/images/guides/paises/ad-2.jpg", width: 1600, height: 897 },

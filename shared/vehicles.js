@@ -36,6 +36,10 @@ export const VEHICLES = [
     // From the technical sheet (ficha técnica); the Interior Ministry asks for them.
     vin: "VF1VC000171608514",
     color: "Blanco",
+    // Metres. The sheet says 2.96 high without the roof air conditioner this camper has:
+    // the owner gives 3.28 with it. Length from the sheet (ficha técnica, F.6).
+    heightM: 3.28,
+    lengthM: 7.48,
     // Interior Ministry codes (SES.HOSPEDAJES): brand table and the pickup
     // place as registered there for Camper Retreat S.L. (entity 0000321266,
     // establishment "Camper Retreat VLC - Parking"), INE code Valencia = 46250.
@@ -78,6 +82,10 @@ export const VEHICLES = [
     // From the registration document (permiso de circulación) of 14.12.2026.
     vin: "ZFA250003TMD11486",
     color: "Gris",
+    // Metres, from the sheet: 2.84 high, "may grow to 2.92 with a roof air conditioner";
+    // 2.92 is taken, to be on the safe side.
+    heightM: 2.92,
+    lengthM: 5.998,
     sesBrand: "KNAUS",
     // As registered at SES.HOSPEDAJES ("Camper Retreat Alicante - Parking"), INE code Alicante = 03014.
     sesPickup: { direccion: "Calle Bailarín José Espadero, 7A", codigoMunicipio: "03014", codigoPostal: "03015", provincia: "Alicante/Alacant", municipio: "Alicante/Alacant" },

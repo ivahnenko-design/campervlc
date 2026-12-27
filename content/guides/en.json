@@ -1565,6 +1565,179 @@
         "text": "If you are 25 or over and have held a category B licence for more than 2 years, you can drive it. Pick your dates and see the price.",
         "button": "See dates and price"
       }
+    },
+    "3-dias-autocaravana-valencia": {
+      "metaTitle": "3 days by motorhome from Valencia: route, stops and price",
+      "metaDescription": "A 3-day, 3-night motorhome plan from Valencia: Cullera, Gandía, Dénia, Jávea and El Saler, about 245 km, where to sleep and what it costs.",
+      "h1": "Valencia by motorhome: a 3-day, 3-night plan",
+      "heroImage": "ES-1",
+      "intro": "You pick up our McLouis Yearling 89G in Valencia, drive down the coast to Jávea and come back to sleep by the Albufera. It is about 245 km in total, with three nights at checked places.",
+      "updated": "December 2026",
+      "sections": [
+        {
+          "h2": "The plan at a glance",
+          "paragraphs": [
+            "Distances are approximate and rounded."
+          ],
+          "list": [
+            "Day 1: Valencia → Cullera → Tavernes de la Valldigna, about 55 km.",
+            "Day 2: Tavernes → Gandía → Dénia → Jávea, about 65 km.",
+            "Day 3: Jávea → El Saler, about 115 km.",
+            "Return morning: El Saler → Valencia, about 10 km."
+          ]
+        },
+        {
+          "h2": "Day 1: Valencia, Cullera and Tavernes",
+          "paragraphs": [
+            "Pick up the motorhome at Camí del Ribàs, 23, and take the V-31 south. Cullera is about 40 minutes away: go up to the lighthouse and have your first swim at Racó beach.",
+            "Night: [Camping Car La Finca](/mapa?place=camping-car-la-finca), in Tavernes de la Valldigna, about 30 m from the beach. In low season it costs 12 €, plus 4 € a day for electricity. It has water and grey and chemical toilet disposal."
+          ]
+        },
+        {
+          "h2": "Day 2: Gandía, Dénia and Jávea",
+          "paragraphs": [
+            "Spend the morning in Gandía, the birthplace of fideuá. Then take the N-332 to Dénia: the castle, the Baix la Mar fishing quarter and red prawns at the municipal market. Dénia to Jávea is about 15 minutes.",
+            "In Jávea, do not look for a space by the sea: the seafront car parks have 2.10 m height barriers and the local bylaw bans motorhomes from parking on the seafront. With the McLouis, do not try the Moraig and Granadella coves either: the access roads are narrow.",
+            "Night: [Camping El Naranjal](/mapa?place=camping-el-naranjal-javea), 500 m from Arenal beach. A large pitch for 2 adults with electricity costs 37.25 € in low season. At sunset, the Cap de Sant Antoni viewpoint, with 160 m cliffs."
+          ]
+        },
+        {
+          "h2": "Day 3: back to the Albufera",
+          "paragraphs": [
+            "Head north on the toll-free AP-7 and spend the afternoon in El Saler, inside the Albufera Natural Park. The EMT bus stops at the campsite entrance and reaches the City of Arts and Sciences in about 15 minutes.",
+            "Night: [Camping Valencia El Saler](/mapa?place=camping-valencia-el-saler), open all year. We do not have its price: ask before you go. Pitch check-in is from 12:00 to 20:00. Do not sleep in the beach car parks: parking there is banned from 1:30 to 8:00."
+          ],
+          "links": [
+            {
+              "href": "/mapa?r=costa-blanca",
+              "text": "See the stopovers of the Costa Blanca route on the map"
+            }
+          ]
+        },
+        {
+          "h2": "What it costs",
+          "paragraphs": [
+            "3 nights in the McLouis, from 1 to 4 February 2027, cost 420 € with VAT and cleaning if you pay half when booking, or 411 € if you pay 100 %. That is low season.",
+            "The price includes 300 km, and the plan adds up to about 245. Each extra km costs 0.30 €. Diesel, overnight stops, tickets and the 900 € deposit are on top; the deposit is returned if the motorhome comes back as it left."
+          ]
+        },
+        {
+          "h2": "Before you return it",
+          "paragraphs": [
+            "You return it at Camí del Ribàs, 23. If you come back later in the day than your pickup time, a surcharge applies, so leave El Saler in good time.",
+            "Hand it back with the grey water empty, the toilet cassette emptied and clean, and the fresh water tank full. You can do it in El Saler before you leave."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "How much are 3 days by motorhome from Valencia?",
+          "a": "With the McLouis, 3 nights from 1 to 4 February 2027 cost 420 € with VAT and cleaning paying half when booking, or 411 € paying 100 %. Diesel and overnight stops are extra."
+        },
+        {
+          "q": "What is the minimum number of nights?",
+          "a": "In low and mid season, 3 nights. In high season, 4, and in peak season (August and Christmas), 5. On those dates you need to stretch the plan."
+        },
+        {
+          "q": "Where do you sleep on this plan?",
+          "a": "At Camping Car La Finca (12 € in low season), Camping El Naranjal (37.25 € in low season) and Camping Valencia El Saler (ask for the price)."
+        },
+        {
+          "q": "Can I return the motorhome in another city?",
+          "a": "Only with a prior written agreement and after paying the amount we agree before pickup."
+        }
+      ],
+      "cta": {
+        "text": "Check in the calendar which dates the McLouis is free in Valencia and the price of your 3 nights.",
+        "button": "See dates and price"
+      }
+    },
+    "3-dias-autocaravana-alicante": {
+      "metaTitle": "3 days by campervan from Alicante: route, stops and price",
+      "metaDescription": "A 3-day, 3-night campervan plan from Alicante: Villajoyosa, Guadalest, Altea, Calpe and El Campello, about 195 km, where to sleep and what it costs.",
+      "h1": "Alicante by campervan: a 3-day, 3-night plan",
+      "heroImage": "R-provincia-alicante",
+      "intro": "You pick up our Knaus Boxlife 600 in Alicante, drive up the coast to Calpe with a detour to Guadalest and spend the last night in El Campello. It is about 195 km in total.",
+      "updated": "December 2026",
+      "sections": [
+        {
+          "h2": "The plan at a glance",
+          "paragraphs": [
+            "Distances are approximate and rounded."
+          ],
+          "list": [
+            "Day 1: Alicante → Villajoyosa, about 40 km.",
+            "Day 2: Villajoyosa → Guadalest → Fonts de l'Algar → Altea, about 65 km.",
+            "Day 3: Altea → Calpe → El Campello, about 75 km.",
+            "Return morning: El Campello → Alicante, about 15 km."
+          ]
+        },
+        {
+          "h2": "Day 1: Alicante and Villajoyosa",
+          "paragraphs": [
+            "Visit Santa Bárbara castle before you pick up the campervan: entry is free and the lift costs 2.70 €. Alicante's old town has a low-emission zone, so do not drive in.",
+            "Villajoyosa is about 40 minutes away: colourful houses by the beach, the Vilamuseu museum and the Valor chocolate museum, with guided visits from Monday to Friday and on Saturday morning (on Saturday, with a booking). During the day, park on the market esplanade next to the TRAM station, any day except Thursday.",
+            "Night: [Camping El Torres](/mapa?place=camping-el-torres-vila-joiosa), on Torres beach. We do not have its price: ask before you go."
+          ]
+        },
+        {
+          "h2": "Day 2: Guadalest, Algar and Altea",
+          "paragraphs": [
+            "Leave early for Guadalest. Motorhomes may only park in the municipal P2, 6 € for 24 hours at the last price we know of, with no waste disposal. Casa Orduña and San José castle cost 4 €.",
+            "The Fonts de l'Algar, river pools where you can swim all year, are 20 minutes away. In low season, from 16 October to 14 June, the last published price is 6 € per adult and 3 € for children aged 4 to 10. In the afternoon, Altea: the free Basseta car park has motorhome spaces, except on Tuesdays, when there is a market.",
+            "Night: [San Antonio Camper Park](/mapa?place=san-antonio-camper-park-altea), in Altea. 25 € a day with 2 adults, waste disposal and water."
+          ]
+        },
+        {
+          "h2": "Day 3: Calpe and back to El Campello",
+          "paragraphs": [
+            "Half an hour to Calpe. To climb the Peñón de Ifach you have to book on the park website: only 300 people a day are let through. Without a booking you can see it from the harbour and eat fish from the fish market at a beach bar. Then drive down the coast to El Campello.",
+            "Night: [Camper Area 7](/mapa?place=camper-area-7-campello), 500 m from Muchavista beach, with a bus stop at the gate. 15 € a night with 2 people, showers, fresh water and emptying; electricity is extra."
+          ],
+          "links": [
+            {
+              "href": "/mapa?r=provincia-alicante",
+              "text": "See the stopovers of the Alicante province route on the map"
+            }
+          ]
+        },
+        {
+          "h2": "What it costs",
+          "paragraphs": [
+            "3 nights in the Knaus, from 1 to 4 February 2027, cost 387 € with VAT and cleaning if you pay half when booking, or 380 € if you pay 100 %. That is low season.",
+            "The price includes 600 km, and the plan adds up to about 195. Diesel, overnight stops, tickets and the 900 € deposit are on top; the deposit is returned if the campervan comes back as it left."
+          ]
+        },
+        {
+          "h2": "Before you return it",
+          "paragraphs": [
+            "You return it at Calle Bailarín José Espadero, 7A. If you come back later in the day than your pickup time, a surcharge applies, so leave El Campello in good time.",
+            "Hand it back with the grey water empty, the toilet cassette emptied and clean, and the fresh water tank full. You can do it at Camper Area 7 before you leave."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "How much are 3 days by campervan from Alicante?",
+          "a": "With the Knaus, 3 nights from 1 to 4 February 2027 cost 387 € with VAT and cleaning paying half when booking, or 380 € paying 100 %. Diesel and overnight stops are extra."
+        },
+        {
+          "q": "What is the minimum number of nights?",
+          "a": "In low and mid season, 3 nights. In high season, 4, and in peak season (August and Christmas), 5. On those dates you need to stretch the plan."
+        },
+        {
+          "q": "Where do you sleep on this plan?",
+          "a": "At Camping El Torres (ask for the price), San Antonio Camper Park (25 €) and Camper Area 7 (15 € plus electricity)."
+        },
+        {
+          "q": "Where can you empty the tanks and fill up with water?",
+          "a": "At San Antonio Camper Park and Camper Area 7. There is no waste disposal in Guadalest."
+        }
+      ],
+      "cta": {
+        "text": "Check in the calendar which dates the Knaus is free in Alicante and the price of your 3 nights.",
+        "button": "See dates and price"
+      }
     }
   }
 }

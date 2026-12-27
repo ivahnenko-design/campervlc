@@ -79,6 +79,8 @@ const GUIDE_DATE_MODIFIED: Record<string, string> = {
   "areas-autocaravanas-alicante": "2026-12-25",
   "alquiler-autocaravana-espana": "2026-12-15",
   "autocaravana-5-plazas-valencia": "2026-12-15",
+  "3-dias-autocaravana-valencia": "2026-12-27",
+  "3-dias-autocaravana-alicante": "2026-12-27",
 };
 
 export function guideDateModified(slug: string): string {

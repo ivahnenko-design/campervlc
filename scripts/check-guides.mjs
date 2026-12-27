@@ -81,6 +81,10 @@ const PRICE_EXAMPLES = [
   { slug: "alquiler-autocaravana-espana", start: "2027-07-05", end: "2027-07-12", pay: "deposit", times: 2 },
   { slug: "alquiler-autocaravana-espana", start: "2027-02-01", end: "2027-02-15", pay: "deposit" },
   { slug: "alquiler-autocaravana-espana", start: "2027-02-01", end: "2027-03-03", pay: "deposit", times: 2 },
+  { slug: "3-dias-autocaravana-valencia", start: "2027-02-01", end: "2027-02-04", pay: "deposit", times: 2 },
+  { slug: "3-dias-autocaravana-valencia", start: "2027-02-01", end: "2027-02-04", pay: "full", times: 2 },
+  { slug: "3-dias-autocaravana-alicante", start: "2027-02-01", end: "2027-02-04", pay: "deposit", vehicle: "alc-partner", times: 2 },
+  { slug: "3-dias-autocaravana-alicante", start: "2027-02-01", end: "2027-02-04", pay: "full", vehicle: "alc-partner", times: 2 },
 ];
 const { calculateQuote } = await import(new URL("../shared/pricing.js", import.meta.url).href);
 console.log("price examples (es)");
@@ -92,6 +96,7 @@ for (const ex of PRICE_EXAMPLES) {
     end: new Date(ex.end + "T00:00:00"),
     prepaymentOption: ex.pay,
     extraIds: ex.extras ?? [],
+    vehicleId: ex.vehicle,
   });
   const have = figures(guide);
   const want = [q.finalTotalWithIva, ...(ex.alsoDeposit ? [q.depositAmount] : [])].map(String);

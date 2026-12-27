@@ -18,7 +18,7 @@ const place = (id, o = {}) => ({
   electricity: null, overnight: null, night: null, service: null, ...o,
 });
 const ids = (rows) => rows.map((r) => r.p.id);
-const state = (o = {}) => ({ filters: [], sights: false, osm: false, from: "valencia", q: "", place: null, ...o });
+const state = (o = {}) => ({ filters: [], sights: false, osm: false, from: "valencia", q: "", place: null, r: null, v: null, ...o });
 
 test("unknown (null) never passes a service filter", () => {
   for (const chip of m.CHIPS) assert.equal(m.passes(place("a"), chip), false, chip);
@@ -181,4 +181,86 @@ test("every sight photo has a file, an author, a free licence and its Commons pa
     assert.match(p.page, /^https:\/\/commons\.wikimedia\.org\//, id);
     assert.ok(p.by && p.w && p.h, id);
   }
+});
+
+test("r: only a route that has a line stays in the address", () => {
+  assert.equal(m.decodeState({ r: "costa-blanca" }).r, "costa-blanca");
+  assert.deepEqual(m.encodeState(state({ r: "costa-blanca" })), { r: "costa-blanca" });
+  for (const r of ["festivales-2027", "nowhere", "toString", "__proto__", "", 5, ["costa-blanca"]])
+    assert.equal(m.decodeState({ r }).r, null, String(r));
+});
+
+test("along a route: only its corridor, in route order, filters still apply", () => {
+  const list = [place("far"), place("second", { water: true }), place("first")];
+  const corridor = new Map([["second", { at: 50, off: 2 }], ["first", { at: 10, off: 8 }]]);
+  const rows = m.select(list, state(), { corridor });
+  assert.deepEqual(ids(rows), ["first", "second"]);
+  assert.deepEqual(rows.map((x) => x.d), [8, 2]);
+  assert.deepEqual(ids(m.select(list, state({ filters: ["water"] }), { corridor })), ["second"]);
+});
+
+test("route names of /mapa are the titles of the routes that have a line", async () => {
+  const { ROUTE_PAGES } = await import("../data/routes-content.ts");
+  const want = {};
+  for (const r of ROUTE_PAGES) {
+    let line = [];
+    try {
+      line = JSON.parse(readFileSync(new URL(`../data/route-maps/${r.slug}.json`, import.meta.url))).line;
+    } catch {
+      // no map file: no line
+    }
+    if (line.length > 1) want[r.slug] = r.heroTitle;
+  }
+  const names = JSON.parse(readFileSync(new URL("../data/route-names.json", import.meta.url)));
+  assert.deepEqual(names, want, "regenerate src/data/route-names.json from heroTitle");
+});
+
+test("v: only a camper we rent stays in the address", () => {
+  for (const v of ["vlc-yearling", "alc-partner"]) {
+    assert.equal(m.decodeState({ v }).v, v);
+    assert.deepEqual(m.encodeState(state({ v })), { v });
+  }
+  for (const v of ["knaus", "toString", "__proto__", "", 5, ["alc-partner"]])
+    assert.equal(m.decodeState({ v }).v, null, String(v));
+});
+
+test("blocked: only a known limit the camper exceeds", () => {
+  const big = { heightM: 3.3, lengthM: 7.48 };
+  const small = { heightM: 2.84, lengthM: 6 };
+  const p = (maxheight, maxlength = null) => place("a", { maxheight, maxlength });
+  assert.deepEqual(m.blocked(p(3), big), { height: 3 });
+  assert.equal(m.blocked(p(3), small), null);
+  assert.deepEqual(m.blocked(p(2.5), small), { height: 2.5 });
+  assert.deepEqual(m.blocked(p(null, 7), big), { length: 7 });
+  assert.equal(m.blocked(p(null, 6), small), null);
+  assert.deepEqual(m.blocked(p(2.5, 6), big), { height: 2.5, length: 6 });
+  // exactly the limit passes
+  assert.equal(m.blocked(p(3.3, 7.48), big), null);
+  // no data: never blocked (the page says "unknown", not "fits")
+  assert.equal(m.blocked(p(null, null), big), null);
+  assert.equal(m.blocked(place("a"), big), null);
+});
+
+test("hiding places a camper does not fit keeps those without data", () => {
+  const list = [place("low", { maxheight: 2.5 }), place("mid", { maxheight: 3 }), place("none")];
+  const hide = (v) => ids(m.select(list, state(), { fits: v })).sort();
+  assert.deepEqual(hide({ heightM: 3.3, lengthM: 7.48 }), ["none"]);
+  assert.deepEqual(hide({ heightM: 2.84, lengthM: 6 }), ["mid", "none"]);
+  assert.equal(m.select(list, state(), { fits: null }).length, 3);
+});
+
+test("metres are written the way the language does", () => {
+  assert.equal(m.metres(3, "es", 1), "3,0");
+  assert.equal(m.metres(3, "en", 1), "3.0");
+  assert.equal(m.metres(2.85, "ru", 1), "2,85");
+  for (const l of ["es", "de", "it", "nl", "ru", "uk"]) assert.equal(m.metres(7.48, l), "7,48", l);
+  assert.equal(m.metres(6, "de"), "6");
+});
+
+test("unknown limits: every size without data is named, never read as fitting", () => {
+  assert.equal(m.unknownLimits(place("a")), "both");
+  assert.equal(m.unknownLimits(place("a", { maxheight: null, maxlength: null })), "both");
+  assert.equal(m.unknownLimits(place("a", { maxheight: null, maxlength: 6 })), "height");
+  assert.equal(m.unknownLimits(place("a", { maxheight: 3, maxlength: null })), "length");
+  assert.equal(m.unknownLimits(place("a", { maxheight: 3, maxlength: 6 })), null);
 });

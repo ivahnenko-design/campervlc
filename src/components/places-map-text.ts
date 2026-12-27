@@ -63,6 +63,22 @@ export interface PlacesMapText {
   paid: string;
   maxHeight: string;
   maxLength: string;
+  route: string;
+  routeNo: string;
+  alongRoute: string;
+  routeClear: string;
+  fromRoute: string;
+  routeLoading: string;
+  routeFail: string;
+  routeNone: string;
+  camper: string;
+  camperNone: string;
+  /** `limits` = the place's own: "height limit 3.0 m", "length limit 6 m" or both. */
+  wontFit: (limits: string) => string;
+  limitHeight: (m: string) => string;
+  limitLength: (m: string) => string;
+  limitUnknown: Record<"height" | "length" | "both", string>;
+  hideBlocked: string;
   guest: GuestText;
 }
 
@@ -186,6 +202,25 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "De pago",
     maxHeight: "Altura máxima",
     maxLength: "Longitud máxima",
+    route: "Ruta",
+    routeNo: "Sin ruta",
+    alongRoute: "A lo largo de la ruta",
+    routeClear: "Quitar la ruta",
+    fromRoute: "km de la ruta",
+    routeLoading: "Cargando la ruta…",
+    routeFail: "No se ha podido cargar la ruta.",
+    routeNone: "Aún no hay lugares a lo largo de esta ruta.",
+    camper: "Autocaravana",
+    camperNone: "Sin elegir",
+    wontFit: (limits) => `No cabe: ${limits}`,
+    limitHeight: (m) => `altura máxima ${m} m`,
+    limitLength: (m) => `longitud máxima ${m} m`,
+    limitUnknown: {
+      height: "Límite de altura desconocido",
+      length: "Límite de longitud desconocido",
+      both: "Límites de altura y longitud desconocidos",
+    },
+    hideBlocked: "Ocultar los lugares donde no cabe",
     guest: {
       title: "De los viajeros",
       checkedBy: "Comprobado por un viajero",
@@ -311,6 +346,25 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Paid",
     maxHeight: "Maximum height",
     maxLength: "Maximum length",
+    route: "Route",
+    routeNo: "No route",
+    alongRoute: "Along the route",
+    routeClear: "Clear the route",
+    fromRoute: "km from the route",
+    routeLoading: "Loading the route…",
+    routeFail: "The route could not be loaded.",
+    routeNone: "No places along this route yet.",
+    camper: "Camper",
+    camperNone: "Not chosen",
+    wontFit: (limits) => `Won't fit: ${limits}`,
+    limitHeight: (m) => `height limit ${m} m`,
+    limitLength: (m) => `length limit ${m} m`,
+    limitUnknown: {
+      height: "Height limit unknown",
+      length: "Length limit unknown",
+      both: "Height and length limits unknown",
+    },
+    hideBlocked: "Hide places the camper does not fit",
     guest: {
       title: "From travellers",
       checkedBy: "Checked by a traveller",
@@ -436,6 +490,25 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Kostenpflichtig",
     maxHeight: "Maximale Höhe",
     maxLength: "Maximale Länge",
+    route: "Route",
+    routeNo: "Ohne Route",
+    alongRoute: "Entlang der Route",
+    routeClear: "Route entfernen",
+    fromRoute: "km von der Route",
+    routeLoading: "Route wird geladen…",
+    routeFail: "Die Route konnte nicht geladen werden.",
+    routeNone: "Entlang dieser Route gibt es noch keine Orte.",
+    camper: "Wohnmobil",
+    camperNone: "Nicht gewählt",
+    wontFit: (limits) => `Passt nicht: ${limits}`,
+    limitHeight: (m) => `maximale Höhe ${m} m`,
+    limitLength: (m) => `maximale Länge ${m} m`,
+    limitUnknown: {
+      height: "Höhenbegrenzung unbekannt",
+      length: "Längenbegrenzung unbekannt",
+      both: "Höhen- und Längenbegrenzung unbekannt",
+    },
+    hideBlocked: "Orte ausblenden, für die das Wohnmobil zu groß ist",
     guest: {
       title: "Von Reisenden",
       checkedBy: "Von einem Reisenden geprüft",
@@ -562,6 +635,25 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "A pagamento",
     maxHeight: "Altezza massima",
     maxLength: "Lunghezza massima",
+    route: "Itinerario",
+    routeNo: "Nessun itinerario",
+    alongRoute: "Lungo l'itinerario",
+    routeClear: "Togli l'itinerario",
+    fromRoute: "km dall'itinerario",
+    routeLoading: "Caricamento dell'itinerario…",
+    routeFail: "Non è stato possibile caricare l'itinerario.",
+    routeNone: "Lungo questo itinerario non ci sono ancora luoghi.",
+    camper: "Camper",
+    camperNone: "Non scelto",
+    wontFit: (limits) => `Non ci passa: ${limits}`,
+    limitHeight: (m) => `altezza massima ${m} m`,
+    limitLength: (m) => `lunghezza massima ${m} m`,
+    limitUnknown: {
+      height: "Limite di altezza non noto",
+      length: "Limite di lunghezza non noto",
+      both: "Limiti di altezza e lunghezza non noti",
+    },
+    hideBlocked: "Nascondi i luoghi dove non ci passa",
     guest: {
       title: "Dai viaggiatori",
       checkedBy: "Verificato da un viaggiatore",
@@ -688,6 +780,25 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Betaald",
     maxHeight: "Maximale hoogte",
     maxLength: "Maximale lengte",
+    route: "Route",
+    routeNo: "Geen route",
+    alongRoute: "Langs de route",
+    routeClear: "Route wissen",
+    fromRoute: "km van de route",
+    routeLoading: "Route wordt geladen…",
+    routeFail: "De route kon niet worden geladen.",
+    routeNone: "Langs deze route zijn nog geen plekken.",
+    camper: "Camper",
+    camperNone: "Niet gekozen",
+    wontFit: (limits) => `Past niet: ${limits}`,
+    limitHeight: (m) => `maximale hoogte ${m} m`,
+    limitLength: (m) => `maximale lengte ${m} m`,
+    limitUnknown: {
+      height: "Hoogtebeperking onbekend",
+      length: "Lengtebeperking onbekend",
+      both: "Hoogte- en lengtebeperking onbekend",
+    },
+    hideBlocked: "Plekken verbergen waar hij niet past",
     guest: {
       title: "Van reizigers",
       checkedBy: "Gecontroleerd door een reiziger",
@@ -813,6 +924,25 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Платно",
     maxHeight: "Максимальная высота",
     maxLength: "Максимальная длина",
+    route: "Маршрут",
+    routeNo: "Без маршрута",
+    alongRoute: "Вдоль маршрута",
+    routeClear: "Сбросить маршрут",
+    fromRoute: "км от маршрута",
+    routeLoading: "Загружаем маршрут…",
+    routeFail: "Не удалось загрузить маршрут.",
+    routeNone: "Вдоль этого маршрута мест пока нет.",
+    camper: "Автодом",
+    camperNone: "Не выбрано",
+    wontFit: (limits) => `Не проедет: ${limits}`,
+    limitHeight: (m) => `ограничение высоты ${m} м`,
+    limitLength: (m) => `ограничение длины ${m} м`,
+    limitUnknown: {
+      height: "Ограничение по высоте неизвестно",
+      length: "Ограничение по длине неизвестно",
+      both: "Ограничения по высоте и длине неизвестны",
+    },
+    hideBlocked: "Скрыть места, куда не проедет",
     guest: {
       title: "От гостей",
       checkedBy: "Проверено гостем",
@@ -939,6 +1069,25 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     paid: "Платно",
     maxHeight: "Максимальна висота",
     maxLength: "Максимальна довжина",
+    route: "Маршрут",
+    routeNo: "Без маршруту",
+    alongRoute: "Уздовж маршруту",
+    routeClear: "Прибрати маршрут",
+    fromRoute: "км від маршруту",
+    routeLoading: "Завантажуємо маршрут…",
+    routeFail: "Не вдалося завантажити маршрут.",
+    routeNone: "Уздовж цього маршруту місць поки немає.",
+    camper: "Автодім",
+    camperNone: "Не вибрано",
+    wontFit: (limits) => `Не проїде: ${limits}`,
+    limitHeight: (m) => `обмеження висоти ${m} м`,
+    limitLength: (m) => `обмеження довжини ${m} м`,
+    limitUnknown: {
+      height: "Обмеження за висотою невідоме",
+      length: "Обмеження за довжиною невідоме",
+      both: "Обмеження за висотою та довжиною невідомі",
+    },
+    hideBlocked: "Сховати місця, куди не проїде",
     guest: {
       title: "Від гостей",
       checkedBy: "Перевірено гостем",

@@ -2,6 +2,8 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { RouteArticle } from "@/components/RouteArticle";
+import { RoutePlaces } from "@/components/RoutePlaces";
+import type { RoutePlacesData } from "@/lib/route-places";
 import { resolveLanguage } from "@/i18n/language";
 import { PRACTICAL_GUIDES, routesUi } from "@/data/routes-index-ui";
 import { fetchRoutePage, type RoutePageData } from "@/lib/content.functions";
@@ -12,7 +14,12 @@ export const Route = createFileRoute("/rutas/$slug")({
   loader: async ({ params }) => {
     const data = await fetchRoutePage({ data: { slug: params.slug, lang: resolveLanguage() } });
     if (!data) throw notFound();
-    return data;
+    // Our checked places along the route. Computed here, not in content.functions, so that
+    // the lines and the list are fetched only by route pages.
+    const places = await import("@/lib/route-places")
+      .then((m) => m.routePlaces(params.slug))
+      .catch(() => null);
+    return { ...data, places };
   },
   head: ({ loaderData }) => loaderData?.head ?? { meta: [{ title: "Ruta no encontrada" }] },
   component: RoutePageComponent,
@@ -26,14 +33,20 @@ export const Route = createFileRoute("/rutas/$slug")({
 function RoutePageComponent() {
   // Texts come reduced to the page's language (`lang`); the loader throws
   // notFound() for an unknown slug, so the route is always present here.
-  const { route, lang, byline, others } = Route.useLoaderData() as RoutePageData;
-
+  const { route, lang, byline, others, places } = Route.useLoaderData() as RoutePageData & {
+    places: RoutePlacesData | null;
+  };
 
   return (
     <div className="bg-background text-foreground min-h-screen">
       <Navbar />
 
-      <RouteArticle route={route} lang={lang} byline={byline}>
+      <RouteArticle
+        route={route}
+        lang={lang}
+        byline={byline}
+        afterDays={places && <RoutePlaces slug={route.slug} lang={lang} data={places} />}
+      >
         {/* Links to the other routes and the practical guides: no route page depends on the home page alone. */}
         <nav className="mt-16 grid gap-10 sm:grid-cols-2">
           <div>

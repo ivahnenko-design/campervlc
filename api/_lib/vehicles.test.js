@@ -164,3 +164,10 @@ test("no secret Yescapa calendar link is written in the code", () => {
     assert.doesNotMatch(text, /yescapa\.es\/ical\/[A-Za-z0-9_-]{8,}/, file);
   }
 });
+
+test("registry: every camper has its height and length in metres", () => {
+  assert.deepEqual(
+    VEHICLES.map((v) => [v.id, v.heightM, v.lengthM]),
+    [["vlc-yearling", 3.28, 7.48], ["alc-partner", 2.92, 5.998]],
+  );
+});
