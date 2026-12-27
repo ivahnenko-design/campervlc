@@ -295,6 +295,22 @@ export function PlacesMap({
     [osmRaw, t],
   );
 
+  // Approved by the owner; without the network there is just no guest block.
+  const [community, setCommunity] = useState<PublicData | null>(null);
+  useEffect(() => {
+    loadPublic()
+      .then(setCommunity)
+      .catch(() => {});
+  }, []);
+  const guests = useMemo(
+    () => (community?.places ?? []).map((g) => toGuest(g, pt.kinds[g.kind])),
+    [community, pt],
+  );
+  const ours = useMemo<(ServicePlace | GuestPlace)[]>(
+    () => [...SERVICE_PLACES, ...guests],
+    [guests],
+  );
+
   // The line of the chosen route, loaded on its own when one is chosen.
   const [route, setRoute] = useState<{ slug: string; data: RouteLine | null } | null>(null);
   useEffect(() => {
@@ -313,9 +329,9 @@ export function PlacesMap({
   /** Places and sights along the route, by id; empty until its line is there. */
   const corridor = useMemo(() => {
     if (!state.r) return null;
-    const all = line ? along([...SERVICE_PLACES, ...osm, ...sights], line) : [];
+    const all = line ? along([...ours, ...osm, ...sights], line) : [];
     return new Map(all.map((x) => [x.p.id, x]));
-  }, [state.r, line, osm, sights]);
+  }, [state.r, line, ours, osm, sights]);
   const routeName = state.r ? (ROUTE_NAMES[state.r as keyof typeof ROUTE_NAMES][lang] ?? "") : "";
 
   // Typing stays local and reaches the URL a moment later.
@@ -334,22 +350,6 @@ export function PlacesMap({
     }, 250);
     return () => window.clearTimeout(timer);
   }, [q, onChange]);
-
-  // Approved by the owner; without the network there is just no guest block.
-  const [community, setCommunity] = useState<PublicData | null>(null);
-  useEffect(() => {
-    loadPublic()
-      .then(setCommunity)
-      .catch(() => {});
-  }, []);
-  const guests = useMemo(
-    () => (community?.places ?? []).map((g) => toGuest(g, pt.kinds[g.kind])),
-    [community, pt],
-  );
-  const ours = useMemo<(ServicePlace | GuestPlace)[]>(
-    () => [...SERVICE_PLACES, ...guests],
-    [guests],
-  );
 
   // "Add a place": a point first (a tap on the map), then the form in the panel.
   const [adding, setAdding] = useState<{ point: LatLon | null } | null>(null);
@@ -487,6 +487,7 @@ export function PlacesMap({
   const openRef = useRef(open);
   openRef.current = open;
   const startRef = useRef({ place, from: state.from });
+  const linkedRef = useRef(state.place);
   const addingRef = useRef(false);
   addingRef.current = !!adding;
 
@@ -748,11 +749,15 @@ export function PlacesMap({
         : [];
     source("pm-sel")?.setData(points(marked));
     // The visitor's own zoom stays (owner, 27.12.2026): the map only moves to the place.
-    if (picked)
-      map.easeTo({
-        center: [picked.lon, picked.lat],
-        offset: lift(0.33),
-      });
+    // Except once, for the place of the link the page was opened with.
+    if (!picked) return;
+    const linked = picked.id === linkedRef.current;
+    linkedRef.current = null;
+    map.easeTo({
+      center: [picked.lon, picked.lat],
+      ...(linked ? { zoom: Math.max(map.getZoom(), 12) } : {}),
+      offset: lift(0.33),
+    });
   }, [ready, picked?.id, adding?.point]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Only a change the visitor made moves the map, not the first drawing.
