@@ -35,6 +35,17 @@ const ALICANTE_CTA: Record<Lang, { line: string; anchor: string }> = {
 // Extra links to related pages, shown next to the home link on selected routes.
 const RELATED_LINKS: Partial<Record<string, { path: string; text: Record<Lang, string> }[]>> = {
   "costa-blanca": [{
+    path: "/guias/3-dias-autocaravana-valencia",
+    text: {
+      es: "¿Solo tienes 3 días? Mira el plan corto desde Valencia, con noches y precio.",
+      en: "Only have 3 days? See the short plan from Valencia, with overnight stops and price.",
+      de: "Nur 3 Tage Zeit? Sieh dir den kurzen Plan ab Valencia mit Übernachtungen und Preis an.",
+      it: "Hai solo 3 giorni? Guarda il piano breve da Valencia, con soste notturne e prezzo.",
+      nl: "Maar 3 dagen? Bekijk het korte plan vanuit Valencia, met slaapplekken en prijs.",
+      ru: "Есть только 3 дня? Посмотрите короткий план из Валенсии с ночёвками и ценой.",
+      uk: "Є лише 3 дні? Подивіться короткий план з Валенсії з ночівлями та ціною.",
+    },
+  }, {
     path: "/guias/alquiler-autocaravanas-alicante",
     text: {
       es: "¿Vives en Alicante o quieres empezar por allí? Lee cómo alquilar una autocaravana para Alicante y la Costa Blanca.",
@@ -58,6 +69,17 @@ const RELATED_LINKS: Partial<Record<string, { path: string; text: Record<Lang, s
     },
   }],
   "provincia-alicante": [{
+    path: "/guias/3-dias-autocaravana-alicante",
+    text: {
+      es: "¿Solo tienes 3 días? Mira el plan corto desde Alicante, con noches y precio.",
+      en: "Only have 3 days? See the short plan from Alicante, with overnight stops and price.",
+      de: "Nur 3 Tage Zeit? Sieh dir den kurzen Plan ab Alicante mit Übernachtungen und Preis an.",
+      it: "Hai solo 3 giorni? Guarda il piano breve da Alicante, con soste notturne e prezzo.",
+      nl: "Maar 3 dagen? Bekijk het korte plan vanuit Alicante, met slaapplekken en prijs.",
+      ru: "Есть только 3 дня? Посмотрите короткий план из Аликанте с ночёвками и ценой.",
+      uk: "Є лише 3 дні? Подивіться короткий план з Аліканте з ночівлями та ціною.",
+    },
+  }, {
     path: "/rutas/alicante-cabo-de-gata",
     text: {
       es: "¿Sales de Alicante con más días? Mira la ruta de 8 días a Cabo de Gata por Cartagena y Águilas.",
