@@ -2,7 +2,7 @@
 // No "@/" imports and no React, so `node --test` can open this file directly.
 import { getMinNights, parseIsoDate } from "../../shared/pricing.js";
 import type { Move } from "./admin-finance.ts";
-import { addDays, type Order, type OrderBooking, type OrderRow } from "./admin-orders.ts";
+import { addDays, takenTo, type Order, type OrderBooking, type OrderRow } from "./admin-orders.ts";
 
 export interface StatOrder extends Order {
   row: (OrderRow & { createdAt?: number | string | null }) | null;
@@ -86,7 +86,7 @@ function takenDays(orders: StatOrder[], blocks: Closed[], vehicleId: string): Se
   const add = (from: string, to: string) => {
     for (let d = from; d <= to; d = addDays(d, 1)) days.add(d);
   };
-  for (const o of orders) if (!o.cancelled && o.vehicleId === vehicleId) add(o.start, o.end);
+  for (const o of orders) if (!o.cancelled && o.vehicleId === vehicleId) add(o.start, takenTo(o));
   for (const b of blocks) if (b.vehicleId === vehicleId) add(b.startDate, b.endDate);
   return days;
 }

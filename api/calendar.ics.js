@@ -4,6 +4,7 @@ import { createBlockStore } from "./_lib/blocks.js";
 import { calendarKeyOk } from "./_lib/calendar-key.js";
 import { createHash } from "node:crypto";
 import { DEFAULT_VEHICLE_ID, getVehicle, vehicleOf } from "../shared/vehicles.js";
+import { lastTakenDay } from "../shared/booking-changes.js";
 
 function toIcalDate(dateStr) {
   // dateStr is "YYYY-MM-DD"
@@ -19,7 +20,8 @@ function generateIcal(bookings) {
   const events = bookings
     .map((b) => {
       // DTEND is exclusive (checkout day)
-      const endParts = b.endDate.split("-").map(Number);
+      // Days closed by hand have no return mark: their endDate stays.
+      const endParts = lastTakenDay(b).split("-").map(Number);
       const endDate = new Date(endParts[0], endParts[1] - 1, endParts[2] + 1);
       const endStr = `${endDate.getFullYear()}${String(endDate.getMonth() + 1).padStart(2, "0")}${String(endDate.getDate()).padStart(2, "0")}`;
 

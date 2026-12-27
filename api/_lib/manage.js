@@ -16,6 +16,7 @@ import {
   canSelfServe,
   hasOpenPendingChange,
   occupiedDays,
+  occupiedDaysOf,
   paymentsOf,
   pickupTimeOf,
   planChange,
@@ -364,7 +365,7 @@ export function createManageHandlers(deps) {
     const booking = found.match;
     const { dates } = await blockedFor(found.bookings, booking);
     // The booking's own days stay selectable even if Yescapa echoes them back.
-    const own = new Set(occupiedDays(booking.startDate, booking.endDate));
+    const own = new Set(occupiedDaysOf(booking));
     const blockedDates = [...dates].filter((d) => !own.has(d)).sort();
     return res.status(200).json({
       token: issueToken(booking.id, nowMs, tokenSecret),
@@ -416,7 +417,7 @@ export function createManageHandlers(deps) {
     if (action === "view") {
       const bookings = await store.listBookings();
       const { dates } = await blockedFor(bookings, booking);
-      const own = new Set(occupiedDays(booking.startDate, booking.endDate));
+      const own = new Set(occupiedDaysOf(booking));
       return res.status(200).json({
         booking: bookingView(booking, nowMs),
         blockedDates: [...dates].filter((d) => !own.has(d)).sort(),
@@ -579,7 +580,7 @@ export async function completeChangePayment(session, { store, stripe, loadBlocke
     // them since, the difference goes back and the booking stays as it was. Days
     // the booking already holds are its own (Yescapa may echo them back).
     const { startDate, endDate } = pending.plan.after;
-    const own = new Set(occupiedDays(booking.startDate, booking.endDate));
+    const own = new Set(occupiedDaysOf(booking));
     const wanted = occupiedDays(startDate, endDate).filter((d) => !own.has(d));
     let clash = [];
     if (wanted.length) {

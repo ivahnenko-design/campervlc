@@ -104,6 +104,18 @@ export function occupiedDays(startIso, endIso) {
   return out;
 }
 
+/**
+ * The last day the camper is taken by a booking. `returnedOn` is the owner's mark that it
+ * came back early: that day stays taken, the days after it are free. Dates, money and the
+ * contract keep following endDate. A mark outside the rental is ignored.
+ */
+export function lastTakenDay({ startDate, endDate, returnedOn }) {
+  return returnedOn && returnedOn >= startDate && returnedOn < endDate ? returnedOn : endDate;
+}
+
+/** The days a booking takes in the calendar. */
+export const occupiedDaysOf = (booking) => occupiedDays(booking.startDate, lastTakenDay(booking));
+
 function quoteFor(booking, { startDate, endDate, pickupTime, returnTime, extraIds }) {
   return calculateQuote({
     start: parseIsoDate(startDate),
@@ -248,7 +260,7 @@ export function planChange({ booking, request = {}, nowMs, blockedDates = new Se
     }
     // Days this booking already holds stay available to it whatever the
     // calendar feeds say (Yescapa may echo our own booking back).
-    const ownDays = new Set(occupiedDays(before.startDate, before.endDate));
+    const ownDays = new Set(occupiedDaysOf(booking));
     const clashes = occupiedDays(next.startDate, next.endDate).filter(
       (day) => !ownDays.has(day) && blockedDates.has(day),
     );

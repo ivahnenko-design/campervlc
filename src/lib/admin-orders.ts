@@ -3,6 +3,8 @@
 // No "@/" imports and no React, so `node --test` can open this file directly.
 // Dates are "YYYY-MM-DD" strings; "today" (Europe/Madrid) is always passed in.
 
+import { lastTakenDay } from "../../shared/booking-changes.js";
+
 export type Status = "pending" | "submitted" | "verified" | "guest_signed" | "signed" | "cancelled";
 
 /** A contract as the list endpoint returns it. */
@@ -35,6 +37,8 @@ export interface OrderBooking {
   endDate: string;
   pickupTime: string | null;
   returnTime: string | null;
+  /** The camper came back early on this day (the owner's mark). */
+  returnedOn?: string | null;
   totalWithIva: number;
   depositAmount: number;
   remainingAmount: number;
@@ -269,6 +273,10 @@ export function buildOrders<R extends OrderRow, B extends OrderBooking>(input: {
   return list;
 }
 
+/** The last day the order takes its camper: earlier than `end` when it came back early. */
+export const takenTo = (o: Order): string =>
+  lastTakenDay({ startDate: o.start, endDate: o.end, returnedOn: o.booking?.returnedOn });
+
 // ── tasks ───────────────────────────────────────────────────────────────────
 
 const TASK: Record<TaskAction, { button: string; what: string }> = {
@@ -442,7 +450,7 @@ export function camperNow(input: {
 
   const next = own.find((o) => !o.given && !o.returned && o.start >= today);
   const base = { order: null, until: "", next: next || null };
-  const out = own.filter((o) => o.given && !o.returned);
+  const out = own.filter((o) => o.given && !o.returned && takenTo(o) === o.end);
   // The report of an old rental may be missing while the camper is out again.
   const current = out.filter((o) => o.end >= today).pop();
   if (current) return { ...base, state: "out", order: current };
@@ -543,7 +551,7 @@ export function timeline(input: {
   };
   for (const o of orders) {
     if (o.cancelled || o.vehicleId !== vehicleId) continue;
-    add(o.start, o.end, { key: o.key, label: o.name, tone: o.tone, orderKey: o.key });
+    add(o.start, takenTo(o), { key: o.key, label: o.name, tone: o.tone, orderKey: o.key });
   }
   for (const b of blocks) {
     if (b.vehicleId !== vehicleId) continue;

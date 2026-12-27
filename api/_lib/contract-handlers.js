@@ -54,6 +54,7 @@ import { reviewRows } from "./review.js";
 import { BlockError, newBlock } from "./blocks.js";
 import { bookingTarget, cleanMessage, contractTarget } from "./guest-message.js";
 import { bookedDays, pendingChangeDays } from "./availability.js";
+import { markReturned } from "./returned.js";
 import { balanceDueOf, occupiedDays, overpaidOf } from "../../shared/booking-changes.js";
 import { contractLocked, contractOfBooking, followBooking } from "./booking-contract.js";
 import { addReceived, cleanReceived, updateBooking, voidReceived } from "./received.js";
@@ -162,6 +163,7 @@ function bookingRow(b) {
     endDate: b.endDate,
     pickupTime: b.pickupTime || null,
     returnTime: b.returnTime || null,
+    returnedOn: b.returnedOn || null,
     nights: b.nights,
     totalWithIva: b.totalWithIva,
     depositAmount: b.depositAmount,
@@ -226,6 +228,7 @@ export function createContractHandlers({
   bookings = null, // { getBooking, saveBooking }: marks of money received by hand
   blocks = null, // createBlockStore(): days closed by hand in /gestor
   heldDays = async () => new Set(), // (vehicleId) => days in a checkout being paid right now
+  loadBlocked = async () => ({ dates: new Set(), yescapaOk: false }), // loadBlockedDates: site, closed and Yescapa days
   manage = null, // async () => { changeBooking, payUrl }: dates and extras of a site booking, link to pay the rest
   sendMessage = null, // (target, message, { staff }) => Promise, a free-text email to the guest
   invoices = null, // createInvoiceStore(): facturas issued from the orders
@@ -715,6 +718,17 @@ export function createContractHandlers({
           mark.now,
         );
         return reply(res, 200, { ok: true, booking: safe(bookingRow(saved)) });
+      }
+      // Owner: the camper came back before the end of the rental (or the mark is taken off).
+      if (action === "booking_return") {
+        if (!owner) return forbidden(res);
+        if (!bookings) return reply(res, 503, { error: "Not configured", code: "bookings_off" });
+        const result = await markReturned(
+          { bookingId: String(body.bookingId || ""), returnedOn: body.returnedOn === "" ? null : body.returnedOn, by: staff.email || "admin-token" },
+          { bookings, contracts: store, listBookings, loadBlocked, heldDays, nowMs: now() },
+        );
+        if (result.dates) return reply(res, 409, { error: "Already booked", code: "dates_booked", dates: result.dates });
+        return reply(res, 200, { ok: true, booking: bookingRow(result.booking) });
       }
       // Dates, times and extras of a site booking changed by staff; the link to pay what is left.
       if (action === "booking_change" || action === "pay_link") {
