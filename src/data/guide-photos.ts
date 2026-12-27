@@ -18,8 +18,7 @@ export const GUIDE_PHOTOS: Record<string, GuidePhoto> = {
   "OWN-areas": { src: "/images/guides/own/areas.jpg", width: 1600, height: 900 },
   "OWN-noche": { src: "/images/guides/own/noche.jpg", width: 1600, height: 900 },
   "OWN-vaciado": { src: "/images/guides/own/vaciado.jpg", width: 1600, height: 900 },
-  // Photos of our routes, reused by the 3-day plans.
-  "R-costa-blanca": { src: "/images/routes/costa-blanca-hero.jpg", width: 1200, height: 675 },
+  // Photo of our route, reused by the 3-day plan from Alicante.
   "R-provincia-alicante": {
     src: "/images/routes/provincia-alicante-hero.jpg",
     width: 1920,
