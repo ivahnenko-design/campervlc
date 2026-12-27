@@ -256,3 +256,11 @@ test("metres are written the way the language does", () => {
   for (const l of ["es", "de", "it", "nl", "ru", "uk"]) assert.equal(m.metres(7.48, l), "7,48", l);
   assert.equal(m.metres(6, "de"), "6");
 });
+
+test("unknown limits: every size without data is named, never read as fitting", () => {
+  assert.equal(m.unknownLimits(place("a")), "both");
+  assert.equal(m.unknownLimits(place("a", { maxheight: null, maxlength: null })), "both");
+  assert.equal(m.unknownLimits(place("a", { maxheight: null, maxlength: 6 })), "height");
+  assert.equal(m.unknownLimits(place("a", { maxheight: 3, maxlength: null })), "length");
+  assert.equal(m.unknownLimits(place("a", { maxheight: 3, maxlength: 6 })), null);
+});

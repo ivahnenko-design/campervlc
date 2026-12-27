@@ -73,11 +73,11 @@ export interface PlacesMapText {
   routeNone: string;
   camper: string;
   camperNone: string;
-  /** `limits` = "height 3.0 m", "length 6 m" or both. */
+  /** `limits` = the place's own: "height limit 3.0 m", "length limit 6 m" or both. */
   wontFit: (limits: string) => string;
   limitHeight: (m: string) => string;
   limitLength: (m: string) => string;
-  heightUnknown: string;
+  limitUnknown: Record<"height" | "length" | "both", string>;
   hideBlocked: string;
 }
 
@@ -160,9 +160,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     camper: "Autocaravana",
     camperNone: "Sin elegir",
     wontFit: (limits) => `No cabe: ${limits}`,
-    limitHeight: (m) => `altura ${m} m`,
-    limitLength: (m) => `longitud ${m} m`,
-    heightUnknown: "Límite de altura desconocido",
+    limitHeight: (m) => `altura máxima ${m} m`,
+    limitLength: (m) => `longitud máxima ${m} m`,
+    limitUnknown: {
+      height: "Límite de altura desconocido",
+      length: "Límite de longitud desconocido",
+      both: "Límites de altura y longitud desconocidos",
+    },
     hideBlocked: "Ocultar los lugares donde no cabe",
   },
   en: {
@@ -242,10 +246,14 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     routeNone: "No places along this route yet.",
     camper: "Camper",
     camperNone: "Not chosen",
-    wontFit: (limits) => `Too big: ${limits}`,
-    limitHeight: (m) => `height ${m} m`,
-    limitLength: (m) => `length ${m} m`,
-    heightUnknown: "Height limit unknown",
+    wontFit: (limits) => `Won't fit: ${limits}`,
+    limitHeight: (m) => `height limit ${m} m`,
+    limitLength: (m) => `length limit ${m} m`,
+    limitUnknown: {
+      height: "Height limit unknown",
+      length: "Length limit unknown",
+      both: "Height and length limits unknown",
+    },
     hideBlocked: "Hide places the camper does not fit",
   },
   de: {
@@ -326,10 +334,14 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     camper: "Wohnmobil",
     camperNone: "Nicht gewählt",
     wontFit: (limits) => `Passt nicht: ${limits}`,
-    limitHeight: (m) => `Höhe ${m} m`,
-    limitLength: (m) => `Länge ${m} m`,
-    heightUnknown: "Höhenbegrenzung unbekannt",
-    hideBlocked: "Orte ausblenden, an denen er nicht passt",
+    limitHeight: (m) => `maximale Höhe ${m} m`,
+    limitLength: (m) => `maximale Länge ${m} m`,
+    limitUnknown: {
+      height: "Höhenbegrenzung unbekannt",
+      length: "Längenbegrenzung unbekannt",
+      both: "Höhen- und Längenbegrenzung unbekannt",
+    },
+    hideBlocked: "Orte ausblenden, für die das Wohnmobil zu groß ist",
   },
   it: {
     nav: "Mappa",
@@ -409,9 +421,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     camper: "Camper",
     camperNone: "Non scelto",
     wontFit: (limits) => `Non ci passa: ${limits}`,
-    limitHeight: (m) => `altezza ${m} m`,
-    limitLength: (m) => `lunghezza ${m} m`,
-    heightUnknown: "Limite di altezza non noto",
+    limitHeight: (m) => `altezza massima ${m} m`,
+    limitLength: (m) => `lunghezza massima ${m} m`,
+    limitUnknown: {
+      height: "Limite di altezza non noto",
+      length: "Limite di lunghezza non noto",
+      both: "Limiti di altezza e lunghezza non noti",
+    },
     hideBlocked: "Nascondi i luoghi dove non ci passa",
   },
   nl: {
@@ -493,9 +509,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     camper: "Camper",
     camperNone: "Niet gekozen",
     wontFit: (limits) => `Past niet: ${limits}`,
-    limitHeight: (m) => `hoogte ${m} m`,
-    limitLength: (m) => `lengte ${m} m`,
-    heightUnknown: "Hoogtebeperking onbekend",
+    limitHeight: (m) => `maximale hoogte ${m} m`,
+    limitLength: (m) => `maximale lengte ${m} m`,
+    limitUnknown: {
+      height: "Hoogtebeperking onbekend",
+      length: "Lengtebeperking onbekend",
+      both: "Hoogte- en lengtebeperking onbekend",
+    },
     hideBlocked: "Plekken verbergen waar hij niet past",
   },
   ru: {
@@ -576,9 +596,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     camper: "Автодом",
     camperNone: "Не выбрано",
     wontFit: (limits) => `Не проедет: ${limits}`,
-    limitHeight: (m) => `высота ${m} м`,
-    limitLength: (m) => `длина ${m} м`,
-    heightUnknown: "Ограничение по высоте неизвестно",
+    limitHeight: (m) => `ограничение высоты ${m} м`,
+    limitLength: (m) => `ограничение длины ${m} м`,
+    limitUnknown: {
+      height: "Ограничение по высоте неизвестно",
+      length: "Ограничение по длине неизвестно",
+      both: "Ограничения по высоте и длине неизвестны",
+    },
     hideBlocked: "Скрыть места, куда не проедет",
   },
   uk: {
@@ -659,9 +683,13 @@ export const PLACES_MAP_TEXT: Record<LanguageCode, PlacesMapText> = {
     camper: "Автодім",
     camperNone: "Не вибрано",
     wontFit: (limits) => `Не проїде: ${limits}`,
-    limitHeight: (m) => `висота ${m} м`,
-    limitLength: (m) => `довжина ${m} м`,
-    heightUnknown: "Обмеження за висотою невідоме",
+    limitHeight: (m) => `обмеження висоти ${m} м`,
+    limitLength: (m) => `обмеження довжини ${m} м`,
+    limitUnknown: {
+      height: "Обмеження за висотою невідоме",
+      length: "Обмеження за довжиною невідоме",
+      both: "Обмеження за висотою та довжиною невідомі",
+    },
     hideBlocked: "Сховати місця, куди не проїде",
   },
 };

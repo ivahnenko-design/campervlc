@@ -71,6 +71,14 @@ export function blocked(
   return { ...(height ? { height } : {}), ...(length ? { length } : {}) };
 }
 
+/** The limits of a place we have no data about; null = both are known. */
+export function unknownLimits(
+  p: Pick<Listed, "maxheight" | "maxlength">,
+): "height" | "length" | "both" | null {
+  if (!p.maxheight) return p.maxlength ? "height" : "both";
+  return p.maxlength ? null : "length";
+}
+
 /** A size in metres with the decimal sign of the language. */
 export const metres = (n: number, lang: string, minDigits = 0) =>
   n.toLocaleString(lang, { minimumFractionDigits: minDigits, maximumFractionDigits: 2 });

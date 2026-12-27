@@ -37,6 +37,7 @@ import {
   select,
   toggleChip,
   toggleSaved,
+  unknownLimits,
   withOsm,
   writeSaved,
   type Chip,
@@ -1303,13 +1304,13 @@ function WontFit({
   );
 }
 
-/** The card: the red mark, and a plain "unknown" where there is no height limit in the data. */
+/** The card: the red mark, and a plain "unknown" for every limit the data does not have. */
 function Fit(props: { p: Place; camper: Size; t: PlacesMapText; lang: LanguageCode }) {
-  const known = isOsm(props.p) && props.p.maxheight !== null;
+  const missing = unknownLimits(isOsm(props.p) ? props.p : {});
   return (
     <div className="mt-3">
       <WontFit {...props} />
-      {!known && <p className="text-sm text-amber-200">{props.t.heightUnknown}</p>}
+      {missing && <p className="text-sm text-amber-200">{props.t.limitUnknown[missing]}</p>}
     </div>
   );
 }
