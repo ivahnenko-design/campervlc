@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { EXTRA_LABELS } from "../../../shared/acta.js";
 import { PORTUGAL_HOLD_EUR } from "../../../shared/pricing.js";
+import { todayInZone } from "../../../shared/dates.js";
 import { AdminMenu } from "@/components/admin/AdminNav";
 
 // One order = one page: the client, the contract at whatever stage it is, both
@@ -54,6 +55,8 @@ export interface OrderBooking {
   endDate: string;
   pickupTime: string | null;
   returnTime: string | null;
+  /** The camper came back early on this day (the owner's mark). */
+  returnedOn?: string | null;
   nights: number;
   totalWithIva: number;
   depositAmount: number;
@@ -224,6 +227,115 @@ function Stage({
   );
 }
 
+/** «Автодом вернулся раньше»: the mark and, for the owner, the buttons that set or remove it. */
+function EarlyReturn({
+  booking,
+  canMark,
+  onReturned,
+}: {
+  booking: OrderBooking;
+  /** Started, signed and not cancelled. */
+  canMark: boolean;
+  /** Owner only. Says whether it was saved and what the owner should know. */
+  onReturned?: (day: string | null) => Promise<{ ok: boolean; message: string }>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+  const [note, setNote] = useState("");
+  const marked = booking.returnedOn || "";
+  // Not later than today and before the last day: there is nothing to free after it.
+  const lastNight = new Date(Date.parse(`${booking.endDate}T12:00:00Z`) - 86_400_000)
+    .toISOString()
+    .slice(0, 10);
+  const today = todayInZone(Date.now());
+  const max = today < lastNight ? today : lastNight;
+  const short = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
+  const allowed = canMark && !!onReturned && max >= booking.startDate;
+  if (!marked && !allowed) return null;
+
+  async function send(next: string | null) {
+    const question = next
+      ? `Отметить, что автодом вернулся ${short(next)}? Дни после этой даты откроются для брони. Сумма и договор не меняются.`
+      : `Снять отметку? Даты снова будут заняты до ${short(booking.endDate)}.`;
+    if (!onReturned || !window.confirm(question)) return;
+    setBusy(true);
+    const { ok, message } = await onReturned(next);
+    setBusy(false);
+    setProblem(ok ? "" : message);
+    setNote(ok ? message : "");
+    if (ok) setOpen(false);
+  }
+
+  return (
+    <div className="mt-3 text-sm">
+      {marked && (
+        <p className="font-semibold">
+          Вернулся {short(marked)}
+          {marked < booking.endDate && ". Бронь больше не занимает дни после этой даты."}
+        </p>
+      )}
+      {allowed && !open && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className={chip}
+            onClick={() => {
+              setValue(marked || max);
+              setProblem("");
+              setOpen(true);
+            }}
+          >
+            {marked ? "Изменить" : "Автодом вернулся раньше"}
+          </button>
+          {marked && (
+            <button type="button" className={chip} disabled={busy} onClick={() => void send(null)}>
+              Снять отметку
+            </button>
+          )}
+        </div>
+      )}
+      {allowed && open && (
+        <div className="mt-2 flex flex-wrap items-end gap-2">
+          <label className="flex flex-col gap-1">
+            <span className="text-muted-foreground">День возврата</span>
+            <input
+              type="date"
+              className="min-h-11 rounded-xl border border-border bg-background px-3 text-base"
+              min={booking.startDate}
+              max={max}
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            className={`${chip} disabled:opacity-40`}
+            disabled={busy || !value || value < booking.startDate || value > max}
+            onClick={() => void send(value)}
+          >
+            {busy ? "Сохраняем..." : "Сохранить"}
+          </button>
+          <button type="button" className={chip} onClick={() => setOpen(false)}>
+            Отмена
+          </button>
+        </div>
+      )}
+      {note && (
+        <p role="status" className="mt-2">
+          {note}
+        </p>
+      )}
+      {problem && (
+        <p role="alert" className="mt-2 text-destructive">
+          {problem}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function ActaCard({
   title,
   acta,
@@ -303,6 +415,7 @@ export function OrderView({
   onVoidPayment,
   onChange,
   onPayLink,
+  onReturned,
   onInvoice,
   onWizard,
   onActa,
@@ -327,6 +440,8 @@ export function OrderView({
   /** Dates, times and extras of the site booking. */
   onChange: () => void;
   onPayLink: () => Promise<string | null>;
+  /** Owner only; absent: the early return can not be marked. */
+  onReturned?: (day: string | null) => Promise<{ ok: boolean; message: string }>;
   /** Owner only; absent: no invoice button. */
   onInvoice?: () => void;
   onWizard: () => void;
@@ -913,6 +1028,13 @@ export function OrderView({
                 <CalendarDays className="h-4 w-4" /> Изменить даты и допы
               </button>
             ))}
+          {booking && booking.status !== "cancelled" && !dropped && (
+            <EarlyReturn
+              booking={booking}
+              canMark={status === "signed" && booking.startDate <= todayInZone(Date.now())}
+              onReturned={onReturned}
+            />
+          )}
           {booking?.message && (
             <p className="mt-2 text-sm italic text-muted-foreground">«{booking.message}»</p>
           )}

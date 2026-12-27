@@ -2,7 +2,7 @@
 // and the days its manager closed in /gestor (blocks.js). Same parsing rules as src/lib/ical.functions.ts, which feeds the
 // booking calendar, so the two never disagree about a day.
 // Each camper has its own calendar: only its bookings and its Yescapa listing count.
-import { hasOpenPendingChange, occupiedDays } from "../../shared/booking-changes.js";
+import { hasOpenPendingChange, occupiedDays, occupiedDaysOf } from "../../shared/booking-changes.js";
 import { DEFAULT_VEHICLE_ID, daysBeforeAvailable, vehicleOf, yescapaDays } from "../../shared/vehicles.js";
 import { blockedDays, createBlockStore } from "./blocks.js";
 import { yescapaFeedUrl } from "./vehicles.js";
@@ -75,7 +75,7 @@ export function bookedDays(bookings, { vehicleId = DEFAULT_VEHICLE_ID, exceptBoo
   const dates = new Set();
   for (const b of bookings) {
     if (b.id === exceptBookingId || b.status === "cancelled" || vehicleOf(b) !== vehicleId) continue;
-    for (const day of occupiedDays(b.startDate, b.endDate)) dates.add(day);
+    for (const day of occupiedDaysOf(b)) dates.add(day);
   }
   return dates;
 }

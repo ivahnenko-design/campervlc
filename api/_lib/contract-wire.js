@@ -35,6 +35,7 @@ import { contractPdfPathOf } from "./contracts.js";
 import { createBlobStore } from "./store.js";
 import { createBlockStore } from "./blocks.js";
 import { activeHoldDays } from "./holds.js";
+import { loadBlockedDates } from "./availability.js";
 import { createFinanceStore } from "./finance.js";
 import { createArticleStore, translateArticleTexts } from "./articles.js";
 import { placesUgc } from "./places-ugc-wire.js";
@@ -101,6 +102,7 @@ export const contractHandlers = createContractHandlers({
   bookings: createBlobStore(),
   blocks: createBlockStore(),
   heldDays: (vehicleId) => activeHoldDays(Date.now(), { vehicleId }),
+  loadBlocked: (args) => loadBlockedDates(args),
   onSigned: checkMemberDiscount,
   onSubmitted: async (contract) => {
     await cancelPickupAlert(contract).catch(() => {});
