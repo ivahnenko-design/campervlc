@@ -36,6 +36,8 @@ export const VEHICLES = [
     // From the technical sheet (ficha técnica); the Interior Ministry asks for them.
     vin: "VF1VC000171608514",
     color: "Blanco",
+    heightM: 3.3,
+    lengthM: 7.48,
     // Interior Ministry codes (SES.HOSPEDAJES): brand table and the pickup
     // place as registered there for Camper Retreat S.L. (entity 0000321266,
     // establishment "Camper Retreat VLC - Parking"), INE code Valencia = 46250.
@@ -78,6 +80,8 @@ export const VEHICLES = [
     // From the registration document (permiso de circulación) of 14.12.2026.
     vin: "ZFA250003TMD11486",
     color: "Gris",
+    heightM: 2.84,
+    lengthM: 6, // 6 m as on the site; exact length from the papers to be checked
     sesBrand: "KNAUS",
     // As registered at SES.HOSPEDAJES ("Camper Retreat Alicante - Parking"), INE code Alicante = 03014.
     sesPickup: { direccion: "Calle Bailarín José Espadero, 7A", codigoMunicipio: "03014", codigoPostal: "03015", provincia: "Alicante/Alacant", municipio: "Alicante/Alacant" },

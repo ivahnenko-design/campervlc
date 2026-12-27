@@ -22,6 +22,9 @@ export interface Vehicle {
   vin: string;
   /** Colour as on the technical sheet, in Spanish; "" while unknown. */
   color: string;
+  /** Outside size in metres, to compare with height and length limits on the way. */
+  heightM: number;
+  lengthM: number;
   /** Brand code of the Interior Ministry table (SES.HOSPEDAJES). */
   sesBrand: string;
   /** Pickup/return address for the ministry, with the INE town code; null while unknown. */
