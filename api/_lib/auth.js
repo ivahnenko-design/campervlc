@@ -1,8 +1,7 @@
 // Guest accounts: one JSON record per user in Vercel Blob, keyed by a hash of the
 // email, so the email code, Google and passkeys all land on the same account.
-// Sessions are a signed cookie (no session store). A logged-in guest gets the
-// member discount (MEMBER_DISCOUNT_PCT in shared/pricing.js) on the FIRST booking only:
-// the webhook stamps memberDiscountUsedAt on the account once that booking is paid.
+// Sessions are a signed cookie (no session store). Logging in gives
+// no discount since 2026-12-28; memberDiscountUsedAt is kept from the time it did.
 import { createHash, createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { blobStore } from "./blob.js";
 

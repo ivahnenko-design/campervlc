@@ -118,10 +118,11 @@ export function Navbar() {
             {user?.staff && (
               <a
                 href="/admin/contratos"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-border/60 px-3 py-2 text-sm font-medium text-foreground hover:bg-surface/70 transition"
+                aria-label="Админка"
+                title="Админка"
+                className="hidden sm:grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border/60 text-foreground hover:bg-surface/70 transition"
               >
                 <LayoutDashboard className="h-4 w-4" />
-                Админка
               </a>
             )}
             {user && (
