@@ -86,7 +86,7 @@
             "Il totale IVA inclusa che ti mostra il calcolatore comprende:"
           ],
           "list": [
-            "Assicurazione kasko con franchigia di 900 €.",
+            "Assicurazione kasko con franchigia di 900 € per ogni voce di danno.",
             "100 km per ogni notte di noleggio.",
             "Garanzia di mobilità del costruttore del telaio.",
             "Due bombole del gas e capsule per il WC chimico.",
@@ -105,7 +105,7 @@
         {
           "h2": "Cauzione e assicurazione",
           "paragraphs": [
-            "La cauzione è di 900 €. Prima della consegna viene bloccata (preautorizzazione) o addebitata su una carta di credito o di debito intestata al titolare della prenotazione, che deve essere presente. Non vanno bene carte prepagate né carte virtuali monouso. Dopo aver controllato il camper, sblocchiamo la cauzione entro un massimo di 7 giorni lavorativi dalla riconsegna, se torna nelle stesse condizioni della consegna. L'assicurazione è kasko: in caso di danni paghi al massimo la franchigia di 900 €."
+            "La cauzione è di 900 €. Prima della consegna viene bloccata (preautorizzazione) o addebitata su una carta di credito o di debito intestata al titolare della prenotazione, che deve essere presente. Non vanno bene carte prepagate né carte virtuali monouso. Dopo aver controllato il camper, sblocchiamo la cauzione entro un massimo di 7 giorni lavorativi dalla riconsegna, se torna nelle stesse condizioni della consegna. L'assicurazione è kasko, con una franchigia di 900 € per ogni voce di danno. Ogni urto, rottura o danneggiamento indipendente conta come una voce: se un incidente ne causa due, paghi due franchigie. A parte paghi i danni che l'assicurazione non copre, quelli causati da colpa grave e il fermo del veicolo (punti 11.3, 11.4 e 11.7 delle condizioni)."
           ]
         },
         {
@@ -135,7 +135,7 @@
         },
         {
           "q": "Il prezzo comprende IVA e assicurazione?",
-          "a": "I prezzi a notte sono mostrati IVA esclusa (21 %), e il calcolatore ti dà il totale con IVA prima di pagare. L'assicurazione kasko con franchigia di 900 € è inclusa, come 100 km a notte, il gas e le stoviglie."
+          "a": "I prezzi a notte sono mostrati IVA esclusa (21 %), e il calcolatore ti dà il totale con IVA prima di pagare. L'assicurazione kasko con franchigia di 900 € per ogni voce di danno è inclusa, come 100 km a notte, il gas e le stoviglie."
         },
         {
           "q": "Quanto costano i chilometri in più?",
@@ -746,7 +746,7 @@
             "Il Knaus ha 4 posti per viaggiare e 4 per dormire. Non ha aria condizionata, tavolo e sedie da campeggio, né ombrellone: tienilo presente se parti d'estate. Il prezzo comprende:"
           ],
           "list": [
-            "Assicurazione kasko con franchigia di 900 €.",
+            "Assicurazione kasko con franchigia di 900 € per ogni voce di danno.",
             "200 km a notte. I km in più costano 0,30 € l'uno, i chilometri illimitati 40 € + IVA a notte.",
             "Cucina a gas, frigorifero, congelatore, doccia e WC.",
             "Riscaldamento e acqua calda, che usano il gasolio del serbatoio."

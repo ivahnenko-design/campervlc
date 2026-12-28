@@ -86,7 +86,7 @@
             "El total con IVA que te muestra el calculador incluye:"
           ],
           "list": [
-            "Seguro a todo riesgo con franquicia de 900 €.",
+            "Seguro a todo riesgo con franquicia de 900 € por parte de siniestro.",
             "100 km por noche de alquiler.",
             "Garantía de movilidad del fabricante del chasis.",
             "Dos bombonas de gas y cápsulas para el WC químico.",
@@ -105,7 +105,7 @@
         {
           "h2": "Fianza y seguro",
           "paragraphs": [
-            "La fianza es de 900 €. Antes de la entrega se retiene (preautorización) o se cobra en una tarjeta de crédito o débito a nombre del titular de la reserva, que tiene que estar presente. No sirven tarjetas prepago ni virtuales de un solo uso. Tras revisar la autocaravana, liberamos la fianza en un máximo de 7 días hábiles desde la devolución si vuelve en las mismas condiciones que en la entrega. El seguro es a todo riesgo: en caso de daños pagas como máximo la franquicia, 900 €."
+            "La fianza es de 900 €. Antes de la entrega se retiene (preautorización) o se cobra en una tarjeta de crédito o débito a nombre del titular de la reserva, que tiene que estar presente. No sirven tarjetas prepago ni virtuales de un solo uso. Tras revisar la autocaravana, liberamos la fianza en un máximo de 7 días hábiles desde la devolución si vuelve en las mismas condiciones que en la entrega. El seguro es a todo riesgo con una franquicia de 900 € por cada parte de siniestro. Cada golpe, rotura o desperfecto independiente cuenta como una parte: si un accidente causa dos, pagas dos franquicias. Aparte pagas los daños que el seguro no cubre, los causados por negligencia grave y la paralización del vehículo (apartados 11.3, 11.4 y 11.7 de las condiciones)."
           ]
         },
         {
@@ -135,7 +135,7 @@
         },
         {
           "q": "¿El precio incluye el IVA y el seguro?",
-          "a": "Los precios por noche se muestran sin IVA (21 %), y el calculador te da el total con IVA antes de pagar. El seguro a todo riesgo con franquicia de 900 € va incluido, igual que 100 km por noche, el gas y el menaje."
+          "a": "Los precios por noche se muestran sin IVA (21 %), y el calculador te da el total con IVA antes de pagar. El seguro a todo riesgo con franquicia de 900 € por parte de siniestro va incluido, igual que 100 km por noche, el gas y el menaje."
         },
         {
           "q": "¿Cuánto cuestan los kilómetros de más?",
@@ -746,7 +746,7 @@
             "La Knaus tiene 4 plazas para viajar y 4 para dormir. No lleva aire acondicionado, mesa ni sillas de camping, ni sombrilla: si viajas en verano, tenlo en cuenta. Esto es lo que incluye el precio:"
           ],
           "list": [
-            "Seguro a todo riesgo con franquicia de 900 €.",
+            "Seguro a todo riesgo con franquicia de 900 € por parte de siniestro.",
             "200 km por noche. El exceso cuesta 0,30 € por km, y los kilómetros ilimitados, 40 € + IVA por noche.",
             "Cocina de gas, nevera, congelador, ducha y WC.",
             "Calefacción y agua caliente, que funcionan con el diésel del depósito."

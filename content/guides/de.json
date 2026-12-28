@@ -86,7 +86,7 @@
             "Der Gesamtpreis inkl. MwSt., den dir der Rechner anzeigt, enthält:"
           ],
           "list": [
-            "Vollkaskoversicherung mit 900 € Selbstbeteiligung.",
+            "Vollkaskoversicherung mit 900 € Selbstbeteiligung pro Schadensposition.",
             "100 km pro Miettag.",
             "Mobilitätsgarantie des Fahrgestellherstellers.",
             "Zwei Gasflaschen und Tabs für die Chemietoilette.",
@@ -105,7 +105,7 @@
         {
           "h2": "Kaution und Versicherung",
           "paragraphs": [
-            "Die Kaution beträgt 900 €. Vor der Übergabe wird sie auf einer Kredit- oder Debitkarte auf den Namen der Person, die gebucht hat, vorautorisiert (geblockt) oder abgebucht; diese Person muss anwesend sein. Prepaid-Karten und virtuelle Einmalkarten werden nicht akzeptiert. Nachdem wir das Wohnmobil geprüft haben, geben wir die Kaution innerhalb von höchstens 7 Werktagen nach der Rückgabe frei, sofern es im selben Zustand zurückkommt wie bei der Übergabe. Die Versicherung ist eine Vollkasko: Bei Schäden zahlst du maximal die Selbstbeteiligung, also 900 €."
+            "Die Kaution beträgt 900 €. Vor der Übergabe wird sie auf einer Kredit- oder Debitkarte auf den Namen der Person, die gebucht hat, vorautorisiert (geblockt) oder abgebucht; diese Person muss anwesend sein. Prepaid-Karten und virtuelle Einmalkarten werden nicht akzeptiert. Nachdem wir das Wohnmobil geprüft haben, geben wir die Kaution innerhalb von höchstens 7 Werktagen nach der Rückgabe frei, sofern es im selben Zustand zurückkommt wie bei der Übergabe. Die Versicherung ist eine Vollkasko mit 900 € Selbstbeteiligung pro Schadensposition. Jeder einzelne Anstoß, Bruch oder Defekt zählt als eigene Position: Verursacht ein Unfall zwei, zahlst du die Selbstbeteiligung zweimal. Zusätzlich zahlst du Schäden, die die Versicherung nicht deckt, Schäden durch grobe Fahrlässigkeit und den Ausfall des Fahrzeugs (Abschnitte 11.3, 11.4 und 11.7 der Bedingungen)."
           ]
         },
         {
@@ -135,7 +135,7 @@
         },
         {
           "q": "Sind MwSt. und Versicherung im Preis enthalten?",
-          "a": "Die Preise pro Nacht werden ohne MwSt. (21 %) angezeigt, und der Buchungsrechner nennt dir vor der Zahlung den Gesamtpreis inkl. MwSt. Die Vollkaskoversicherung mit 900 € Selbstbeteiligung ist inbegriffen, ebenso 100 km pro Nacht, Gas und Küchenausstattung."
+          "a": "Die Preise pro Nacht werden ohne MwSt. (21 %) angezeigt, und der Buchungsrechner nennt dir vor der Zahlung den Gesamtpreis inkl. MwSt. Die Vollkaskoversicherung mit 900 € Selbstbeteiligung pro Schadensposition ist inbegriffen, ebenso 100 km pro Nacht, Gas und Küchenausstattung."
         },
         {
           "q": "Was kosten zusätzliche Kilometer?",
@@ -746,7 +746,7 @@
             "Der Knaus hat 4 Sitzplätze und 4 Schlafplätze. Klimaanlage, Campingtisch, Stühle und Sonnenschirm fehlen. Denk daran, wenn du im Sommer fährst. Im Preis enthalten sind:"
           ],
           "list": [
-            "Vollkaskoversicherung mit 900 € Selbstbeteiligung.",
+            "Vollkaskoversicherung mit 900 € Selbstbeteiligung pro Schadensposition.",
             "200 km pro Nacht. Jeder weitere km kostet 0,30 €, unbegrenzte Kilometer 40 € + MwSt. pro Nacht.",
             "Gaskocher, Kühlschrank, Gefrierfach, Dusche und WC.",
             "Heizung und Warmwasser, die mit Diesel aus dem Tank laufen."

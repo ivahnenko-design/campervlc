@@ -86,7 +86,7 @@
             "Het totaal inclusief btw dat de calculator je laat zien, omvat:"
           ],
           "list": [
-            "Allriskverzekering met een eigen risico van € 900.",
+            "Allriskverzekering met een eigen risico van € 900 per schadepost.",
             "100 km per huurnacht.",
             "De mobiliteitsgarantie van de chassisfabrikant.",
             "Twee gasflessen en tabs voor het chemische toilet.",
@@ -105,7 +105,7 @@
         {
           "h2": "Borg en verzekering",
           "paragraphs": [
-            "De borg bedraagt € 900. Voor de overdracht wordt die gereserveerd (pre-autorisatie) of afgeschreven op een creditcard of debetkaart op naam van de persoon op wiens naam de boeking staat, die aanwezig moet zijn. Prepaidkaarten en virtuele kaarten voor eenmalig gebruik worden niet geaccepteerd. Na controle van de camper geven we de borg binnen maximaal 7 werkdagen na het terugbrengen vrij, als de camper in dezelfde staat terugkomt als bij de overdracht. De verzekering is allrisk: bij schade betaal je maximaal het eigen risico, € 900."
+            "De borg bedraagt € 900. Voor de overdracht wordt die gereserveerd (pre-autorisatie) of afgeschreven op een creditcard of debetkaart op naam van de persoon op wiens naam de boeking staat, die aanwezig moet zijn. Prepaidkaarten en virtuele kaarten voor eenmalig gebruik worden niet geaccepteerd. Na controle van de camper geven we de borg binnen maximaal 7 werkdagen na het terugbrengen vrij, als de camper in dezelfde staat terugkomt als bij de overdracht. De verzekering is allrisk, met een eigen risico van € 900 per schadepost. Elke afzonderlijke deuk, breuk of beschadiging telt als één schadepost: veroorzaakt een ongeval er twee, dan betaal je het eigen risico twee keer. Daarnaast betaal je schade die de verzekering niet dekt, schade door grove nalatigheid en de stilstand van het voertuig (artikelen 11.3, 11.4 en 11.7 van de voorwaarden)."
           ]
         },
         {
@@ -135,7 +135,7 @@
         },
         {
           "q": "Zijn btw en verzekering inbegrepen in de prijs?",
-          "a": "De prijzen per nacht worden getoond exclusief btw (21%), en de calculator geeft je vóór het betalen het totaal inclusief btw. De allriskverzekering met een eigen risico van € 900 is inbegrepen, evenals 100 km per nacht, gas en keukengerei."
+          "a": "De prijzen per nacht worden getoond exclusief btw (21%), en de calculator geeft je vóór het betalen het totaal inclusief btw. De allriskverzekering met een eigen risico van € 900 per schadepost is inbegrepen, evenals 100 km per nacht, gas en keukengerei."
         },
         {
           "q": "Wat kosten extra kilometers?",
@@ -746,7 +746,7 @@
             "De Knaus heeft 4 zitplaatsen en 4 slaapplaatsen. Er is geen airconditioning, geen campingtafel met stoelen en geen parasol. Houd daar rekening mee als je in de zomer reist. Bij de prijs zit:"
           ],
           "list": [
-            "Allriskverzekering met een eigen risico van 900 €.",
+            "Allriskverzekering met een eigen risico van 900 € per schadepost.",
             "200 km per nacht. Extra kilometers kosten 0,30 € per km, onbeperkt rijden 40 € + btw per nacht.",
             "Gaskookplaat, koelkast, vriezer, douche en wc.",
             "Verwarming en warm water, die op diesel uit de brandstoftank werken."

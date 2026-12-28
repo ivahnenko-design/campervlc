@@ -86,7 +86,7 @@
             "The total including VAT that the calculator shows you includes:"
           ],
           "list": [
-            "Comprehensive insurance with a €900 excess.",
+            "Comprehensive insurance with a €900 excess per damage item.",
             "100 km per rental night.",
             "The chassis manufacturer's mobility guarantee.",
             "Two gas bottles and chemical toilet capsules.",
@@ -105,7 +105,7 @@
         {
           "h2": "Security deposit and insurance",
           "paragraphs": [
-            "The security deposit is €900. Before handover it is held (pre-authorisation) or charged on a credit or debit card in the name of the person who made the booking, who must be present. Prepaid cards and single-use virtual cards are not accepted. After checking the motorhome, we release the deposit within 7 working days of the return at the latest, if it comes back in the same condition as at handover. The insurance is comprehensive: in the event of damage, the most you pay is the excess, €900."
+            "The security deposit is €900. Before handover it is held (pre-authorisation) or charged on a credit or debit card in the name of the person who made the booking, who must be present. Prepaid cards and single-use virtual cards are not accepted. After checking the motorhome, we release the deposit within 7 working days of the return at the latest, if it comes back in the same condition as at handover. The insurance is comprehensive, with an excess of €900 per damage item. Each separate knock, breakage or defect counts as one item: if an accident causes two, you pay two excesses. On top of that, you pay for damage the insurance does not cover, damage caused by gross negligence and vehicle downtime (clauses 11.3, 11.4 and 11.7 of the terms)."
           ]
         },
         {
@@ -135,7 +135,7 @@
         },
         {
           "q": "Does the price include VAT and insurance?",
-          "a": "Nightly prices are shown excluding VAT (21%), and the calculator gives you the total including VAT before you pay. Fully comprehensive insurance with a €900 excess is included, as are 100 km per night, gas and kitchenware."
+          "a": "Nightly prices are shown excluding VAT (21%), and the calculator gives you the total including VAT before you pay. Fully comprehensive insurance with a €900 excess per damage item is included, as are 100 km per night, gas and kitchenware."
         },
         {
           "q": "How much do extra kilometres cost?",
@@ -746,7 +746,7 @@
             "The Knaus has 4 travel seats and 4 berths. It has no air conditioning, no camping table or chairs and no parasol, so bear that in mind for summer trips. The price includes:"
           ],
           "list": [
-            "Comprehensive insurance with a 900 € excess.",
+            "Comprehensive insurance with a 900 € excess per damage item.",
             "200 km per night. Extra distance costs 0.30 € per km, and unlimited mileage 40 € + VAT per night.",
             "Gas hob, fridge, freezer, shower and toilet.",
             "Heating and hot water, which run on diesel from the fuel tank."
