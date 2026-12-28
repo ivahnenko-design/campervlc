@@ -265,7 +265,8 @@ export default async function handler(req, res) {
         },
       ],
       success_url: `${origin}/booking-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/#booking`,
+      // Back to the same camper: the page keeps the guest's days for that city.
+      cancel_url: `${origin}/${vehicleId === DEFAULT_VEHICLE_ID ? "" : `?city=${vehicle.city.slug}`}#booking`,
       metadata: {
         vehicleId,
         startDate,

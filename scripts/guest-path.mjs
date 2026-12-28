@@ -191,6 +191,15 @@ async function walk({ name, width, height, city, design }) {
   );
   step(`payment button shows ${shown} €`);
 
+  // What the guest chose: the city and the days, as the booking section shows them.
+  const CHOICE = `
+    const section = document.getElementById("booking");
+    const days = [...(section?.querySelectorAll("span") || [])].find((s) => /→/.test(s.textContent))?.textContent;
+    const cities = [...(section?.querySelectorAll('[role="radio"][aria-checked]') || [])].slice(0, 2);
+    const at = cities.findIndex((r) => r.getAttribute("aria-checked") === "true");
+    return days && at >= 0 ? ["valencia", "alicante"][at] + " " + days : null;`;
+  const chosen = await until("chosen days", CHOICE);
+
   await until("guest form", `return !!document.querySelector('#booking [name="firstName"]')`);
   await page(`${HELPERS}
     fill("firstName", "Test"); fill("lastName", "Guest");
@@ -207,6 +216,25 @@ async function walk({ name, width, height, city, design }) {
   const got = getVehicle(order.metadata.vehicleId).city.slug;
   if (got !== city) throw new Error(`expected the ${city} camper, got ${got}`);
   step(`server charges the same ${charged} € for ${order.metadata.vehicleId}`);
+
+  // Back from the payment page without paying, then a reload: nothing is lost.
+  const kept = async (what) => {
+    let now;
+    const end = Date.now() + 20_000;
+    while (now !== chosen && Date.now() < end) {
+      await new Promise((r) => setTimeout(r, 500));
+      now = await page(CHOICE).catch(() => null);
+    }
+    // It must also stay: the page settles a moment after it opens.
+    await new Promise((r) => setTimeout(r, 1500));
+    now = await page(CHOICE).catch(() => null);
+    if (now !== chosen) throw new Error(`${what}: the guest chose "${chosen}", the page shows "${now}"`);
+    step(`${what}: city and days are kept`);
+  };
+  await browser("open", order.cancel_url);
+  await kept("back from payment");
+  await browser("reload");
+  await kept("page reloaded");
 
   const errors = await browser("errors");
   if (errors) throw new Error("errors on the page:\n" + errors);

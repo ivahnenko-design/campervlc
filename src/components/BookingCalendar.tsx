@@ -6,7 +6,7 @@ import { addDays, addMonths, format, isBefore, parseISO, startOfDay, startOfMont
 import { ChevronLeft, ChevronRight, CreditCard, Sparkles, Tag } from "lucide-react";
 import { SectionHeader } from "./Fleet";
 import { EXCLUSIVE_EXTRA_GROUPS, EXTRAS, type ExtraId } from "@/data/fleet";
-import { useChosenCamper } from "@/lib/vehicle-choice";
+import { chosenCamper, useChosenCamper } from "@/lib/vehicle-choice";
 import { CitySwitch } from "./CitySwitch";
 import { cityName } from "../../shared/vehicles.js";
 import {
@@ -241,6 +241,9 @@ export function BookingCalendar() {
   // Coming back from the payment page: put the choice back, then keep it up to date.
   const [draftRead, setDraftRead] = useState(false);
   useEffect(() => {
+    // Once, and only when the page already shows the chosen camper: a moment
+    // earlier an Alicante draft looks like someone else's and gets overwritten.
+    if (draftRead || camper.id !== chosenCamper().id) return;
     const d = readDraft<BookingDraft>();
     if (d.vehicleId === camper.id && d.start && d.end) {
       const start = parseISO(d.start);
@@ -274,9 +277,8 @@ export function BookingCalendar() {
       }
     }
     setDraftRead(true);
-    // Only once, on the first load.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [camper.id]);
   useEffect(() => {
     if (!draftRead) return;
     saveDraft({

@@ -19,7 +19,9 @@ function fromUrl(): Camper {
   return FLEET.find((c) => c.vehicle.city.slug === slug) || DEFAULT;
 }
 
-function snapshot(): Camper {
+/** The camper really chosen. While the page is starting, useChosenCamper still
+ * answers with the first camper, as the server did. */
+export function chosenCamper(): Camper {
   if (!initialised && typeof window !== "undefined") {
     initialised = true;
     current = fromUrl();
@@ -33,7 +35,7 @@ export function useChosenCamper(): Camper {
       listeners.add(cb);
       return () => listeners.delete(cb);
     },
-    snapshot,
+    chosenCamper,
     () => DEFAULT,
   );
 }
