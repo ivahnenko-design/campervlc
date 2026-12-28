@@ -21,22 +21,28 @@ export function DateFields({ cell }: { cell: string }) {
   const { i18n } = useTranslation();
   const tx = homeText(i18n.language);
   const { range } = useDateChoice();
-  const phone = useIsMobile();
+  const narrow = useIsMobile();
+  const [low, setLow] = useState(false);
+  // A phone on its side is wide but low: no room for days under the fields.
+  const phone = narrow || low;
   const [open, setOpen] = useState(false);
   const [field, setField] = useState<Field>("start");
   const fields = useRef<HTMLDivElement>(null);
-  const pressed = useRef<HTMLButtonElement | null>(null);
+  const pressed = useRef<Field>("start");
 
   const show = (wanted: Field) => {
     // No return without a pick-up day.
     const next = wanted === "end" && range.start ? "end" : "start";
     if (open && next === field) return setOpen(false);
     setField(next);
+    setLow(window.innerHeight < 560);
     setOpen(true);
   };
   const back = (e: Event) => {
     e.preventDefault();
-    pressed.current?.focus({ preventScroll: true });
+    fields.current
+      ?.querySelector<HTMLElement>(`[data-field="${pressed.current}"]`)
+      ?.focus({ preventScroll: true });
   };
   const day = (d: Date) =>
     d.toLocaleDateString(i18n.language, { weekday: "short", day: "numeric", month: "short" });
@@ -62,8 +68,9 @@ export function DateFields({ cell }: { cell: string }) {
             type="button"
             aria-haspopup="dialog"
             aria-expanded={active}
-            onClick={(e) => {
-              pressed.current = e.currentTarget;
+            data-field={name}
+            onClick={() => {
+              pressed.current = name;
               show(name);
             }}
             className={`${cell} w-full cursor-pointer rounded-lg text-left outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-primary ${active ? "bg-foreground/5" : ""}`}
@@ -91,7 +98,9 @@ export function DateFields({ cell }: { cell: string }) {
             // Above the cookie banner, which would hide the last weeks.
             className="z-[65] max-h-[92dvh] overflow-y-auto rounded-t-3xl border-border bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-foreground"
           >
-            {days(<SheetTitle className="text-lg leading-tight">{title}</SheetTitle>)}
+            <div data-sheet className="mx-auto max-w-md sm:max-w-xl">
+              {days(<SheetTitle className="text-lg leading-tight">{title}</SheetTitle>)}
+            </div>
           </SheetContent>
         </Sheet>
       </>
@@ -158,7 +167,7 @@ function Days({
   return (
     <div>
       {/* Room on the right for the cross that closes the sheet on a phone. */}
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 max-md:pr-10">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 [[data-sheet]_&]:pr-10">
         {heading}
         <p className={`text-sm ${short ? "text-coral" : "text-muted-foreground"}`} role="status">
           {min ? t("booking.minNights", { n: min }) : ""}
@@ -185,9 +194,9 @@ function Days({
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           {[month, addMonths(month, 1)].map((m, i) => (
-            <div key={m.toISOString()} className={i ? "hidden md:block" : ""}>
+            <div key={m.toISOString()} className={i ? "hidden sm:block" : ""}>
               <MonthGrid
                 month={m}
                 today={today}
