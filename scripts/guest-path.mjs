@@ -3,14 +3,17 @@
 // the real payment handler, a fake Stripe and fake storage, and a browser that
 // may only talk to this machine (no analytics, no ads, no emails).
 //   npm run test:path
+//   npm run test:path -- phone computer   (only these walks, on ports of their own)
 import { blobs, stripeCalls, emails, response } from "../api/_lib/fixtures/fake-world.js";
 import { spawn, execFile } from "node:child_process";
 import { promisify } from "node:util";
 import http from "node:http";
 
 const run = promisify(execFile);
-const VITE = 4391;
-const PORT = 4392;
+const only = process.argv.slice(2);
+// Two runs with different walks may go side by side.
+const VITE = 4391 + (only[0]?.startsWith("evening") ? 10 : 0);
+const PORT = VITE + 1;
 const BASE = `http://127.0.0.1:${PORT}`;
 const ICS = "BEGIN:VCALENDAR\r\nEND:VCALENDAR";
 
@@ -236,6 +239,26 @@ async function walk({ name, width, height, city, design }) {
   await browser("reload");
   await kept("page reloaded");
 
+  // Off to a guide and home again: none of these links names the city.
+  const GUIDE = BASE + "/guias/mejor-epoca-autocaravana-valencia";
+  for (const [what, link] of [
+    ["menu link to the campers", 'header a[href*="#fleet"]'],
+    ["booking button of a guide", 'main a[href*="#booking"]'],
+    ["logo", 'header a[href="/"]'],
+  ]) {
+    await browser("open", GUIDE);
+    const href = await until(what, `const a = document.querySelector(${JSON.stringify(link)}); if (!a) return null; const href = a.getAttribute("href"); a.click(); return href;`);
+    if (href.includes("city=")) throw new Error(`${what}: expected a link without a city, got ${href}`);
+    await kept(what);
+  }
+  await browser("reload");
+  await kept("logo, then a reload");
+  // An address that names a city wins over what the guest chose before.
+  const other = city === "alicante" ? "valencia" : "alicante";
+  await browser("open", `${BASE}/?city=${other}#booking`);
+  await until(`${other} from the address`, `const r = [...document.querySelectorAll('#booking [role="radio"][aria-checked]')].slice(0, 2); return r[${other === "alicante" ? 1 : 0}]?.getAttribute("aria-checked") === "true" && r[0].closest("html") && Object.keys(r[0]).some((k) => k.startsWith("__react"));`);
+  step("a city in the address wins");
+
   const errors = await browser("errors");
   if (errors) throw new Error("errors on the page:\n" + errors);
   step("no errors on the page");
@@ -253,7 +276,7 @@ try {
     { name: "computer", width: 1280, height: 800, city: "valencia" },
     { name: "evening-phone", width: 390, height: 844, city: "alicante", design: "noche" },
     { name: "evening-computer", width: 1280, height: 800, city: "valencia", design: "noche" },
-  ]) {
+  ].filter((s) => !only.length || only.includes(s.name))) {
     try {
       await walk(screen);
     } finally {

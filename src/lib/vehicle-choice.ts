@@ -1,9 +1,11 @@
 // Which camper the guest is looking at on the home page (city switch in the
 // fleet and booking sections). Shared by both sections without a provider; the
-// choice is mirrored in the URL as ?city=alicante. With one camper there is
-// nothing to choose and this always returns it.
+// choice is mirrored in the URL as ?city=alicante. An address without a city (the
+// menu, the logo, a guide) keeps the camper of the unfinished booking in this tab.
+// With one camper there is nothing to choose and this always returns it.
 import { useSyncExternalStore } from "react";
 import { FLEET, type Camper } from "@/data/fleet";
+import { readDraft } from "@/lib/booking-draft";
 
 export const CITY_QUERY_PARAM = "city";
 export const MULTI_CAMPER = FLEET.length > 1;
@@ -13,10 +15,15 @@ let current: Camper = DEFAULT;
 let initialised = false;
 const listeners = new Set<() => void>();
 
-function fromUrl(): Camper {
+function firstChoice(): Camper {
   if (typeof window === "undefined" || !MULTI_CAMPER) return DEFAULT;
   const slug = new URLSearchParams(window.location.search).get(CITY_QUERY_PARAM)?.toLowerCase();
-  return FLEET.find((c) => c.vehicle.city.slug === slug) || DEFAULT;
+  const { vehicleId } = readDraft<{ vehicleId: string }>();
+  return (
+    FLEET.find((c) => c.vehicle.city.slug === slug) ||
+    FLEET.find((c) => c.id === vehicleId) ||
+    DEFAULT
+  );
 }
 
 /** The camper really chosen. While the page is starting, useChosenCamper still
@@ -24,7 +31,7 @@ function fromUrl(): Camper {
 export function chosenCamper(): Camper {
   if (!initialised && typeof window !== "undefined") {
     initialised = true;
-    current = fromUrl();
+    current = firstChoice();
   }
   return current;
 }
