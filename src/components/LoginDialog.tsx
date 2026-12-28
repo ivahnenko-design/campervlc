@@ -49,7 +49,7 @@ function loadGoogleScript(): Promise<void> {
 
 export function LoginDialog() {
   const { t, i18n } = useTranslation();
-  const { dialogOpen, discountPct, googleClientId, user } = useAuth();
+  const { dialogOpen, googleClientId, user } = useAuth();
   const [step, setStep] = useState<"choose" | "code" | "passkey" | "done">("choose");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -180,14 +180,13 @@ export function LoginDialog() {
           {step === "passkey"
             ? t("auth.passkey_offer_title")
             : step === "done"
-              ? t("auth.done", { pct: discountPct })
+              ? t("auth.done")
               : t("auth.title")}
         </DialogTitle>
         <DialogDescription className="text-sm text-muted-foreground">
-          {step === "choose" && t("auth.subtitle", { pct: discountPct })}
           {step === "code" && t("auth.code_sent", { email })}
           {step === "passkey" && t("auth.passkey_offer_text")}
-          {step === "done" && " "}
+          {(step === "choose" || step === "done") && " "}
         </DialogDescription>
 
         {error && (

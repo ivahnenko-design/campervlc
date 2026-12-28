@@ -160,6 +160,14 @@ test("SCENARIO 3b: extend a 50%-deposit booking → higher balance due on pickup
   assert.equal(r.plan.newBalanceDue, r.plan.newTotal - b.depositAmount);
 });
 
+test("a booking made with the first-booking 5% keeps it when its dates change", () => {
+  const b = { ...makeBooking({ startDate: "2027-05-10", endDate: "2027-05-14", createdAt: "2026-12-20T10:00:00.000Z" }), memberDiscount: true };
+  const r = planChange({ booking: b, request: { endDate: "2027-05-15" }, nowMs: NOW });
+  assert.equal(r.ok, true, JSON.stringify(r.errors));
+  const full = quoteOf(b, { endDate: "2027-05-15" });
+  assert.equal(r.plan.after.quote.promoDiscountAmount, Math.round(full.preDiscountTotal * 0.05));
+});
+
 test("SCENARIO 4: add an extra", () => {
   const b = makeBooking({ prepaymentOption: "full" });
   const r = planChange({ booking: b, request: { extraIds: ["cleaning_fee", "bbq"] }, nowMs: NOW });

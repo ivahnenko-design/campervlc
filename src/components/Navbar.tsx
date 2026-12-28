@@ -1,7 +1,7 @@
 import { track } from "@/lib/analytics";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, Gift, LayoutDashboard, Menu, X } from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { guidesUi } from "@/data/guides-ui";
@@ -12,48 +12,11 @@ const PRICES_GUIDE = "mejor-epoca-autocaravana-valencia";
 import { DEFAULT_LANGUAGE, hrefWithLanguage, normalizeLanguage } from "@/i18n/language";
 import { LoginDialog } from "./LoginDialog";
 import { BrandMark } from "./BrandMark";
-import { loadAuth, logout, openLogin, useAuth } from "@/lib/auth";
+import { loadAuth, logout, useAuth } from "@/lib/auth";
 import { routesUi } from "@/data/routes-index-ui";
 import { useDesign } from "@/lib/design";
 
 const SECTIONS = ["fleet", "booking", "routes", "reviews", "faq", "contact"] as const;
-
-// Slim strip above the menu: the 5% offer for logging in, or its confirmation.
-function MemberStrip() {
-  const { t } = useTranslation();
-  const { user, discountPct } = useAuth();
-  const base = "flex h-9 items-center justify-center gap-2 px-3 text-xs sm:text-sm";
-  if (user) {
-    return (
-      <div className={`${base} bg-emerald-600 text-white`}>
-        <Check className="h-4 w-4 shrink-0" />
-        <span className="truncate">
-          {user.discountAvailable
-            ? t("auth.banner_active", { pct: discountPct })
-            : t("auth.banner_used")}
-        </span>
-        <button
-          onClick={() => void logout()}
-          className="shrink-0 underline underline-offset-2 opacity-90 hover:opacity-100"
-        >
-          {t("auth.logout")}
-        </button>
-      </div>
-    );
-  }
-  return (
-    <div className={`${base} bg-primary text-primary-foreground`}>
-      <Gift className="h-4 w-4 shrink-0" />
-      <span className="truncate font-medium">{t("auth.banner_text", { pct: discountPct })}</span>
-      <button
-        onClick={openLogin}
-        className="shrink-0 rounded-full bg-background/90 px-3 py-0.5 text-xs font-semibold text-foreground hover:bg-background"
-      >
-        {t("auth.banner_cta")}
-      </button>
-    </div>
-  );
-}
 
 export function Navbar() {
   const { t, i18n } = useTranslation();
@@ -102,7 +65,6 @@ export function Navbar() {
           : "bg-gradient-to-b from-black/70 via-black/35 to-transparent"
       }`}
     >
-      <MemberStrip />
       <LoginDialog />
       <div className="mx-auto max-w-7xl px-4 max-[359px]:px-2.5 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-3 max-[359px]:gap-1.5 sm:gap-6">
@@ -162,6 +124,16 @@ export function Navbar() {
                 Админка
               </a>
             )}
+            {user && (
+              <button
+                onClick={() => void logout()}
+                aria-label={t("auth.logout")}
+                title={t("auth.logout")}
+                className="hidden sm:grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border/60 text-foreground hover:bg-surface/70 transition"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            )}
             <a
               href={hrefWithLanguage("/#booking", i18n.language)}
               onClick={goToBooking}
@@ -180,7 +152,7 @@ export function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className={`${fresh ? "lg:hidden [&>a]:min-h-11 [&>a]:text-base" : "xl:hidden"} pb-4 flex flex-col gap-1 max-h-[calc(100dvh-6.25rem)] overflow-y-auto`}>
+          <div className={`${fresh ? "lg:hidden [&>a]:min-h-11 [&>a]:text-base" : "xl:hidden"} pb-4 flex flex-col gap-1 max-h-[calc(100dvh-4rem)] overflow-y-auto`}>
             {fresh && (
               <Link
                 to="/rutas"
@@ -230,6 +202,18 @@ export function Navbar() {
                 <LayoutDashboard className="h-4 w-4" />
                 Админка
               </a>
+            )}
+            {user && (
+              <button
+                onClick={() => {
+                  setMobileOpen(false);
+                  void logout();
+                }}
+                className={`flex items-center gap-2 rounded-md px-3 py-2 text-left text-muted-foreground hover:text-foreground hover:bg-surface/70 ${fresh ? "min-h-11 text-base" : "text-sm"}`}
+              >
+                <LogOut className="h-4 w-4" />
+                {t("auth.logout")}
+              </button>
             )}
             <a
               href={hrefWithLanguage("/#booking", i18n.language)}

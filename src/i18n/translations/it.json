@@ -223,7 +223,6 @@
     "promo_discount_row": "Codice promozionale ({{code}})",
     "terms_accept": "Ho letto le <terms>condizioni di noleggio</terms>",
     "terms_required": "Conferma di aver letto le condizioni di noleggio per continuare.",
-    "member_discount_used": "Lo sconto sulla prima prenotazione è già stato usato con questo nome, telefono o email. Il prezzo è stato ricalcolato senza: controlla il totale e premi di nuovo Paga.",
     "mountain_question": "Vai in Francia o ad Andorra?",
     "mountain_yes": "Sì",
     "mountain_no": "No",
@@ -574,12 +573,8 @@
     "e_mountain": "Le date cadono in inverno: indica se vai in Francia o ad Andorra."
   },
   "auth": {
-    "banner_text": "Accedi e ottieni il {{pct}} % di sconto sulla tua prima prenotazione",
-    "banner_cta": "Accedi",
-    "banner_active": "Sconto del {{pct}} % sulla prima prenotazione attivo",
     "logout": "Esci",
     "title": "Accedi al tuo account",
-    "subtitle": "Accedi e ottieni il {{pct}} % di sconto sulla tua prima prenotazione.",
     "passkey": "Accedi con Face ID / impronta",
     "or_email": "oppure con la tua email",
     "email_label": "Email",
@@ -591,11 +586,8 @@
     "passkey_offer_text": "Senza password né codici, con un tocco.",
     "passkey_add": "Attiva",
     "skip": "Non ora",
-    "done": "Fatto. Il tuo sconto del {{pct}} % è attivo.",
+    "done": "Hai effettuato l'accesso",
     "close": "Chiudi",
-    "member_discount_row": "Sconto per l'accesso ({{pct}} %)",
-    "hint_login": "Accedi e risparmia il {{pct}} % sulla tua prima prenotazione",
-    "hint_active": "Sconto del {{pct}} % sulla prima prenotazione applicato",
     "err_code_wrong": "Il codice non è corretto.",
     "err_code_expired": "Il codice è scaduto. Richiedine uno nuovo.",
     "err_too_many_attempts": "Troppi tentativi. Richiedi un nuovo codice più tardi.",
@@ -604,9 +596,6 @@
     "err_passkey": "Impossibile accedere con la passkey.",
     "err_google": "Impossibile accedere con Google.",
     "err_default": "Qualcosa è andato storto. Riprova.",
-    "hint_promo_instead": "È applicato un codice promozionale: sostituisce lo sconto per l'accesso (non si sommano)",
-    "banner_used": "Hai effettuato l'accesso",
-    "hint_used": "Lo sconto per l'accesso è già stato usato in una prenotazione precedente",
     "err_too_many_requests": "Troppi tentativi. Attendi un po' e riprova."
   },
   "fleetAlc": {

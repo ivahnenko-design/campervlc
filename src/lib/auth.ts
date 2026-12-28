@@ -1,5 +1,5 @@
-// Guest login state shared by the navbar strip, the login dialog and the booking
-// calculator. A tiny external store (no provider needed, SSR-safe): the server
+// Guest login state shared by the menu, the login dialog, the notes on the
+// places map and the staff pages. A tiny external store (no provider needed, SSR-safe): the server
 // always renders the "logged out" state and the client fills it in after /me.
 import { useSyncExternalStore } from "react";
 
@@ -7,7 +7,6 @@ export interface AuthUser {
   email: string;
   name: string;
   google: boolean;
-  discountAvailable: boolean;
   passkeys: { id: string; createdAt: number; device: string }[];
   /** Set for staff accounts (ADMIN_EMAILS / MANAGER_EMAILS): shows the admin link. */
   staff?: "owner" | "manager";
@@ -16,7 +15,6 @@ export interface AuthUser {
 interface AuthState {
   loaded: boolean;
   user: AuthUser | null;
-  discountPct: number;
   googleClientId: string | null;
   dialogOpen: boolean;
 }
@@ -24,7 +22,6 @@ interface AuthState {
 let state: AuthState = {
   loaded: false,
   user: null,
-  discountPct: 5,
   googleClientId: null,
   dialogOpen: false,
 };
@@ -76,14 +73,12 @@ export async function loadAuth(force = false) {
   try {
     const r = await call<{
       user: AuthUser | null;
-      discountPct: number;
       googleClientId: string | null;
     }>("me");
     // A host without the API (local dev) answers with HTML or {}: keep the defaults then.
     patch({
       loaded: true,
       user: r.user && typeof r.user.email === "string" ? r.user : null,
-      ...(typeof r.discountPct === "number" ? { discountPct: r.discountPct } : {}),
       googleClientId: typeof r.googleClientId === "string" ? r.googleClientId : null,
     });
   } catch {

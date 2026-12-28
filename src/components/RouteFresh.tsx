@@ -28,7 +28,7 @@ export function RouteHero({
   const f = card && facts(card);
   const alicante = card?.vehicleId === "alc-partner";
   return (
-    <section className="pt-[6.25rem]">
+    <section className="pt-16">
       <div className="mx-auto max-w-7xl px-4 pt-3 sm:px-6 sm:pt-5 lg:px-8">
         <Link
           to="/rutas"

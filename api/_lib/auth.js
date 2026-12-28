@@ -100,9 +100,6 @@ export function newUser(email, now = Date.now()) {
   };
 }
 
-/** True while the account has not used its first-booking discount. Unknown accounts are not eligible. */
-export const memberEligible = (user) => !!user && !user.memberDiscountUsedAt;
-
 export function recordLogin(user, method, now = Date.now()) {
   return { ...user, lastLoginAt: now, loginCode: null, logins: [{ t: now, method }, ...(user.logins || [])].slice(0, 20) };
 }
@@ -114,7 +111,6 @@ export function publicUser(user) {
     name: user.name || "",
     passkeys: (user.passkeys || []).map((p) => ({ id: p.id, createdAt: p.createdAt, device: p.device || "" })),
     google: !!user.google,
-    discountAvailable: memberEligible(user),
   };
 }
 

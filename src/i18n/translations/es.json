@@ -223,7 +223,6 @@
     "promo_discount_row": "Código promocional ({{code}})",
     "terms_accept": "He leído las <terms>condiciones de alquiler</terms>",
     "terms_required": "Confirma que has leído las condiciones de alquiler para continuar.",
-    "member_discount_used": "El descuento de primera reserva ya se ha usado con este nombre, teléfono o email. Hemos recalculado el precio sin él: revisa el total y pulsa Pagar de nuevo.",
     "mountain_question": "¿Vas a Francia o Andorra?",
     "mountain_yes": "Sí",
     "mountain_no": "No",
@@ -574,12 +573,8 @@
     "e_mountain": "Las fechas caen en invierno: indica si vas a Francia o Andorra."
   },
   "auth": {
-    "banner_text": "Inicia sesión y obtén un {{pct}} % de descuento en tu primera reserva",
-    "banner_cta": "Entrar",
-    "banner_active": "Descuento de {{pct}} % en tu primera reserva activo",
     "logout": "Salir",
     "title": "Entra en tu cuenta",
-    "subtitle": "Entra y obtén un {{pct}} % de descuento en tu primera reserva.",
     "passkey": "Entrar con Face ID / huella",
     "or_email": "o con tu email",
     "email_label": "Email",
@@ -591,11 +586,8 @@
     "passkey_offer_text": "Sin contraseñas ni códigos, en un toque.",
     "passkey_add": "Activar",
     "skip": "Ahora no",
-    "done": "Listo. Tu descuento del {{pct}} % está activo.",
+    "done": "Sesión iniciada",
     "close": "Cerrar",
-    "member_discount_row": "Descuento por iniciar sesión ({{pct}} %)",
-    "hint_login": "Entra y ahorra un {{pct}} % en tu primera reserva",
-    "hint_active": "Descuento de {{pct}} % en tu primera reserva aplicado",
     "err_code_wrong": "El código no es correcto.",
     "err_code_expired": "El código ha caducado. Pide uno nuevo.",
     "err_too_many_attempts": "Demasiados intentos. Pide un código nuevo más tarde.",
@@ -604,9 +596,6 @@
     "err_passkey": "No se pudo entrar con passkey.",
     "err_google": "No se pudo entrar con Google.",
     "err_default": "Algo ha fallado. Inténtalo de nuevo.",
-    "hint_promo_instead": "Has usado un código promocional: sustituye al descuento por iniciar sesión (no se suman)",
-    "banner_used": "Sesión iniciada",
-    "hint_used": "El descuento por iniciar sesión ya se usó en una reserva anterior",
     "err_too_many_requests": "Demasiados intentos. Espera un poco y vuelve a intentarlo."
   },
   "fleetAlc": {

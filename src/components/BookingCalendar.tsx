@@ -26,7 +26,6 @@ import {
 } from "@/utils/pricing";
 import { MIN_NOTICE_HOURS, startTooSoon } from "@/utils/notice";
 import { track } from "@/lib/analytics";
-import { openLogin, useAuth } from "@/lib/auth";
 import { isoDay, pickDay, setPickupTime, setRange, useDateChoice } from "@/lib/date-choice";
 import { MonthGrid, useBookedSet } from "./BookingDays";
 import { GuestForm, type GuestData } from "./GuestForm";
@@ -52,7 +51,6 @@ interface BookingDraft {
 
 export function BookingCalendar() {
   const { t, i18n } = useTranslation();
-  const auth = useAuth();
   const camper = useChosenCamper();
   const booked = useBookedSet(camper.id);
 
@@ -79,9 +77,6 @@ export function BookingCalendar() {
   // Percent the applied code is worth; the codes themselves stay on the server.
   const [appliedPromoPct, setAppliedPromoPct] = useState(0);
   const [promoChecking, setPromoChecking] = useState(false);
-  // Set when the server finds the first-booking discount already used by the
-  // same guest (name, phone or email): the price is shown without it from then on.
-  const [memberRefused, setMemberRefused] = useState(false);
 
   const months = [monthBase, addMonths(monthBase, 1)];
 
@@ -128,7 +123,6 @@ export function BookingCalendar() {
       promoCode: appliedPromoCode,
       promoPct: appliedPromoPct,
       prepaymentOption,
-      member: !!auth.user?.discountAvailable && !memberRefused,
       vehicleId: camper.id,
       mountainTrip,
     });
@@ -141,8 +135,6 @@ export function BookingCalendar() {
     appliedPromoCode,
     appliedPromoPct,
     prepaymentOption,
-    auth.user,
-    memberRefused,
     mountainTrip,
   ]);
 
@@ -353,14 +345,6 @@ export function BookingCalendar() {
         }),
       });
       const data = await res.json();
-      if (!res.ok && data.code === "member_discount_used") {
-        // The price shown included the first-booking discount; show it again
-        // without it and let the guest decide.
-        setMemberRefused(true);
-        setCheckoutError(t("booking.member_discount_used"));
-        setCheckoutLoading(false);
-        return;
-      }
       if (!res.ok) throw new Error(data.error || "Payment error");
       track("add_payment_info", { currency: "EUR", value: finalTotalWithIva });
       window.location.href = data.url;
@@ -550,30 +534,6 @@ export function BookingCalendar() {
               </div>
             </div>
 
-            {/* Member discount: offer while logged out, confirmation after login */}
-            <div className="mt-4">
-              {auth.user ? (
-                <p className="rounded-lg bg-emerald-500/10 px-3 py-2 text-sm text-emerald-600">
-                  {!auth.user.discountAvailable || memberRefused
-                    ? t("auth.hint_used")
-                    : appliedPromoCode
-                      ? t("auth.hint_promo_instead")
-                      : t("auth.hint_active", { pct: auth.discountPct })}
-                </p>
-              ) : (
-                <button
-                  type="button"
-                  onClick={openLogin}
-                  className="flex w-full items-center justify-between gap-3 rounded-lg border border-primary/50 bg-primary/10 px-3 py-2.5 text-left text-sm font-medium text-foreground hover:bg-primary/15"
-                >
-                  <span>{t("auth.hint_login", { pct: auth.discountPct })}</span>
-                  <span className="shrink-0 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                    {t("auth.banner_cta")}
-                  </span>
-                </button>
-              )}
-            </div>
-
             {/* Promo code */}
             <div className="mt-4">
               <div className="mb-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
@@ -639,11 +599,7 @@ export function BookingCalendar() {
                   <Row label={t("booking.cleaning")} value={`${mandatoryTotal} €`} />
                   {promoDiscountAmount > 0 && (
                     <Row
-                      label={
-                        price?.memberDiscountApplied
-                          ? t("auth.member_discount_row", { pct: auth.discountPct })
-                          : t("booking.promo_discount_row", { code: appliedPromoCode })
-                      }
+                      label={t("booking.promo_discount_row", { code: appliedPromoCode })}
                       value={`-${promoDiscountAmount} €`}
                       accent
                     />

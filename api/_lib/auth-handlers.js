@@ -54,18 +54,15 @@ export function createAuthHandlers({
   sendCode, // (email, code, lang) => Promise
   secret,
   googleClientId,
-  discountPct,
   allow = async () => true, // (key, {limit, windowMs}) => Promise<boolean>
   ipOf = () => "unknown",
-  discountTaken = async () => false, // (email) => Promise<boolean>
   now = () => Date.now(),
   env = process.env, // ADMIN_EMAILS / MANAGER_EMAILS: staff see the admin link
   managers = null, // createManagerStore(): managers added in the admin
 }) {
-  /** publicUser, with the discount hidden when this mailbox already had it. */
+  /** publicUser, plus the role of a staff account. */
   async function view(user) {
     const pub = publicUser(user);
-    if (pub.discountAvailable && (await discountTaken(user.email))) pub.discountAvailable = false;
     // Only the admin link depends on it: a storage error must not break the guest login.
     const staff = await resolveStaffLive(user.email, env, managers).catch(() => null);
     if (staff) pub.staff = staff.role;
@@ -97,7 +94,7 @@ export function createAuthHandlers({
   const actions = {
     async me(req) {
       const found = await sessionUser(req);
-      return { user: found ? await view(found.user) : null, discountPct, googleClientId: googleClientId || null };
+      return { user: found ? await view(found.user) : null, googleClientId: googleClientId || null };
     },
 
     async "email-code"(req) {

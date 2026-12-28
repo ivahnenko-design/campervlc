@@ -1,11 +1,8 @@
 import Stripe from "stripe";
 import { createBlobStore } from "./_lib/store.js";
-import { authSecret } from "./_lib/auth-secret.js";
-import { createUserStore, memberEligible, sessionFromRequest } from "./_lib/auth.js";
 import { occupiedDays } from "../shared/booking-changes.js";
 import { loadBlockedDates, pendingChangeDays } from "./_lib/availability.js";
 import { activeHoldDays, saveHold, CHECKOUT_TTL_MS } from "./_lib/holds.js";
-import { checkoutKeys, createDiscountRegistry } from "./_lib/member-discount.js";
 import { promoPctAt } from "../shared/promo-codes.js";
 import { DEFAULT_VEHICLE_ID, activeVehicles, cityName, getVehicle, isActiveVehicleId } from "../shared/vehicles.js";
 import { MIN_NOTICE_HOURS, startTooSoon } from "../shared/notice.js";
@@ -146,50 +143,9 @@ export default async function handler(req, res) {
     // validated camper id above (its own nightly rates and km); the
     // client total is only compared, never charged. normalizeExtraIds (inside
     // calculateQuote) also drops unknown ids and keeps only one mileage plan.
-    // The discount for logged-in guests comes from the signed session cookie, never from the request body.
-    // First booking only: the account must exist and not have used the discount yet.
-    const sessionUser = sessionFromRequest(req, authSecret());
-    let member = false;
-    let account = null;
-    if (sessionUser) {
-      try {
-        account = (await createUserStore().get(sessionUser.userId))?.user || null;
-        member = memberEligible(account);
-      } catch (err) {
-        console.error("create-checkout: could not read the guest account, no member discount -", err.message);
-      }
-    }
     const promoPct = promoPctAt(promoCode);
-    const quoteWith = (m) =>
-      calculateQuote({ start, end, pickupTime, returnTime, extraIds, mountainTrip, promoCode, promoPct, prepaymentOption, member: m, vehicleId });
-
-    // The first-booking discount is per person, not per account: refuse it when
-    // this name, phone or email already had it (or is mid-checkout elsewhere).
+    const quote = calculateQuote({ start, end, pickupTime, returnTime, extraIds, mountainTrip, promoCode, promoPct, prepaymentOption, vehicleId });
     const checkoutExpiresAt = Date.now() + CHECKOUT_TTL_MS;
-    let discountKeys = [];
-    if (member && quoteWith(true).memberDiscountApplied) {
-      discountKeys = checkoutKeys({ ...g, accountEmail: account?.email });
-      let allowed = false;
-      try {
-        const registry = createDiscountRegistry({ secret: authSecret() });
-        const taken = await registry.taken(discountKeys, { userId: sessionUser.userId });
-        allowed = !taken.length && (await registry.reserve(discountKeys, { userId: sessionUser.userId, expiresAt: checkoutExpiresAt }));
-        if (taken.length) console.log("create-checkout: member discount refused, already used by", taken.map((t) => t.key.split(":")[0]).join(","));
-      } catch (err) {
-        console.error("create-checkout: discount registry unavailable, no member discount -", err.message);
-      }
-      if (!allowed) {
-        member = false;
-        // The page showed the discounted price: say why it changed.
-        if (Number(clientTotalWithIva) === quoteWith(true).finalTotalWithIva) {
-          return res.status(409).json({
-            error: "The first-booking discount has already been used by this guest.",
-            code: "member_discount_used",
-          });
-        }
-      }
-    }
-    const quote = quoteWith(member);
 
     if (quote.nights < getMinNights(start)) {
       return res.status(400).json({ error: "Stay is shorter than the minimum for this season" });
@@ -235,7 +191,7 @@ export default async function handler(req, res) {
       payment_method_types: ["card"],
       mode: "payment",
       customer_email: g.email,
-      // Stripe's minimum lifetime; the dates (and the discount) are held that long.
+      // Stripe's minimum lifetime; the dates are held that long.
       expires_at: Math.floor(checkoutExpiresAt / 1000),
       // The card is saved for the later charges the conditions allow (clause
       // 5.6: damage, surcharges, fines), so a Customer is always created.
@@ -285,8 +241,6 @@ export default async function handler(req, res) {
         prepaymentOption: isFullPayment ? "full" : "deposit",
         promoCode: quote.appliedPromoCode || "",
         promoPct: quote.appliedPromoCode ? String(quote.promoDiscountPct) : "",
-        memberDiscount: quote.memberDiscountApplied ? "true" : "false",
-        memberUserId: quote.memberDiscountApplied ? sessionUser.userId : "",
         acceptedTerms: "true",
         termsVersion: TERMS_VERSION,
         language: ["es", "en", "de", "it", "nl", "ru", "uk"].includes(req.body?.language) ? req.body.language : "es",

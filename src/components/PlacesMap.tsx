@@ -802,7 +802,7 @@ export function PlacesMap({
   const height = full ? "h-full" : picked || adding?.point ? "h-[68%]" : "h-[38%]";
 
   return (
-    <div className="flex h-[100dvh] min-h-[36rem] flex-col pt-[6.25rem] lg:grid lg:grid-cols-[28rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)]">
+    <div className="flex h-[100dvh] min-h-[36rem] flex-col pt-16 lg:grid lg:grid-cols-[28rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)]">
       <div className="min-w-0 border-b border-border/60 px-3 py-2 lg:col-start-1 lg:row-start-1 lg:border-r lg:px-4 lg:py-3">
         <h1 className="font-display text-lg leading-snug text-foreground text-balance lg:text-2xl">
           {t.title(areas)}

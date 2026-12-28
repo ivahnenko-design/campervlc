@@ -4,7 +4,10 @@ import { beforeEach, mock, test } from "node:test";
 import assert from "node:assert/strict";
 
 mock.timers.enable({ apis: ["Date"], now: Date.parse("2027-01-10T10:00:00Z") });
+process.env.AUTH_SECRET ||= "checkout-money-test-secret-0123456789";
 const { default: checkout } = await import("../create-checkout.js");
+const { SESSION_COOKIE, createUserStore, newSession, newUser, sealValue } = await import("./auth.js");
+const { authSecret } = await import("./auth-secret.js");
 const { calculateQuote, parseIsoDate } = await import("../../shared/pricing.js");
 
 beforeEach(reset);
@@ -29,9 +32,9 @@ const order = (extra = {}) => ({
   ...extra,
 });
 
-async function pay(body) {
+async function pay(body, headers = {}) {
   const res = response();
-  await checkout({ method: "POST", body, headers: { host: "site.test" } }, res);
+  await checkout({ method: "POST", body, headers: { host: "site.test", ...headers } }, res);
   return res;
 }
 
@@ -43,6 +46,27 @@ test("checkout: charges the deposit the server calculated", async () => {
   assert.equal(session.metadata.totalWithIva, String(quote.finalTotalWithIva));
   assert.equal(quote.depositAmount + quote.remainingAmount, quote.finalTotalWithIva);
   assert.equal(quote.depositAmount, Math.round(quote.finalTotalWithIva / 2));
+});
+
+test("checkout: logging in gives no discount any more", async () => {
+  const user = newUser("guest@example.test");
+  await createUserStore().save(user, {});
+  const cookie = `${SESSION_COOKIE}=${encodeURIComponent(sealValue(newSession(user), authSecret()))}`;
+  const full = await pay(order(), { cookie });
+  assert.equal(full.statusCode, 200, JSON.stringify(full.body));
+  assert.equal(stripeCalls.sessions[0].line_items[0].price_data.unit_amount, quote.depositAmount * 100);
+  assert.notEqual(stripeCalls.sessions[0].metadata.memberDiscount, "true");
+
+  const old = calculateQuote({
+    start: parseIsoDate(trip.startDate),
+    end: parseIsoDate(trip.endDate),
+    vehicleId: "vlc-yearling",
+    member: true,
+  });
+  assert.ok(old.finalTotalWithIva < quote.finalTotalWithIva);
+  const res = await pay(order({ totalWithIva: old.finalTotalWithIva }), { cookie });
+  assert.equal(res.body.code, "price_mismatch", "a page opened before the change does not keep the 5%");
+  assert.equal(stripeCalls.sessions.length, 1);
 });
 
 test("checkout: a price changed in the browser is refused", async () => {

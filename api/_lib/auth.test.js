@@ -6,7 +6,6 @@ import {
   createMemoryUserStore,
   isEmail,
   issueLoginCode,
-  memberEligible,
   publicUser,
   newSession,
   newUser,
@@ -17,6 +16,7 @@ import {
   verifyGoogleCredential,
 } from "./auth.js";
 import { createAuthHandlers, relyingParty } from "./auth-handlers.js";
+import { sendLoginCodeEmail } from "./auth-email.js";
 import { MEMBER_DISCOUNT_PCT, calculateQuote } from "../../shared/pricing.js";
 
 const SECRET = "test-secret";
@@ -84,7 +84,6 @@ function setup(over = {}) {
     sendCode: async (email, code) => sent.push({ email, code }),
     secret: SECRET,
     googleClientId: "cid",
-    discountPct: 5,
     now: () => t,
     ...over,
   });
@@ -98,7 +97,7 @@ function setup(over = {}) {
 
 const sessionCookie = (r) => String(r.headers["Set-Cookie"]).split(";")[0];
 
-test("email code flow creates the account, sets a session, and me returns the user + discount", async () => {
+test("email code flow creates the account, sets a session, and me returns the user", async () => {
   const { call, sent, tick } = setup();
   assert.equal((await call("email-code", { email: "nope" })).code, 400);
   const asked = await call("email-code", { email: "Anna@Example.com", lang: "ru" });
@@ -114,7 +113,6 @@ test("email code flow creates the account, sets a session, and me returns the us
 
   const me = await call("me", undefined, { cookie: sessionCookie(ok) }, "GET");
   assert.equal(me.body.user.email, "anna@example.com");
-  assert.equal(me.body.discountPct, 5);
   assert.equal(me.body.googleClientId, "cid");
   const anon = await call("me", undefined, {}, "GET");
   assert.equal(anon.body.user, null);
@@ -217,15 +215,19 @@ test("member discount: 5% off; a valid promo code replaces it and never stacks, 
   assert.equal(calculateQuote({ ...base, member: true, promoCode: "NOPE", promoPct: 0 }).memberDiscountApplied, true, "an unknown code does not remove the member discount");
 });
 
-test("the login discount is for the first booking only: eligible until the account is stamped", () => {
-  const fresh = newUser("anna@example.com", 0);
-  assert.equal(memberEligible(fresh), true);
-  assert.equal(publicUser(fresh).discountAvailable, true);
-  const used = { ...fresh, memberDiscountUsedAt: 1234 };
-  assert.equal(memberEligible(used), false);
-  assert.equal(publicUser(used).discountAvailable, false);
-  assert.equal(memberEligible(null), false, "no account, no discount");
-  assert.equal(memberEligible(undefined), false);
+test("logging in promises no discount: neither the account data nor the code email", async () => {
+  const { call, sent } = setup();
+  await call("email-code", { email: "anna@example.com" });
+  const ok = await call("email-verify", { email: "anna@example.com", code: sent[0].code });
+  const me = await call("me", undefined, { cookie: sessionCookie(ok) }, "GET");
+  assert.ok(!JSON.stringify(me.body).toLowerCase().includes("discount"), JSON.stringify(me.body));
+
+  for (const lang of ["es", "en", "de", "it", "nl", "ru", "uk"]) {
+    const mails = [];
+    await sendLoginCodeEmail("anna@example.com", "123456", lang, { send: async (m) => mails.push(m) });
+    assert.match(mails[0].html, /123456/);
+    assert.doesNotMatch(mails[0].html, /%/, lang);
+  }
 });
 
 test("me marks staff accounts so the menu shows the admin link", async () => {

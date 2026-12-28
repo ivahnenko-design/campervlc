@@ -223,7 +223,6 @@
     "promo_discount_row": "Promo code ({{code}})",
     "terms_accept": "I have read the <terms>rental conditions</terms>",
     "terms_required": "Please confirm that you have read the rental conditions to continue.",
-    "member_discount_used": "The first-booking discount has already been used for this name, phone or email. The price has been recalculated without it. Check the total and press Pay again.",
     "mountain_question": "Are you going to France or Andorra?",
     "mountain_yes": "Yes",
     "mountain_no": "No",
@@ -574,12 +573,8 @@
     "e_mountain": "Your dates are in winter: please say whether you are going to France or Andorra."
   },
   "auth": {
-    "banner_text": "Log in and get {{pct}}% off your first booking",
-    "banner_cta": "Log in",
-    "banner_active": "{{pct}}% off your first booking is active",
     "logout": "Log out",
     "title": "Log in to your account",
-    "subtitle": "Log in and get {{pct}}% off your first booking.",
     "passkey": "Log in with Face ID / fingerprint",
     "or_email": "or with your email",
     "email_label": "Email",
@@ -591,11 +586,8 @@
     "passkey_offer_text": "No passwords or codes, one tap.",
     "passkey_add": "Turn on",
     "skip": "Not now",
-    "done": "Done. Your {{pct}}% discount is active.",
+    "done": "You are logged in",
     "close": "Close",
-    "member_discount_row": "Logged-in discount ({{pct}}%)",
-    "hint_login": "Log in and save {{pct}}% on your first booking",
-    "hint_active": "{{pct}}% off your first booking applied",
     "err_code_wrong": "The code is not correct.",
     "err_code_expired": "The code has expired. Ask for a new one.",
     "err_too_many_attempts": "Too many attempts. Ask for a new code later.",
@@ -604,9 +596,6 @@
     "err_passkey": "Could not log in with a passkey.",
     "err_google": "Could not log in with Google.",
     "err_default": "Something went wrong. Please try again.",
-    "hint_promo_instead": "A promo code is applied: it replaces the logged-in discount (they do not add up)",
-    "banner_used": "You are logged in",
-    "hint_used": "The login discount was already used on a previous booking",
     "err_too_many_requests": "Too many attempts. Wait a little and try again."
   },
   "fleetAlc": {

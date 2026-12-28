@@ -61,8 +61,8 @@ function Noche({ cards }: Props) {
   const [big, ...rest] = featuredRoutes;
   return (
     <>
-      <section id="top" className="relative pt-[6.25rem]">
-        <div className="absolute inset-x-0 top-[6.25rem] h-[34rem] overflow-hidden sm:left-[34%] sm:h-[40rem]">
+      <section id="top" className="relative pt-16">
+        <div className="absolute inset-x-0 top-16 h-[34rem] overflow-hidden sm:left-[34%] sm:h-[40rem]">
           <Img
             src="/images/gallery/01.jpg"
             alt=""
@@ -135,7 +135,7 @@ function Dia({ cards }: Props) {
   const tx = homeText(i18n.language);
   return (
     <>
-      <section id="top" className="pt-[6.25rem]">
+      <section id="top" className="pt-16">
         <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-6">
           <Img
             src="/images/knaus/01.jpg"
@@ -210,7 +210,7 @@ function Carretera({ cards, days }: Props) {
   const facts = useRouteFacts();
   return (
     <>
-      <section id="top" className="pt-[6.25rem]">
+      <section id="top" className="pt-16">
         <div className={`${WRAP} pt-7 sm:pt-12`}>
           <div className="grid gap-4 sm:grid-cols-[1.5fr_1fr] sm:items-end sm:gap-10">
             <h1 className="font-display text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl">

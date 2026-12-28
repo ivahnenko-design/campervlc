@@ -223,7 +223,6 @@
     "promo_discount_row": "Gutscheincode ({{code}})",
     "terms_accept": "Ich habe die <terms>Mietbedingungen</terms> gelesen",
     "terms_required": "Bitte bestätige, dass du die Mietbedingungen gelesen hast, um fortzufahren.",
-    "member_discount_used": "Der Rabatt für die erste Buchung wurde für diesen Namen, diese Telefonnummer oder E-Mail bereits genutzt. Der Preis wurde ohne ihn neu berechnet. Prüfe den Betrag und tippe erneut auf Bezahlen.",
     "mountain_question": "Fährst du nach Frankreich oder Andorra?",
     "mountain_yes": "Ja",
     "mountain_no": "Nein",
@@ -574,12 +573,8 @@
     "e_mountain": "Deine Reise liegt im Winter: Bitte gib an, ob du nach Frankreich oder Andorra fährst."
   },
   "auth": {
-    "banner_text": "Melde dich an und erhalte {{pct}} % Rabatt auf deine erste Buchung",
-    "banner_cta": "Anmelden",
-    "banner_active": "{{pct}} % Rabatt auf deine erste Buchung aktiv",
     "logout": "Abmelden",
     "title": "In dein Konto einloggen",
-    "subtitle": "Melde dich an und erhalte {{pct}} % Rabatt auf deine erste Buchung.",
     "passkey": "Mit Face ID / Fingerabdruck anmelden",
     "or_email": "oder mit deiner E-Mail",
     "email_label": "E-Mail",
@@ -591,11 +586,8 @@
     "passkey_offer_text": "Ohne Passwörter und Codes, mit einem Tipp.",
     "passkey_add": "Aktivieren",
     "skip": "Jetzt nicht",
-    "done": "Fertig. Dein Rabatt von {{pct}} % ist aktiv.",
+    "done": "Du bist angemeldet",
     "close": "Schließen",
-    "member_discount_row": "Anmelde-Rabatt ({{pct}} %)",
-    "hint_login": "Melde dich an und spare {{pct}} % bei deiner ersten Buchung",
-    "hint_active": "{{pct}} % Rabatt auf deine erste Buchung angewendet",
     "err_code_wrong": "Der Code ist nicht korrekt.",
     "err_code_expired": "Der Code ist abgelaufen. Fordere einen neuen an.",
     "err_too_many_attempts": "Zu viele Versuche. Fordere später einen neuen Code an.",
@@ -604,9 +596,6 @@
     "err_passkey": "Anmeldung mit Passkey nicht möglich.",
     "err_google": "Anmeldung mit Google nicht möglich.",
     "err_default": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
-    "hint_promo_instead": "Ein Aktionscode wird angewendet: Er ersetzt den Anmelde-Rabatt (keine Kombination)",
-    "banner_used": "Du bist angemeldet",
-    "hint_used": "Der Anmelde-Rabatt wurde bereits bei einer früheren Buchung genutzt",
     "err_too_many_requests": "Zu viele Versuche. Warte kurz und versuche es erneut."
   },
   "fleetAlc": {

@@ -346,7 +346,11 @@ export function requiredExtraIds({ start, end, mountainTrip, vehicleId }) {
 // this file is part of the public bundle. calculateQuote takes the percent a
 // code is worth (resolved by the server, or by the browser through the API).
 
-/** Percent off the first booking of a logged-in guest (the account is stamped when it is paid). Never combined with a promo code: a valid promo code replaces it, whatever its size. */
+/**
+ * Percent off the first booking of a logged-in guest. Not given to new bookings
+ * since 2026-12-28 (owner); a booking made with it keeps it when its dates or
+ * extras change. Never combined with a promo code.
+ */
 export const MEMBER_DISCOUNT_PCT = 5;
 // Stripe refuses charges under 0.50 EUR; prices here are whole euros.
 export const MIN_CHARGE_EUR = 1;
