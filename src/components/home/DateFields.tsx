@@ -1,13 +1,12 @@
 // «Pick-up» and «Return» at the top of the page: each opens the days of the chosen
 // camper. On a computer they open under the fields, on a phone from the bottom.
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { addMonths, differenceInCalendarDays, isBefore, startOfDay, startOfMonth } from "date-fns";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { MonthGrid, useBookedSet } from "@/components/BookingDays";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { track } from "@/lib/analytics";
 import { isoDay, pickDay, setRange, useDateChoice } from "@/lib/date-choice";
 import { useChosenCamper } from "@/lib/vehicle-choice";
@@ -17,14 +16,20 @@ import { homeText } from "./home-text";
 
 type Field = "start" | "end";
 
+// Narrow, or too low for a month under the fields: a phone on its side, a small laptop.
+const SMALL_SCREEN = "(max-width: 767px), (max-height: 699px)";
+const isSmallScreen = () => window.matchMedia(SMALL_SCREEN).matches;
+function watchScreen(changed: () => void) {
+  const query = window.matchMedia(SMALL_SCREEN);
+  query.addEventListener("change", changed);
+  return () => query.removeEventListener("change", changed);
+}
+
 export function DateFields({ cell }: { cell: string }) {
   const { i18n } = useTranslation();
   const tx = homeText(i18n.language);
   const { range } = useDateChoice();
-  const narrow = useIsMobile();
-  const [low, setLow] = useState(false);
-  // A phone on its side is wide but low: no room for days under the fields.
-  const phone = narrow || low;
+  const phone = useSyncExternalStore(watchScreen, isSmallScreen, () => false);
   const [open, setOpen] = useState(false);
   const [field, setField] = useState<Field>("start");
   const fields = useRef<HTMLDivElement>(null);
@@ -35,7 +40,6 @@ export function DateFields({ cell }: { cell: string }) {
     const next = wanted === "end" && range.start ? "end" : "start";
     if (open && next === field) return setOpen(false);
     setField(next);
-    setLow(window.innerHeight < 560);
     setOpen(true);
   };
   const back = (e: Event) => {
