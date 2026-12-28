@@ -191,8 +191,20 @@ export function getPriceForDate(date, vehicleId, pricedAtMs) {
   return pricesFor(vehicleId, pricedAtMs)[getSeason(date)];
 }
 
+/**
+ * Days with a shorter minimum stay than their season asks for (YYYYMMDD,
+ * inclusive, by pickup day). Only the minimum changes: the price stays.
+ */
+const SHORTER_STAYS = [
+  { from: 20261228, to: 20270106, nights: 3 }, // New Year 2026/27 (owner, 2026-12-28)
+];
+
 export function getMinNights(date) {
-  return MIN_NIGHTS[getSeason(date)];
+  const season = MIN_NIGHTS[getSeason(date)];
+  if (!isValidDate(date)) return season;
+  const ymd = toYMD(date);
+  const shorter = SHORTER_STAYS.find((r) => ymd >= r.from && ymd <= r.to);
+  return shorter ? Math.min(shorter.nights, season) : season;
 }
 
 export function getMinNightsForRange(start) {

@@ -253,3 +253,18 @@ test("winter trip to France or Andorra requires snow chains", () => {
   // The Knaus carries no chains, so nothing is asked or added.
   assert.ok(!asksMountainTrip(winter.start, winter.end, "alc-partner"));
 });
+
+test("New Year 2026/27: three nights are enough, the season price stays", async () => {
+  const { getMinNights, getPriceForDate, MIN_NIGHTS } = await import("./pricing.js");
+  for (const day of ["2026-12-28", "2026-12-30", "2027-01-01", "2027-01-06"]) {
+    assert.equal(getMinNights(parseIsoDate(day)), 3, day);
+    assert.equal(getPriceForDate(parseIsoDate(day)), 185, day);
+  }
+  // Outside those days nothing changes.
+  for (const day of ["2026-12-27", "2027-08-01", "2027-12-28"]) {
+    assert.equal(getMinNights(parseIsoDate(day)), 5, day);
+  }
+  assert.equal(getMinNights(parseIsoDate("2027-01-07")), 3);
+  assert.equal(getMinNights(parseIsoDate("2027-01-22")), 4);
+  assert.equal(MIN_NIGHTS.super, 5);
+});
