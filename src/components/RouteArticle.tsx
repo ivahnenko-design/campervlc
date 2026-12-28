@@ -405,7 +405,7 @@ export function RouteArticle({
             </p>
           ))}
           <a
-            href={hrefWithLanguage(alicante ? "/?city=alicante#booking" : "/#booking", lang)}
+            href={hrefWithLanguage(alicante ? "/?city=alicante#booking" : "/?city=valencia#booking", lang)}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground glow-amber hover:brightness-110 transition"
           >
             {t(route.ctaButton)} <ArrowRight className="h-4 w-4" />

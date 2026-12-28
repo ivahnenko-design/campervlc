@@ -68,7 +68,7 @@ export function RouteHero({
               <Fact value={f.price} note={f.covers} />
             </ul>
             <a
-              href={hrefWithLanguage(alicante ? "/?city=alicante#booking" : "/#booking", lang)}
+              href={hrefWithLanguage(alicante ? "/?city=alicante#booking" : "/?city=valencia#booking", lang)}
               className="mt-4 inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full bg-primary px-6 text-center font-bold text-primary-foreground transition hover:brightness-105 sm:mt-0 sm:w-auto"
             >
               {t("hero.chooseDates")}

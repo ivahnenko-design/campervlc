@@ -240,7 +240,7 @@ async function walk({ name, width, height, city, design }) {
   await kept("page reloaded");
 
   // Off to a guide and home again: none of these links names the city.
-  const GUIDE = BASE + "/guias/mejor-epoca-autocaravana-valencia";
+  const GUIDE = BASE + "/guias/carnet-autocaravana-permiso-b";
   for (const [what, link] of [
     ["menu link to the campers", 'header a[href*="#fleet"]'],
     ["booking button of a guide", 'main a[href*="#booking"]'],
@@ -255,9 +255,23 @@ async function walk({ name, width, height, city, design }) {
   await kept("logo, then a reload");
   // An address that names a city wins over what the guest chose before.
   const other = city === "alicante" ? "valencia" : "alicante";
+  const shows = (slug, what) => until(what, `const r = [...document.querySelectorAll('#booking [role="radio"][aria-checked]')].slice(0, 2); return r[${slug === "alicante" ? 1 : 0}]?.getAttribute("aria-checked") === "true" && Object.keys(r[0]).some((k) => k.startsWith("__react"));`);
   await browser("open", `${BASE}/?city=${other}#booking`);
-  await until(`${other} from the address`, `const r = [...document.querySelectorAll('#booking [role="radio"][aria-checked]')].slice(0, 2); return r[${other === "alicante" ? 1 : 0}]?.getAttribute("aria-checked") === "true" && r[0].closest("html") && Object.keys(r[0]).some((k) => k.startsWith("__react"));`);
+  await shows(other, `${other} from the address`);
   step("a city in the address wins");
+  // Pages about one city book the camper of that city, whatever was chosen before.
+  for (const [path, slug] of [
+    ["/rutas/costa-blanca", "valencia"],
+    ["/guias/3-dias-autocaravana-valencia", "valencia"],
+    ["/rutas/provincia-alicante", "alicante"],
+  ]) {
+    await browser("open", `${BASE}/?city=${slug === "alicante" ? "valencia" : "alicante"}#booking`);
+    await shows(slug === "alicante" ? "valencia" : "alicante", "the other city first");
+    await browser("open", BASE + path);
+    await until(`booking button of ${path}`, `const all = [...document.querySelectorAll('main a[href*="#booking"], article a[href*="#booking"]')]; if (!all.length || all.some((a) => !a.getAttribute("href").includes("city=${slug}"))) return null; all[0].click(); return true;`);
+    await shows(slug, `${path} opens ${slug}`);
+  }
+  step("pages about one city open that city");
 
   const errors = await browser("errors");
   if (errors) throw new Error("errors on the page:\n" + errors);

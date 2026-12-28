@@ -148,8 +148,7 @@ export function GuideArticle({
           <div className="mt-16 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/5 via-surface to-coral/5 p-8 text-center">
             <p className="mb-6 text-muted-foreground">{guide.cta.text}</p>
             <a
-              // The guides about Alicante open the calendar of the camper that is handed over there.
-              href={hrefWithLanguage(slug.includes("alicante") ? "/?city=alicante#booking" : "/#booking", lang)}
+              href={hrefWithLanguage(bookingPath(slug), lang)}
               className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground glow-amber hover:brightness-110 transition"
             >
               {guide.cta.button} <ArrowRight className="h-4 w-4" />
@@ -157,6 +156,14 @@ export function GuideArticle({
           </div>
         </article>
   );
+}
+
+/** A guide about one city opens the calendar of the camper handed over there; the others keep the guest's city. */
+function bookingPath(slug: string) {
+  if (slug.includes("alicante")) return "/?city=alicante#booking";
+  // The rules guide invites to rent in Valencia, though its address does not say so.
+  if (slug.includes("valencia") || slug === "pernoctar-autocaravana-normas") return "/?city=valencia#booking";
+  return "/#booking";
 }
 
 function PhotoCredit({ text, href }: { text: string; href?: string }) {
