@@ -26,6 +26,7 @@ import { chooseCamper, useChosenCamper } from "@/lib/vehicle-choice";
 import { cityName } from "../../../shared/vehicles.js";
 import { track } from "@/lib/analytics";
 import { MIN_NIGHTS, kmPerNightFor, pricesFor, withIva } from "../../../shared/pricing.js";
+import { DateFields } from "./DateFields";
 import { homeText } from "./home-text";
 
 export const WRAP = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -117,7 +118,7 @@ export function RoutesMap({ className = "" }: { className?: string }) {
   );
 }
 
-/** Pick-up city and the way to the calendar, which knows the free days. */
+/** Pick-up city, the days, and the way down to the price. */
 export function DateBar({ className = "" }: { className?: string }) {
   const { i18n } = useTranslation();
   const tx = homeText(i18n.language);
@@ -171,17 +172,7 @@ export function DateBar({ className = "" }: { className?: string }) {
           })}
         </DropdownMenuContent>
       </DropdownMenu>
-      {[tx.start, tx.end].map((label) => (
-        <a
-          key={label}
-          href={href}
-          onClick={(e) => toBooking(e, "date_bar")}
-          className={`${cell} hover:text-primary`}
-        >
-          <span className="text-sm text-muted-foreground">{label}</span>
-          <span className="font-semibold">{tx.pickDay}</span>
-        </a>
-      ))}
+      <DateFields cell={cell} />
       <a
         href={href}
         onClick={(e) => toBooking(e, "date_bar")}

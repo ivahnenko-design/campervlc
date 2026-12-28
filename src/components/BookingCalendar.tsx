@@ -2,24 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Trans, useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  addDays,
-  addMonths,
-  differenceInCalendarDays,
-  endOfMonth,
-  format,
-  isAfter,
-  isBefore,
-  isSameDay,
-  isWithinInterval,
-  startOfMonth,
-  startOfDay, parseISO } from "date-fns";
+import { addDays, addMonths, format, isBefore, parseISO, startOfDay, startOfMonth } from "date-fns";
 import { ChevronLeft, ChevronRight, CreditCard, Sparkles, Tag } from "lucide-react";
 import { SectionHeader } from "./Fleet";
 import { EXCLUSIVE_EXTRA_GROUPS, EXTRAS, type ExtraId } from "@/data/fleet";
 import { useChosenCamper } from "@/lib/vehicle-choice";
 import { CitySwitch } from "./CitySwitch";
-import { DEFAULT_VEHICLE_ID, cityName, daysBeforeAvailable } from "../../shared/vehicles.js";
+import { cityName } from "../../shared/vehicles.js";
 import {
   asksMountainTrip,
   PORTUGAL_HOLD_EUR,
@@ -31,7 +20,6 @@ import {
   getPriceForDate,
   kmPerNightFor,
   BOOKING_MAX_DATE,
-  DEFAULT_PICKUP_TIME,
   DEFAULT_RETURN_TIME,
   TIME_OPTIONS,
   type PrepaymentOption,
@@ -39,52 +27,13 @@ import {
 import { MIN_NOTICE_HOURS, startTooSoon } from "@/utils/notice";
 import { track } from "@/lib/analytics";
 import { openLogin, useAuth } from "@/lib/auth";
-import { fetchYescapaBookedDates } from "@/lib/ical.functions";
-import { useQuery } from "@tanstack/react-query";
+import { isoDay, pickDay, setPickupTime, setRange, useDateChoice } from "@/lib/date-choice";
+import { MonthGrid, useBookedSet } from "./BookingDays";
 import { GuestForm, type GuestData } from "./GuestForm";
 import { YescapaRating } from "./YescapaRating";
 import { readDraft, saveDraft } from "@/lib/booking-draft";
 import { daysUntil } from "../../shared/dates.js";
 import { FREE_CANCELLATION_MIN_DAYS } from "../../shared/cancellation.js";
-
-function isoDay(d: Date) {
-  return format(d, "yyyy-MM-dd");
-}
-
-/** Days this camper is taken: its Yescapa listing plus its bookings made on this site. */
-function useBookedSet(vehicleId: string) {
-  const isDefault = vehicleId === DEFAULT_VEHICLE_ID;
-  const { data } = useQuery({
-    queryKey: ["yescapa-ical", vehicleId],
-    queryFn: () => fetchYescapaBookedDates({ data: { vehicleId } }),
-    staleTime: 30 * 60_000,
-    refetchInterval: 30 * 60_000,
-    refetchIntervalInBackground: true,
-    refetchOnWindowFocus: true,
-    refetchOnReconnect: true,
-  });
-
-  // Bookings made on this site; Yescapa only learns about them later, if at all.
-  const { data: own } = useQuery({
-    queryKey: ["own-bookings", vehicleId],
-    queryFn: async (): Promise<{ dates: string[] }> => {
-      // Vehicle 1 keeps the URL it always had (and its CDN cache).
-      const res = await fetch(isDefault ? "/api/availability" : `/api/availability?vehicle=${encodeURIComponent(vehicleId)}`);
-      if (!res.ok) return { dates: [] };
-      return res.json();
-    },
-    staleTime: 60_000,
-    refetchInterval: 60_000,
-    refetchOnWindowFocus: true,
-  });
-
-  return useMemo(() => {
-    const set = new Set<string>(daysBeforeAvailable(vehicleId));
-    for (const d of data?.dates ?? []) set.add(d);
-    for (const d of own?.dates ?? []) set.add(d);
-    return set;
-  }, [data, own, vehicleId]);
-}
 
 interface BookingDraft {
   vehicleId: string;
@@ -101,11 +50,6 @@ interface BookingDraft {
   showForm: boolean;
 }
 
-interface Range {
-  start: Date | null;
-  end: Date | null;
-}
-
 export function BookingCalendar() {
   const { t, i18n } = useTranslation();
   const auth = useAuth();
@@ -114,12 +58,12 @@ export function BookingCalendar() {
 
   const today = startOfDay(new Date());
   const [monthBase, setMonthBase] = useState<Date>(startOfMonth(today));
-  const [range, setRange] = useState<Range>({ start: null, end: null });
+  // One choice of days for the whole page: the fields at the top use it too.
+  const { range, pickupTime } = useDateChoice();
   // Another camper has another calendar: start the date choice again.
   useEffect(() => {
     setRange({ start: null, end: null });
   }, [camper.id]);
-  const [pickupTime, setPickupTime] = useState<string>(DEFAULT_PICKUP_TIME);
   const [returnTime, setReturnTime] = useState<string>(DEFAULT_RETURN_TIME);
   const [selectedExtras, setSelectedExtras] = useState<Set<ExtraId>>(
     () => new Set(EXTRAS.filter((e) => e.mandatory).map((e) => e.id)),
@@ -151,30 +95,24 @@ export function BookingCalendar() {
     if (startNowTooSoon) setRange({ start: null, end: null });
   }, [startNowTooSoon]);
 
+  // Days picked at the top of the page: show their month here.
+  const startMonth = range.start ? startOfMonth(range.start).getTime() : null;
+  useEffect(() => {
+    if (startMonth === null) return;
+    setMonthBase((shown) =>
+      startMonth === shown.getTime() || startMonth === addMonths(shown, 1).getTime()
+        ? shown
+        : new Date(startMonth),
+    );
+  }, [startMonth]);
+
   const handleClick = (d: Date) => {
     if (isBefore(d, today)) return;
-    if (booked.has(isoDay(d))) return;
-    if (!range.start || (range.start && range.end)) {
-      if (tooSoon(d)) return;
-      setRange({ start: d, end: null });
-      return;
-    }
-    if (isBefore(d, range.start)) {
-      if (tooSoon(d)) return;
-      setRange({ start: d, end: null });
-      return;
-    }
-    // ensure no booked day in between
-    let cursor = range.start;
-    while (!isSameDay(cursor, d)) {
-      cursor = addDays(cursor, 1);
-      if (booked.has(isoDay(cursor)) && !isSameDay(cursor, d)) {
-        setRange({ start: d, end: null });
-        return;
-      }
-    }
-    setRange({ start: range.start, end: d });
-    track("select_dates", { start: isoDay(range.start), end: isoDay(d) });
+    const next = pickDay(range, d, booked, tooSoon);
+    if (next === range) return;
+    setRange(next);
+    if (next.start && next.end)
+      track("select_dates", { start: isoDay(next.start), end: isoDay(next.end) });
   };
 
   // Same function api/create-checkout.js runs, so the total shown here is the
@@ -1080,100 +1018,6 @@ function Row({
         {value}
         {iva && <span className="ml-1 text-xs text-muted-foreground">{iva}</span>}
       </span>
-    </div>
-  );
-}
-
-function MonthGrid({
-  month,
-  today,
-  booked,
-  range,
-  onPick,
-  locale,
-  tooSoon,
-  pickingStart,
-}: {
-  month: Date;
-  today: Date;
-  booked: Set<string>;
-  range: Range;
-  onPick: (d: Date) => void;
-  locale: string;
-  tooSoon: (d: Date) => boolean;
-  pickingStart: boolean;
-}) {
-  const start = startOfMonth(month);
-  const end = endOfMonth(month);
-  const startWeekday = (start.getDay() + 6) % 7; // Monday = 0
-  const days: Array<Date | null> = [];
-  for (let i = 0; i < startWeekday; i++) days.push(null);
-  for (let d = 1; d <= end.getDate(); d++)
-    days.push(new Date(start.getFullYear(), start.getMonth(), d));
-
-  // "Ноябрь 2026", "November 2026" (no "г." after the year), first letter upper-case.
-  const monthName = month.toLocaleDateString(locale, { month: "long" });
-  const monthLabel = `${monthName.charAt(0).toUpperCase()}${monthName.slice(1)} ${month.getFullYear()}`;
-  // Monday-first two-letter weekdays in the page language, as in the season calendar
-  // (2024-01-01 was a Monday): "Пн Вт…", "Mo Di…", "Lu Ma…".
-  const wd = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
-  const dayLabels = Array.from({ length: 7 }, (_, i) => {
-    const t = wd.format(new Date(Date.UTC(2024, 0, 1 + i))).replace(".", "");
-    return t.charAt(0).toUpperCase() + t.slice(1, 2);
-  });
-
-  const inRange = (d: Date) => {
-    if (range.start && range.end)
-      return isWithinInterval(d, { start: range.start, end: range.end });
-    return false;
-  };
-
-  return (
-    <div>
-      <div className="mb-3 text-center font-display text-lg text-foreground">
-        {monthLabel}
-      </div>
-      <div className="grid grid-cols-7 gap-1 text-center text-[10px] uppercase tracking-widest text-muted-foreground">
-        {dayLabels.map((l, i) => (
-          <div key={i} className="py-1">
-            {l}
-          </div>
-        ))}
-      </div>
-      <div className="mt-1 grid grid-cols-7 gap-1">
-        {days.map((d, idx) => {
-          if (!d) return <div key={idx} />;
-          const past = isBefore(d, today);
-          const beyondMax = isAfter(d, BOOKING_MAX_DATE);
-          const iso = isoDay(d);
-          const isBooked = booked.has(iso);
-          const isStart = range.start && isSameDay(d, range.start);
-          const isEnd = range.end && isSameDay(d, range.end);
-          const within = inRange(d);
-          const soon =
-            !past && (pickingStart || (!!range.start && isBefore(d, range.start))) && tooSoon(d);
-          const disabled = past || soon || beyondMax || isBooked;
-
-          let cls = "aspect-square w-full rounded-md text-sm font-mono-num transition-colors ";
-          if (disabled) {
-            cls += isBooked
-              ? "bg-rose-500/15 text-rose-300/70 line-through cursor-not-allowed"
-              : "text-muted-foreground/30 cursor-not-allowed";
-          } else if (isStart || isEnd) {
-            cls += "bg-primary text-primary-foreground font-bold";
-          } else if (within) {
-            cls += "bg-primary/25 text-foreground";
-          } else {
-            cls += "text-foreground hover:bg-primary/15 border border-border/30";
-          }
-
-          return (
-            <button key={idx} disabled={disabled} onClick={() => onPick(d)} className={cls}>
-              {d.getDate()}
-            </button>
-          );
-        })}
-      </div>
     </div>
   );
 }

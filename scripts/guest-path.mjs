@@ -102,7 +102,7 @@ const HELPERS = `
   const pause = () => new Promise((r) => setTimeout(r, 300));
 `;
 
-async function walk({ name, width, height, city }) {
+async function walk({ name, width, height, city, design }) {
   session = `guest-path-${process.pid}-${name}`;
   const step = (text) => console.log(`  ok  ${name}: ${text}`);
   blobs.clear();
@@ -110,6 +110,7 @@ async function walk({ name, width, height, city }) {
 
   await browser("open", BASE + "/fake-stripe");
   await browser("set", "viewport", String(width), String(height));
+  if (design) await page(`document.cookie = "design-preview=${design}; path=/"; return true;`);
   await browser("open", BASE + "/");
   await browser("errors", "--clear");
   // Ready when React has taken over the city switch.
@@ -144,14 +145,36 @@ async function walk({ name, width, height, city }) {
   }
   step("city switch keeps the place on the page");
 
+  // The new looks: the days are picked in the fields at the top of the page.
+  if (design) {
+    const seen = await page(`return document.documentElement.dataset.design`);
+    if (seen !== design) throw new Error(`expected the look ${design}, got ${seen}`);
+    await page(`${HELPERS}
+      const calendar = () => document.querySelector('[role="dialog"][data-state="open"]');
+      const press = (el, what) => { if (!el) throw new Error("not found: " + what); el.click(); };
+      press(document.querySelector('#top button[aria-haspopup="dialog"]'), "pick-up field");
+      await pause(); await pause();
+      for (let i = 0; i < 2; i++) { press(calendar().querySelector('[aria-label="next month"]'), "next month"); await pause(); }
+      for (const day of ["9", "16"]) {
+        press([...calendar().querySelectorAll("button")].find((b) => b.textContent.trim() === day && !b.disabled), "free day " + day);
+        await pause();
+      }
+      await pause(); await pause();
+      if (calendar()) throw new Error("the calendar at the top stays open");
+      return true;`);
+    step("dates picked at the top of the page");
+  }
+
   // Two months ahead, from the 9th to the 16th.
   await page(`${HELPERS}
+    if (${!design}) {
     const next = section.querySelector('[aria-label="next month"]');
     click(next); await pause(); click(next); await pause();
     for (const day of ["9", "16"]) {
       const button = [...section.querySelectorAll("button")].find((b) => b.textContent.trim() === day && !b.disabled);
       if (!button) throw new Error("day " + day + " is not free");
       click(button); await pause();
+    }
     }
     for (const group of ["mountain-trip", "portugal-trip"]) {
       const no = section.querySelectorAll('input[name="' + group + '"]')[1];
@@ -200,6 +223,8 @@ try {
   for (const screen of [
     { name: "phone", width: 390, height: 844, city: "alicante" },
     { name: "computer", width: 1280, height: 800, city: "valencia" },
+    { name: "evening-phone", width: 390, height: 844, city: "alicante", design: "noche" },
+    { name: "evening-computer", width: 1280, height: 800, city: "valencia", design: "noche" },
   ]) {
     try {
       await walk(screen);
