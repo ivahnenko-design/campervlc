@@ -6,6 +6,7 @@ import { ArrowRight, Check, ChevronDown, MapPin, Star } from "lucide-react";
 import {
   CARD_CREDIT,
   CARD_PHOTO,
+  FESTIVAL_NIGHTS,
   ROUTES,
   ROUTE_KM,
   groupThousands,
@@ -197,7 +198,7 @@ export function useRouteFacts() {
   const { t, i18n } = useTranslation();
   const tx = homeText(i18n.language);
   return (r: HeroRoute) => {
-    const nights = tx.nights.replace("{n}", String(r.nights ?? 3));
+    const nights = tx.nights.replace("{n}", String(r.nights ?? FESTIVAL_NIGHTS));
     const included = r.nights
       ? tx.kmIncluded.replace("{km}", groupThousands(r.nights * kmPerNightFor(r.vehicleId)))
       : null;

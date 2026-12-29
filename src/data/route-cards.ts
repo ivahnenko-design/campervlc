@@ -304,6 +304,8 @@ export const FESTIVAL_FROM = calculateQuote({
   extraIds: ["festival"],
   vehicleId: DEFAULT_VEHICLE_ID,
 }).finalTotalWithIva;
+/** Nights of that stay. */
+export const FESTIVAL_NIGHTS = 4;
 
 /** "desde 120 € la noche, IVA incluido · mínimo 3 noches": low-season night with IVA, rounded to the euro. */
 export const FROM_NIGHT = { price: withIva(LOW_NIGHT), n: MIN_NIGHTS.low };

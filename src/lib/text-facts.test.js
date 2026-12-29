@@ -27,6 +27,9 @@ test("festival price: the stay can be booked, and article, description and home 
   const text = article("festivales-2027");
   assert.equal(text.match(new RegExp(`(${net} €|€${net})`, "g"))?.length, 14, `net ${net} in 7 descriptions and 7 texts`);
   assert.equal(text.match(new RegExp(`(${gross} €|€${gross})`, "g"))?.length, 7, `with IVA ${gross}`);
+  assert.match(cards, new RegExp(`FESTIVAL_NIGHTS = ${nights};`));
+  const notes = [...read("src/components/home/home-text.ts").matchAll(/festivalNote: "(\d)/g)].map((m) => +m[1]);
+  assert.deepEqual(notes, LANGS.map(() => nights), "home page note");
   for (const l of LANGS) assert.match(JSON.stringify(JSON.parse(read(`src/i18n/translations/${l}.json`))).match(/"festNote":"([^"]+)"/)[1], new RegExp(`· ${nights} `), l);
 });
 
