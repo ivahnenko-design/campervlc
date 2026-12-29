@@ -31,6 +31,9 @@ test("festival price: the stay can be booked, and article, description and home 
   const notes = [...read("src/components/home/home-text.ts").matchAll(/festivalNote: "(\d)/g)].map((m) => +m[1]);
   assert.deepEqual(notes, LANGS.map(() => nights), "home page note");
   for (const l of LANGS) assert.match(JSON.stringify(JSON.parse(read(`src/i18n/translations/${l}.json`))).match(/"festNote":"([^"]+)"/)[1], new RegExp(`· ${nights} `), l);
+  // The price on the card is with IVA, fee and cleaning: the note under it must say the same words.
+  const home = [...read("src/components/home/home-text.ts").matchAll(/festivalNote: "([^"]+)"/g)].map((m) => m[1]);
+  for (const l of LANGS) assert.ok(home.some((n) => JSON.parse(read(`src/i18n/translations/${l}.json`)).hero.festNote.endsWith(`· ${n}`)), `${l}: what the festival price includes`);
 });
 
 test("Portugal: the hold on the card is named wherever the toll fee is", () => {
