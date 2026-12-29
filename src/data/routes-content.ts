@@ -2753,13 +2753,13 @@ const portugalSur: RouteContent = {
   ],
 
   ctaText: {
-    es: "Nuestra McLouis Yearling 89G es cómoda para esta semana: aire acondicionado (enchufado a 230 V) para Andalucía, ducha exterior para los días de playa y 3 sillas de playa para la puesta de sol en Sagres.",
-    en: "Our McLouis Yearling 89G is comfortable for this week: air conditioning (on a 230 V hook-up) for Andalusia, outdoor shower for the beach days and 3 beach chairs for the sunset at Sagres.",
-    de: "Unser McLouis Yearling 89G ist für diese Woche bequem: Klimaanlage (am 230-V-Anschluss) für Andalusien, Außendusche für die Strandtage und 3 Strandstühle für den Sonnenuntergang in Sagres.",
-    it: "Il nostro McLouis Yearling 89G è comodo per questa settimana: aria condizionata (con allaccio a 230 V) per l'Andalusia, doccia esterna per i giorni di spiaggia e 3 sedie da spiaggia per il tramonto a Sagres.",
-    nl: "Onze McLouis Yearling 89G is comfortabel voor deze week: airco (op 230 V) voor Andalusië, een buitendouche voor de stranddagen en 3 strandstoelen voor de zonsondergang in Sagres.",
-    ru: "Наш McLouis Yearling 89G удобен для этой недели: кондиционер (от сети 230 В) для Андалусии, наружный душ для пляжных дней и 3 пляжных стула для заката в Сагреше.",
-    uk: "Наш McLouis Yearling 89G зручний для цього тижня: кондиціонер (від мережі 230 В) для Андалусії, зовнішній душ для пляжних днів і 3 пляжні стільці для заходу сонця в Сагреші.",
+    es: "Nuestra McLouis Yearling 89G es cómoda para esta semana: aire acondicionado (enchufado a 230 V) para Andalucía y 3 sillas de playa para la puesta de sol en Sagres.",
+    en: "Our McLouis Yearling 89G is comfortable for this week: air conditioning (on a 230 V hook-up) for Andalusia and 3 beach chairs for the sunset at Sagres.",
+    de: "Unser McLouis Yearling 89G ist für diese Woche bequem: Klimaanlage (am 230-V-Anschluss) für Andalusien und 3 Strandstühle für den Sonnenuntergang in Sagres.",
+    it: "Il nostro McLouis Yearling 89G è comodo per questa settimana: aria condizionata (con allaccio a 230 V) per l'Andalusia e 3 sedie da spiaggia per il tramonto a Sagres.",
+    nl: "Onze McLouis Yearling 89G is comfortabel voor deze week: airco (op 230 V) voor Andalusië en 3 strandstoelen voor de zonsondergang in Sagres.",
+    ru: "Наш McLouis Yearling 89G удобен для этой недели: кондиционер (от сети 230 В) для Андалусии и 3 пляжных стула для заката в Сагреше.",
+    uk: "Наш McLouis Yearling 89G зручний для цього тижня: кондиціонер (від мережі 230 В) для Андалусії і 3 пляжні стільці для заходу сонця в Сагреші.",
   },
 
   ctaButton: {

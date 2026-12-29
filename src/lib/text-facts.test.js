@@ -118,3 +118,8 @@ test("route card prices the same number of nights as the mileage advice of the a
     assert.equal(card, +(advice[1] ?? advice[2] ?? advice[3]), slug);
   }
 });
+
+test("no outdoor shower is promised: the McLouis has none (owner, 29.12.2026)", () => {
+  const all = [routes, cards, read("shared/vehicles.js"), JSON.stringify(guides), ...LANGS.map((l) => read(`src/i18n/translations/${l}.json`))].join("\n");
+  assert.deepEqual(all.match(/ducha exterior|outdoor shower|außendusche|doccia esterna|buitendouche|наружный душ|зовнішній душ/gi), null);
+});
