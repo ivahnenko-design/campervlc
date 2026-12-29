@@ -407,7 +407,7 @@
           "paragraphs": [
             "Es el destino que más nos piden y el más sencillo: desde Valencia se llega por autovía en un día largo de viaje.",
             "Muchas autopistas portuguesas tienen peaje electrónico sin cabinas: un pórtico lee la matrícula. Con matrícula española hay que asociar una tarjeta bancaria a la matrícula (EasyToll) o alquilar un dispositivo Via Verde Visitors antes del primer tramo. La autocaravana paga como clase 2.",
-            "El contrato pide una cosa concreta para Portugal: a la vuelta tienes que poder demostrar que pagaste los peajes. Si no, se cobran los peajes pendientes más 50 € de gestión (apartado 7.2). Para ver: la costa atlántica, del Algarve a Lisboa y Oporto."
+            "El contrato pide una cosa concreta para Portugal: a la vuelta tienes que poder demostrar que pagaste los peajes. Si no, se cobran los peajes pendientes más 50 € de gestión (apartado 7.2). En la entrega retenemos además 100 € en la tarjeta como garantía de los peajes y los liberamos cuando demuestras el pago. Para ver: la costa atlántica, del Algarve a Lisboa y Oporto."
           ]
         },
         {
@@ -676,7 +676,7 @@
       "faq": [
         {
           "q": "¿Puedo ir a Portugal con la autocaravana de alquiler?",
-          "a": "Sí, con autorización escrita previa, que pides al reservar o antes de salir. En los peajes electrónicos la autocaravana paga como clase 2: asocia una tarjeta a la matrícula o usa Via Verde Visitors, y guarda los justificantes. Si no puedes demostrar el pago, se cobran los peajes pendientes más 50 € de gestión."
+          "a": "Sí, con autorización escrita previa, que pides al reservar o antes de salir. En los peajes electrónicos la autocaravana paga como clase 2: asocia una tarjeta a la matrícula o usa Via Verde Visitors, y guarda los justificantes. Si no puedes demostrar el pago, se cobran los peajes pendientes más 50 € de gestión. En la entrega retenemos además 100 € en la tarjeta como garantía de los peajes y los liberamos cuando demuestras el pago."
         },
         {
           "q": "¿Puedo cruzar a Marruecos con la autocaravana?",
@@ -815,7 +815,7 @@
           "h2": "Dónde dormir con autocaravana cerca de Valencia",
           "paragraphs": [
             "Dentro de la ciudad no hay un área de autocaravanas junto al centro. Para pernoctar en Valencia con autocaravana lo práctico es ir a una de las áreas privadas del área metropolitana y entrar al centro en metro o autobús.",
-            "Estas son las más cercanas. En la lista de abajo, el filtro Pernocta las muestra todas, con precio y servicios."
+            "Estas son las más cercanas. En la lista de arriba, el filtro Pernocta las muestra todas, con precio y servicios."
           ],
           "list": [
             "Aldaia: Camper Park Aldaia, área privada de 50 plazas a unos 3 km del límite de Valencia. 20 € al día con luz, agua, vaciado y duchas para 2 personas.",
@@ -880,7 +880,7 @@
         },
         {
           "q": "¿Se puede dormir en la autocaravana en la calle en Valencia?",
-          "a": "Si está bien aparcada, sin toldo, sin soportes y sin sacar nada fuera, cuenta como un vehículo estacionado. Usarla como vivienda en la vía pública es infracción grave según la ordenanza municipal."
+          "a": "Sí, si está bien aparcada donde se permite aparcar: sin toldo, sin soportes y sin nada fuera cuenta como un vehículo estacionado, y puedes dormir dentro. Lo que prohíbe la ordenanza municipal es usarla como vivienda en la calle, y es infracción grave."
         },
         {
           "q": "¿Se puede pernoctar en la playa de El Saler?",
@@ -888,7 +888,7 @@
         },
         {
           "q": "¿Hay áreas gratuitas cerca de Valencia?",
-          "a": "Cerca de la ciudad son de pago. Las gratuitas con servicios empiezan más lejos: Moncofa en la costa norte, Requena y Utiel en el interior. En la lista de abajo aparecen con su estancia máxima."
+          "a": "Cerca de la ciudad son de pago. Las gratuitas con servicios empiezan más lejos: Moncofa en la costa norte, Requena y Utiel en el interior. En la lista de arriba aparecen con su estancia máxima."
         },
         {
           "q": "¿Cuánto tiempo puedo quedarme en un área?",
@@ -1047,7 +1047,7 @@
         {
           "h2": "Dónde vaciar y cargar agua cerca de Valencia",
           "paragraphs": [
-            "Cerca de la ciudad los puntos fiables son de pago y admiten vehículos que no pernoctan. En la lista de abajo, los filtros Agua potable, Aguas grises y WC químico muestran el resto.",
+            "Cerca de la ciudad los puntos fiables son de pago y admiten vehículos que no pernoctan. En la lista de arriba, los filtros Agua potable, Aguas grises y WC químico muestran el resto.",
             "Los puntos gratuitos quedan más lejos y sirven en ruta: Moncofa, Requena, Utiel, Chera, Benagéber, La Vall de Gallinera y las Coves de Sant Josep. En Utiel el grifo de agua sale muy lento según opiniones en apps; en La Vall de Gallinera el vaciado es gratuito y el agua va con fichas."
           ],
           "list": [
@@ -1070,11 +1070,11 @@
       "faq": [
         {
           "q": "¿Dónde vaciar las aguas grises de la autocaravana en Valencia?",
-          "a": "En Camper Park Aldaia (5 €, de 9:00 a 18:00) y en Valencia Camper Park de Bétera (4 €). En Manises hay un punto gratuito. El filtro Aguas grises de la lista de abajo muestra todos."
+          "a": "En Camper Park Aldaia (5 €, de 9:00 a 18:00) y en Valencia Camper Park de Bétera (4 €). En Manises hay un punto gratuito. El filtro Aguas grises de la lista de arriba muestra todos."
         },
         {
           "q": "¿Dónde vaciar el WC químico?",
-          "a": "Solo en el vertedero para WC químico de un área o camping. La lista de abajo se abre ya filtrada por WC químico, y puedes ordenarla por cercanía."
+          "a": "Solo en el vertedero para WC químico de un área o camping. La lista de arriba se abre ya filtrada por WC químico, y puedes ordenarla por cercanía."
         },
         {
           "q": "¿Se puede vaciar el WC químico en un baño público o en una alcantarilla?",
@@ -1354,7 +1354,7 @@
           "h2": "Portugal, Francia, Andorra y otros países",
           "paragraphs": [
             "Sin trámites, la autocaravana circula por España. Con nuestra autorización por escrito puedes llevarla a 29 países más, entre ellos Portugal, Francia y Andorra. Pídela al reservar o antes de salir, con los países y las fechas aproximadas. Del 1 de noviembre al 31 de marzo, si vas a Francia o a Andorra, las cadenas de nieve son obligatorias: las alquilas con la reserva por 40 € + IVA por viaje.",
-            "En Portugal muchas autopistas cobran el peaje por matrícula, sin cabinas. A la vuelta tienes que poder demostrar que lo pagaste; si no, cobramos los peajes pendientes más 50 € de gestión. Para subir a un ferry, también a Baleares, necesitas permiso escrito, y el seguro no cubre los daños durante el transporte marítimo."
+            "En Portugal muchas autopistas cobran el peaje por matrícula, sin cabinas. A la vuelta tienes que poder demostrar que lo pagaste; si no, cobramos los peajes pendientes más 50 € de gestión. En la entrega retenemos además 100 € en la tarjeta como garantía de los peajes y los liberamos cuando demuestras el pago. Para subir a un ferry, también a Baleares, necesitas permiso escrito, y el seguro no cubre los daños durante el transporte marítimo."
           ],
           "links": [
             {

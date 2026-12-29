@@ -407,7 +407,7 @@
           "paragraphs": [
             "Dit is de bestemming waar we het vaakst naar gevraagd worden, en de makkelijkste: vanuit Valencia rijd je er via autowegen in één lange reisdag naartoe.",
             "Veel Portugese snelwegen hebben elektronische tol zonder tolhokjes: een portaal leest het kenteken. Met een Spaans kenteken moet je voor het eerste tolvak een bankkaart aan het kenteken koppelen (EasyToll) of een kastje van Via Verde Visitors huren. De camper betaalt klasse 2.",
-            "Voor Portugal vraagt het contract iets concreets: bij terugkomst moet je kunnen aantonen dat je de tol hebt betaald. Lukt dat niet, dan worden de openstaande tolgelden plus 50 € administratiekosten in rekening gebracht (artikel 7.2). Mooi om te zien: de Atlantische kust, van de Algarve tot Lissabon en Porto."
+            "Voor Portugal vraagt het contract iets concreets: bij terugkomst moet je kunnen aantonen dat je de tol hebt betaald. Lukt dat niet, dan worden de openstaande tolgelden plus 50 € administratiekosten in rekening gebracht (artikel 7.2). Bij de overdracht blokkeren we daarnaast 100 € op je kaart als zekerheid voor de tol; die geven we vrij zodra je de betaling aantoont. Mooi om te zien: de Atlantische kust, van de Algarve tot Lissabon en Porto."
           ]
         },
         {
@@ -676,7 +676,7 @@
       "faq": [
         {
           "q": "Mag ik met de huurcamper naar Portugal?",
-          "a": "Ja, met schriftelijke toestemming vooraf, die je aanvraagt bij het boeken of voor vertrek. Bij de elektronische tol betaalt de camper klasse 2: koppel een kaart aan het kenteken of gebruik Via Verde Visitors, en bewaar de bewijzen. Kun je de betaling niet aantonen, dan worden de openstaande tolgelden plus 50 € administratiekosten in rekening gebracht."
+          "a": "Ja, met schriftelijke toestemming vooraf, die je aanvraagt bij het boeken of voor vertrek. Bij de elektronische tol betaalt de camper klasse 2: koppel een kaart aan het kenteken of gebruik Via Verde Visitors, en bewaar de bewijzen. Kun je de betaling niet aantonen, dan worden de openstaande tolgelden plus 50 € administratiekosten in rekening gebracht. Bij de overdracht blokkeren we daarnaast 100 € op je kaart als zekerheid voor de tol; die geven we vrij zodra je de betaling aantoont."
         },
         {
           "q": "Mag ik met de camper naar Marokko?",
@@ -815,7 +815,7 @@
           "h2": "Waar slapen met de camper bij Valencia",
           "paragraphs": [
             "In de stad zelf is er geen camperplaats vlak bij het centrum. Wil je met de camper in Valencia overnachten, dan is het handigst om naar een van de particuliere camperplaatsen in de randgemeenten te rijden en met de metro of de bus naar het centrum te gaan.",
-            "Dit zijn de dichtstbijzijnde. In de lijst hieronder toont het filter \"Overnachten\" ze allemaal, met prijs en voorzieningen."
+            "Dit zijn de dichtstbijzijnde. In de lijst hierboven toont het filter \"Overnachten\" ze allemaal, met prijs en voorzieningen."
           ],
           "list": [
             "Aldaia: Camper Park Aldaia, particuliere camperplaats met 50 plaatsen op ongeveer 3 km van de stadsgrens van Valencia. 20 € per dag met stroom, water, lozen en douches voor 2 personen.",
@@ -880,7 +880,7 @@
         },
         {
           "q": "Mag je in Valencia in de camper op straat slapen?",
-          "a": "Staat hij netjes geparkeerd, zonder luifel, zonder steunen en zonder iets buiten te zetten, dan telt hij als een geparkeerd voertuig. Hem op de openbare weg als woning gebruiken is volgens de gemeentelijke verordening een zware overtreding."
+          "a": "Ja, als hij netjes geparkeerd staat waar parkeren mag: zonder luifel, zonder steunen en zonder iets buiten telt hij als een geparkeerd voertuig, en je mag erin slapen. Wat de gemeentelijke verordening verbiedt, is hem op straat als woning gebruiken; dat is een zware overtreding."
         },
         {
           "q": "Mag je overnachten bij het strand van El Saler?",
@@ -888,7 +888,7 @@
         },
         {
           "q": "Zijn er gratis camperplaatsen bij Valencia?",
-          "a": "Dicht bij de stad betaal je. De gratis plaatsen met voorzieningen beginnen verderop: Moncofa aan de noordkust, Requena en Utiel in het binnenland. In de lijst hieronder staan ze met hun maximale verblijfsduur."
+          "a": "Dicht bij de stad betaal je. De gratis plaatsen met voorzieningen beginnen verderop: Moncofa aan de noordkust, Requena en Utiel in het binnenland. In de lijst hierboven staan ze met hun maximale verblijfsduur."
         },
         {
           "q": "Hoe lang mag ik op een camperplaats blijven?",
@@ -1047,7 +1047,7 @@
         {
           "h2": "Waar lozen en water tanken bij Valencia",
           "paragraphs": [
-            "Dicht bij de stad zijn de betrouwbare punten betaald, en je mag er ook terecht als je niet blijft overnachten. In de lijst hieronder tonen de filters \"Drinkwater\", \"Grijswater\" en \"Toiletcassette\" de rest.",
+            "Dicht bij de stad zijn de betrouwbare punten betaald, en je mag er ook terecht als je niet blijft overnachten. In de lijst hierboven tonen de filters \"Drinkwater\", \"Grijswater\" en \"Toiletcassette\" de rest.",
             "De gratis punten liggen verder weg en komen onderweg van pas: Moncofa, Requena, Utiel, Chera, Benagéber, La Vall de Gallinera en de Coves de Sant Josep. In Utiel loopt de waterkraan volgens reviews in apps erg traag; in La Vall de Gallinera is lozen gratis en werkt het water met penningen."
           ],
           "list": [
@@ -1070,11 +1070,11 @@
       "faq": [
         {
           "q": "Waar kan ik in Valencia het grijswater van de camper lozen?",
-          "a": "Bij Camper Park Aldaia (5 €, van 9:00 tot 18:00) en bij Valencia Camper Park in Bétera (4 €). In Manises is er een gratis punt. Het filter \"Grijswater\" in de lijst hieronder toont ze allemaal."
+          "a": "Bij Camper Park Aldaia (5 €, van 9:00 tot 18:00) en bij Valencia Camper Park in Bétera (4 €). In Manises is er een gratis punt. Het filter \"Grijswater\" in de lijst hierboven toont ze allemaal."
         },
         {
           "q": "Waar kan ik de toiletcassette legen?",
-          "a": "Alleen in de stortplaats voor chemische toiletten van een camperplaats of camping. De lijst hieronder opent al gefilterd op \"Toiletcassette\", en je kunt hem sorteren op afstand."
+          "a": "Alleen in de stortplaats voor chemische toiletten van een camperplaats of camping. De lijst hierboven opent al gefilterd op \"Toiletcassette\", en je kunt hem sorteren op afstand."
         },
         {
           "q": "Mag ik de toiletcassette legen in een openbaar toilet of in een straatput?",
@@ -1354,7 +1354,7 @@
           "h2": "Portugal, Frankrijk, Andorra en andere landen",
           "paragraphs": [
             "Zonder extra papierwerk mag de camper alleen in Spanje rijden. Met onze schriftelijke toestemming kun je naar 29 andere landen, waaronder Portugal, Frankrijk en Andorra. Vraag die aan bij het boeken of voor vertrek, met de landen en ongeveer de data. Van 1 november tot en met 31 maart zijn sneeuwkettingen verplicht als je naar Frankrijk of Andorra gaat: je huurt ze bij de boeking voor 40 € + btw per reis.",
-            "In Portugal innen veel snelwegen de tol elektronisch via het kenteken, zonder tolhokjes. Bij terugkomst moet je kunnen aantonen dat je betaald hebt; anders rekenen we de openstaande tol plus € 50 administratiekosten. Voor elke veerboot, ook naar de Balearen, heb je schriftelijke toestemming nodig, en de verzekering dekt geen schade tijdens de overtocht."
+            "In Portugal innen veel snelwegen de tol elektronisch via het kenteken, zonder tolhokjes. Bij terugkomst moet je kunnen aantonen dat je betaald hebt; anders rekenen we de openstaande tol plus € 50 administratiekosten. Bij de overdracht blokkeren we daarnaast 100 € op je kaart als zekerheid voor de tol; die geven we vrij zodra je de betaling aantoont. Voor elke veerboot, ook naar de Balearen, heb je schriftelijke toestemming nodig, en de verzekering dekt geen schade tijdens de overtocht."
           ],
           "links": [
             {

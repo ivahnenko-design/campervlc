@@ -1,0 +1,73 @@
+// Texts that quote prices, nights or distances must agree with the site's own rules.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { calculateQuote, getMinNights, parseIsoDate, differenceInCalendarDays, PORTUGAL_HOLD_EUR } from "../../shared/pricing.js";
+
+const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
+const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
+const routes = read("src/data/routes-content.ts");
+const cards = read("src/data/route-cards.ts");
+const guides = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(read(`content/guides/${l}.json`)).guides]));
+/** Source text of one route, from its slug to the next one. */
+const article = (slug) => {
+  const from = routes.indexOf(`slug: "${slug}"`);
+  assert.ok(from > 0, slug);
+  const next = routes.indexOf('\n  slug: "', from + 10);
+  return routes.slice(from, next > 0 ? next : undefined);
+};
+const number = (s) => +s.replace(/[.,\s]/g, "");
+
+test("festival price: the stay can be booked, and article, description and home card agree", () => {
+  const [start, end] = [...cards.slice(cards.indexOf("FESTIVAL_FROM = ")).matchAll(/parseIsoDate\("([\d-]+)"\)/g)].slice(0, 2).map((m) => parseIsoDate(m[1]));
+  const nights = differenceInCalendarDays(end, start);
+  assert.ok(nights >= getMinNights(start), `${nights} nights, minimum ${getMinNights(start)}`);
+  const total = calculateQuote({ start, end, extraIds: ["festival"] }).finalTotalWithIva;
+  const [net, gross] = [Math.round(total / 1.21), Math.round(total)];
+  const text = article("festivales-2027");
+  assert.equal(text.match(new RegExp(`(${net} €|€${net})`, "g"))?.length, 14, `net ${net} in 7 descriptions and 7 texts`);
+  assert.equal(text.match(new RegExp(`(${gross} €|€${gross})`, "g"))?.length, 7, `with IVA ${gross}`);
+  for (const l of LANGS) assert.match(JSON.stringify(JSON.parse(read(`src/i18n/translations/${l}.json`))).match(/"festNote":"([^"]+)"/)[1], new RegExp(`· ${nights} `), l);
+});
+
+test("Portugal: the hold on the card is named wherever the toll fee is", () => {
+  const hold = new RegExp(`${PORTUGAL_HOLD_EUR} €|€ ?${PORTUGAL_HOLD_EUR}(?!\\d)`);
+  const fee = /(?<!\d)50 €|€ ?50(?!\d)/;
+  for (const l of LANGS) {
+    const toll = ["paises-autocaravana-alquiler", "alquiler-autocaravana-espana"].flatMap((slug) => [...guides[l][slug].sections.flatMap((s) => s.paragraphs), ...guides[l][slug].faq.map((f) => f.a)])
+      .filter((t) => /Portug|Portog|Португал|Via Verde/.test(t) && fee.test(t));
+    assert.equal(toll.length, 3, l);
+    for (const t of toll) assert.match(t, hold, l);
+  }
+  for (const slug of ["portugal-norte", "portugal-sur"]) {
+    const tips = article(slug).split("\n").filter((x) => /EasyToll/.test(x) && fee.test(x));
+    assert.equal(tips.length, 7, slug);
+    for (const t of tips) assert.match(t, hold, slug);
+  }
+});
+
+test("Basque Country: days, total, home card and map say the same distance", () => {
+  const text = article("pais-vasco");
+  const days = [...text.matchAll(/es: "Días? [^"]*\((\d+) km\)"/g)].reduce((a, m) => a + +m[1], 0);
+  const card = +cards.match(/"pais-vasco": (\d+)/)[1];
+  const map = JSON.parse(read("src/data/route-maps/pais-vasco.json"));
+  const totals = [...text.matchAll(/(?:unos|around|about|rund|circa|ongeveer|около|близько) (1[.,]?\d00)(?! ?€)/g)].map((m) => number(m[1]));
+  assert.equal(totals.length, 14, "total in the intro and in the budget tip, 7 languages");
+  for (const n of [...totals, days, map.km]) assert.ok(Math.abs(n - card) <= card * 0.04, `${n} against ${card}`);
+  const at = Object.fromEntries(map.stops.map((s) => [s.n, s.p]));
+  for (const [name, lon, lat] of [["Teruel", -1.107, 40.344], ["Soria", -2.466, 41.764]])
+    assert.ok(Math.hypot(at[name][0] - lon, at[name][1] - lat) < 0.05, `${name} is off the town: ${at[name]}`);
+});
+
+test("Spanish: no bare search phrases in the running text", () => {
+  const bad = /(ruta|alquiler) autocaravana (?!s)|delta del ebro autocaravana|autocaravana costa dorada|camper festival|por andalucía/;
+  assert.deepEqual(routes.split("\n").filter((l) => /^\s*es: /.test(l) && bad.test(l)).map((l) => l.trim().slice(0, 80)), []);
+});
+
+test("guides with the list of places on top do not send the reader down to it", () => {
+  const below = /lista de abajo|list below|Liste unten|elenco qui sotto|lijst hieronder|списке ниже|Список ниже|списку нижче|Список нижче/;
+  for (const l of LANGS) for (const slug of ["areas-autocaravanas-valencia", "vaciar-aguas-autocaravana-valencia"]) {
+    const { sections, faq } = guides[l][slug];
+    assert.doesNotMatch(JSON.stringify({ sections, faq }), below, `${l} ${slug}`);
+  }
+});

@@ -294,12 +294,12 @@ export function tripPrice(nights: number, vehicleId: string = DEFAULT_VEHICLE_ID
 }
 
 /**
- * Festival card: the cheapest festival stay of the guide, 3 nights around
- * Rocanrola (Apr 29 - May 2, 2027, all three festival days) with the festival pack, cleaning and IVA,
+ * Festival card: the cheapest festival stay of the guide that can be booked, 4 nights around
+ * Rocanrola (Apr 28 - May 2, 2027: from the 29th the minimum is 4 nights at the high rate) with the festival pack, cleaning and IVA,
  * priced by the calculator itself.
  */
 export const FESTIVAL_FROM = calculateQuote({
-  start: parseIsoDate("2027-04-29")!,
+  start: parseIsoDate("2027-04-28")!,
   end: parseIsoDate("2027-05-02")!,
   extraIds: ["festival"],
   vehicleId: DEFAULT_VEHICLE_ID,
@@ -336,7 +336,7 @@ export const ROUTE_KM: Partial<Record<string, number>> = {
   "valencia-barcelona": 700,
   "valencia-madrid": 900,
   "toledo-avila-segovia": 1080,
-  "pais-vasco": 1700,
+  "pais-vasco": 1500,
   andalucia: 1600,
   "cordoba-sevilla-granada": 1470,
   "costa-cantabrica": 1900,

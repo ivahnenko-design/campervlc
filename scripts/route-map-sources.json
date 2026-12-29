@@ -379,7 +379,8 @@
    },
    {
     "name": "Teruel",
-    "q": "Teruel, España"
+    "lon": -1.1065,
+    "lat": 40.344
    },
    {
     "name": "Albarracín",
@@ -407,6 +408,18 @@
     "q": "Zarautz, Gipuzkoa"
    },
    {
+    "name": "Lekeitio",
+    "lon": -2.5027,
+    "lat": 43.3637,
+    "shape": true
+   },
+   {
+    "name": "Gaztelugatxe",
+    "lon": -2.792,
+    "lat": 43.427,
+    "shape": true
+   },
+   {
     "name": "Bilbao",
     "q": "Bilbao, Bizkaia"
    },
@@ -416,7 +429,8 @@
    },
    {
     "name": "Soria",
-    "q": "Soria, España"
+    "lon": -2.466,
+    "lat": 41.764
    },
    {
     "name": "Calatayud",
