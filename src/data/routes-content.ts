@@ -493,13 +493,13 @@ const valenciaBarcalona: RouteContent = {
   },
 
   intro: {
-    es: "La carretera al norte desde Valencia cambia de paisaje cada pocas horas. En 4-5 días verás una ciudad medieval encaramada en una roca, la mayor zona arrocera de España, el delta del Ebro con sus flamencos, y cerrarás el viaje en Barcelona. Esta ruta en autocaravana está planteada para que el tramo de vuelta se haga en una sola mañana por la AP-7, ahora gratuita. También sale barata: casi todas las noches caben en áreas municipales gratuitas o de bajo coste. Distancia: ~700 km. Mejor época: abril-junio y septiembre-octubre.",
-    en: "The road north from Valencia changes landscape every few hours. In 4-5 days you'll see a medieval city perched on a rock, Spain's largest rice-growing region, the Ebro Delta with its flamingos, and you'll finish the trip in Barcelona. This campervan route is planned so the leg home takes a single morning on the AP-7, now toll-free. It also comes out cheap: almost every night fits into a free or low-cost municipal stopover. Distance: ~700 km. Best time: April–June and September–October.",
-    de: "Die Strecke nach Norden aus Valencia wechselt alle paar Stunden die Landschaft. In 4-5 Tagen siehst du eine auf einem Fels thronende mittelalterliche Stadt, Spaniens größtes Reisanbaugebiet, das Ebro-Delta mit seinen Flamingos, und du schließt die Reise in Barcelona ab. Diese Wohnmobil-Route ist so geplant, dass die Rückfahrt an einem einzigen Morgen auf der inzwischen mautfreien AP-7 zu schaffen ist. Sie ist außerdem günstig: Fast alle Uebernachtungen passen auf kostenlose oder günstige Kommunalstellplätze. Strecke: ca. 700 km. Beste Reisezeit: April bis Juni und September bis Oktober.",
-    it: "La strada verso nord da Valencia cambia paesaggio ogni poche ore. In 4-5 giorni vedrete una città medievale arroccata su una roccia, la più grande zona di produzione del riso in Spagna, il Delta dell'Ebro con i suoi fenicotteri, e chiuderete il viaggio a Barcellona. Questo itinerario in camper è pensato perché la tappa di ritorno si percorra in una sola mattinata sull'AP-7, ora gratuita. Costa anche poco: quasi tutte le notti stanno in aree di sosta municipali gratuite o a basso costo. Distanza: circa 700 km. Periodo migliore: aprile-giugno e settembre-ottobre.",
-    nl: "De weg naar het noorden vanuit Valencia wisselt om de paar uur van landschap. In 4-5 dagen zie je een middeleeuwse stad op een rots, Spanje's grootste rijstgebied, de Ebrodelta met zijn flamingo's, en sluit je de reis af in Barcelona. Deze camperroute is zo opgezet dat de etappe terug een ochtend kost over de inmiddels tolvrije AP-7. Hij is ook goedkoop: bijna alle overnachtingen passen op gratis of goedkope gemeentelijke camperplaatsen. Afstand: ca. 700 km. Beste reistijd: april-juni en september-oktober.",
-    ru: "Дорога на север из Валенсии меняет пейзаж каждые пару часов. За 4-5 дней вы увидите средневековый город на скале, крупнейший рисовый регион Испании, дельту реки Эбро с фламинго — и завершите путешествие в Барселоне. Маршрут на автодоме построен так, что финальный перегон обратно занимает одно утро по бесплатной AP-7. Ещё он недорогой: почти все ночёвки возможны на бесплатных или дешёвых муниципальных площадках. Дистанция: ~700 км. Лучшее время: апрель-июнь и сентябрь-октябрь.",
-    uk: "Дорога на північ з Валенсії змінює пейзаж кожні кілька годин. За 4-5 днів ви побачите середньовічне місто на скелі, найбільший рисовий регіон Іспанії, дельту ріки Ебро з фламінго — і завершите подорож у Барселоні. Маршрут на автодомі побудований так, що фінальний переїзд назад займає один ранок по безкоштовному AP-7. Ще він недорогий: майже всі ночівлі можливі на безкоштовних або дешевих муніципальних майданчиках. Відстань: ~700 км. Найкращий час: квітень-червень та вересень-жовтень.",
+    es: "La carretera al norte desde Valencia cambia de paisaje cada pocas horas. En 4-5 días verás una ciudad medieval encaramada en una roca, la mayor zona arrocera de España, el delta del Ebro con sus flamencos, y cerrarás el viaje en Barcelona. Esta ruta en autocaravana está planteada para que el tramo de vuelta se haga en una sola mañana por la AP-7, ahora gratuita. También sale barata: casi todas las noches caben en áreas municipales gratuitas o de bajo coste. Distancia: ~750 km. Mejor época: abril-junio y septiembre-octubre.",
+    en: "The road north from Valencia changes landscape every few hours. In 4-5 days you'll see a medieval city perched on a rock, Spain's largest rice-growing region, the Ebro Delta with its flamingos, and you'll finish the trip in Barcelona. This campervan route is planned so the leg home takes a single morning on the AP-7, now toll-free. It also comes out cheap: almost every night fits into a free or low-cost municipal stopover. Distance: ~750 km. Best time: April–June and September–October.",
+    de: "Die Strecke nach Norden aus Valencia wechselt alle paar Stunden die Landschaft. In 4-5 Tagen siehst du eine auf einem Fels thronende mittelalterliche Stadt, Spaniens größtes Reisanbaugebiet, das Ebro-Delta mit seinen Flamingos, und du schließt die Reise in Barcelona ab. Diese Wohnmobil-Route ist so geplant, dass die Rückfahrt an einem einzigen Morgen auf der inzwischen mautfreien AP-7 zu schaffen ist. Sie ist außerdem günstig: Fast alle Uebernachtungen passen auf kostenlose oder günstige Kommunalstellplätze. Strecke: ca. 750 km. Beste Reisezeit: April bis Juni und September bis Oktober.",
+    it: "La strada verso nord da Valencia cambia paesaggio ogni poche ore. In 4-5 giorni vedrete una città medievale arroccata su una roccia, la più grande zona di produzione del riso in Spagna, il Delta dell'Ebro con i suoi fenicotteri, e chiuderete il viaggio a Barcellona. Questo itinerario in camper è pensato perché la tappa di ritorno si percorra in una sola mattinata sull'AP-7, ora gratuita. Costa anche poco: quasi tutte le notti stanno in aree di sosta municipali gratuite o a basso costo. Distanza: circa 750 km. Periodo migliore: aprile-giugno e settembre-ottobre.",
+    nl: "De weg naar het noorden vanuit Valencia wisselt om de paar uur van landschap. In 4-5 dagen zie je een middeleeuwse stad op een rots, Spanje's grootste rijstgebied, de Ebrodelta met zijn flamingo's, en sluit je de reis af in Barcelona. Deze camperroute is zo opgezet dat de etappe terug een ochtend kost over de inmiddels tolvrije AP-7. Hij is ook goedkoop: bijna alle overnachtingen passen op gratis of goedkope gemeentelijke camperplaatsen. Afstand: ca. 750 km. Beste reistijd: april-juni en september-oktober.",
+    ru: "Дорога на север из Валенсии меняет пейзаж каждые пару часов. За 4-5 дней вы увидите средневековый город на скале, крупнейший рисовый регион Испании, дельту реки Эбро с фламинго — и завершите путешествие в Барселоне. Маршрут на автодоме построен так, что финальный перегон обратно занимает одно утро по бесплатной AP-7. Ещё он недорогой: почти все ночёвки возможны на бесплатных или дешёвых муниципальных площадках. Дистанция: ~750 км. Лучшее время: апрель-июнь и сентябрь-октябрь.",
+    uk: "Дорога на північ з Валенсії змінює пейзаж кожні кілька годин. За 4-5 днів ви побачите середньовічне місто на скелі, найбільший рисовий регіон Іспанії, дельту ріки Ебро з фламінго — і завершите подорож у Барселоні. Маршрут на автодомі побудований так, що фінальний переїзд назад займає один ранок по безкоштовному AP-7. Ще він недорогий: майже всі ночівлі можливі на безкоштовних або дешевих муніципальних майданчиках. Відстань: ~750 км. Найкращий час: квітень-червень та вересень-жовтень.",
   },
 
   days: [
@@ -529,13 +529,13 @@ const valenciaBarcalona: RouteContent = {
       photoSlot: "dia-2-delta-ebro",
       image: "/images/routes/dia-2-delta-ebro.jpg",
       title: {
-        es: "Día 2: Peñíscola → Delta del Ebro (80 km)",
-        en: "Day 2: Peñíscola → Ebro Delta (80 km)",
-        de: "Tag 2: Peñíscola → Ebro-Delta (80 km)",
-        it: "Giorno 2: Peñíscola → Delta dell'Ebro (80 km)",
-        nl: "Dag 2: Peñíscola → Ebrodelta (80 km)",
-        ru: "День 2: Пеньискола → Дельта Эбро (80 км)",
-        uk: "День 2: Пеньіскола → Дельта Ебро (80 км)",
+        es: "Día 2: Peñíscola → Delta del Ebro (70 km)",
+        en: "Day 2: Peñíscola → Ebro Delta (70 km)",
+        de: "Tag 2: Peñíscola → Ebro-Delta (70 km)",
+        it: "Giorno 2: Peñíscola → Delta dell'Ebro (70 km)",
+        nl: "Dag 2: Peñíscola → Ebrodelta (70 km)",
+        ru: "День 2: Пеньискола → Дельта Эбро (70 км)",
+        uk: "День 2: Пеньіскола → Дельта Ебро (70 км)",
       },
       text: {
         es: "Una hora de trayecto y el paisaje cambia por completo: arrozales hasta el horizonte, canales, garzas y flamencos rosas. El Delta del Ebro es el segundo mayor humedal del Mediterráneo occidental, y es terreno cómodo para la autocaravana: todo llano, con áreas en Deltebre y Sant Jaume d'Enveja. Qué hacer: pedalear en bici por los diques entre los arrozales, llegar caminando al faro del Fangar a través de las dunas, probar el arroz local en los restaurantes de Poble Nou del Delta. Al atardecer, ve a la laguna de la Encanyissada, donde se alimentan los flamencos: siluetas rosas en agua dorada. Noche: área en Deltebre o Sant Jaume d'Enveja. Tranquilo y oscuro; por la mañana solo te despiertan los pájaros.",
@@ -551,13 +551,13 @@ const valenciaBarcalona: RouteContent = {
       photoSlot: "dia-3-tarragona-sitges",
       image: "/images/routes/dia-3-tarragona-sitges.jpg",
       title: {
-        es: "Día 3: Delta del Ebro → Tarragona → Sitges (120 km)",
-        en: "Day 3: Ebro Delta → Tarragona → Sitges (120 km)",
-        de: "Tag 3: Ebro-Delta → Tarragona → Sitges (120 km)",
-        it: "Giorno 3: Delta dell'Ebro → Tarragona → Sitges (120 km)",
-        nl: "Dag 3: Ebrodelta → Tarragona → Sitges (120 km)",
-        ru: "День 3: Дельта Эбро → Таррагона → Ситжес (120 км)",
-        uk: "День 3: Дельта Ебро → Таррагона → Сітжес (120 км)",
+        es: "Día 3: Delta del Ebro → Tarragona → Sitges (140 km)",
+        en: "Day 3: Ebro Delta → Tarragona → Sitges (140 km)",
+        de: "Tag 3: Ebro-Delta → Tarragona → Sitges (140 km)",
+        it: "Giorno 3: Delta dell'Ebro → Tarragona → Sitges (140 km)",
+        nl: "Dag 3: Ebrodelta → Tarragona → Sitges (140 km)",
+        ru: "День 3: Дельта Эбро → Таррагона → Ситжес (140 км)",
+        uk: "День 3: Дельта Ебро → Таррагона → Сітжес (140 км)",
       },
       text: {
         es: "Por la mañana, Tarragona, capital romana de Hispania: el anfiteatro sobre el mar, el acueducto de Les Ferreres y la catedral gótica. Para el almuerzo, el Mercado Central, con marisco a la mitad del precio de Barcelona. Al caer la tarde, 40 minutos hasta Sitges: casas blancas, 17 playas, galerías de arte y un paseo con palmeras. La iglesia de Sant Bartomeu, sobre la roca, es el símbolo del pueblo. Noche: Camping Sitges, a pie del centro y abierto todo el año; en verano reserva con antelación.",
@@ -618,13 +618,13 @@ const valenciaBarcalona: RouteContent = {
   tips: [
     {
       tip: {
-        es: "Presupuesto: alquiler desde 99 € + IVA la noche, combustible ~90 € para 700 km y áreas ~60 €. En la versión de 5 días (4 noches) la tarifa incluye 400 km, 100 por noche. Añade el plan de 200 km por noche (20 € + IVA la noche) y tienes 800 km, suficientes para la ruta; sin él, cada km de más cuesta 0,30 €. Sale por debajo de un hotel más coche de alquiler, y decides tú dónde amaneces.",
-        en: "Budget: hire from 99 EUR + VAT a night, fuel approx. 90 EUR for 700 km and stopovers approx. 60 EUR. On the 5-day version (4 nights) the rate includes 400 km, 100 a night. Add the 200 km a night plan (20 EUR + VAT a night) and you get 800 km, enough for the route; without it, each extra km costs 0.30 EUR. That comes in under a hotel plus a rental car, and you decide where you wake up.",
-        de: "Budget: Miete ab 99 Euro + MwSt. pro Nacht, Kraftstoff ca. 90 Euro für 700 km und Stellplätze ca. 60 Euro. Bei der 5-Tage-Variante (4 Nächte) sind 400 km enthalten, 100 pro Nacht. Mit dem Paket 200 km pro Nacht (20 Euro + MwSt. pro Nacht) hast du 800 km, genug für die Route; ohne Paket kostet jeder Mehrkilometer 0,30 Euro. Das liegt unter Hotel plus Mietwagen, und du entscheidest, wo du aufwachst.",
-        it: "Budget: noleggio da 99 euro + IVA a notte, carburante circa 90 euro per 700 km e aree di sosta circa 60 euro. Nella versione di 5 giorni (4 notti) la tariffa include 400 km, 100 a notte. Aggiungi il piano da 200 km a notte (20 euro + IVA a notte) e hai 800 km, sufficienti per l'itinerario; senza, ogni km in più costa 0,30 euro. Costa meno di hotel più auto a noleggio, e decidete voi dove svegliarvi.",
-        nl: "Budget: huur vanaf 99 euro + btw per nacht, brandstof ca. 90 euro voor 700 km en camperplaatsen ca. 60 euro. Bij de versie van 5 dagen (4 nachten) zit er 400 km in het tarief, 100 per nacht. Neem het pakket van 200 km per nacht (20 euro + btw per nacht) en je hebt 800 km, genoeg voor de route; zonder pakket kost elke extra km 0,30 euro. Dat blijft onder hotel plus huurauto, en jij bepaalt waar je wakker wordt.",
-        ru: "Бюджет: аренда от 99 € + НДС за ночь, топливо ~90 € на 700 км и площадки ~60 €. В варианте на 5 дней (4 ночи) в тариф входит 400 км, по 100 за ночь. Возьмите опцию 200 км за ночь (20 € + НДС за ночь), получится 800 км, этого хватит на весь маршрут; без неё каждый лишний километр стоит 0,30 €. Выходит дешевле, чем отель плюс аренда машины, и вы сами решаете, где просыпаться.",
-        uk: "Бюджет: оренда від 99 € + ПДВ за ніч, пальне ~90 € на 700 км і майданчики ~60 €. У варіанті на 5 днів (4 ночі) в тариф входить 400 км, по 100 за ніч. Візьміть опцію 200 км за ніч (20 € + ПДВ за ніч), вийде 800 км, цього вистачить на весь маршрут; без неї кожен зайвий кілометр коштує 0,30 €. Виходить дешевше, ніж готель плюс оренда машини, і ви самі вирішуєте, де прокидатися.",
+        es: "Presupuesto: alquiler desde 99 € + IVA la noche, combustible ~95 € para 750 km y áreas ~60 €. En la versión de 5 días (4 noches) la tarifa incluye 400 km, 100 por noche. Añade el plan de 200 km por noche (20 € + IVA la noche) y tienes 800 km, suficientes para la ruta; sin él, cada km de más cuesta 0,30 €. Sale por debajo de un hotel más coche de alquiler, y decides tú dónde amaneces.",
+        en: "Budget: hire from 99 EUR + VAT a night, fuel approx. 95 EUR for 750 km and stopovers approx. 60 EUR. On the 5-day version (4 nights) the rate includes 400 km, 100 a night. Add the 200 km a night plan (20 EUR + VAT a night) and you get 800 km, enough for the route; without it, each extra km costs 0.30 EUR. That comes in under a hotel plus a rental car, and you decide where you wake up.",
+        de: "Budget: Miete ab 99 Euro + MwSt. pro Nacht, Kraftstoff ca. 95 Euro für 750 km und Stellplätze ca. 60 Euro. Bei der 5-Tage-Variante (4 Nächte) sind 400 km enthalten, 100 pro Nacht. Mit dem Paket 200 km pro Nacht (20 Euro + MwSt. pro Nacht) hast du 800 km, genug für die Route; ohne Paket kostet jeder Mehrkilometer 0,30 Euro. Das liegt unter Hotel plus Mietwagen, und du entscheidest, wo du aufwachst.",
+        it: "Budget: noleggio da 99 euro + IVA a notte, carburante circa 95 euro per 750 km e aree di sosta circa 60 euro. Nella versione di 5 giorni (4 notti) la tariffa include 400 km, 100 a notte. Aggiungi il piano da 200 km a notte (20 euro + IVA a notte) e hai 800 km, sufficienti per l'itinerario; senza, ogni km in più costa 0,30 euro. Costa meno di hotel più auto a noleggio, e decidete voi dove svegliarvi.",
+        nl: "Budget: huur vanaf 99 euro + btw per nacht, brandstof ca. 95 euro voor 750 km en camperplaatsen ca. 60 euro. Bij de versie van 5 dagen (4 nachten) zit er 400 km in het tarief, 100 per nacht. Neem het pakket van 200 km per nacht (20 euro + btw per nacht) en je hebt 800 km, genoeg voor de route; zonder pakket kost elke extra km 0,30 euro. Dat blijft onder hotel plus huurauto, en jij bepaalt waar je wakker wordt.",
+        ru: "Бюджет: аренда от 99 € + НДС за ночь, топливо ~95 € на 750 км и площадки ~60 €. В варианте на 5 дней (4 ночи) в тариф входит 400 км, по 100 за ночь. Возьмите опцию 200 км за ночь (20 € + НДС за ночь), получится 800 км, этого хватит на весь маршрут; без неё каждый лишний километр стоит 0,30 €. Выходит дешевле, чем отель плюс аренда машины, и вы сами решаете, где просыпаться.",
+        uk: "Бюджет: оренда від 99 € + ПДВ за ніч, пальне ~95 € на 750 км і майданчики ~60 €. У варіанті на 5 днів (4 ночі) в тариф входить 400 км, по 100 за ніч. Візьміть опцію 200 км за ніч (20 € + ПДВ за ніч), вийде 800 км, цього вистачить на весь маршрут; без неї кожен зайвий кілометр коштує 0,30 €. Виходить дешевше, ніж готель плюс оренда машини, і ви самі вирішуєте, де прокидатися.",
       },
     },
     {

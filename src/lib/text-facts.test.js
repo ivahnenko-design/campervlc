@@ -99,3 +99,13 @@ test("Cantabria and Portugal: days, total, card, map and mileage cost say the sa
     assert.ok(sums.includes(Math.round(withIva(40 * nights))), `${slug}: unlimited`);
   }
 });
+
+test("Valencia to Barcelona: days, total, fuel line, card and map say the same distance", () => {
+  const text = article("valencia-barcelona");
+  const card = +cards.match(/"valencia-barcelona": (\d+)/)[1];
+  const map = JSON.parse(read("src/data/route-maps/valencia-barcelona.json")).km;
+  const days = [...text.matchAll(/es: "Días? [^"]*\((\d+) km/g)].reduce((a, m) => a + +m[1], 0);
+  for (const n of [days, map]) assert.ok(Math.abs(n - card) <= card * 0.03, `${n} against ${card}`);
+  assert.equal(text.match(new RegExp(`(?<![\\d.,])${card} (km|км)`, "g"))?.length, 14, "total and fuel line in 7 languages");
+  assert.equal(text.match(/(?<!\d)95 ?(€|EUR|Euro|euro)(?=[^.]{0,8}750)/g)?.length, 7, "same fuel cost in 7 languages");
+});

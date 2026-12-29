@@ -335,7 +335,7 @@ export const ROUTE_KM: Partial<Record<string, number>> = {
   "provincia-alicante": 350,
   "alicante-cabo-de-gata": 750,
   "valencia-interior": 515,
-  "valencia-barcelona": 700,
+  "valencia-barcelona": 750,
   "valencia-madrid": 900,
   "toledo-avila-segovia": 1080,
   "pais-vasco": 1500,
