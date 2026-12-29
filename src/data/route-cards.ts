@@ -199,7 +199,7 @@ export const ROUTES: HeroRoute[] = [
   {
     id: "r8",
     slug: "costa-cantabrica",
-    nights: 6,
+    nights: 7,
     path: true,
     photo: "/images/routes/costa-cantabrica-hero-map.jpg",
     // Castro Urdiales, Liencres and Llanes sit too close to these at this zoom to label legibly.

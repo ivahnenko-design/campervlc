@@ -109,3 +109,12 @@ test("Valencia to Barcelona: days, total, fuel line, card and map say the same d
   assert.equal(text.match(new RegExp(`(?<![\\d.,])${card} (km|км)`, "g"))?.length, 14, "total and fuel line in 7 languages");
   assert.equal(text.match(/(?<!\d)95 ?(€|EUR|Euro|euro)(?=[^.]{0,8}750)/g)?.length, 7, "same fuel cost in 7 languages");
 });
+
+test("route card prices the same number of nights as the mileage advice of the article", () => {
+  for (const [slug] of [["valencia-barcelona"], ["pais-vasco"], ["costa-cantabrica"], ["portugal-norte"], ["portugal-sur"]]) {
+    const card = +cards.slice(cards.indexOf(`slug: "${slug}"`)).match(/nights: (\d+)/)[1];
+    const advice = article(slug).match(/es: "[^"]*(?:con|en|\() ?(\d+) noches[^"]*tarifa incluye|es: "[^"]*tarifa incluye[^"]*?en (\d+) noches|es: "[^"]*\((\d+) noches\) la tarifa/i);
+    assert.ok(advice, slug);
+    assert.equal(card, +(advice[1] ?? advice[2] ?? advice[3]), slug);
+  }
+});
