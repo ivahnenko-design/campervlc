@@ -341,9 +341,9 @@ export const ROUTE_KM: Partial<Record<string, number>> = {
   "pais-vasco": 1500,
   andalucia: 1600,
   "cordoba-sevilla-granada": 1470,
-  "costa-cantabrica": 1900,
-  "portugal-norte": 2400,
-  "portugal-sur": 2100,
+  "costa-cantabrica": 1800,
+  "portugal-norte": 2300,
+  "portugal-sur": 2050,
   "andorra-francia": 1400,
 };
 

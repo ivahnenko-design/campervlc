@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { calculateQuote, getMinNights, parseIsoDate, differenceInCalendarDays, PORTUGAL_HOLD_EUR } from "../../shared/pricing.js";
+import { calculateQuote, getMinNights, parseIsoDate, differenceInCalendarDays, PORTUGAL_HOLD_EUR, withIva } from "../../shared/pricing.js";
 
 const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
@@ -75,5 +75,27 @@ test("guides with the list of places on top do not send the reader down to it", 
   for (const l of LANGS) for (const slug of ["areas-autocaravanas-valencia", "vaciar-aguas-autocaravana-valencia"]) {
     const { sections, faq } = guides[l][slug];
     assert.doesNotMatch(JSON.stringify({ sections, faq }), below, `${l} ${slug}`);
+  }
+});
+
+// Days, total and card of these three did not agree with each other or with the map; the mileage advice is counted from the total.
+test("Cantabria and Portugal: days, total, card, map and mileage cost say the same distance", () => {
+  const n0 = (s) => +s.replace(/\./g, "").replace(",", ".");
+  for (const [slug, nights] of [["costa-cantabrica", 7], ["portugal-norte", 10], ["portugal-sur", 7]]) {
+    const text = article(slug);
+    const card = +cards.match(new RegExp(`"${slug}": (\\d+)`))[1];
+    const map = JSON.parse(read(`src/data/route-maps/${slug}.json`)).km;
+    const days = [...text.matchAll(/es: "Días? [^"]*\((?:unos )?(\d+) km/g)].reduce((a, m) => a + +m[1], 0);
+    for (const n of [days, map]) assert.ok(Math.abs(n - card) <= card * 0.03, `${slug}: ${n} against ${card}`);
+    const totals = [...text.matchAll(/(?:~|unos |around |about |rund |circa |ongeveer |около |близько )(\d[.,]?\d{3})(?! ?€)/g)].map((m) => number(m[1]));
+    assert.equal(totals.length, 14, `${slug}: total named twice in 7 languages`);
+    for (const n of totals) assert.equal(n, card, slug);
+    const missing = card - 200 * nights;
+    const pack = withIva(20 * nights);
+    const [es] = text.match(/es: "[^"]*plan de 200 km por noche[^"]*"/);
+    assert.ok(es.includes(`los ${missing} km que faltan`) || es.includes(`unos ${missing} km que faltan`), `${slug}: ${missing} km over the plan`);
+    const sums = [...es.matchAll(/([\d.]+(?:,\d+)?) €/g)].map((m) => Math.round(n0(m[1])));
+    assert.ok(sums.includes(Math.round(pack + missing * 0.3)), `${slug}: ${pack + missing * 0.3} € with the 200 km plan, text has ${sums}`);
+    assert.ok(sums.includes(Math.round(withIva(40 * nights))), `${slug}: unlimited`);
   }
 });
