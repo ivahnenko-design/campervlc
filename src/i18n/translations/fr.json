@@ -139,7 +139,7 @@
       "photos": "{{n}} photos"
     },
     "city_choose": "Où voulez-vous prendre le camping-car ?",
-    "subtitle_multi": "Chaque camping-car se prend dans sa ville. Choisissez d'abord la ville, puis regardez les dates libres de ce camping-car.",
+    "subtitle_multi": "Chaque camping-car a sa ville de prise en charge. Choisissez d'abord la ville, puis regardez les dates libres de ce camping-car.",
     "title_multi": "Nos camping-cars",
     "available_from": "Disponible à partir du {{date}}"
   },
@@ -317,7 +317,7 @@
     "r14_dur": "8",
     "r14_high": "Carthagène · Águilas · Mojácar · Cabo de Gata",
     "r14_tag": "Côte de Murcie et Cabo de Gata en 8 jours depuis Alicante",
-    "r15_name": "L'intérieur de la province de Valence",
+    "r15_name": "L'arrière-pays de la province de Valence",
     "r15_dur": "5",
     "r15_high": "La Vall d'Uixó · Chelva · Cofrentes · Xàtiva",
     "r15_tag": "Grottes, canyons et châteaux en 5 jours",
@@ -344,7 +344,7 @@
     "q3": "L'assurance est-elle incluse ?",
     "a3": "Oui. L'assurance tous risques est incluse dans le prix, avec une franchise de 900 €.",
     "q4": "Où se font la prise en charge et la restitution du camping-car ?",
-    "a4": "Le McLouis se prend et se rend au Camí del Ribàs, 23, 46026 Valencia. Le Knaus, à la Calle Bailarín José Espadero, 7A, 03015 Alicante, tous les jours de 9:00 à 20:00.",
+    "a4": "Pour le McLouis, au Camí del Ribàs, 23, 46026 Valencia. Pour le Knaus, à la Calle Bailarín José Espadero, 7A, 03015 Alicante, tous les jours de 9:00 à 20:00.",
     "q5": "Puis-je emmener un animal ?",
     "a5": "Oui, les animaux sont les bienvenus avec un supplément de 50 € + TVA (60,50 €) par réservation. Vous répondez des dommages qu'ils causent et il est interdit de fumer dans le véhicule.",
     "q6": "Combien de kilomètres sont inclus ?",

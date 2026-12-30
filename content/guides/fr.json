@@ -26,7 +26,7 @@
       "metaDescription": "Prix de la location de camping-cars à Valence : de 99 à 185 € par nuit, exemples avec TVA, ce qui est inclus, caution de 900 €, kilomètres et annulation.",
       "h1": "Combien coûte la location d'un camping-car à Valence : prix, conditions et caution",
       "heroImage": "OWN-alquilar",
-      "intro": "Louer notre camping-car McLouis Yearling 89G pour 5 personnes à Valence coûte de 99 à 185 € par nuit plus TVA, selon la saison. Une semaine en février 2027 revient à 840 € avec TVA si vous payez tout à la réservation. Vous trouverez ci-dessous qui peut le conduire, ce que comprend le prix, comment fonctionne la caution et ce qui se passe si vous changez de plans.",
+      "intro": "Louer notre camping-car McLouis Yearling 89G pour 5 personnes à Valence coûte de 99 à 185 € par nuit plus TVA, selon la saison. Une semaine en février 2027 revient à 840 € avec TVA si vous payez tout à la réservation. Vous trouverez ci-dessous qui peut le conduire, ce que comprend le prix, comment fonctionne la caution et ce qui se passe si vos projets changent.",
       "updated": "décembre 2026",
       "sections": [
         {
@@ -98,7 +98,7 @@
           "h2": "Kilomètres, carburant et options",
           "paragraphs": [
             "Chaque nuit comprend 100 km. Si vous prévoyez d'en faire plus, vous pouvez ajouter 200 km par nuit (20 € + TVA = 24,20 € par nuit) ou le kilométrage illimité (40 € + TVA = 48,40 € par nuit). Les kilomètres au-delà du forfait choisi coûtent 0,30 € chacun.",
-            "Le camping-car est remis avec le plein et se rend de même. Il se rend aussi propre à l'intérieur, avec les eaux grises et la cassette WC vidées et le réservoir d'eau propre plein.",
+            "Le camping-car est remis avec le plein et doit être rendu de même. Il doit aussi être rendu propre à l'intérieur, avec les eaux grises et la cassette WC vidées et le réservoir d'eau propre plein.",
             "Dans le calculateur, vous pouvez ajouter des options par réservation : vélo (90 € + TVA = 108,90 €), planche de paddle (90 € + TVA = 108,90 €), conducteur supplémentaire (50 € + TVA = 60,50 €), linge de lit (20 € + TVA = 24,20 €), serviettes (15 € + TVA = 18,15 €) et barbecue (15 € + TVA = 18,15 €)."
           ]
         },
@@ -325,7 +325,7 @@
         {
           "h2": "Prise en charge et premiers pas",
           "paragraphs": [
-            "La prise en charge et la restitution se font au Camí del Ribàs, 23, Valence. À la remise, nous signons le contrat et le procès-verbal avec l'état du camping-car et nous vous expliquons tous les équipements ; prévoyez 1 heure au total. Si vous avez des questions, vous pouvez nous écrire par WhatsApp."
+            "La prise en charge et la restitution se font au Camí del Ribàs, 23, Valence. À la remise, nous signons le contrat et le procès-verbal qui décrit l'état du camping-car et nous vous expliquons tous les équipements ; prévoyez 1 heure au total. Si vous avez des questions, vous pouvez nous écrire par WhatsApp."
           ]
         }
       ],
@@ -336,7 +336,7 @@
         },
         {
           "q": "A-t-il une douche et des WC ?",
-          "a": "Oui : douche avec eau chaude et WC à cassette. Il se rend avec la cassette vidée et propre."
+          "a": "Oui : douche avec eau chaude et WC à cassette. À la restitution, la cassette doit être vidée et propre."
         },
         {
           "q": "A-t-il la climatisation et le chauffage ?",
@@ -635,7 +635,7 @@
           "image": "GB-1",
           "paragraphs": [
             "Depuis le nord de l'Espagne, Brittany Ferries relie Bilbao et Santander à Portsmouth et Plymouth. On peut aussi traverser depuis la France en ferry ou avec le train d'Eurotunnel, toujours avec une autorisation écrite.",
-            "On conduit à gauche. À Londres, le camping-car respecte la zone ULEZ en tant que diesel Euro 6, mais TfL demande d'enregistrer au préalable les véhicules étrangers. La traversée de Dartford, à l'est de Londres, se paie en ligne jusqu'à minuit le lendemain.",
+            "On conduit à gauche. À Londres, le camping-car respecte la zone ULEZ en tant que diesel Euro 6, mais TfL demande d'enregistrer au préalable les véhicules étrangers. La traversée de Dartford, à l'est de Londres, se paie en ligne jusqu'au lendemain à minuit.",
             "Le contrat parle de Grande-Bretagne : si votre itinéraire passe par l'Irlande du Nord, dites-le en demandant l'autorisation. À voir : le Tower Bridge de Londres."
           ]
         },
@@ -717,13 +717,13 @@
       "metaDescription": "Location de camping-car à Alicante : Knaus automatique pour 4 personnes dès 90 € + TVA par nuit, avec 200 km par nuit inclus. Prise en charge en ville tous les jours.",
       "h1": "Location de camping-cars et vans à Alicante",
       "heroImage": "OWN-alicante",
-      "intro": "La location de camping-car à Alicante avec Camper Retreat commence à 90 € par nuit plus TVA. Pour ce prix, vous avez un Knaus Boxlife 600 automatique pour 4 personnes, à prendre en ville même. Si vous êtes 5, notre McLouis Yearling 89G se prend à Valence, à environ 170 km.",
+      "intro": "La location de camping-car à Alicante avec Camper Retreat commence à 90 € par nuit plus TVA. Pour ce prix, vous avez un Knaus Boxlife 600 automatique pour 4 personnes, avec prise en charge dans la ville même. Si vous êtes 5, la prise en charge de notre McLouis Yearling 89G se fait à Valence, à environ 170 km.",
       "updated": "décembre 2026",
       "sections": [
         {
           "h2": "Où se fait la prise en charge",
           "paragraphs": [
-            "Le Knaus se prend et se rend à la Calle Bailarín José Espadero, 7A, 03015 Alicante, tous les jours de 9:00 à 20:00. C'est à environ 3 km de la gare et à environ 20 km de l'aéroport.",
+            "La prise en charge et la restitution du Knaus se font à la Calle Bailarín José Espadero, 7A, 03015 Alicante, tous les jours de 9:00 à 20:00. C'est à environ 3 km de la gare et à environ 20 km de l'aéroport.",
             "Si vous venez en voiture, vous pouvez la laisser sur le parking pendant le voyage. Par la route, il y a environ 33 km depuis Elche, 45 depuis Benidorm, 60 depuis Villena et 85 depuis Murcie."
           ]
         },
@@ -770,8 +770,8 @@
       ],
       "faq": [
         {
-          "q": "Puis-je prendre le camping-car à Alicante ?",
-          "a": "Oui. Le Knaus Boxlife 600 se prend à la Calle Bailarín José Espadero, 7A, 03015 Alicante, tous les jours de 9:00 à 20:00. Le McLouis Yearling 89G, à 5 places, se prend à Valence."
+          "q": "La prise en charge peut-elle se faire à Alicante ?",
+          "a": "Oui. La prise en charge du Knaus Boxlife 600 se fait à la Calle Bailarín José Espadero, 7A, 03015 Alicante, tous les jours de 9:00 à 20:00. Celle du McLouis Yearling 89G, à 5 places, se fait à Valence."
         },
         {
           "q": "Louez-vous des camping-cars à Elche ou à Benidorm ?",
@@ -862,7 +862,7 @@
         {
           "h2": "Aires gratuites plus loin et conseils pour arriver",
           "paragraphs": [
-            "Les aires gratuites sont hors de l'agglomération. Vers le nord, sur la côte, Moncofa a 30 places à environ 700 m de la plage, avec eau et vidange et un maximum de 48 heures. Vers l'intérieur, Requena et Utiel ont une aire gratuite avec eau et vidange, et Benagéber, au bord du lac de barrage, accepte jusqu'à 72 heures.",
+            "Les aires gratuites sont hors de l'agglomération. Vers le nord, sur la côte, Moncofa a 30 places à environ 700 m de la plage, avec eau et vidange et un maximum de 48 heures. Vers l'arrière-pays, Requena et Utiel ont une aire gratuite avec eau et vidange, et Benagéber, au bord du lac de barrage, accepte jusqu'à 72 heures.",
             "Elles servent de première ou de dernière étape d'un itinéraire. Pour visiter Valence, elles sont trop loin."
           ],
           "list": [
@@ -888,7 +888,7 @@
         },
         {
           "q": "Y a-t-il des aires gratuites près de Valence ?",
-          "a": "Près de la ville, elles sont payantes. Les gratuites avec services commencent plus loin : Moncofa sur la côte nord, Requena et Utiel dans l'intérieur. Elles figurent dans la liste ci-dessus avec leur durée maximale."
+          "a": "Près de la ville, elles sont payantes. Les gratuites avec services commencent plus loin : Moncofa sur la côte nord, Requena et Utiel dans l'arrière-pays. Elles figurent dans la liste ci-dessus avec leur durée maximale."
         },
         {
           "q": "Combien de temps puis-je rester sur une aire ?",
@@ -935,9 +935,9 @@
           ]
         },
         {
-          "h2": "Aires gratuites et bon marché dans l'intérieur",
+          "h2": "Aires gratuites et bon marché dans l'arrière-pays",
           "paragraphs": [
-            "Les aires municipales les moins chères sont dans l'intérieur. Elles ont peu de places et toutes ne prennent pas de réservations, prévoyez donc un plan B."
+            "Les aires municipales les moins chères sont dans l'arrière-pays. Elles ont peu de places et certaines ne prennent pas de réservations, prévoyez donc un plan B."
           ],
           "list": [
             "Biar : gratuit selon OpenStreetMap, 8 places, maximum 72 heures. En vous garant, il faut prévenir la Policía Local.",
@@ -954,7 +954,7 @@
         {
           "h2": "Où vidanger et faire le plein d'eau sans rester dormir",
           "paragraphs": [
-            "Si vous avez seulement besoin de vidanger les eaux grises et les WC chimiques et de remplir l'eau, ces lieux facturent le service seul. Dans la liste, les filtres Eau potable, Eaux grises et WC chimiques affichent les autres."
+            "Si vous avez seulement besoin de vidanger les eaux grises et les WC chimiques et de faire le plein d'eau, ces lieux facturent le service seul. Dans la liste, les filtres Eau potable, Eaux grises et WC chimiques affichent les autres."
           ],
           "list": [
             "El Campello, Camper Área Campello Beach : 5 €.",
@@ -974,7 +974,7 @@
       "faq": [
         {
           "q": "Où passer la nuit gratuitement en camping-car à Alicante ?",
-          "a": "Près de la ville, les aires sont payantes, à partir de 15 € par nuit. Dans l'intérieur, l'aire municipale de Biar est gratuite selon OpenStreetMap, avec un maximum de 72 heures. Vérifiez-le sur les panneaux. À Castalla, vous payez 3 € par jour."
+          "a": "Près de la ville, les aires sont payantes, à partir de 15 € par nuit. Dans l'arrière-pays, l'aire municipale de Biar est gratuite selon OpenStreetMap, avec un maximum de 72 heures. Vérifiez-le sur les panneaux. À Castalla, vous payez 3 € par jour."
         },
         {
           "q": "Y a-t-il une aire de camping-car dans la ville d'Alicante ?",
@@ -996,14 +996,14 @@
     },
     "vaciar-aguas-autocaravana-valencia": {
       "metaTitle": "Vidange eaux grises et WC chimiques de camping-car à Valence",
-      "metaDescription": "Où vidanger les eaux grises, remplir l'eau et vider les WC chimiques du camping-car près de Valence : 40 lieux vérifiés, prix et étapes.",
-      "h1": "Vidanger les eaux grises, remplir l'eau et vider les WC chimiques du camping-car à Valence",
+      "metaDescription": "Où vidanger les eaux grises, faire le plein d'eau et vider les WC chimiques du camping-car près de Valence : 40 lieux vérifiés, prix et étapes.",
+      "h1": "Vidanger les eaux grises, faire le plein d'eau et vider les WC chimiques du camping-car à Valence",
       "heroImage": "OWN-vaciado",
-      "intro": "Remplir l'eau, vidanger les eaux grises et vider les WC chimiques sont trois tâches de dix minutes si vous savez où les faire. Voici les étapes de chacune et les points de vidange pour camping-cars à Valence et aux alentours. La liste à la fin réunit les 40 lieux avec leurs services et leurs prix.",
+      "intro": "Faire le plein d'eau, vidanger les eaux grises et vider les WC chimiques sont trois tâches de dix minutes si vous savez où les faire. Voici les étapes de chacune et les points de vidange pour camping-cars à Valence et aux alentours. La liste à la fin réunit les 40 lieux avec leurs services et leurs prix.",
       "updated": "décembre 2026",
       "sections": [
         {
-          "h2": "Comment remplir l'eau du camping-car",
+          "h2": "Comment faire le plein d'eau du camping-car",
           "paragraphs": [
             "Le réservoir d'eau propre se remplit par l'orifice extérieur, celui dont le bouchon ferme à clé. Utilisez toujours le robinet d'eau potable du point de service. Beaucoup d'aires ont un deuxième robinet à côté de la vidange pour rincer la cassette : celui-là ne s'utilise pas pour le réservoir.",
             "Laissez couler l'eau quelques secondes avant de brancher le tuyau et ne posez pas l'embout par terre. Dans certains lieux, l'eau fonctionne avec des pièces ou des jetons, prenez donc de la monnaie.",
@@ -1014,7 +1014,7 @@
           "h2": "Comment vidanger les eaux grises",
           "paragraphs": [
             "Les eaux grises sont celles de l'évier, du lavabo et de la douche. Elles vont dans un réservoir sous le véhicule qui se vide en ouvrant une vanne.",
-            "N'attendez pas que le réservoir soit plein : avec la chaleur, il sent mauvais, et un réservoir plein pèse sur la route."
+            "N'attendez pas que le réservoir soit plein : avec la chaleur, il sent mauvais, et un réservoir plein alourdit le véhicule sur la route."
           ],
           "list": [
             "Placez le camping-car avec la sortie des eaux grises juste au-dessus de la grille du point de vidange.",
@@ -1063,7 +1063,7 @@
             "Le contrat demande trois choses à la restitution : eaux grises vidées, cassette WC vide et propre, et réservoir d'eau propre (100 l) plein. S'il en manque une, elle est facturée : 20 € pour les eaux grises, 90 € pour les WC et 20 € pour l'eau propre. Notre point de remise est au Camí del Ribàs 23, au sud de Valence.",
             "L'option la plus pratique est Camper Park Aldaia, à environ 8 km à vol d'oiseau : pour 5 €, vous faites les trois choses en un arrêt, mais seulement de 9:00 à 18:00. Si vous arrivez en dehors de ces heures, Valencia Camper Park à Bétera est à environ 18 km et ouvre jusqu'à 22:00.",
             "Le point de Manises, à environ 11 km, est gratuit pour vidanger, mais ne comptez pas dessus pour l'eau. Les campings d'El Saler sont à environ 5 km, mais ils ne publient pas s'ils acceptent la vidange sans séjour : demandez à la réception.",
-            "Si vous revenez par la côte nord, vous pouvez vidanger gratuitement à Moncofa et y remplir l'eau. Comptez une demi-heure pour le tout et faites-le avant d'entrer dans Valence, pas au dernier moment avant l'heure de restitution."
+            "Si vous revenez par la côte nord, vous pouvez vidanger gratuitement à Moncofa et y faire le plein d'eau. Comptez une demi-heure pour le tout et faites-le avant d'entrer dans Valence, pas au dernier moment avant l'heure de restitution."
           ]
         }
       ],
@@ -1081,7 +1081,7 @@
           "a": "Dans une bouche d'égout, jamais : c'est interdit et passible d'une amende. N'utilisez pas non plus les toilettes publiques ; le contenu a un additif chimique et doit aller dans un vidoir prévu pour cela."
         },
         {
-          "q": "Où remplir l'eau du camping-car gratuitement ?",
+          "q": "Où faire le plein d'eau du camping-car gratuitement ?",
           "a": "Sur des aires gratuites comme Moncofa, Requena ou Benagéber. Près de Valence, l'eau est payante : elle est comprise dans les 5 € d'Aldaia ou coûte 0,50 € pour environ 40 litres à Bétera."
         },
         {
@@ -1097,7 +1097,7 @@
     "pernoctar-autocaravana-normas": {
       "metaTitle": "Passer la nuit en camping-car en Espagne : règles et amendes 2026",
       "metaDescription": "On peut dormir en camping-car dans la rue s'il est bien stationné. Ce qui compte comme camper, liste de ce qui est permis et amendes de 100 à 500 €.",
-      "h1": "Passer la nuit en camping-car en Espagne : quand est-ce stationner et quand est-ce camper",
+      "h1": "Passer la nuit en camping-car en Espagne : quand est-on stationné et quand campe-t-on",
       "heroImage": "OWN-noche",
       "intro": "En Espagne, vous pouvez dormir dans un camping-car bien stationné partout où le stationnement est autorisé. Ce qui est verbalisé, c'est le camping : sortir des affaires, faire reposer le véhicule sur autre chose que ses roues ou déverser de l'eau. Depuis le 1er octobre 2026, cette limite est écrite dans le code de la route. Vous trouverez ci-dessous les amendes et ce qui change dans la ville de Valence.",
       "updated": "décembre 2026",
@@ -1163,7 +1163,7 @@
           "paragraphs": [
             "Les infractions routières ont trois niveaux dans la loi nationale : légère, jusqu'à 100 € ; grave, 200 € ; très grave, 500 €. Si vous payez dans les 20 premiers jours, l'amende est réduite de 50 %.",
             "Sur la côte, le calcul est différent. Sur le domaine public maritime et terrestre, c'est-à-dire la plage et le bord de mer, la Ley de Costas fixe pour le camping un minimum de 40 € par mètre carré occupé et par jour. Y stationner ou y circuler sans autorisation coûte entre 50 et 150 €.",
-            "L'exemple le plus proche est El Saler. Depuis mai 2024, les panneaux interdisent de stationner de 1:30 à 8:00 sur le parking de la plage d'El Saler et à Los Ferros, et de 22:00 à 8:00 dans la zone de Sidi Saler. La première semaine, la police locale a dressé 42 amendes."
+            "L'exemple le plus proche est El Saler. Depuis mai 2024, les panneaux interdisent de stationner de 1:30 à 8:00 sur le parking de la plage d'El Saler et à Los Ferros, et de 22:00 à 8:00 dans la zone de Sidi Saler. La première semaine, la police locale a mis 42 amendes."
           ]
         },
         {
@@ -1177,7 +1177,7 @@
         {
           "h2": "Si vous louez chez nous",
           "paragraphs": [
-            "Les amendes qui arrivent pendant la location sont à la charge du locataire, tout comme les frais de fourrière. En tant qu'entreprise, nous sommes obligés d'identifier le conducteur auprès de l'autorité, l'amende vous est donc notifiée.",
+            "Les amendes qui arrivent pendant la location sont à la charge du locataire, tout comme les frais de dépanneuse et de fourrière. En tant qu'entreprise, nous sommes obligés d'identifier le conducteur auprès de l'autorité, l'amende vous est donc notifiée.",
             "À cela s'ajoutent des frais de gestion de 40 € par dossier d'amende. C'est dans les conditions du contrat.",
             "La façon simple de ne penser à rien de tout cela est de dormir sur des aires et dans des campings. Dans une aire de nuitée en transit, vous pouvez sortir table et chaises, mais pas le store, et la durée maximale est de 48 heures. Dans [le guide des aires de camping-car à Valence](/guias/areas-autocaravanas-valencia), vous avez les plus proches, avec prix et services.",
             "Une donnée pour choisir l'endroit : notre McLouis Yearling 89G a 5 places et mesure 3,30 m de haut, les parkings avec barre de hauteur sont donc exclus."
@@ -1376,7 +1376,7 @@
             },
             {
               "href": "/guias/vaciar-aguas-autocaravana-valencia",
-              "text": "Comment et où vidanger les eaux"
+              "text": "Comment et où faire la vidange"
             },
             {
               "href": "/guias/areas-autocaravanas-valencia",
@@ -1409,8 +1409,8 @@
       ],
       "faq": [
         {
-          "q": "Où se prend le camping-car ?",
-          "a": "Au Camí del Ribàs, 23, à Valence. C'est aussi là qu'il se rend. Vous choisissez les heures de prise en charge et de restitution à la réservation, entre 9:00 et 20:00."
+          "q": "Où se fait la prise en charge du camping-car ?",
+          "a": "Au Camí del Ribàs, 23, à Valence. C'est aussi là que se fait la restitution. Vous choisissez les heures de prise en charge et de restitution à la réservation, entre 9:00 et 20:00."
         },
         {
           "q": "Puis-je le rendre dans une autre ville ou un autre pays ?",
@@ -1429,7 +1429,7 @@
           "a": "7 nuits en février 2027 coûtent 857 € avec TVA et ménage. Avec linge de lit et serviettes, cela fait 899 €, et si votre chien voyage aussi, 960 €. L'option de 200 km par nuit ajoute 24,20 € par nuit. Ce sont des totaux en payant 50 % à la réservation."
         },
         {
-          "q": "Y a-t-il une façon moins chère de louer un camping-car ?",
+          "q": "Comment louer un camping-car moins cher ?",
           "a": "Voyager en basse saison et réserver la durée minimale : 3 nuits en février 2027 coûtent 420 € avec TVA et ménage, ou 411 € si vous payez 100 % à la réservation. À partir de 7 nuits, vous avez 5 % de remise et à partir de 14 nuits, 10 %."
         },
         {
@@ -1597,7 +1597,7 @@
           "h2": "Jour 2 : Gandía, Dénia et Jávea",
           "paragraphs": [
             "Le matin, Gandía, le berceau de la fideuá. Continuez ensuite vers Dénia par la N-332 : château, quartier de pêcheurs de Baix la Mar et gamba roja au marché municipal. De Dénia à Jávea, il faut environ 15 minutes.",
-            "À Jávea, ne cherchez pas de place près de la mer : les parkings de la côte ont des barres de 2,10 m et l'arrêté municipal interdit de stationner les camping-cars en première ligne. Avec le McLouis, n'essayez pas non plus de descendre aux criques Moraig et Granadella : les accès sont étroits.",
+            "À Jávea, ne cherchez pas de place près de la mer : les parkings de la côte ont des barres de hauteur à 2,10 m et l'arrêté municipal interdit de stationner les camping-cars en première ligne. Avec le McLouis, n'essayez pas non plus de descendre aux criques Moraig et Granadella : les accès sont étroits.",
             "Nuit : [Camping El Naranjal](/mapa?place=camping-el-naranjal-javea), à 500 m de la plage de l'Arenal. Le grand emplacement pour 2 adultes avec électricité coûte 37,25 € en basse saison. Au coucher du soleil, le belvédère du Cap de Sant Antoni, avec des falaises de 160 m. Nous ne savons pas non plus si le camping-car peut s'y garer : laissez-le au camping et montez en taxi."
           ]
         },
@@ -1618,7 +1618,7 @@
           "h2": "Combien ça coûte",
           "paragraphs": [
             "3 nuits dans le McLouis, du 1er au 4 février 2027, coûtent 420 € avec TVA et ménage si vous payez la moitié à la réservation, ou 411 € si vous payez 100 %. C'est la basse saison.",
-            "Le prix comprend 300 km, et le plan en compte environ 245. Chaque km en plus coûte 0,30 €. Le gazole, les nuits, les entrées et la caution de 900 €, rendue si le camping-car revient comme il est parti, sont à part."
+            "Le prix comprend 300 km, et le plan en compte environ 245. Chaque km en plus coûte 0,30 €. Le gazole, les nuits, les entrées et la caution de 900 €, rendue si le camping-car revient comme il est parti, sont en plus."
           ]
         },
         {
@@ -1632,7 +1632,7 @@
       "faq": [
         {
           "q": "Combien coûtent 3 jours en camping-car depuis Valence ?",
-          "a": "Avec le McLouis, 3 nuits du 1er au 4 février 2027 coûtent 420 € avec TVA et ménage en payant la moitié à la réservation, ou 411 € en payant 100 %. Le gazole et les nuits sont à part."
+          "a": "Avec le McLouis, 3 nuits du 1er au 4 février 2027 coûtent 420 € avec TVA et ménage en payant la moitié à la réservation, ou 411 € en payant 100 %. Le gazole et les nuits sont en plus."
         },
         {
           "q": "Combien de nuits faut-il louer au minimum ?",
@@ -1705,7 +1705,7 @@
           "h2": "Combien ça coûte",
           "paragraphs": [
             "3 nuits dans le Knaus, du 1er au 4 février 2027, coûtent 387 € avec TVA et ménage si vous payez la moitié à la réservation, ou 380 € si vous payez 100 %. C'est la basse saison.",
-            "Le prix comprend 600 km, et le plan en compte environ 195. Le gazole, les nuits, les entrées et la caution de 900 €, rendue si le camping-car revient comme il est parti, sont à part."
+            "Le prix comprend 600 km, et le plan en compte environ 195. Le gazole, les nuits, les entrées et la caution de 900 €, rendue si le camping-car revient comme il est parti, sont en plus."
           ]
         },
         {
@@ -1719,7 +1719,7 @@
       "faq": [
         {
           "q": "Combien coûtent 3 jours en camping-car depuis Alicante ?",
-          "a": "Avec le Knaus, 3 nuits du 1er au 4 février 2027 coûtent 387 € avec TVA et ménage en payant la moitié à la réservation, ou 380 € en payant 100 %. Le gazole et les nuits sont à part."
+          "a": "Avec le Knaus, 3 nuits du 1er au 4 février 2027 coûtent 387 € avec TVA et ménage en payant la moitié à la réservation, ou 380 € en payant 100 %. Le gazole et les nuits sont en plus."
         },
         {
           "q": "Combien de nuits faut-il louer au minimum ?",
@@ -1730,7 +1730,7 @@
           "a": "À Camping El Torres (prix à demander), San Antonio Camper Park (25 €) et Camper Area 7 (15 € plus l'électricité)."
         },
         {
-          "q": "Où vidange-t-on et où remplit-on l'eau ?",
+          "q": "Où faire la vidange et le plein d'eau ?",
           "a": "À San Antonio Camper Park et à Camper Area 7. À Guadalest, il n'y a pas de vidange."
         }
       ],
