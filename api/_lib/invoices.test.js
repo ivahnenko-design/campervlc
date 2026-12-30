@@ -266,7 +266,7 @@ test("sent only by the button, once per press, to the address of the order", asy
 });
 
 test("the email is in the guest's language, without a dash, with the PDF", () => {
-  for (const language of ["es", "en", "de", "it", "nl", "ru", "uk", "fr"]) {
+  for (const language of ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk", "pt"]) {
     const m = buildInvoiceEmail({ number: "2026-013", rental: { startDate: "2026-12-12", endDate: "2026-12-17" } }, new Uint8Array([1]), { email: "a@example.com", language }, { owner: "o@example.com" });
     assert.match(m.subject, /2026-013/);
     assert.doesNotMatch(m.subject + m.text, /[—–]/);

@@ -73,9 +73,9 @@ test("signed email: the translation of the contract's own version (v10: 60-minut
   assert.equal(translationPdfPath(undefined, "de"), "/contracts/v8/traduccion-de.pdf");
 });
 
-test("every translation file a contract can point to exists (v8, v9, v10 x ru/uk/de/it/nl)", async () => {
+test("every translation file a contract can point to exists (v8, v9, v10 x ru/uk/de/it/nl; v10 also pl/fr)", async () => {
   const { existsSync } = await import("node:fs");
   const root = new URL("../../public", import.meta.url).pathname;
   for (const version of ["2026-11-v8", "2026-12-v9", "2026-12-v10"])
-    for (const lang of ["ru", "uk", "de", "it", "nl"]) assert.ok(existsSync(root + translationPdfPath(version, lang)), `${version} ${lang}`);
+    for (const lang of ["ru", "uk", "de", "it", "nl", ...(version === "2026-12-v10" ? ["pl", "fr"] : [])]) assert.ok(existsSync(root + translationPdfPath(version, lang)), `${version} ${lang}`);
 });

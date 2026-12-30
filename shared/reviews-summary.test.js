@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { REVIEWS, REVIEWS_AVERAGE, REVIEWS_COUNT } from "../src/data/reviews.ts";
 import { YESCAPA_RATING } from "./yescapa-rating.js";
 
-const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
+const LANGS = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 
 test("the line above the reviews matches the reviews themselves, in every language", () => {
   for (const l of LANGS) {

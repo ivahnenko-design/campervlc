@@ -10,6 +10,8 @@ const T = {
   de: [(c) => `${c} ist dein Anmeldecode für Camper Retreat`, (c) => `<p>Dein Code für die Anmeldung auf campervlc.com:</p><p style="font-size:26px;letter-spacing:4px"><strong>${c}</strong></p><p>Er gilt 10 Minuten. Wenn du ihn nicht angefordert hast, ignoriere diese E-Mail.</p>`],
   it: [(c) => `${c} è il tuo codice di accesso a Camper Retreat`, (c) => `<p>Il tuo codice per accedere a campervlc.com:</p><p style="font-size:26px;letter-spacing:4px"><strong>${c}</strong></p><p>Vale 10 minuti. Se non l'hai richiesto, ignora questa email.</p>`],
   nl: [(c) => `${c} is je inlogcode voor Camper Retreat`, (c) => `<p>Je code om in te loggen op campervlc.com:</p><p style="font-size:26px;letter-spacing:4px"><strong>${c}</strong></p><p>Hij is 10 minuten geldig. Heb je hem niet aangevraagd, negeer dan deze e-mail.</p>`],
+  pl: [(c) => `${c} to Twój kod dostępu do Camper Retreat`, (c) => `<p>Twój kod do logowania na campervlc.com:</p><p style="font-size:26px;letter-spacing:4px"><strong>${c}</strong></p><p>Ważny przez 10 minut. Jeśli to nie Ty prosisz o kod, zignoruj tę wiadomość.</p>`],
+  fr: [(c) => `${c} est votre code d'accès à Camper Retreat`, (c) => `<p>Votre code pour vous connecter à campervlc.com :</p><p style="font-size:26px;letter-spacing:4px"><strong>${c}</strong></p><p>Valable 10 minutes. Si vous ne l'avez pas demandé, ignorez cet email.</p>`],
 };
 
 export async function sendLoginCodeEmail(email, code, lang, { send = postToResend } = {}) {

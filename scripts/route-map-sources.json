@@ -105,6 +105,8 @@
      "de": "Kostenlos, mit Wasser und Entsorgung. Gute Nacht vor den Bergen.",
      "it": "Gratis, con acqua e scarico. Una buona notte prima della montagna.",
      "nl": "Gratis, met water en loospunt. Goede nacht vóór de bergen.",
+     "pl": "Bezpłatnie, z wodą i zrzutem ścieków. Dobry nocleg przed górami.",
+     "fr": "Gratuit, avec eau et vidange. Une bonne nuit avant la montagne.",
      "ru": "Бесплатно, вода и слив. Удобная ночёвка перед горами.",
      "uk": "Безкоштовно, вода і злив. Зручна ночівля перед горами."
     },
@@ -125,6 +127,8 @@
      "de": "Ehemaliges Salzbergwerk, Führung durch die Stollen.",
      "it": "Antica miniera di sale, visita guidata nelle gallerie.",
      "nl": "Voormalige zoutmijn, rondleiding door de gangen.",
+     "pl": "Dawna kopalnia soli, zwiedzanie korytarzy z przewodnikiem.",
+     "fr": "Ancienne mine de sel, visite guidée des galeries.",
      "ru": "Бывшая соляная шахта, экскурсия по галереям с гидом.",
      "uk": "Колишня соляна шахта, екскурсія галереями з гідом."
     },
@@ -143,6 +147,8 @@
      "de": "Kostenpflichtig, mit Entsorgung. Zentrum und Kathedrale sind zu Fuß erreichbar.",
      "it": "A pagamento, con scarico. Centro e cattedrale a due passi.",
      "nl": "Betaald, met loospunt. Centrum en kathedraal op loopafstand.",
+     "pl": "Płatny, ze zrzutem ścieków. Do centrum i katedry dojdziesz spacerem.",
+     "fr": "Payant, avec vidange. Le centre et la cathédrale sont accessibles à pied.",
      "ru": "Платная, со сливом. До центра и собора пешком.",
      "uk": "Платна, зі зливом. До центру й собору пішки."
     },
@@ -161,6 +167,8 @@
      "de": "Zugelassener Campingplatz direkt in der Hauptstadt, ganzjährig geöffnet.",
      "it": "Campeggio autorizzato nella capitale stessa, aperto tutto l'anno.",
      "nl": "Toegestane camping in de hoofdstad zelf, het hele jaar open.",
+     "pl": "Legalny kemping w samej stolicy, otwarty przez cały rok.",
+     "fr": "Camping autorisé dans la capitale même, ouvert toute l'année.",
      "ru": "Разрешённый кемпинг в самой столице, открыт круглый год.",
      "uk": "Дозволений кемпінг у самій столиці, відкритий цілий рік."
     },
@@ -178,6 +186,8 @@
      "de": "Thermalbad mit warmen Außenlagunen.",
      "it": "Centro termale con lagune di acqua calda all'aperto.",
      "nl": "Thermaal centrum met warme buitenlagunes.",
+     "pl": "Centrum termalne z basenami ciepłej wody na świeżym powietrzu.",
+     "fr": "Centre thermal avec des bassins d'eau chaude en plein air.",
      "ru": "Термальный центр с горячими лагунами под открытым небом.",
      "uk": "Термальний центр із гарячими лагунами просто неба."
     },
@@ -195,6 +205,8 @@
      "de": "2.408 m, der höchste Straßenpass der Pyrenäen.",
      "it": "2.408 m, il valico stradale più alto dei Pirenei.",
      "nl": "2.408 m, de hoogste bergpas met een weg in de Pyreneeën.",
+     "pl": "2 408 m, najwyższa przełęcz drogowa w Pirenejach.",
+     "fr": "2 408 m, le plus haut col routier des Pyrénées.",
      "ru": "2408 м, самый высокий автомобильный перевал Пиренеев.",
      "uk": "2408 м, найвищий автомобільний перевал Піренеїв."
     },
@@ -212,6 +224,8 @@
      "de": "Öffentliches Thermalbecken auf dem Platz: Füße baden, kostenlos.",
      "it": "Vasca pubblica di acqua termale in piazza: piedi a mollo, gratis.",
      "nl": "Openbaar bronwaterbassin op het plein: gratis voetenbad.",
+     "pl": "Publiczny basen z wodą termalną na placu: moczenie nóg za darmo.",
+     "fr": "Bassin public d'eau thermale sur la place : bain de pieds gratuit.",
      "ru": "Общественный бассейн с термальной водой на площади: можно погреть ноги бесплатно.",
      "uk": "Громадський басейн із термальною водою на площі: можна погріти ноги безкоштовно."
     },
@@ -229,6 +243,8 @@
      "de": "Kostenlos, mit Entsorgung, unterhalb der Burg von Foix.",
      "it": "Gratis, con scarico, sotto il castello di Foix.",
      "nl": "Gratis, met loospunt, onder het kasteel van Foix.",
+     "pl": "Bezpłatnie, ze zrzutem ścieków, pod zamkiem w Foix.",
+     "fr": "Gratuit, avec vidange, au pied du château de Foix.",
      "ru": "Бесплатно, со сливом, под замком Фуа.",
      "uk": "Безкоштовно, зі зливом, під замком Фуа."
     },
@@ -246,6 +262,8 @@
      "de": "Kostenpflichtig, ganzjährig geöffnet. Zur Festung eine Viertelstunde zu Fuß.",
      "it": "A pagamento, aperta tutto l'anno. La cittadella è a un quarto d'ora a piedi.",
      "nl": "Betaald, het hele jaar open. De citadel ligt op een kwartier lopen.",
+     "pl": "Płatny, otwarty przez cały rok. Do cytadeli jest kwadrans pieszo.",
+     "fr": "Payant, ouvert toute l'année. La citadelle est à un quart d'heure à pied.",
      "ru": "Платная, открыта круглый год. До крепости четверть часа пешком.",
      "uk": "Платна, відкрита цілий рік. До фортеці чверть години пішки."
     },
@@ -263,6 +281,8 @@
      "de": "Städtischer Stellplatz oberhalb des Ortes: 15 € pro 24 h von November bis März, sonst 20 €.",
      "it": "Area comunale sopra il paese: 15 € per 24 h da novembre a marzo, 20 € nel resto dell'anno.",
      "nl": "Gemeentelijke camperplaats boven het dorp: €15 per 24 uur van november tot en met maart, anders €20.",
+     "pl": "Gminny kamperpark nad miasteczkiem: 15 € za 24 h od listopada do marca, 20 € przez resztę roku.",
+     "fr": "Aire municipale au-dessus du village : 15 € les 24 h de novembre à mars, 20 € le reste de l'année.",
      "ru": "Муниципальная стоянка над городом: 15 € за 24 ч с ноября по март, 20 € в остальное время.",
      "uk": "Муніципальна стоянка над містом: 15 € за 24 год з листопада по березень, 20 € в інший час."
     },
@@ -280,6 +300,8 @@
      "de": "Römisches Amphitheater aus dem 2. Jahrhundert am Meer.",
      "it": "Anfiteatro romano del II secolo sul mare.",
      "nl": "Romeins amfitheater uit de 2e eeuw aan zee.",
+     "pl": "Rzymski amfiteatr z II wieku nad morzem.",
+     "fr": "Amphithéâtre romain du IIe siècle au bord de la mer.",
      "ru": "Римский амфитеатр II века у самого моря.",
      "uk": "Римський амфітеатр II століття біля самого моря."
     },

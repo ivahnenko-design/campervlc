@@ -1,0 +1,1743 @@
+{
+  "ui": {
+    "label": "Guides",
+    "allGuides": "Tous les guides",
+    "updated": "Mis à jour",
+    "faqTitle": "Questions fréquentes",
+    "moreGuides": "Plus de guides",
+    "routes": "Itinéraires en camping-car depuis Valence",
+    "breadcrumbHome": "Accueil",
+    "book": "Réserver maintenant",
+    "indexTitle": "Guides pour louer un camping-car à Valence",
+    "indexDescription": "Conditions, prix par saison, meilleure période et équipement de notre camping-car McLouis pour 5 personnes à Valence.",
+    "calTitle": "Calendrier des saisons 2027",
+    "calLow": "Basse",
+    "calMid": "Moyenne",
+    "calHigh": "Haute",
+    "calPeak": "Très haute",
+    "calPerNight": "par nuit + TVA",
+    "calMin": "min. {{n}} nuits",
+    "calDiscounts": "Remises : −5 % à partir de 7 nuits · −10 % à partir de 14 nuits · −2 % pour le paiement anticipé de 100 %",
+    "calLink": "Voir le calendrier des saisons 2027"
+  },
+  "guides": {
+    "alquilar-autocaravana-valencia": {
+      "metaTitle": "Prix location camping-car Valence : combien ça coûte et caution",
+      "metaDescription": "Prix de la location de camping-cars à Valence : de 99 à 185 € par nuit, exemples avec TVA, ce qui est inclus, caution de 900 €, kilomètres et annulation.",
+      "h1": "Combien coûte la location d'un camping-car à Valence : prix, conditions et caution",
+      "heroImage": "OWN-alquilar",
+      "intro": "Louer notre camping-car McLouis Yearling 89G pour 5 personnes à Valence coûte de 99 à 185 € par nuit plus TVA, selon la saison. Une semaine en février 2027 revient à 840 € avec TVA si vous payez tout à la réservation. Vous trouverez ci-dessous qui peut le conduire, ce que comprend le prix, comment fonctionne la caution et ce qui se passe si vous changez de plans.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Ce qu'il faut pour louer",
+          "paragraphs": [
+            "Pour louer le camping-car, le permis de conduire normal (catégorie B) suffit ; aucun permis spécial n'est nécessaire."
+          ],
+          "list": [
+            "Âge minimum de 25 ans pour le titulaire et pour chaque conducteur supplémentaire.",
+            "Permis de conduire de catégorie B depuis plus de 2 ans. Si vous ne résidez pas dans l'UE, le permis international en plus.",
+            "Une carte bancaire pour payer la réservation en ligne et une carte de crédit ou de débit à votre nom pour la caution de 900 €. Les cartes prépayées et les cartes virtuelles à usage unique ne sont pas acceptées.",
+            "Prise en charge et restitution au Camí del Ribàs, 23, Valence."
+          ]
+        },
+        {
+          "h2": "Caravane ou camping-car ?",
+          "paragraphs": [
+            "Si vous cherchez une caravane à Valence, un camping-car vous conviendra peut-être mieux. Une caravane est une remorque : il faut une voiture avec attelage et, selon le poids, un autre permis. Un camping-car a son propre moteur et se conduit avec le permis B, comme une grande voiture. Le nôtre est un camping-car : ni voiture ni attelage ne sont nécessaires."
+          ]
+        },
+        {
+          "h2": "Prix par nuit selon la saison",
+          "paragraphs": [
+            "Le prix dépend de la saison. Voici les prix par nuit, hors TVA (21 % s'ajoutent), avec la durée minimale de chaque saison :",
+            "Au prix des nuits s'ajoute un ménage final obligatoire de 50 € + TVA (60,50 €). Les dates exactes de chaque saison se voient dans le calendrier de réservation : août et Noël sont en très haute saison, juin et juillet en haute saison, et la période de fin octobre à début décembre et de janvier à mi-mars en basse saison."
+          ],
+          "list": [
+            "Basse saison : 99 € par nuit, minimum 3 nuits.",
+            "Moyenne saison : 125 € par nuit, minimum 3 nuits.",
+            "Haute saison : 155 € par nuit, minimum 4 nuits.",
+            "Très haute saison (Noël et août) : 185 € par nuit, minimum 5 nuits."
+          ]
+        },
+        {
+          "h2": "Remises",
+          "paragraphs": [
+            "Les 5 % et les 10 % ne se cumulent pas entre eux ; chacun se combine avec les autres remises :"
+          ],
+          "list": [
+            "5 % de remise à partir de 7 nuits et 10 % à partir de 14 nuits.",
+            "2 % supplémentaires si vous payez 100 % de la réservation au moment de réserver.",
+            "Codes promo ponctuels, à appliquer dans le calculateur avant de payer."
+          ]
+        },
+        {
+          "h2": "Quatre exemples de prix avec TVA",
+          "paragraphs": [
+            "7 nuits en février 2027 (basse saison), en payant 100 % à la réservation : 840 € TVA incluse, environ 120 € par nuit. Le prix comprend le ménage final de 50 € + TVA et les remises de 5 % pour la durée et de 2 % pour le paiement complet.",
+            "7 nuits en juillet 2027 (haute saison), en payant 50 % à la réservation : 1 308 € TVA incluse, dont 654 € se paient à la réservation et le reste à la prise en charge du camping-car.",
+            "5 nuits en août 2027 (très haute saison, la durée minimale), en payant 50 % à la réservation : 1 180 € TVA incluse, 590 € à la réservation et 590 € à la prise en charge. Cela correspond à 925 € de nuits et 50 € de ménage, plus TVA.",
+            "14 nuits en mai 2027 (moyenne saison) avec l'option de 200 km par nuit, en payant 100 % à la réservation : 2 259 € TVA incluse, environ 161 € par nuit. Le prix comprend la remise long séjour de 10 %, les 280 € de l'option de kilométrage, le ménage et les 2 % pour le paiement complet. Les totaux exacts pour vos dates apparaissent dans le calculateur de réservation."
+          ]
+        },
+        {
+          "h2": "Ce que comprend le prix",
+          "paragraphs": [
+            "Le total avec TVA affiché par le calculateur comprend :"
+          ],
+          "list": [
+            "Assurance tous risques avec franchise de 900 € par déclaration de sinistre.",
+            "100 km par nuit de location.",
+            "Garantie de mobilité du constructeur du châssis.",
+            "Deux bouteilles de gaz et des capsules pour les WC chimiques.",
+            "Stationnement gratuit de votre voiture dans nos locaux pendant la location.",
+            "Table et chaises de camping, trois chaises de plage, parasol et store, Smart TV, vaisselle et ustensiles de cuisine, oreillers et couvertures."
+          ]
+        },
+        {
+          "h2": "Kilomètres, carburant et options",
+          "paragraphs": [
+            "Chaque nuit comprend 100 km. Si vous prévoyez d'en faire plus, vous pouvez ajouter 200 km par nuit (20 € + TVA = 24,20 € par nuit) ou le kilométrage illimité (40 € + TVA = 48,40 € par nuit). Les kilomètres au-delà du forfait choisi coûtent 0,30 € chacun.",
+            "Le camping-car est remis avec le plein et se rend de même. Il se rend aussi propre à l'intérieur, avec les eaux grises et la cassette WC vidées et le réservoir d'eau propre plein.",
+            "Dans le calculateur, vous pouvez ajouter des options par réservation : vélo (90 € + TVA = 108,90 €), planche de paddle (90 € + TVA = 108,90 €), conducteur supplémentaire (50 € + TVA = 60,50 €), linge de lit (20 € + TVA = 24,20 €), serviettes (15 € + TVA = 18,15 €) et barbecue (15 € + TVA = 18,15 €)."
+          ]
+        },
+        {
+          "h2": "Caution et assurance",
+          "paragraphs": [
+            "La caution est de 900 €. Avant la remise, elle est bloquée (préautorisation) ou débitée sur une carte de crédit ou de débit au nom du titulaire de la réservation, qui doit être présent. Les cartes prépayées et les cartes virtuelles à usage unique ne sont pas acceptées. Après avoir contrôlé le camping-car, nous libérons la caution dans un délai maximum de 7 jours ouvrables à compter de la restitution s'il revient dans le même état qu'à la remise. L'assurance est tous risques avec une franchise de 900 € par déclaration de sinistre. Chaque choc, bris ou détérioration distincts compte comme une déclaration : si un accident en cause deux, vous payez deux franchises. Vous payez à part les dommages que l'assurance ne couvre pas, ceux causés par une négligence grave et l'immobilisation du véhicule (articles 11.3, 11.4 et 11.7 des conditions)."
+          ]
+        },
+        {
+          "h2": "Comment réserver et payer",
+          "paragraphs": [
+            "Choisissez les dates et les heures de prise en charge et de restitution dans le calendrier de campervlc.com, ajoutez les options et payez par carte. Vous pouvez payer 50 % à la réservation et le reste à la prise en charge, ou 100 % avec 2 % de remise. Vous recevrez par email la confirmation avec votre numéro de réservation.",
+            "Avec ce numéro et votre email, vous pouvez changer les dates ou ajouter des options sur la page de gestion de la réservation, jusqu'à 48 heures avant la remise."
+          ]
+        },
+        {
+          "h2": "Annulation",
+          "paragraphs": [
+            "Vous pouvez annuler gratuitement dans les 24 heures qui suivent la réservation s'il reste plus de 7 jours avant la remise. Ensuite, le montant que nous retenons dépend du délai :"
+          ],
+          "list": [
+            "Plus de 30 jours avant la remise : 10 %.",
+            "Entre 30 et 15 jours : 30 %.",
+            "Entre 14 et 7 jours : 50 %.",
+            "Moins de 7 jours ou non-présentation : 100 %."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Combien coûte la location d'un camping-car pour une semaine ?",
+          "a": "Si vous payez tout à la réservation, 7 nuits reviennent à 840 € avec TVA en basse saison et à 1 281 € en haute saison. Les deux prix comprennent le ménage de 50 € + TVA, la remise de 5 % pour un séjour de 7 nuits et les 2 % pour le paiement complet."
+        },
+        {
+          "q": "Le prix comprend-il la TVA et l'assurance ?",
+          "a": "Les prix par nuit sont affichés hors TVA (21 %), et le calculateur vous donne le total avec TVA avant de payer. L'assurance tous risques avec franchise de 900 € par déclaration de sinistre est incluse, tout comme 100 km par nuit, le gaz et la vaisselle."
+        },
+        {
+          "q": "Combien coûtent les kilomètres en plus ?",
+          "a": "Chaque nuit comprend 100 km. Vous pouvez prendre 200 km par nuit pour 20 € + TVA (24,20 €) par nuit ou le kilométrage illimité pour 40 € + TVA (48,40 €) par nuit. Sans option, chaque kilomètre au-delà du forfait inclus coûte 0,30 €."
+        },
+        {
+          "q": "La caution s'ajoute-t-elle au prix ?",
+          "a": "Non. La caution de 900 € est bloquée ou débitée sur la carte avant la remise et elle est rendue dans un délai maximum de 7 jours ouvrables si le camping-car revient dans le même état."
+        },
+        {
+          "q": "De quel permis ai-je besoin pour conduire le camping-car ?",
+          "a": "Le permis B normal, depuis plus de 2 ans, et un âge minimum de 25 ans. Si vous ne résidez pas dans l'UE, le permis international aussi. Le camping-car mesure 3,30 m de haut, il vaut donc mieux vérifier la hauteur des parkings et des tunnels."
+        },
+        {
+          "q": "Combien de personnes peut-il accueillir ?",
+          "a": "Il a 5 places carte grise et 5 couchages, et une charge maximale de 500 kg pour les passagers et les bagages."
+        },
+        {
+          "q": "Puis-je voyager avec mon chien ?",
+          "a": "Oui. Les animaux voyagent avec un supplément de 50 € + TVA (60,50 €) par réservation. Si, à la restitution, il y a une odeur de tabac ou d'animaux qui exige un traitement spécial, le coût réel est facturé, avec un maximum de 300 €."
+        },
+        {
+          "q": "Que se passe-t-il si je rends le camping-car plus tard ?",
+          "a": "Si, à la réservation, vous choisissez de le rendre plus tard que l'heure de prise en charge, vous payez un supplément : jusqu'à 6 heures de plus, 50 % d'une journée de location ; plus de 6 heures, une journée complète. Après l'heure convenue, vous avez 60 minutes de tolérance sans frais. Au-delà, un retard non convenu coûte 50 € par heure, prévenez-nous donc toujours."
+        },
+        {
+          "q": "Comment paie-t-on ?",
+          "a": "La réservation se paie en ligne par carte via Stripe : 50 % à la réservation et le reste à la prise en charge, ou 100 % avec 2 % de remise. La caution de 900 € est bloquée ou débitée avant la remise sur une carte de crédit ou de débit à votre nom."
+        }
+      ],
+      "cta": {
+        "text": "Consultez le prix exact pour vos dates et réservez en quelques minutes.",
+        "button": "Voir les disponibilités et réserver"
+      }
+    },
+    "mejor-epoca-autocaravana-valencia": {
+      "metaTitle": "Location camping-car Valence : meilleure période et prix 2027",
+      "metaDescription": "Quand louer un camping-car à Valence : basse, moyenne, haute et très haute saison 2027, prix par nuit, durée minimale, Fallas, Semaine sainte et été.",
+      "h1": "Meilleure période pour voyager en camping-car à Valence : saisons et prix 2027",
+      "heroImage": "OWN-temporadas",
+      "intro": "En 2027, la nuit dans notre camping-car coûte de 99 € en basse saison à 185 € en août et à Noël, plus TVA, avec un minimum de 3 à 5 nuits. Vous trouverez ci-dessous les dates de chaque saison et combien de temps à l'avance réserver.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Une destination pour toute l'année",
+          "paragraphs": [
+            "Sur la côte valencienne, l'hiver est doux et l'été, chaud et humide. Au printemps et en automne, on dort bien sans climatisation. Le chauffage au gaz fonctionne partout ; la climatisation de la cellule, uniquement avec le camping-car branché sur le secteur, dans un camping ou sur une aire avec prise."
+          ]
+        },
+        {
+          "h2": "Basse saison (99 € par nuit, minimum 3 nuits)",
+          "paragraphs": [
+            "C'est la saison la moins chère : 99 € par nuit, contre 155 € en haute saison, et il y a peu de monde sur les plages et les aires de service. En 2027, elle couvre ces dates :"
+          ],
+          "list": [
+            "Du 7 au 21 janvier.",
+            "Du 25 janvier au 14 mars.",
+            "Du 22 au 24 mars.",
+            "Du 19 au 28 octobre.",
+            "Du 2 novembre au 2 décembre."
+          ]
+        },
+        {
+          "h2": "Moyenne saison (125 € par nuit, minimum 3 nuits)",
+          "paragraphs": [
+            "Elle couvre le printemps, la fin de l'été et quelques jours de décembre. Dates 2027 :"
+          ],
+          "list": [
+            "Du 6 au 28 avril.",
+            "Du 4 au 31 mai.",
+            "Du 13 septembre au 7 octobre.",
+            "Du 9 au 21 décembre."
+          ]
+        },
+        {
+          "h2": "Haute saison (155 € par nuit, minimum 4 nuits)",
+          "paragraphs": [
+            "Elle comprend l'été ainsi que les fêtes et les ponts les plus demandés. Dates 2027 :"
+          ],
+          "list": [
+            "Du 22 au 24 janvier (pont de San Vicente Mártir).",
+            "Du 15 au 21 mars (Fallas).",
+            "Du 25 mars au 5 avril (Semaine sainte).",
+            "Du 29 avril au 3 mai.",
+            "Du 1er juin au 31 juillet.",
+            "Du 1er au 12 septembre.",
+            "Du 8 au 18 octobre (pont d'octobre).",
+            "Du 29 octobre au 1er novembre.",
+            "Du 3 au 8 décembre."
+          ]
+        },
+        {
+          "h2": "Très haute saison (185 € par nuit, minimum 5 nuits)",
+          "paragraphs": [
+            "Ce sont les dates les plus demandées :"
+          ],
+          "list": [
+            "Du 22 décembre au 6 janvier (Noël et Nouvel An).",
+            "Tout le mois d'août."
+          ]
+        },
+        {
+          "h2": "Conseils pour choisir la date",
+          "paragraphs": [
+            "Les prix sont par nuit et 21 % de TVA s'y ajoutent. Si vous avez le choix, évitez les ponts et l'été : en février, la nuit coûte 99 € et en août, 185 €. Si vous voulez la plage sans le prix de l'été, choisissez du 13 septembre au 7 octobre, à 125 €. Les séjours de 7 nuits ou plus ont 5 % de remise, ceux de 14 nuits ou plus 10 %, et payer 100 % à la réservation ajoute encore 2 %.",
+            "Pour les Fallas, la Semaine sainte, le pont d'octobre et août, réservez 3 ou 4 mois à l'avance. La disponibilité réelle est dans le calendrier de réservation de campervlc.com, et les idées de voyage dans [nos itinéraires en camping-car depuis Valence](/rutas)."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quand est-il moins cher de louer un camping-car à Valence ?",
+          "a": "En basse saison (99 € par nuit en 2027) : janvier, février et une grande partie de mars, fin octobre et novembre. De plus, les séjours de 7 et 14 nuits bénéficient de remises de 5 % et de 10 %."
+        },
+        {
+          "q": "Combien de temps à l'avance faut-il réserver ?",
+          "a": "Pour les Fallas, la Semaine sainte, août et les ponts, 3 ou 4 mois à l'avance. Le reste de l'année, vous pouvez réserver jusqu'à 24 heures avant la prise en charge, si les dates sont libres."
+        },
+        {
+          "q": "Les saisons sont-elles les mêmes chaque année ?",
+          "a": "Non. Les dates de ce calendrier sont celles de 2027 et suivent les jours fériés et les ponts officiels de Valence, qui changent chaque année. Le calculateur de réservation affiche toujours le prix exact pour vos dates."
+        }
+      ],
+      "cta": {
+        "text": "Choisissez vos dates et regardez le prix exact avant de payer.",
+        "button": "Voir le calendrier de réservation"
+      }
+    },
+    "autocaravana-5-plazas-valencia": {
+      "metaTitle": "Location camping-car 5 places Valence : douche et clim",
+      "metaDescription": "Location du camping-car McLouis Yearling 89G à Valence : 5 places, climatisation, chauffage, douche, WC, réfrigérateur avec congélateur et Smart TV inclus.",
+      "h1": "Camping-car 5 places avec douche et climatisation à Valence, animaux acceptés",
+      "heroImage": "OWN-interior",
+      "intro": "Nous louons à Valence un McLouis Yearling 89G de 2024 sur Renault Master : 5 places carte grise et 5 couchages, douche, WC, climatisation et chauffage. Il coûte de 99 à 185 € par nuit plus TVA, selon la saison.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Données du véhicule",
+          "paragraphs": [],
+          "list": [
+            "Modèle : McLouis Yearling 89G sur Renault Master 2.3 dCi de 163 ch (2024), diesel, boîte manuelle.",
+            "5 places carte grise et 5 couchages.",
+            "Dimensions : 7,48 m de long, 2,35 m de large et 3,30 m de haut. Charge maximale (passagers et bagages) : 500 kg.",
+            "Climatisation, chauffage, réfrigérateur avec congélateur, eau chaude, douche et WC.",
+            "Panneau solaire et batterie de 100 Ah.",
+            "Smart TV de 24 pouces.",
+            "Réservoirs d'eau propre et d'eaux grises de 100 l chacun.",
+            "Caméra de recul."
+          ]
+        },
+        {
+          "h2": "Cuisine et ustensiles",
+          "paragraphs": [
+            "La vaisselle et les ustensiles de cuisine sont inclus dans le prix : assiettes, verres, tasses à café, cuillères et petites cuillères, fourchettes, couteaux de table, de cuisine et à dents, planche à découper en bois, spatules, 3 poêles, casserole moyenne, marmite avec couvercle en verre, saladier, tire-bouchon et cafetière italienne."
+          ]
+        },
+        {
+          "h2": "Dormir",
+          "paragraphs": [
+            "Trois lits : un lit double fixe à l'arrière de 190 × 150 cm, qui reste fait ; un lit double électrique de 190 × 123 cm, qui descend du plafond dans le salon, et un lit simple convertible de 216 × 92 cm. Oreillers et couvertures inclus. Si vous voulez du linge de lit, vous pouvez l'ajouter à la réservation pour 20 € + TVA (24,20 €) ; les serviettes de bain, pour 15 € + TVA (18,15 €)."
+          ]
+        },
+        {
+          "h2": "4, 5 ou 6 places : pour combien de personnes convient-il",
+          "paragraphs": [
+            "Le camping-car a 5 places carte grise et 5 couchages : il convient à 4 ou 5 personnes. Pas à 6, car il n'a que 5 sièges avec ceinture. À 4, les deux lits doubles suffisent et il n'est pas nécessaire d'installer le lit simple. À 5, tenez compte de la charge maximale : 500 kg pour les passagers et les bagages."
+          ]
+        },
+        {
+          "h2": "Équipement extérieur",
+          "paragraphs": [
+            "Deux tables pliantes et quatre chaises de camping, trois chaises de plage, parasol et store. Vous pouvez ajouter, par réservation, un vélo (90 € + TVA), une planche de paddle (90 € + TVA) et un barbecue (15 € + TVA)."
+          ]
+        },
+        {
+          "h2": "Tout est inclus pour commencer",
+          "paragraphs": [
+            "Deux bouteilles de gaz pour le réfrigérateur, le chauffage, l'eau chaude et la cuisinière à gaz, et des capsules pour les WC chimiques. Kit de bienvenue avec papier toilette, café et savon. 100 km par nuit inclus et stationnement gratuit de votre voiture dans nos locaux pendant la location."
+          ]
+        },
+        {
+          "h2": "Animaux acceptés et voyages en famille",
+          "paragraphs": [
+            "Les animaux voyagent avec un supplément de 50 € + TVA (60,50 €) par réservation. Si vous voyagez avec des enfants, demandez le siège enfant à la réservation : il est gratuit."
+          ]
+        },
+        {
+          "h2": "Prise en charge et premiers pas",
+          "paragraphs": [
+            "La prise en charge et la restitution se font au Camí del Ribàs, 23, Valence. À la remise, nous signons le contrat et le procès-verbal avec l'état du camping-car et nous vous expliquons tous les équipements ; prévoyez 1 heure au total. Si vous avez des questions, vous pouvez nous écrire par WhatsApp."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Peut-on dormir à 5 dans le camping-car ?",
+          "a": "Oui, il a 5 couchages et 5 places carte grise. La charge maximale pour les passagers et les bagages est de 500 kg."
+        },
+        {
+          "q": "A-t-il une douche et des WC ?",
+          "a": "Oui : douche avec eau chaude et WC à cassette. Il se rend avec la cassette vidée et propre."
+        },
+        {
+          "q": "A-t-il la climatisation et le chauffage ?",
+          "a": "Oui, le camping-car a la climatisation et le chauffage, ainsi qu'un réfrigérateur avec congélateur. Le chauffage au gaz fonctionne partout ; la climatisation de la cellule, uniquement avec le camping-car branché sur 230 V, dans un camping ou sur une aire avec prise."
+        },
+        {
+          "q": "Les animaux sont-ils acceptés ?",
+          "a": "Oui. Les animaux sont les bienvenus, avec un supplément de 50 € + TVA (60,50 €) par réservation."
+        }
+      ],
+      "cta": {
+        "text": "Réservez le camping-car et vérifiez le prix exact pour vos dates.",
+        "button": "Voir les disponibilités et réserver"
+      }
+    },
+    "paises-autocaravana-alquiler": {
+      "metaTitle": "Camping-car de location : pays autorisés et interdits",
+      "metaDescription": "Avec notre camping-car de Valence : Portugal, France et 27 autres pays avec un accord écrit. Assurance, ferries, vignettes et pourquoi le Maroc est exclu.",
+      "h1": "Dans quels pays voyager avec un camping-car de location depuis Valence",
+      "heroImage": "H-1",
+      "intro": "Presque tous les clients nous posent la même question avant de réserver : peuvent-ils passer au Portugal, monter en France ou descendre au Maroc avec le camping-car ? Voici la réponse complète, tirée du contrat de location (articles 7.1 à 7.4), avec ce qu'il faut savoir dans chaque pays sur les péages, les vignettes et les zones à faibles émissions. Notre camping-car est un McLouis Yearling 89G sur Renault Master de 2024, diesel, de 3,30 m de haut et 5 places. Il se conduit avec le permis B : pour les péages et les vignettes, il compte donc comme un véhicule jusqu'à 3,5 t.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Comment ça marche : l'Espagne par défaut et 29 pays avec accord écrit",
+          "image": "ES-1",
+          "paragraphs": [
+            "Sans aucune démarche, le camping-car ne peut circuler qu'en Espagne (article 7.1). Pour sortir du pays, il vous faut une autorisation écrite préalable du propriétaire.",
+            "Demandez-la à la réservation ou, au plus tard, avant de partir, par WhatsApp (+34 624 038 085) ou par email (camper.retreat.alicante@gmail.com). Indiquez les pays, les dates approximatives et si vous comptez prendre un ferry. Nous vous envoyons l'autorisation par écrit et vous la gardez dans le camping-car avec le contrat.",
+            "Pour les longs voyages, vérifiez le kilométrage : chaque nuit comprend 100 km, et dans le calculateur de réservation vous pouvez ajouter 200 km par nuit ou le kilométrage illimité. Avec l'autorisation, vous pouvez voyager dans ces 29 pays (article 7.2) :"
+          ],
+          "list": [
+            "Europe du Sud : Portugal, France, Andorre, Italie, Malte, Grèce et Chypre.",
+            "Europe centrale : Allemagne, Suisse, Autriche, Belgique, Pays-Bas et Luxembourg.",
+            "Europe du Nord : Danemark, Suède, Norvège, Finlande et Islande.",
+            "Pays baltes et Europe de l'Est : Lituanie, Lettonie, Estonie, Pologne, République tchèque, Slovaquie et Hongrie.",
+            "Adriatique : Slovénie et Croatie.",
+            "Îles Britanniques : Grande-Bretagne et Irlande."
+          ]
+        },
+        {
+          "h2": "L'assurance hors d'Espagne",
+          "paragraphs": [
+            "Le camping-car a une assurance tous risques avec une franchise de 900 € par déclaration de sinistre (article 11.1). Selon notre police, la garantie des dommages propres ne s'applique qu'en Espagne, en Andorre et dans les pays de la Convention multilatérale de garantie que la police énumère. Ce sont les 29 pays de la liste.",
+            "Dans ces pays, l'immatriculation espagnole sert de preuve d'assurance et la carte verte n'est pas nécessaire. Gardez quand même toujours le certificat d'assurance, qui se trouve avec les documents du véhicule.",
+            "Hors de la zone autorisée, il n'y a pas de garantie des dommages propres. S'il arrive quelque chose là-bas, vous payez le dommage complet, sans la limite de la franchise (article 11.4.d)."
+          ]
+        },
+        {
+          "h2": "Ferries, ports et aéroports : l'article 7.4",
+          "paragraphs": [
+            "Embarquer le camping-car sur un ferry, un train ou tout autre transport exige une autorisation écrite préalable (articles 6.1.h et 7.4). De plus, l'assurance ne couvre ni les dommages propres ni l'incendie pendant le transport par mer ou par air. Du début de l'embarquement à la fin du débarquement, manœuvres dans le port comprises, vous payez tout dommage à son coût réel, sans la limite de la franchise.",
+            "Dans les ports et les aéroports, vous ne pouvez circuler que sur les accès et les parkings ouverts au public et sur le trajet d'embarquement autorisé. Les quais, zones de chargement, pistes et zones d'opérations sont interdits.",
+            "Cela vaut aussi pour les Baléares. Ces îles sont en Espagne, mais on y va en ferry : il vous faut la même autorisation et, pendant la traversée, la même exclusion d'assurance s'applique. Si l'île exige un permis d'accès pour les véhicules, comme Ibiza et Formentera, c'est à vous de le demander et de le payer, et les amendes en cas d'absence sont aussi à votre charge (article 7.4). Le train d'Eurotunnel, sous la Manche, exige lui aussi une autorisation écrite."
+          ]
+        },
+        {
+          "h2": "Péages, vignettes et frais qui arrivent plus tard",
+          "paragraphs": [
+            "Chaque pays fait payer les routes à sa façon : péage en cabine, péage électronique par plaque ou vignette pour une durée. Là où il y a une vignette, le camping-car entre dans la catégorie des véhicules jusqu'à 3,5 t. Achetez les vignettes sur le site officiel de chaque pays ; beaucoup de sites intermédiaires prennent une commission.",
+            "Certains péages et taxes urbaines arrivent des semaines plus tard au nom du propriétaire du véhicule. Selon le contrat, ces montants sont débités sur votre carte jusqu'à 12 mois après la location, toujours avec le justificatif (article 5.6). Payer à temps pendant le voyage vous évite des majorations.",
+            "Tenez compte aussi des limites du véhicule lui-même : 110 km/h au maximum même si la route permet plus, et aucun passage de moins de 3,30 m de haut (article 6.4)."
+          ]
+        },
+        {
+          "h2": "Portugal : péages électroniques",
+          "image": "PT-1",
+          "paragraphs": [
+            "C'est la destination qu'on nous demande le plus et la plus simple : depuis Valence, on y arrive par voie rapide en une longue journée de route.",
+            "Beaucoup d'autoroutes portugaises ont un péage électronique sans cabines : un portique lit la plaque. Avec une plaque espagnole, il faut associer une carte bancaire à la plaque (EasyToll) ou louer un boîtier Via Verde Visitors avant le premier tronçon. Le camping-car paie en classe 2.",
+            "Le contrat demande une chose précise pour le Portugal : au retour, vous devez pouvoir prouver que vous avez payé les péages. Sinon, les péages dus sont facturés, plus 50 € de frais de gestion (article 7.2). À la remise, nous bloquons en outre 100 € sur la carte en garantie des péages et nous les libérons quand vous prouvez le paiement. À voir : la côte atlantique, de l'Algarve à Lisbonne et Porto."
+          ]
+        },
+        {
+          "h2": "France : péage en classe 3 et vignette Crit'Air",
+          "image": "FR-1",
+          "paragraphs": [
+            "Les autoroutes françaises sont à péage en cabine. Les camping-cars de 3 m de haut ou plus paient en classe 3, et le nôtre mesure 3,30 m. Si vous n'avez pas de télépéage, utilisez les voies de paiement par carte équipées d'un gabarit de hauteur.",
+            "Pour entrer dans les zones à faibles émissions (ZFE) de villes comme Paris ou Lyon, il faut la vignette Crit'Air, à demander sur le site officiel certificat-air.gouv.fr. Un diesel de 2024 reçoit la Crit'Air 2. Du 1er novembre au 31 mars, les chaînes à neige sont obligatoires pour voyager en France : vous les louez avec la réservation pour 40 € + TVA par voyage.",
+            "À voir : les champs de lavande de Valensole, en Provence, qui fleurissent au début de l'été."
+          ]
+        },
+        {
+          "h2": "Andorre : pas d'autoroutes, mais une douane",
+          "image": "AD-2",
+          "paragraphs": [
+            "On y arrive par La Seu d'Urgell. En Andorre, il n'y a ni autoroutes ni vignette ; le tunnel d'Envalira, vers la France, est en revanche à péage.",
+            "L'Andorre n'est pas dans l'Union européenne, il y a donc une douane à l'entrée et au retour en Espagne, avec des limites d'achat pour le tabac et l'alcool. Les routes de montagne ont de longues descentes : descendez sur un petit rapport pour ne pas chauffer les freins. Du 1er novembre au 31 mars, les chaînes à neige sont obligatoires pour voyager en Andorre : vous les louez avec la réservation pour 40 € + TVA par voyage.",
+            "À voir : les télécabines et les montagnes de Grandvalira, en hiver comme en été."
+          ]
+        },
+        {
+          "h2": "Italie : autostrada en classe B et zones ZTL",
+          "image": "IT-4",
+          "paragraphs": [
+            "Les autoroutes italiennes sont à péage en cabine. Les véhicules à deux essieux de plus de 1,30 m de haut au-dessus de l'essieu avant paient en classe B, et c'est le cas du camping-car.",
+            "Au centre de presque toutes les villes, il y a des ZTL, zones à trafic limité surveillées par caméras. Si vous entrez sans permis, l'amende arrive des mois plus tard. Garez-vous à l'extérieur et entrez à pied ou en transports en commun.",
+            "À voir : Rome et le Colisée. Laissez le camping-car dans un camping en périphérie et entrez en métro ou en bus. C'est aussi des ports italiens que partent les ferries vers la Grèce et Malte."
+          ]
+        },
+        {
+          "h2": "Suisse : vignette annuelle obligatoire",
+          "image": "CH-3",
+          "paragraphs": [
+            "Pour utiliser les autoroutes suisses, il faut la vignette, qui n'existe qu'en version annuelle : 40 CHF pour les véhicules jusqu'à 3,5 t. Depuis 2023, il existe une e-vignette liée à la plaque, à acheter sur le site officiel via.admin.ch.",
+            "La Suisse n'est pas dans l'Union européenne : il y a une douane et on peut vous demander le contrat et l'autorisation. Les cols de montagne ont de fortes pentes ; utilisez le frein moteur dans les descentes.",
+            "À voir : les lacs et les cols alpins, plutôt en été, quand tous les cols sont ouverts."
+          ]
+        },
+        {
+          "h2": "Autriche : vignette et délai de 18 jours",
+          "image": "AT-4",
+          "paragraphs": [
+            "Les autoroutes et voies rapides autrichiennes exigent une vignette pour les véhicules jusqu'à 3,5 t. La vignette numérique est liée à la plaque et s'achète sur la boutique officielle d'ASFINAG, pour 1 jour, 10 jours, 2 mois ou un an.",
+            "Attention au délai : la vignette numérique de 2 mois ou annuelle achetée en ligne en tant que particulier ne devient valable que 18 jours après l'achat. Celles de 1 et 10 jours sont valables immédiatement. Certains tunnels et tronçons de montagne ont un péage à part.",
+            "À voir : Vienne et son Opéra d'État."
+          ]
+        },
+        {
+          "h2": "Allemagne : autobahn sans péage et vignette verte",
+          "image": "DE-2",
+          "paragraphs": [
+            "Pour les véhicules jusqu'à 3,5 t, il n'y a ni péage ni vignette sur les autoroutes allemandes ; seuls les véhicules plus lourds paient le péage.",
+            "Environ 35 villes ont une zone environnementale (Umweltzone) et exigent la vignette verte (Umweltplakette), y compris pour les véhicules étrangers. Sans elle, l'amende est de 100 €. Demandez-nous si le camping-car l'a déjà ; sinon, elle se commande en ligne avant le voyage.",
+            "L'Allemagne est la porte vers le Danemark, la Pologne et la République tchèque, et elle a beaucoup d'aires de camping-car (Stellplätze) bien équipées. À voir : le château de Neuschwanstein, en Bavière, depuis le pont de Marie (Marienbrücke)."
+          ]
+        },
+        {
+          "h2": "Belgique : zones LEZ avec enregistrement préalable",
+          "image": "BE-1",
+          "paragraphs": [
+            "Les autoroutes belges n'ont pas de péage pour les véhicules jusqu'à 3,5 t.",
+            "Bruxelles, Anvers et Gand ont une zone de basses émissions (LEZ). Un diesel Euro 6 peut entrer, mais les véhicules étrangers doivent s'enregistrer avant, gratuitement. Bruxelles et la Flandre (Anvers et Gand) ont des registres séparés.",
+            "À voir : les canaux de Bruges, à parcourir plutôt à pied depuis un parking en périphérie."
+          ]
+        },
+        {
+          "h2": "Pays-Bas : pas de péage sur autoroute",
+          "image": "NL-1",
+          "paragraphs": [
+            "Aux Pays-Bas, il n'y a pas de péage sur les autoroutes. On ne paie que dans certains tunnels, comme celui de Westerschelde, en Zélande.",
+            "Plusieurs villes ont une zone environnementale (milieuzone) pour les anciens diesels ; le camping-car, diesel de 2024, respecte la norme Euro 6. Se garer au centre des villes est cher : utilisez les parkings P+R en périphérie.",
+            "À voir : les moulins de Kinderdijk, près de Rotterdam."
+          ]
+        },
+        {
+          "h2": "Luxembourg : pas de péages et gazole bon marché",
+          "image": "LU-1",
+          "paragraphs": [
+            "Le Luxembourg n'a ni péages ni vignette, et le gazole y coûte généralement moins cher que dans les pays voisins. C'est un bon endroit pour faire le plein.",
+            "À voir : le quartier du Grund, dans la partie basse de la capitale."
+          ]
+        },
+        {
+          "h2": "Danemark : ponts payants",
+          "image": "DK-2",
+          "paragraphs": [
+            "On y arrive par la route depuis l'Allemagne. Les autoroutes danoises n'ont pas de péage, mais les ponts du Grand Belt (Storebælt) et de l'Øresund, vers la Suède, si. Sur les deux, le camping-car paie selon sa longueur.",
+            "À voir : le port de Nyhavn, à Copenhague."
+          ]
+        },
+        {
+          "h2": "Suède : taxe de congestion à Stockholm et Göteborg",
+          "image": "SE-1",
+          "paragraphs": [
+            "Depuis le Danemark, on entre par le pont de l'Øresund, sans ferry. En Suède, il n'y a presque pas de péages routiers, mais Stockholm et Göteborg prélèvent une taxe de congestion par caméra. Avec une plaque étrangère, la facture est émise par Epass24 et arrive au propriétaire du véhicule, qui vous la répercute.",
+            "À voir : Gamla Stan, la vieille ville de Stockholm."
+          ]
+        },
+        {
+          "h2": "Norvège : AutoPASS et ferries des fjords",
+          "image": "NO-6",
+          "paragraphs": [
+            "Presque tous les péages norvégiens sont automatiques (AutoPASS) : une caméra lit la plaque. Enregistrez le camping-car sur Epass24 avant le voyage pour payer par carte et éviter que les factures arrivent ensuite au propriétaire.",
+            "Beaucoup d'itinéraires dans les fjords comprennent de courts ferries. Ils comptent comme des ferries au sens de l'article 7.4 : indiquez-les dans la demande d'autorisation et rappelez-vous que l'assurance ne couvre pas les dommages propres pendant la traversée.",
+            "La Norvège n'est pas dans l'Union européenne, il y a donc une douane. À voir : la route de l'Atlantique, entre Molde et Kristiansund."
+          ]
+        },
+        {
+          "h2": "Finlande : par la route ou en ferry",
+          "image": "FI-7",
+          "paragraphs": [
+            "La Finlande n'a pas de péages routiers. On y arrive par la route en contournant le golfe de Botnie par le nord de la Suède, ou en ferry depuis Stockholm ou Tallinn. Si vous choisissez le ferry, il vous faut l'autorisation de l'article 7.4.",
+            "C'est un très long voyage depuis Valence : calculez bien les kilomètres et pensez au kilométrage illimité. À voir : les rennes de la Laponie finlandaise, par exemple à Kilpisjärvi, à l'extrême nord-ouest."
+          ]
+        },
+        {
+          "h2": "Lituanie : l'entrée des pays baltes",
+          "image": "LT-1",
+          "paragraphs": [
+            "Depuis la Pologne, on entre en Lituanie par la Via Baltica, qui continue par la Lettonie jusqu'en Estonie. Les trois pays sont dans l'Union européenne et dans l'espace Schengen.",
+            "À voir : le château de Trakai, sur une île du lac Galvė, à une demi-heure de Vilnius."
+          ]
+        },
+        {
+          "h2": "Lettonie : Riga à pied",
+          "image": "LV-3",
+          "paragraphs": [
+            "La Lettonie est le tronçon central de la Via Baltica. La vieille ville de Riga est petite et ses rues sont étroites : laissez le camping-car dans un camping ou sur un parking surveillé et entrez à pied.",
+            "À voir : la place de l'Hôtel de ville de Riga et la Maison des Têtes noires."
+          ]
+        },
+        {
+          "h2": "Estonie : Tallinn et le ferry pour la Finlande",
+          "image": "EE-3",
+          "paragraphs": [
+            "L'Estonie est la fin de la Via Baltica. C'est de Tallinn que partent les ferries pour Helsinki ; pour y embarquer le camping-car, il vous faut une autorisation écrite.",
+            "À voir : la vue sur la vieille ville de Tallinn depuis la colline de Toompea."
+          ]
+        },
+        {
+          "h2": "Pologne : seulement trois tronçons à péage",
+          "image": "PL-2",
+          "paragraphs": [
+            "La Pologne n'a pas de vignette. Depuis 2023, les autoroutes d'État sont gratuites pour les véhicules jusqu'à 3,5 t. On ne paie que sur trois tronçons concédés : l'A1 Gdańsk-Toruń, l'A2 Świecko-Konin et l'A4 Katowice-Cracovie.",
+            "À voir : le château du Wawel, à Cracovie, au bout du tronçon payant de l'A4."
+          ]
+        },
+        {
+          "h2": "République tchèque : e-vignette",
+          "image": "CZ-1",
+          "paragraphs": [
+            "Les autoroutes tchèques exigent une e-vignette pour les véhicules jusqu'à 3,5 t. Elle est liée à la plaque, il n'y a pas d'autocollant, et elle s'achète sur le site officiel edalnice.cz.",
+            "À voir : le pont Charles, à Prague."
+          ]
+        },
+        {
+          "h2": "Slovaquie : e-vignette",
+          "image": "SK-1",
+          "paragraphs": [
+            "Comme en République tchèque, les autoroutes et voies rapides slovaques exigent une e-vignette liée à la plaque. Elle s'achète sur le site officiel eznamka.sk.",
+            "À voir : le château de Bratislava, au-dessus du Danube."
+          ]
+        },
+        {
+          "h2": "Hongrie : e-matrica en catégorie D1",
+          "image": "HU-3",
+          "paragraphs": [
+            "Les autoroutes hongroises exigent l'e-matrica, la vignette électronique. Les camping-cars immatriculés en M1, jusqu'à 3,5 t et avec 7 places au maximum, entrent dans la catégorie D1. Vérifiez les données sur le certificat d'immatriculation avant de l'acheter.",
+            "À voir : le pont des Chaînes de Budapest, illuminé la nuit."
+          ]
+        },
+        {
+          "h2": "Slovénie : e-vignette selon la hauteur",
+          "image": "SI-3",
+          "paragraphs": [
+            "La Slovénie exige une e-vignette (e-vinjeta) sur les autoroutes et les voies rapides. Pour les véhicules jusqu'à 3,5 t, la classe dépend de la hauteur au-dessus de l'essieu avant, avec la limite à 1,30 m. Achetez-la uniquement sur le site officiel de DARS et vérifiez-y la classe du camping-car.",
+            "À voir : le lac de Bled."
+          ]
+        },
+        {
+          "h2": "Croatie : péage par tronçons et pont de Pelješac",
+          "image": "HR-2",
+          "paragraphs": [
+            "Les autoroutes croates sont à péage. En 2026, on paie encore en cabine ; le pays a annoncé un système sans barrières à partir de mars 2027. Un camping-car jusqu'à 3,5 t paie généralement en classe II.",
+            "Pour aller à Dubrovnik, faites attention : la côte croate est coupée par la Bosnie-Herzégovine à Neum, et la Bosnie n'est pas autorisée. Prenez le pont de Pelješac, qui évite ce tronçon.",
+            "À voir : la vieille ville fortifiée de Dubrovnik."
+          ]
+        },
+        {
+          "h2": "Grèce : uniquement en ferry depuis l'Italie",
+          "image": "GR-3",
+          "paragraphs": [
+            "Par la route, tous les itinéraires vers la Grèce passent par des pays non autorisés, que ce soit par les Balkans ou par la Bulgarie. La seule option est le ferry depuis des ports italiens de l'Adriatique, comme Ancône, Bari ou Brindisi, jusqu'à Igoumenitsa ou Patras, avec l'autorisation de l'article 7.4.",
+            "Les autoroutes grecques ont un péage en cabine. À voir : les monastères des Météores."
+          ]
+        },
+        {
+          "h2": "Chypre : ferry saisonnier et conduite à gauche",
+          "image": "CY-2",
+          "paragraphs": [
+            "On n'arrive à Chypre que par la mer. En 2026, le ferry Le Pirée-Limassol a fonctionné pendant la saison d'été, avec une traversée d'environ 31 heures. Vérifiez s'il y a des départs à vos dates avant de demander l'autorisation.",
+            "À Chypre, on conduit à gauche. L'autorisation couvre la République de Chypre : ne passez pas en camping-car au nord de l'île.",
+            "À voir : le rocher d'Aphrodite (Petra tou Romiou), près de Paphos."
+          ]
+        },
+        {
+          "h2": "Malte : ferry depuis la Sicile",
+          "image": "MT-4",
+          "paragraphs": [
+            "On y arrive avec le ferry de Virtu Ferries depuis Pozzallo, en Sicile, jusqu'à La Valette ; la traversée dure moins de deux heures.",
+            "À Malte, on conduit à gauche et les rues sont étroites. Le camping-car est plus à l'aise dans les campings et les zones hors des villes. À voir : la Grotte bleue, sur la côte sud de l'île."
+          ]
+        },
+        {
+          "h2": "Islande : ferry depuis le Danemark et uniquement sur route goudronnée",
+          "image": "IS-1",
+          "paragraphs": [
+            "Le ferry de Smyril Line part de Hirtshals, au Danemark, vers Seyðisfjörður, et fait généralement escale aux îles Féroé. Les Féroé ne figurent pas sur la liste des pays autorisés : le camping-car ne doit pas y débarquer.",
+            "Le contrat interdit de circuler hors du réseau goudronné (article 6.1.e). En Islande, cela exclut les routes F de montagne et les pistes de gravier. La route circulaire de l'île est goudronnée.",
+            "À voir : la cascade de Skógafoss, au bord de la route circulaire."
+          ]
+        },
+        {
+          "h2": "Grande-Bretagne : ferry et conduite à gauche",
+          "image": "GB-1",
+          "paragraphs": [
+            "Depuis le nord de l'Espagne, Brittany Ferries relie Bilbao et Santander à Portsmouth et Plymouth. On peut aussi traverser depuis la France en ferry ou avec le train d'Eurotunnel, toujours avec une autorisation écrite.",
+            "On conduit à gauche. À Londres, le camping-car respecte la zone ULEZ en tant que diesel Euro 6, mais TfL demande d'enregistrer au préalable les véhicules étrangers. La traversée de Dartford, à l'est de Londres, se paie en ligne jusqu'à minuit le lendemain.",
+            "Le contrat parle de Grande-Bretagne : si votre itinéraire passe par l'Irlande du Nord, dites-le en demandant l'autorisation. À voir : le Tower Bridge de Londres."
+          ]
+        },
+        {
+          "h2": "Irlande : ferry direct depuis Bilbao",
+          "image": "IE-1",
+          "paragraphs": [
+            "Brittany Ferries relie Bilbao à Rosslare sans passer par la France. Une autre option est le ferry Cherbourg-Rosslare.",
+            "On conduit à gauche. L'autoroute M50, autour de Dublin, a un péage sans barrières : il se paie sur eflow.ie avant 20:00 le lendemain.",
+            "À voir : les falaises de Moher."
+          ]
+        },
+        {
+          "h2": "Pays interdits",
+          "paragraphs": [
+            "Il est interdit d'entrer dans ces pays avec le camping-car, même avec une autorisation. Le contrat interdit aussi de voyager dans des pays en guerre ou en conflit (article 7.3).",
+            "Le Maroc est la question qu'on nous pose le plus depuis Valence, et la réponse est non. Il y a deux raisons. Le Maroc est hors du territoire couvert par l'assurance : là-bas, le camping-car n'aurait donc pas de garantie des dommages propres. Et pour y aller, il faut un ferry, pendant lequel l'assurance ne couvre pas non plus ces dommages. Si vous voulez voir le Maroc, traversez comme passager piéton et laissez le camping-car dans un camping ou sur un parking du côté espagnol.",
+            "Gibraltar n'est pas autorisé non plus : c'est un territoire britannique hors de la liste, même s'il est à côté de La Línea."
+          ],
+          "list": [
+            "Maroc.",
+            "Gibraltar.",
+            "Turquie.",
+            "Albanie, Serbie, Bosnie-Herzégovine, Monténégro et Macédoine du Nord.",
+            "Moldavie, Ukraine, Biélorussie et Russie.",
+            "Bulgarie, Roumanie et Liechtenstein : seule l'assurance obligatoire de responsabilité civile y est valable, sans garantie des dommages propres, ils ne sont donc pas autorisés non plus."
+          ]
+        },
+        {
+          "h2": "Que se passe-t-il si vous y allez quand même",
+          "paragraphs": [
+            "Entrer dans un pays non autorisé est un manquement grave au contrat (article 7.3). Le propriétaire peut résilier le contrat, exiger la restitution immédiate du camping-car et, si nécessaire, prévenir les autorités.",
+            "Les dommages et les frais sont à votre charge, et hors du territoire autorisé vous perdez les garanties de l'assurance. Un choc qui vous coûterait en Espagne au maximum la franchise de 900 € coûte alors la réparation complète.",
+            "Il en va de même si vous voyagez sans l'autorisation écrite dans l'un des 29 pays autorisés."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Puis-je aller au Portugal avec le camping-car de location ?",
+          "a": "Oui, avec une autorisation écrite préalable, à demander à la réservation ou avant de partir. Aux péages électroniques, le camping-car paie en classe 2 : associez une carte à la plaque ou utilisez Via Verde Visitors, et gardez les justificatifs. Si vous ne pouvez pas prouver le paiement, les péages dus sont facturés, plus 50 € de frais de gestion. À la remise, nous bloquons en outre 100 € sur la carte en garantie des péages et nous les libérons quand vous prouvez le paiement."
+        },
+        {
+          "q": "Puis-je passer au Maroc avec le camping-car ?",
+          "a": "Non. Le Maroc est hors du territoire couvert par l'assurance, et pendant le ferry l'assurance ne couvre pas non plus les dommages propres. Y aller avec le camping-car est un manquement grave au contrat. Vous pouvez traverser à pied comme passager et laisser le camping-car en Espagne."
+        },
+        {
+          "q": "De quoi ai-je besoin pour voyager en France ?",
+          "a": "De l'autorisation écrite, d'une carte pour les péages (le camping-car paie en classe 3) et de la vignette Crit'Air si vous comptez entrer dans une zone à faibles émissions comme Paris ou Lyon. Elle se demande sur certificat-air.gouv.fr ; un diesel de 2024 reçoit la Crit'Air 2. Du 1er novembre au 31 mars, les chaînes à neige sont également obligatoires : vous les louez avec la réservation pour 40 € + TVA par voyage."
+        },
+        {
+          "q": "Puis-je aller en Andorre ?",
+          "a": "Oui, avec une autorisation écrite. En Andorre, il n'y a ni autoroutes ni vignette, mais il y a une douane à l'entrée et au retour, avec des limites pour le tabac et l'alcool. Du 1er novembre au 31 mars, les chaînes à neige sont également obligatoires : vous les louez avec la réservation pour 40 € + TVA par voyage."
+        },
+        {
+          "q": "Puis-je emmener le camping-car à Majorque, Ibiza ou Minorque ?",
+          "a": "Oui. Les Baléares sont en Espagne, mais le ferry exige une autorisation écrite préalable. De l'embarquement au débarquement, l'assurance ne couvre ni les dommages propres ni l'incendie, et vous payez tout dommage à son coût réel."
+        },
+        {
+          "q": "Quels documents dois-je avoir hors d'Espagne ?",
+          "a": "Le permis de conduire, le contrat de location, l'autorisation écrite pour les pays de votre itinéraire et les documents du véhicule avec le certificat d'assurance, qui se trouvent dans le camping-car. Dans les pays de la Convention multilatérale de garantie, la plaque espagnole sert de preuve d'assurance et on ne demande pas de carte verte."
+        },
+        {
+          "q": "Puis-je aller en Grèce par la route ?",
+          "a": "Pas par la route : tous les itinéraires traversent des pays non autorisés. On y va en ferry depuis l'Italie, avec une autorisation écrite."
+        },
+        {
+          "q": "Que se passe-t-il si j'entre dans un pays qui n'est pas sur la liste ?",
+          "a": "C'est un manquement grave : le propriétaire peut résilier le contrat et demander la restitution immédiate, et vous répondez de tous les dommages et frais sans la limite de la franchise, car il n'y a pas là-bas de garantie des dommages propres."
+        }
+      ],
+      "cta": {
+        "text": "Si votre voyage sort d'Espagne, indiquez-nous les pays à la réservation et nous vous préparons l'autorisation par écrit.",
+        "button": "Consulter les dates et réserver"
+      }
+    },
+    "alquiler-autocaravanas-alicante": {
+      "metaTitle": "Location de camping-car et van à Alicante : prix",
+      "metaDescription": "Location de camping-car à Alicante : Knaus automatique pour 4 personnes dès 90 € + TVA par nuit, avec 200 km par nuit inclus. Prise en charge en ville tous les jours.",
+      "h1": "Location de camping-cars et vans à Alicante",
+      "heroImage": "OWN-alicante",
+      "intro": "La location de camping-car à Alicante avec Camper Retreat commence à 90 € par nuit plus TVA. Pour ce prix, vous avez un Knaus Boxlife 600 automatique pour 4 personnes, à prendre en ville même. Si vous êtes 5, notre McLouis Yearling 89G se prend à Valence, à environ 170 km.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Où se fait la prise en charge",
+          "paragraphs": [
+            "Le Knaus se prend et se rend à la Calle Bailarín José Espadero, 7A, 03015 Alicante, tous les jours de 9:00 à 20:00. C'est à environ 3 km de la gare et à environ 20 km de l'aéroport.",
+            "Si vous venez en voiture, vous pouvez la laisser sur le parking pendant le voyage. Par la route, il y a environ 33 km depuis Elche, 45 depuis Benidorm, 60 depuis Villena et 85 depuis Murcie."
+          ]
+        },
+        {
+          "h2": "Combien ça coûte",
+          "paragraphs": [
+            "La semaine du 8 au 15 février 2027 revient à 768 € avec TVA si vous payez tout à la réservation. Celle du 9 au 16 août 2027, à 1 281 €. Les deux montants comprennent déjà le ménage final (50 € + TVA) et les remises de 5 % pour 7 nuits et de 2 % pour le paiement complet.",
+            "Prix par nuit du Knaus, hors TVA (21 % s'ajoutent), avec la durée minimale :"
+          ],
+          "list": [
+            "Basse saison : 90 € par nuit, minimum 3 nuits.",
+            "Moyenne saison : 120 € par nuit, minimum 3 nuits.",
+            "Haute saison : 135 € par nuit, minimum 4 nuits.",
+            "Très haute saison (Noël et août) : 155 € par nuit, minimum 5 nuits."
+          ]
+        },
+        {
+          "h2": "Ce que le Knaus a et ce qu'il n'a pas",
+          "paragraphs": [
+            "Le Knaus a 4 places carte grise et 4 couchages. Il n'a ni climatisation, ni table et chaises de camping, ni parasol : si vous voyagez en été, tenez-en compte. Voici ce que comprend le prix :"
+          ],
+          "list": [
+            "Assurance tous risques avec franchise de 900 € par déclaration de sinistre.",
+            "200 km par nuit. Le dépassement coûte 0,30 € par km, et le kilométrage illimité 40 € + TVA par nuit.",
+            "Cuisinière à gaz, réfrigérateur, congélateur, douche et WC.",
+            "Chauffage et eau chaude, qui fonctionnent avec le gazole du réservoir."
+          ]
+        },
+        {
+          "h2": "Le Knaus à Alicante ou le McLouis à Valence",
+          "paragraphs": [
+            "Le Knaus Boxlife 600 mesure 6 mètres de long et 2,84 m de haut. Il passe mieux dans les villages de la côte et se conduit sans changer de vitesse.",
+            "Le McLouis Yearling 89G est un camping-car profilé de 7,48 m avec 5 places, douche séparée et climatisation, qui fonctionne branchée sur 230 V. Il coûte à partir de 99 € par nuit plus TVA et comprend 100 km par nuit. Les deux se conduisent avec le permis B."
+          ]
+        },
+        {
+          "h2": "Que voir en camping-car depuis Alicante",
+          "paragraphs": [
+            "La Costa Blanca se parcourt bien en 3-5 jours : Villajoyosa, Altea, Calpe, Jávea et Dénia sont à moins d'une heure les unes des autres, avec des aires de camping-car et des campings ouverts toute l'année. Dans [notre itinéraire sur la Costa Blanca](/rutas/costa-blanca), il y a une carte avec les aires, les points d'eau et de vidange.",
+            "Si vous voulez ajouter de la montagne, [l'itinéraire de 6 jours dans la province d'Alicante](/rutas/provincia-alicante) part de la ville, remonte la côte jusqu'à Jávea et revient par la Sierra de Mariola et Villena : environ 350 km.",
+            "Pour dormir et vidanger en route, regardez [les aires de camping-car à Alicante](/guias/areas-autocaravanas-alicante) : 48 lieux vérifiés avec les prix."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Puis-je prendre le camping-car à Alicante ?",
+          "a": "Oui. Le Knaus Boxlife 600 se prend à la Calle Bailarín José Espadero, 7A, 03015 Alicante, tous les jours de 9:00 à 20:00. Le McLouis Yearling 89G, à 5 places, se prend à Valence."
+        },
+        {
+          "q": "Louez-vous des camping-cars à Elche ou à Benidorm ?",
+          "a": "La prise en charge se fait uniquement à Alicante. Il y a environ 33 km depuis Elche et environ 45 depuis Benidorm, à peu près une demi-heure en voiture."
+        },
+        {
+          "q": "Louez-vous des camping-cars à Murcie ?",
+          "a": "Nous n'avons pas de point de prise en charge à Murcie. Le plus proche est Alicante : environ 85 km depuis Murcie, à peu près une heure en voiture, et environ 125 km depuis Carthagène. Vous pouvez laisser la voiture sur le parking pendant le voyage."
+        },
+        {
+          "q": "Comment venir depuis l'aéroport d'Alicante ?",
+          "a": "L'aéroport est à environ 20 km du point de prise en charge, environ 20 minutes en voiture ou en taxi sans circulation. La remise se fait à l'adresse de prise en charge, pas à l'aéroport."
+        },
+        {
+          "q": "Quand est-il moins cher de louer un camping-car à Alicante ?",
+          "a": "En basse saison, à 90 € par nuit plus TVA : de fin octobre à début décembre et du 7 janvier à mi-mars, sauf les ponts. À partir de 7 nuits, il y a 5 % de remise et à partir de 14, 10 %."
+        },
+        {
+          "q": "Quel permis faut-il ?",
+          "a": "Le permis de conduire de catégorie B depuis plus de 2 ans. L'âge minimum est de 25 ans. Si vous ne résidez pas dans l'UE, le permis international aussi."
+        },
+        {
+          "q": "Puis-je voyager avec mon chien ?",
+          "a": "Oui. Le supplément pour animal est de 50 € + TVA (60,50 €) par réservation."
+        }
+      ],
+      "cta": {
+        "text": "Consultez les dates libres et le prix exact de votre voyage dans le calendrier.",
+        "button": "Voir les dates et le prix"
+      }
+    },
+    "areas-autocaravanas-valencia": {
+      "metaTitle": "Aires de camping-car à Valence : où dormir et se garer",
+      "metaDescription": "40 lieux vérifiés près de Valence : aires et parkings pour passer la nuit en camping-car, plages où l'on se gare seulement de jour et la règle de 2026.",
+      "h1": "Aires de camping-car à Valence : où passer la nuit et où se garer seulement de jour",
+      "heroImage": "OWN-areas",
+      "intro": "Nous avons réuni 40 lieux pour camping-cars à Valence et aux alentours : aires, campings, points de service et parkings de plage. Chacun est vérifié sur son propre site, sur celui de la mairie ou sur OpenStreetMap. D'abord les endroits où l'on peut dormir, puis ceux où l'on se gare seulement de jour et ce que dit la règle. Prix et services de chaque lieu dans la liste ci-dessous.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Où dormir en camping-car près de Valence",
+          "paragraphs": [
+            "Dans la ville, il n'y a pas d'aire de camping-car à côté du centre. Pour passer la nuit à Valence en camping-car, le plus pratique est d'aller sur l'une des aires privées de l'agglomération et de rejoindre le centre en métro ou en bus.",
+            "Voici les plus proches. Dans la liste ci-dessus, le filtre Nuit sur place les affiche toutes, avec prix et services."
+          ],
+          "list": [
+            "Aldaia : Camper Park Aldaia, aire privée de 50 places à environ 3 km de la limite de Valence. 20 € par jour avec électricité, eau, vidange et douches pour 2 personnes.",
+            "Bétera : Valencia Camper Park, ouvert toute l'année, avec accès des véhicules de 8:30 à 22:00. Le métro est à 5 minutes à pied et met environ 25 minutes jusqu'au centre.",
+            "Albalat dels Sorells : Nomadic Experience, ouvert toute l'année, avec métro vers le centre. Le prix change selon l'emplacement et la saison.",
+            "La Pobla de Farnals : aire municipale de 20 emplacements à 15 minutes à pied de la plage. 6 € par séjour, maximum 72 heures.",
+            "El Saler et Pinedo : campings dans le Parc naturel de l'Albufera, avec bus pour Valence."
+          ]
+        },
+        {
+          "h2": "Campings d'El Saler : dormir près de la plage",
+          "paragraphs": [
+            "Si vous voulez la plage et l'Albufera, il y a à El Saler plusieurs campings à la suite sur la Carrera del Riu, et un autre à Pinedo. Camping Valencia El Saler est ouvert toute l'année et a l'arrêt du bus EMT à l'entrée, à environ 15 minutes de la Cité des Arts et des Sciences.",
+            "Camping Park El Saler affiche des emplacements à partir de 45 € la nuit en haute saison. Les autres ne publient pas de prix pour les camping-cars, il vaut donc mieux appeler avant. En été, mieux vaut réserver ou arriver tôt."
+          ]
+        },
+        {
+          "h2": "Où l'on peut se garer seulement de jour",
+          "paragraphs": [
+            "Les parkings de la plage d'El Saler sont pratiques pour passer la journée, mais pas pour dormir. Depuis mai 2024, il est interdit de stationner de 1:30 à 8:00 sur le parking de la plage d'El Saler et à la plage de Los Ferros, et de 22:00 à 8:00 dans la zone de Sidi Saler. C'est signalé et la police locale verbalise.",
+            "De plus, tout ce secteur fait partie du Parc naturel de l'Albufera, et son plan de gestion (art. 45) interdit le camping sauvage, y compris en camping-car.",
+            "Dans la ville de Valence, vous pouvez garer le camping-car comme n'importe quel autre véhicule. Ce que l'Ordenanza de Movilidad interdit (art. 77.2.b), c'est de l'utiliser comme logement dans la rue : sortir le store, le poser sur des supports de mise à niveau ou laisser une caravane dételée. C'est une infraction grave."
+          ]
+        },
+        {
+          "h2": "Se garer n'est pas camper : la règle de 2026",
+          "paragraphs": [
+            "Depuis le 1er octobre 2026, la différence est écrite dans le Reglamento General de Circulación (art. 92.4, RD 518/2026). Un camping-car est stationné, et non en train de camper, s'il remplit trois conditions :"
+          ],
+          "list": [
+            "Il ne sort rien hors de son périmètre : ni store, ni tables, ni chaises.",
+            "Il repose uniquement sur ses roues. Les cales de roue sont autorisées ; les béquilles stabilisatrices, non. Dans les rues de Valence, mieux vaut ne pas mettre de cales : l'arrêté municipal les cite comme signe de camping.",
+            "Il ne déverse aucun liquide de la partie habitable : ni eaux grises ni rien de semblable."
+          ]
+        },
+        {
+          "h2": "Ce que cela veut dire en pratique et la règle des 48 heures",
+          "paragraphs": [
+            "Dormir à l'intérieur ne change rien : si vous remplissez les trois conditions, vous êtes stationné. Mais ce sont les panneaux de chaque commune qui font foi, et elle peut limiter les heures, la taille ou les zones, comme à El Saler.",
+            "La Comunitat Valenciana ajoute sa propre règle (Decreto 10/2021). Dans les aires de nuitée en transit, qui sont payantes et réservées aux camping-cars et aux vans, le séjour ne peut pas dépasser 48 heures. On peut sortir table et chaises, mais pas de store. Le camping sauvage est interdit dans toute la région.",
+            "Les aires municipales n'entrent pas dans cette catégorie et chaque mairie fixe sa limite. C'est pourquoi vous verrez 48 heures dans certaines et 72 heures dans d'autres."
+          ]
+        },
+        {
+          "h2": "Aires gratuites plus loin et conseils pour arriver",
+          "paragraphs": [
+            "Les aires gratuites sont hors de l'agglomération. Vers le nord, sur la côte, Moncofa a 30 places à environ 700 m de la plage, avec eau et vidange et un maximum de 48 heures. Vers l'intérieur, Requena et Utiel ont une aire gratuite avec eau et vidange, et Benagéber, au bord du lac de barrage, accepte jusqu'à 72 heures.",
+            "Elles servent de première ou de dernière étape d'un itinéraire. Pour visiter Valence, elles sont trop loin."
+          ],
+          "list": [
+            "En été et pendant les ponts, arrivez avant midi : les aires de plage se remplissent vite.",
+            "Notre camping-car mesure 3,30 m de haut. Regardez les gabarits d'entrée et évitez les parkings avec barre de hauteur.",
+            "Prenez de l'argent liquide et des pièces : certaines aires municipales encaissent en main propre ou fonctionnent avec des jetons.",
+            "Si une donnée vient uniquement d'OpenStreetMap ou d'une appli, nous l'indiquons dans la note du lieu. Ayez toujours un plan B à proximité."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Y a-t-il une aire de camping-car dans la ville de Valence ?",
+          "a": "À côté du centre, non. Les plus proches sont à Aldaia, Albalat dels Sorells et Bétera, les deux dernières avec métro vers le centre, et dans les campings d'El Saler, avec bus."
+        },
+        {
+          "q": "Peut-on dormir en camping-car dans la rue à Valence ?",
+          "a": "Oui, s'il est bien garé là où le stationnement est autorisé : sans store, sans supports et sans rien dehors, il compte comme un véhicule stationné, et vous pouvez dormir à l'intérieur. Ce que l'arrêté municipal interdit, c'est de l'utiliser comme logement dans la rue, et c'est une infraction grave."
+        },
+        {
+          "q": "Peut-on passer la nuit à la plage d'El Saler ?",
+          "a": "Sur les parkings de la plage, non : il est interdit de stationner de 1:30 à 8:00, et de 22:00 à 8:00 dans la zone de Sidi Saler. Pour dormir près de cette plage, il y a les campings d'El Saler."
+        },
+        {
+          "q": "Y a-t-il des aires gratuites près de Valence ?",
+          "a": "Près de la ville, elles sont payantes. Les gratuites avec services commencent plus loin : Moncofa sur la côte nord, Requena et Utiel dans l'intérieur. Elles figurent dans la liste ci-dessus avec leur durée maximale."
+        },
+        {
+          "q": "Combien de temps puis-je rester sur une aire ?",
+          "a": "Cela dépend du lieu. Dans les aires de nuitée en transit, le maximum légal est de 48 heures ; les aires municipales fixent leur propre limite, normalement 48 ou 72 heures. Nous l'indiquons pour chaque lieu de la liste."
+        }
+      ],
+      "cta": {
+        "text": "Si vous n'avez pas encore de camping-car, louez le nôtre à Valence. Cette liste s'ouvre sur le téléphone, vous l'avez donc avec vous en route.",
+        "button": "Voir les dates et le prix"
+      }
+    },
+    "areas-autocaravanas-alicante": {
+      "metaTitle": "Aires de camping-car à Alicante : où dormir et vidanger",
+      "metaDescription": "48 lieux vérifiés dans la province d'Alicante : aires de camping-car pour la nuit, campings, eau, vidange des eaux grises et WC chimiques, avec prix.",
+      "h1": "Aires de camping-car à Alicante : où passer la nuit, vidanger et faire le plein d'eau",
+      "heroImage": "OWN-alicante",
+      "intro": "Les aires de camping-car les plus proches d'Alicante sont à El Campello, à environ 7-10 km du centre, près de la plage de Muchavista. Nous avons vérifié 48 lieux dans la province, un par un, sur leur site, dans des sources publiques ou sur OpenStreetMap. Vous trouverez ci-dessous la carte et la liste avec prix et services.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Où dormir en camping-car près d'Alicante",
+          "paragraphs": [
+            "Dans la ville, nous n'avons pu confirmer aucune aire municipale ouverte. Le plus pratique est de dormir à El Campello et de descendre au centre en TRAM.",
+            "Ces aires se trouvent près de la plage et publient leurs prix :"
+          ],
+          "list": [
+            "Camper Area 7 : 15 € par nuit, à 500 m de la plage. L'électricité est en plus.",
+            "Camper Área Campello Beach : 16 € par nuit pour des séjours de 1 à 3 jours, à 200 m de la plage.",
+            "Camper Park Alicante : de 16 à 20 € selon la longueur du véhicule, vidange comprise.",
+            "Sunset Camper Area : à partir de 16 € par nuit, avec le TRAM à 5 minutes à pied."
+          ]
+        },
+        {
+          "h2": "Aires sur la côte : de Dénia à Torrevieja",
+          "paragraphs": [
+            "Sur la Costa Blanca, il y a une aire ou un camping dans presque chaque grande localité. En été, réservez avant : certains campings demandent une durée minimale de séjour.",
+            "Prix publiés par nuit en saison normale, sans compter l'électricité quand elle est facturée à part :"
+          ],
+          "list": [
+            "Calp, Paraíso Camper : de 16 à 22 € selon la saison, à 800 m de la plage.",
+            "Altea, San Antonio Camper Park : 25 €.",
+            "Finestrat, Área Camperalia : 18 €, à 800 m de La Cala.",
+            "San Fulgencio, Camper Park : 12 €, électricité et douches comprises."
+          ]
+        },
+        {
+          "h2": "Aires gratuites et bon marché dans l'intérieur",
+          "paragraphs": [
+            "Les aires municipales les moins chères sont dans l'intérieur. Elles ont peu de places et toutes ne prennent pas de réservations, prévoyez donc un plan B."
+          ],
+          "list": [
+            "Biar : gratuit selon OpenStreetMap, 8 places, maximum 72 heures. En vous garant, il faut prévenir la Policía Local.",
+            "Castalla : 3 € par jour, 9 places avec électricité, maximum 7 jours.",
+            "Guadalest, parking P2 : 6 € pour 24 heures, sans vidange. Ne comptez pas sur l'eau."
+          ],
+          "links": [
+            {
+              "href": "/rutas/provincia-alicante",
+              "text": "Itinéraire de 6 jours dans la province d'Alicante avec nuits à Altea, Alfafara et Biar"
+            }
+          ]
+        },
+        {
+          "h2": "Où vidanger et faire le plein d'eau sans rester dormir",
+          "paragraphs": [
+            "Si vous avez seulement besoin de vidanger les eaux grises et les WC chimiques et de remplir l'eau, ces lieux facturent le service seul. Dans la liste, les filtres Eau potable, Eaux grises et WC chimiques affichent les autres."
+          ],
+          "list": [
+            "El Campello, Camper Área Campello Beach : 5 €.",
+            "Polop, Camper Ponoig : 5 €, avec 25 minutes pour le faire.",
+            "Finestrat, Área Camperalia : 6 €.",
+            "Benissa : point municipal gratuit. La donnée vient uniquement d'OpenStreetMap, vérifiez-la en arrivant."
+          ]
+        },
+        {
+          "h2": "Dormir dans la rue ou près de la plage",
+          "paragraphs": [
+            "En Espagne, un camping-car bien garé, sans rien dehors et sans déverser d'eau, est stationné et ne campe pas. Nous l'expliquons dans [le guide des règles pour passer la nuit](/guias/pernoctar-autocaravana-normas). Les mairies peuvent ajouter leurs propres limites.",
+            "Dénia est un bon exemple. Son arrêté de circulation (art. 34) interdit de stationner les camping-cars en première ligne de plage et de les utiliser comme hébergement hors des campings autorisés. La police avertit d'abord et donne deux heures pour partir ; ensuite, elle verbalise. Regardez toujours les panneaux et, en cas de doute, dormez sur une aire."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Où passer la nuit gratuitement en camping-car à Alicante ?",
+          "a": "Près de la ville, les aires sont payantes, à partir de 15 € par nuit. Dans l'intérieur, l'aire municipale de Biar est gratuite selon OpenStreetMap, avec un maximum de 72 heures. Vérifiez-le sur les panneaux. À Castalla, vous payez 3 € par jour."
+        },
+        {
+          "q": "Y a-t-il une aire de camping-car dans la ville d'Alicante ?",
+          "a": "Nous n'avons pu en confirmer aucune ouverte dans la ville. Les plus proches sont à El Campello, à environ 7-10 km du centre et avec le TRAM."
+        },
+        {
+          "q": "Où vidanger les WC chimiques près d'Alicante ?",
+          "a": "À Camper Área Campello Beach, à El Campello, pour 5 € sans rester dormir. Dans la liste, activez le filtre WC chimiques pour voir les autres points."
+        },
+        {
+          "q": "Peut-on dormir en camping-car à la plage ?",
+          "a": "Cela dépend de la commune et des panneaux. À Dénia, il est interdit de stationner les camping-cars en première ligne de plage. Pour dormir près de la mer, choisissez une aire ou un camping."
+        }
+      ],
+      "cta": {
+        "text": "Vous n'avez pas encore de camping-car ? À Alicante, vous prenez notre Knaus pour 4 personnes, à partir de 90 € par nuit + TVA.",
+        "button": "Voir les dates et les prix"
+      }
+    },
+    "vaciar-aguas-autocaravana-valencia": {
+      "metaTitle": "Vidange eaux grises et WC chimiques de camping-car à Valence",
+      "metaDescription": "Où vidanger les eaux grises, remplir l'eau et vider les WC chimiques du camping-car près de Valence : 40 lieux vérifiés, prix et étapes.",
+      "h1": "Vidanger les eaux grises, remplir l'eau et vider les WC chimiques du camping-car à Valence",
+      "heroImage": "OWN-vaciado",
+      "intro": "Remplir l'eau, vidanger les eaux grises et vider les WC chimiques sont trois tâches de dix minutes si vous savez où les faire. Voici les étapes de chacune et les points de vidange pour camping-cars à Valence et aux alentours. La liste à la fin réunit les 40 lieux avec leurs services et leurs prix.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Comment remplir l'eau du camping-car",
+          "paragraphs": [
+            "Le réservoir d'eau propre se remplit par l'orifice extérieur, celui dont le bouchon ferme à clé. Utilisez toujours le robinet d'eau potable du point de service. Beaucoup d'aires ont un deuxième robinet à côté de la vidange pour rincer la cassette : celui-là ne s'utilise pas pour le réservoir.",
+            "Laissez couler l'eau quelques secondes avant de brancher le tuyau et ne posez pas l'embout par terre. Dans certains lieux, l'eau fonctionne avec des pièces ou des jetons, prenez donc de la monnaie.",
+            "L'eau pèse. Pour un itinéraire de montagne, il n'est pas nécessaire de partir avec le réservoir plein à ras bord si vous passez par un autre point d'eau le même jour."
+          ]
+        },
+        {
+          "h2": "Comment vidanger les eaux grises",
+          "paragraphs": [
+            "Les eaux grises sont celles de l'évier, du lavabo et de la douche. Elles vont dans un réservoir sous le véhicule qui se vide en ouvrant une vanne.",
+            "N'attendez pas que le réservoir soit plein : avec la chaleur, il sent mauvais, et un réservoir plein pèse sur la route."
+          ],
+          "list": [
+            "Placez le camping-car avec la sortie des eaux grises juste au-dessus de la grille du point de vidange.",
+            "Ouvrez la vanne et attendez que l'eau cesse de couler.",
+            "Fermez la vanne avant de déplacer le véhicule.",
+            "Si de l'eau est tombée hors de la grille, nettoyez avec le tuyau du point de service."
+          ]
+        },
+        {
+          "h2": "Comment vider les WC chimiques",
+          "paragraphs": [
+            "Les WC du camping-car sont à cassette : un réservoir amovible qui se retire par une trappe extérieure. Il se vide uniquement dans le vidoir pour WC chimiques d'une aire ou d'un camping, jamais dans la grille des eaux grises."
+          ],
+          "list": [
+            "Fermez le clapet des toilettes depuis l'intérieur et sortez la cassette par la porte extérieure.",
+            "Portez-la à la verticale jusqu'au vidoir et tournez le tube de vidange vers l'extérieur.",
+            "Versez lentement en appuyant sur le bouton d'aération, pour éviter les éclaboussures.",
+            "Rincez avec le robinet du vidoir, agitez et videz de nouveau jusqu'à ce que l'eau sorte propre.",
+            "Ajoutez un peu d'eau et l'additif, fermez et remettez-la en place jusqu'au clic.",
+            "Lavez-vous les mains. Si vous avez des gants jetables, c'est mieux."
+          ]
+        },
+        {
+          "h2": "Uniquement aux points autorisés",
+          "paragraphs": [
+            "Vidanger dans une bouche d'égout, dans un fossé ou dans la nature est interdit et passible d'une amende.",
+            "Depuis le 1er octobre 2026, le code de la route le prévoit aussi (RD 518/2026) : un camping-car qui rejette des liquides de la partie habitable n'est plus considéré comme stationné. Roulez et stationnez toujours avec la vanne des eaux grises fermée."
+          ]
+        },
+        {
+          "h2": "Où vidanger et faire le plein d'eau près de Valence",
+          "paragraphs": [
+            "Près de la ville, les points fiables sont payants et acceptent les véhicules qui ne passent pas la nuit. Dans la liste ci-dessus, les filtres Eau potable, Eaux grises et WC chimiques affichent les autres.",
+            "Les points gratuits sont plus loin et servent en route : Moncofa, Requena, Utiel, Chera, Benagéber, La Vall de Gallinera et les Coves de Sant Josep. À Utiel, le robinet d'eau coule très lentement selon des avis sur des applis ; à La Vall de Gallinera, la vidange est gratuite et l'eau fonctionne avec des jetons."
+          ],
+          "list": [
+            "Aldaia, Camper Park Aldaia : 5 € pour l'eau et la vidange des eaux grises et des WC, uniquement aux heures de réception, de 9:00 à 18:00.",
+            "Bétera, Valencia Camper Park : 4 € pour la vidange des eaux grises et des WC ; environ 40 litres d'eau coûtent 0,50 €. Accès de 8:30 à 22:00.",
+            "Burriana, aire Camping-Car Park : 6 € l'arrêt service. Il faut la carte du réseau.",
+            "Manises : point gratuit où la vidange fonctionne, mais pas le robinet d'eau, selon des avis de cet automne. Il sert à vidanger, pas à remplir."
+          ]
+        },
+        {
+          "h2": "Avant de rendre le camping-car",
+          "paragraphs": [
+            "Le contrat demande trois choses à la restitution : eaux grises vidées, cassette WC vide et propre, et réservoir d'eau propre (100 l) plein. S'il en manque une, elle est facturée : 20 € pour les eaux grises, 90 € pour les WC et 20 € pour l'eau propre. Notre point de remise est au Camí del Ribàs 23, au sud de Valence.",
+            "L'option la plus pratique est Camper Park Aldaia, à environ 8 km à vol d'oiseau : pour 5 €, vous faites les trois choses en un arrêt, mais seulement de 9:00 à 18:00. Si vous arrivez en dehors de ces heures, Valencia Camper Park à Bétera est à environ 18 km et ouvre jusqu'à 22:00.",
+            "Le point de Manises, à environ 11 km, est gratuit pour vidanger, mais ne comptez pas dessus pour l'eau. Les campings d'El Saler sont à environ 5 km, mais ils ne publient pas s'ils acceptent la vidange sans séjour : demandez à la réception.",
+            "Si vous revenez par la côte nord, vous pouvez vidanger gratuitement à Moncofa et y remplir l'eau. Comptez une demi-heure pour le tout et faites-le avant d'entrer dans Valence, pas au dernier moment avant l'heure de restitution."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Où vidanger les eaux grises du camping-car à Valence ?",
+          "a": "À Camper Park Aldaia (5 €, de 9:00 à 18:00) et à Valencia Camper Park à Bétera (4 €). À Manises, il y a un point gratuit. Le filtre Eaux grises de la liste ci-dessus les affiche tous."
+        },
+        {
+          "q": "Où vider les WC chimiques ?",
+          "a": "Uniquement dans le vidoir pour WC chimiques d'une aire ou d'un camping. La liste ci-dessus s'ouvre déjà filtrée par WC chimiques, et vous pouvez la trier par distance."
+        },
+        {
+          "q": "Peut-on vider les WC chimiques dans des toilettes publiques ou dans une bouche d'égout ?",
+          "a": "Dans une bouche d'égout, jamais : c'est interdit et passible d'une amende. N'utilisez pas non plus les toilettes publiques ; le contenu a un additif chimique et doit aller dans un vidoir prévu pour cela."
+        },
+        {
+          "q": "Où remplir l'eau du camping-car gratuitement ?",
+          "a": "Sur des aires gratuites comme Moncofa, Requena ou Benagéber. Près de Valence, l'eau est payante : elle est comprise dans les 5 € d'Aldaia ou coûte 0,50 € pour environ 40 litres à Bétera."
+        },
+        {
+          "q": "Puis-je vidanger dans un camping sans y séjourner ?",
+          "a": "Cela dépend de chaque camping. Ceux d'El Saler ne le publient pas, demandez donc à la réception avant d'entrer. Les aires d'Aldaia, de Bétera et de Burriana ont bien un tarif pour le service seul."
+        }
+      ],
+      "cta": {
+        "text": "À la prise en charge du camping-car, nous vous montrons où est chaque vanne et comment se retire la cassette.",
+        "button": "Voir les dates et le prix"
+      }
+    },
+    "pernoctar-autocaravana-normas": {
+      "metaTitle": "Passer la nuit en camping-car en Espagne : règles et amendes 2026",
+      "metaDescription": "On peut dormir en camping-car dans la rue s'il est bien stationné. Ce qui compte comme camper, liste de ce qui est permis et amendes de 100 à 500 €.",
+      "h1": "Passer la nuit en camping-car en Espagne : quand est-ce stationner et quand est-ce camper",
+      "heroImage": "OWN-noche",
+      "intro": "En Espagne, vous pouvez dormir dans un camping-car bien stationné partout où le stationnement est autorisé. Ce qui est verbalisé, c'est le camping : sortir des affaires, faire reposer le véhicule sur autre chose que ses roues ou déverser de l'eau. Depuis le 1er octobre 2026, cette limite est écrite dans le code de la route. Vous trouverez ci-dessous les amendes et ce qui change dans la ville de Valence.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Peut-on dormir en camping-car dans la rue ?",
+          "paragraphs": [
+            "Oui. L'instruction de la DGT sur les camping-cars (PROT 2026/04) dit que, tant que le véhicule est correctement stationné, la présence de personnes à l'intérieur n'a pas d'importance. Vous pouvez dormir, cuisiner et dîner à l'intérieur.",
+            "Si vous ne respectez plus les conditions du stationnement, vous n'êtes plus garé, vous campez. Le camping est réglé par la loi sur le tourisme de chaque communauté autonome, et il n'est permis que dans les lieux autorisés.",
+            "Depuis le 1er octobre 2026, ces conditions sont écrites dans le Reglamento General de Circulación (article 92.4, ajouté par le Real Decreto 518/2026). Il y en a trois :"
+          ],
+          "list": [
+            "Ne pas déployer d'éléments propres qui dépassent du périmètre du véhicule, c'est-à-dire de sa silhouette vue du dessus.",
+            "Reposer uniquement sur les pneus. Les cales de sécurité sont admises.",
+            "Ne pas déverser de fluides provenant de l'habitacle."
+          ]
+        },
+        {
+          "h2": "Ce que vous pouvez faire garé dans la rue",
+          "paragraphs": [
+            "Tout ce qui se passe à l'intérieur et ne sort pas du périmètre du véhicule est du stationnement. En pratique, ceci est permis :"
+          ],
+          "list": [
+            "Dormir, cuisiner, manger et rester à l'intérieur tant que les panneaux autorisent le stationnement.",
+            "Ouvrir les lanterneaux du toit : ils ne dépassent pas de l'emprise au sol du véhicule.",
+            "Ouvrir les fenêtres coulissantes.",
+            "Mettre des cales de sécurité aux roues si la rue est en pente. Dans la ville de Valence, mieux vaut s'en passer : nous l'expliquons plus bas.",
+            "Garder les vélos attachés sur le porte-vélos fermé."
+          ]
+        },
+        {
+          "h2": "Ce qui transforme le stationnement en camping",
+          "paragraphs": [
+            "Selon le critère de la DGT, le camping-car ne peut pas occuper plus de surface que lorsqu'il est fermé ni émettre de fluides ou de bruits vers l'extérieur.",
+            "Quand il fait chaud, on a envie d'ouvrir les fenêtres latérales, et celles à battant dépassent du périmètre. La nuit dans la rue, aérez avec les lanterneaux du toit. Voici ce qu'il ne faut pas faire sur la voie publique :"
+          ],
+          "list": [
+            "Sortir le store, même un peu.",
+            "Ouvrir les fenêtres latérales à battant. La plupart des fenêtres latérales d'un camping-car s'ouvrent vers l'extérieur et comptent comme un élément qui dépasse.",
+            "Laisser le marchepied sorti.",
+            "Utiliser des rampes de mise à niveau ou descendre les béquilles stabilisatrices.",
+            "Mettre dehors des chaises, une table, un tapis, un barbecue, des chaussures, des gamelles pour l'animal ou des vélos descendus du porte-vélos.",
+            "Étendre du linge.",
+            "Allumer un générateur ou faire du bruit qui s'entend dehors.",
+            "Vider de l'eau quelle qu'elle soit ou les WC : ni eaux grises, ni eau propre, ni cassette.",
+            "Occuper plus d'une place."
+          ]
+        },
+        {
+          "h2": "Qui réglemente quoi",
+          "paragraphs": [
+            "Il y a quatre niveaux de règles. Pour vous, cela se résume à deux choses : remplir les trois conditions et lire le panneau de la rue où vous vous garez."
+          ],
+          "list": [
+            "Code de la route, national : il définit ce qu'est stationner. Il est le même dans toute l'Espagne.",
+            "Loi sur le tourisme de chaque communauté autonome : elle réglemente le camping. Dans la Comunitat Valenciana (Decreto 10/2021), on ne campe que dans les campings et les aires autorisées, et le camping sauvage n'est pas permis.",
+            "Mairies : elles peuvent limiter la durée et les zones de stationnement par des arrêtés et des panneaux. La limite doit être justifiée et s'appliquer à tous les véhicules, pas seulement aux camping-cars.",
+            "Espaces protégés et côte : ils ont leurs propres règles. Le plan de gestion du Parc naturel de l'Albufera interdit le camping sauvage en camping-car, et sur la plage et le bord de mer s'applique la Ley de Costas."
+          ]
+        },
+        {
+          "h2": "Amendes pour mauvais stationnement ou camping interdit",
+          "paragraphs": [
+            "Les infractions routières ont trois niveaux dans la loi nationale : légère, jusqu'à 100 € ; grave, 200 € ; très grave, 500 €. Si vous payez dans les 20 premiers jours, l'amende est réduite de 50 %.",
+            "Sur la côte, le calcul est différent. Sur le domaine public maritime et terrestre, c'est-à-dire la plage et le bord de mer, la Ley de Costas fixe pour le camping un minimum de 40 € par mètre carré occupé et par jour. Y stationner ou y circuler sans autorisation coûte entre 50 et 150 €.",
+            "L'exemple le plus proche est El Saler. Depuis mai 2024, les panneaux interdisent de stationner de 1:30 à 8:00 sur le parking de la plage d'El Saler et à Los Ferros, et de 22:00 à 8:00 dans la zone de Sidi Saler. La première semaine, la police locale a dressé 42 amendes."
+          ]
+        },
+        {
+          "h2": "Ville de Valence : ni cales ni rampes",
+          "paragraphs": [
+            "Dans la ville de Valence, vous pouvez garer le camping-car comme n'importe quel autre véhicule et dormir à l'intérieur. Ce que l'Ordenanza de Movilidad interdit (article 77.2.b), c'est de stationner sur la voie publique des camping-cars que l'on entend utiliser comme lieu d'habitation avec une certaine intention de permanence.",
+            "L'arrêté voit cette intention dans trois cas : caravane dételée, store déployé ou véhicule posé sur des cales de maintien ou des éléments similaires. C'est une infraction grave, et elle devient très grave si elle affecte sérieusement la sécurité ou la circulation ou si elle dure plus d'un mois. Les sanctions sont celles de la loi sur la circulation.",
+            "Le texte municipal est antérieur à la règle nationale, qui admet les cales de sécurité, et il cite expressément les cales. Notre conseil : dans les rues de Valence, ne mettez ni cales ni rampes. Cherchez une rue plate et utilisez le frein à main."
+          ]
+        },
+        {
+          "h2": "Si vous louez chez nous",
+          "paragraphs": [
+            "Les amendes qui arrivent pendant la location sont à la charge du locataire, tout comme les frais de fourrière. En tant qu'entreprise, nous sommes obligés d'identifier le conducteur auprès de l'autorité, l'amende vous est donc notifiée.",
+            "À cela s'ajoutent des frais de gestion de 40 € par dossier d'amende. C'est dans les conditions du contrat.",
+            "La façon simple de ne penser à rien de tout cela est de dormir sur des aires et dans des campings. Dans une aire de nuitée en transit, vous pouvez sortir table et chaises, mais pas le store, et la durée maximale est de 48 heures. Dans [le guide des aires de camping-car à Valence](/guias/areas-autocaravanas-valencia), vous avez les plus proches, avec prix et services.",
+            "Une donnée pour choisir l'endroit : notre McLouis Yearling 89G a 5 places et mesure 3,30 m de haut, les parkings avec barre de hauteur sont donc exclus."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Peut-on dormir en camping-car dans la rue ?",
+          "a": "Oui, s'il est correctement stationné à un endroit où le stationnement est autorisé. Pour la DGT, la présence de personnes à l'intérieur n'a pas d'importance. Vous ne pouvez rien sortir du périmètre, ni le faire reposer sur autre chose que ses roues, ni déverser de liquides."
+        },
+        {
+          "q": "Quelle est la différence entre passer la nuit et camper ?",
+          "a": "Passer la nuit, c'est dormir dans le véhicule stationné. Le camping commence quand le véhicule occupe plus d'espace que fermé, repose sur des béquilles ou des rampes ou émet des fluides ou des bruits : store, chaises, fenêtres à battant ouvertes, générateur."
+        },
+        {
+          "q": "Puis-je ouvrir les fenêtres pour dormir ?",
+          "a": "Les lanterneaux du toit et les fenêtres coulissantes, oui. Les fenêtres latérales qui s'ouvrent vers l'extérieur dépassent du périmètre, on les laisse donc fermées dans la rue."
+        },
+        {
+          "q": "Le camping sauvage est-il autorisé en Espagne ?",
+          "a": "Le camping est réglé par la loi sur le tourisme de chaque communauté autonome et n'est permis que dans les lieux autorisés. Dans la Comunitat Valenciana, on ne peut pas camper hors des campings et des aires autorisées. Dormir dans un camping-car bien stationné, ce n'est pas camper."
+        },
+        {
+          "q": "Quelles amendes pour mauvais stationnement ou camping interdit ?",
+          "a": "Cela dépend de qui sanctionne. Pour la circulation, jusqu'à 100 € pour une infraction légère, 200 € pour une grave et 500 € pour une très grave, avec une réduction de 50 % si vous payez dans les 20 jours. Sur la plage, la Ley de Costas part de 40 € par mètre carré et par jour."
+        },
+        {
+          "q": "Puis-je utiliser des cales à Valence ?",
+          "a": "La règle nationale admet les cales de sécurité, mais l'arrêté de Valence cite les cales de maintien comme signe de permanence. Dans les rues de la ville, nous recommandons de ne pas les utiliser. Sur une aire ou dans un camping, il n'y a pas de problème."
+        }
+      ],
+      "cta": {
+        "text": "Louez notre camping-car à Valence. Ce guide et la liste des aires vérifiées s'ouvrent sur le téléphone, pour les consulter en route.",
+        "button": "Voir les dates et le prix"
+      }
+    },
+    "alquiler-autocaravana-espana": {
+      "metaTitle": "Location de camping-car en Espagne au départ de Valence",
+      "metaDescription": "Camping-car pour 5 à Valence pour parcourir l'Espagne, le Portugal ou l'Andorre : de 99 à 185 € par nuit plus TVA, permis B, caution de 900 € et itinéraires avec carte.",
+      "h1": "Location de camping-car en Espagne : commencez le voyage à Valence",
+      "heroImage": "ES-1",
+      "intro": "Vous prenez le camping-car à Valence, au milieu de la côte méditerranéenne espagnole. C'est d'ici que partent nos itinéraires vers l'Andalousie, le Portugal, l'Andorre et le sud de la France ou la côte nord. Si vous venez de l'étranger, vous trouverez dans ce guide ce qu'on demande souvent avant de réserver : ce que comprend le prix, combien coûtent une semaine ou un mois, quel permis il faut, dans quels pays vous pouvez aller et comment se passe un voyage en hiver.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Pourquoi commencer à Valence",
+          "paragraphs": [
+            "Vers le sud, il y a la Costa Blanca et l'Andalousie ; vers le nord, le delta de l'Èbre, Barcelone et les Pyrénées ; vers l'ouest, Madrid et le Portugal. L'AP-7, l'autoroute de la côte, est sans péage de la frontière française jusqu'à Alicante ; au sud d'Alicante, vers Carthagène et Almería, il y a des tronçons payants.",
+            "Valence a un aéroport international et la gare à grande vitesse Joaquín Sorolla, vous pouvez donc arriver en avion ou en train. La prise en charge et la restitution se font au Camí del Ribàs, 23, à Valence. Si vous venez en voiture, vous la laissez gratuitement dans nos locaux pendant toute la location."
+          ],
+          "links": [
+            {
+              "href": "/rutas",
+              "text": "Tous les itinéraires en camping-car depuis Valence"
+            }
+          ]
+        },
+        {
+          "h2": "Itinéraires au départ de Valence",
+          "paragraphs": [
+            "Chaque itinéraire a une carte interactive avec des aires pour dormir, des points d'eau et de vidange. Les kilomètres sont ceux indiqués par la carte de chaque itinéraire."
+          ],
+          "links": [
+            {
+              "href": "/rutas/costa-blanca",
+              "text": "Costa Blanca, de Valence à Alicante : 3-5 jours, 394 km"
+            },
+            {
+              "href": "/rutas/valencia-barcelona",
+              "text": "De Valence à Barcelone par le delta de l'Èbre : 4-5 jours, 747 km"
+            },
+            {
+              "href": "/rutas/andalucia",
+              "text": "Andalousie : 10-12 jours, 1 577 km"
+            },
+            {
+              "href": "/rutas/portugal-norte",
+              "text": "Portugal, avec Lisbonne, Porto et le Douro : 11 jours, 2 276 km"
+            },
+            {
+              "href": "/rutas/portugal-sur",
+              "text": "Séville et l'Algarve : 8 jours, 2 038 km"
+            },
+            {
+              "href": "/rutas/andorra-francia",
+              "text": "Andorre et le sud de la France : 8 jours, 1 398 km"
+            },
+            {
+              "href": "/rutas/pais-vasco",
+              "text": "Jusqu'au Pays basque : 10-12 jours, 1 496 km"
+            },
+            {
+              "href": "/rutas/costa-cantabrica",
+              "text": "Côte cantabrique, de Bilbao à Oviedo : 7 jours, 1 790 km"
+            },
+            {
+              "href": "/rutas/cordoba-sevilla-granada",
+              "text": "Cordoue, Séville et Grenade : 7 jours, 1 464 km"
+            },
+            {
+              "href": "/rutas/toledo-avila-segovia",
+              "text": "Tolède, Ávila et Ségovie : 6 jours, 1 081 km"
+            },
+            {
+              "href": "/rutas/valencia-madrid",
+              "text": "Cuenca, Madrid et Tolède : 5 jours, 886 km"
+            },
+            {
+              "href": "/rutas/festivales-2027",
+              "text": "Festivals 2027 près de Valence : Medusa, Rototom, FIB et d'autres"
+            }
+          ]
+        },
+        {
+          "h2": "Kilomètres inclus et quand une option vaut la peine",
+          "paragraphs": [
+            "Chaque nuit de location comprend 100 km : un voyage de 14 nuits donne 1 400 km. Pour les longs itinéraires, vous pouvez ajouter 200 km par nuit (20 € + TVA = 24,20 € par nuit) ou le kilométrage illimité (40 € + TVA = 48,40 € par nuit). Sans option, chaque kilomètre en plus coûte 0,30 €.",
+            "L'option de 200 km est rentable si vous dépassez de plus d'environ 81 km par nuit. Un exemple avec [l'itinéraire en Andalousie](/rutas/andalucia) : en 12 nuits, vous avez 1 200 km inclus et vous dépassez de 377 km. Payés à l'unité, cela fait environ 113 € ; l'option de 200 km coûterait 240 € + TVA (290,40 €)."
+          ]
+        },
+        {
+          "h2": "Le camping-car et ce que comprend le prix",
+          "paragraphs": [
+            "C'est un McLouis Yearling 89G de 2024 sur Renault Master 2.3 dCi de 163 ch, diesel et à boîte manuelle. Il a 5 places carte grise et 5 couchages et mesure 7,48 m de long, 2,35 m de large et 3,30 m de haut. Il a le chauffage, la climatisation, une douche, des WC et une cuisine.",
+            "Le ménage final de 50 € + TVA (60,50 €) est obligatoire et s'ajoute au total. Le linge de lit (20 € + TVA = 24,20 €) et les serviettes (15 € + TVA = 18,15 €) s'ajoutent dans le calculateur si vous venez en avion avec peu de bagages. Le prix comprend :"
+          ],
+          "list": [
+            "Assurance tous risques avec franchise de 900 € par déclaration de sinistre.",
+            "100 km par nuit.",
+            "Garantie de mobilité du constructeur du châssis.",
+            "Deux bouteilles de gaz et des capsules pour les WC chimiques.",
+            "Table et chaises de camping, trois chaises de plage, parasol, store, Smart TV, vaisselle et ustensiles de cuisine, oreillers et couvertures.",
+            "Stationnement gratuit de votre voiture dans nos locaux."
+          ]
+        },
+        {
+          "h2": "Prix par saison et exemples",
+          "paragraphs": [
+            "Les prix par nuit sont hors TVA (21 % s'ajoutent) : basse saison 99 €, moyenne 125 €, haute 155 € et très haute (août et Noël) 185 €. La durée minimale est de 3 nuits en basse et moyenne saison, 4 en haute et 5 en très haute. À partir de 7 nuits, vous avez 5 % de remise et à partir de 14 nuits, 10 %. Si vous payez 100 % à la réservation, 2 % de plus sont déduits.",
+            "Ces exemples comprennent la TVA et le ménage, avec 50 % payés à la réservation et le reste à la prise en charge :"
+          ],
+          "list": [
+            "7 nuits en février 2027 : 857 €.",
+            "7 nuits en juillet 2027 : 1 308 €.",
+            "14 nuits en février 2027 : 1 569 €.",
+            "30 nuits, du 1er février au 3 mars 2027 : 3 295 €."
+          ],
+          "links": [
+            {
+              "href": "/guias/mejor-epoca-autocaravana-valencia",
+              "text": "Calendrier des saisons et prix"
+            },
+            {
+              "href": "/guias/alquilar-autocaravana-valencia",
+              "text": "Prix, caution et annulation en détail"
+            }
+          ]
+        },
+        {
+          "h2": "Permis de conduire, âge et caution",
+          "paragraphs": [
+            "Le camping-car a une masse maximale autorisée de 3 500 kg, il se conduit donc avec le permis voiture (catégorie B). Chaque conducteur doit avoir au moins 25 ans et plus de 2 ans de permis. Si vous résidez hors de l'UE, nos conditions demandent en plus le permis de conduire international avec votre permis national. Cela concerne aussi les personnes qui vivent au Royaume-Uni.",
+            "La caution est de 900 €. Elle est bloquée ou débitée avant la remise sur une carte de crédit ou de débit au nom du titulaire, qui doit être présent. Les cartes prépayées et les cartes virtuelles à usage unique ne sont pas acceptées. Nous vous la rendons dans un délai maximum de 7 jours ouvrables si le camping-car revient dans le même état."
+          ],
+          "links": [
+            {
+              "href": "/guias/carnet-autocaravana-permiso-b",
+              "text": "Quel permis faut-il pour conduire le camping-car"
+            }
+          ]
+        },
+        {
+          "h2": "Portugal, France, Andorre et autres pays",
+          "paragraphs": [
+            "Sans démarche, le camping-car circule en Espagne. Avec notre autorisation écrite, vous pouvez l'emmener dans 29 pays de plus, dont le Portugal, la France et l'Andorre. Demandez-la à la réservation ou avant de partir, avec les pays et les dates approximatives. Du 1er novembre au 31 mars, si vous allez en France ou en Andorre, les chaînes à neige sont obligatoires : vous les louez avec la réservation pour 40 € + TVA par voyage.",
+            "Au Portugal, beaucoup d'autoroutes facturent le péage par la plaque, sans cabines. Au retour, vous devez pouvoir prouver que vous l'avez payé ; sinon, nous facturons les péages dus plus 50 € de frais de gestion. À la remise, nous bloquons en outre 100 € sur la carte en garantie des péages et nous les libérons quand vous prouvez le paiement. Pour embarquer sur un ferry, y compris vers les Baléares, il vous faut une autorisation écrite, et l'assurance ne couvre pas les dommages pendant le transport maritime."
+          ],
+          "links": [
+            {
+              "href": "/guias/paises-autocaravana-alquiler",
+              "text": "Pays autorisés, péages et vignettes"
+            }
+          ]
+        },
+        {
+          "h2": "Où dormir et où vidanger",
+          "paragraphs": [
+            "En Espagne, vous pouvez dormir dans le camping-car garé là où le stationnement est autorisé. Si vous sortez le store, les chaises ou les rampes de mise à niveau, ou si vous déversez de l'eau, vous campez déjà, et cela est verbalisé hors des lieux autorisés. Le contrat vous demande de dormir autant que possible dans des campings ou sur des aires autorisées.",
+            "Les eaux grises et les WC chimiques se vident uniquement aux points autorisés. Avant de rendre le camping-car, vous devez les vider et remplir le réservoir d'eau propre, de 100 l."
+          ],
+          "links": [
+            {
+              "href": "/guias/pernoctar-autocaravana-normas",
+              "text": "Passer la nuit en camping-car : règles et amendes"
+            },
+            {
+              "href": "/guias/vaciar-aguas-autocaravana-valencia",
+              "text": "Comment et où vidanger les eaux"
+            },
+            {
+              "href": "/guias/areas-autocaravanas-valencia",
+              "text": "Aires de camping-car près de Valence"
+            }
+          ]
+        },
+        {
+          "h2": "L'hiver en Espagne en camping-car",
+          "paragraphs": [
+            "En 2027, la basse saison va du 7 au 21 janvier et du 25 janvier au 14 mars, à 99 € par nuit. Du 22 au 24 janvier, c'est la haute saison à cause du pont de San Vicente Mártir. Le camping-car a le chauffage au gaz et l'eau chaude.",
+            "Quand nous avons fait l'itinéraire d'Andalousie en décembre, nous avons eu de 17 à 19 degrés au bord de la mer en journée et l'Alhambra sans file d'attente. Dans l'Alpujarra, en revanche, les nuits tournaient autour de zéro degré.",
+            "Pour rester un mois, comptez sur la remise de 10 % à partir de 14 nuits : les 30 nuits de février 2027 de l'exemple ci-dessus comprennent 3 000 km."
+          ]
+        },
+        {
+          "h2": "Comment réserver",
+          "paragraphs": [
+            "Choisissez les dates et les heures dans le calendrier de campervlc.com. La prise en charge et la restitution se fixent entre 9:00 et 20:00, toutes les demi-heures. Vous payez par carte 50 % à la réservation et le reste à la prise en charge, ou 100 % avec 2 % de remise. Le calendrier accepte les réservations jusqu'au 6 janvier 2028.",
+            "Vous pouvez annuler gratuitement dans les 24 heures qui suivent la réservation s'il reste plus de 7 jours avant la remise. Ensuite, nous retenons entre 10 % et 100 %, selon le délai.",
+            "Si vous atterrissez à Alicante, Valence est à environ 170 km par l'AP-7, et il y a des trains directs entre les deux villes."
+          ],
+          "links": [
+            {
+              "href": "/guias/alquiler-autocaravanas-alicante",
+              "text": "Location de camping-car pour Alicante et la Costa Blanca"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Où se prend le camping-car ?",
+          "a": "Au Camí del Ribàs, 23, à Valence. C'est aussi là qu'il se rend. Vous choisissez les heures de prise en charge et de restitution à la réservation, entre 9:00 et 20:00."
+        },
+        {
+          "q": "Puis-je le rendre dans une autre ville ou un autre pays ?",
+          "a": "Uniquement avec un accord écrit préalable et en payant le montant convenu avant la prise en charge. Écrivez-nous avant de réserver."
+        },
+        {
+          "q": "Ai-je besoin du permis de conduire international ?",
+          "a": "Si vous résidez hors de l'UE, oui : le permis international avec votre permis national. Si vous résidez dans l'UE, votre permis B depuis plus de 2 ans suffit. Le permis numérique dans l'application officielle du pays qui le délivre est accepté ; les photos et les copies ne le sont pas."
+        },
+        {
+          "q": "Combien coûte une semaine ?",
+          "a": "7 nuits en février 2027 coûtent 857 € avec TVA et ménage, et en juillet 2027, 1 308 €. Vous payez la moitié à la réservation et le reste à la prise en charge."
+        },
+        {
+          "q": "Combien cela coûte-t-il avec des options ?",
+          "a": "7 nuits en février 2027 coûtent 857 € avec TVA et ménage. Avec linge de lit et serviettes, cela fait 899 €, et si votre chien voyage aussi, 960 €. L'option de 200 km par nuit ajoute 24,20 € par nuit. Ce sont des totaux en payant 50 % à la réservation."
+        },
+        {
+          "q": "Y a-t-il une façon moins chère de louer un camping-car ?",
+          "a": "Voyager en basse saison et réserver la durée minimale : 3 nuits en février 2027 coûtent 420 € avec TVA et ménage, ou 411 € si vous payez 100 % à la réservation. À partir de 7 nuits, vous avez 5 % de remise et à partir de 14 nuits, 10 %."
+        },
+        {
+          "q": "Puis-je le louer un mois en hiver ?",
+          "a": "Oui. À partir de 14 nuits, vous avez 10 % de remise et chaque nuit comprend 100 km. Un mois en février 2027 revient à 3 295 € avec TVA."
+        },
+        {
+          "q": "Puis-je emmener mon chien ?",
+          "a": "Oui, avec un supplément de 50 € + TVA (60,50 €) par réservation."
+        }
+      ],
+      "cta": {
+        "text": "Regardez les dates libres et le prix exact de votre voyage.",
+        "button": "Voir les dates et le prix"
+      }
+    },
+    "carnet-autocaravana-permiso-b": {
+      "metaTitle": "Permis camping-car : le B suffit-il jusqu'à 3,5 t ?",
+      "metaDescription": "Quel permis pour conduire un camping-car en Espagne : le B suffit jusqu'à 3 500 kg. Âge, ancienneté, conducteurs hors de l'UE et conseils.",
+      "h1": "Permis pour conduire un camping-car : quand le permis B suffit",
+      "heroImage": "OWN-alquilar",
+      "intro": "Avec le permis voiture (catégorie B), vous pouvez conduire un camping-car si sa masse maximale autorisée ne dépasse pas 3 500 kg. Le nôtre, un McLouis Yearling 89G de 2024, fait exactement 3 500 kg, vous n'avez donc pas besoin d'un autre permis. Vous trouverez ci-dessous la règle, ce que demandent nos conditions de location et comment conduire un véhicule de 7,48 m si vous ne l'avez jamais fait.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "La règle des 3 500 kg",
+          "paragraphs": [
+            "Dans l'Union européenne, le permis B permet de conduire des véhicules jusqu'à 3 500 kg de masse maximale autorisée (MMA) avec un maximum de 8 places en plus de celle du conducteur. Ce qui compte, c'est la MMA indiquée dans les documents du véhicule, pas ce qu'il pèse ce jour-là sur la balance.",
+            "Au-delà de 3 500 kg et jusqu'à 7 500 kg, il faut le permis C1. Certains grands camping-cars dépassent 3,5 t, regardez donc la MMA dans la fiche avant d'en louer un."
+          ]
+        },
+        {
+          "h2": "Notre camping-car : 3 500 kg et permis B",
+          "paragraphs": [
+            "Le McLouis Yearling 89G est monté sur un Renault Master. Voici les données importantes pour le conduire :"
+          ],
+          "list": [
+            "Masse maximale autorisée : 3 500 kg, permis B.",
+            "Longueur 7,48 m, largeur 2,35 m, hauteur 3,30 m.",
+            "Moteur diesel 2.3 dCi de 163 ch avec boîte manuelle.",
+            "5 places avec ceinture pour voyager et 5 couchages.",
+            "Charge maximale pour les passagers et les bagages : 500 kg."
+          ],
+          "links": [
+            {
+              "href": "/guias/autocaravana-5-plazas-valencia",
+              "text": "Équipement et fiche du camping-car"
+            }
+          ]
+        },
+        {
+          "h2": "Ce que demandent nos conditions",
+          "paragraphs": [
+            "L'article 2.1 du contrat demande à chaque conducteur :"
+          ],
+          "list": [
+            "Au moins 25 ans.",
+            "Un permis de catégorie B en cours de validité, depuis plus de 2 ans et valable pour conduire en Espagne.",
+            "Si vous ne résidez pas dans l'UE, en plus, le permis de conduire international avec votre permis national.",
+            "Le permis original. Le format numérique dans l'application officielle du pays qui le délivre est accepté (par exemple miDGT en Espagne) ; les photos, captures d'écran et copies ne le sont pas."
+          ],
+          "links": [
+            {
+              "href": "/condiciones",
+              "text": "Conditions de location complètes"
+            }
+          ]
+        },
+        {
+          "h2": "Conducteurs supplémentaires",
+          "paragraphs": [
+            "Chaque conducteur supplémentaire remplit les mêmes conditions et s'ajoute à la réservation pour 50 € + TVA (60,50 €). Seules les personnes enregistrées dans le contrat peuvent conduire : si quelqu'un d'autre conduit, l'assurance ne couvre plus.",
+            "Si, à la remise, un conducteur ne peut pas présenter un permis valable, nous pouvons ne pas remettre le camping-car, et la politique d'annulation s'applique comme si vous aviez annulé vous-même."
+          ]
+        },
+        {
+          "h2": "Si vous vivez hors de l'UE",
+          "paragraphs": [
+            "Nos conditions lient le permis international à la résidence. Si vous vivez hors de l'Union européenne, par exemple au Royaume-Uni, aux États-Unis ou en Ukraine, il vous faut le permis international en plus du permis national, et les deux doivent être en cours de validité. Demandez-le dans votre pays avant de voyager : à la remise, il n'y a aucun moyen de l'obtenir."
+          ],
+          "links": [
+            {
+              "href": "/guias/alquiler-autocaravana-espana",
+              "text": "Louer un camping-car en Espagne depuis Valence"
+            }
+          ]
+        },
+        {
+          "h2": "Conduire 7,48 m pour la première fois",
+          "paragraphs": [
+            "Si vous n'avez conduit que des voitures, ce qui change le plus est la taille. À la remise, nous vous expliquons le véhicule et ses équipements ; avec le contrat, prévoyez 1 heure. Pour les premiers jours :"
+          ],
+          "list": [
+            "Hauteur de 3,30 m : regardez les panneaux de gabarit des tunnels, ponts, parkings et stations-service. Le contrat interdit de passer sous des passages de moins de 3,30 m.",
+            "Virages : prenez-les plus larges. L'arrière dépasse derrière les roues et balaie vers l'extérieur en tournant.",
+            "Marche arrière : le camping-car a une caméra de recul, mais c'est mieux avec quelqu'un dehors qui vous guide.",
+            "Largeur de 2,35 m sans compter les rétroviseurs : dans les vieilles villes et les villages aux rues étroites, garez-vous à l'extérieur et entrez à pied ou en bus.",
+            "Vitesse : le contrat fixe un maximum de 110 km/h, ou moins si les panneaux l'indiquent. Avec du vent latéral sur les autoroutes et les ponts, levez le pied.",
+            "Freinage : avec plus de poids, il vous faut plus de distance, laissez donc plus d'espace avec la voiture de devant.",
+            "Carburant : c'est un diesel. Mettre de l'essence par erreur se paie au coût réel de la réparation."
+          ],
+          "links": [
+            {
+              "href": "/guias/pernoctar-autocaravana-normas",
+              "text": "Où vous pouvez vous garer et dormir"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Puis-je conduire un camping-car avec le permis B ?",
+          "a": "Oui, si sa MMA ne dépasse pas 3 500 kg. Le nôtre fait 3 500 kg, le permis B depuis plus de 2 ans suffit donc."
+        },
+        {
+          "q": "Quel permis faut-il pour un camping-car de plus de 3 500 kg ?",
+          "a": "Le C1, qui couvre les véhicules jusqu'à 7 500 kg. Pour le nôtre, il n'est pas nécessaire."
+        },
+        {
+          "q": "À quel âge puis-je louer un camping-car ?",
+          "a": "Chez nous, à partir de 25 ans et avec plus de 2 ans de permis. Il en va de même pour chaque conducteur supplémentaire."
+        },
+        {
+          "q": "Je vis hors de l'UE. Mon permis suffit-il ?",
+          "a": "Non. Nos conditions demandent aux personnes qui résident hors de l'UE le permis de conduire international avec leur permis national."
+        },
+        {
+          "q": "Est-il difficile de conduire un camping-car de 7,48 m ?",
+          "a": "Au début, la hauteur et les virages demandent de l'attention. À la remise, nous vous expliquons le véhicule. Pour les premiers kilomètres, prenez la voie rapide et évitez les centres historiques."
+        }
+      ],
+      "cta": {
+        "text": "Avec le permis B, 25 ans et plus de 2 ans de permis, vous pouvez le conduire. Choisissez vos dates et regardez le prix.",
+        "button": "Voir les dates et le prix"
+      }
+    },
+    "3-dias-autocaravana-valencia": {
+      "metaTitle": "3 jours en camping-car depuis Valence : itinéraire et prix",
+      "metaDescription": "Plan de 3 jours et 3 nuits en camping-car depuis Valence : Cullera, Gandía, Dénia, Jávea et El Saler, environ 245 km, où dormir et combien ça coûte.",
+      "h1": "Valence en camping-car : plan de 3 jours et 3 nuits",
+      "heroImage": "ES-1",
+      "intro": "Vous prenez notre McLouis Yearling 89G à Valence, vous descendez la côte jusqu'à Jávea et vous revenez dormir près de l'Albufera. Cela fait environ 245 km au total et trois nuits dans des lieux vérifiés.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Le plan en bref",
+          "paragraphs": [
+            "Les distances sont approximatives et arrondies."
+          ],
+          "list": [
+            "Jour 1 : Valence → Cullera → Tavernes de la Valldigna, environ 55 km.",
+            "Jour 2 : Tavernes → Gandía → Dénia → Jávea, environ 65 km.",
+            "Jour 3 : Jávea → El Saler, environ 115 km.",
+            "Matin de la restitution : El Saler → Valence, environ 10 km."
+          ]
+        },
+        {
+          "h2": "Jour 1 : Valence, Cullera et Tavernes",
+          "paragraphs": [
+            "Prenez le camping-car au Camí del Ribàs, 23, et partez vers le sud par la V-31. Cullera est à environ 40 minutes : montez au phare et prenez le premier bain à la plage du Racó. Nous n'avons pas pu confirmer où laisser le camping-car en journée à Cullera, Gandía et Dénia : demandez avant à leurs offices de tourisme.",
+            "Nuit : [Camping Car La Finca](/mapa?place=camping-car-la-finca), à Tavernes de la Valldigna, à environ 30 m de la plage. En basse saison, il coûte 12 € et l'électricité 4 € par jour. Il a l'eau et la vidange des eaux grises et des WC chimiques."
+          ]
+        },
+        {
+          "h2": "Jour 2 : Gandía, Dénia et Jávea",
+          "paragraphs": [
+            "Le matin, Gandía, le berceau de la fideuá. Continuez ensuite vers Dénia par la N-332 : château, quartier de pêcheurs de Baix la Mar et gamba roja au marché municipal. De Dénia à Jávea, il faut environ 15 minutes.",
+            "À Jávea, ne cherchez pas de place près de la mer : les parkings de la côte ont des barres de 2,10 m et l'arrêté municipal interdit de stationner les camping-cars en première ligne. Avec le McLouis, n'essayez pas non plus de descendre aux criques Moraig et Granadella : les accès sont étroits.",
+            "Nuit : [Camping El Naranjal](/mapa?place=camping-el-naranjal-javea), à 500 m de la plage de l'Arenal. Le grand emplacement pour 2 adultes avec électricité coûte 37,25 € en basse saison. Au coucher du soleil, le belvédère du Cap de Sant Antoni, avec des falaises de 160 m. Nous ne savons pas non plus si le camping-car peut s'y garer : laissez-le au camping et montez en taxi."
+          ]
+        },
+        {
+          "h2": "Jour 3 : retour à l'Albufera",
+          "paragraphs": [
+            "Revenez vers le nord par l'AP-7, sans péage, et passez l'après-midi à El Saler, dans le Parc naturel de l'Albufera. Le bus EMT s'arrête à l'entrée du camping et met environ 15 minutes jusqu'à la Cité des Arts et des Sciences.",
+            "Nuit : [Camping Valencia El Saler](/mapa?place=camping-valencia-el-saler), ouvert toute l'année. Nous n'avons pas son prix : demandez-le avant d'y aller. L'entrée à l'emplacement se fait de 12:00 à 20:00. Ne dormez pas sur les parkings de la plage : il y est interdit de stationner de 1:30 à 8:00."
+          ],
+          "links": [
+            {
+              "href": "/mapa?r=costa-blanca",
+              "text": "Voir sur la carte les lieux de l'itinéraire de la Costa Blanca"
+            }
+          ]
+        },
+        {
+          "h2": "Combien ça coûte",
+          "paragraphs": [
+            "3 nuits dans le McLouis, du 1er au 4 février 2027, coûtent 420 € avec TVA et ménage si vous payez la moitié à la réservation, ou 411 € si vous payez 100 %. C'est la basse saison.",
+            "Le prix comprend 300 km, et le plan en compte environ 245. Chaque km en plus coûte 0,30 €. Le gazole, les nuits, les entrées et la caution de 900 €, rendue si le camping-car revient comme il est parti, sont à part."
+          ]
+        },
+        {
+          "h2": "Avant de le rendre",
+          "paragraphs": [
+            "La restitution se fait au Camí del Ribàs, 23. Si vous revenez plus tard que l'heure de prise en charge, un supplément est facturé, partez donc d'El Saler en avance.",
+            "Rendez-le avec les eaux grises vidées, la cassette WC vide et propre et le réservoir d'eau propre plein. À El Saler, vous pouvez le faire avant de partir."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Combien coûtent 3 jours en camping-car depuis Valence ?",
+          "a": "Avec le McLouis, 3 nuits du 1er au 4 février 2027 coûtent 420 € avec TVA et ménage en payant la moitié à la réservation, ou 411 € en payant 100 %. Le gazole et les nuits sont à part."
+        },
+        {
+          "q": "Combien de nuits faut-il louer au minimum ?",
+          "a": "En basse et moyenne saison, 3 nuits. En haute saison, 4, et en très haute saison (août et Noël), 5. À ces dates, il faut allonger le plan."
+        },
+        {
+          "q": "Où dort-on dans ce plan ?",
+          "a": "À Camping Car La Finca (12 € en basse saison), Camping El Naranjal (37,25 € en basse saison) et Camping Valencia El Saler (prix à demander)."
+        },
+        {
+          "q": "Puis-je rendre le camping-car dans une autre ville ?",
+          "a": "Uniquement avec un accord écrit préalable et en payant le montant convenu avant la prise en charge."
+        }
+      ],
+      "cta": {
+        "text": "Vérifiez dans le calendrier les dates libres du McLouis à Valence et le prix de vos 3 nuits.",
+        "button": "Voir les dates et le prix"
+      }
+    },
+    "3-dias-autocaravana-alicante": {
+      "metaTitle": "3 jours en camping-car depuis Alicante : itinéraire et prix",
+      "metaDescription": "Plan de 3 jours et 3 nuits en camping-car depuis Alicante : Villajoyosa, Guadalest, Altea, Calpe et El Campello, environ 195 km, où dormir et prix.",
+      "h1": "Alicante en camping-car : plan de 3 jours et 3 nuits",
+      "heroImage": "R-provincia-alicante",
+      "intro": "Vous prenez notre Knaus Boxlife 600 à Alicante, vous remontez la côte jusqu'à Calpe avec un détour par Guadalest et vous dormez la dernière nuit à El Campello. Cela fait environ 195 km au total.",
+      "updated": "décembre 2026",
+      "sections": [
+        {
+          "h2": "Le plan en bref",
+          "paragraphs": [
+            "Les distances sont approximatives et arrondies."
+          ],
+          "list": [
+            "Jour 1 : Alicante → Villajoyosa, environ 40 km.",
+            "Jour 2 : Villajoyosa → Guadalest → Fonts de l'Algar → Altea, environ 65 km.",
+            "Jour 3 : Altea → Calpe → El Campello, environ 75 km.",
+            "Matin de la restitution : El Campello → Alicante, environ 15 km."
+          ]
+        },
+        {
+          "h2": "Jour 1 : Alicante et Villajoyosa",
+          "paragraphs": [
+            "Visitez le château de Santa Bárbara avant de prendre le camping-car : l'entrée est gratuite et l'ascenseur coûte 2,70 €. La vieille ville d'Alicante a une zone à faibles émissions, n'y entrez donc pas avec le véhicule.",
+            "Villajoyosa est à environ 40 minutes : maisons colorées au bord de la plage, le musée Vilamuseu et le musée du chocolat Valor, avec visite guidée du lundi au vendredi et le samedi matin (le samedi, sur réservation). En journée, garez-vous sur l'esplanade du marché, à côté de la station du TRAM, tous les jours sauf le jeudi.",
+            "Nuit : [Camping El Torres](/mapa?place=camping-el-torres-vila-joiosa), à la plage del Torres. Nous n'avons pas son prix : demandez-le avant d'y aller."
+          ]
+        },
+        {
+          "h2": "Jour 2 : Guadalest, Algar et Altea",
+          "paragraphs": [
+            "Partez tôt vers Guadalest. Les camping-cars ne peuvent se garer qu'au P2 municipal, 6 € pour 24 heures selon le dernier tarif que nous connaissons, sans vidange. La Casa Orduña et le château de San José coûtent 4 €.",
+            "À 20 minutes se trouvent les Fonts de l'Algar, des bassins de rivière où l'on peut se baigner toute l'année. En basse saison, du 16 octobre au 14 juin, le dernier tarif publié est de 6 € par adulte et 3 € pour les enfants de 4 à 10 ans. Il y a un parking gratuit à 700 m de l'entrée. Nous n'avons pas pu confirmer si les longs camping-cars y tiennent : demandez au 965 88 01 53. L'après-midi, Altea : le parking gratuit de la Basseta a des places pour camping-cars, sauf le mardi, jour de marché.",
+            "Nuit : [San Antonio Camper Park](/mapa?place=san-antonio-camper-park-altea), à Altea. 25 € par jour avec 2 adultes, vidange et eau."
+          ]
+        },
+        {
+          "h2": "Jour 3 : Calpe et retour à El Campello",
+          "paragraphs": [
+            "Une demi-heure jusqu'à Calpe. Pour monter au Peñón de Ifach, il faut réserver sur le site du parc : seules 300 personnes passent par jour. Sans réservation, vous pouvez le voir depuis le port et manger du poisson de la criée dans un chiringuito. Nous n'avons pas pu confirmer où laisser le camping-car à Calpe : demandez avant à l'office de tourisme. Ensuite, descendez la côte jusqu'à El Campello.",
+            "Nuit : [Camper Area 7](/mapa?place=camper-area-7-campello), à 500 m de la plage de Muchavista, avec un arrêt de bus devant la porte. 15 € par nuit avec 2 personnes, douches et services d'eau et de vidange ; l'électricité est en plus."
+          ],
+          "links": [
+            {
+              "href": "/mapa?r=provincia-alicante",
+              "text": "Voir sur la carte les lieux de l'itinéraire dans la province d'Alicante"
+            }
+          ]
+        },
+        {
+          "h2": "Combien ça coûte",
+          "paragraphs": [
+            "3 nuits dans le Knaus, du 1er au 4 février 2027, coûtent 387 € avec TVA et ménage si vous payez la moitié à la réservation, ou 380 € si vous payez 100 %. C'est la basse saison.",
+            "Le prix comprend 600 km, et le plan en compte environ 195. Le gazole, les nuits, les entrées et la caution de 900 €, rendue si le camping-car revient comme il est parti, sont à part."
+          ]
+        },
+        {
+          "h2": "Avant de le rendre",
+          "paragraphs": [
+            "La restitution se fait à la Calle Bailarín José Espadero, 7A. Si vous revenez plus tard que l'heure de prise en charge, un supplément est facturé, partez donc d'El Campello en avance.",
+            "Rendez-le avec les eaux grises vidées, la cassette WC vide et propre et le réservoir d'eau propre plein. À Camper Area 7, vous pouvez le faire avant de partir."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Combien coûtent 3 jours en camping-car depuis Alicante ?",
+          "a": "Avec le Knaus, 3 nuits du 1er au 4 février 2027 coûtent 387 € avec TVA et ménage en payant la moitié à la réservation, ou 380 € en payant 100 %. Le gazole et les nuits sont à part."
+        },
+        {
+          "q": "Combien de nuits faut-il louer au minimum ?",
+          "a": "En basse et moyenne saison, 3 nuits. En haute saison, 4, et en très haute saison (août et Noël), 5. À ces dates, il faut allonger le plan."
+        },
+        {
+          "q": "Où dort-on dans ce plan ?",
+          "a": "À Camping El Torres (prix à demander), San Antonio Camper Park (25 €) et Camper Area 7 (15 € plus l'électricité)."
+        },
+        {
+          "q": "Où vidange-t-on et où remplit-on l'eau ?",
+          "a": "À San Antonio Camper Park et à Camper Area 7. À Guadalest, il n'y a pas de vidange."
+        }
+      ],
+      "cta": {
+        "text": "Vérifiez dans le calendrier les dates libres du Knaus à Alicante et le prix de vos 3 nuits.",
+        "button": "Voir les dates et le prix"
+      }
+    }
+  }
+}

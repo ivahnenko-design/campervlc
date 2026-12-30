@@ -1,0 +1,1743 @@
+{
+  "ui": {
+    "label": "Przewodniki",
+    "allGuides": "Wszystkie przewodniki",
+    "updated": "Aktualizacja",
+    "faqTitle": "Częste pytania",
+    "moreGuides": "Więcej przewodników",
+    "routes": "Trasy kamperem z Walencji",
+    "breadcrumbHome": "Strona główna",
+    "book": "Zarezerwuj teraz",
+    "indexTitle": "Przewodniki po wynajmie kampera w Walencji",
+    "indexDescription": "Wymagania, ceny w poszczególnych sezonach, najlepsza pora i wyposażenie naszego kampera McLouis dla 5 osób w Walencji.",
+    "calTitle": "Kalendarz sezonów 2027",
+    "calLow": "Niski",
+    "calMid": "Średni",
+    "calHigh": "Wysoki",
+    "calPeak": "Szczytowy",
+    "calPerNight": "za noc + VAT",
+    "calMin": "min. nocy: {{n}}",
+    "calDiscounts": "Zniżki: -5 % od 7 nocy · -10 % od 14 nocy · -2 % za płatność 100 % z góry",
+    "calLink": "Zobacz kalendarz sezonów 2027"
+  },
+  "guides": {
+    "alquilar-autocaravana-valencia": {
+      "metaTitle": "Wynajem kampera w Walencji: cena, koszty i kaucja",
+      "metaDescription": "Cena wynajmu kampera w Walencji: od 99 do 185 € za noc, przykłady z VAT, co obejmuje cena, kaucja 900 €, kilometry i anulowanie rezerwacji.",
+      "h1": "Ile kosztuje wynajem kampera w Walencji: cena, wymagania i kaucja",
+      "heroImage": "OWN-alquilar",
+      "intro": "Wynajem naszego kampera McLouis Yearling 89G dla 5 osób w Walencji kosztuje od 99 do 185 € za noc plus VAT, zależnie od sezonu. Tydzień w lutym 2027 kosztuje 840 € z VAT, jeśli zapłacisz całość przy rezerwacji. Niżej znajdziesz informacje, kto może go prowadzić, co obejmuje cena, jak działa kaucja i co się dzieje, gdy zmienisz plany.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Czego potrzebujesz do wynajmu",
+          "paragraphs": [
+            "Do wynajęcia kampera wystarczy zwykłe prawo jazdy (kategoria B); nie trzeba żadnych specjalnych uprawnień."
+          ],
+          "list": [
+            "Minimum 25 lat dla osoby wynajmującej i dla każdego dodatkowego kierowcy.",
+            "Prawo jazdy kategorii B posiadane dłużej niż 2 lata. Jeśli nie mieszkasz w UE, także międzynarodowe prawo jazdy.",
+            "Karta bankowa do opłacenia rezerwacji online oraz karta kredytowa lub debetowa na Twoje nazwisko na kaucję 900 €. Nie przyjmujemy kart przedpłaconych ani wirtualnych kart jednorazowych.",
+            "Odbiór i zwrot: Camí del Ribàs, 23, Walencja."
+          ]
+        },
+        {
+          "h2": "Przyczepa kempingowa czy kamper?",
+          "paragraphs": [
+            "Jeśli szukasz przyczepy kempingowej w Walencji, być może lepszy będzie dla Ciebie kamper. Przyczepę trzeba ciągnąć: potrzebny jest samochód z hakiem i, zależnie od masy, inne prawo jazdy. Kamper ma własny silnik i prowadzi się go z kategorią B, jak duży samochód. Nasz pojazd to kamper: nie potrzebujesz ani samochodu, ani haka."
+          ]
+        },
+        {
+          "h2": "Cena za noc zależnie od sezonu",
+          "paragraphs": [
+            "Cena zależy od sezonu. Oto ceny za noc bez VAT (dolicza się 21 %) i minimalna długość pobytu w każdym sezonie:",
+            "Do ceny noclegów dolicza się obowiązkowe sprzątanie końcowe: 50 € + VAT (60,50 €). Dokładne daty każdego sezonu widać w kalendarzu rezerwacji: sierpień i Boże Narodzenie to sezon szczytowy, czerwiec i lipiec wysoki, a okres od końca października do początku grudnia oraz od stycznia do połowy marca niski."
+          ],
+          "list": [
+            "Niski sezon: 99 € za noc, minimum 3 noce.",
+            "Średni sezon: 125 € za noc, minimum 3 noce.",
+            "Wysoki sezon: 155 € za noc, minimum 4 noce.",
+            "Szczytowy sezon (Boże Narodzenie i sierpień): 185 € za noc, minimum 5 nocy."
+          ]
+        },
+        {
+          "h2": "Zniżki",
+          "paragraphs": [
+            "Zniżki 5 % i 10 % nie łączą się ze sobą; każda z nich łączy się z pozostałymi zniżkami:"
+          ],
+          "list": [
+            "5 % zniżki od 7 nocy i 10 % od 14 nocy.",
+            "Dodatkowe 2 %, jeśli przy rezerwacji zapłacisz 100 % jej ceny.",
+            "Okazjonalne kody promocyjne, które wpisuje się w kalkulatorze przed płatnością."
+          ]
+        },
+        {
+          "h2": "Cztery przykłady cen z VAT",
+          "paragraphs": [
+            "7 nocy w lutym 2027 (niski sezon) z płatnością 100 % przy rezerwacji: 840 € z VAT, około 120 € za noc. W tej kwocie jest sprzątanie końcowe 50 € + VAT oraz zniżki 5 % za długość pobytu i 2 % za płatność całości.",
+            "7 nocy w lipcu 2027 (wysoki sezon) z płatnością 50 % przy rezerwacji: 1 308 € z VAT, z czego 654 € płacisz przy rezerwacji, a resztę przy odbiorze kampera.",
+            "5 nocy w sierpniu 2027 (szczytowy sezon, minimalna długość pobytu) z płatnością 50 % przy rezerwacji: 1 180 € z VAT, 590 € przy rezerwacji i 590 € przy odbiorze. To 925 € za noclegi i 50 € za sprzątanie, plus VAT.",
+            "14 nocy w maju 2027 (średni sezon) z opcją 200 km za noc i płatnością 100 % przy rezerwacji: 2 259 € z VAT, około 161 € za noc. W tej kwocie jest 10 % zniżki za długi pobyt, 280 € za opcję kilometrów, sprzątanie i 2 % za płatność całości. Dokładne sumy dla Twoich dat pokazuje kalkulator rezerwacji."
+          ]
+        },
+        {
+          "h2": "Co obejmuje cena",
+          "paragraphs": [
+            "Suma z VAT, którą pokazuje kalkulator, obejmuje:"
+          ],
+          "list": [
+            "Pełne ubezpieczenie AC z udziałem własnym 900 € od każdego zgłoszenia szkody.",
+            "100 km za każdą noc wynajmu.",
+            "Gwarancję mobilności producenta podwozia.",
+            "Dwie butle z gazem i kapsułki do toalety chemicznej.",
+            "Bezpłatny parking dla Twojego samochodu na naszym terenie na czas wynajmu.",
+            "Stół i krzesła kempingowe, trzy krzesła plażowe, parasol i markizę, Smart TV, wyposażenie kuchni, poduszki i koce."
+          ]
+        },
+        {
+          "h2": "Kilometry, paliwo i opcje",
+          "paragraphs": [
+            "Każda noc obejmuje 100 km. Jeśli planujesz więcej, możesz dodać 200 km za noc (20 € + VAT = 24,20 € za noc) albo kilometry bez limitu (40 € + VAT = 48,40 € za noc). Każdy kilometr ponad wykupiony limit kosztuje 0,30 €.",
+            "Kampera wydajemy z pełnym bakiem i z pełnym bakiem go zwracasz. Zwracasz go też czystego w środku, z opróżnionym zbiornikiem szarej wody i kasetą WC oraz z pełnym zbiornikiem czystej wody.",
+            "W kalkulatorze możesz dodać opcje, płatne za rezerwację: rower (90 € + VAT = 108,90 €), deska SUP (90 € + VAT = 108,90 €), dodatkowy kierowca (50 € + VAT = 60,50 €), pościel (20 € + VAT = 24,20 €), ręczniki (15 € + VAT = 18,15 €) i grill (15 € + VAT = 18,15 €)."
+          ]
+        },
+        {
+          "h2": "Kaucja i ubezpieczenie",
+          "paragraphs": [
+            "Kaucja wynosi 900 €. Przed wydaniem blokujemy ją (preautoryzacja) lub pobieramy z karty kredytowej albo debetowej na nazwisko osoby rezerwującej, która musi być obecna. Nie przyjmujemy kart przedpłaconych ani wirtualnych kart jednorazowych. Po sprawdzeniu kampera zwalniamy kaucję najpóźniej w ciągu 7 dni roboczych od zwrotu, jeśli wróci w takim samym stanie jak przy wydaniu. Ubezpieczenie to pełne AC z udziałem własnym 900 € od każdego zgłoszenia szkody. Każde osobne uderzenie, pęknięcie lub uszkodzenie liczy się jako jedno zgłoszenie: jeśli jeden wypadek spowoduje dwa, płacisz dwa udziały własne. Osobno płacisz za szkody, których ubezpieczenie nie obejmuje, za szkody spowodowane rażącym niedbalstwem i za przestój pojazdu (pkt 11.3, 11.4 i 11.7 warunków)."
+          ]
+        },
+        {
+          "h2": "Jak zarezerwować i zapłacić",
+          "paragraphs": [
+            "Wybierz daty oraz godziny odbioru i zwrotu w kalendarzu na campervlc.com, dodaj opcje i zapłać kartą. Możesz zapłacić 50 % przy rezerwacji i resztę przy odbiorze albo 100 % z 2 % zniżki. Potwierdzenie z numerem rezerwacji dostaniesz e-mailem.",
+            "Z tym numerem i swoim adresem e-mail możesz zmienić daty lub dodać opcje na stronie zarządzania rezerwacją, najpóźniej 48 godzin przed wydaniem."
+          ]
+        },
+        {
+          "h2": "Anulowanie",
+          "paragraphs": [
+            "Możesz anulować bezpłatnie w ciągu 24 godzin od rezerwacji, jeśli do wydania zostało więcej niż 7 dni. Później kwota, którą zatrzymujemy, zależy od tego, ile czasu zostało:"
+          ],
+          "list": [
+            "Więcej niż 30 dni przed wydaniem: 10 %.",
+            "Od 30 do 15 dni: 30 %.",
+            "Od 14 do 7 dni: 50 %.",
+            "Mniej niż 7 dni lub niestawienie się: 100 %."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ile kosztuje wynajem kampera na tydzień?",
+          "a": "Jeśli zapłacisz całość przy rezerwacji, 7 nocy kosztuje 840 € z VAT w niskim sezonie i 1 281 € w wysokim. Obie ceny obejmują sprzątanie 50 € + VAT, 5 % zniżki za pobyt 7 nocy i 2 % za płatność całości."
+        },
+        {
+          "q": "Czy cena obejmuje VAT i ubezpieczenie?",
+          "a": "Ceny za noc podajemy bez VAT (21 %), a kalkulator przed płatnością pokazuje sumę z VAT. W cenie jest pełne ubezpieczenie AC z udziałem własnym 900 € od każdego zgłoszenia szkody, a także 100 km za noc, gaz i wyposażenie kuchni."
+        },
+        {
+          "q": "Ile kosztują dodatkowe kilometry?",
+          "a": "Każda noc obejmuje 100 km. Możesz wykupić 200 km za noc za 20 € + VAT (24,20 €) za noc albo kilometry bez limitu za 40 € + VAT (48,40 €) za noc. Bez pakietu każdy kilometr ponad limit kosztuje 0,30 €."
+        },
+        {
+          "q": "Czy kaucję dolicza się do ceny?",
+          "a": "Nie. Kaucję 900 € blokujemy lub pobieramy z karty przed wydaniem i zwracamy najpóźniej w ciągu 7 dni roboczych, jeśli kamper wróci w takim samym stanie."
+        },
+        {
+          "q": "Jakie prawo jazdy jest potrzebne do prowadzenia kampera?",
+          "a": "Zwykłe prawo jazdy kategorii B posiadane dłużej niż 2 lata i ukończone 25 lat. Jeśli nie mieszkasz w UE, także międzynarodowe prawo jazdy. Kamper ma 3,30 m wysokości, więc warto sprawdzać wysokość parkingów i tuneli."
+        },
+        {
+          "q": "Ile osób się zmieści?",
+          "a": "Kamper ma 5 miejsc do jazdy i 5 do spania oraz ładowność maksymalną 500 kg, łącznie na pasażerów i bagaż."
+        },
+        {
+          "q": "Czy mogę podróżować z psem?",
+          "a": "Tak. Zwierzęta podróżują za dopłatą 50 € + VAT (60,50 €) za rezerwację. Jeśli przy zwrocie czuć zapach tytoniu lub zwierząt, który wymaga specjalnego czyszczenia, naliczamy rzeczywisty koszt, maksymalnie 300 €."
+        },
+        {
+          "q": "Co się stanie, jeśli zwrócę kampera później?",
+          "a": "Jeśli przy rezerwacji wybierzesz zwrot o godzinie późniejszej niż odbiór, płacisz dopłatę: do 6 godzin więcej 50 % ceny jednej doby wynajmu; powyżej 6 godzin pełną dobę. Od umówionej godziny masz 60 minut tolerancji bez opłat. Po tym czasie nieuzgodnione spóźnienie kosztuje 50 € za godzinę, więc zawsze nas uprzedź."
+        },
+        {
+          "q": "Jak się płaci?",
+          "a": "Rezerwację opłacasz online kartą przez Stripe: 50 % przy rezerwacji i reszta przy odbiorze albo 100 % z 2 % zniżki. Kaucję 900 € blokujemy lub pobieramy przed wydaniem z karty kredytowej albo debetowej na Twoje nazwisko."
+        }
+      ],
+      "cta": {
+        "text": "Sprawdź dokładną cenę dla swoich dat i zarezerwuj w kilka minut.",
+        "button": "Sprawdź dostępność i zarezerwuj"
+      }
+    },
+    "mejor-epoca-autocaravana-valencia": {
+      "metaTitle": "Wynajem kampera w Walencji: najlepsza pora i ceny 2027",
+      "metaDescription": "Kiedy wynająć kampera w Walencji: niski, średni, wysoki i szczytowy sezon 2027, ceny za noc, minimalny pobyt, Fallas, Wielki Tydzień i lato.",
+      "h1": "Najlepsza pora na podróż kamperem po Walencji: sezony i ceny 2027",
+      "heroImage": "OWN-temporadas",
+      "intro": "W 2027 roku noc w naszym kamperze kosztuje od 99 € w niskim sezonie do 185 € w sierpniu i na Boże Narodzenie, plus VAT, przy minimum od 3 do 5 nocy. Niżej znajdziesz daty każdego sezonu i informację, z jakim wyprzedzeniem rezerwować.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Kierunek na cały rok",
+          "paragraphs": [
+            "Zima na walenckim wybrzeżu jest łagodna, a lato gorące i wilgotne. Wiosną i jesienią dobrze śpi się bez klimatyzacji. Ogrzewanie gazowe działa wszędzie; klimatyzacja części mieszkalnej tylko wtedy, gdy kamper jest podłączony do prądu, na kempingu lub w kamperparku z gniazdkiem."
+          ]
+        },
+        {
+          "h2": "Niski sezon (99 € za noc, minimum 3 noce)",
+          "paragraphs": [
+            "To najtańszy sezon: 99 € za noc wobec 155 € w wysokim sezonie, a na plażach i w kamperparkach jest mało ludzi. W 2027 roku obejmuje te daty:"
+          ],
+          "list": [
+            "Od 7 do 21 stycznia.",
+            "Od 25 stycznia do 14 marca.",
+            "Od 22 do 24 marca.",
+            "Od 19 do 28 października.",
+            "Od 2 listopada do 2 grudnia."
+          ]
+        },
+        {
+          "h2": "Średni sezon (125 € za noc, minimum 3 noce)",
+          "paragraphs": [
+            "Obejmuje wiosnę, koniec lata i kilka dni grudnia. Daty w 2027 roku:"
+          ],
+          "list": [
+            "Od 6 do 28 kwietnia.",
+            "Od 4 do 31 maja.",
+            "Od 13 września do 7 października.",
+            "Od 9 do 21 grudnia."
+          ]
+        },
+        {
+          "h2": "Wysoki sezon (155 € za noc, minimum 4 noce)",
+          "paragraphs": [
+            "Obejmuje lato oraz święta i długie weekendy, na które jest największy popyt. Daty w 2027 roku:"
+          ],
+          "list": [
+            "Od 22 do 24 stycznia (długi weekend San Vicente Mártir).",
+            "Od 15 do 21 marca (Fallas).",
+            "Od 25 marca do 5 kwietnia (Wielki Tydzień).",
+            "Od 29 kwietnia do 3 maja.",
+            "Od 1 czerwca do 31 lipca.",
+            "Od 1 do 12 września.",
+            "Od 8 do 18 października (październikowy długi weekend).",
+            "Od 29 października do 1 listopada.",
+            "Od 3 do 8 grudnia."
+          ]
+        },
+        {
+          "h2": "Szczytowy sezon (185 € za noc, minimum 5 nocy)",
+          "paragraphs": [
+            "To daty największego popytu:"
+          ],
+          "list": [
+            "Od 22 grudnia do 6 stycznia (Boże Narodzenie i Nowy Rok).",
+            "Cały sierpień."
+          ]
+        },
+        {
+          "h2": "Jak wybrać datę",
+          "paragraphs": [
+            "Ceny są za noc i dolicza się do nich 21 % VAT. Jeśli możesz wybierać, unikaj długich weekendów i lata: w lutym noc kosztuje 99 €, a w sierpniu 185 €. Jeśli chcesz plaży bez letnich cen, wybierz okres od 13 września do 7 października, po 125 €. Pobyty od 7 nocy mają 5 % zniżki, od 14 nocy 10 %, a płatność 100 % przy rezerwacji daje kolejne 2 %.",
+            "Na Fallas, Wielki Tydzień, październikowy długi weekend i sierpień rezerwuj 3 lub 4 miesiące wcześniej. Aktualną dostępność pokazuje kalendarz rezerwacji na campervlc.com, a pomysły na podróż znajdziesz w [naszych trasach kamperem z Walencji](/rutas)."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kiedy wynajem kampera w Walencji jest najtańszy?",
+          "a": "W niskim sezonie (99 € za noc w 2027 roku): w styczniu, lutym i przez dużą część marca, pod koniec października i w listopadzie. Pobyty na 7 i 14 nocy mają ponadto zniżki 5 % i 10 %."
+        },
+        {
+          "q": "Z jakim wyprzedzeniem trzeba rezerwować?",
+          "a": "Na Fallas, Wielki Tydzień, sierpień i długie weekendy 3 lub 4 miesiące wcześniej. W pozostałej części roku możesz rezerwować do 24 godzin przed odbiorem, jeśli daty są wolne."
+        },
+        {
+          "q": "Czy sezony są takie same każdego roku?",
+          "a": "Nie. Daty w tym kalendarzu dotyczą 2027 roku i zależą od oficjalnych świąt i długich weekendów w Walencji, które co roku się zmieniają. Kalkulator rezerwacji zawsze pokazuje dokładną cenę dla Twoich dat."
+        }
+      ],
+      "cta": {
+        "text": "Wybierz daty i zobacz dokładną cenę przed płatnością.",
+        "button": "Zobacz kalendarz rezerwacji"
+      }
+    },
+    "autocaravana-5-plazas-valencia": {
+      "metaTitle": "Wynajem kampera dla 5 osób w Walencji: prysznic i klima",
+      "metaDescription": "Wynajem kampera McLouis Yearling 89G w Walencji: 5 miejsc, klimatyzacja, ogrzewanie, prysznic, WC, lodówka z zamrażarką i Smart TV w cenie.",
+      "h1": "Kamper dla 5 osób z prysznicem i klimatyzacją, przyjazny zwierzętom, w Walencji",
+      "heroImage": "OWN-interior",
+      "intro": "Wynajmujemy w Walencji kampera McLouis Yearling 89G z 2024 roku na podwoziu Renault Master: 5 miejsc do jazdy i 5 do spania, prysznic, WC, klimatyzacja i ogrzewanie. Kosztuje od 99 do 185 € za noc plus VAT, zależnie od sezonu.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Dane pojazdu",
+          "paragraphs": [],
+          "list": [
+            "Model: McLouis Yearling 89G na podwoziu Renault Master 2.3 dCi 163 KM (2024), diesel, manualna skrzynia biegów.",
+            "5 miejsc do jazdy i 5 do spania.",
+            "Wymiary: 7,48 m długości, 2,35 m szerokości i 3,30 m wysokości. Maksymalna ładowność (pasażerowie i bagaż): 500 kg.",
+            "Klimatyzacja, ogrzewanie, lodówka z zamrażarką, ciepła woda, prysznic i WC.",
+            "Panel słoneczny i akumulator 100 Ah.",
+            "Smart TV 24 cale.",
+            "Zbiorniki czystej i szarej wody po 100 l każdy.",
+            "Kamera cofania."
+          ]
+        },
+        {
+          "h2": "Kuchnia i naczynia",
+          "paragraphs": [
+            "Wyposażenie kuchni jest w cenie: talerze, szklanki, filiżanki do kawy, łyżki i łyżeczki do kawy, widelce, noże stołowe, kuchenne i z ząbkami, drewniana deska do krojenia, łopatki, 3 patelnie, średni rondel, garnek ze szklaną pokrywką, salaterka, korkociąg i kawiarka."
+          ]
+        },
+        {
+          "h2": "Spanie",
+          "paragraphs": [
+            "Trzy łóżka: stałe podwójne z tyłu, 190 × 150 cm, które cały czas jest pościelone; elektryczne podwójne, 190 × 123 cm, które opuszcza się spod sufitu w salonie, oraz rozkładane pojedyncze, 216 × 92 cm. Poduszki i koce w cenie. Jeśli chcesz pościel, możesz dodać ją do rezerwacji za 20 € + VAT (24,20 €), a ręczniki kąpielowe za 15 € + VAT (18,15 €)."
+          ]
+        },
+        {
+          "h2": "4, 5 czy 6 miejsc: dla ilu osób się nadaje",
+          "paragraphs": [
+            "Kamper ma 5 miejsc do jazdy i 5 do spania: nadaje się dla 4 lub 5 osób. Dla 6 nie, bo ma tylko 5 foteli z pasami. Dla 4 osób wystarczą dwa podwójne łóżka i pojedynczego nie trzeba rozkładać. Przy 5 osobach pamiętaj o maksymalnej ładowności: 500 kg łącznie na pasażerów i bagaż."
+          ]
+        },
+        {
+          "h2": "Wyposażenie na zewnątrz",
+          "paragraphs": [
+            "Dwa składane stoły i cztery krzesła kempingowe, trzy krzesła plażowe, parasol i markiza. Do rezerwacji możesz dodać rower (90 € + VAT), deskę SUP (90 € + VAT) i grill (15 € + VAT)."
+          ]
+        },
+        {
+          "h2": "Wszystko, czego trzeba na start",
+          "paragraphs": [
+            "Dwie butle z gazem do lodówki, ogrzewania, ciepłej wody i kuchenki gazowej oraz kapsułki do toalety chemicznej. Zestaw powitalny: papier toaletowy, kawa i mydło. 100 km za noc w cenie i bezpłatny parking dla Twojego samochodu na naszym terenie na czas wynajmu."
+          ]
+        },
+        {
+          "h2": "Ze zwierzętami i z rodziną",
+          "paragraphs": [
+            "Zwierzęta podróżują za dopłatą 50 € + VAT (60,50 €) za rezerwację. Jeśli jedziesz z dziećmi, poproś przy rezerwacji o fotelik: jest bezpłatny."
+          ]
+        },
+        {
+          "h2": "Odbiór i pierwsze kroki",
+          "paragraphs": [
+            "Odbiór i zwrot odbywają się przy Camí del Ribàs, 23, Walencja. Przy wydaniu podpisujemy umowę i protokół ze stanem kampera oraz objaśniamy całe wyposażenie; przeznacz na to łącznie 1 godzinę. W razie wątpliwości możesz napisać do nas na WhatsApp."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy w kamperze może spać 5 osób?",
+          "a": "Tak, ma 5 miejsc do spania i 5 do jazdy. Maksymalna ładowność na pasażerów i bagaż to 500 kg."
+        },
+        {
+          "q": "Czy jest prysznic i WC?",
+          "a": "Tak: prysznic z ciepłą wodą i WC z kasetą. Przy zwrocie kaseta musi być opróżniona i czysta."
+        },
+        {
+          "q": "Czy ma klimatyzację i ogrzewanie?",
+          "a": "Tak, kamper ma klimatyzację i ogrzewanie, a także lodówkę z zamrażarką. Ogrzewanie gazowe działa wszędzie; klimatyzacja części mieszkalnej tylko wtedy, gdy kamper jest podłączony do 230 V, na kempingu lub w kamperparku z gniazdkiem."
+        },
+        {
+          "q": "Czy można zabrać zwierzęta?",
+          "a": "Tak. Zwierzęta są mile widziane, za dopłatą 50 € + VAT (60,50 €) za rezerwację."
+        }
+      ],
+      "cta": {
+        "text": "Zarezerwuj kampera i sprawdź dokładną cenę dla swoich dat.",
+        "button": "Sprawdź dostępność i zarezerwuj"
+      }
+    },
+    "paises-autocaravana-alquiler": {
+      "metaTitle": "Wynajęty kamper za granicą: dozwolone i zakazane kraje",
+      "metaDescription": "Naszym kamperem z Walencji pojedziesz do Portugalii, Francji i 27 innych krajów za pisemną zgodą. Ubezpieczenie, promy, winiety i dlaczego nie Maroko.",
+      "h1": "Do jakich krajów możesz pojechać wynajętym kamperem z Walencji",
+      "heroImage": "H-1",
+      "intro": "Prawie wszyscy klienci przed rezerwacją zadają nam to samo pytanie: czy mogą pojechać kamperem do Portugalii, do Francji albo do Maroka. Tutaj masz pełną odpowiedź, wziętą z umowy najmu (pkt od 7.1 do 7.4), oraz to, co warto wiedzieć w każdym kraju o opłatach drogowych, winietach i strefach niskiej emisji. Nasz kamper to McLouis Yearling 89G na podwoziu Renault Master z 2024 roku, diesel, 3,30 m wysokości, 5 miejsc. Prowadzi się go z kategorią B, więc przy opłatach drogowych i winietach liczy się jako pojazd do 3,5 t.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Jak to działa: domyślnie Hiszpania i 29 krajów za pisemną zgodą",
+          "image": "ES-1",
+          "paragraphs": [
+            "Bez żadnych formalności kamperem można jeździć tylko po Hiszpanii (pkt 7.1). Aby wyjechać z kraju, potrzebujesz wcześniejszej pisemnej zgody właściciela.",
+            "Poproś o nią przy rezerwacji lub najpóźniej przed wyjazdem, przez WhatsApp (+34 624 038 085) lub e-mailem (camper.retreat.alicante@gmail.com). Podaj kraje, przybliżone daty i czy zamierzasz płynąć promem. Wyślemy Ci zgodę na piśmie; wozisz ją w kamperze razem z umową.",
+            "Przy długich podróżach sprawdź kilometry: każda noc obejmuje 100 km, a w kalkulatorze rezerwacji możesz dodać 200 km za noc albo kilometry bez limitu. Ze zgodą możesz pojechać do tych 29 krajów (pkt 7.2):"
+          ],
+          "list": [
+            "Europa Południowa: Portugalia, Francja, Andora, Włochy, Malta, Grecja i Cypr.",
+            "Europa Środkowa: Niemcy, Szwajcaria, Austria, Belgia, Niderlandy (Holandia) i Luksemburg.",
+            "Europa Północna: Dania, Szwecja, Norwegia, Finlandia i Islandia.",
+            "Kraje bałtyckie i Europa Wschodnia: Litwa, Łotwa, Estonia, Polska, Czechy, Słowacja i Węgry.",
+            "Adriatyk: Słowenia i Chorwacja.",
+            "Wyspy Brytyjskie: Wielka Brytania i Irlandia."
+          ]
+        },
+        {
+          "h2": "Ubezpieczenie poza Hiszpanią",
+          "paragraphs": [
+            "Kamper ma pełne ubezpieczenie AC z udziałem własnym 900 € od każdego zgłoszenia szkody (pkt 11.1). Zgodnie z naszą polisą ochrona szkód własnych działa tylko w Hiszpanii, Andorze i krajach Wielostronnego Porozumienia Gwarancyjnego, które polisa wymienia. To 29 krajów z listy.",
+            "W tych krajach hiszpańska tablica rejestracyjna jest dowodem ubezpieczenia i zielona karta nie jest potrzebna. Mimo to zawsze miej przy sobie certyfikat ubezpieczenia, który jest w dokumentach pojazdu.",
+            "Poza dozwolonym obszarem szkody własne nie są objęte ochroną. Jeśli coś się tam stanie, płacisz za całą szkodę, bez limitu udziału własnego (pkt 11.4.d)."
+          ]
+        },
+        {
+          "h2": "Promy, porty i lotniska: pkt 7.4",
+          "paragraphs": [
+            "Przewóz kampera promem, pociągiem lub jakimkolwiek innym transportem wymaga wcześniejszej pisemnej zgody (pkt 6.1.h i 7.4). Ponadto ubezpieczenie nie obejmuje szkód własnych ani pożaru podczas transportu morskiego lub lotniczego. Od początku załadunku do końca rozładunku, łącznie z manewrami w porcie, za każdą szkodę płacisz jej rzeczywisty koszt, bez limitu udziału własnego.",
+            "Na terenie portów i lotnisk możesz jeździć tylko po dojazdach i parkingach otwartych dla wszystkich oraz po wyznaczonej drodze na prom. Nabrzeża, strefy załadunku, pasy startowe i strefy operacyjne są zakazane.",
+            "Dotyczy to także Balearów. Wyspy należą do Hiszpanii, ale płynie się na nie promem: potrzebujesz tej samej zgody, a podczas rejsu obowiązuje to samo wyłączenie z ubezpieczenia. Jeśli wyspa wymaga pozwolenia na wjazd pojazdu, jak Ibiza i Formentera, załatwiasz je i opłacasz we własnym zakresie, a mandaty za jego brak też są po Twojej stronie (pkt 7.4). Pociąg Eurotunelu pod kanałem La Manche również wymaga pisemnej zgody."
+          ]
+        },
+        {
+          "h2": "Opłaty drogowe, winiety i należności, które przychodzą później",
+          "paragraphs": [
+            "Każdy kraj pobiera opłaty za drogi po swojemu: na bramkach, elektronicznie po numerze rejestracyjnym albo przez winietę na określony czas. Tam, gdzie są winiety, kamper należy do kategorii pojazdów do 3,5 t. Kupuj winiety na oficjalnej stronie danego kraju; jest wiele stron pośredników, które pobierają prowizję.",
+            "Niektóre opłaty drogowe i miejskie przychodzą kilka tygodni później na nazwisko właściciela pojazdu. Zgodnie z umową takie kwoty pobieramy z Twojej karty do 12 miesięcy po wynajmie, zawsze z dowodem opłaty (pkt 5.6). Płacąc na czas w podróży, unikasz dopłat.",
+            "Pamiętaj też o ograniczeniach samego pojazdu: maksymalnie 110 km/h, nawet jeśli droga pozwala na więcej, i żadnych przejazdów o wysokości poniżej 3,30 m (pkt 6.4)."
+          ]
+        },
+        {
+          "h2": "Portugalia: elektroniczne opłaty drogowe",
+          "image": "PT-1",
+          "paragraphs": [
+            "To kierunek, o który pytacie nas najczęściej, i zarazem najprostszy: z Walencji dojeżdża się drogami ekspresowymi w jeden długi dzień.",
+            "Na wielu portugalskich autostradach opłata jest elektroniczna, bez bramek: czytnik nad drogą odczytuje numer rejestracyjny. Przy hiszpańskich tablicach trzeba przed pierwszym odcinkiem powiązać kartę bankową z numerem rejestracyjnym (EasyToll) albo wypożyczyć urządzenie Via Verde Visitors. Kamper płaci jako klasa 2.",
+            "Dla Portugalii umowa wymaga jednej konkretnej rzeczy: po powrocie musisz móc wykazać, że opłaty drogowe są zapłacone. Jeśli nie, pobieramy zaległe opłaty oraz 50 € kosztów obsługi (pkt 7.2). Przy wydaniu blokujemy ponadto na karcie 100 € jako zabezpieczenie opłat i zwalniamy tę kwotę, gdy wykażesz zapłatę. Co zobaczyć: wybrzeże Atlantyku, od Algarve po Lizbonę i Porto."
+          ]
+        },
+        {
+          "h2": "Francja: péage w klasie 3 i naklejka Crit'Air",
+          "image": "FR-1",
+          "paragraphs": [
+            "Francuskie autostrady są płatne na bramkach. Kampery o wysokości 3 m lub więcej płacą klasę 3, a nasz ma 3,30 m. Jeśli nie masz urządzenia do opłat elektronicznych, wybieraj pasy z płatnością kartą, na których jest ogranicznik wysokości.",
+            "Do wjazdu do stref niskiej emisji (ZFE) w miastach takich jak Paryż czy Lyon potrzebna jest naklejka Crit'Air, którą zamawia się na oficjalnej stronie certificat-air.gouv.fr. Diesel z 2024 roku dostaje Crit'Air 2. Od 1 listopada do 31 marca łańcuchy śniegowe są obowiązkowe przy wyjeździe do Francji: wypożyczasz je razem z rezerwacją za 40 € + VAT za podróż.",
+            "Co zobaczyć: pola lawendy w Valensole w Prowansji, które kwitną na początku lata."
+          ]
+        },
+        {
+          "h2": "Andora: bez autostrad, ale z kontrolą celną",
+          "image": "AD-2",
+          "paragraphs": [
+            "Dojeżdża się przez La Seu d'Urgell. W Andorze nie ma autostrad ani winiet; płatny jest tylko tunel Envalira w stronę Francji.",
+            "Andora nie należy do Unii Europejskiej, więc przy wjeździe i przy powrocie do Hiszpanii jest kontrola celna, z limitami na tytoń i alkohol. Na górskich drogach są długie zjazdy: jedź na niskim biegu, żeby nie przegrzać hamulców. Od 1 listopada do 31 marca łańcuchy śniegowe są obowiązkowe przy wyjeździe do Andory: wypożyczasz je razem z rezerwacją za 40 € + VAT za podróż.",
+            "Co zobaczyć: kolejki gondolowe i góry Grandvalira, zimą i latem."
+          ]
+        },
+        {
+          "h2": "Włochy: autostrada w klasie B i strefy ZTL",
+          "image": "IT-4",
+          "paragraphs": [
+            "Włoskie autostrady są płatne na bramkach. Pojazdy dwuosiowe o wysokości ponad 1,30 m nad przednią osią płacą klasę B i tak jest w przypadku naszego kampera.",
+            "W centrum prawie każdego miasta są ZTL, strefy ograniczonego ruchu z kamerami. Jeśli wjedziesz bez zezwolenia, mandat przyjdzie kilka miesięcy później. Zaparkuj na zewnątrz i wejdź pieszo lub dojedź komunikacją miejską.",
+            "Co zobaczyć: Rzym i Koloseum. Zostaw kampera na kempingu na obrzeżach i dojedź metrem lub autobusem. Z włoskich portów odpływają też promy do Grecji i na Maltę."
+          ]
+        },
+        {
+          "h2": "Szwajcaria: obowiązkowa winieta roczna",
+          "image": "CH-3",
+          "paragraphs": [
+            "Do jazdy szwajcarskimi autostradami potrzebna jest winieta, dostępna tylko jako roczna: 40 CHF dla pojazdów do 3,5 t. Od 2023 roku jest e-winieta przypisana do numeru rejestracyjnego, którą kupuje się na oficjalnej stronie via.admin.ch.",
+            "Szwajcaria nie należy do Unii Europejskiej: jest kontrola celna i mogą poprosić Cię o umowę i zgodę. Na przełęczach górskich są strome odcinki; na zjazdach hamuj silnikiem.",
+            "Co zobaczyć: alpejskie jeziora i przełęcze, najlepiej latem, gdy wszystkie przełęcze są otwarte."
+          ]
+        },
+        {
+          "h2": "Austria: winieta i termin 18 dni",
+          "image": "AT-4",
+          "paragraphs": [
+            "Na austriackich autostradach i drogach ekspresowych pojazdy do 3,5 t potrzebują winiety. Cyfrowa winieta jest przypisana do numeru rejestracyjnego i kupuje się ją w oficjalnym sklepie ASFINAG, na 1 dzień, 10 dni, 2 miesiące lub rok.",
+            "Uwaga na termin: cyfrowa winieta na 2 miesiące lub roczna, kupiona online przez osobę prywatną, zaczyna obowiązywać 18 dni po zakupie. Winiety na 1 i 10 dni działają od razu. Za niektóre tunele i odcinki górskie płaci się osobno.",
+            "Co zobaczyć: Wiedeń i jego Operę Państwową."
+          ]
+        },
+        {
+          "h2": "Niemcy: autostrady bez opłat i zielona plakietka",
+          "image": "DE-2",
+          "paragraphs": [
+            "Dla pojazdów do 3,5 t na niemieckich autostradach nie ma opłat ani winiet; płacą tylko cięższe pojazdy.",
+            "Około 35 miast ma strefę ekologiczną (Umweltzone) i wymaga zielonej plakietki (Umweltplakette), także od pojazdów zagranicznych. Za jej brak grozi mandat 100 €. Zapytaj nas, czy kamper już ją ma; jeśli nie, zamawia się ją online przed podróżą.",
+            "Przez Niemcy jedzie się do Danii, Polski i Czech, a kraj ma wiele dobrze wyposażonych kamperparków (Stellplätze). Co zobaczyć: zamek Neuschwanstein w Bawarii z mostu Marii (Marienbrücke)."
+          ]
+        },
+        {
+          "h2": "Belgia: strefy LEZ z wcześniejszą rejestracją",
+          "image": "BE-1",
+          "paragraphs": [
+            "Belgijskie autostrady są bezpłatne dla pojazdów do 3,5 t.",
+            "Bruksela, Antwerpia i Gandawa mają strefy niskiej emisji (LEZ). Diesel Euro 6 może wjechać, ale pojazdy zagraniczne trzeba wcześniej zarejestrować, bezpłatnie. Bruksela i Flandria (Antwerpia i Gandawa) prowadzą osobne rejestry.",
+            "Co zobaczyć: kanały Brugii, które najlepiej zwiedzać pieszo, zostawiając kampera na parkingu na obrzeżach."
+          ]
+        },
+        {
+          "h2": "Niderlandy: autostrady bez opłat",
+          "image": "NL-1",
+          "paragraphs": [
+            "W Niderlandach autostrady są bezpłatne. Płaci się tylko za niektóre tunele, na przykład Westerschelde w Zelandii.",
+            "W kilku miastach jest strefa ekologiczna (milieuzone) dla starszych diesli; nasz kamper, diesel z 2024 roku, spełnia normę Euro 6. Parkowanie w centrach miast jest drogie: korzystaj z parkingów P+R na obrzeżach.",
+            "Co zobaczyć: wiatraki w Kinderdijk koło Rotterdamu."
+          ]
+        },
+        {
+          "h2": "Luksemburg: bez opłat i z tanim olejem napędowym",
+          "image": "LU-1",
+          "paragraphs": [
+            "W Luksemburgu nie ma opłat drogowych ani winiet, a olej napędowy zwykle kosztuje mniej niż w sąsiednich krajach. To dobre miejsce, żeby zatankować do pełna.",
+            "Co zobaczyć: dzielnicę Grund w dolnej części stolicy."
+          ]
+        },
+        {
+          "h2": "Dania: płatne mosty",
+          "image": "DK-2",
+          "paragraphs": [
+            "Dojeżdża się lądem z Niemiec. Duńskie autostrady są bezpłatne, ale mosty przez Wielki Bełt (Storebælt) i Øresund, w stronę Szwecji, są płatne. Na obu opłata za kampera zależy od jego długości.",
+            "Co zobaczyć: port Nyhavn w Kopenhadze."
+          ]
+        },
+        {
+          "h2": "Szwecja: opłata za wjazd w Sztokholmie i Göteborgu",
+          "image": "SE-1",
+          "paragraphs": [
+            "Z Danii wjeżdża się mostem Øresund, bez promu. W Szwecji prawie nie ma opłat drogowych, ale Sztokholm i Göteborg pobierają opłatę za wjazd, naliczaną przez kamery. Przy zagranicznych tablicach rachunek wystawia Epass24 i trafia on do właściciela pojazdu, który obciąża nim Ciebie.",
+            "Co zobaczyć: Gamla Stan, starówkę Sztokholmu."
+          ]
+        },
+        {
+          "h2": "Norwegia: AutoPASS i promy przez fiordy",
+          "image": "NO-6",
+          "paragraphs": [
+            "Prawie wszystkie norweskie opłaty drogowe są automatyczne (AutoPASS): kamera odczytuje numer rejestracyjny. Przed podróżą zarejestruj kampera w Epass24, żeby płacić kartą i żeby rachunki nie przychodziły później do właściciela.",
+            "Na wielu trasach przez fiordy są krótkie promy. W rozumieniu pkt 7.4 to też promy: podaj je w prośbie o zgodę i pamiętaj, że podczas przeprawy ubezpieczenie nie obejmuje szkód własnych.",
+            "Norwegia nie należy do Unii Europejskiej, więc jest kontrola celna. Co zobaczyć: Drogę Atlantycką między Molde a Kristiansund."
+          ]
+        },
+        {
+          "h2": "Finlandia: lądem lub promem",
+          "image": "FI-7",
+          "paragraphs": [
+            "W Finlandii nie ma opłat drogowych. Dojeżdża się lądem przez północ Szwecji, dookoła Zatoki Botnickiej, albo promem ze Sztokholmu lub Tallinna. Jeśli wybierzesz prom, potrzebujesz zgody z pkt 7.4.",
+            "Z Walencji to bardzo długa podróż: dobrze policz kilometry i rozważ kilometry bez limitu. Co zobaczyć: renifery w fińskiej Laponii, na przykład w Kilpisjärvi, na północno-zachodnim krańcu."
+          ]
+        },
+        {
+          "h2": "Litwa: brama do krajów bałtyckich",
+          "image": "LT-1",
+          "paragraphs": [
+            "Z Polski wjeżdża się na Litwę drogą Via Baltica, która prowadzi dalej przez Łotwę do Estonii. Wszystkie trzy kraje należą do Unii Europejskiej i strefy Schengen.",
+            "Co zobaczyć: zamek w Trokach na wyspie jeziora Galvė, pół godziny od Wilna."
+          ]
+        },
+        {
+          "h2": "Łotwa: Ryga pieszo",
+          "image": "LV-3",
+          "paragraphs": [
+            "Łotwa to środkowy odcinek Via Baltica. Starówka w Rydze jest mała i ma wąskie ulice: zostaw kampera na kempingu lub strzeżonym parkingu i wejdź pieszo.",
+            "Co zobaczyć: plac Ratuszowy w Rydze i Dom Bractwa Czarnogłowych."
+          ]
+        },
+        {
+          "h2": "Estonia: Tallinn i prom do Finlandii",
+          "image": "EE-3",
+          "paragraphs": [
+            "W Estonii kończy się Via Baltica. Z Tallinna odpływają promy do Helsinek; żeby wjechać kamperem na prom, potrzebujesz pisemnej zgody.",
+            "Co zobaczyć: widok na starówkę Tallinna ze wzgórza Toompea."
+          ]
+        },
+        {
+          "h2": "Polska: tylko trzy płatne odcinki",
+          "image": "PL-2",
+          "paragraphs": [
+            "W Polsce nie ma winiet. Od 2023 roku autostrady państwowe są bezpłatne dla pojazdów do 3,5 t. Płaci się tylko na trzech odcinkach koncesyjnych: A1 Gdańsk-Toruń, A2 Świecko-Konin i A4 Katowice-Kraków.",
+            "Co zobaczyć: zamek na Wawelu w Krakowie, na końcu płatnego odcinka A4."
+          ]
+        },
+        {
+          "h2": "Czechy: e-winieta",
+          "image": "CZ-1",
+          "paragraphs": [
+            "Na czeskich autostradach pojazdy do 3,5 t potrzebują e-winiety. Jest przypisana do numeru rejestracyjnego, bez naklejki, i kupuje się ją na oficjalnej stronie edalnice.cz.",
+            "Co zobaczyć: most Karola w Pradze."
+          ]
+        },
+        {
+          "h2": "Słowacja: e-winieta",
+          "image": "SK-1",
+          "paragraphs": [
+            "Tak jak w Czechach, na słowackich autostradach i drogach ekspresowych potrzebna jest e-winieta przypisana do numeru rejestracyjnego. Kupuje się ją na oficjalnej stronie eznamka.sk.",
+            "Co zobaczyć: zamek w Bratysławie nad Dunajem."
+          ]
+        },
+        {
+          "h2": "Węgry: e-matrica w kategorii D1",
+          "image": "HU-3",
+          "paragraphs": [
+            "Na węgierskich autostradach potrzebna jest e-matrica, czyli elektroniczna winieta. Kampery zarejestrowane jako M1, do 3,5 t i z maksymalnie 7 miejscami, należą do kategorii D1. Przed zakupem sprawdź dane w dowodzie rejestracyjnym.",
+            "Co zobaczyć: most Łańcuchowy w Budapeszcie, oświetlony nocą."
+          ]
+        },
+        {
+          "h2": "Słowenia: e-winieta zależna od wysokości",
+          "image": "SI-3",
+          "paragraphs": [
+            "W Słowenii na autostradach i drogach ekspresowych potrzebna jest e-winieta (e-vinjeta). Dla pojazdów do 3,5 t klasa zależy od wysokości nad przednią osią, z granicą 1,30 m. Kupuj ją tylko na oficjalnej stronie DARS i tam sprawdź klasę kampera.",
+            "Co zobaczyć: jezioro Bled."
+          ]
+        },
+        {
+          "h2": "Chorwacja: opłaty za odcinki i most Pelješac",
+          "image": "HR-2",
+          "paragraphs": [
+            "Chorwackie autostrady są płatne. W 2026 roku nadal płaci się na bramkach; kraj zapowiedział system bez szlabanów od marca 2027. Kamper do 3,5 t zwykle płaci klasę II.",
+            "W drodze do Dubrownika uważaj: w Neum chorwackie wybrzeże przecina Bośnia i Hercegowina, a wjazd do Bośni jest zabroniony. Jedź mostem Pelješac, który omija ten odcinek.",
+            "Co zobaczyć: otoczoną murami starówkę Dubrownika."
+          ]
+        },
+        {
+          "h2": "Grecja: tylko promem z Włoch",
+          "image": "GR-3",
+          "paragraphs": [
+            "Lądem wszystkie trasy do Grecji prowadzą przez niedozwolone kraje, czy to przez Bałkany, czy przez Bułgarię. Jedyna możliwość to prom z włoskich portów nad Adriatykiem, takich jak Ankona, Bari czy Brindisi, do Igumenitsy lub Patras, za zgodą z pkt 7.4.",
+            "Greckie autostrady są płatne na bramkach. Co zobaczyć: klasztory Meteory."
+          ]
+        },
+        {
+          "h2": "Cypr: sezonowy prom i ruch lewostronny",
+          "image": "CY-2",
+          "paragraphs": [
+            "Na Cypr można dotrzeć tylko morzem. W 2026 roku prom Pireus-Limassol kursował w sezonie letnim, a rejs trwał około 31 godzin. Zanim poprosisz o zgodę, sprawdź, czy w Twoich terminach są rejsy.",
+            "Na Cyprze jeździ się lewą stroną. Zgoda obejmuje Republikę Cypryjską: nie wjeżdżaj kamperem na północ wyspy.",
+            "Co zobaczyć: skałę Afrodyty (Petra tou Romiou) koło Pafos."
+          ]
+        },
+        {
+          "h2": "Malta: prom z Sycylii",
+          "image": "MT-4",
+          "paragraphs": [
+            "Płynie się promem Virtu Ferries z Pozzallo na Sycylii do Valletty; rejs trwa mniej niż dwie godziny.",
+            "Na Malcie jeździ się lewą stroną, a ulice są wąskie. Kamperem wygodniej jest na kempingach i poza miastami. Co zobaczyć: Błękitną Grotę na południowym wybrzeżu wyspy."
+          ]
+        },
+        {
+          "h2": "Islandia: prom z Danii i tylko asfalt",
+          "image": "IS-1",
+          "paragraphs": [
+            "Prom Smyril Line płynie z Hirtshals w Danii do Seyðisfjörður i zwykle zatrzymuje się na Wyspach Owczych. Wysp Owczych nie ma na liście dozwolonych krajów: kamper nie może tam zjechać z promu.",
+            "Umowa zabrania jazdy poza drogami asfaltowymi (pkt 6.1.e). Na Islandii wyklucza to górskie drogi F i drogi szutrowe. Droga okrężna wokół wyspy jest asfaltowa.",
+            "Co zobaczyć: wodospad Skógafoss przy drodze okrężnej."
+          ]
+        },
+        {
+          "h2": "Wielka Brytania: prom i ruch lewostronny",
+          "image": "GB-1",
+          "paragraphs": [
+            "Z północy Hiszpanii promy Brittany Ferries kursują z Bilbao i Santanderu do Portsmouth i Plymouth. Można też przeprawić się z Francji promem lub pociągiem Eurotunelu, zawsze za pisemną zgodą.",
+            "Jeździ się lewą stroną. W Londynie kamper jako diesel Euro 6 spełnia wymagania strefy ULEZ, ale TfL wymaga wcześniejszej rejestracji pojazdów zagranicznych. Za przeprawę Dartford na wschód od Londynu płaci się online do północy następnego dnia.",
+            "Umowa mówi o Wielkiej Brytanii: jeśli Twoja trasa prowadzi przez Irlandię Północną, zaznacz to w prośbie o zgodę. Co zobaczyć: Tower Bridge w Londynie."
+          ]
+        },
+        {
+          "h2": "Irlandia: bezpośredni prom z Bilbao",
+          "image": "IE-1",
+          "paragraphs": [
+            "Brittany Ferries łączy Bilbao z Rosslare bez przejazdu przez Francję. Inna możliwość to prom Cherbourg-Rosslare.",
+            "Jeździ się lewą stroną. Na autostradzie M50 wokół Dublina opłata jest pobierana bez szlabanów: płaci się na eflow.ie przed 20:00 następnego dnia.",
+            "Co zobaczyć: klify Moher."
+          ]
+        },
+        {
+          "h2": "Zakazane kraje",
+          "paragraphs": [
+            "Do tych krajów nie wolno wjeżdżać kamperem, nawet za zgodą. Umowa zabrania też podróży do krajów objętych wojną lub konfliktem (pkt 7.3).",
+            "O Maroko pytacie nas w Walencji najczęściej, a odpowiedź brzmi: nie. Są dwa powody. Maroko jest poza zasięgiem ubezpieczenia, więc szkody własne kampera nie byłyby tam objęte ochroną. Trzeba też popłynąć promem, a podczas rejsu ubezpieczenie również nie obejmuje tych szkód. Jeśli chcesz poznać Maroko, popłyń jako pieszy pasażer i zostaw kampera na kempingu lub parkingu po hiszpańskiej stronie.",
+            "Gibraltar też jest niedozwolony: to brytyjskie terytorium spoza listy, choć leży tuż obok La Línea."
+          ],
+          "list": [
+            "Maroko.",
+            "Gibraltar.",
+            "Turcja.",
+            "Albania, Serbia, Bośnia i Hercegowina, Czarnogóra i Macedonia Północna.",
+            "Mołdawia, Ukraina, Białoruś i Rosja.",
+            "Bułgaria, Rumunia i Liechtenstein: działa tam tylko obowiązkowe ubezpieczenie OC, bez ochrony szkód własnych, więc one też są niedozwolone."
+          ]
+        },
+        {
+          "h2": "Co się stanie, jeśli mimo to pojedziesz",
+          "paragraphs": [
+            "Wjazd do niedozwolonego kraju to poważne naruszenie umowy (pkt 7.3). Właściciel może rozwiązać umowę, zażądać natychmiastowego zwrotu kampera i w razie potrzeby zawiadomić władze.",
+            "Szkody i koszty są po Twojej stronie, a poza dozwolonym obszarem tracisz ochronę z ubezpieczenia. Stłuczka, która w Hiszpanii kosztowałaby Cię najwyżej udział własny 900 €, oznacza wtedy koszt całej naprawy.",
+            "To samo dotyczy podróży bez pisemnej zgody do jednego z 29 dozwolonych krajów."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy mogę pojechać wynajętym kamperem do Portugalii?",
+          "a": "Tak, za wcześniejszą pisemną zgodą, o którą prosisz przy rezerwacji lub przed wyjazdem. Przy elektronicznych opłatach kamper płaci jako klasa 2: powiąż kartę z numerem rejestracyjnym albo użyj Via Verde Visitors i zachowaj potwierdzenia. Jeśli nie możesz wykazać zapłaty, pobieramy zaległe opłaty oraz 50 € kosztów obsługi. Przy wydaniu blokujemy ponadto na karcie 100 € jako zabezpieczenie opłat i zwalniamy tę kwotę, gdy wykażesz zapłatę."
+        },
+        {
+          "q": "Czy mogę popłynąć kamperem do Maroka?",
+          "a": "Nie. Maroko jest poza zasięgiem ubezpieczenia, a podczas rejsu promem ubezpieczenie też nie obejmuje szkód własnych. Wyjazd tam kamperem to poważne naruszenie umowy. Możesz popłynąć jako pieszy pasażer i zostawić kampera w Hiszpanii."
+        },
+        {
+          "q": "Czego potrzebuję na wyjazd do Francji?",
+          "a": "Pisemnej zgody, karty do opłat na autostradach (kamper płaci klasę 3) i naklejki Crit'Air, jeśli chcesz wjechać do strefy niskiej emisji, takiej jak w Paryżu czy Lyonie. Zamawia się ją na certificat-air.gouv.fr; diesel z 2024 roku dostaje Crit'Air 2. Od 1 listopada do 31 marca obowiązkowe są też łańcuchy śniegowe: wypożyczasz je razem z rezerwacją za 40 € + VAT za podróż."
+        },
+        {
+          "q": "Czy mogę pojechać do Andory?",
+          "a": "Tak, za pisemną zgodą. W Andorze nie ma autostrad ani winiet, ale przy wjeździe i przy powrocie jest kontrola celna, z limitami na tytoń i alkohol. Od 1 listopada do 31 marca obowiązkowe są też łańcuchy śniegowe: wypożyczasz je razem z rezerwacją za 40 € + VAT za podróż."
+        },
+        {
+          "q": "Czy mogę zabrać kampera na Majorkę, Ibizę lub Minorkę?",
+          "a": "Tak. Baleary to Hiszpania, ale prom wymaga wcześniejszej pisemnej zgody. Od załadunku do rozładunku ubezpieczenie nie obejmuje szkód własnych ani pożaru, a za każdą szkodę płacisz jej rzeczywisty koszt."
+        },
+        {
+          "q": "Jakie dokumenty muszę mieć poza Hiszpanią?",
+          "a": "Prawo jazdy, umowę najmu, pisemną zgodę na kraje na Twojej trasie oraz dokumenty pojazdu z certyfikatem ubezpieczenia, które są w kamperze. W krajach Wielostronnego Porozumienia Gwarancyjnego hiszpańska tablica rejestracyjna jest dowodem ubezpieczenia i nikt nie wymaga zielonej karty."
+        },
+        {
+          "q": "Czy do Grecji mogę pojechać drogą?",
+          "a": "Lądem nie: wszystkie trasy prowadzą przez niedozwolone kraje. Płynie się promem z Włoch, za pisemną zgodą."
+        },
+        {
+          "q": "Co się stanie, jeśli wjadę do kraju spoza listy?",
+          "a": "To poważne naruszenie: właściciel może rozwiązać umowę i zażądać natychmiastowego zwrotu, a Ty odpowiadasz za wszystkie szkody i koszty bez limitu udziału własnego, bo szkody własne nie są tam objęte ochroną."
+        }
+      ],
+      "cta": {
+        "text": "Jeśli wyjeżdżasz poza Hiszpanię, podaj nam kraje przy rezerwacji, a przygotujemy zgodę na piśmie.",
+        "button": "Sprawdź terminy i zarezerwuj"
+      }
+    },
+    "alquiler-autocaravanas-alicante": {
+      "metaTitle": "Wynajem kampera w Alicante: ceny i odbiór w mieście",
+      "metaDescription": "Wynajem kampera w Alicante: Knaus z automatem dla 4 osób od 90 € + VAT za noc, z 200 km za noc w cenie. Odbiór w mieście codziennie.",
+      "h1": "Wynajem kamperów w Alicante",
+      "heroImage": "OWN-alicante",
+      "intro": "Wynajem kampera w Alicante w Camper Retreat zaczyna się od 90 € za noc plus VAT. Za tę cenę masz kampera Knaus Boxlife 600 z automatyczną skrzynią biegów dla 4 osób, którego odbierasz w samym mieście. Jeśli jedzie was 5, nasz McLouis Yearling 89G czeka w Walencji, około 170 km dalej.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Gdzie odebrać kampera",
+          "paragraphs": [
+            "Knausa odbiera się i zwraca przy Calle Bailarín José Espadero, 7A, 03015 Alicante, codziennie od 9:00 do 20:00. To około 3 km od dworca kolejowego i około 20 km od lotniska.",
+            "Jeśli przyjedziesz samochodem, możesz zostawić go na parkingu na czas podróży. Drogą jest około 33 km z Elche, 45 z Benidormu, 60 z Villeny i 85 z Murcji."
+          ]
+        },
+        {
+          "h2": "Ile to kosztuje",
+          "paragraphs": [
+            "Tydzień od 8 do 15 lutego 2027 kosztuje 768 € z VAT, jeśli zapłacisz całość przy rezerwacji. Tydzień od 9 do 16 sierpnia 2027 kosztuje 1 281 €. Obie kwoty obejmują już sprzątanie końcowe (50 € + VAT) oraz zniżki 5 % za 7 nocy i 2 % za płatność całości.",
+            "Cena Knausa za noc bez VAT (dolicza się 21 %) i minimalna długość pobytu:"
+          ],
+          "list": [
+            "Niski sezon: 90 € za noc, minimum 3 noce.",
+            "Średni sezon: 120 € za noc, minimum 3 noce.",
+            "Wysoki sezon: 135 € za noc, minimum 4 noce.",
+            "Szczytowy sezon (Boże Narodzenie i sierpień): 155 € za noc, minimum 5 nocy."
+          ]
+        },
+        {
+          "h2": "Co jest w kamperze, a czego nie ma",
+          "paragraphs": [
+            "Knaus ma 4 miejsca do jazdy i 4 do spania. Nie ma klimatyzacji, stołu i krzeseł kempingowych ani parasola: weź to pod uwagę, jeśli jedziesz latem. Oto co obejmuje cena:"
+          ],
+          "list": [
+            "Pełne ubezpieczenie AC z udziałem własnym 900 € od każdego zgłoszenia szkody.",
+            "200 km za noc. Dodatkowy kilometr kosztuje 0,30 €, a kilometry bez limitu 40 € + VAT za noc.",
+            "Kuchenkę gazową, lodówkę, zamrażarkę, prysznic i WC.",
+            "Ogrzewanie i ciepłą wodę, zasilane olejem napędowym ze zbiornika."
+          ]
+        },
+        {
+          "h2": "Kamper w Alicante czy kamper w Walencji",
+          "paragraphs": [
+            "Knaus Boxlife 600 ma 6 metrów długości i 2,84 m wysokości. Łatwiej mieści się w nadmorskich miasteczkach i prowadzi się go bez zmiany biegów.",
+            "McLouis Yearling 89G to kamper półzintegrowany o długości 7,48 m z 5 miejscami, osobnym prysznicem i klimatyzacją, która działa po podłączeniu do 230 V. Kosztuje od 99 € za noc plus VAT i obejmuje 100 km za noc. Oba prowadzi się z prawem jazdy kategorii B."
+          ]
+        },
+        {
+          "h2": "Co zobaczyć kamperem z Alicante",
+          "paragraphs": [
+            "Costa Blanca dobrze objechać w 3-5 dni: Villajoyosa, Altea, Calpe, Jávea i Dénia leżą mniej niż godzinę jazdy od siebie, z kamperparkami i kempingami otwartymi przez cały rok. W [naszej trasie po Costa Blanca](/rutas/costa-blanca) jest mapa z kamperparkami, punktami z wodą i zrzutem ścieków.",
+            "Jeśli chcesz dodać góry, [trasa na 6 dni po prowincji Alicante](/rutas/provincia-alicante) zaczyna się w mieście, prowadzi wybrzeżem do Jávea i wraca przez Sierra de Mariola i Villenę: około 350 km.",
+            "Miejsca do spania i zrzutu ścieków po drodze znajdziesz w przewodniku [kamperparki w Alicante](/guias/areas-autocaravanas-alicante): 48 sprawdzonych miejsc z cenami."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy mogę odebrać kampera w Alicante?",
+          "a": "Tak. Kampera Knaus Boxlife 600 odbiera się przy Calle Bailarín José Espadero, 7A, 03015 Alicante, codziennie od 9:00 do 20:00. McLouis Yearling 89G z 5 miejscami odbiera się w Walencji."
+        },
+        {
+          "q": "Czy wynajmujecie kampery w Elche lub Benidormie?",
+          "a": "Odbiór jest tylko w Alicante. Z Elche to około 33 km, a z Benidormu około 45, mniej więcej pół godziny samochodem."
+        },
+        {
+          "q": "Czy wynajmujecie kampery w Murcji?",
+          "a": "W Murcji nie mamy punktu odbioru. Najbliższy jest w Alicante: około 85 km z Murcji, mniej więcej godzina samochodem, i około 125 km z Kartageny. Na czas podróży możesz zostawić samochód na parkingu."
+        },
+        {
+          "q": "Jak dojechać z lotniska w Alicante?",
+          "a": "Lotnisko jest około 20 km od miejsca odbioru, mniej więcej 20 minut samochodem lub taksówką bez korków. Kampera wydajemy pod adresem odbioru, nie na lotnisku."
+        },
+        {
+          "q": "Kiedy wynajem kampera w Alicante jest najtańszy?",
+          "a": "W niskim sezonie, po 90 € za noc plus VAT: od końca października do początku grudnia i od 7 stycznia do połowy marca, z wyjątkiem długich weekendów. Od 7 nocy jest 5 % zniżki, a od 14 nocy 10 %."
+        },
+        {
+          "q": "Jakie prawo jazdy jest potrzebne?",
+          "a": "Prawo jazdy kategorii B posiadane dłużej niż 2 lata. Minimalny wiek to 25 lat. Jeśli nie mieszkasz w UE, także międzynarodowe prawo jazdy."
+        },
+        {
+          "q": "Czy mogę podróżować z psem?",
+          "a": "Tak. Dopłata za zwierzę wynosi 50 € + VAT (60,50 €) za rezerwację."
+        }
+      ],
+      "cta": {
+        "text": "Sprawdź w kalendarzu wolne terminy i dokładną cenę swojej podróży.",
+        "button": "Zobacz terminy i cenę"
+      }
+    },
+    "areas-autocaravanas-valencia": {
+      "metaTitle": "Kamperparki w Walencji: gdzie spać i parkować kamperem",
+      "metaDescription": "40 sprawdzonych miejsc koło Walencji: kamperparki i parkingi na nocleg, plaże, gdzie parkuje się tylko w dzień, i przepisy z 2026 roku.",
+      "h1": "Kamperparki w Walencji: gdzie nocować, a gdzie parkować tylko w dzień",
+      "heroImage": "OWN-areas",
+      "intro": "Zebraliśmy 40 miejsc dla kamperów w Walencji i okolicy: kamperparki, kempingi, punkty serwisowe i parkingi przy plażach. Każde sprawdziliśmy na jego stronie, na stronie urzędu gminy lub w OpenStreetMap. Najpierw piszemy, gdzie można spać, potem gdzie parkuje się tylko w dzień i co mówią przepisy. Cenę i usługi każdego miejsca znajdziesz na liście poniżej.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Gdzie spać w kamperze koło Walencji",
+          "paragraphs": [
+            "W samym mieście nie ma kamperparku przy centrum. Na nocleg w Walencji najwygodniej jechać do jednego z prywatnych kamperparków w okolicznych miejscowościach i dojeżdżać do centrum metrem lub autobusem.",
+            "Oto najbliższe z nich. Na liście powyżej filtr \"Nocleg\" pokazuje wszystkie, z ceną i usługami."
+          ],
+          "list": [
+            "Aldaia: Camper Park Aldaia, prywatny kamperpark na 50 miejsc, około 3 km od granicy Walencji. 20 € za dobę z prądem, wodą, zrzutem ścieków i prysznicami dla 2 osób.",
+            "Bétera: Valencia Camper Park, otwarty przez cały rok, wjazd pojazdów od 8:30 do 22:00. Metro jest 5 minut pieszo i jedzie do centrum około 25 minut.",
+            "Albalat dels Sorells: Nomadic Experience, otwarty przez cały rok, z metrem do centrum. Cena zależy od parceli i sezonu.",
+            "La Pobla de Farnals: gminny kamperpark z 20 parcelami, 15 minut pieszo od plaży. 6 € za pobyt, maksymalnie 72 godziny.",
+            "El Saler i Pinedo: kempingi w parku przyrody Albufera, z autobusem do Walencji."
+          ]
+        },
+        {
+          "h2": "Kempingi w El Saler: nocleg przy plaży",
+          "paragraphs": [
+            "Jeśli chcesz plaży i Albufery, w El Saler jest kilka kempingów obok siebie przy Carrera del Riu i jeszcze jeden w Pinedo. Camping Valencia El Saler jest otwarty przez cały rok i ma przystanek autobusu EMT przy wejściu, około 15 minut od Miasta Sztuki i Nauki.",
+            "Camping Park El Saler podaje ceny parceli od 45 € za noc w wysokim sezonie. Pozostałe nie publikują cen dla kamperów, więc warto wcześniej zadzwonić. Latem lepiej zarezerwować lub przyjechać wcześnie."
+          ]
+        },
+        {
+          "h2": "Gdzie można parkować tylko w dzień",
+          "paragraphs": [
+            "Parkingi przy plaży El Saler są wygodne na dzień, ale nie na noc. Od maja 2024 parkowanie jest zabronione od 1:30 do 8:00 na parkingu plaży El Saler i na plaży Los Ferros, a od 22:00 do 8:00 w strefie Sidi Saler. Są tam znaki, a policja lokalna wystawia mandaty.",
+            "Cały ten teren to park przyrody Albufera, a jego plan zarządzania (art. 45) zabrania biwakowania na dziko, także kamperem.",
+            "W Walencji możesz parkować kampera jak każdy inny pojazd. Miejskie przepisy o ruchu, Ordenanza de Movilidad (art. 77.2.b), zabraniają mieszkania w nim na ulicy: rozkładania markizy, stawiania na podporach poziomujących czy zostawiania odczepionej przyczepy. To poważne wykroczenie."
+          ]
+        },
+        {
+          "h2": "Parkowanie to nie biwakowanie: przepis z 2026 roku",
+          "paragraphs": [
+            "Od 1 października 2026 tę różnicę zapisano w hiszpańskim kodeksie drogowym, Reglamento General de Circulación (art. 92.4, RD 518/2026). Kamper jest zaparkowany, a nie rozbity na biwak, jeśli spełnia trzy warunki:"
+          ],
+          "list": [
+            "Nic nie wystaje poza jego obrys: ani markiza, ani stoły, ani krzesła.",
+            "Stoi tylko na kołach. Kliny pod koła są dozwolone, podpory stabilizujące nie. Na ulicach Walencji lepiej bez klinów: przepisy miejskie wymieniają je jako oznakę biwakowania.",
+            "Nie wylewa płynów z części mieszkalnej: ani szarej wody, ani niczego podobnego."
+          ]
+        },
+        {
+          "h2": "Co to znaczy w praktyce i zasada 48 godzin",
+          "paragraphs": [
+            "Spanie w środku niczego nie zmienia: jeśli spełniasz trzy warunki, parkujesz. Mimo to decydują znaki w danej gminie, która może ograniczyć godziny, rozmiar lub strefy, jak w El Saler.",
+            "Comunitat Valenciana ma też własne przepisy (Decreto 10/2021). W kamperparkach tranzytowych, płatnych i tylko dla kamperów, pobyt nie może przekroczyć 48 godzin. Można wystawić stół i krzesła, ale nie markizy. Biwakowanie na dziko jest zabronione w całym regionie.",
+            "Kamperparki gminne nie należą do tej kategorii i każda gmina ustala swój limit. Dlatego w jednych zobaczysz 48 godzin, a w innych 72 godziny."
+          ]
+        },
+        {
+          "h2": "Bezpłatne kamperparki dalej od miasta i rady na przyjazd",
+          "paragraphs": [
+            "Bezpłatne kamperparki są dalej od miasta i jego okolic. Na północ, wzdłuż wybrzeża, Moncofa ma 30 miejsc około 700 m od plaży, z wodą i zrzutem ścieków, maksymalnie na 48 godzin. W głębi lądu Requena i Utiel mają bezpłatny kamperpark z wodą i zrzutem ścieków, a w Benagéber, nad zbiornikiem, można stać do 72 godzin.",
+            "Nadają się na pierwszy lub ostatni postój na trasie. Do zwiedzania Walencji są za daleko."
+          ],
+          "list": [
+            "Latem i w długie weekendy przyjedź przed południem: kamperparki przy plażach szybko się zapełniają.",
+            "Nasz kamper ma 3,30 m wysokości. Sprawdzaj ograniczenia wysokości przy wjeździe i omijaj parkingi z belką.",
+            "Weź gotówkę i monety: niektóre gminne kamperparki przyjmują opłatę do ręki lub w żetonach.",
+            "Jeśli informacja pochodzi tylko z OpenStreetMap lub aplikacji, piszemy o tym w opisie miejsca. Zawsze miej w pobliżu plan B."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy w Walencji jest kamperpark w mieście?",
+          "a": "Przy centrum nie. Najbliższe są w Aldaia, Albalat dels Sorells i Bétera (dwa ostatnie z metrem do centrum) oraz na kempingach w El Saler, z autobusem."
+        },
+        {
+          "q": "Czy w Walencji można spać w kamperze na ulicy?",
+          "a": "Tak, jeśli jest prawidłowo zaparkowany tam, gdzie wolno parkować: bez markizy, bez podpór i bez niczego na zewnątrz liczy się jako zaparkowany pojazd i możesz spać w środku. Przepisy miejskie zabraniają mieszkania w nim na ulicy i jest to poważne wykroczenie."
+        },
+        {
+          "q": "Czy można nocować na plaży El Saler?",
+          "a": "Na parkingach przy plaży nie: parkowanie jest zabronione od 1:30 do 8:00, a w strefie Sidi Saler od 22:00 do 8:00. Na nocleg blisko tej plaży wybierz kempingi w El Saler."
+        },
+        {
+          "q": "Czy koło Walencji są bezpłatne kamperparki?",
+          "a": "Blisko miasta są płatne. Bezpłatne z wodą i zrzutem ścieków zaczynają się dalej: Moncofa na północnym wybrzeżu, Requena i Utiel w głębi lądu. Na liście powyżej podajemy ich maksymalny czas pobytu."
+        },
+        {
+          "q": "Jak długo mogę zostać w kamperparku?",
+          "a": "To zależy od miejsca. W kamperparkach tranzytowych prawo pozwala na maksymalnie 48 godzin; gminne ustalają własny limit, zwykle 48 lub 72 godziny. Podajemy go przy każdym miejscu na liście."
+        }
+      ],
+      "cta": {
+        "text": "Jeśli nie masz jeszcze kampera, wynajmij naszego w Walencji. Lista otwiera się na telefonie, więc masz ją zawsze w trasie.",
+        "button": "Zobacz terminy i cenę"
+      }
+    },
+    "areas-autocaravanas-alicante": {
+      "metaTitle": "Kamperparki w Alicante: gdzie spać i zrzucić ścieki",
+      "metaDescription": "48 sprawdzonych miejsc w prowincji Alicante: kamperparki na nocleg, kempingi, woda, zrzut szarej wody i toalety chemicznej, z cenami.",
+      "h1": "Kamperparki w Alicante: gdzie nocować, zrzucić ścieki i nabrać wody",
+      "heroImage": "OWN-alicante",
+      "intro": "Najbliższe Alicante kamperparki są w El Campello, około 7-10 km od centrum, przy plaży Muchavista. Sprawdziliśmy 48 miejsc w prowincji, jedno po drugim, na ich stronach, w publicznych źródłach lub w OpenStreetMap. Poniżej masz mapę i listę z cenami i usługami.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Gdzie spać w kamperze koło Alicante",
+          "paragraphs": [
+            "W samym mieście nie udało nam się potwierdzić żadnego otwartego miejskiego kamperparku. Najwygodniej spać w El Campello i dojeżdżać do centrum TRAM-em.",
+            "Te kamperparki są blisko plaży i publikują swoje ceny:"
+          ],
+          "list": [
+            "Camper Area 7: 15 € za noc, 500 m od plaży. Prąd płatny osobno.",
+            "Camper Área Campello Beach: 16 € za noc przy pobycie od 1 do 3 dni, 200 m od plaży.",
+            "Camper Park Alicante: od 16 do 20 € zależnie od długości pojazdu, ze zrzutem ścieków w cenie.",
+            "Sunset Camper Area: od 16 € za noc, 5 minut pieszo do TRAM-u."
+          ]
+        },
+        {
+          "h2": "Kamperparki na wybrzeżu: od Dénia do Torrevieja",
+          "paragraphs": [
+            "Na Costa Blanca prawie w każdej większej miejscowości jest kamperpark lub kemping. Latem rezerwuj wcześniej: niektóre kempingi wymagają minimalnej długości pobytu.",
+            "Podane ceny za noc w zwykłym sezonie, bez prądu, jeśli jest płatny osobno:"
+          ],
+          "list": [
+            "Calp, Paraíso Camper: od 16 do 22 € zależnie od sezonu, 800 m od plaży.",
+            "Altea, San Antonio Camper Park: 25 €.",
+            "Finestrat, Área Camperalia: 18 €, 800 m od La Cala.",
+            "San Fulgencio, Camper Park: 12 €, z prądem i prysznicami w cenie."
+          ]
+        },
+        {
+          "h2": "Bezpłatne i tanie kamperparki w głębi lądu",
+          "paragraphs": [
+            "Najtańsze gminne kamperparki są w głębi lądu. Mają mało miejsc i nie wszystkie przyjmują rezerwacje, więc miej plan B."
+          ],
+          "list": [
+            "Biar: bezpłatny według OpenStreetMap, 8 miejsc, maksymalnie 72 godziny. Po zaparkowaniu trzeba zawiadomić Policía Local.",
+            "Castalla: 3 € za dobę, 9 miejsc z prądem, maksymalnie 7 dni.",
+            "Guadalest, parking P2: 6 € za 24 godziny, bez zrzutu ścieków. Nie licz na wodę."
+          ],
+          "links": [
+            {
+              "href": "/rutas/provincia-alicante",
+              "text": "Trasa na 6 dni po Alicante z noclegami w Altei, Alfafarze i Biar"
+            }
+          ]
+        },
+        {
+          "h2": "Gdzie zrzucić ścieki i nabrać wody bez noclegu",
+          "paragraphs": [
+            "Jeśli chcesz tylko opróżnić szarą wodę i toaletę chemiczną oraz nabrać wody, w tych miejscach zapłacisz za samą usługę. Pozostałe pokażą filtry \"Woda pitna\", \"Szara woda\" i \"Toaleta chemiczna\" na liście."
+          ],
+          "list": [
+            "El Campello, Camper Área Campello Beach: 5 €.",
+            "Polop, Camper Ponoig: 5 €, masz na to 25 minut.",
+            "Finestrat, Área Camperalia: 6 €.",
+            "Benissa: bezpłatny punkt gminny. Informacja pochodzi tylko z OpenStreetMap, potwierdź ją na miejscu."
+          ]
+        },
+        {
+          "h2": "Spanie na ulicy lub przy plaży",
+          "paragraphs": [
+            "W Hiszpanii prawidłowo zaparkowany kamper, bez niczego na zewnątrz i bez wylewania wody, jest zaparkowany, a nie rozbity na biwak. Wyjaśniamy to w [przewodniku o zasadach nocowania](/guias/pernoctar-autocaravana-normas). Gminy mogą wprowadzać własne ograniczenia.",
+            "Dobrym przykładem jest Dénia. Jej przepisy o ruchu (art. 34) zabraniają parkowania kamperów w pierwszej linii od plaży i mieszkania w nich poza dozwolonymi kempingami. Policja najpierw upomina i daje dwie godziny na odjazd; potem wystawia mandat. Zawsze patrz na znaki, a w razie wątpliwości śpij w kamperparku."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gdzie w Alicante można nocować kamperem za darmo?",
+          "a": "Blisko miasta kamperparki są płatne, od 15 € za noc. W głębi lądu gminny kamperpark w Biar jest według OpenStreetMap bezpłatny, maksymalnie na 72 godziny. Potwierdź to na tablicach. W Castalla płacisz 3 € za dobę."
+        },
+        {
+          "q": "Czy w mieście Alicante jest kamperpark?",
+          "a": "Nie udało nam się potwierdzić żadnego otwartego w mieście. Najbliższe są w El Campello, około 7-10 km od centrum, z dojazdem TRAM-em."
+        },
+        {
+          "q": "Gdzie opróżnić toaletę chemiczną koło Alicante?",
+          "a": "W Camper Área Campello Beach w El Campello, za 5 € bez noclegu. Na liście włącz filtr \"Toaleta chemiczna\", żeby zobaczyć pozostałe punkty."
+        },
+        {
+          "q": "Czy można spać w kamperze na plaży?",
+          "a": "To zależy od gminy i znaków. W Dénia parkowanie kamperów w pierwszej linii od plaży jest zabronione. Na nocleg blisko morza wybierz kamperpark lub kemping."
+        }
+      ],
+      "cta": {
+        "text": "Nie masz jeszcze kampera? W Alicante odbierzesz naszego Knausa dla 4 osób, od 90 € za noc + VAT.",
+        "button": "Zobacz terminy i ceny"
+      }
+    },
+    "vaciar-aguas-autocaravana-valencia": {
+      "metaTitle": "Zrzut szarej wody i toalety chemicznej z kampera: Walencja",
+      "metaDescription": "Gdzie koło Walencji zrzucić szarą wodę, nabrać wody i opróżnić toaletę chemiczną w kamperze: 40 sprawdzonych miejsc, ceny i instrukcja.",
+      "h1": "Zrzut szarej wody, tankowanie wody i opróżnianie toalety chemicznej w kamperze w Walencji",
+      "heroImage": "OWN-vaciado",
+      "intro": "Nabranie wody, zrzut szarej wody i opróżnienie toalety chemicznej to trzy czynności po dziesięć minut, jeśli wiesz, gdzie je zrobić. Niżej opisujemy każdą krok po kroku i podajemy punkty zrzutu ścieków w Walencji i okolicy. Lista na końcu obejmuje wszystkie 40 miejsc z usługami i cenami.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Jak nabrać wody do kampera",
+          "paragraphs": [
+            "Zbiornik czystej wody napełnia się przez wlew na zewnątrz, ten z korkiem na klucz. Zawsze używaj kranu z wodą pitną w punkcie serwisowym. W wielu kamperparkach przy zrzucie jest drugi kran do płukania kasety: tego nie używa się do zbiornika.",
+            "Zanim podłączysz wąż, spuść wodę przez kilka sekund i nie kładź końcówki na ziemi. W niektórych miejscach kran działa na monety lub żetony, więc weź drobne.",
+            "Woda waży. Na trasę w góry nie trzeba wyjeżdżać z pełnym zbiornikiem, jeśli tego samego dnia miniesz kolejny punkt z wodą."
+          ]
+        },
+        {
+          "h2": "Jak zrzucić szarą wodę",
+          "paragraphs": [
+            "Szara woda to woda ze zlewu, umywalki i prysznica. Spływa do zbiornika pod pojazdem, który opróżnia się, otwierając zawór.",
+            "Nie czekaj, aż zbiornik się zapełni: w upale zaczyna śmierdzieć, a pełny zbiornik jest ciężki podczas jazdy."
+          ],
+          "list": [
+            "Ustaw kampera tak, żeby wylot szarej wody był dokładnie nad kratką punktu zrzutu.",
+            "Otwórz zawór i poczekaj, aż woda przestanie płynąć.",
+            "Zamknij zawór, zanim ruszysz.",
+            "Jeśli woda wylała się poza kratkę, spłucz ją wężem na miejscu."
+          ]
+        },
+        {
+          "h2": "Jak opróżnić toaletę chemiczną",
+          "paragraphs": [
+            "Toaleta w kamperze ma kasetę: wyjmowany zbiornik, który wyciąga się przez klapkę na zewnątrz. Opróżnia się ją tylko w zlewni dla toalet chemicznych w kamperparku lub na kempingu, nigdy do kratki na szarą wodę."
+          ],
+          "list": [
+            "Zamknij od środka zasuwę toalety i wyjmij kasetę przez zewnętrzne drzwiczki.",
+            "Zanieś ją pionowo do zlewni i obróć rurę spustową na zewnątrz.",
+            "Wylewaj powoli, trzymając wciśnięty przycisk odpowietrzania, żeby nie chlapało.",
+            "Wypłucz wodą z kranu przy zlewni, potrząśnij i opróżnij ponownie, aż woda będzie czysta.",
+            "Dolej trochę wody i środka do toalet, zamknij i wsuń kasetę na miejsce, aż kliknie.",
+            "Umyj ręce. Jeszcze lepiej, jeśli masz jednorazowe rękawiczki."
+          ]
+        },
+        {
+          "h2": "Tylko w dozwolonych punktach",
+          "paragraphs": [
+            "Zrzut do studzienki, do rowu lub w terenie jest zabroniony i grozi za to mandat.",
+            "Od 1 października 2026 mówią o tym także przepisy drogowe (RD 518/2026): kamper, z którego wyciekają płyny z części mieszkalnej, nie jest już uznawany za zaparkowany. Zawsze jedź i parkuj z zamkniętym zaworem szarej wody."
+          ]
+        },
+        {
+          "h2": "Gdzie zrzucić ścieki i nabrać wody koło Walencji",
+          "paragraphs": [
+            "Blisko miasta pewne punkty są płatne i przyjmują też pojazdy, które nie zostają na noc. Pozostałe pokażą filtry \"Woda pitna\", \"Szara woda\" i \"Toaleta chemiczna\" na liście powyżej.",
+            "Bezpłatne punkty są dalej i przydają się w trasie: Moncofa, Requena, Utiel, Chera, Benagéber, La Vall de Gallinera i Coves de Sant Josep. W Utiel woda z kranu leci bardzo wolno według opinii w aplikacjach; w La Vall de Gallinera zrzut jest bezpłatny, a woda na żetony."
+          ],
+          "list": [
+            "Aldaia, Camper Park Aldaia: 5 € za wodę oraz zrzut szarej wody i WC, tylko w godzinach recepcji, od 9:00 do 18:00.",
+            "Bétera, Valencia Camper Park: 4 € za zrzut szarej wody i WC; około 40 litrów wody kosztuje 0,50 €. Wjazd od 8:30 do 22:00.",
+            "Burriana, kamperpark Camping-Car Park: 6 € za postój serwisowy. Potrzebna jest karta tej sieci.",
+            "Manises: bezpłatny punkt, w którym zrzut działa, ale kran z wodą nie, według opinii z tej jesieni. Można tu zrzucić ścieki, ale nie nabrać wody."
+          ]
+        },
+        {
+          "h2": "Przed zwrotem kampera",
+          "paragraphs": [
+            "Umowa wymaga przy zwrocie trzech rzeczy: opróżnionej szarej wody, pustej i czystej kasety WC oraz pełnego zbiornika czystej wody (100 l). Za każdą brakującą rzecz naliczamy opłatę: 20 € za szarą wodę, 90 € za WC i 20 € za czystą wodę. Nasz punkt zwrotu jest przy Camí del Ribàs 23, na południu Walencji.",
+            "Najwygodniejszy jest Camper Park Aldaia, około 8 km w linii prostej: za 5 € załatwisz wszystkie trzy rzeczy na jednym postoju, ale tylko od 9:00 do 18:00. Jeśli przyjeżdżasz poza tymi godzinami, Valencia Camper Park w Bétera jest około 18 km dalej i działa do 22:00.",
+            "W punkcie w Manises, około 11 km, zrzut jest bezpłatny, ale na wodę tam nie licz. Kempingi w El Saler są około 5 km dalej, ale nie podają, czy można zrzucić ścieki bez noclegu: zapytaj w recepcji.",
+            "Jeśli wracasz północnym wybrzeżem, możesz bezpłatnie zrzucić ścieki w Moncofa i tam też nabrać wody. Zaplanuj na wszystko pół godziny i zrób to przed wjazdem do Walencji, a nie tuż przed godziną zwrotu."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gdzie w Walencji zrzucić szarą wodę z kampera?",
+          "a": "W Camper Park Aldaia (5 €, od 9:00 do 18:00) i w Valencia Camper Park w Bétera (4 €). W Manises jest bezpłatny punkt. Wszystkie pokazuje filtr \"Szara woda\" na liście powyżej."
+        },
+        {
+          "q": "Gdzie opróżnić toaletę chemiczną?",
+          "a": "Tylko w zlewni dla toalet chemicznych w kamperparku lub na kempingu. Lista powyżej otwiera się od razu z filtrem \"Toaleta chemiczna\" i możesz posortować ją według odległości."
+        },
+        {
+          "q": "Czy toaletę chemiczną można opróżnić w publicznej toalecie lub do studzienki?",
+          "a": "Do studzienki nigdy: jest to zabronione i grozi mandatem. Nie korzystaj też z publicznych toalet; zawartość zawiera środek chemiczny i musi trafić do przystosowanej zlewni."
+        },
+        {
+          "q": "Gdzie bezpłatnie nabrać wody do kampera?",
+          "a": "W bezpłatnych kamperparkach, takich jak Moncofa, Requena czy Benagéber. Blisko Walencji woda jest płatna: wchodzi w cenę 5 € w Aldaia albo kosztuje 0,50 € za około 40 litrów w Bétera."
+        },
+        {
+          "q": "Czy mogę zrzucić ścieki na kempingu bez noclegu?",
+          "a": "To zależy od kempingu. Te w El Saler tego nie podają, więc zapytaj w recepcji przed wjazdem. Kamperparki w Aldaia, Bétera i Burriana mają cenę za samą obsługę."
+        }
+      ],
+      "cta": {
+        "text": "Przy odbiorze kampera pokażemy Ci, gdzie jest każdy zawór i jak wyjmuje się kasetę.",
+        "button": "Zobacz terminy i cenę"
+      }
+    },
+    "pernoctar-autocaravana-normas": {
+      "metaTitle": "Nocleg w kamperze w Hiszpanii: przepisy i mandaty 2026",
+      "metaDescription": "W kamperze można spać na ulicy, jeśli jest prawidłowo zaparkowany. Co liczy się jako biwakowanie, lista tego, co wolno, i mandaty od 100 do 500 €.",
+      "h1": "Nocowanie w kamperze w Hiszpanii: kiedy to parkowanie, a kiedy biwakowanie",
+      "heroImage": "OWN-noche",
+      "intro": "W Hiszpanii możesz spać w prawidłowo zaparkowanym kamperze wszędzie tam, gdzie wolno parkować. Mandat grozi za biwakowanie: wystawianie rzeczy na zewnątrz, opieranie pojazdu na czymś więcej niż koła lub wylewanie wody. Od 1 października 2026 ta granica jest zapisana w przepisach drogowych. Niżej opisujemy mandaty i to, co jest inaczej w Walencji.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Czy można spać w kamperze na ulicy?",
+          "paragraphs": [
+            "Tak. Instrukcja DGT (hiszpańskiego urzędu do spraw ruchu drogowego) o kamperach (PROT 2026/04) mówi, że dopóki pojazd jest prawidłowo zaparkowany, nie ma znaczenia, czy w środku są ludzie. Możesz w nim spać, gotować i jeść kolację.",
+            "Jeśli przestajesz spełniać warunki parkowania, już nie parkujesz, tylko biwakujesz. Biwakowanie reguluje ustawa o turystyce każdego regionu autonomicznego i jest dozwolone tylko w wyznaczonych miejscach.",
+            "Od 1 października 2026 te warunki są zapisane w hiszpańskim kodeksie drogowym, Reglamento General de Circulación (artykuł 92.4, dodany przez Real Decreto 518/2026). Są trzy:"
+          ],
+          "list": [
+            "Nie rozkładać elementów pojazdu, które wystają poza jego obrys, czyli jego zarys widziany z góry.",
+            "Stać tylko na oponach. Kliny zabezpieczające są dozwolone.",
+            "Nie wylewać płynów z części mieszkalnej."
+          ]
+        },
+        {
+          "h2": "Co możesz robić, parkując na ulicy",
+          "paragraphs": [
+            "Wszystko, co dzieje się w środku i nie wystaje poza obrys pojazdu, to parkowanie. W praktyce wolno:"
+          ],
+          "list": [
+            "Spać, gotować, jeść i przebywać w środku, dopóki znaki pozwalają parkować.",
+            "Otwierać świetliki w dachu: nie wystają poza obrys pojazdu.",
+            "Otwierać okna przesuwne.",
+            "Podkładać kliny pod koła, jeśli ulica jest pochyła. W Walencji lepiej nie: wyjaśniamy to niżej.",
+            "Wozić rowery przypięte na złożonym bagażniku rowerowym."
+          ]
+        },
+        {
+          "h2": "Co zmienia parkowanie w biwakowanie",
+          "paragraphs": [
+            "Według wykładni DGT kamper nie może zajmować większej powierzchni niż wtedy, gdy jest zamknięty, ani wydzielać na zewnątrz płynów lub hałasu.",
+            "W upale chce się otworzyć boczne okna, a uchylne wystają poza obrys. Nocą na ulicy wietrz przez świetliki w dachu. Oto czego nie wolno robić na drodze publicznej:"
+          ],
+          "list": [
+            "Rozwijać markizy, nawet trochę.",
+            "Otwierać bocznych okien uchylnych. Większość bocznych okien w kamperze otwiera się na zewnątrz i liczy się jako wystający element.",
+            "Zostawiać wysuniętego stopnia.",
+            "Używać najazdów poziomujących ani opuszczać podpór stabilizujących.",
+            "Wystawiać krzeseł, stołu, dywanika, grilla, butów, misek zwierzaka ani rowerów zdjętych z bagażnika.",
+            "Suszyć prania.",
+            "Włączać agregatu ani robić hałasu, który słychać na zewnątrz.",
+            "Wylewać jakiejkolwiek wody ani opróżniać WC: ani szarej wody, ani czystej, ani kasety.",
+            "Zajmować więcej niż jednego miejsca."
+          ]
+        },
+        {
+          "h2": "Kto co reguluje",
+          "paragraphs": [
+            "Są cztery poziomy przepisów. Dla Ciebie sprowadzają się do dwóch rzeczy: spełnij trzy warunki i przeczytaj znak na ulicy, na której parkujesz."
+          ],
+          "list": [
+            "Przepisy drogowe, krajowe: określają, co jest parkowaniem. Są takie same w całej Hiszpanii.",
+            "Ustawa o turystyce każdego regionu: reguluje biwakowanie. W Comunitat Valenciana (Decreto 10/2021) biwakuje się tylko na kempingach i w dozwolonych miejscach, a biwakowanie na dziko jest zabronione.",
+            "Gminy: mogą ograniczać czas i strefy parkowania przepisami lokalnymi i znakami. Ograniczenie musi być uzasadnione i dotyczyć wszystkich pojazdów, nie tylko kamperów.",
+            "Obszary chronione i wybrzeże: mają własne przepisy. Plan zarządzania parkiem przyrody Albufera zabrania biwakowania na dziko kamperem, a na plaży i brzegu morza obowiązuje Ley de Costas (ustawa o wybrzeżu)."
+          ]
+        },
+        {
+          "h2": "Mandaty za złe parkowanie lub biwakowanie",
+          "paragraphs": [
+            "Wykroczenia drogowe mają w ustawie krajowej trzy progi: lekkie do 100 €, poważne 200 €, bardzo poważne 500 €. Jeśli zapłacisz w ciągu pierwszych 20 dni, mandat jest niższy o 50 %.",
+            "Na wybrzeżu liczy się inaczej. Na publicznym terenie nadmorskim, czyli na plaży i brzegu morza, Ley de Costas ustala za biwakowanie minimum 40 € za metr kwadratowy zajętej powierzchni i dzień. Parkowanie lub jazda tam bez zezwolenia kosztuje od 50 do 150 €.",
+            "Najbliższy przykład to El Saler. Od maja 2024 znaki zabraniają parkowania od 1:30 do 8:00 na parkingu plaży El Saler i w Los Ferros oraz od 22:00 do 8:00 w strefie Sidi Saler. W pierwszym tygodniu policja lokalna wystawiła 42 mandaty."
+          ]
+        },
+        {
+          "h2": "Miasto Walencja: ani klinów, ani najazdów",
+          "paragraphs": [
+            "W Walencji możesz zaparkować kampera jak każdy inny pojazd i spać w środku. Miejskie przepisy, Ordenanza de Movilidad (artykuł 77.2.b), zabraniają parkowania na drodze publicznej kamperów, które mają służyć jako miejsce zamieszkania z zamiarem dłuższego pobytu.",
+            "Przepisy widzą taki zamiar w trzech przypadkach: odczepiona przyczepa, rozłożona markiza lub pojazd oparty na klinach mocujących albo podobnych elementach. To poważne wykroczenie, a bardzo poważne, jeśli mocno zagraża bezpieczeństwu lub ruchowi albo trwa dłużej niż miesiąc. Kary są takie jak w ustawie o ruchu drogowym.",
+            "Tekst miejski jest starszy niż przepis krajowy, który dopuszcza kliny zabezpieczające, i wymienia kliny wprost. Nasza rada: na ulicach Walencji nie używaj klinów ani najazdów. Znajdź płaską ulicę i zaciągnij hamulec ręczny."
+          ]
+        },
+        {
+          "h2": "Jeśli wynajmujesz u nas",
+          "paragraphs": [
+            "Mandaty z okresu wynajmu są po stronie Najemcy, tak samo jak koszty holowania i parkingu policyjnego. Jako firma mamy obowiązek wskazać organom kierowcę, więc mandat przychodzi do Ciebie.",
+            "Do tego dochodzi opłata 40 € za obsługę każdej sprawy mandatowej. Jest zapisana w warunkach umowy.",
+            "Najprościej w ogóle o tym nie myśleć i spać w kamperparkach i na kempingach. W kamperparku tranzytowym możesz wystawić stół i krzesła, choć nie markizę, a maksymalny pobyt to 48 godzin. W [przewodniku po kamperparkach w Walencji](/guias/areas-autocaravanas-valencia) masz najbliższe, z ceną i usługami.",
+            "Jeszcze jedna informacja przy wyborze miejsca: nasz McLouis Yearling 89G ma 5 miejsc i 3,30 m wysokości, więc parkingi z belką ograniczającą wysokość odpadają."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy można spać w kamperze na ulicy?",
+          "a": "Tak, jeśli jest prawidłowo zaparkowany tam, gdzie wolno parkować. Dla DGT nie ma znaczenia, czy w środku są ludzie. Nie możesz niczego wystawiać poza obrys, opierać pojazdu na czymś innym niż koła ani wylewać płynów."
+        },
+        {
+          "q": "Czym różni się nocowanie od biwakowania?",
+          "a": "Nocowanie to spanie w zaparkowanym pojeździe. Biwakowanie zaczyna się, gdy pojazd zajmuje więcej miejsca niż zamknięty, stoi na podporach lub najazdach albo wydziela płyny lub hałas: markiza, krzesła, otwarte okna uchylne, agregat."
+        },
+        {
+          "q": "Czy mogę otworzyć okna na noc?",
+          "a": "Świetliki w dachu i okna przesuwne tak. Boczne okna, które otwierają się na zewnątrz, wystają poza obrys, więc na ulicy zostają zamknięte."
+        },
+        {
+          "q": "Czy biwakowanie na dziko jest w Hiszpanii dozwolone?",
+          "a": "Biwakowanie reguluje ustawa o turystyce każdego regionu i jest dozwolone tylko w wyznaczonych miejscach. W Comunitat Valenciana nie można biwakować poza kempingami i dozwolonymi miejscami. Spanie w prawidłowo zaparkowanym kamperze to nie biwakowanie."
+        },
+        {
+          "q": "Jakie są mandaty za złe parkowanie lub biwakowanie?",
+          "a": "To zależy od tego, kto karze. W ruchu drogowym do 100 € za wykroczenie lekkie, 200 € za poważne i 500 € za bardzo poważne, z obniżką 50 %, jeśli zapłacisz w ciągu 20 dni. Na plaży Ley de Costas zaczyna od 40 € za metr kwadratowy i dzień."
+        },
+        {
+          "q": "Czy w Walencji mogę używać klinów?",
+          "a": "Przepisy krajowe dopuszczają kliny zabezpieczające, ale przepisy Walencji wymieniają kliny mocujące jako oznakę dłuższego pobytu. Na ulicach miasta radzimy ich nie używać. W kamperparku lub na kempingu nie ma problemu."
+        }
+      ],
+      "cta": {
+        "text": "Wynajmij naszego kampera w Walencji. Ten przewodnik i lista sprawdzonych kamperparków otwierają się na telefonie, więc sprawdzisz je w trasie.",
+        "button": "Zobacz terminy i cenę"
+      }
+    },
+    "alquiler-autocaravana-espana": {
+      "metaTitle": "Wynajem kampera w Hiszpanii z odbiorem w Walencji",
+      "metaDescription": "Kamper dla 5 osób w Walencji na podróż po Hiszpanii, Portugalii lub Andorze: od 99 do 185 € za noc plus VAT, prawo jazdy B, kaucja 900 € i trasy z mapą.",
+      "h1": "Wynajem kampera w Hiszpanii: zacznij podróż w Walencji",
+      "heroImage": "ES-1",
+      "intro": "Kampera odbierasz w Walencji, w połowie hiszpańskiego wybrzeża Morza Śródziemnego. Stąd zaczynają się nasze trasy do Andaluzji, Portugalii, Andory i południowej Francji oraz na północne wybrzeże. Jeśli przyjeżdżasz spoza Hiszpanii, w tym przewodniku znajdziesz odpowiedzi na typowe pytania przed rezerwacją: co obejmuje cena, ile kosztuje tydzień lub miesiąc, jakie prawo jazdy jest potrzebne, do jakich krajów można jechać i jak podróżuje się zimą.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Dlaczego warto zacząć w Walencji",
+          "paragraphs": [
+            "Na południe masz Costa Blanca i Andaluzję, na północ deltę Ebro, Barcelonę i Pireneje, a na zachód Madryt i Portugalię. AP-7, autostrada wzdłuż wybrzeża, jest bezpłatna od granicy z Francją do Alicante; na południe od Alicante, w stronę Kartageny i Almeríi, są płatne odcinki.",
+            "Walencja ma międzynarodowe lotnisko i stację szybkiej kolei Joaquín Sorolla, więc możesz przylecieć samolotem lub przyjechać pociągiem. Odbiór i zwrot odbywają się przy Camí del Ribàs, 23, w Walencji. Jeśli przyjedziesz samochodem, na czas wynajmu zostawisz go bezpłatnie na naszym terenie."
+          ],
+          "links": [
+            {
+              "href": "/rutas",
+              "text": "Wszystkie trasy kamperem z Walencji"
+            }
+          ]
+        },
+        {
+          "h2": "Trasy z Walencji",
+          "paragraphs": [
+            "Każda trasa ma interaktywną mapę z kamperparkami na nocleg, punktami z wodą i zrzutem ścieków. Kilometry są takie, jak na mapie danej trasy."
+          ],
+          "links": [
+            {
+              "href": "/rutas/costa-blanca",
+              "text": "Costa Blanca, z Walencji do Alicante: 3-5 dni, 394 km"
+            },
+            {
+              "href": "/rutas/valencia-barcelona",
+              "text": "Z Walencji do Barcelony przez deltę Ebro: 4-5 dni, 747 km"
+            },
+            {
+              "href": "/rutas/andalucia",
+              "text": "Andaluzja: 10-12 dni, 1 577 km"
+            },
+            {
+              "href": "/rutas/portugal-norte",
+              "text": "Portugalia z Lizboną, Porto i Douro: 11 dni, 2 276 km"
+            },
+            {
+              "href": "/rutas/portugal-sur",
+              "text": "Sewilla i Algarve: 8 dni, 2 038 km"
+            },
+            {
+              "href": "/rutas/andorra-francia",
+              "text": "Andora i południowa Francja: 8 dni, 1 398 km"
+            },
+            {
+              "href": "/rutas/pais-vasco",
+              "text": "Do Kraju Basków: 10-12 dni, 1 496 km"
+            },
+            {
+              "href": "/rutas/costa-cantabrica",
+              "text": "Wybrzeże Kantabryjskie, z Bilbao do Oviedo: 7 dni, 1 790 km"
+            },
+            {
+              "href": "/rutas/cordoba-sevilla-granada",
+              "text": "Kordoba, Sewilla i Grenada: 7 dni, 1 464 km"
+            },
+            {
+              "href": "/rutas/toledo-avila-segovia",
+              "text": "Toledo, Ávila i Segowia: 6 dni, 1 081 km"
+            },
+            {
+              "href": "/rutas/valencia-madrid",
+              "text": "Cuenca, Madryt i Toledo: 5 dni, 886 km"
+            },
+            {
+              "href": "/rutas/festivales-2027",
+              "text": "Festiwale 2027 koło Walencji: Medusa, Rototom, FIB i inne"
+            }
+          ]
+        },
+        {
+          "h2": "Kilometry w cenie i kiedy opłaca się dodatkowa opcja",
+          "paragraphs": [
+            "Każda noc wynajmu obejmuje 100 km: podróż na 14 nocy to 1 400 km. Na długie trasy możesz dodać 200 km za noc (20 € + VAT = 24,20 € za noc) albo kilometry bez limitu (40 € + VAT = 48,40 € za noc). Bez pakietu każdy dodatkowy kilometr kosztuje 0,30 €.",
+            "Opcja 200 km opłaca się, jeśli przekroczysz limit o więcej niż około 81 km za noc. Przykład z [trasą po Andaluzji](/rutas/andalucia): przy 12 nocach masz w cenie 1 200 km i przekraczasz limit o 377 km. Płacone osobno kosztują około 113 €; opcja 200 km kosztowałaby 240 € + VAT (290,40 €)."
+          ]
+        },
+        {
+          "h2": "Kamper i co obejmuje cena",
+          "paragraphs": [
+            "To McLouis Yearling 89G z 2024 roku na podwoziu Renault Master 2.3 dCi 163 KM, diesel z manualną skrzynią biegów. Ma 5 miejsc do jazdy i 5 do spania oraz 7,48 m długości, 2,35 m szerokości i 3,30 m wysokości. W środku jest ogrzewanie, klimatyzacja, prysznic, WC i kuchnia.",
+            "Sprzątanie końcowe za 50 € + VAT (60,50 €) jest obowiązkowe i dolicza się je do sumy. Jeśli przylatujesz z małym bagażem, w kalkulatorze możesz dodać pościel (20 € + VAT = 24,20 €) i ręczniki (15 € + VAT = 18,15 €). Cena obejmuje:"
+          ],
+          "list": [
+            "Pełne ubezpieczenie AC z udziałem własnym 900 € od każdego zgłoszenia szkody.",
+            "100 km za noc.",
+            "Gwarancję mobilności producenta podwozia.",
+            "Dwie butle z gazem i kapsułki do toalety chemicznej.",
+            "Stół i krzesła kempingowe, trzy krzesła plażowe, parasol, markizę, Smart TV, wyposażenie kuchni, poduszki i koce.",
+            "Bezpłatny parking dla Twojego samochodu na naszym terenie."
+          ]
+        },
+        {
+          "h2": "Ceny według sezonu i przykłady",
+          "paragraphs": [
+            "Ceny za noc podajemy bez VAT (dolicza się 21 %): niski sezon 99 €, średni 125 €, wysoki 155 € i szczytowy (sierpień i Boże Narodzenie) 185 €. Minimalny pobyt to 3 noce w niskim i średnim sezonie, 4 w wysokim i 5 w szczytowym. Od 7 nocy masz 5 % zniżki, a od 14 nocy 10 %. Jeśli zapłacisz 100 % przy rezerwacji, odejmujemy kolejne 2 %.",
+            "Te przykłady obejmują VAT i sprzątanie, z 50 % płatnym przy rezerwacji i resztą przy odbiorze:"
+          ],
+          "list": [
+            "7 nocy w lutym 2027: 857 €.",
+            "7 nocy w lipcu 2027: 1 308 €.",
+            "14 nocy w lutym 2027: 1 569 €.",
+            "30 nocy, od 1 lutego do 3 marca 2027: 3 295 €."
+          ],
+          "links": [
+            {
+              "href": "/guias/mejor-epoca-autocaravana-valencia",
+              "text": "Kalendarz sezonów i cen"
+            },
+            {
+              "href": "/guias/alquilar-autocaravana-valencia",
+              "text": "Szczegóły: cena, kaucja i anulowanie"
+            }
+          ]
+        },
+        {
+          "h2": "Prawo jazdy, wiek i kaucja",
+          "paragraphs": [
+            "Kamper ma dopuszczalną masę całkowitą 3 500 kg, więc prowadzi się go ze zwykłym prawem jazdy (kategoria B). Każdy kierowca musi mieć co najmniej 25 lat i prawo jazdy dłużej niż 2 lata. Jeśli mieszkasz poza UE, nasze warunki wymagają także międzynarodowego prawa jazdy razem z krajowym. Dotyczy to również osób mieszkających w Wielkiej Brytanii.",
+            "Kaucja wynosi 900 €. Przed wydaniem blokujemy ją lub pobieramy z karty kredytowej albo debetowej na nazwisko osoby rezerwującej, która musi być obecna. Nie przyjmujemy kart przedpłaconych ani wirtualnych kart jednorazowych. Zwracamy ją najpóźniej w ciągu 7 dni roboczych, jeśli kamper wróci w takim samym stanie."
+          ],
+          "links": [
+            {
+              "href": "/guias/carnet-autocaravana-permiso-b",
+              "text": "Jakie prawo jazdy jest potrzebne na kampera"
+            }
+          ]
+        },
+        {
+          "h2": "Portugalia, Francja, Andora i inne kraje",
+          "paragraphs": [
+            "Bez formalności kamperem jeździ się po Hiszpanii. Za naszą pisemną zgodą możesz pojechać nim do 29 innych krajów, w tym do Portugalii, Francji i Andory. Poproś o nią przy rezerwacji lub przed wyjazdem, podając kraje i przybliżone daty. Od 1 listopada do 31 marca przy wyjeździe do Francji lub Andory łańcuchy śniegowe są obowiązkowe: wypożyczasz je razem z rezerwacją za 40 € + VAT za podróż.",
+            "W Portugalii na wielu autostradach opłatę nalicza się po numerze rejestracyjnym, bez bramek. Po powrocie musisz móc wykazać, że jest zapłacona; jeśli nie, pobieramy zaległe opłaty oraz 50 € kosztów obsługi. Przy wydaniu blokujemy ponadto na karcie 100 € jako zabezpieczenie opłat i zwalniamy tę kwotę, gdy wykażesz zapłatę. Aby wjechać na prom, także na Baleary, potrzebujesz pisemnej zgody, a ubezpieczenie nie obejmuje szkód podczas transportu morskiego."
+          ],
+          "links": [
+            {
+              "href": "/guias/paises-autocaravana-alquiler",
+              "text": "Dozwolone kraje, opłaty drogowe i winiety"
+            }
+          ]
+        },
+        {
+          "h2": "Gdzie spać i gdzie zrzucać ścieki",
+          "paragraphs": [
+            "W Hiszpanii możesz spać w kamperze zaparkowanym tam, gdzie wolno parkować. Jeśli rozłożysz markizę, krzesła lub najazdy poziomujące albo wylejesz wodę, to już biwakowanie, za które poza dozwolonymi miejscami grozi mandat. Umowa prosi, aby w miarę możliwości nocować na kempingach lub w dozwolonych kamperparkach.",
+            "Szarą wodę i toaletę chemiczną opróżnia się tylko w dozwolonych punktach. Przed zwrotem kampera musisz je opróżnić i napełnić zbiornik czystej wody o pojemności 100 l."
+          ],
+          "links": [
+            {
+              "href": "/guias/pernoctar-autocaravana-normas",
+              "text": "Nocowanie w kamperze: przepisy i mandaty"
+            },
+            {
+              "href": "/guias/vaciar-aguas-autocaravana-valencia",
+              "text": "Jak i gdzie zrzucać ścieki"
+            },
+            {
+              "href": "/guias/areas-autocaravanas-valencia",
+              "text": "Kamperparki koło Walencji"
+            }
+          ]
+        },
+        {
+          "h2": "Zima w Hiszpanii kamperem",
+          "paragraphs": [
+            "W 2027 roku niski sezon trwa od 7 do 21 stycznia i od 25 stycznia do 14 marca, po 99 € za noc. Od 22 do 24 stycznia jest wysoki sezon z powodu długiego weekendu San Vicente Mártir. Kamper ma ogrzewanie gazowe i ciepłą wodę.",
+            "Gdy przejechaliśmy trasę po Andaluzji w grudniu, w dzień nad morzem było od 17 do 19 stopni, a w Alhambrze nie było kolejek. W Alpujarze natomiast noce były około zera stopni.",
+            "Jeśli chcesz zostać na miesiąc, pamiętaj o zniżce 10 % od 14 nocy: 30 nocy w lutym 2027 z przykładu powyżej obejmuje 3 000 km."
+          ]
+        },
+        {
+          "h2": "Jak zarezerwować",
+          "paragraphs": [
+            "Wybierz daty i godziny w kalendarzu na campervlc.com. Odbiór i zwrot ustala się między 9:00 a 20:00, co pół godziny. Kartą płacisz 50 % przy rezerwacji i resztę przy odbiorze albo 100 % z 2 % zniżki. Kalendarz przyjmuje rezerwacje do 6 stycznia 2028.",
+            "Możesz anulować bezpłatnie w ciągu 24 godzin od rezerwacji, jeśli do wydania zostało więcej niż 7 dni. Później zatrzymujemy od 10 % do 100 %, zależnie od tego, ile czasu zostało.",
+            "Jeśli lądujesz w Alicante, do Walencji jest około 170 km autostradą AP-7, a między miastami kursują bezpośrednie pociągi."
+          ],
+          "links": [
+            {
+              "href": "/guias/alquiler-autocaravanas-alicante",
+              "text": "Wynajem kampera w Alicante i na Costa Blanca"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gdzie odbiera się kampera?",
+          "a": "Przy Camí del Ribàs, 23, w Walencji. Tam też się go zwraca. Godziny odbioru i zwrotu wybierasz przy rezerwacji, między 9:00 a 20:00."
+        },
+        {
+          "q": "Czy mogę zwrócić kampera w innym mieście lub kraju?",
+          "a": "Tylko po wcześniejszym pisemnym uzgodnieniu i po zapłacie kwoty, którą ustalimy przed odbiorem. Napisz do nas przed rezerwacją."
+        },
+        {
+          "q": "Czy potrzebuję międzynarodowego prawa jazdy?",
+          "a": "Jeśli mieszkasz poza UE, tak: międzynarodowe prawo jazdy razem z krajowym. Jeśli mieszkasz w UE, wystarczy Twoje prawo jazdy kategorii B posiadane dłużej niż 2 lata. Uznajemy cyfrowe prawo jazdy w oficjalnej aplikacji kraju, który je wydał; zdjęć i kopii nie uznajemy."
+        },
+        {
+          "q": "Ile kosztuje tydzień?",
+          "a": "7 nocy w lutym 2027 kosztuje 857 € z VAT i sprzątaniem, a w lipcu 2027 1 308 €. Połowę płacisz przy rezerwacji, resztę przy odbiorze."
+        },
+        {
+          "q": "Ile kosztuje z dodatkami?",
+          "a": "7 nocy w lutym 2027 kosztuje 857 € z VAT i sprzątaniem. Z pościelą i ręcznikami to 899 €, a jeśli jedzie też Twój pies, 960 €. Opcja 200 km za noc dodaje 24,20 € za noc. To sumy przy płatności 50 % przy rezerwacji."
+        },
+        {
+          "q": "Czy da się wynająć kampera tanio?",
+          "a": "Jedź w niskim sezonie i zarezerwuj minimalny pobyt: 3 noce w lutym 2027 kosztują 420 € z VAT i sprzątaniem albo 411 €, jeśli zapłacisz 100 % przy rezerwacji. Od 7 nocy masz 5 % zniżki, a od 14 nocy 10 %."
+        },
+        {
+          "q": "Czy mogę wynająć kampera zimą na miesiąc?",
+          "a": "Tak. Od 14 nocy masz 10 % zniżki, a każda noc obejmuje 100 km. Miesiąc w lutym 2027 kosztuje 3 295 € z VAT."
+        },
+        {
+          "q": "Czy mogę zabrać psa?",
+          "a": "Tak, za dopłatą 50 € + VAT (60,50 €) za rezerwację."
+        }
+      ],
+      "cta": {
+        "text": "Zobacz wolne terminy i dokładną cenę swojej podróży.",
+        "button": "Zobacz terminy i cenę"
+      }
+    },
+    "carnet-autocaravana-permiso-b": {
+      "metaTitle": "Prawo jazdy na kampera: czy wystarczy B do 3,5 t?",
+      "metaDescription": "Jakie prawo jazdy jest potrzebne na kampera w Hiszpanii: kategoria B wystarcza do 3 500 kg. Wiek, staż, kierowcy spoza UE i rady.",
+      "h1": "Prawo jazdy na kampera: kiedy wystarczy kategoria B",
+      "heroImage": "OWN-alquilar",
+      "intro": "Ze zwykłym prawem jazdy (kategoria B) możesz prowadzić kampera, jeśli jego dopuszczalna masa całkowita nie przekracza 3 500 kg. Nasz McLouis Yearling 89G z 2024 roku ma dokładnie 3 500 kg, więc nie potrzebujesz innego prawa jazdy. Niżej znajdziesz zasadę, wymagania z naszych warunków wynajmu i rady, jak prowadzić pojazd o długości 7,48 m, jeśli to Twój pierwszy raz.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Zasada 3 500 kg",
+          "paragraphs": [
+            "W Unii Europejskiej kategoria B pozwala prowadzić pojazdy o dopuszczalnej masie całkowitej (DMC) do 3 500 kg i z maksymalnie 8 miejscami oprócz kierowcy. Liczy się DMC wpisana w dokumentach pojazdu, a nie to, ile danego dnia pokaże waga.",
+            "Powyżej 3 500 kg i do 7 500 kg potrzebna jest kategoria C1. Niektóre duże kampery przekraczają 3,5 t, więc przed wynajęciem jakiegokolwiek sprawdź DMC w jego danych."
+          ]
+        },
+        {
+          "h2": "Nasz kamper: 3 500 kg i kategoria B",
+          "paragraphs": [
+            "McLouis Yearling 89G stoi na podwoziu Renault Master. Oto dane ważne przy prowadzeniu:"
+          ],
+          "list": [
+            "Dopuszczalna masa całkowita: 3 500 kg, kategoria B.",
+            "Długość 7,48 m, szerokość 2,35 m, wysokość 3,30 m.",
+            "Silnik diesel 2.3 dCi 163 KM z manualną skrzynią biegów.",
+            "5 miejsc z pasami do jazdy i 5 do spania.",
+            "Maksymalna ładowność, łącznie pasażerowie i bagaż: 500 kg."
+          ],
+          "links": [
+            {
+              "href": "/guias/autocaravana-5-plazas-valencia",
+              "text": "Wyposażenie i dane kampera"
+            }
+          ]
+        },
+        {
+          "h2": "Czego wymagają nasze warunki",
+          "paragraphs": [
+            "Pkt 2.1 umowy wymaga od każdego kierowcy:"
+          ],
+          "list": [
+            "Ukończonych 25 lat.",
+            "Ważnego prawa jazdy kategorii B, posiadanego dłużej niż 2 lata i uprawniającego do jazdy w Hiszpanii.",
+            "Jeśli nie mieszkasz w UE, także międzynarodowego prawa jazdy razem z krajowym.",
+            "Oryginału prawa jazdy. Uznajemy wersję cyfrową w oficjalnej aplikacji kraju, który je wydał (na przykład miDGT w Hiszpanii); zdjęć, zrzutów ekranu i kopii nie uznajemy."
+          ],
+          "links": [
+            {
+              "href": "/condiciones",
+              "text": "Pełne warunki wynajmu"
+            }
+          ]
+        },
+        {
+          "h2": "Dodatkowi kierowcy",
+          "paragraphs": [
+            "Każdy dodatkowy kierowca musi spełniać te same wymagania; dodaje się go do rezerwacji za 50 € + VAT (60,50 €). Prowadzić mogą tylko osoby wpisane do umowy: jeśli prowadzi ktoś inny, ubezpieczenie przestaje działać.",
+            "Jeśli przy wydaniu kierowca nie może okazać ważnego prawa jazdy, możemy nie wydać kampera i stosujemy zasady anulowania tak, jak przy anulowaniu z Twojej strony."
+          ]
+        },
+        {
+          "h2": "Jeśli mieszkasz poza UE",
+          "paragraphs": [
+            "W naszych warunkach międzynarodowe prawo jazdy zależy od miejsca zamieszkania. Jeśli mieszkasz poza Unią Europejską, na przykład w Wielkiej Brytanii, Stanach Zjednoczonych lub Ukrainie, oprócz krajowego potrzebujesz międzynarodowego prawa jazdy i oba muszą być ważne. Wyrób je w swoim kraju przed podróżą: przy wydaniu kampera nie da się go zdobyć."
+          ],
+          "links": [
+            {
+              "href": "/guias/alquiler-autocaravana-espana",
+              "text": "Wynajem kampera w Hiszpanii z odbiorem w Walencji"
+            }
+          ]
+        },
+        {
+          "h2": "Pierwszy raz za kierownicą pojazdu o długości 7,48 m",
+          "paragraphs": [
+            "Jeśli znasz tylko samochody osobowe, największą różnicą jest rozmiar. Przy wydaniu objaśniamy pojazd i jego wyposażenie; razem z umową przeznacz na to 1 godzinę. Na pierwsze dni:"
+          ],
+          "list": [
+            "Wysokość 3,30 m: patrz na znaki ograniczenia wysokości przy tunelach, mostach, parkingach i stacjach paliw. Umowa zabrania przejazdu tam, gdzie wysokość jest mniejsza niż 3,30 m.",
+            "Zakręty: bierz je szerzej. Tył wystaje za koła i przy skręcie zachodzi na zewnątrz.",
+            "Cofanie: kamper ma kamerę cofania, ale lepiej, gdy ktoś na zewnątrz Cię prowadzi.",
+            "Szerokość 2,35 m bez lusterek: przy starówkach i w miasteczkach z wąskimi ulicami zaparkuj na zewnątrz i wejdź pieszo lub dojedź autobusem.",
+            "Prędkość: umowa ustala maksimum 110 km/h lub mniej, jeśli tak wskazują znaki. Przy bocznym wietrze na autostradach i mostach zdejmij nogę z gazu.",
+            "Hamowanie: większa masa oznacza dłuższą drogę hamowania, więc trzymaj większy odstęp od samochodu z przodu.",
+            "Paliwo: to diesel. Za omyłkowe zatankowanie benzyny płaci się rzeczywisty koszt naprawy."
+          ],
+          "links": [
+            {
+              "href": "/guias/pernoctar-autocaravana-normas",
+              "text": "Gdzie możesz parkować i spać"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy mogę prowadzić kampera z prawem jazdy kategorii B?",
+          "a": "Tak, jeśli jego DMC nie przekracza 3 500 kg. Nasz ma 3 500 kg, więc wystarczy kategoria B posiadana dłużej niż 2 lata."
+        },
+        {
+          "q": "Jakie prawo jazdy jest potrzebne na kampera powyżej 3 500 kg?",
+          "a": "Kategoria C1, która obejmuje pojazdy do 7 500 kg. Na naszego nie jest potrzebna."
+        },
+        {
+          "q": "Od ilu lat mogę wynająć kampera?",
+          "a": "U nas od 25 lat i z prawem jazdy posiadanym dłużej niż 2 lata. To samo dotyczy każdego dodatkowego kierowcy."
+        },
+        {
+          "q": "Mieszkam poza UE. Czy wystarczy moje prawo jazdy?",
+          "a": "Nie. Od osób mieszkających poza UE nasze warunki wymagają międzynarodowego prawa jazdy razem z krajowym."
+        },
+        {
+          "q": "Czy trudno prowadzić kampera o długości 7,48 m?",
+          "a": "Na początku trudność sprawiają wysokość i zakręty. Przy wydaniu objaśniamy pojazd. Pierwsze kilometry przejedź drogą ekspresową i omijaj historyczne centra."
+        }
+      ],
+      "cta": {
+        "text": "Możesz go prowadzić z kategorią B, od 25 lat i z prawem jazdy posiadanym dłużej niż 2 lata. Wybierz daty i zobacz cenę.",
+        "button": "Zobacz terminy i cenę"
+      }
+    },
+    "3-dias-autocaravana-valencia": {
+      "metaTitle": "3 dni kamperem z Walencji: trasa, noclegi i cena",
+      "metaDescription": "Plan na 3 dni i 3 noce kamperem z Walencji: Cullera, Gandía, Dénia, Jávea i El Saler, około 245 km, gdzie spać i ile to kosztuje.",
+      "h1": "Walencja kamperem: plan na 3 dni i 3 noce",
+      "heroImage": "ES-1",
+      "intro": "Odbierasz naszego McLouis Yearling 89G w Walencji, jedziesz wybrzeżem do Jávea i wracasz na nocleg nad Albuferę. Razem to około 245 km i trzy noce w sprawdzonych miejscach.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Plan w skrócie",
+          "paragraphs": [
+            "Odległości są przybliżone i zaokrąglone."
+          ],
+          "list": [
+            "Dzień 1: Walencja → Cullera → Tavernes de la Valldigna, około 55 km.",
+            "Dzień 2: Tavernes → Gandía → Dénia → Jávea, około 65 km.",
+            "Dzień 3: Jávea → El Saler, około 115 km.",
+            "Poranek zwrotu: El Saler → Walencja, około 10 km."
+          ]
+        },
+        {
+          "h2": "Dzień 1: Walencja, Cullera i Tavernes",
+          "paragraphs": [
+            "Odbierz kampera przy Camí del Ribàs, 23, i jedź V-31 na południe. Cullera jest około 40 minut dalej: wejdź do latarni morskiej i wykąp się po raz pierwszy na plaży Racó. Nie udało nam się potwierdzić, gdzie w Cullera, Gandíi i Dénia można zostawić kampera na dzień: zapytaj wcześniej w tamtejszych biurach informacji turystycznej.",
+            "Nocleg: [Camping Car La Finca](/mapa?place=camping-car-la-finca) w Tavernes de la Valldigna, około 30 m od plaży. W niskim sezonie kosztuje 12 €, a prąd 4 € za dobę. Jest woda oraz zrzut szarej wody i toalety chemicznej."
+          ]
+        },
+        {
+          "h2": "Dzień 2: Gandía, Dénia i Jávea",
+          "paragraphs": [
+            "Rano Gandía, ojczyzna fideuà. Potem jedź N-332 do Dénia: zamek, dzielnica rybacka Baix la Mar i czerwona krewetka na targu miejskim. Z Dénia do Jávea jest około 15 minut.",
+            "W Jávea nie szukaj miejsca nad morzem: parkingi na wybrzeżu mają belki na wysokości 2,10 m, a przepisy miejskie zabraniają parkowania kamperów w pierwszej linii. McLouisem nie próbuj też zjeżdżać do zatoczek Moraig i Granadella: dojazdy są wąskie.",
+            "Nocleg: [Camping El Naranjal](/mapa?place=camping-el-naranjal-javea), 500 m od plaży Arenal. Duża parcela dla 2 dorosłych z prądem kosztuje 37,25 € w niskim sezonie. O zmierzchu punkt widokowy Cap de Sant Antoni z klifami o wysokości 160 m. Tu też nie wiemy, czy kamper się zmieści: zostaw go na kempingu i jedź taksówką."
+          ]
+        },
+        {
+          "h2": "Dzień 3: powrót nad Albuferę",
+          "paragraphs": [
+            "Wróć na północ bezpłatną AP-7 i spędź popołudnie w El Saler, w parku przyrody Albufera. Autobus EMT staje przy wejściu na kemping i w około 15 minut dojeżdża do Miasta Sztuki i Nauki.",
+            "Nocleg: [Camping Valencia El Saler](/mapa?place=camping-valencia-el-saler), otwarty przez cały rok. Nie znamy jego ceny: sprawdź ją przed przyjazdem. Na parcelę wjeżdża się od 12:00 do 20:00. Nie śpij na parkingach przy plaży: parkowanie jest tam zabronione od 1:30 do 8:00."
+          ],
+          "links": [
+            {
+              "href": "/mapa?r=costa-blanca",
+              "text": "Zobacz na mapie miejsca z trasy po Costa Blanca"
+            }
+          ]
+        },
+        {
+          "h2": "Ile to kosztuje",
+          "paragraphs": [
+            "3 noce w McLouisie od 1 do 4 lutego 2027 kosztują 420 € z VAT i sprzątaniem, jeśli zapłacisz połowę przy rezerwacji, albo 411 €, jeśli zapłacisz 100 %. To niski sezon.",
+            "Cena obejmuje 300 km, a plan to około 245. Każdy dodatkowy kilometr kosztuje 0,30 €. Osobno płacisz za paliwo, noclegi, bilety wstępu i kaucję 900 €, którą zwracamy, jeśli kamper wróci w takim stanie, w jakim wyjechał."
+          ]
+        },
+        {
+          "h2": "Przed zwrotem",
+          "paragraphs": [
+            "Kampera zwraca się przy Camí del Ribàs, 23. Jeśli wrócisz później niż godzina odbioru, naliczamy dopłatę, więc wyjedź z El Saler z zapasem czasu.",
+            "Oddaj kampera z opróżnioną szarą wodą, pustą i czystą kasetą WC i pełnym zbiornikiem czystej wody. W El Saler możesz to zrobić przed wyjazdem."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ile kosztują 3 dni kamperem z Walencji?",
+          "a": "McLouisem 3 noce od 1 do 4 lutego 2027 kosztują 420 € z VAT i sprzątaniem przy zapłacie połowy przy rezerwacji albo 411 € przy zapłacie 100 %. Paliwo i noclegi są płatne osobno."
+        },
+        {
+          "q": "Na ile nocy trzeba wynająć minimum?",
+          "a": "W niskim i średnim sezonie na 3 noce. W wysokim sezonie na 4, a w szczytowym (sierpień i Boże Narodzenie) na 5. W tych terminach trzeba wydłużyć plan."
+        },
+        {
+          "q": "Gdzie śpi się w tym planie?",
+          "a": "Na Camping Car La Finca (12 € w niskim sezonie), Camping El Naranjal (37,25 € w niskim sezonie) i Camping Valencia El Saler (cena do sprawdzenia)."
+        },
+        {
+          "q": "Czy mogę zwrócić kampera w innym mieście?",
+          "a": "Tylko po wcześniejszym pisemnym uzgodnieniu i po zapłacie kwoty, którą ustalimy przed odbiorem."
+        }
+      ],
+      "cta": {
+        "text": "Sprawdź w kalendarzu wolne terminy McLouisa w Walencji i cenę swoich 3 nocy.",
+        "button": "Zobacz terminy i cenę"
+      }
+    },
+    "3-dias-autocaravana-alicante": {
+      "metaTitle": "3 dni kamperem z Alicante: trasa, noclegi i cena",
+      "metaDescription": "Plan na 3 dni i 3 noce kamperem z Alicante: Villajoyosa, Guadalest, Altea, Calpe i El Campello, około 195 km, gdzie spać i ile to kosztuje.",
+      "h1": "Alicante kamperem: plan na 3 dni i 3 noce",
+      "heroImage": "R-provincia-alicante",
+      "intro": "Odbierasz naszego Knausa Boxlife 600 w Alicante, jedziesz wybrzeżem do Calpe z objazdem przez Guadalest, a ostatnią noc śpisz w El Campello. Razem to około 195 km.",
+      "updated": "grudzień 2026",
+      "sections": [
+        {
+          "h2": "Plan w skrócie",
+          "paragraphs": [
+            "Odległości są przybliżone i zaokrąglone."
+          ],
+          "list": [
+            "Dzień 1: Alicante → Villajoyosa, około 40 km.",
+            "Dzień 2: Villajoyosa → Guadalest → Fonts de l'Algar → Altea, około 65 km.",
+            "Dzień 3: Altea → Calpe → El Campello, około 75 km.",
+            "Poranek zwrotu: El Campello → Alicante, około 15 km."
+          ]
+        },
+        {
+          "h2": "Dzień 1: Alicante i Villajoyosa",
+          "paragraphs": [
+            "Zanim odbierzesz kampera, zwiedź zamek Santa Bárbara: wstęp jest bezpłatny, a winda kosztuje 2,70 €. Na starówce Alicante jest strefa niskiej emisji, więc nie wjeżdżaj tam pojazdem.",
+            "Villajoyosa jest około 40 minut dalej: kolorowe domy przy plaży, muzeum Vilamuseu i muzeum czekolady Valor, ze zwiedzaniem z przewodnikiem od poniedziałku do piątku i w sobotę rano (w sobotę z rezerwacją). W dzień parkuj na placu targowym przy stacji TRAM, w każdy dzień oprócz czwartku.",
+            "Nocleg: [Camping El Torres](/mapa?place=camping-el-torres-vila-joiosa) przy plaży El Torres. Nie znamy jego ceny: sprawdź ją przed przyjazdem."
+          ]
+        },
+        {
+          "h2": "Dzień 2: Guadalest, Algar i Altea",
+          "paragraphs": [
+            "Wyjedź wcześnie do Guadalest. Kampery mogą parkować tylko na miejskim P2, 6 € za 24 godziny według ostatniej znanej nam ceny, bez zrzutu ścieków. Casa Orduña i zamek San José kosztują 4 €.",
+            "20 minut dalej są Fonts de l'Algar, naturalne baseny na rzece, w których można kąpać się przez cały rok. W niskim sezonie, od 16 października do 14 czerwca, ostatnia opublikowana cena to 6 € za osobę dorosłą i 3 € za dzieci od 4 do 10 lat. 700 m od wejścia jest bezpłatny parking. Nie udało nam się potwierdzić, czy mieszczą się tam długie kampery: zapytaj pod numerem 965 88 01 53. Po południu Altea: bezpłatny parking Basseta ma miejsca dla kamperów, oprócz wtorków, kiedy jest targ.",
+            "Nocleg: [San Antonio Camper Park](/mapa?place=san-antonio-camper-park-altea) w Altei. 25 € za dobę z 2 osobami dorosłymi, zrzutem ścieków i wodą."
+          ]
+        },
+        {
+          "h2": "Dzień 3: Calpe i powrót do El Campello",
+          "paragraphs": [
+            "Pół godziny do Calpe. Żeby wejść na Peñón de Ifach, trzeba zarezerwować wejście na stronie parku: dziennie wpuszcza się tylko 300 osób. Bez rezerwacji możesz obejrzeć skałę z portu i zjeść rybę z miejscowej aukcji w barze przy plaży. Nie udało nam się potwierdzić, gdzie w Calpe zostawić kampera: zapytaj wcześniej w biurze informacji turystycznej. Potem jedź wybrzeżem w dół do El Campello.",
+            "Nocleg: [Camper Area 7](/mapa?place=camper-area-7-campello), 500 m od plaży Muchavista, z przystankiem autobusu przy wejściu. 15 € za noc z 2 osobami, prysznicami i wymianą wody; prąd jest płatny osobno."
+          ],
+          "links": [
+            {
+              "href": "/mapa?r=provincia-alicante",
+              "text": "Zobacz na mapie miejsca z trasy po prowincji Alicante"
+            }
+          ]
+        },
+        {
+          "h2": "Ile to kosztuje",
+          "paragraphs": [
+            "3 noce w Knausie od 1 do 4 lutego 2027 kosztują 387 € z VAT i sprzątaniem, jeśli zapłacisz połowę przy rezerwacji, albo 380 €, jeśli zapłacisz 100 %. To niski sezon.",
+            "Cena obejmuje 600 km, a plan to około 195. Osobno płacisz za paliwo, noclegi, bilety wstępu i kaucję 900 €, którą zwracamy, jeśli kamper wróci w takim stanie, w jakim wyjechał."
+          ]
+        },
+        {
+          "h2": "Przed zwrotem",
+          "paragraphs": [
+            "Kampera zwraca się przy Calle Bailarín José Espadero, 7A. Jeśli wrócisz później niż godzina odbioru, naliczamy dopłatę, więc wyjedź z El Campello z zapasem czasu.",
+            "Oddaj kampera z opróżnioną szarą wodą, pustą i czystą kasetą WC i pełnym zbiornikiem czystej wody. W Camper Area 7 możesz to zrobić przed wyjazdem."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ile kosztują 3 dni kamperem z Alicante?",
+          "a": "Knausem 3 noce od 1 do 4 lutego 2027 kosztują 387 € z VAT i sprzątaniem przy zapłacie połowy przy rezerwacji albo 380 € przy zapłacie 100 %. Paliwo i noclegi są płatne osobno."
+        },
+        {
+          "q": "Na ile nocy trzeba wynająć minimum?",
+          "a": "W niskim i średnim sezonie na 3 noce. W wysokim sezonie na 4, a w szczytowym (sierpień i Boże Narodzenie) na 5. W tych terminach trzeba wydłużyć plan."
+        },
+        {
+          "q": "Gdzie śpi się w tym planie?",
+          "a": "Na Camping El Torres (cena do sprawdzenia), w San Antonio Camper Park (25 €) i Camper Area 7 (15 € plus prąd)."
+        },
+        {
+          "q": "Gdzie zrzuca się ścieki i nabiera wody?",
+          "a": "W San Antonio Camper Park i w Camper Area 7. W Guadalest nie ma zrzutu ścieków."
+        }
+      ],
+      "cta": {
+        "text": "Sprawdź w kalendarzu wolne terminy Knausa w Alicante i cenę swoich 3 nocy.",
+        "button": "Zobacz terminy i cenę"
+      }
+    }
+  }
+}

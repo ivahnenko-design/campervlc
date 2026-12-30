@@ -144,7 +144,7 @@ export function createFleetReader({ store = createFleetStore(), waitMs = WAIT_MS
       for (const [id, content] of pairs) {
         if (!content) continue;
         try {
-          next[id] = cleanFleetContent(content, { complete: true });
+          next[id] = cleanFleetContent(content, { complete: "saved" });
         } catch (err) {
           // One spoiled card does not take the other camper's card off the site.
           console.error(`camper card ${id} is wrong -`, err.message);

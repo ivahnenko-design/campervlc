@@ -52,7 +52,7 @@ test("Knaus booking -> Knaus blank, page images and translations; McLouis unchan
   assert.equal(layoutOf({ version: knaus.version, vehicle: { id: "alc-partner" } }), LAYOUT_V10_KNAUS);
   for (const p of [contractPdfPathOf(knaus), `${contractPreviewOf(knaus).base}01.webp`, `${contractPreviewOf(knaus).base}${String(LAYOUT_V10_KNAUS.pages).padStart(2, "0")}.webp`])
     assert.ok(existsSync(pub(p)), p);
-  for (const lang of ["ru", "uk", "de", "it", "nl"]) assert.ok(existsSync(pub(translationPdfPath(knaus.version, lang, "alc-partner"))), lang);
+  for (const lang of ["ru", "uk", "de", "it", "nl", "pl", "fr"]) assert.ok(existsSync(pub(translationPdfPath(knaus.version, lang, "alc-partner"))), lang);
 });
 
 test("Knaus layout: every place the fill code uses, a row box for each CHECKLIST_KNAUS item, no McLouis drawing", () => {

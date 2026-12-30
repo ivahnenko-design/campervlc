@@ -6,7 +6,7 @@ import { cleanArticle, sameArticle, textsOfArticle } from "../../shared/article-
 import { isTranslated } from "../../shared/fleet-content.js";
 import { articleFromGuide, articleFromRoute, bylineOn, dayOf, guideFromArticle, routeFromArticle, updatedOn } from "./article-view.ts";
 
-const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
+const LANGS = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 const FILES = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(readFileSync(new URL(`../../content/guides/${l}.json`, import.meta.url), "utf8")).guides]));
 const guide = (slug) => Object.fromEntries(LANGS.map((l) => [l, FILES[l][slug]]));
 const plain = (x) => JSON.parse(JSON.stringify(x));
@@ -51,7 +51,7 @@ test("a route with a new photo and one day less: no old credit, no old caption, 
 });
 
 test("the date of the last change is written as the guides write it", () => {
-  assert.deepEqual(LANGS.map((l) => updatedOn("2026-12-31T23:30:00Z", l)), ["enero de 2027", "January 2027", "Januar 2027", "gennaio 2027", "januari 2027", "январь 2027", "січень 2027"]);
+  assert.deepEqual(LANGS.map((l) => updatedOn("2026-12-31T23:30:00Z", l)), ["enero de 2027", "January 2027", "Januar 2027", "gennaio 2027", "januari 2027", "styczeń 2027", "janvier 2027", "январь 2027", "січень 2027"]);
 });
 
 test("a published route says when it was updated, whatever its byline", () => {
@@ -70,4 +70,23 @@ test("a language without translation shows the Russian in the preview", () => {
   const a = articleFromGuide(guide(Object.keys(FILES.es)[0]));
   assert.equal(guideFromArticle({ ...a, title: { ru: "Новое" } }, "de", "2026-12-14T10:00:00Z").h1, "Новое");
   assert.equal(sameArticle(a, { ...a, title: { ru: "Новое" } }), false);
+});
+
+test("an article saved before Polish and French shows English there, and loads", () => {
+  const old = plain(articleFromGuide(guide(Object.keys(FILES.es)[0])));
+  const strip = (x) => {
+    if (x && typeof x === "object") {
+      if (typeof x.es === "string") { delete x.pl; delete x.fr; }
+      Object.values(x).forEach(strip);
+    }
+  };
+  strip(old);
+  for (const l of ["pl", "fr"]) {
+    const g = guideFromArticle(cleanArticle(old, { complete: "saved" }), l, "2026-12-14T10:00:00Z");
+    assert.equal(g.h1, old.title.en, l);
+    assert.equal(g.sections[0].paragraphs[0], old.blocks[0].paragraphs[0].en, l);
+  }
+  assert.throws(() => cleanArticle(old, { complete: true }), "a new publication needs every language");
+  delete old.title.de;
+  assert.throws(() => cleanArticle(old, { complete: "saved" }), "the languages of that time are still needed");
 });

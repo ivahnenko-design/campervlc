@@ -50,6 +50,22 @@ const T = {
         ? `<p>Hallo ${n},</p><p>In de bijlage vind je de pdf van het overdrachtsrapport dat je bij het ophalen hebt ondertekend: kilometerstand, brandstof, staat, genoteerde schade en foto's. Bewaar het tijdens je reis.</p><p>Goede reis! Camper Retreat VLC</p>`
         : `<p>Hallo ${n},</p><p>In de bijlage vind je de pdf van het ondertekende inleverrapport. Als er bedragen in staan, sturen we je de onderbouwing vóór elke afschrijving.</p><p>Bedankt dat je met Camper Retreat VLC reisde.</p>`,
   },
+  pl: {
+    checkin: "Protokół wydania kampera",
+    checkout: "Protokół zwrotu kampera",
+    body: (n, k) =>
+      k === "checkin"
+        ? `<p>Dzień dobry ${n},</p><p>W załączniku przesyłamy w PDF protokół wydania podpisany przy odbiorze kampera: kilometry, paliwo, stan, odnotowane uszkodzenia i zdjęcia. Zachowaj go na czas podróży.</p><p>Szerokiej drogi! Camper Retreat VLC</p>`
+        : `<p>Dzień dobry ${n},</p><p>W załączniku przesyłamy w PDF podpisany protokół zwrotu. Jeśli są w nim kwoty, wyślemy Ci ich uzasadnienie, zanim cokolwiek pobierzemy.</p><p>Dziękujemy za podróż z Camper Retreat VLC.</p>`,
+  },
+  fr: {
+    checkin: "Procès-verbal de remise du camping-car",
+    checkout: "Procès-verbal de restitution du camping-car",
+    body: (n, k) =>
+      k === "checkin"
+        ? `<p>Bonjour ${n},</p><p>Vous trouverez ci-joint, en PDF, le procès-verbal de remise que vous avez signé au moment de prendre le camping-car : kilométrage, carburant, état, dommages notés et photos. Gardez-le pendant le voyage.</p><p>Bonne route ! Camper Retreat VLC</p>`
+        : `<p>Bonjour ${n},</p><p>Vous trouverez ci-joint, en PDF, le procès-verbal de restitution signé. S'il contient des montants, nous vous enverrons les justificatifs avant tout débit.</p><p>Merci d'avoir voyagé avec Camper Retreat VLC.</p>`,
+  },
   ru: {
     checkin: "Акт выдачи автодома",
     checkout: "Акт возврата автодома",

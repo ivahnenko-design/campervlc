@@ -51,6 +51,22 @@ export const ROUTES_UI: Record<LanguageCode, RoutesUi> = {
     allRoutes: "Alle routes",
     beforeYouGo: "Voor vertrek",
   },
+  pl: {
+    label: "Trasy",
+    indexTitle: "Trasy kamperem z Walencji",
+    indexDescription: "Trasy z Walencji: Costa Blanca, Andaluzja, Portugalia, Andora, północ Hiszpanii i festiwale 2027. Liczba dni, postoje i gdzie spać.",
+    otherRoutes: "Inne trasy z Walencji",
+    allRoutes: "Wszystkie trasy",
+    beforeYouGo: "Przed wyjazdem",
+  },
+  fr: {
+    label: "Itinéraires",
+    indexTitle: "Itinéraires en camping-car depuis Valence",
+    indexDescription: "Itinéraires au départ de Valence : Costa Blanca, Andalousie, Portugal, Andorre, nord de l'Espagne et festivals 2027. Jours, étapes et où dormir.",
+    otherRoutes: "Autres itinéraires depuis Valence",
+    allRoutes: "Tous les itinéraires",
+    beforeYouGo: "Avant de partir",
+  },
   ru: {
     label: "Маршруты",
     indexTitle: "Маршруты на автодоме из Валенсии",
@@ -75,14 +91,14 @@ export const routesUi = (lang: LanguageCode): RoutesUi => ROUTES_UI[lang] ?? ROU
 export const PRACTICAL_GUIDES: { slug: string; text: Record<LanguageCode, string> }[] = [
   {
     slug: "pernoctar-autocaravana-normas",
-    text: { es: "Dónde se puede pernoctar", en: "Overnight parking rules", de: "Übernachten: die Regeln", it: "Dove si può dormire", nl: "Overnachten: de regels", ru: "Где можно ночевать", uk: "Де можна ночувати" },
+    text: { es: "Dónde se puede pernoctar", en: "Overnight parking rules", de: "Übernachten: die Regeln", it: "Dove si può dormire", nl: "Overnachten: de regels", pl: "Gdzie wolno nocować", fr: "Où l'on peut passer la nuit", ru: "Где можно ночевать", uk: "Де можна ночувати" },
   },
   {
     slug: "vaciar-aguas-autocaravana-valencia",
-    text: { es: "Dónde vaciar aguas", en: "Where to empty waste water", de: "Wo man entsorgen kann", it: "Dove scaricare le acque", nl: "Waar je kunt lozen", ru: "Где слить воду", uk: "Де злити воду" },
+    text: { es: "Dónde vaciar aguas", en: "Where to empty waste water", de: "Wo man entsorgen kann", it: "Dove scaricare le acque", nl: "Waar je kunt lozen", pl: "Gdzie zrzucić ścieki", fr: "Où vidanger", ru: "Где слить воду", uk: "Де злити воду" },
   },
   {
     slug: "alquiler-autocaravanas-alicante",
-    text: { es: "Alquiler para Alicante", en: "Motorhome hire for Alicante", de: "Wohnmobil für Alicante", it: "Camper per Alicante", nl: "Camper voor Alicante", ru: "Автодом для Аликанте", uk: "Автобудинок для Аліканте" },
+    text: { es: "Alquiler para Alicante", en: "Motorhome hire for Alicante", de: "Wohnmobil für Alicante", it: "Camper per Alicante", nl: "Camper voor Alicante", pl: "Wynajem w Alicante", fr: "Location pour Alicante", ru: "Автодом для Аликанте", uk: "Автобудинок для Аліканте" },
   },
 ];

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { calculateQuote, getMinNights, parseIsoDate, differenceInCalendarDays, PORTUGAL_HOLD_EUR, withIva } from "../../shared/pricing.js";
 
 const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
-const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
+const LANGS = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 const routes = read("src/data/routes-content.ts");
 const cards = read("src/data/route-cards.ts");
 const guides = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(read(`content/guides/${l}.json`)).guides]));
@@ -25,8 +25,8 @@ test("festival price: the stay can be booked, and article, description and home 
   const total = calculateQuote({ start, end, extraIds: ["festival"] }).finalTotalWithIva;
   const [net, gross] = [Math.round(total / 1.21), Math.round(total)];
   const text = article("festivales-2027");
-  assert.equal(text.match(new RegExp(`(${net} €|€${net})`, "g"))?.length, 14, `net ${net} in 7 descriptions and 7 texts`);
-  assert.equal(text.match(new RegExp(`(${gross} €|€${gross})`, "g"))?.length, 7, `with IVA ${gross}`);
+  assert.equal(text.match(new RegExp(`(${net} €|€${net})`, "g"))?.length, 18, `net ${net} in 9 descriptions and 9 texts`);
+  assert.equal(text.match(new RegExp(`(${gross} €|€${gross})`, "g"))?.length, 9, `with IVA ${gross}`);
   assert.match(cards, new RegExp(`FESTIVAL_NIGHTS = ${nights};`));
   const notes = [...read("src/components/home/home-text.ts").matchAll(/festivalNote: "(\d)/g)].map((m) => +m[1]);
   assert.deepEqual(notes, LANGS.map(() => nights), "home page note");
@@ -47,7 +47,7 @@ test("Portugal: the hold on the card is named wherever the toll fee is", () => {
   }
   for (const slug of ["portugal-norte", "portugal-sur"]) {
     const tips = article(slug).split("\n").filter((x) => /EasyToll/.test(x) && fee.test(x));
-    assert.equal(tips.length, 7, slug);
+    assert.equal(tips.length, 9, slug);
     for (const t of tips) assert.match(t, hold, slug);
   }
 });
@@ -57,8 +57,8 @@ test("Basque Country: days, total, home card and map say the same distance", () 
   const days = [...text.matchAll(/es: "Días? [^"]*\((\d+) km\)"/g)].reduce((a, m) => a + +m[1], 0);
   const card = +cards.match(/"pais-vasco": (\d+)/)[1];
   const map = JSON.parse(read("src/data/route-maps/pais-vasco.json"));
-  const totals = [...text.matchAll(/(?:unos|around|about|rund|circa|ongeveer|около|близько) (1[.,]?\d00)(?! ?€)/g)].map((m) => number(m[1]));
-  assert.equal(totals.length, 14, "total in the intro and in the budget tip, 7 languages");
+  const totals = [...text.matchAll(/(?:unos|around|about|rund|circa|ongeveer|około|environ|около|близько) (1[.,\u00a0]?\d00)(?! ?€)/g)].map((m) => number(m[1]));
+  assert.equal(totals.length, 18, "total in the intro and in the budget tip, 9 languages");
   for (const n of [...totals, days, map.km]) assert.ok(Math.abs(n - card) <= card * 0.04, `${n} against ${card}`);
   const at = Object.fromEntries(map.stops.map((s) => [s.n, s.p]));
   for (const [name, lon, lat] of [["Teruel", -1.107, 40.344], ["Soria", -2.466, 41.764]])
@@ -71,7 +71,7 @@ test("Spanish: no bare search phrases in the running text", () => {
 });
 
 test("guides with the list of places on top do not send the reader down to it", () => {
-  const below = /lista de abajo|list below|Liste unten|elenco qui sotto|lijst hieronder|списке ниже|Список ниже|списку нижче|Список нижче/;
+  const below = /lista de abajo|list below|Liste unten|elenco qui sotto|lijst hieronder|list[aęy] poniżej|poniższ\w+ li[śs]\w+|liste ci-dessous|списке ниже|Список ниже|списку нижче|Список нижче/;
   for (const l of LANGS) for (const slug of ["areas-autocaravanas-valencia", "vaciar-aguas-autocaravana-valencia"]) {
     const { sections, faq } = guides[l][slug];
     assert.doesNotMatch(JSON.stringify({ sections, faq }), below, `${l} ${slug}`);
@@ -87,8 +87,8 @@ test("Cantabria and Portugal: days, total, card, map and mileage cost say the sa
     const map = JSON.parse(read(`src/data/route-maps/${slug}.json`)).km;
     const days = [...text.matchAll(/es: "Días? [^"]*\((?:unos )?(\d+) km/g)].reduce((a, m) => a + +m[1], 0);
     for (const n of [days, map]) assert.ok(Math.abs(n - card) <= card * 0.03, `${slug}: ${n} against ${card}`);
-    const totals = [...text.matchAll(/(?:~|unos |around |about |rund |circa |ongeveer |около |близько )(\d[.,]?\d{3})(?! ?€)/g)].map((m) => number(m[1]));
-    assert.equal(totals.length, 14, `${slug}: total named twice in 7 languages`);
+    const totals = [...text.matchAll(/(?:~|unos |around |about |rund |circa |ongeveer |około |environ |около |близько )(\d[.,\u00a0]?\d{3})(?! ?€)/g)].map((m) => number(m[1]));
+    assert.equal(totals.length, 18, `${slug}: total named twice in 9 languages`);
     for (const n of totals) assert.equal(n, card, slug);
     const missing = card - 200 * nights;
     const pack = withIva(20 * nights);
@@ -106,8 +106,8 @@ test("Valencia to Barcelona: days, total, fuel line, card and map say the same d
   const map = JSON.parse(read("src/data/route-maps/valencia-barcelona.json")).km;
   const days = [...text.matchAll(/es: "Días? [^"]*\((\d+) km/g)].reduce((a, m) => a + +m[1], 0);
   for (const n of [days, map]) assert.ok(Math.abs(n - card) <= card * 0.03, `${n} against ${card}`);
-  assert.equal(text.match(new RegExp(`(?<![\\d.,])${card} (km|км)`, "g"))?.length, 14, "total and fuel line in 7 languages");
-  assert.equal(text.match(/(?<!\d)95 ?(€|EUR|Euro|euro)(?=[^.]{0,8}750)/g)?.length, 7, "same fuel cost in 7 languages");
+  assert.equal(text.match(new RegExp(`(?<![\\d.,])${card} (km|км)`, "g"))?.length, 18, "total and fuel line in 9 languages");
+  assert.equal(text.match(/(?<!\d)95 ?(€|EUR|Euro|euro)(?=[^.]{0,8}750)/g)?.length, 9, "same fuel cost in 9 languages");
 });
 
 test("route card prices the same number of nights as the mileage advice of the article", () => {
@@ -121,5 +121,5 @@ test("route card prices the same number of nights as the mileage advice of the a
 
 test("no outdoor shower is promised: the McLouis has none (owner, 29.12.2026)", () => {
   const all = [routes, cards, read("shared/vehicles.js"), JSON.stringify(guides), ...LANGS.map((l) => read(`src/i18n/translations/${l}.json`))].join("\n");
-  assert.deepEqual(all.match(/ducha exterior|outdoor shower|außendusche|doccia esterna|buitendouche|наружный душ|зовнішній душ/gi), null);
+  assert.deepEqual(all.match(/ducha exterior|outdoor shower|außendusche|doccia esterna|buitendouche|prysznic zewnętrzny|douche extérieure|наружный душ|зовнішній душ/gi), null);
 });

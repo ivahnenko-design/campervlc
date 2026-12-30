@@ -134,6 +134,10 @@ test("checkout: the payment page speaks the guest's language and shows euros onl
   assert.match(uk.line_items[0].price_data.product_data.description, /Валенсія/);
 
   assert.equal(unknown.locale, "es");
+  for (const language of ["pl", "fr"]) {
+    await pay(order({ language }));
+    assert.equal(stripeCalls.sessions.at(-1).locale, language);
+  }
   assert.equal(unknown.metadata.language, "es");
 });
 

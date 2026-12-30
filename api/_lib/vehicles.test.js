@@ -47,7 +47,7 @@ test("Knaus page texts: every language has the same keys and no McLouis facts", 
   for (const k of ["showcase.headline", "quick.seats", "quick.beds", "quick.dims", "tech.engineValue", "tech.transmissionValue",
     "tech.freshWaterValue", "tech.fridge", "included.km", "included.parking", "included.gasBottles", "included.toiletCapsules", "sections.note"])
     assert.ok(es.includes(k), k);
-  for (const l of ["es", "en", "de", "it", "nl", "ru", "uk"]) {
+  for (const l of ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"]) {
     assert.deepEqual(keys(read(l)).sort(), es, l);
     assert.doesNotMatch(JSON.stringify(read(l)), /McLouis|Valencia|Валенс|100 km|100 км|163|Smart TV|\u2014|\u2013/, l);
   }

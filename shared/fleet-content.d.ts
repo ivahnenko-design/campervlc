@@ -23,7 +23,7 @@ export const UPLOADED: RegExp;
 export const PHOTO_FILE: RegExp;
 export function photoUrl(sha: string, width: number): string;
 export function copyWidths(width: number): number[];
-export function cleanFleetContent(raw: unknown, options?: { complete?: boolean }): FleetContent;
+export function cleanFleetContent(raw: unknown, options?: { complete?: boolean | "saved" }): FleetContent;
 export function textsOf(c: FleetContent): FleetText[];
 export function isTranslated(text: FleetText): boolean;
 export function mapTexts(c: FleetContent, change: (t: FleetText) => FleetText): FleetContent;

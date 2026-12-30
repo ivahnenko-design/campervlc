@@ -163,7 +163,7 @@ test("bad input is refused and does not count", async () => {
     ["review", review({ rating: 0 })],
     ["review", review({ rating: 4.5 })],
     ["review", review({ text: "x".repeat(1001) })],
-    ["review", review({ lang: "fr" })],
+    ["review", review({ lang: "pt" })],
     ["review", review({ placeId: "nowhere" })],
     ["review", review({ placeId: "g-nope" })],
     ["check", { placeId: PLACE, lang: "es", water: "yes" }],

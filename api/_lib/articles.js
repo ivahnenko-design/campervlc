@@ -206,7 +206,7 @@ export function createArticleReader({ store = createArticleStore(), waitMs = WAI
     if (now() - (failed.get(entry.id) ?? -Infinity) >= RETRY_MS) {
       try {
         const { data } = await inTime(store.read(`versions/${entry.id}`));
-        const next = { id: entry.id, content: cleanArticle(data, { complete: true }) };
+        const next = { id: entry.id, content: cleanArticle(data, { complete: "saved" }) };
         versions.set(slug, next);
         return { ...next, at: entry.at };
       } catch (err) {

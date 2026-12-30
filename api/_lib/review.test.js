@@ -76,7 +76,7 @@ test("email has 11 signed score links in the guest's language", () => {
 });
 
 test("email without a token still goes out, without score buttons; unknown language falls back to English", () => {
-  const m = buildReviewEmail({ guestFirstName: "Ana", bookingRef: "CVLC-1", guestEmail: "a@b.c", language: "fr" });
+  const m = buildReviewEmail({ guestFirstName: "Ana", bookingRef: "CVLC-1", guestEmail: "a@b.c", language: "pt" });
   assert.ok(!m.html.includes("/review?t="));
   assert.equal(m.subject, EMAIL_TEXT.en.subject);
 });

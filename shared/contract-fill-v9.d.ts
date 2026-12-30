@@ -16,6 +16,7 @@ export const V9_PDF_PATH: string;
 export const V9_LAYOUT_VERSIONS: readonly string[];
 export const V9_LAYOUT_PDF_PATHS: readonly string[];
 export function usesLayoutV9(version: unknown): boolean;
+export function hasTranslation(version: unknown, lang: string): boolean;
 export function translationPdfPath(version: unknown, lang: string, vehicleId?: string | null): string;
 export const LAYOUT_V10_KNAUS: { pages: number; annexPages: { checkin: number; checkout: number } } & Record<string, unknown>;
 export const VEHICLE_BLANKS: Record<string, Record<string, { pdf: string; layout: Record<string, unknown>; preview: { base: string; pages: number }; translations: string }>>;

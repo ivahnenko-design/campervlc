@@ -291,6 +291,8 @@ const MAIL = {
   de: { subject: (n) => `Rechnung ${n} für deine Miete`, hi: "Hallo,", text: (n, a, b) => `im Anhang findest du die Rechnung ${n} (PDF) für deine Miete vom ${a} bis ${b}.` },
   it: { subject: (n) => `Fattura ${n} del tuo noleggio`, hi: "Ciao,", text: (n, a, b) => `in allegato trovi la fattura ${n} (PDF) del tuo noleggio dal ${a} al ${b}.` },
   nl: { subject: (n) => `Factuur ${n} voor je huur`, hi: "Hallo,", text: (n, a, b) => `In de bijlage vind je factuur ${n} (PDF) voor je huur van ${a} tot ${b}.` },
+  pl: { subject: (n) => `Faktura ${n} za Twój wynajem`, hi: "Dzień dobry,", text: (n, a, b) => `przesyłamy w PDF fakturę ${n} za Twój wynajem od ${a} do ${b}.` },
+  fr: { subject: (n) => `Facture ${n} de votre location`, hi: "Bonjour,", text: (n, a, b) => `Vous trouverez ci-joint, en PDF, la facture ${n} de votre location du ${a} au ${b}.` },
   ru: { subject: (n) => `Счет ${n} за аренду`, hi: "Здравствуйте!", text: (n, a, b) => `Отправляем счет ${n} в PDF за аренду с ${a} по ${b}.` },
   uk: { subject: (n) => `Рахунок ${n} за оренду`, hi: "Вітаємо!", text: (n, a, b) => `Надсилаємо рахунок ${n} у PDF за оренду з ${a} до ${b}.` },
 };

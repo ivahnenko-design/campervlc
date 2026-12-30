@@ -47,6 +47,16 @@ export const CONDITIONS_META: Record<LanguageCode, { title: string; description:
     description:
       "Wat de prijs omvat, tarieven en toeslagen, annulering, waarborg en verzekering van de campers McLouis Yearling 89 in Valencia en Knaus Boxlife 600 in Alicante.",
   },
+  pl: {
+    title: "Warunki wynajmu kampera i cennik | Camper Retreat VLC",
+    description:
+      "Co obejmuje cena, stawki i dopłaty, anulowanie, kaucja i ubezpieczenie kamperów McLouis Yearling 89 w Walencji i Knaus Boxlife 600 w Alicante.",
+  },
+  fr: {
+    title: "Conditions de location et tarifs | Camper Retreat VLC",
+    description:
+      "Ce que comprend le prix, tarifs et suppléments, annulation, caution et assurance des camping-cars McLouis Yearling 89 à Valence et Knaus Boxlife 600 à Alicante.",
+  },
   ru: {
     title: "Условия аренды и тарифы | Camper Retreat VLC",
     description:

@@ -53,7 +53,7 @@ Powyższe informacje o kilometrach, pojeździe, odbiorze i wyposażeniu dotyczą
 - Pierwszy dzień odbioru: 30 grudnia 2026.
 - Kilometry: 200 km za noc w cenie, więc nie ma opcji 200 km. Kilometry bez limitu: 40 € + VAT (48,40 €) za noc. Nadwyżka kosztuje 0,30 € / km.
 - Dodatki: te same co w McLouisie i w tych samych cenach, oprócz łańcuchów śniegowych, roweru, deski SUP i grilla.
-- Ogrzewanie i ciepła woda z ogrzewania na olej napędowy, które korzysta ze zbiornika paliwa. Jedna butla gazowa, tylko do gotowania.
+- Ogrzewanie i ciepła woda z urządzenia na olej napędowy, które korzysta ze zbiornika paliwa. Jedna butla gazowa, tylko do gotowania.
 - Lodówka i zamrażarka z akumulatorem 150 Ah. Prysznic i WC.
 - Nie ma klimatyzacji, stołu ani krzeseł kempingowych, parasola ani krzeseł plażowych.
 - Zima: ma opony all season i ogrzewany zbiornik szarej wody. Na wyjazd do Francji lub Andory nie trzeba wynajmować łańcuchów śniegowych (zapis o łańcuchach w pkt 7.2 dotyczy McLouisa).
@@ -126,7 +126,7 @@ Bezpłatne anulowanie w ciągu 24 godzin: rezerwację można anulować bez żadn
 
 ### 5. Warunki płatności, kaucja i późniejsze obciążenia
 
-5.1. Forma płatności: najem i kaucję opłaca się kartą płatniczą lub przelewem na konto Wynajmującego. Zgodnie z artykułem 7 Ley 7/2012 nie przyjmuje się płatności gotówką w kwocie równej lub wyższej niż 1.000 €, gdy płacący jest rezydentem podatkowym w Hiszpanii, ani równej lub wyższej niż 10.000 €, gdy płacący jest osobą fizyczną niebędącą rezydentem podatkowym w Hiszpanii i nie działa jako przedsiębiorca lub w ramach działalności zawodowej. Wynajmujący wystawia fakturę na wszystkie pobrane kwoty.
+5.1. Forma płatności: najem i kaucję opłaca się kartą płatniczą lub przelewem na konto Wynajmującego. Zgodnie z artykułem 7 Ley 7/2012 nie przyjmuje się płatności gotówką w kwocie równej lub wyższej niż 1 000 €, gdy płacący jest rezydentem podatkowym w Hiszpanii, ani równej lub wyższej niż 10 000 €, gdy płacący jest osobą fizyczną niebędącą rezydentem podatkowym w Hiszpanii i nie działa jako przedsiębiorca lub w ramach działalności zawodowej. Wynajmujący wystawia fakturę na wszystkie pobrane kwoty.
 
 5.2. Kaucję w wysokości 900 € wpłaca się przed wydaniem pojazdu w formie preautoryzacji (blokady środków) lub obciążenia karty kredytowej albo debetowej (Visa, Mastercard lub innej będącej w legalnym obiegu) wystawionej na nazwisko Najemcy, który musi być obecny przy wydaniu i wykazać, że jest jej posiadaczem. Na jedną umowę przypada jedna karta; nie przyjmuje się kart przedpłaconych ani jednorazowych kart wirtualnych.
 
@@ -142,7 +142,7 @@ Bezpłatne anulowanie w ciągu 24 godzin: rezerwację można anulować bez żadn
 
 5.8. Mandaty i kary. Wynajmujący ma ustawowy obowiązek wskazać kierowcę organowi, który nakłada karę (art. 11.1 Real Decreto Legislativo 6/2015), i w tym celu Najemca zgadza się na przekazanie właściwym organom swoich danych osobowych i danych kierowcy oraz kopii prawa jazdy i umowy. Zawiadomienie o karze zostanie doręczone bezpośrednio Najemcy, który ją zapłaci. Jeżeli wskazanie kierowcy nie będzie możliwe z przyczyny nieleżącej po stronie Wynajmującego albo jeżeli Wynajmujący będzie musiał zapłacić karę, Najemca zwróci mu jej kwotę wraz z opłatą za usługę z pkt 5.7 i zwolni go z odpowiedzialności za każdą karę, mandat, opłatę lub dopłatę nałożoną na niego w wyniku wykroczenia kierowcy w czasie najmu.
 
-5.9. Obrona prawna na koszt Najemcy. Ubezpieczenie pojazdu obejmuje obronę prawną tylko w zakresie ruchu drogowego i do limitu 1.000 € na zdarzenie. Gdy Wynajmujący jako właściciel pojazdu musi uczestniczyć lub bronić się w postępowaniu policyjnym, administracyjnym, sądowym (w tym karnym) lub celnym wynikającym ze zdarzenia, za które odpowiada Najemca lub kierowcy (wypadek z ich winy, wykroczenie, przestępstwo, unieruchomienie, konfiskata lub inne), Najemca zapłaci honoraria adwokata i pełnomocnika procesowego (procurador), biegłych, tłumaczenia, opłaty oraz pozostałe uzasadnione i udokumentowane koszty w części, której nie pokrywa ubezpieczenie, zgodnie z pkt 5.6.
+5.9. Obrona prawna na koszt Najemcy. Ubezpieczenie pojazdu obejmuje obronę prawną tylko w zakresie ruchu drogowego i do limitu 1 000 € na zdarzenie. Gdy Wynajmujący jako właściciel pojazdu musi uczestniczyć lub bronić się w postępowaniu policyjnym, administracyjnym, sądowym (w tym karnym) lub celnym wynikającym ze zdarzenia, za które odpowiada Najemca lub kierowcy (wypadek z ich winy, wykroczenie, przestępstwo, unieruchomienie, konfiskata lub inne), Najemca zapłaci honoraria adwokata i pełnomocnika procesowego (procurador), biegłych, tłumaczenia, opłaty oraz pozostałe uzasadnione i udokumentowane koszty w części, której nie pokrywa ubezpieczenie, zgodnie z pkt 5.6.
 
 ### 6. Zabronione sposoby używania i obowiązek dbałości
 

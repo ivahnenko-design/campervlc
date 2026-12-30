@@ -222,7 +222,7 @@ test("logging in promises no discount: neither the account data nor the code ema
   const me = await call("me", undefined, { cookie: sessionCookie(ok) }, "GET");
   assert.ok(!JSON.stringify(me.body).toLowerCase().includes("discount"), JSON.stringify(me.body));
 
-  for (const lang of ["es", "en", "de", "it", "nl", "ru", "uk"]) {
+  for (const lang of ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"]) {
     const mails = [];
     await sendLoginCodeEmail("anna@example.com", "123456", lang, { send: async (m) => mails.push(m) });
     assert.match(mails[0].html, /123456/);

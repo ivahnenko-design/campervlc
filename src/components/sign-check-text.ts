@@ -235,4 +235,66 @@ export const CHECK_TEXT: Record<Lang, CheckTexts> = {
     fixFields: "Corrigeer de rood gemarkeerde velden.",
     contact: "Denk je dat dit een fout is, stuur ons dan een WhatsApp op +34 624 038 085.",
   },
+  pl: {
+    bSinceLabel: "Data uzyskania kategorii B",
+    bSinceHint: "Tył prawa jazdy, tabela kategorii: wiersz B, kolumna 10.",
+    reading: "Odczytujemy Twoje dokumenty...",
+    filled:
+      "Wypełniliśmy pola na podstawie zdjęć Twoich dokumentów. Sprawdź je i popraw, jeśli coś się nie zgadza.",
+    unread: "Nie udało nam się odczytać zdjęć. Wypełnij pola ręcznie.",
+    fillRest: "Pozostałe pola wypełnij samodzielnie (adres, prawo jazdy).",
+    warnings: {
+      name_mismatch:
+        "Nazwisko w dokumencie tożsamości i w prawie jazdy się nie zgadza. Sprawdź, czy oba dokumenty należą do tej samej osoby.",
+      birth_mismatch:
+        "Data urodzenia w dokumencie tożsamości i w prawie jazdy się nie zgadza.",
+      mrz_unreadable:
+        "Nie udało się sprawdzić wierszy z kodem w dokumencie. Dokładnie sprawdź numer.",
+    },
+    rules: {
+      age_under_25:
+        "Zgodnie z umową kierowca musi mieć w dniu odbioru co najmniej 25 lat.",
+      license_too_new:
+        "W dniu odbioru kategorię B trzeba mieć od co najmniej 2 lat (warunek ubezpieczenia).",
+      license_expired: "Prawo jazdy musi być ważne do dnia zwrotu.",
+      doc_expired: "Dokument musi być ważny do dnia zwrotu.",
+      date_future: "Ta data nie może być z przyszłości.",
+      date_order: "Sprawdź tę datę: nie pasuje do pozostałych.",
+      doc_number_invalid: "Litera kontrolna tego DNI/NIE jest nieprawidłowa. Sprawdź numer.",
+      phone_invalid: "Podaj telefon w formacie międzynarodowym, np. +34 600 000 000.",
+    },
+    fixFields: "Popraw pola zaznaczone na czerwono.",
+    contact: "Jeśli uważasz, że to błąd, napisz do nas na WhatsApp: +34 624 038 085.",
+  },
+  fr: {
+    bSinceLabel: "Catégorie B obtenue le",
+    bSinceHint: "Verso du permis, tableau des catégories : ligne B, colonne 10.",
+    reading: "Lecture de vos documents...",
+    filled:
+      "Nous avons rempli les champs à partir des photos de vos documents. Vérifiez-les et corrigez ce qui n'est pas bon.",
+    unread: "Nous n'avons pas pu lire les photos. Remplissez les champs à la main.",
+    fillRest: "Remplissez vous-même les autres champs (adresse, permis de conduire).",
+    warnings: {
+      name_mismatch:
+        "Le nom de famille de la pièce d'identité et celui du permis ne correspondent pas. Vérifiez que les deux documents appartiennent à la même personne.",
+      birth_mismatch:
+        "La date de naissance de la pièce d'identité et celle du permis ne correspondent pas.",
+      mrz_unreadable:
+        "Les lignes de code du document n'ont pas pu être vérifiées. Contrôlez bien le numéro.",
+    },
+    rules: {
+      age_under_25:
+        "Selon le contrat, le conducteur doit avoir au moins 25 ans le jour de la prise en charge.",
+      license_too_new:
+        "La catégorie B doit avoir au moins 2 ans d'ancienneté le jour de la prise en charge (condition de l'assurance).",
+      license_expired: "Le permis doit être valable jusqu'au jour de la restitution.",
+      doc_expired: "Le document doit être valable jusqu'au jour de la restitution.",
+      date_future: "Cette date ne peut pas être dans le futur.",
+      date_order: "Vérifiez cette date : elle ne concorde pas avec les autres.",
+      doc_number_invalid: "La lettre de contrôle de ce DNI/NIE n'est pas correcte. Vérifiez-le.",
+      phone_invalid: "Indiquez le téléphone au format international, p. ex. +34 600 000 000.",
+    },
+    fixFields: "Corrigez les champs marqués en rouge.",
+    contact: "Si vous pensez qu'il s'agit d'une erreur, écrivez-nous par WhatsApp au +34 624 038 085.",
+  },
 };

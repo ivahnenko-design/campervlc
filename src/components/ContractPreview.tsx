@@ -79,6 +79,22 @@ const T: Record<
     openPdf: "Openen als PDF",
     page: "Pagina",
   },
+  pl: {
+    title: "Przeczytaj umowę",
+    hint: "Dotknij strony, żeby ją powiększyć.",
+    progress: (p) => `Przeczytano ${p}% - przewiń do końca`,
+    done: "Umowa przeczytana do końca",
+    openPdf: "Otwórz jako PDF",
+    page: "Strona",
+  },
+  fr: {
+    title: "Lisez le contrat",
+    hint: "Touchez une page pour l'agrandir.",
+    progress: (p) => `Lu à ${p} % - faites défiler jusqu'à la fin`,
+    done: "Vous avez lu le contrat jusqu'à la fin",
+    openPdf: "Ouvrir en PDF",
+    page: "Page",
+  },
 };
 
 export function ContractPreview({

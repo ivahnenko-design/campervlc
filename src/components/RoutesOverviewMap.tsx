@@ -72,6 +72,18 @@ const TEXT: Record<Lang, { all: string; open: string; places: string; label: str
     places: "camperplaatsen en loospunten",
     label: "Kaart van alle routes",
   },
+  pl: {
+    all: "Wszystkie trasy",
+    open: "Otwórz trasę",
+    places: "kamperparków i punktów zrzutu",
+    label: "Mapa wszystkich tras",
+  },
+  fr: {
+    all: "Tous les itinéraires",
+    open: "Ouvrir l'itinéraire",
+    places: "aires et points de vidange",
+    label: "Carte de tous les itinéraires",
+  },
   ru: {
     all: "Все маршруты",
     open: "Открыть маршрут",

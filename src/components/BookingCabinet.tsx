@@ -9,7 +9,7 @@ import {
   Phone,
   ShieldCheck,
 } from "lucide-react";
-import { translationPdfPath } from "../../shared/contract-fill-v9";
+import { hasTranslation, translationPdfPath } from "../../shared/contract-fill-v9";
 
 // The guest's booking page. After signing, the link from the email opens this
 // page instead of the form: the booking, the signed copy, what to bring and
@@ -24,6 +24,8 @@ const TRANSLATION_LABEL: Partial<Record<string, string>> = {
   de: "Übersetzung des Vertrags (PDF, zur Information)",
   it: "Traduzione del contratto (PDF, informativa)",
   nl: "Vertaling van het contract (PDF, ter informatie)",
+  pl: "Tłumaczenie umowy (PDF, do informacji)",
+  fr: "Traduction du contrat (PDF, à titre d'information)",
 };
 
 export interface CabinetContract {
@@ -67,6 +69,8 @@ const OPTION: Record<string, Record<Lang, string>> = {
     de: "Bettwäsche",
     it: "Biancheria da letto",
     nl: "Beddengoed",
+    pl: "Pościel",
+    fr: "Linge de lit",
   },
   towels: {
     en: "Towels",
@@ -76,6 +80,8 @@ const OPTION: Record<string, Record<Lang, string>> = {
     de: "Handtücher",
     it: "Asciugamani",
     nl: "Handdoeken",
+    pl: "Ręczniki",
+    fr: "Serviettes",
   },
   bicycle: {
     en: "Bicycle",
@@ -85,6 +91,8 @@ const OPTION: Record<string, Record<Lang, string>> = {
     de: "Fahrrad",
     it: "Bicicletta",
     nl: "Fiets",
+    pl: "Rower",
+    fr: "Vélo",
   },
   sup_board: {
     en: "Paddle board",
@@ -94,6 +102,8 @@ const OPTION: Record<string, Record<Lang, string>> = {
     de: "SUP-Board",
     it: "Tavola SUP",
     nl: "SUP-board",
+    pl: "Deska SUP",
+    fr: "Planche de paddle",
   },
   snow_chains: {
     en: "Snow chains",
@@ -103,6 +113,8 @@ const OPTION: Record<string, Record<Lang, string>> = {
     de: "Schneeketten",
     it: "Catene da neve",
     nl: "Sneeuwkettingen",
+    pl: "Łańcuchy śniegowe",
+    fr: "Chaînes à neige",
   },
   bbq: {
     en: "Barbecue",
@@ -112,6 +124,8 @@ const OPTION: Record<string, Record<Lang, string>> = {
     de: "Grill",
     it: "Barbecue",
     nl: "Barbecue",
+    pl: "Grill",
+    fr: "Barbecue",
   },
   festival: {
     en: "Festival pack",
@@ -121,6 +135,8 @@ const OPTION: Record<string, Record<Lang, string>> = {
     de: "Festival-Paket",
     it: "Pacchetto festival",
     nl: "Festivalpakket",
+    pl: "Pakiet festiwalowy",
+    fr: "Pack festival",
   },
   extra_driver: {
     en: "Additional driver",
@@ -130,6 +146,8 @@ const OPTION: Record<string, Record<Lang, string>> = {
     de: "Zusatzfahrer",
     it: "Conducente aggiuntivo",
     nl: "Extra bestuurder",
+    pl: "Dodatkowy kierowca",
+    fr: "Conducteur supplémentaire",
   },
   pet: {
     en: "Pet",
@@ -139,6 +157,8 @@ const OPTION: Record<string, Record<Lang, string>> = {
     de: "Haustier",
     it: "Animale domestico",
     nl: "Huisdier",
+    pl: "Zwierzę",
+    fr: "Animal de compagnie",
   },
 };
 const KM_TEXT: Record<
@@ -186,6 +206,18 @@ const KM_TEXT: Record<
     opts: "Opties",
     unlimited: "Onbeperkt",
     perDay: (n, t) => `${n} km/dag · ${t} km in totaal`,
+  },
+  pl: {
+    label: "Kilometry",
+    opts: "Opcje",
+    unlimited: "Bez limitu",
+    perDay: (n, t) => `${n} km/dzień · łącznie ${t} km`,
+  },
+  fr: {
+    label: "Kilométrage",
+    opts: "Options",
+    unlimited: "Illimité",
+    perDay: (n, t) => `${n} km/jour · ${t} km au total`,
   },
 };
 const nightsBetween = (a: string, b: string) =>
@@ -433,6 +465,66 @@ const T: Record<
     finished: "Deze huur is afgelopen. Bedankt dat je met ons hebt gereisd!",
     signedOn: (d) => `Ondertekend op ${d}`,
   },
+  pl: {
+    signedTitle: "Umowa podpisana",
+    signedBody: (e) =>
+      `Kopię wysłaliśmy na adres ${e}. Ta strona to Twoja rezerwacja: możesz do niej wrócić przez ten sam link.`,
+    title: "Twoja rezerwacja",
+    camper: "Kamper",
+    pickup: "Odbiór",
+    ret: "Zwrot",
+    samePlace: "W tym samym miejscu co odbiór",
+    ref: "Rezerwacja",
+    price: "Cena całkowita (z VAT)",
+    map: "Otwórz w Google Maps",
+    download: "Pobierz podpisaną umowę (PDF)",
+    conditions: "Warunki wynajmu w Twoim języku",
+    bringTitle: "Co zabrać na odbiór",
+    bring: {
+      id: "Dowód osobisty lub paszport (oryginał)",
+      licence: "Prawo jazdy (oryginał lub w oficjalnej aplikacji)",
+      card: "Karta płatnicza na Twoje nazwisko na kaucję 900 €",
+    },
+    phonesTitle: "Telefony na czas podróży",
+    us: "Camper Retreat VLC (telefon i WhatsApp)",
+    usNote: "Awaria, wypadek lub jakiekolwiek pytanie: najpierw zadzwoń lub napisz do nas.",
+    emergency: "Numer alarmowy (policja, pogotowie, straż pożarna)",
+    insurance: "Ubezpieczenie",
+    policy: "Numer polisy",
+    assistance: "Pomoc drogowa 24 h",
+    finished: "Ten wynajem się zakończył. Dziękujemy za wspólną podróż!",
+    signedOn: (d) => `Podpisano ${d}`,
+  },
+  fr: {
+    signedTitle: "Contrat signé",
+    signedBody: (e) =>
+      `Nous avons envoyé une copie à ${e}. Cette page est votre réservation : vous pouvez y revenir avec le même lien.`,
+    title: "Votre réservation",
+    camper: "Camping-car",
+    pickup: "Prise en charge",
+    ret: "Restitution",
+    samePlace: "Au même endroit que la prise en charge",
+    ref: "Réservation",
+    price: "Prix total (TVA incluse)",
+    map: "Ouvrir dans Google Maps",
+    download: "Télécharger le contrat signé (PDF)",
+    conditions: "Conditions de location dans votre langue",
+    bringTitle: "À apporter à la prise en charge",
+    bring: {
+      id: "Votre carte d'identité ou votre passeport (original)",
+      licence: "Votre permis de conduire (original ou dans l'application officielle)",
+      card: "Une carte bancaire à votre nom pour la caution de 900 €",
+    },
+    phonesTitle: "Numéros utiles pour le voyage",
+    us: "Camper Retreat VLC (téléphone et WhatsApp)",
+    usNote: "Panne, accident ou question : appelez-nous ou écrivez-nous d'abord.",
+    emergency: "Urgences (police, ambulance, pompiers)",
+    insurance: "Assurance",
+    policy: "Police n°",
+    assistance: "Assistance routière 24 h/24",
+    finished: "Cette location est terminée. Merci d'avoir voyagé avec nous !",
+    signedOn: (d) => `Signé le ${d}`,
+  },
 };
 
 const LOCALE: Record<Lang, string> = {
@@ -443,6 +535,8 @@ const LOCALE: Record<Lang, string> = {
   de: "de-DE",
   it: "it-IT",
   nl: "nl-NL",
+  pl: "pl-PL",
+  fr: "fr-FR",
 };
 
 function fmtDay(iso: string, lang: Lang) {
@@ -595,7 +689,7 @@ export function BookingCabinet({
       >
         <FileText className="h-4 w-4" /> {t.conditions}
       </a>
-      {lang in TRANSLATION_LABEL && (
+      {lang in TRANSLATION_LABEL && hasTranslation(contract.version, lang) && (
         <a
           href={translationPdfPath(contract.version, lang, contract.vehicle?.id)}
           target="_blank"

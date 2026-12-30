@@ -24,6 +24,8 @@ export const YESCAPA_REVIEWS_LABEL = {
   de: "{n} Bewertungen",
   it: "{n} recensioni",
   nl: "{n} reviews",
+  pl: "Opinie: {n}",
+  fr: "{n} avis",
   ru: "отзывов: {n}",
   uk: "відгуків: {n}",
 };
@@ -35,6 +37,8 @@ export const YESCAPA_ON_LABEL = {
   de: "{rating} auf Yescapa",
   it: "{rating} su Yescapa",
   nl: "{rating} op Yescapa",
+  pl: "{rating} na Yescapa",
+  fr: "{rating} sur Yescapa",
   ru: "{rating} на Yescapa",
   uk: "{rating} на Yescapa",
 };

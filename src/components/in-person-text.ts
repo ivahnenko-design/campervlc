@@ -213,4 +213,58 @@ export const IN_PERSON_TEXT: Record<Lang, InPersonText> = {
     noEmail: "Ik kan mijn e-mail nu niet openen – ondertekenen zonder code",
     withCode: "Bevestigen met een code uit mijn e-mail",
   },
+  pl: {
+    intro:
+      "Przeczytaj umowę najmu i wpisz swoje dane. Potrzebne będzie też zdjęcie prawa jazdy oraz paszportu lub dowodu osobistego.",
+    sendData: "Wyślij moje dane",
+    sending: "Wysyłanie...",
+    sentTitle: "Dane wysłane",
+    sentBody:
+      "Dziękujemy. Na odbiór zabierz oryginał dowodu osobistego lub paszportu i oryginał prawa jazdy: sprawdzimy je i na miejscu podpiszesz umowę. Kopię podpisaną przez obie strony dostaniesz e-mailem.",
+    editHint:
+      "Twoje dane są już wysłane. Do dnia odbioru możesz je poprawić i wysłać ponownie.",
+    checkedTitle: "Dane sprawdzone",
+    checkedBody:
+      "Porównaliśmy Twoje dane z dokumentami. Umowę podpisuje się osobiście przy odbiorze.",
+    kioskTitle: "Podpisanie umowy najmu",
+    kioskIntro: (n) =>
+      `Twoje dane zostały porównane z oryginałami dokumentów (sprawdzenie: ${n}). Przeczytaj umowę i protokół wydania, a potem podpisz.`,
+    checkedData: "Twoje dane (sprawdzone)",
+    annexTitle: "Protokół wydania (załącznik I-A)",
+    annexIntro:
+      "Kilometry, paliwo i stan kampera przy wydaniu. Numery na rysunku = uszkodzenia z listy poniżej.",
+    kioskDoneTitle: "Dziękujemy, umowa podpisana",
+    kioskDoneBody:
+      "Oddaj, proszę, urządzenie. Umowę podpisaną przez obie strony dostaniesz e-mailem.",
+    notOpen: "Twoje dane są już sprawdzane. Jeśli chcesz coś zmienić, napisz do nas.",
+    noEmail: "Nie mogę teraz otworzyć poczty: podpisz bez kodu",
+    withCode: "Potwierdź kodem z mojego e-maila",
+  },
+  fr: {
+    intro:
+      "Lisez le contrat de location et remplissez vos données. Il vous faudra aussi une photo de votre permis de conduire et de votre passeport ou carte d'identité.",
+    sendData: "Envoyer mes données",
+    sending: "Envoi...",
+    sentTitle: "Données envoyées",
+    sentBody:
+      "Merci. Apportez à la prise en charge les originaux de votre pièce d'identité ou passeport et de votre permis de conduire : nous les vérifions et vous signez le contrat sur place. Vous recevrez par email la copie signée par les deux parties.",
+    editHint:
+      "Vous avez déjà envoyé vos données. Vous pouvez les corriger jusqu'à la prise en charge et les renvoyer.",
+    checkedTitle: "Données vérifiées",
+    checkedBody:
+      "Vos données ont été vérifiées avec vos documents. Le contrat se signe en personne au moment de la prise en charge.",
+    kioskTitle: "Signature du contrat de location",
+    kioskIntro: (n) =>
+      `${n} a vérifié vos données avec vos documents originaux. Lisez le contrat et le procès-verbal de remise, puis signez.`,
+    checkedData: "Vos données (vérifiées)",
+    annexTitle: "Procès-verbal de remise (annexe I-A)",
+    annexIntro:
+      "Kilométrage, carburant et état du camping-car à la remise. Les numéros du dessin = dommages de la liste ci-dessous.",
+    kioskDoneTitle: "Merci, vous avez signé",
+    kioskDoneBody:
+      "Rendez l'appareil, s'il vous plaît. Vous recevrez par email le contrat signé par les deux parties.",
+    notOpen: "Vos données sont déjà en cours de vérification. Écrivez-nous si vous devez changer quelque chose.",
+    noEmail: "Je ne peux pas ouvrir mes emails maintenant : signer sans code",
+    withCode: "Confirmer avec un code reçu par email",
+  },
 };

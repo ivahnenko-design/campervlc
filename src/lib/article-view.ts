@@ -64,7 +64,7 @@ export const dayOf = (at: string) =>
 
 /** A language still without translation (a draft in the preview) falls back to the Russian. */
 export function guideFromArticle(a: Article, lang: Lang, at: string): Guide {
-  const t = (x: ArticleText) => x[lang] || x.ru;
+  const t = (x: ArticleText) => textIn(x, lang);
   const hero = guideImage(a.photo);
   return {
     metaTitle: t(a.metaTitle),

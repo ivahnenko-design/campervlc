@@ -277,6 +277,13 @@ test("site: a spoiled card of one camper leaves the other one, and its own last 
   assert.deepEqual(Object.keys(await read()).sort(), ["alc-partner", "vlc-yearling"]);
 });
 
+test("site: a card published before Polish and French stays on the site", async () => {
+  const old = JSON.parse(JSON.stringify(card()), (k, v) => (k === "pl" || k === "fr" ? undefined : v));
+  assert.equal(old.headline.pl, undefined);
+  const read = createFleetReader({ store: { read: async () => ({ record: { published: old } }) } });
+  assert.deepEqual(Object.keys(await read()).sort(), ["alc-partner", "vlc-yearling"]);
+});
+
 test("site: a publication shows after a minute, storage is asked once a minute", async () => {
   const store = createMemoryFleetStore();
   let t = 0;

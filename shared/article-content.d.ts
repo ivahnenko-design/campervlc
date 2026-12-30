@@ -30,7 +30,7 @@ export interface ToTranslate { ru: string; kind: TextKind; was: ArticleText | nu
 export const SLUG: RegExp;
 export const MAX_BLOCKS: number;
 export const LIMITS: Record<"title" | "lead" | "metaTitle" | "metaDescription" | "intro" | "heading" | "paragraph" | "item" | "alt" | "tip" | "check" | "question" | "answer" | "ctaText" | "ctaButton" | "link", number>;
-export function cleanArticle(raw: unknown, options?: { complete?: boolean }): Article;
+export function cleanArticle(raw: unknown, options?: { complete?: boolean | "saved" }): Article;
 export function mapArticle(a: Article, change: (t: ArticleText, kind: TextKind) => ArticleText): Article;
 export function textsOfArticle(a: Article): { text: ArticleText; kind: TextKind }[];
 export function sameArticle(a: Article | null, b: Article | null): boolean;

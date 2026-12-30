@@ -5,7 +5,7 @@ import { postToResend, siteUrl } from "./email.js";
 import { vehicleLabel, vehicleOf } from "../../shared/vehicles.js";
 import { vehicleView } from "./contracts.js";
 import { ownerTo } from "./vehicles.js";
-import { translationPdfPath } from "../../shared/contract-fill-v9.js";
+import { hasTranslation, translationPdfPath } from "../../shared/contract-fill-v9.js";
 
 const FROM = "Camper Retreat VLC <info@campervlc.com>";
 const REPLY_TO = "info@campervlc.com";
@@ -96,6 +96,28 @@ const T = {
     signedBody: (c) =>
       `<p>Hallo ${esc(c.guestName)},</p><p>Bedankt. Je huurcontract is ondertekend en als PDF bijgevoegd. Houd het tijdens de reis bij je, samen met je rijbewijs en identiteitsbewijs; de politie kan erom vragen.</p><p>Camper Retreat VLC</p>`,
   },
+  pl: {
+    inviteSubject: "Twoja umowa najmu: wyślij swoje dane przed odbiorem",
+    inviteBody: (c, link) =>
+      `<p>Dzień dobry ${esc(c.guestName)},</p><p>Twój wynajem kampera w Camper Retreat (${esc(c.startDate)} → ${esc(c.endDate)}) zaczyna się już niedługo. Przed odbiorem przeczytaj i wypełnij umowę najmu. Wypełniona i podpisana przez obie strony umowa jest dokumentem prawnym, który pozwala Ci prowadzić pojazd.</p><p><a href="${esc(link)}">Otwórz umowę i wyślij moje dane</a></p><p>Link jest osobisty, nie udostępniaj go. Masz pytania? Odpowiedz na tego e-maila lub napisz na WhatsApp: +34 624 038 085.</p>`,
+    codeSubject: (c) => `${c} to Twój kod do podpisania umowy`,
+    codeBody: (code) =>
+      `<p>Twój jednorazowy kod do podpisania umowy najmu:</p><p style="font-size:26px;letter-spacing:4px"><strong>${esc(code)}</strong></p><p>Jest ważny przez 10 minut. Jeśli to nie Ty prosisz o kod, zignoruj tego e-maila.</p>`,
+    signedSubject: "Twoja podpisana umowa najmu",
+    signedBody: (c) =>
+      `<p>Dzień dobry ${esc(c.guestName)},</p><p>Dziękujemy. Twoja umowa najmu jest podpisana, przesyłamy ją w załączniku w PDF. Miej ją przy sobie w podróży razem z prawem jazdy i dokumentem tożsamości, bo policja może o nią poprosić.</p><p>Camper Retreat VLC</p>`,
+  },
+  fr: {
+    inviteSubject: "Votre contrat de location : envoyez vos données avant la prise en charge",
+    inviteBody: (c, link) =>
+      `<p>Bonjour ${esc(c.guestName)},</p><p>Votre location de camping-car avec Camper Retreat (${esc(c.startDate)} → ${esc(c.endDate)}) approche. Avant la prise en charge, lisez et remplissez le contrat de location. Une fois rempli et signé par les deux parties, le contrat est le document légal qui vous permet de conduire le véhicule.</p><p><a href="${esc(link)}">Ouvrir le contrat et envoyer mes données</a></p><p>Ce lien est personnel, ne le partagez pas. Une question ? Répondez à cet email ou écrivez-nous par WhatsApp au +34 624 038 085.</p>`,
+    codeSubject: (c) => `${c} est votre code pour signer le contrat`,
+    codeBody: (code) =>
+      `<p>Votre code à usage unique pour signer le contrat de location :</p><p style="font-size:26px;letter-spacing:4px"><strong>${esc(code)}</strong></p><p>Il est valable 10 minutes. Si vous ne l'avez pas demandé, ignorez cet email.</p>`,
+    signedSubject: "Votre contrat de location signé",
+    signedBody: (c) =>
+      `<p>Bonjour ${esc(c.guestName)},</p><p>Merci. Votre contrat de location est signé, vous le trouverez ci-joint en PDF. Gardez-le avec vous pendant le voyage, avec votre permis de conduire et votre pièce d'identité : la police peut vous le demander.</p><p>Camper Retreat VLC</p>`,
+  },
 };
 
 // ── branded layout ──────────────────────────────────────────────────────────
@@ -168,6 +190,22 @@ const L = {
     ref: "Boeking",
     questions: "Vragen? Beantwoord deze e-mail of stuur een WhatsApp",
   },
+  pl: {
+    cabinet: "Moja rezerwacja",
+    pickup: "Odbiór",
+    ret: "Zwrot",
+    camper: "Kamper",
+    ref: "Rezerwacja",
+    questions: "Masz pytania? Odpowiedz na tego e-maila lub napisz do nas na WhatsApp",
+  },
+  fr: {
+    cabinet: "Ma réservation",
+    pickup: "Prise en charge",
+    ret: "Restitution",
+    camper: "Camping-car",
+    ref: "Réservation",
+    questions: "Une question ? Répondez à cet email ou écrivez-nous par WhatsApp",
+  },
 };
 
 const LOCALE = {
@@ -178,6 +216,8 @@ const LOCALE = {
   de: "de-DE",
   it: "it-IT",
   nl: "nl-NL",
+  pl: "pl-PL",
+  fr: "fr-FR",
 };
 
 export function fmtDay(iso, lang) {
@@ -311,10 +351,12 @@ const TRANSLATION_NOTE = {
   de: "Im Anhang findest du außerdem eine informative Übersetzung des Vertrags auf Deutsch. Rechtlich gilt der unterschriebene Vertrag; bei Abweichungen gilt der spanische Text (Ziff. 17).",
   it: "In allegato trovi anche una traduzione informativa del contratto in italiano. Fa fede il contratto firmato; in caso di discrepanza prevale il testo spagnolo (punto 17).",
   nl: "In de bijlage vind je ook een informatieve vertaling van het contract in het Nederlands. Het ondertekende contract is rechtsgeldig; bij verschillen geldt de Spaanse tekst (art. 17).",
+  pl: "W załączniku jest też tłumaczenie umowy na polski, tylko do informacji. Moc prawną ma podpisana umowa; w razie rozbieżności obowiązuje tekst hiszpański (pkt 17).",
+  fr: "Vous trouverez aussi en pièce jointe une traduction du contrat en français, à titre d'information. Seul le contrat signé fait foi ; en cas de divergence, le texte espagnol prévaut (art. 17).",
 };
 /** The informative translation PDF for the guest's language, or null (es/en: the contract is already in their language). */
 async function loadTranslation(lang, version, vehicleId = null) {
-  if (!TRANSLATED_LANGS.includes(lang)) return null;
+  if (!TRANSLATED_LANGS.includes(lang) || !hasTranslation(version, lang)) return null;
   const res = await fetch(`${siteUrl()}${translationPdfPath(version, lang, vehicleId)}`);
   return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
 }
@@ -348,6 +390,8 @@ const REMINDER_PREFIX = {
   de: "Erinnerung: ",
   it: "Promemoria: ",
   nl: "Herinnering: ",
+  pl: "Przypomnienie: ",
+  fr: "Rappel : ",
 };
 
 export async function sendInviteEmail(contract, token, deps = {}) {

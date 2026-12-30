@@ -60,6 +60,8 @@ export const usesLayoutV9 = (version) => V9_LAYOUT_VERSIONS.includes(version);
  * public/contracts/v9/ (7 working days in 5.3, 30 min in 3.4), older ones the v8 set (14 days).
  */
 const TRANSLATION_DIR = { "2026-12-v10": "v10", "2026-12-v9": "v9" };
+/** Polish and French came with v10: older contracts have no such file. */
+export const hasTranslation = (version, lang) => !["pl", "fr"].includes(lang) || version === "2026-12-v10";
 /** `vehicleId` (optional): the Knaus has its own set (200 km in 3.1, height in 6.4). */
 export const translationPdfPath = (version, lang, vehicleId = null) =>
   `/contracts/${VEHICLE_BLANKS[vehicleId]?.[version]?.translations || TRANSLATION_DIR[version] || "v8"}/traduccion-${lang}.pdf`;

@@ -35,6 +35,8 @@ import en from "@/i18n/translations/en.json";
 import de from "@/i18n/translations/de.json";
 import it from "@/i18n/translations/it.json";
 import nl from "@/i18n/translations/nl.json";
+import pl from "@/i18n/translations/pl.json";
+import fr from "@/i18n/translations/fr.json";
 import ru from "@/i18n/translations/ru.json";
 import uk from "@/i18n/translations/uk.json";
 import { stripLinks } from "@/lib/linked-text";

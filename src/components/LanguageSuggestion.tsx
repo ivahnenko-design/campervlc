@@ -24,6 +24,8 @@ const OFFER: Record<LanguageCode, { text: string; cta: string }> = {
   de: { text: "Diese Seite gibt es auch auf Deutsch", cta: "Auf Deutsch" },
   it: { text: "Questa pagina è disponibile in italiano", cta: "In italiano" },
   nl: { text: "Deze pagina is ook in het Nederlands", cta: "In het Nederlands" },
+  pl: { text: "Ta strona jest też po polsku", cta: "Zobacz po polsku" },
+  fr: { text: "Cette page existe aussi en français", cta: "Voir en français" },
 };
 const DISMISSED_KEY = "langOfferDismissed";
 

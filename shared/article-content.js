@@ -1,7 +1,7 @@
 // Articles of the site (guides and routes) as the owner edits them in the admin («Статьи»):
 // one shape for both kinds, every text in the 7 site languages. Used by the server (checks
 // what is saved, shows the page) and by the browser (edits it).
-import { FLEET_LANGS, UPLOADED, fillFrom, isTranslated, line, ordered, withRussian } from "./fleet-content.js";
+import { FLEET_LANGS, UPLOADED, fillFrom, isTranslated, line, mustHave, ordered, withRussian } from "./fleet-content.js";
 
 export const SLUG = /^[a-z0-9-]{3,80}$/;
 export const MAX_BLOCKS = 45;
@@ -22,7 +22,7 @@ function text(raw, field, max, complete) {
     const value = line(raw[lang]);
     if (value.length > (lang === "ru" ? max : max * 2)) fail(field);
     if (value) out[lang] = value;
-    else if (complete || lang === "ru") fail(field);
+    else if (mustHave(lang, complete)) fail(field);
   }
   return out;
 }
@@ -43,7 +43,7 @@ function photo(raw) {
   return { src: raw.src, ...(credit ? { credit } : {}), ...(credit && link ? { creditUrl: link } : {}) };
 }
 
-/** Only known fields, checked; throws an Error with `.field`. `complete`: all 7 languages are there. */
+/** Only known fields, checked; throws an Error with `.field`. `complete`: see mustHave. */
 export function cleanArticle(raw, { complete = false } = {}) {
   const list = (value, field, min, max) => (Array.isArray(value) && value.length >= min && value.length <= max ? value : fail(field));
   const t = (value, field, max) => text(value, field, LIMITS[max], complete);

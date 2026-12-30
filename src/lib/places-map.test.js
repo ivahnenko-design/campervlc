@@ -157,7 +157,7 @@ test("places are split into two zones and ids do not repeat", () => {
 test("the Alicante guide says the number of places its list shows", async () => {
   const { readFileSync } = await import("node:fs");
   const n = SERVICE_PLACES.filter((p) => p.zone === "alicante").length;
-  for (const l of ["es", "en", "de", "it", "nl", "ru", "uk"]) {
+  for (const l of ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"]) {
     const g = JSON.parse(readFileSync(new URL(`../../content/guides/${l}.json`, import.meta.url)));
     assert.match(g.guides["areas-autocaravanas-alicante"].intro, new RegExp(`\\b${n}\\b`), l);
   }
@@ -253,7 +253,7 @@ test("metres are written the way the language does", () => {
   assert.equal(m.metres(3, "es", 1), "3,0");
   assert.equal(m.metres(3, "en", 1), "3.0");
   assert.equal(m.metres(2.85, "ru", 1), "2,85");
-  for (const l of ["es", "de", "it", "nl", "ru", "uk"]) assert.equal(m.metres(7.48, l), "7,48", l);
+  for (const l of ["es", "de", "it", "nl", "pl", "fr", "ru", "uk"]) assert.equal(m.metres(7.48, l), "7,48", l);
   assert.equal(m.metres(6, "de"), "6");
 });
 

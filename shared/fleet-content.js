@@ -1,10 +1,14 @@
 // The camper card of the home page as the owner edits it in the admin («Автодома»):
-// photos, headline, technical facts and equipment, every text in the 7 site languages.
+// photos, headline, technical facts and equipment, every text in the 9 site languages.
 // Used by the server (checks what is saved) and the browser (shows and edits it).
 // Prices, km, plate, seats and the pickup address are NOT here: payments, contracts and
 // police reports depend on them (shared/pricing.js, shared/vehicles.js).
 
 export const FLEET_LANGS = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
+/** Added on 30.12.2026: what the owner published before has no such text, the page shows English. */
+const LATER_LANGS = ["pl", "fr"];
+/** `complete`: true = a new publication, every language; "saved" = read back, the later ones may lack. */
+export const mustHave = (lang, complete) => lang === "ru" || complete === true || (complete === "saved" && !LATER_LANGS.includes(lang));
 
 /** Icons of the equipment cards; a card added by the owner gets "other". */
 export const EQUIP_ICONS = ["bedKit", "kitchen", "welcome", "outdoor", "climate", "solar", "water", "tv", "child", "other"];
@@ -45,7 +49,7 @@ function cleanText(raw, field, max, complete) {
     const text = line(raw[lang]);
     if (text.length > (lang === "ru" ? max : max * 2)) fail(field);
     if (text) out[lang] = text;
-    else if (complete || lang === "ru") fail(field);
+    else if (mustHave(lang, complete)) fail(field);
   }
   return out;
 }
@@ -57,7 +61,7 @@ function cleanPhoto(p) {
   return { src: p.src, thumb: p.thumb, w: p.w, h: p.h, ...(PHOTO_PLACES.includes(p.place) ? { place: p.place } : {}) };
 }
 
-/** Only known fields, checked; throws an Error with `.field`. `complete`: all 7 languages are there. */
+/** Only known fields, checked; throws an Error with `.field`. `complete`: see mustHave. */
 export function cleanFleetContent(raw, { complete = false } = {}) {
   const list = (value, field, min, max) => (Array.isArray(value) && value.length >= min && value.length <= max ? value : fail(field));
   const photos = list(raw?.photos, "photos", 1, MAX_PHOTOS).map(cleanPhoto);

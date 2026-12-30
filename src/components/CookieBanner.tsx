@@ -19,6 +19,8 @@ const TEXT: Record<string, Text> = {
   de: { text: "Wir nutzen Google-Cookies für Statistik und Werbung – nur, wenn du zustimmst.", accept: "Akzeptieren", reject: "Ablehnen", more: "Mehr" },
   it: { text: "Usiamo cookie di Google per statistiche e pubblicità, solo se accetti.", accept: "Accetta", reject: "Rifiuta", more: "Info" },
   nl: { text: "We gebruiken Google-cookies voor statistieken en advertenties, alleen als je akkoord gaat.", accept: "Accepteren", reject: "Weigeren", more: "Meer info" },
+  pl: { text: "Używamy cookies Google do statystyk i reklamy, tylko za Twoją zgodą.", accept: "Akceptuj", reject: "Odrzuć", more: "Więcej" },
+  fr: { text: "Nous utilisons des cookies Google pour les statistiques et la publicité, uniquement si vous les acceptez.", accept: "Accepter", reject: "Refuser", more: "Plus d'infos" },
 };
 export const COOKIE_SETTINGS_LABEL: Record<string, string> = {
   es: "Ajustes de cookies",
@@ -28,6 +30,8 @@ export const COOKIE_SETTINGS_LABEL: Record<string, string> = {
   de: "Cookie-Einstellungen",
   it: "Impostazioni cookie",
   nl: "Cookie-instellingen",
+  pl: "Ustawienia cookies",
+  fr: "Paramètres des cookies",
 };
 
 export function openCookieSettings() {
