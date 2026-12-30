@@ -1350,7 +1350,7 @@ export function ActaEditor({
                   </li>
                 ))}
                 <li className="flex justify-between gap-3 py-1.5 font-semibold">
-                  <span>Итого{summary.charges.open ? " + суммы по факту" : ""}</span>
+                  <span>Итого{summary.charges.plus.ru}</span>
                   <span>{eur(summary.charges.total)}</span>
                 </li>
               </ul>

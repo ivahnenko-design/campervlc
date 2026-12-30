@@ -91,4 +91,4 @@ export function dayRateFor(endDate: string, vehicleId?: string | null): number |
 export function suggestedCharges(
   cmp: Comparison,
   opts?: { dayRate?: number | null },
-): { items: ChargeItem[]; total: number; open: boolean };
+): { items: ChargeItem[]; total: number; open: boolean; plus: { es: string; ru: string } };

@@ -260,7 +260,7 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
     row("Retraso", cmp.lateMinutes ? `${Math.floor(cmp.lateMinutes / 60)} h ${cmp.lateMinutes % 60} min` : "no");
 
     const charges = suggestedCharges(cmp, { dayRate });
-    heading("Importes sugeridos (apdos. 3.4, 3.7, 3.8, 5.4 y 6.3)");
+    heading("Importes sugeridos (apdos. 3.4, 3.7, 3.8, 5.4, 6.3 y 11)");
     para("Orientativo, según las tarifas del contrato. El Arrendador decide los importes; no se cobra nada automáticamente. Antes de un cargo posterior se envía la justificación y hay 5 días para alegaciones (apdo. 5.6).", {
       size: 8,
       color: GREY,
@@ -280,7 +280,7 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
       ensure(16);
       page.drawLine({ start: { x: M, y: y - 1 }, end: { x: M + W, y: y - 1 }, thickness: 0.5, color: LIGHT });
       y -= 4;
-      const t = `Total sugerido: ${eur(charges.total)}${charges.open ? " + importes a coste real" : ""}`;
+      const t = `Total sugerido: ${eur(charges.total)}${charges.plus.es}`;
       const tw = bold.widthOfTextAtSize(pdfText(t), 10);
       page.drawText(pdfText(t), { x: M + W - tw, y: y - 10, size: 10, font: bold, color: INK });
       y -= 16;
