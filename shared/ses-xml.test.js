@@ -141,3 +141,7 @@ test("additional driver: two words are clear, more need a check", () => {
   assert.equal(extraReportName(null, "Mary Ann Brown").guessed, true);
   assert.deepEqual(extraReportName({ given: "Mary Ann", first: "Brown", second: "" }, "Mary Ann Brown"), { given: "Mary Ann", first: "Brown", second: "", guessed: false });
 });
+
+test("countries written in Polish and French are recognised", () => {
+  for (const [name, code] of [["Polska", "POL"], ["Niemcy", "DEU"], ["Hiszpania", "ESP"], ["France", "FRA"], ["Pologne", "POL"]]) assert.equal(toIso3(name), code, name);
+});

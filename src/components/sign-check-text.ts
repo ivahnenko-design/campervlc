@@ -1,5 +1,5 @@
 // Texts of the signing page for document recognition and the data checks
-// (shared/sign-rules.js), in the 7 languages of the site.
+// (shared/sign-rules.js), in the 9 languages of the site.
 
 type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl" | "pl" | "fr";
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds public/sitemap.xml from the site's own data: every route and guide in
-// all 7 languages (Spanish at the plain URL, the others at ?lang=xx), each with
+// all 9 languages (Spanish at the plain URL, the others at ?lang=xx), each with
 // the full hreflang set. Pages closed with noindex are left out.
 //   node scripts/sitemap.mjs          write public/sitemap.xml (lastmod from git)
 //   node scripts/sitemap.mjs --check  fail when the file lacks or has extra URLs

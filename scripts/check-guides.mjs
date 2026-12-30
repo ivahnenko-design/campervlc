@@ -61,7 +61,7 @@ for (const l of langs) {
 }
 // Worked price examples in the guides, recomputed with today's prices. When
 // prices change and a guide still shows the old total, the build stops here:
-// update that figure in all 7 languages (the check above keeps them in step).
+// update that figure in all 9 languages (the check above keeps them in step).
 // Dates are the ones the example describes; "pay" is the payment option the
 // text states (deposit = 50 % at booking, full = 100 % with the extra discount).
 // "times": how many places of the guide show that total (list + FAQ), so a
@@ -105,7 +105,7 @@ for (const ex of PRICE_EXAMPLES) {
     const found = have.filter((x) => x === w).length;
     const n = i === 0 ? need : 1;
     if (found < n)
-      fail(`price example ${ex.slug} ${ex.start}..${ex.end} (${ex.pay}${ex.extras ? " + " + ex.extras.join(",") : ""}): today's price is ${w} €, found ${found} of ${n} times in the Spanish text; update the example in all 7 languages`);
+      fail(`price example ${ex.slug} ${ex.start}..${ex.end} (${ex.pay}${ex.extras ? " + " + ex.extras.join(",") : ""}): today's price is ${w} €, found ${found} of ${n} times in the Spanish text; update the example in all 9 languages`);
   });
 }
 

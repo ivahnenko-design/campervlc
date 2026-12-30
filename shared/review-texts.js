@@ -1,4 +1,4 @@
-// Texts of the review loop in the 7 languages of the site: the post-trip email
+// Texts of the review loop in the 9 languages of the site: the post-trip email
 // (api/_lib/review.js), the thank-you page /review (src/routes/review.tsx) and
 // the one line in the booking confirmation (api/webhook.js).
 // Plain words, no long dashes. "{name}" and "{score}" are filled in by the caller.

@@ -44,7 +44,7 @@ function structure(text) {
 // The translation note (a blockquote) is excluded from the comparison.
 function figures(text) {
   const body = text.split(/\r?\n/).filter((l) => !l.startsWith(">")).join("\n");
-  return (body.match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/[.,]/g, "")).sort();
+  return (body.match(/\d+(?:[.,\u00a0]\d+)*/g) || []).map((n) => n.replace(/[.,\u00a0]/g, "")).sort();
 }
 
 function diff(a, b) {

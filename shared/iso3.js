@@ -1,7 +1,7 @@
 // Country -> ISO 3166-1 alpha-3, for the Interior Ministry file (SES.HOSPEDAJES
 // asks every country as alpha-3: ESP, UKR, GBR...). Guests type the country in
 // their own language ("España", "Україна", "Germany") or the MRZ gives alpha-3;
-// names are matched through Intl.DisplayNames in the site's 7 languages.
+// names are matched through Intl.DisplayNames in the site's 9 languages.
 
 const A2_A3 = `AD AND AE ARE AF AFG AG ATG AI AIA AL ALB AM ARM AO AGO AQ ATA AR ARG AS ASM AT AUT AU AUS AW ABW AX ALA AZ AZE
 BA BIH BB BRB BD BGD BE BEL BF BFA BG BGR BH BHR BI BDI BJ BEN BL BLM BM BMU BN BRN BO BOL BQ BES BR BRA BS BHS BT BTN BV BVT BW BWA BY BLR BZ BLZ
@@ -44,7 +44,7 @@ let byName = null;
 function names() {
   if (byName) return byName;
   byName = { ...ALIASES };
-  const langs = ["en", "es", "ru", "uk", "de", "it", "nl", "fr", "pt"];
+  const langs = ["en", "es", "ru", "uk", "de", "it", "nl", "pl", "fr", "pt"];
   for (const lang of langs) {
     let dn = null;
     try {
