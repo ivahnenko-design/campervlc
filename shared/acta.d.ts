@@ -58,6 +58,8 @@ export interface ChargeItem {
   ru: string;
   amount: number | null;
   max?: number;
+  /** Per damage item, no overall cap (excess, 11.1). */
+  each?: number;
 }
 
 export const ACTA_KINDS: readonly ActaKind[];

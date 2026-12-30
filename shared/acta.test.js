@@ -121,6 +121,23 @@ test("new damage = check-out marks not repeating a check-in mark", () => {
   assert.match(dmg.es, /Daños nuevos: 2/);
 });
 
+test("excess: 900 EUR per damage item, as in 11.1, with no overall cap and nothing added to the total", () => {
+  const mark = (i) => ({ id: `n${i}`, x: 0.1 * i, y: 0.9, type: "dent", note: "" });
+  for (const n of [1, 2, 3]) {
+    const marks = Array.from({ length: n }, (_, i) => mark(i + 1));
+    const { items, total, open } = suggestedCharges(compareActas(checkin, { odometerKm: 50_001, fuel: 4, checklist: okList, marks }, rental));
+    const dmg = items.find((i) => i.key === "damage");
+    assert.equal(dmg.each, 900);
+    assert.equal(dmg.max, undefined, "a cap here would limit two excesses to 900 EUR");
+    assert.equal(dmg.amount, null);
+    assert.equal(total, 0);
+    assert.equal(open, true);
+    assert.match(dmg.es, new RegExp(`^Daños nuevos: ${n}\\. Franquicia de 900 € por cada parte de siniestro`));
+    assert.match(dmg.ru, /900 € за каждое отдельное повреждение/);
+    assert.doesNotMatch(dmg.es + dmg.ru, /máx|до 900/);
+  }
+});
+
 test("late return: grace, hourly rate and the 3-days-per-day cap", () => {
   assert.equal(wallMinutes("2027-03-05T10:00") + 60, wallMinutes("2027-03-05T11:00"));
   assert.equal(wallMinutes("nope"), null);

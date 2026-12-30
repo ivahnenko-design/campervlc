@@ -117,7 +117,7 @@ export const TARIFFS = {
   lateHour: 50, // € per started hour of unagreed delay, counted after the grace
   lateMaxDaysPerDay: 3, // max 3 rental days per day of delay
   lateGraceMin: 60, // minutes of courtesy after the agreed return time (contract 3.4 from v10; owner, 2026-12-06)
-  excess: 900, // insurance excess per claim
+  excess: 900, // insurance excess per damage item ("parte de siniestro", 11.1), no overall cap
 };
 
 // ── fuel ────────────────────────────────────────────────────────────────────
@@ -241,8 +241,9 @@ const round2 = (n) => Math.round(n * 100) / 100;
 
 /**
  * SUGGESTED amounts for the check-out, from the tariffs. `amount: null` = real
- * cost to be justified (with `max` when the contract caps it).
- * @returns {{ items: {key:string, es:string, ru:string, amount:number|null, max?:number, detail?:string}[], total:number, open:boolean }}
+ * cost to be justified (with `max` when the contract caps it). `each: 900` = that much
+ * per damage item; the insurer's expert decides how many there are, so nothing is multiplied.
+ * @returns {{ items: {key:string, es:string, ru:string, amount:number|null, max?:number, each?:number, detail?:string}[], total:number, open:boolean }}
  */
 export function suggestedCharges(cmp, { dayRate = null } = {}) {
   const items = [];
@@ -292,10 +293,10 @@ export function suggestedCharges(cmp, { dayRate = null } = {}) {
   if (cmp.newMarks.length) {
     add(
       "damage",
-      `Daños nuevos: ${cmp.newMarks.length} (según peritación, franquicia máx. 900 € por siniestro)`,
-      `Новые повреждения: ${cmp.newMarks.length} (по оценке, франшиза до 900 € за случай)`,
+      `Daños nuevos: ${cmp.newMarks.length}. Franquicia de ${T.excess} € por cada parte de siniestro que determine el perito (apdo. 11.1). Los casos de los apdos. 11.3 y 11.4, a coste real`,
+      `Новые повреждения: ${cmp.newMarks.length}. Франшиза ${T.excess} € за каждое отдельное повреждение по оценке эксперта (п. 11.1). Случаи из п. 11.3 и 11.4 по фактической стоимости`,
       null,
-      { max: T.excess },
+      { each: T.excess },
     );
   }
   const total = round2(items.reduce((s, i) => s + (i.amount || 0), 0));

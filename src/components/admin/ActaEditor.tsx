@@ -1341,9 +1341,11 @@ export function ActaEditor({
                     <span className="shrink-0 font-medium">
                       {it.amount != null
                         ? eur(it.amount)
-                        : it.max
-                          ? `по факту, до ${eur(it.max)}`
-                          : "по факту"}
+                        : it.each
+                          ? `${eur(it.each)} за каждое`
+                          : it.max
+                            ? `по факту, до ${eur(it.max)}`
+                            : "по факту"}
                     </span>
                   </li>
                 ))}

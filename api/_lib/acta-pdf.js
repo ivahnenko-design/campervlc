@@ -267,7 +267,8 @@ export async function buildActaPdf({ acta, checkin = null, contract, vehicle, di
     });
     if (!charges.items.length) para("Ninguno.", { size: 9 });
     for (const it of charges.items) {
-      const amount = it.amount != null ? eur(it.amount) : it.max ? `coste real, máx. ${eur(it.max)}` : "coste real";
+      const amount =
+        it.amount != null ? eur(it.amount) : it.each ? `${eur(it.each)} por parte` : it.max ? `coste real, máx. ${eur(it.max)}` : "coste real";
       const lines = wrap(font, it.es, 9, W - 130);
       ensure(lines.length * 11 + 2);
       lines.forEach((l, i) => page.drawText(l, { x: M, y: y - 9 - i * 11, size: 9, font, color: INK }));
