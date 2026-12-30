@@ -45,6 +45,8 @@ const LANGUAGES: Record<string, string> = {
   nl: "Нидерландский",
   ru: "Русский",
   uk: "Украинский",
+  pl: "Польский",
+  fr: "Французский",
 };
 const euro = (n: number) =>
   `${Math.round(n)

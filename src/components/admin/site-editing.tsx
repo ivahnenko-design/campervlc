@@ -9,6 +9,8 @@ export const LANGS: [FleetLang, string][] = [
   ["de", "Немецкий"],
   ["it", "Итальянский"],
   ["nl", "Нидерландский"],
+  ["pl", "Польский"],
+  ["fr", "Французский"],
   ["uk", "Украинский"],
 ];
 export const field = `mt-1 block min-h-11 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base text-foreground ${focusRing}`;

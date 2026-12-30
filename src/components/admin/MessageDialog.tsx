@@ -20,6 +20,8 @@ const LANGUAGE: Record<string, string> = {
   nl: "нидерландский",
   ru: "русский",
   uk: "украинский",
+  pl: "польский",
+  fr: "французский",
 };
 const field = `mt-1 block w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base text-foreground ${focusRing}`;
 

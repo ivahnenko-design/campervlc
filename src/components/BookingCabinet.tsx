@@ -15,7 +15,7 @@ import { translationPdfPath } from "../../shared/contract-fill-v9";
 // page instead of the form: the booking, the signed copy, what to bring and
 // the phone numbers for the trip.
 
-type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl";
+type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl" | "pl" | "fr";
 
 /** Informative translation of the contract clauses (PDF), for languages other than es/en. */
 const TRANSLATION_LABEL: Partial<Record<string, string>> = {

@@ -4,7 +4,7 @@
 // Prices, km, plate, seats and the pickup address are NOT here: payments, contracts and
 // police reports depend on them (shared/pricing.js, shared/vehicles.js).
 
-export const FLEET_LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
+export const FLEET_LANGS = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 
 /** Icons of the equipment cards; a card added by the owner gets "other". */
 export const EQUIP_ICONS = ["bedKit", "kitchen", "welcome", "outdoor", "climate", "solar", "water", "tv", "child", "other"];

@@ -17,7 +17,7 @@ import { kmPerNightFor } from "../shared/pricing.js";
 
 const root = new URL("..", import.meta.url).pathname;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-export const TRANSLATED = ["ru", "uk", "de", "it", "nl"];
+export const TRANSLATED = ["ru", "uk", "de", "it", "nl", "pl", "fr"];
 
 // Which text each set is built from: null = the working tree, else a git revision.
 const SOURCES = {
@@ -80,6 +80,30 @@ const KNAUS = {
     [" (200 km per nacht of onbeperkt aantal kilometers)", ""],
     ["met een hoogte van minder dan 3,30 m", "die lager zijn dan de voertuighoogte op het technische gegevensblad"],
   ],
+  pl: [
+    ["Ogrzewanie (od 1 października do 30 kwietnia) lub klimatyzacja części mieszkalnej (od 1 maja do 30 września)", "Ogrzewanie (od 1 października do 30 kwietnia)"],
+    ["(ogrzewanie, klimatyzacja, kuchenka,", "(ogrzewanie, kuchenka,"],
+    ["stół i krzesła kempingowe, trzy krzesła plażowe, parasol, markiza, Smart TV, naczynia i przybory kuchenne, poduszki i koce.", "wymienione w protokole wydania (załącznik I-A)."],
+    ["gwarancję mobilności producenta podwozia z kabiną; dwie butle gazowe;", "gwarancję mobilności producenta pojazdu bazowego; jedną butlę gazową do kuchenki;"],
+    ["limit 100 km za każdą noc najmu", `limit ${KM} km za każdą noc najmu`],
+    [" (200 km za noc lub kilometry bez limitu)", ""],
+    ["przejazdy o wysokości mniejszej niż 3,30 m", "przejazdy niższe niż wysokość pojazdu podana w jego karcie technicznej"],
+  ],
+  fr: [
+    ["Chauffage (du 1er octobre au 30 avril) ou climatisation de la cellule (du 1er mai au 30 septembre)", "Chauffage (du 1er octobre au 30 avril)"],
+    ["(chauffage, climatisation, cuisine,", "(chauffage, cuisine,"],
+    ["table et chaises de camping, trois chaises de plage, parasol, store, Smart TV, ustensiles de cuisine et vaisselle, oreillers et couvertures.", "celui indiqué dans le procès-verbal de remise (annexe I-A)."],
+    ["la garantie de mobilité du constructeur du châssis-cabine ; deux bouteilles de gaz ;", "la garantie de mobilité du constructeur du véhicule de base ; une bouteille de gaz pour la cuisson ;"],
+    ["kilométrage de 100 km par nuit", `kilométrage de ${KM} km par nuit`],
+    [" (200 km par nuit ou kilométrage illimité)", ""],
+    ["passages d'une hauteur inférieure à 3,30 m", "passages plus bas que la hauteur du véhicule indiquée sur sa fiche technique"],
+  ],
+};
+/** Polish and French came after 3f7db16, so git has no earlier text of theirs: the two sentences
+ *  of 7.2 that the signed v10 contract does not have are cut from the current one. */
+const NOT_IN_V10 = {
+  pl: " Przy wydaniu blokuje się ponadto na karcie 100 € jako zabezpieczenie tych opłat; blokadę zwalnia się po wykazaniu zapłaty. Od 1 listopada do 31 marca na wyjazd do Francji lub Andory obowiązkowy jest wynajem łańcuchów śniegowych (40 € plus VAT za podróż).",
+  fr: " Lors de la remise, 100 € supplémentaires sont bloqués sur la carte en garantie de ces péages ; ils sont libérés sur justification de leur paiement. Du 1er novembre au 31 mars, pour voyager en France ou en Andorre, la location des chaînes à neige est obligatoire (40 € plus TVA par voyage).",
 };
 const SET = process.argv[2] || "v10";
 if (!SOURCES[SET]) throw new Error(`unknown set ${SET}; use ${Object.keys(SOURCES).join(" or ")}`);
@@ -105,6 +129,14 @@ const HEAD = {
   nl: {
     title: "Huurcontract voor een camper zonder chauffeur — informatieve vertaling",
     note: `Informatieve vertaling van het huurcontract van Camper Retreat S.L. (versie ${VERSION}). Het ondertekende contract is rechtsgeldig; bij verschillen geldt de Spaanse tekst (art. 17). Prijzen, data en gegevens van de partijen staan in het ondertekende contract.`,
+  },
+  pl: {
+    title: "Umowa najmu kampera bez kierowcy: tłumaczenie informacyjne",
+    note: `Tłumaczenie informacyjne umowy najmu Camper Retreat S.L. (wersja ${VERSION}). Moc prawną ma podpisana umowa; w razie rozbieżności obowiązuje tekst hiszpański (pkt 17). Ceny, daty i dane stron znajdują się w podpisanej umowie.`,
+  },
+  fr: {
+    title: "Contrat de location de camping-car sans chauffeur : traduction informative",
+    note: `Traduction informative du contrat de location de Camper Retreat S.L. (version ${VERSION}). Seul le contrat signé fait foi ; en cas de divergence, le texte espagnol prévaut (art. 17). Les prix, les dates et les coordonnées des parties figurent dans le contrat signé.`,
   },
 };
 
@@ -158,9 +190,16 @@ function clausesHtml(md) {
   return out.join("\n");
 }
 
+function withoutLater(md, lang) {
+  if (SET === "v9" || md.split(NOT_IN_V10[lang]).length !== 2) throw new Error(`${lang}: no text for ${SET}`);
+  return md.replace(NOT_IN_V10[lang], "");
+}
+
 function page(lang) {
   const file = `content/condiciones-web-${lang}.md`;
-  const md = REV
+  const md = NOT_IN_V10[lang]
+    ? withoutLater(readFileSync(join(root, file), "utf8"), lang)
+    : REV
     ? execFileSync("git", ["show", `${REV}:${file}`], { cwd: root, encoding: "utf8" })
     : readFileSync(join(root, file), "utf8");
   let text = md;
@@ -196,7 +235,9 @@ ${clausesHtml(text)}
 }
 
 const tmp = mkdtempSync(join(tmpdir(), "cond-pdf-"));
-for (const lang of TRANSLATED) {
+// Optional: only these languages, `node scripts/conditions-pdf.mjs v10 pl fr`.
+const ONLY = process.argv.slice(3);
+for (const lang of TRANSLATED.filter((l) => !ONLY.length || ONLY.includes(l))) {
   const html = join(tmp, `${lang}.html`);
   writeFileSync(html, page(lang));
   const out = join(root, "public", "contracts", SET, `traduccion-${lang}.pdf`);

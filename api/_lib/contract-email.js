@@ -304,7 +304,7 @@ function codeHtml(contract, code) {
   return brandedHtml({ lang, title: t.codeSubject(code), preheader: t.codeSubject(code), body });
 }
 
-export const TRANSLATED_LANGS = ["ru", "uk", "de", "it", "nl"];
+export const TRANSLATED_LANGS = ["ru", "uk", "de", "it", "nl", "pl", "fr"];
 const TRANSLATION_NOTE = {
   ru: "Во вложении также информационный перевод договора на русский язык. Юридическую силу имеет подписанный договор; при расхождении действует испанский текст (п. 17).",
   uk: "У вкладенні також інформаційний переклад договору українською. Юридичну силу має підписаний договір; у разі розбіжності діє іспанський текст (п. 17).",

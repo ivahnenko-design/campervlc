@@ -1471,6 +1471,8 @@ function Admin() {
                   <option value="en">Английский</option>
                   <option value="ru">Русский</option>
                   <option value="uk">Украинский</option>
+                  <option value="pl">Польский</option>
+                  <option value="fr">Французский</option>
                   <option value="de">Немецкий (страница на английском)</option>
                   <option value="it">Итальянский (страница на английском)</option>
                   <option value="nl">Нидерландский (страница на английском)</option>

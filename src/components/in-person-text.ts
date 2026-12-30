@@ -1,7 +1,7 @@
 // Texts of the in-person signing on /sign/:token (7 languages): the guest sends
 // the data and document photos before pickup; the contract is signed at pickup
 // on the staff device, after the data was checked against the originals.
-type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl";
+type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl" | "pl" | "fr";
 
 export interface InPersonText {
   intro: string;

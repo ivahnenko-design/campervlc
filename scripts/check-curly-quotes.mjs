@@ -17,6 +17,8 @@ const DEFAULT_FILES = [
   "content/condiciones-web-de.md",
   "content/condiciones-web-it.md",
   "content/condiciones-web-nl.md",
+  "content/condiciones-web-pl.md",
+  "content/condiciones-web-fr.md",
   "content/condiciones-web-ru.md",
   "content/condiciones-web-uk.md",
   "src/routes/condiciones.tsx",

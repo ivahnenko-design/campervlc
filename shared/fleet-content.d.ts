@@ -1,4 +1,4 @@
-export type FleetLang = "es" | "en" | "de" | "it" | "nl" | "ru" | "uk";
+export type FleetLang = "es" | "en" | "de" | "it" | "nl" | "pl" | "fr" | "ru" | "uk";
 export type FleetText = { ru: string } & Partial<Record<FleetLang, string>>;
 export type PhotoPlace = "kitchen" | "bedroom" | "outside";
 export type FactKey = "headline" | "engine" | "gearbox" | "water" | "fridge" | "sockets";

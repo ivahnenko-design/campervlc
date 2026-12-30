@@ -1,4 +1,4 @@
-export type ReviewLang = "es" | "en" | "de" | "it" | "nl" | "ru" | "uk";
+export type ReviewLang = "es" | "en" | "de" | "it" | "nl" | "pl" | "fr" | "ru" | "uk";
 
 export const REVIEW_LANGS: ReviewLang[];
 export function reviewLang(value: unknown): ReviewLang;

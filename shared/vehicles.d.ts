@@ -1,7 +1,7 @@
 // Hand-written types for ./vehicles.js (plain ESM shared with api/).
 // Keep in sync with the exports there.
 
-export type Lang = "es" | "en" | "de" | "it" | "nl" | "ru" | "uk";
+export type Lang = "es" | "en" | "de" | "it" | "nl" | "pl" | "fr" | "ru" | "uk";
 
 export interface Vehicle {
   availableFrom?: string;

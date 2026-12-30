@@ -6,7 +6,7 @@ import { alicanteCaboDeGata } from "./route-alicante-cabo-de-gata.ts";
 import { valenciaInterior } from "./route-valencia-interior.ts";
 import { toledoAvilaSegovia } from "./route-toledo-avila-segovia.ts";
 
-export type Lang = "es" | "en" | "de" | "it" | "nl" | "ru" | "uk";
+export type Lang = "es" | "en" | "de" | "it" | "nl" | "pl" | "fr" | "ru" | "uk";
 
 export interface RouteDay {
   title: Record<Lang, string>;

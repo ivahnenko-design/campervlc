@@ -4,6 +4,8 @@ import en from "../../content/guides/en.json";
 import de from "../../content/guides/de.json";
 import it from "../../content/guides/it.json";
 import nl from "../../content/guides/nl.json";
+import pl from "../../content/guides/pl.json";
+import fr from "../../content/guides/fr.json";
 import ru from "../../content/guides/ru.json";
 import uk from "../../content/guides/uk.json";
 import type { GuidePhoto } from "@/data/guide-photos";
@@ -62,6 +64,8 @@ const FILES: Record<LanguageCode, GuidesFile> = {
   de: de as GuidesFile,
   it: it as GuidesFile,
   nl: nl as GuidesFile,
+  pl: pl as GuidesFile,
+  fr: fr as GuidesFile,
   ru: ru as GuidesFile,
   uk: uk as GuidesFile,
 };

@@ -10,7 +10,7 @@ const PH = 841.92;
 // The guest scrolls through it; reaching the end unlocks the form and is
 // recorded (onRead), so nobody can say they never saw the contract.
 
-type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl";
+type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl" | "pl" | "fr";
 
 const T: Record<
   Lang,

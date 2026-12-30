@@ -78,7 +78,7 @@ export function viewFromCode(camper: Camper, get: Get): CardView {
 
 export function viewFromCard(camper: Camper, card: FleetContent, language: string): CardView {
   const lang = language.slice(0, 2) as FleetLang;
-  const tx = (t: FleetText) => t[lang] || t.es || t.ru;
+  const tx = (t: FleetText) => t[lang] || t.en || t.es || t.ru;
   return {
     ...pictures(camper, card.photos),
     headline: tx(card.headline),

@@ -11,7 +11,7 @@ export const DAILY_LIMIT = 10;
 /** How long a rejected entry is kept (privacy policy). */
 const REJECTED_MONTHS = 12;
 const DAY_MS = 24 * 3_600_000;
-const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
+const LANGS = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 const KINDS = ["area", "camping", "service", "day_parking"];
 const USER_ID = /^[0-9a-f]{32}$/;
 /** Spain with its islands, as two boxes: the peninsula with the Balearics, Ceuta and Melilla; the Canaries. */

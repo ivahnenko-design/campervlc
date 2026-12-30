@@ -12,7 +12,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
+const LANGS = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 const GUIDE_FILES = LANGS.map((l) => `content/guides/${l}.json`);
 const ROUTE_FILES = ["src/data/routes-content.ts", "src/data/route-andorra-francia.ts", "src/data/route-valencia-madrid.ts", "src/data/route-cordoba-sevilla-granada.ts", "src/data/route-toledo-avila-segovia.ts", "src/data/route-provincia-alicante.ts", "src/data/route-alicante-cabo-de-gata.ts", "src/data/route-valencia-interior.ts"];
 

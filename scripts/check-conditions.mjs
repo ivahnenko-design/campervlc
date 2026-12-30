@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ALL = ["es", "en", "de", "it", "nl", "ru", "uk"];
+const ALL = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 const requested = process.argv.slice(2);
 const langs = (requested.length ? requested : ALL).filter((l) => l !== "es");
 

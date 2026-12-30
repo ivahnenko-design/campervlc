@@ -3,9 +3,9 @@
 // the one line in the booking confirmation (api/webhook.js).
 // Plain words, no long dashes. "{name}" and "{score}" are filled in by the caller.
 
-/** @typedef {"es"|"en"|"de"|"it"|"nl"|"ru"|"uk"} Lang */
+/** @typedef {"es"|"en"|"de"|"it"|"nl"|"pl"|"fr"|"ru"|"uk"} Lang */
 
-export const REVIEW_LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
+export const REVIEW_LANGS = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 
 /** "de-DE", "RU", undefined -> a supported language, English when unknown. */
 export function reviewLang(value) {

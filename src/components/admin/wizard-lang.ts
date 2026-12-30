@@ -2,7 +2,7 @@
 // the guest often types their own data on the staff phone (owner, 2026-12-04).
 // Staff-only text (verification, buttons for the lessor) stays in Russian.
 
-export const WIZARD_LANGS = ["ru", "es", "en", "uk", "de", "it", "nl"] as const;
+export const WIZARD_LANGS = ["ru", "es", "en", "uk", "de", "it", "nl", "pl", "fr"] as const;
 export type WizardLang = (typeof WIZARD_LANGS)[number];
 
 export const LANG_NAME: Record<WizardLang, string> = {
@@ -10,6 +10,8 @@ export const LANG_NAME: Record<WizardLang, string> = {
   es: "ES",
   en: "EN",
   uk: "UA",
+  pl: "PL",
+  fr: "FR",
   de: "DE",
   it: "IT",
   nl: "NL",

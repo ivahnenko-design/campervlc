@@ -6,7 +6,7 @@ import type { GuidePhoto } from "@/data/guide-photos";
 import type { Lang, RouteContent } from "@/data/routes-content";
 import type { Article, ArticlePhoto, ArticleText } from "../../shared/article-content.js";
 
-const LANGS: Lang[] = ["es", "en", "de", "it", "nl", "ru", "uk"];
+const LANGS: Lang[] = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 
 /** A guide of the code: one object per language, the same structure in all of them. */
 export function articleFromGuide(guides: Record<Lang, Guide>): Article {
@@ -117,8 +117,10 @@ export function articleFromRoute(r: RouteContent): Article {
   };
 }
 
+/** An article saved before a language was added shows English there, not the owner's Russian. */
+const textIn = (x: ArticleText, l: Lang) => x[l] || (l === "ru" ? x.ru : x.en || x.es || x.ru);
 const full = (x: ArticleText) =>
-  Object.fromEntries(LANGS.map((l) => [l, x[l] || x.ru])) as Record<Lang, string>;
+  Object.fromEntries(LANGS.map((l) => [l, textIn(x, l)])) as Record<Lang, string>;
 
 /** `code`: the route of the code; what the admin does not edit (byline, slots) stays from it. */
 export function routeFromArticle(a: Article, code: RouteContent): RouteContent {
@@ -139,7 +141,7 @@ export function routeFromArticle(a: Article, code: RouteContent): RouteContent {
     days: a.blocks.map((b, i) => {
       const d = b.photo && "src" in b.photo ? b.photo : null;
       const text = Object.fromEntries(
-        LANGS.map((l) => [l, b.paragraphs.map((x) => x[l] || x.ru).join(" ")]),
+        LANGS.map((l) => [l, b.paragraphs.map((x) => textIn(x, l)).join(" ")]),
       ) as Record<Lang, string>;
       return {
         title: full(b.title),

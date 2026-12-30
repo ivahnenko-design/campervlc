@@ -56,7 +56,7 @@ export const OTP_TTL_MS = 10 * 60_000;
 export const OTP_RESEND_MS = 60_000;
 export const OTP_MAX_ATTEMPTS = 5;
 export const LINK_TTL_MS = 45 * 24 * 3_600_000;
-export const LANGS = ["es", "en", "ru", "uk", "de", "it", "nl"];
+export const LANGS = ["es", "en", "ru", "uk", "de", "it", "nl", "pl", "fr"];
 export const SOURCES = ["yescapa", "web", "other"];
 export const DOC_TYPES = ["dni", "nie", "passport", "id_card"];
 

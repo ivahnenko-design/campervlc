@@ -9,6 +9,8 @@ export const LANGUAGES = [
   { code: "de", flag: "🇩🇪", label: "DE" },
   { code: "it", flag: "🇮🇹", label: "IT" },
   { code: "nl", flag: "🇳🇱", label: "NL" },
+  { code: "pl", flag: "🇵🇱", label: "PL" },
+  { code: "fr", flag: "🇫🇷", label: "FR" },
 ] as const;
 
 export type LanguageCode = (typeof LANGUAGES)[number]["code"];

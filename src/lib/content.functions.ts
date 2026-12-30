@@ -77,7 +77,7 @@ const alternates = (urlFor: (l: LanguageCode) => string) => [
 
 // ─── Home ────────────────────────────────────────────────────────────────────
 
-const T = { es, en, de, it, nl, ru, uk } as const;
+const T = { es, en, de, it, nl, pl, fr, ru, uk } as const;
 
 /**
  * Font of the hero title (the home page's LCP element), preloaded so the title
@@ -94,6 +94,8 @@ const HERO_FONT: Record<LanguageCode, string> = {
   de: "/fonts/archivo-v25-latin-900.woff2",
   it: "/fonts/archivo-v25-latin-900.woff2",
   nl: "/fonts/archivo-v25-latin-900.woff2",
+  pl: "/fonts/archivo-v25-latin-900.woff2",
+  fr: "/fonts/archivo-v25-latin-900.woff2",
   ru: "/fonts/roboto-condensed-v31-cyrillic-900.woff2",
   uk: "/fonts/roboto-condensed-v31-cyrillic-900.woff2",
 };
@@ -383,7 +385,7 @@ async function routeLinks(lang: Lang): Promise<RouteLink[]> {
 
 function routeHead(route: RouteContent, lang: Lang, changedAt?: string): PageHead {
   const slug = route.slug;
-  const langs: Lang[] = ["es", "en", "de", "it", "nl", "ru", "uk"];
+  const langs: Lang[] = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
   // Rendered in the visitor's language on the server, with that language's own
   // canonical (Spanish at the bare path, others at ?lang=xx) so every version can be indexed.
   const urlFor = (l: Lang) => (l === DEFAULT_LANGUAGE ? `${SITE}/rutas/${slug}` : `${SITE}/rutas/${slug}?lang=${l}`);

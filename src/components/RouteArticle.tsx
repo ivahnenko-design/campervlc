@@ -220,7 +220,7 @@ export function RouteArticle({
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
           >
             <ChevronLeft className="h-4 w-4" />
-            {lang === "ru" ? "На главную" : lang === "uk" ? "На головну" : lang === "de" ? "Startseite" : lang === "it" ? "Homepage" : lang === "nl" ? "Terug" : lang === "en" ? "Home" : "Inicio"}
+            {lang === "ru" ? "На главную" : lang === "uk" ? "На головну" : lang === "de" ? "Startseite" : lang === "it" ? "Homepage" : lang === "nl" ? "Terug" : lang === "pl" ? "Strona główna" : lang === "fr" ? "Accueil" : lang === "en" ? "Home" : "Inicio"}
           </Link>
 
           <div className="flex items-center gap-2 text-sm text-primary/80 mb-4">
@@ -328,7 +328,7 @@ export function RouteArticle({
           <section className="mt-20">
             <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-6 flex items-center gap-2">
               <Lightbulb className="h-6 w-6 text-primary" />
-              {lang === "ru" ? "Практические советы" : lang === "uk" ? "Практичні поради" : lang === "de" ? "Praktische Tipps" : lang === "it" ? "Consigli pratici" : lang === "nl" ? "Praktische tips" : lang === "en" ? "Practical tips" : "Consejos prácticos"}
+              {lang === "ru" ? "Практические советы" : lang === "uk" ? "Практичні поради" : lang === "de" ? "Praktische Tipps" : lang === "it" ? "Consigli pratici" : lang === "nl" ? "Praktische tips" : lang === "pl" ? "Praktyczne porady" : lang === "fr" ? "Conseils pratiques" : lang === "en" ? "Practical tips" : "Consejos prácticos"}
             </h2>
             <ul className="space-y-3">
               {route.tips.map((item, i) => (
@@ -381,10 +381,10 @@ export function RouteArticle({
         {/* CTA */}
         <div className="mt-20 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/5 via-surface to-coral/5 p-8 sm:p-12 text-center">
           <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-3">
-            {lang === "ru" ? "Готовы к путешествию?" : lang === "uk" ? "Готові до подорожі?" : lang === "de" ? "Bereit für die Reise?" : lang === "it" ? "Pronti per il viaggio?" : lang === "nl" ? "Klaar voor de reis?" : lang === "en" ? "Ready for your trip?" : "¿Listo para el viaje?"}
+            {lang === "ru" ? "Готовы к путешествию?" : lang === "uk" ? "Готові до подорожі?" : lang === "de" ? "Bereit für die Reise?" : lang === "it" ? "Pronti per il viaggio?" : lang === "nl" ? "Klaar voor de reis?" : lang === "pl" ? "Gotowi do drogi?" : lang === "fr" ? "Prêts à partir ?" : lang === "en" ? "Ready for your trip?" : "¿Listo para el viaje?"}
           </h2>
           <p className="text-muted-foreground mb-4 max-w-lg mx-auto">
-            {alicante ? alicante.line : lang === "ru" ? "Забронируйте свои даты в Валенсии и отправляйтесь в путь." : lang === "uk" ? "Забронюйте свої дати у Валенсії та вирушайте в дорогу." : lang === "de" ? "Buche dein Wohnmobil in Valencia und mach dich auf den Weg." : lang === "it" ? "Prenota il tuo camper a Valencia e mettiti in viaggio." : lang === "nl" ? "Boek je camper in Valencia en ga op pad." : lang === "en" ? "Book your campervan in Valencia and hit the road." : "Alquiler autocaravana Valencia — reserva tu autocaravana y ponte en ruta."}
+            {alicante ? alicante.line : lang === "ru" ? "Забронируйте свои даты в Валенсии и отправляйтесь в путь." : lang === "uk" ? "Забронюйте свої дати у Валенсії та вирушайте в дорогу." : lang === "de" ? "Buche dein Wohnmobil in Valencia und mach dich auf den Weg." : lang === "it" ? "Prenota il tuo camper a Valencia e mettiti in viaggio." : lang === "nl" ? "Boek je camper in Valencia en ga op pad." : lang === "pl" ? "Zarezerwuj kampera w Walencji i ruszaj w drogę." : lang === "fr" ? "Réservez votre camping-car à Valence et prenez la route." : lang === "en" ? "Book your campervan in Valencia and hit the road." : "Alquiler autocaravana Valencia — reserva tu autocaravana y ponte en ruta."}
           </p>
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto text-sm">
             {t(route.ctaText)}

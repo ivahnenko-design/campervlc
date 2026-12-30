@@ -11,7 +11,7 @@
 // `ownerKey` and `yescapaIcalEnv` only NAME environment variables that the
 // server reads (see api/_lib/vehicles.js).
 
-/** @typedef {"es"|"en"|"de"|"it"|"nl"|"ru"|"uk"} Lang */
+/** @typedef {"es"|"en"|"de"|"it"|"nl"|"pl"|"fr"|"ru"|"uk"} Lang */
 
 export const VEHICLES = [
   {
@@ -24,6 +24,8 @@ export const VEHICLES = [
       de: "Valencia",
       it: "Valencia",
       nl: "Valencia",
+      pl: "Walencja",
+      fr: "Valence",
       ru: "Валенсия",
       uk: "Валенсія",
     },
@@ -72,6 +74,8 @@ export const VEHICLES = [
       de: "Alicante",
       it: "Alicante",
       nl: "Alicante",
+      pl: "Alicante",
+      fr: "Alicante",
       ru: "Аликанте",
       uk: "Аліканте",
     },

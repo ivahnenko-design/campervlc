@@ -5,12 +5,14 @@ import en from "../../content/condiciones-web-en.md?raw";
 import de from "../../content/condiciones-web-de.md?raw";
 import it from "../../content/condiciones-web-it.md?raw";
 import nl from "../../content/condiciones-web-nl.md?raw";
+import pl from "../../content/condiciones-web-pl.md?raw";
+import fr from "../../content/condiciones-web-fr.md?raw";
 import ru from "../../content/condiciones-web-ru.md?raw";
 import uk from "../../content/condiciones-web-uk.md?raw";
 
 import { DEFAULT_LANGUAGE, normalizeLanguage, type LanguageCode } from "@/i18n/language";
 
-const TEXTS: Record<LanguageCode, string> = { es, en, de, it, nl, ru, uk };
+const TEXTS: Record<LanguageCode, string> = { es, en, de, it, nl, pl, fr, ru, uk };
 
 export function conditionsText(language: string | null | undefined): string {
   return TEXTS[normalizeLanguage(language) ?? DEFAULT_LANGUAGE];

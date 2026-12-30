@@ -120,7 +120,7 @@ export const Route = createFileRoute("/sign/$token")({
   component: SignPage,
 });
 
-type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl";
+type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl" | "pl" | "fr";
 
 interface ContractView {
   id: string;
@@ -957,7 +957,9 @@ const pickLang = (...candidates: (string | undefined)[]): Lang => {
       c === "uk" ||
       c === "de" ||
       c === "it" ||
-      c === "nl"
+      c === "nl" ||
+      c === "pl" ||
+      c === "fr"
     )
       return c;
   return "en";

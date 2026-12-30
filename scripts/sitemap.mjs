@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://campervlc.com";
-const LANGS = ["es", "en", "de", "it", "nl", "ru", "uk"];
+const LANGS = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 const OUT = join(root, "public/sitemap.xml");
 
 const { ROUTE_PAGES } = await import(join(root, "src/data/routes-content.ts"));

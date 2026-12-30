@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ALL = ["es", "en", "de", "it", "nl", "ru", "uk"];
+const ALL = ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"];
 const wanted = process.argv.slice(2);
 const langs = (wanted.length ? wanted : ALL).filter((l) => l !== "es");
 const CURLY = new RegExp("[" + String.fromCharCode(0x2018) + "-" + String.fromCharCode(0x201f) + String.fromCharCode(0x2bc) + "]");

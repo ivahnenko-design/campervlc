@@ -228,6 +228,8 @@ const LANGUAGE = {
   de: 'German, informal "du"; "Wohnmobil"',
   it: 'Italian, informal "tu"; "camper"',
   nl: 'Dutch, informal "je"; "camper"',
+  pl: 'Polish, informal "ty" in small letters; "kamper"',
+  fr: 'French of France, "vous"; "camping-car"',
   uk: 'Ukrainian, polite "ви"; "автодім"',
 };
 const KINDS = ["title", "lead", "metaTitle", "metaDescription", "text", "button"];

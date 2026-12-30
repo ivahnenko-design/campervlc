@@ -1,7 +1,7 @@
 // Texts of the signing page for document recognition and the data checks
 // (shared/sign-rules.js), in the 7 languages of the site.
 
-type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl";
+type Lang = "es" | "en" | "ru" | "uk" | "de" | "it" | "nl" | "pl" | "fr";
 
 export interface CheckTexts {
   bSinceLabel: string;
