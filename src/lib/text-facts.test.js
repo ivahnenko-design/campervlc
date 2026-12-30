@@ -123,3 +123,11 @@ test("no outdoor shower is promised: the McLouis has none (owner, 29.12.2026)", 
   const all = [routes, cards, read("shared/vehicles.js"), JSON.stringify(guides), ...LANGS.map((l) => read(`src/i18n/translations/${l}.json`))].join("\n");
   assert.deepEqual(all.match(/ducha exterior|outdoor shower|außendusche|doccia esterna|buitendouche|prysznic zewnętrzny|douche extérieure|наружный душ|зовнішній душ/gi), null);
 });
+
+test("Polish and French: no interface text is left in Spanish", () => {
+  const flat = (d, p = "") => Object.entries(d).flatMap(([k, v]) => (typeof v === "string" ? [[p + k, v]] : flat(v, `${p}${k}.`)));
+  const [es, de] = ["es", "de"].map((l) => Object.fromEntries(flat(JSON.parse(read(`src/i18n/translations/${l}.json`)))));
+  const same = ["Flota", "Disponible", "Confort", "Total", "Email"]; // the same word in both languages
+  for (const l of ["pl", "fr"])
+    assert.deepEqual(flat(JSON.parse(read(`src/i18n/translations/${l}.json`))).filter(([k, v]) => es[k] === v && de[k] !== v && /[a-z]{3}/i.test(v) && !same.includes(v)), [], l);
+});
