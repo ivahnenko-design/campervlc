@@ -1,6 +1,7 @@
 // Card payment of what is left on a site booking. The link in the email or chat never
 // expires: each opening makes a fresh Stripe page for the balance of that moment.
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { balanceProduct, checkoutPage } from "../../shared/checkout-text.js";
 import { amountPaidOf, balanceDueOf, hasOpenPendingChange, paymentsOf } from "../../shared/booking-changes.js";
 import { refundExcess } from "./excess.js";
 import { refundLockedByOther } from "./manage.js";
@@ -44,6 +45,7 @@ export function createPayHandler({ store, stripe, tokenSecret, siteUrl, now }) {
     try {
       const session = await stripe.checkout.sessions.create(
         {
+          ...checkoutPage(booking.language),
           payment_method_types: ["card"],
           mode: "payment",
           customer_email: booking.guestEmail,
@@ -52,10 +54,7 @@ export function createPayHandler({ store, stripe, tokenSecret, siteUrl, now }) {
             {
               price_data: {
                 currency: "eur",
-                product_data: {
-                  name: `Camper Retreat VLC: balance of booking ${booking.bookingRef}`,
-                  description: `${booking.startDate} → ${booking.endDate}`,
-                },
+                product_data: balanceProduct(booking.language, booking),
                 unit_amount: cents(amount),
               },
               quantity: 1,
@@ -65,7 +64,7 @@ export function createPayHandler({ store, stripe, tokenSecret, siteUrl, now }) {
           cancel_url: back,
           metadata: { kind: "booking_balance", bookingId: booking.id, bookingRef: booking.bookingRef },
         },
-        { idempotencyKey: `booking-balance-${booking.id}-${cents(amount)}-${paymentsOf(booking).length}-${booking.startDate}-${booking.endDate}-${slot}` },
+        { idempotencyKey: `booking-balance-${booking.id}-${cents(amount)}-${paymentsOf(booking).length}-${booking.startDate}-${booking.endDate}-${slot}-v2` },
       );
       return res.redirect(303, session.url);
     } catch (err) {

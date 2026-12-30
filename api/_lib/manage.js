@@ -22,6 +22,7 @@ import {
   planChange,
   returnTimeOf,
 } from "../../shared/booking-changes.js";
+import { changeProduct, checkoutPage } from "../../shared/checkout-text.js";
 import { EXTRAS, normalizeExtraIds } from "../../shared/pricing.js";
 import { issueToken, verifyToken } from "./token.js";
 import { StoreConflictError } from "./store.js";
@@ -289,6 +290,7 @@ export function createManageHandlers(deps) {
     try {
       session = await stripe.checkout.sessions.create(
         {
+          ...checkoutPage(booking.language),
           payment_method_types: ["card"],
           mode: "payment",
           customer_email: booking.guestEmail,
@@ -297,10 +299,13 @@ export function createManageHandlers(deps) {
             {
               price_data: {
                 currency: "eur",
-                product_data: {
-                  name: `Camper Retreat VLC — Booking change ${booking.bookingRef}`,
-                  description: `${plan.after.startDate} ${plan.after.pickupTime} → ${plan.after.endDate} ${plan.after.returnTime} · ${plan.after.nights} nights. Difference to the amount already paid.`,
-                },
+                product_data: changeProduct(booking.language, booking.bookingRef, {
+                  startDate: plan.after.startDate,
+                  endDate: plan.after.endDate,
+                  pickupTime: plan.after.pickupTime,
+                  returnTime: plan.after.returnTime,
+                  nights: plan.after.nights,
+                }),
                 unit_amount: Math.round(plan.settlement.amount * 100),
               },
               quantity: 1,

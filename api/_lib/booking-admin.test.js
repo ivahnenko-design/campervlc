@@ -193,6 +193,9 @@ test("the link opens Stripe for the balance of the moment; a forged one or no de
   assert.equal(await open(url, s.store, s.stripe), "https://stripe.test/1");
   const [session] = s.stripe.calls.sessions;
   assert.equal(session.line_items[0].price_data.unit_amount, Math.round(b.remainingAmount * 100));
+  assert.deepEqual(session.adaptive_pricing, { enabled: false });
+  assert.equal(session.locale, b.language && b.language !== "uk" ? b.language : b.language ? "auto" : "es");
+  assert.ok(session.line_items[0].price_data.product_data.name.endsWith(b.bookingRef));
   assert.ok(session.expires_at * 1000 - NOW >= 30 * 60_000);
   assert.ok(session.expires_at * 1000 - NOW < 24 * 3_600_000);
   assert.equal(await open(url, s.store, s.stripe, NOW + 5 * 86_400_000), "https://stripe.test/2");

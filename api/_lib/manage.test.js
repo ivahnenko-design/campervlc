@@ -166,6 +166,9 @@ test("SCENARIO 3: extend a 100%-paid booking -> Checkout for the difference, app
   assert.equal(second.json.url, first.json.url);
   assert.equal(stripe.calls.sessions.length, 1, "double click creates one Checkout session");
   assert.equal(stripe.calls.sessions[0].line_items[0].price_data.unit_amount, plan.settlement.amount * 100);
+  assert.equal(stripe.calls.sessions[0].locale, "es", "a booking without a language is Spanish");
+  assert.deepEqual(stripe.calls.sessions[0].adaptive_pricing, { enabled: false });
+  assert.match(stripe.calls.sessions[0].line_items[0].price_data.product_data.name, /cambio de la reserva/);
   assert.equal((await store.getBooking("cs_test_1")).booking.endDate, "2026-11-20", "not applied before payment");
   // another change while one is awaiting payment is refused
   const blocked = await change(h, "cs_test_1", { action: "preview", change: { extraIds: ["cleaning_fee", "bbq"] } });

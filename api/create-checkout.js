@@ -3,6 +3,7 @@ import { createBlobStore } from "./_lib/store.js";
 import { occupiedDays } from "../shared/booking-changes.js";
 import { loadBlockedDates, pendingChangeDays } from "./_lib/availability.js";
 import { activeHoldDays, saveHold, CHECKOUT_TTL_MS } from "./_lib/holds.js";
+import { bookingProduct, checkoutLang, checkoutPage } from "../shared/checkout-text.js";
 import { promoPctAt } from "../shared/promo-codes.js";
 import { DEFAULT_VEHICLE_ID, activeVehicles, cityName, getVehicle, isActiveVehicleId } from "../shared/vehicles.js";
 import { MIN_NOTICE_HOURS, startTooSoon } from "../shared/notice.js";
@@ -179,15 +180,16 @@ export default async function handler(req, res) {
       excessHours,
     } = quote;
     const isFullPayment = quote.prepaymentOption === "full";
-    const dateRange = `${startDate} ${pickupTime} → ${endDate} ${returnTime}`;
+    const language = checkoutLang(req.body?.language);
     // With several campers the guest sees on the payment page which one they pay for.
-    const camperNote = activeVehicles().length > 1 ? ` ${vehicle.name} (${cityName(vehicle, "en")}).` : "";
+    const camper = activeVehicles().length > 1 ? `${vehicle.name} (${cityName(vehicle, language)})` : "";
 
     const origin =
       process.env.SITE_URL ||
       `https://${req.headers.host}`;
 
     const session = await stripe.checkout.sessions.create({
+      ...checkoutPage(language),
       payment_method_types: ["card"],
       mode: "payment",
       customer_email: g.email,
@@ -207,14 +209,16 @@ export default async function handler(req, res) {
         {
           price_data: {
             currency: "eur",
-            product_data: {
-              name: isFullPayment
-                ? "Camper Retreat VLC — Full payment"
-                : "Camper Retreat VLC — Deposit (50%)",
-              description: isFullPayment
-                ? `${dateRange} · ${nights} nights. Paid in full, nothing due on pickup.${camperNote}`
-                : `${dateRange} · ${nights} nights. Remaining €${remainingAmount} due on pickup.${camperNote}`,
-            },
+            product_data: bookingProduct(language, {
+              startDate,
+              endDate,
+              pickupTime,
+              returnTime,
+              nights,
+              camper,
+              full: isFullPayment,
+              remaining: remainingAmount,
+            }),
             unit_amount: depositAmount * 100,
           },
           quantity: 1,
@@ -243,7 +247,7 @@ export default async function handler(req, res) {
         promoPct: quote.appliedPromoCode ? String(quote.promoDiscountPct) : "",
         acceptedTerms: "true",
         termsVersion: TERMS_VERSION,
-        language: ["es", "en", "de", "it", "nl", "ru", "uk"].includes(req.body?.language) ? req.body.language : "es",
+        language,
         guestFirstName: g.firstName,
         guestLastName: g.lastName,
         guestEmail: g.email,

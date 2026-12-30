@@ -115,3 +115,39 @@ test("checkout: needs the conditions accepted, a guest and a free seat for every
   assert.equal(stripeCalls.sessions.length, 0);
   assert.equal(emails.length, 0);
 });
+
+test("checkout: the payment page speaks the guest's language and shows euros only", async () => {
+  await pay(order({ language: "de" }));
+  await pay(order({ language: "uk" }));
+  await pay(order({ language: "xx" }));
+  const [de, uk, unknown] = stripeCalls.sessions;
+  for (const session of [de, uk, unknown]) assert.deepEqual(session.adaptive_pricing, { enabled: false });
+
+  assert.equal(de.locale, "de");
+  const product = de.line_items[0].price_data.product_data;
+  assert.equal(product.name, "Camper Retreat VLC: Anzahlung (50 %)");
+  assert.match(product.description, /10\. Mai 2027.*17\. Mai 2027.*Nächte: 7/);
+  assert.ok(product.description.includes(`Restbetrag bei Abholung: ${quote.remainingAmount} €`));
+
+  // Stripe has no Ukrainian: the page follows the browser, our text stays Ukrainian.
+  assert.equal(uk.locale, "auto");
+  assert.match(uk.line_items[0].price_data.product_data.description, /Валенсія/);
+
+  assert.equal(unknown.locale, "es");
+  assert.equal(unknown.metadata.language, "es");
+});
+
+test("checkout: a full payment says nothing is left to pay", async () => {
+  const full = calculateQuote({
+    start: parseIsoDate(trip.startDate),
+    end: parseIsoDate(trip.endDate),
+    extraIds: [],
+    prepaymentOption: "full",
+    vehicleId: "vlc-yearling",
+  });
+  const res = await pay(order({ language: "en", prepaymentOption: "full", totalWithIva: full.finalTotalWithIva }));
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body));
+  const product = stripeCalls.sessions[0].line_items[0].price_data.product_data;
+  assert.equal(product.name, "Camper Retreat VLC: full payment");
+  assert.match(product.description, /Nothing left to pay at pickup/);
+});
