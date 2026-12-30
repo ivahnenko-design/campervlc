@@ -1,5 +1,5 @@
 // Articles of the site (guides and routes) as the owner edits them in the admin («Статьи»):
-// one shape for both kinds, every text in the 7 site languages. Used by the server (checks
+// one shape for both kinds, every text in the 9 site languages. Used by the server (checks
 // what is saved, shows the page) and by the browser (edits it).
 import { FLEET_LANGS, UPLOADED, fillFrom, isTranslated, line, mustHave, ordered, withRussian } from "./fleet-content.js";
 

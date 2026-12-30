@@ -83,7 +83,7 @@ const KNAUS = {
   pl: [
     ["Ogrzewanie (od 1 października do 30 kwietnia) lub klimatyzacja części mieszkalnej (od 1 maja do 30 września)", "Ogrzewanie (od 1 października do 30 kwietnia)"],
     ["(ogrzewanie, klimatyzacja, kuchenka,", "(ogrzewanie, kuchenka,"],
-    ["stół i krzesła kempingowe, trzy krzesła plażowe, parasol, markiza, Smart TV, naczynia i przybory kuchenne, poduszki i koce.", "wymienione w protokole wydania (załącznik I-A)."],
+    ["stół i krzesła kempingowe, trzy krzesła plażowe, parasol, markiza, Smart TV, naczynia i przybory kuchenne, poduszki i koce. Są przekazywane razem z pojazdem; za ich utratę lub zniszczenie,", "wymienione w protokole wydania (załącznik I-A). Jest przekazywane razem z pojazdem; za jego utratę lub zniszczenie,"],
     ["gwarancję mobilności producenta podwozia z kabiną; dwie butle gazowe;", "gwarancję mobilności producenta pojazdu bazowego; jedną butlę gazową do kuchenki;"],
     ["limit 100 km za każdą noc najmu", `limit ${KM} km za każdą noc najmu`],
     [" (200 km za noc lub kilometry bez limitu)", ""],
@@ -92,7 +92,7 @@ const KNAUS = {
   fr: [
     ["Chauffage (du 1er octobre au 30 avril) ou climatisation de la cellule (du 1er mai au 30 septembre)", "Chauffage (du 1er octobre au 30 avril)"],
     ["(chauffage, climatisation, cuisine,", "(chauffage, cuisine,"],
-    ["table et chaises de camping, trois chaises de plage, parasol, store, Smart TV, ustensiles de cuisine et vaisselle, oreillers et couvertures.", "celui indiqué dans le procès-verbal de remise (annexe I-A)."],
+    ["table et chaises de camping, trois chaises de plage, parasol, store, Smart TV, ustensiles de cuisine et vaisselle, oreillers et couvertures. Ils sont mis à disposition avec le véhicule ; leur perte ou leur casse imputable au Locataire est payée à leur valeur", "celui indiqué dans le procès-verbal de remise (annexe I-A). Il est mis à disposition avec le véhicule ; sa perte ou sa casse imputable au Locataire est payée à sa valeur"],
     ["la garantie de mobilité du constructeur du châssis-cabine ; deux bouteilles de gaz ;", "la garantie de mobilité du constructeur du véhicule de base ; une bouteille de gaz pour la cuisson ;"],
     ["kilométrage de 100 km par nuit", `kilométrage de ${KM} km par nuit`],
     [" (200 km par nuit ou kilométrage illimité)", ""],

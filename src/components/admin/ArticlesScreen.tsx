@@ -359,7 +359,7 @@ function Editor({ api, chosen, onClose }: { api: Api; chosen: Chosen; onClose: (
       let failure: unknown = null;
       let left = jobs.length;
       const progress = () =>
-        setBusy(`Перевожу на 6 языков, осталось частей: ${left}. Не закрывайте страницу.`);
+        setBusy(`Перевожу на 8 языков, осталось частей: ${left}. Не закрывайте страницу.`);
       progress();
       const queue = [...jobs];
       const worker = async () => {

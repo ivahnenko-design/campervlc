@@ -198,7 +198,7 @@ test("admin rows: only answered bookings, newest first", () => {
   assert.deepEqual(rows.map((r) => [r.bookingRef, r.score, r.comment]), [["c", 4, "dirty"], ["a", 9, ""]]);
 });
 
-test("texts exist in all 7 languages, without long dashes", () => {
+test("texts exist in all 9 languages, without long dashes", () => {
   for (const lang of REVIEW_LANGS) {
     for (const dict of [EMAIL_TEXT[lang], PAGE_TEXT[lang], { line: CONFIRMATION_LINE[lang] }]) {
       assert.ok(dict, lang);

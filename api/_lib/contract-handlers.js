@@ -241,7 +241,7 @@ export function createContractHandlers({
   placesUgc = null, // createPlacesUgc(): places and reviews added by guests on /mapa
   fleet = null, // createFleetStore(): photos and texts of the camper cards
   design = null, // createDesignStore(): which look the public site wears
-  translate = null, // (russian texts) => the same texts in the 7 site languages
+  translate = null, // (russian texts) => the same texts in the 9 site languages
   sendInvoice = null, // (invoice, pdf, target, { sendId }) => Promise
   onSigned = async () => {}, // (signedContract) => Promise, after the PDF is stored
   onSubmitted = async () => {}, // (contract) => Promise, the guest sent the data (owner notice)
