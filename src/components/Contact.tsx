@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useChosenCamper } from "@/lib/vehicle-choice";
 import { track } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
@@ -13,14 +14,38 @@ import {
   MAPS_OPEN_URL,
   MAPS_ROUTE_URL,
 } from "@/lib/constants";
-import { DEFAULT_VEHICLE_ID, activeVehicles } from "../../shared/vehicles.js";
+import { FLEET } from "@/data/fleet";
+import { DEFAULT_LANGUAGE, normalizeLanguage } from "@/i18n/language";
+import { DEFAULT_VEHICLE_ID, activeVehicles, cityName } from "../../shared/vehicles.js";
 
 // Pickup places besides Valencia (PICKUP_ADDRESS).
 const otherPickups = activeVehicles().filter((v) => v.id !== DEFAULT_VEHICLE_ID);
 
+/** Map picture and Google Maps links of each pickup place. Alicante: Google finds the house by its address. */
+const PLACES: Record<string, { image: string; alt: string; open: string; route: string }> = Object.fromEntries(
+  FLEET.map(({ id, vehicle }) => [
+    id,
+    id === DEFAULT_VEHICLE_ID
+      ? { image: "/images/map-pickup.jpg", alt: "contact.map_alt", open: MAPS_OPEN_URL, route: MAPS_ROUTE_URL }
+      : {
+          image: "/images/map-pickup-alicante.jpg",
+          alt: "contact.map_alt_alc",
+          open: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(vehicle.pickupAddress)}`,
+          route: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(vehicle.pickupAddress)}`,
+        },
+  ]),
+);
+
 export function Contact() {
-  const { t } = useTranslation();
-  const waLink = buildWhatsAppLink(`Hola, me interesa alquilar la camper en ${useChosenCamper().vehicle.city.es}.`);
+  const { t, i18n } = useTranslation();
+  const chosen = useChosenCamper();
+  // Only the map switches here, not the camper of the booking; a new choice of camper moves the map too.
+  const [mapId, setMapId] = useState(chosen.id);
+  useEffect(() => setMapId(chosen.id), [chosen.id]);
+  const place = PLACES[mapId];
+  const mapCity = FLEET.find((c) => c.id === mapId)!.vehicle.city.slug;
+  const lang = normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE;
+  const waLink = buildWhatsAppLink(`Hola, me interesa alquilar la camper en ${chosen.vehicle.city.es}.`);
 
   return (
     <section id="contact" className="py-24 sm:py-32 border-t border-border/40">
@@ -79,17 +104,42 @@ export function Contact() {
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-border/60 bg-surface">
+            {FLEET.length > 1 && (
+              <div role="group" aria-label={t("contact.pickup")} className="flex gap-1 border-b border-border/60 p-2">
+                {FLEET.map((c) => {
+                  const on = c.id === mapId;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => {
+                        setMapId(c.id);
+                        track("click_map", { action: "city", city: c.vehicle.city.slug });
+                      }}
+                      className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
+                        on ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      {cityName(c.vehicle, lang)}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             <a
-              href={MAPS_OPEN_URL}
+              href={place.open}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => track("click_map", { action: "open" })}
+              onClick={() => track("click_map", { action: "open", city: mapCity })}
               className="block"
             >
               <Img
-                src="/images/map-pickup.jpg"
+                key={mapId}
+                src={place.image}
                 sizes="(min-width: 1024px) 600px, 100vw"
-                alt={t("contact.map_alt")}
+                alt={t(place.alt)}
                 width={1200}
                 height={640}
                 loading="lazy"
@@ -99,20 +149,20 @@ export function Contact() {
             </a>
             <div className="flex flex-wrap items-center gap-3 p-4">
               <a
-                href={MAPS_ROUTE_URL}
+                href={place.route}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => track("click_map", { action: "route" })}
+                onClick={() => track("click_map", { action: "route", city: mapCity })}
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:brightness-110 transition"
               >
                 <Navigation className="h-4 w-4" />
                 {t("contact.map_route")}
               </a>
               <a
-                href={MAPS_OPEN_URL}
+                href={place.open}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => track("click_map", { action: "open" })}
+                onClick={() => track("click_map", { action: "open", city: mapCity })}
                 className="inline-flex items-center gap-2 rounded-full border border-border/60 px-4 py-2 text-sm text-foreground hover:text-primary transition-colors"
               >
                 <ExternalLink className="h-4 w-4" />
