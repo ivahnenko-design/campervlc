@@ -86,7 +86,7 @@
             "Suma z VAT, którą pokazuje kalkulator, obejmuje:"
           ],
           "list": [
-            "Pełne ubezpieczenie AC z udziałem własnym 900 € od każdego zgłoszenia szkody.",
+            "Pełne ubezpieczenie AC z udziałem własnym 900 € za każdą pozycję szkody.",
             "100 km za każdą noc wynajmu.",
             "Gwarancję mobilności producenta podwozia.",
             "Dwie butle z gazem i kapsułki do toalety chemicznej.",
@@ -105,7 +105,7 @@
         {
           "h2": "Kaucja i ubezpieczenie",
           "paragraphs": [
-            "Kaucja wynosi 900 €. Przed wydaniem blokujemy ją (preautoryzacja) lub pobieramy z karty kredytowej albo debetowej na nazwisko osoby rezerwującej, która musi być obecna. Nie przyjmujemy kart przedpłaconych ani wirtualnych kart jednorazowych. Po sprawdzeniu kampera zwalniamy kaucję najpóźniej w ciągu 7 dni roboczych od zwrotu, jeśli wróci w takim samym stanie jak przy wydaniu. Ubezpieczenie to pełne AC z udziałem własnym 900 € od każdego zgłoszenia szkody. Każde osobne uderzenie, pęknięcie lub uszkodzenie liczy się jako jedno zgłoszenie: jeśli jeden wypadek spowoduje dwa, płacisz dwa udziały własne. Osobno płacisz za szkody, których ubezpieczenie nie obejmuje, za szkody spowodowane rażącym niedbalstwem i za przestój pojazdu (pkt 11.3, 11.4 i 11.7 warunków)."
+            "Kaucja wynosi 900 €. Przed wydaniem blokujemy ją (preautoryzacja) lub pobieramy z karty kredytowej albo debetowej na nazwisko osoby rezerwującej, która musi być obecna. Nie przyjmujemy kart przedpłaconych ani wirtualnych kart jednorazowych. Po sprawdzeniu kampera zwalniamy kaucję najpóźniej w ciągu 7 dni roboczych od zwrotu, jeśli wróci w takim samym stanie jak przy wydaniu. Ubezpieczenie to pełne AC z udziałem własnym 900 € za każdą pozycję szkody. Każde osobne uderzenie, pęknięcie lub uszkodzenie liczy się jako jedna pozycja: jeśli jeden wypadek spowoduje dwa, płacisz dwa udziały własne. Osobno płacisz za szkody, których ubezpieczenie nie obejmuje, za szkody spowodowane rażącym niedbalstwem i za przestój pojazdu (pkt 11.3, 11.4 i 11.7 warunków)."
           ]
         },
         {
@@ -135,7 +135,7 @@
         },
         {
           "q": "Czy cena obejmuje VAT i ubezpieczenie?",
-          "a": "Ceny za noc podajemy bez VAT (21 %), a kalkulator przed płatnością pokazuje sumę z VAT. W cenie jest pełne ubezpieczenie AC z udziałem własnym 900 € od każdego zgłoszenia szkody, a także 100 km za noc, gaz i wyposażenie kuchni."
+          "a": "Ceny za noc podajemy bez VAT (21 %), a kalkulator przed płatnością pokazuje sumę z VAT. W cenie jest pełne ubezpieczenie AC z udziałem własnym 900 € za każdą pozycję szkody, a także 100 km za noc, gaz i wyposażenie kuchni."
         },
         {
           "q": "Ile kosztują dodatkowe kilometry?",
@@ -380,7 +380,7 @@
         {
           "h2": "Ubezpieczenie poza Hiszpanią",
           "paragraphs": [
-            "Kamper ma pełne ubezpieczenie AC z udziałem własnym 900 € od każdego zgłoszenia szkody (pkt 11.1). Zgodnie z naszą polisą ochrona szkód własnych działa tylko w Hiszpanii, Andorze i krajach Wielostronnego Porozumienia Gwarancyjnego, które polisa wymienia. To 29 krajów z listy.",
+            "Kamper ma pełne ubezpieczenie AC z udziałem własnym 900 € za każdą pozycję szkody (pkt 11.1). Zgodnie z naszą polisą ochrona szkód własnych działa tylko w Hiszpanii, Andorze i krajach Wielostronnego Porozumienia Gwarancyjnego, które polisa wymienia. To 29 krajów z listy.",
             "W tych krajach hiszpańska tablica rejestracyjna jest dowodem ubezpieczenia i zielona karta nie jest potrzebna. Mimo to zawsze miej przy sobie certyfikat ubezpieczenia, który jest w dokumentach pojazdu.",
             "Poza dozwolonym obszarem szkody własne nie są objęte ochroną. Jeśli coś się tam stanie, płacisz za całą szkodę, bez limitu udziału własnego (pkt 11.4.d)."
           ]
@@ -746,7 +746,7 @@
             "Knaus ma 4 miejsca do jazdy i 4 do spania. Nie ma klimatyzacji, stołu i krzeseł kempingowych ani parasola: weź to pod uwagę, jeśli jedziesz latem. Oto co obejmuje cena:"
           ],
           "list": [
-            "Pełne ubezpieczenie AC z udziałem własnym 900 € od każdego zgłoszenia szkody.",
+            "Pełne ubezpieczenie AC z udziałem własnym 900 € za każdą pozycję szkody.",
             "200 km za noc. Dodatkowy kilometr kosztuje 0,30 €, a kilometry bez limitu 40 € + VAT za noc.",
             "Kuchenkę gazową, lodówkę, zamrażarkę, prysznic i WC.",
             "Ogrzewanie i ciepłą wodę, zasilane olejem napędowym ze zbiornika."
@@ -1306,7 +1306,7 @@
             "Sprzątanie końcowe za 50 € + VAT (60,50 €) jest obowiązkowe i dolicza się je do sumy. Jeśli przylatujesz z małym bagażem, w kalkulatorze możesz dodać pościel (20 € + VAT = 24,20 €) i ręczniki (15 € + VAT = 18,15 €). Cena obejmuje:"
           ],
           "list": [
-            "Pełne ubezpieczenie AC z udziałem własnym 900 € od każdego zgłoszenia szkody.",
+            "Pełne ubezpieczenie AC z udziałem własnym 900 € za każdą pozycję szkody.",
             "100 km za noc.",
             "Gwarancję mobilności producenta podwozia.",
             "Dwie butle z gazem i kapsułki do toalety chemicznej.",

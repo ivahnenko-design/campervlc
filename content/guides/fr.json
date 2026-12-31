@@ -86,7 +86,7 @@
             "Le total avec TVA affiché par le calculateur comprend :"
           ],
           "list": [
-            "Assurance tous risques avec franchise de 900 € par déclaration de sinistre.",
+            "Assurance tous risques avec franchise de 900 € par poste de dommage.",
             "100 km par nuit de location.",
             "Garantie de mobilité du constructeur du châssis.",
             "Deux bouteilles de gaz et des capsules pour les WC chimiques.",
@@ -105,7 +105,7 @@
         {
           "h2": "Caution et assurance",
           "paragraphs": [
-            "La caution est de 900 €. Avant la remise, elle est bloquée (préautorisation) ou débitée sur une carte de crédit ou de débit au nom du titulaire de la réservation, qui doit être présent. Les cartes prépayées et les cartes virtuelles à usage unique ne sont pas acceptées. Après avoir contrôlé le camping-car, nous libérons la caution dans un délai maximum de 7 jours ouvrables à compter de la restitution s'il revient dans le même état qu'à la remise. L'assurance est tous risques avec une franchise de 900 € par déclaration de sinistre. Chaque choc, bris ou détérioration distincts compte comme une déclaration : si un accident en cause deux, vous payez deux franchises. Vous payez à part les dommages que l'assurance ne couvre pas, ceux causés par une négligence grave et l'immobilisation du véhicule (articles 11.3, 11.4 et 11.7 des conditions)."
+            "La caution est de 900 €. Avant la remise, elle est bloquée (préautorisation) ou débitée sur une carte de crédit ou de débit au nom du titulaire de la réservation, qui doit être présent. Les cartes prépayées et les cartes virtuelles à usage unique ne sont pas acceptées. Après avoir contrôlé le camping-car, nous libérons la caution dans un délai maximum de 7 jours ouvrables à compter de la restitution s'il revient dans le même état qu'à la remise. L'assurance est tous risques avec une franchise de 900 € par poste de dommage. Chaque choc, bris ou détérioration distincts compte comme un poste : si un accident en cause deux, vous payez deux franchises. Vous payez à part les dommages que l'assurance ne couvre pas, ceux causés par une négligence grave et l'immobilisation du véhicule (articles 11.3, 11.4 et 11.7 des conditions)."
           ]
         },
         {
@@ -135,7 +135,7 @@
         },
         {
           "q": "Le prix comprend-il la TVA et l'assurance ?",
-          "a": "Les prix par nuit sont affichés hors TVA (21 %), et le calculateur vous donne le total avec TVA avant de payer. L'assurance tous risques avec franchise de 900 € par déclaration de sinistre est incluse, tout comme 100 km par nuit, le gaz et la vaisselle."
+          "a": "Les prix par nuit sont affichés hors TVA (21 %), et le calculateur vous donne le total avec TVA avant de payer. L'assurance tous risques avec franchise de 900 € par poste de dommage est incluse, tout comme 100 km par nuit, le gaz et la vaisselle."
         },
         {
           "q": "Combien coûtent les kilomètres en plus ?",
@@ -380,7 +380,7 @@
         {
           "h2": "L'assurance hors d'Espagne",
           "paragraphs": [
-            "Le camping-car a une assurance tous risques avec une franchise de 900 € par déclaration de sinistre (article 11.1). Selon notre police, la garantie des dommages propres ne s'applique qu'en Espagne, en Andorre et dans les pays de la Convention multilatérale de garantie que la police énumère. Ce sont les 29 pays de la liste.",
+            "Le camping-car a une assurance tous risques avec une franchise de 900 € par poste de dommage (article 11.1). Selon notre police, la garantie des dommages propres ne s'applique qu'en Espagne, en Andorre et dans les pays de la Convention multilatérale de garantie que la police énumère. Ce sont les 29 pays de la liste.",
             "Dans ces pays, l'immatriculation espagnole sert de preuve d'assurance et la carte verte n'est pas nécessaire. Gardez quand même toujours le certificat d'assurance, qui se trouve avec les documents du véhicule.",
             "Hors de la zone autorisée, il n'y a pas de garantie des dommages propres. S'il arrive quelque chose là-bas, vous payez le dommage complet, sans la limite de la franchise (article 11.4.d)."
           ]
@@ -746,7 +746,7 @@
             "Le Knaus a 4 places carte grise et 4 couchages. Il n'a ni climatisation, ni table et chaises de camping, ni parasol : si vous voyagez en été, tenez-en compte. Voici ce que comprend le prix :"
           ],
           "list": [
-            "Assurance tous risques avec franchise de 900 € par déclaration de sinistre.",
+            "Assurance tous risques avec franchise de 900 € par poste de dommage.",
             "200 km par nuit. Le dépassement coûte 0,30 € par km, et le kilométrage illimité 40 € + TVA par nuit.",
             "Cuisinière à gaz, réfrigérateur, congélateur, douche et WC.",
             "Chauffage et eau chaude, qui fonctionnent avec le gazole du réservoir."
@@ -1306,7 +1306,7 @@
             "Le ménage final de 50 € + TVA (60,50 €) est obligatoire et s'ajoute au total. Le linge de lit (20 € + TVA = 24,20 €) et les serviettes (15 € + TVA = 18,15 €) s'ajoutent dans le calculateur si vous venez en avion avec peu de bagages. Le prix comprend :"
           ],
           "list": [
-            "Assurance tous risques avec franchise de 900 € par déclaration de sinistre.",
+            "Assurance tous risques avec franchise de 900 € par poste de dommage.",
             "100 km par nuit.",
             "Garantie de mobilité du constructeur du châssis.",
             "Deux bouteilles de gaz et des capsules pour les WC chimiques.",
