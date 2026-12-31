@@ -24,7 +24,7 @@ import {
   TIME_OPTIONS,
   type PrepaymentOption,
 } from "@/utils/pricing";
-import { MIN_NOTICE_HOURS, startTooSoon } from "@/utils/notice";
+import { MIN_NOTICE_HOURS, pickupTimeFor, rushOpen, startTooSoon } from "@/utils/notice";
 import { track } from "@/lib/analytics";
 import { isoDay, pickDay, setPickupTime, setRange, useDateChoice } from "@/lib/date-choice";
 import { MonthGrid, useBookedSet } from "./BookingDays";
@@ -82,10 +82,10 @@ export function BookingCalendar() {
 
   // A start day is only selectable when the pickup is at least MIN_NOTICE_HOURS
   // away at the chosen pickup time.
-  const tooSoon = (d: Date) => startTooSoon(isoDay(d), pickupTime);
+  const tooSoon = (d: Date) => pickupTimeFor(isoDay(d), pickupTime, camper.id) === null;
 
   // Changing the pickup time can push an already chosen start under the limit.
-  const startNowTooSoon = !!range.start && tooSoon(range.start);
+  const startNowTooSoon = !!range.start && startTooSoon(isoDay(range.start), pickupTime, undefined, camper.id);
   useEffect(() => {
     if (startNowTooSoon) setRange({ start: null, end: null });
   }, [startNowTooSoon]);
@@ -105,6 +105,7 @@ export function BookingCalendar() {
     if (isBefore(d, today)) return;
     const next = pickDay(range, d, booked, tooSoon);
     if (next === range) return;
+    if (next.start) setPickupTime(pickupTimeFor(isoDay(next.start), pickupTime, camper.id) ?? pickupTime);
     setRange(next);
     if (next.start && next.end)
       track("select_dates", { start: isoDay(next.start), end: isoDay(next.end) });
@@ -446,9 +447,11 @@ export function BookingCalendar() {
                 onChange={setReturnTime}
               />
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">
-              {t("booking.min_notice", { hours: MIN_NOTICE_HOURS })}
-            </p>
+            {!rushOpen(camper.id) && (
+              <p className="mt-2 text-xs text-muted-foreground">
+                {t("booking.min_notice", { hours: MIN_NOTICE_HOURS })}
+              </p>
+            )}
             {camper.vehicle.availableFrom && isBefore(today, parseISO(camper.vehicle.availableFrom)) && (
               <p className="mt-1 text-xs text-primary/80">
                 {t("booking.available_from", {

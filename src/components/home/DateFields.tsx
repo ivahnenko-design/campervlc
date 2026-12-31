@@ -8,9 +8,9 @@ import { MonthGrid, useBookedSet } from "@/components/BookingDays";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { track } from "@/lib/analytics";
-import { isoDay, pickDay, setRange, useDateChoice } from "@/lib/date-choice";
+import { isoDay, pickDay, setPickupTime, setRange, useDateChoice } from "@/lib/date-choice";
 import { useChosenCamper } from "@/lib/vehicle-choice";
-import { startTooSoon } from "@/utils/notice";
+import { pickupTimeFor } from "@/utils/notice";
 import { BOOKING_MAX_DATE, getMinNights } from "@/utils/pricing";
 import { homeText } from "./home-text";
 
@@ -148,7 +148,7 @@ function Days({
   const { range, pickupTime } = useDateChoice();
   const today = startOfDay(new Date());
   const [month, setMonth] = useState(() => startOfMonth(range.start ?? today));
-  const tooSoon = (d: Date) => startTooSoon(isoDay(d), pickupTime);
+  const tooSoon = (d: Date) => pickupTimeFor(isoDay(d), pickupTime, camper.id) === null;
 
   const min = range.start ? getMinNights(range.start) : null;
   const short =
@@ -159,6 +159,7 @@ function Days({
     const from = field === "end" ? { start: range.start, end: null } : { start: null, end: null };
     const next = pickDay(from, d, booked, tooSoon);
     if (next === from) return;
+    if (next.start) setPickupTime(pickupTimeFor(isoDay(next.start), pickupTime, camper.id) ?? pickupTime);
     setRange(next);
     onField("end");
     if (!next.start || !next.end) return;

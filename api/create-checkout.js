@@ -118,7 +118,7 @@ export default async function handler(req, res) {
     if (!isValidTimeOption(pickupTime) || !isValidTimeOption(returnTime)) {
       return res.status(400).json({ error: "Invalid pickup or return time" });
     }
-    if (startTooSoon(startDate, pickupTime, Date.now())) {
+    if (startTooSoon(startDate, pickupTime, Date.now(), vehicleId)) {
       return res.status(400).json({
         error: `Bookings need at least ${MIN_NOTICE_HOURS} hours notice before pickup.`,
         code: "too_soon",

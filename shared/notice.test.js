@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MIN_NOTICE_HOURS, startTooSoon } from "./notice.js";
+import { MIN_NOTICE_HOURS, pickupTimeFor, rushOpen, startTooSoon } from "./notice.js";
 import { daysUntil, todayInZone, zonedDateTimeToUtcMs } from "./dates.js";
 
 const DAY_MS = 86_400_000;
@@ -74,4 +74,38 @@ test("daysUntil counts Madrid calendar days", () => {
 
   // Spring-forward day: 23:00Z on Mar 28 is already Mar 29 in Madrid (CEST).
   assert.equal(daysUntil("2027-03-29", Date.UTC(2027, 2, 28, 23, 0)), 0);
+});
+
+// The owner opened the Valencia camper on 2026-12-31: pickup from 20:00 that day, or on 1 January.
+test("one-off opening: the Valencia camper from 31.12.2026 20:00", () => {
+  const V = "vlc-yearling";
+  const at = (day, time) => zonedDateTimeToUtcMs(day, time);
+  const now = at("2026-12-31", "18:30");
+  assert.equal(startTooSoon("2026-12-31", "20:00", now, V), false);
+  assert.equal(startTooSoon("2026-12-31", "19:30", now, V), true, "before 20:00");
+  assert.equal(startTooSoon("2027-01-01", "09:00", now, V), false);
+  assert.equal(startTooSoon("2027-01-02", "10:00", at("2027-01-01", "12:00"), V), true, "after that the usual 24 h");
+  assert.equal(startTooSoon("2026-12-31", "20:00", now, "alc-partner"), true, "the other camper stays closed");
+  assert.equal(startTooSoon("2026-12-31", "20:00", now), true, "no camper named");
+  // At least half an hour before the pickup.
+  assert.equal(startTooSoon("2026-12-31", "20:00", at("2026-12-31", "19:30"), V), false);
+  assert.equal(startTooSoon("2026-12-31", "20:00", at("2026-12-31", "19:31"), V), true);
+});
+
+test("the pickup time offered for a day of the one-off opening", () => {
+  const V = "vlc-yearling";
+  const now = zonedDateTimeToUtcMs("2026-12-31", "18:30");
+  assert.equal(pickupTimeFor("2026-12-31", "10:00", V, now), "20:00", "moved to the first time that works");
+  assert.equal(pickupTimeFor("2027-01-01", "10:00", V, now), "10:00", "the chosen time stays when it works");
+  assert.equal(pickupTimeFor("2026-12-31", "10:00", "alc-partner", now), null);
+  // Other days: the chosen time only, as before.
+  assert.equal(pickupTimeFor("2027-03-10", "10:00", V, zonedDateTimeToUtcMs("2027-03-09", "12:00")), null);
+  assert.equal(pickupTimeFor("2027-03-10", "10:00", "alc-partner", now), "10:00");
+});
+
+test("the 24-hour note hides only while the opening lasts", () => {
+  const at = (day, time) => zonedDateTimeToUtcMs(day, time);
+  assert.equal(rushOpen("vlc-yearling", at("2026-12-31", "18:30")), true);
+  assert.equal(rushOpen("vlc-yearling", at("2027-01-01", "19:31")), false);
+  assert.equal(rushOpen("alc-partner", at("2026-12-31", "18:30")), false);
 });
