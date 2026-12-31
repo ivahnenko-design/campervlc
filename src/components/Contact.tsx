@@ -16,18 +16,22 @@ import {
 } from "@/lib/constants";
 import { FLEET } from "@/data/fleet";
 import { DEFAULT_LANGUAGE, normalizeLanguage } from "@/i18n/language";
-import { DEFAULT_VEHICLE_ID, activeVehicles, cityName } from "../../shared/vehicles.js";
+import { DEFAULT_VEHICLE_ID, cityName } from "../../shared/vehicles.js";
 
-// Pickup places besides Valencia (PICKUP_ADDRESS).
-const otherPickups = activeVehicles().filter((v) => v.id !== DEFAULT_VEHICLE_ID);
-
-/** Map picture and Google Maps links of each pickup place. Alicante: Google finds the house by its address. */
-const PLACES: Record<string, { image: string; alt: string; open: string; route: string }> = Object.fromEntries(
+/** Address, map picture and Google Maps links of each pickup place. Alicante: Google finds the house by its address. */
+const PLACES: Record<string, { pickup: string; image: string; alt: string; open: string; route: string }> = Object.fromEntries(
   FLEET.map(({ id, vehicle }) => [
     id,
     id === DEFAULT_VEHICLE_ID
-      ? { image: "/images/map-pickup.jpg", alt: "contact.map_alt", open: MAPS_OPEN_URL, route: MAPS_ROUTE_URL }
+      ? {
+          pickup: PICKUP_ADDRESS,
+          image: "/images/map-pickup.jpg",
+          alt: "contact.map_alt",
+          open: MAPS_OPEN_URL,
+          route: MAPS_ROUTE_URL,
+        }
       : {
+          pickup: vehicle.pickupAddress,
           image: "/images/map-pickup-alicante.jpg",
           alt: "contact.map_alt_alc",
           open: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(vehicle.pickupAddress)}`,
@@ -39,38 +43,65 @@ const PLACES: Record<string, { image: string; alt: string; open: string; route: 
 export function Contact() {
   const { t, i18n } = useTranslation();
   const chosen = useChosenCamper();
-  // Only the map switches here, not the camper of the booking; a new choice of camper moves the map too.
+  // The city switches this section only, not the camper of the booking; a new choice of camper moves it too.
   const [mapId, setMapId] = useState(chosen.id);
   useEffect(() => setMapId(chosen.id), [chosen.id]);
   const place = PLACES[mapId];
-  const mapCity = FLEET.find((c) => c.id === mapId)!.vehicle.city.slug;
+  const city = FLEET.find((c) => c.id === mapId)!.vehicle.city;
+  const mapCity = city.slug;
+  const isValencia = mapId === DEFAULT_VEHICLE_ID;
   const lang = normalizeLanguage(i18n.language) ?? DEFAULT_LANGUAGE;
-  const waLink = buildWhatsAppLink(`Hola, me interesa alquilar la camper en ${chosen.vehicle.city.es}.`);
+  const waLink = buildWhatsAppLink(`Hola, me interesa alquilar la camper en ${city.es}.`);
 
   return (
     <section id="contact" className="py-24 sm:py-32 border-t border-border/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader title={t("contact.title")} />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+        {FLEET.length > 1 && (
+          <div role="group" aria-label={t("contact.pickup")} className="mt-12 flex gap-1 rounded-full border border-border/60 bg-surface p-1.5 sm:max-w-md">
+            {FLEET.map((c) => {
+              const on = c.id === mapId;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    setMapId(c.id);
+                    track("click_map", { action: "city", city: c.vehicle.city.slug });
+                  }}
+                  className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
+                    on ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  {cityName(c.vehicle, lang)}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
           <div className="rounded-2xl border border-border/60 bg-surface p-7 sm:p-9">
             <ul className="space-y-5">
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 text-primary" />
-                <span className="text-foreground">
-                  <span className="block text-xs uppercase tracking-wider text-muted-foreground">{t("contact.address")}</span>
-                  <span className="font-mono-num">{BUSINESS_ADDRESS}</span>
-                </span>
-              </li>
+              {/* The office is in Valencia. */}
+              {isValencia && (
+                <li className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 text-primary" />
+                  <span className="text-foreground">
+                    <span className="block text-xs uppercase tracking-wider text-muted-foreground">{t("contact.address")}</span>
+                    <span className="font-mono-num">{BUSINESS_ADDRESS}</span>
+                  </span>
+                </li>
+              )}
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 text-primary" />
                 <span className="text-foreground">
                   <span className="block text-xs uppercase tracking-wider text-muted-foreground">{t("contact.pickup")}</span>
-                  <span className="block font-mono-num">{PICKUP_ADDRESS}</span>
-                  {otherPickups.map((v) => (
-                    <span key={v.id} className="mt-2 block font-mono-num">{v.pickupAddress}</span>
-                  ))}
-                  {otherPickups.length > 0 && <span className="block text-xs text-muted-foreground">{t("contact.alc_hours")}</span>}
+                  <span className="block font-mono-num">{place.pickup}</span>
+                  {!isValencia && <span className="block text-xs text-muted-foreground">{t("contact.alc_hours")}</span>}
                 </span>
               </li>
               <li>
@@ -104,30 +135,6 @@ export function Contact() {
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-border/60 bg-surface">
-            {FLEET.length > 1 && (
-              <div role="group" aria-label={t("contact.pickup")} className="flex gap-1 border-b border-border/60 p-2">
-                {FLEET.map((c) => {
-                  const on = c.id === mapId;
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => {
-                        setMapId(c.id);
-                        track("click_map", { action: "city", city: c.vehicle.city.slug });
-                      }}
-                      className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
-                        on ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                      {cityName(c.vehicle, lang)}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
             <a
               href={place.open}
               target="_blank"
