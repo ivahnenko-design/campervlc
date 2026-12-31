@@ -7,7 +7,7 @@ Voici les conditions du contrat que vous signerez au moment de prendre le campin
 ## Ce que comprend le prix
 
 - TVA.
-- Assurance tous risques ; la franchise à la charge du Locataire est de 900 € par déclaration de sinistre.
+- Assurance tous risques ; la franchise à la charge du Locataire est de 900 € par poste de dommage.
 - 100 km par nuit de location, extensibles avec les options de kilométrage.
 - Garantie de mobilité du constructeur du châssis-cabine.
 - Deux bouteilles de gaz et des capsules pour les WC chimiques.
@@ -83,7 +83,7 @@ Les informations ci-dessus sur le kilométrage, le véhicule, la prise en charge
 
 ### 3. Prix, durée, remise et restitution
 
-3.1. Le prix comprend : la TVA ; un kilométrage de 100 km par nuit de location (dépassement à 0,30 €/km), extensible au moyen des options de kilométrage souscrites lors de la réservation (200 km par nuit ou kilométrage illimité) ; l'assurance tous risques avec une franchise à la charge du Locataire de 900 € par déclaration de sinistre (art. 11) ; la garantie de mobilité du constructeur du châssis-cabine ; deux bouteilles de gaz ; des capsules pour les WC chimiques ; et le stationnement gratuit du véhicule particulier du Locataire dans les locaux du Loueur pendant la location (art. 12.3).
+3.1. Le prix comprend : la TVA ; un kilométrage de 100 km par nuit de location (dépassement à 0,30 €/km), extensible au moyen des options de kilométrage souscrites lors de la réservation (200 km par nuit ou kilométrage illimité) ; l'assurance tous risques avec une franchise à la charge du Locataire de 900 € par poste de dommage (art. 11) ; la garantie de mobilité du constructeur du châssis-cabine ; deux bouteilles de gaz ; des capsules pour les WC chimiques ; et le stationnement gratuit du véhicule particulier du Locataire dans les locaux du Loueur pendant la location (art. 12.3).
 
 3.2. Lors de la remise, les parties signent le Procès-verbal de remise (Check-In), qui décrit l'état du véhicule, et un jeu de clés est remis. Tout dommage qui ne figure pas dans le Procès-verbal de remise est présumé survenu pendant la location, sauf preuve contraire. La perte ou le vol des clés est facturé à son coût réel de remplacement et d'envoi, avec un maximum de 250 €. Le Loueur peut subordonner la remise au suivi des explications sur l'utilisation du véhicule.
 
@@ -232,7 +232,7 @@ Les compensations sont cumulables, avec un maximum global de 30 % du prix journa
 
 ### 11. Responsabilité du Locataire. Assurance tous risques avec franchise
 
-11.1. Le véhicule dispose d'une assurance tous risques avec franchise. En cas de dommages totaux ou partiels au véhicule couverts par l'assurance, le Locataire paie une franchise contractuelle de 900 € pour chaque déclaration de sinistre déterminée par l'expert de l'assureur (l'assureur compte une déclaration pour chaque choc, bris ou détérioration distincts ; si un accident touche deux parties, deux franchises sont dues). Cette franchise constitue la responsabilité maximale du Locataire pour les dommages couverts, sans préjudice des articles 11.3, 11.4 et 11.7.
+11.1. Le véhicule dispose d'une assurance tous risques avec franchise. En cas de dommages totaux ou partiels au véhicule couverts par l'assurance, le Locataire paie une franchise contractuelle de 900 € pour chaque poste de dommage déterminé par l'expert de l'assureur (l'assureur compte un poste pour chaque choc, bris ou détérioration distincts ; si un accident touche deux parties, deux franchises sont dues). Cette franchise constitue la responsabilité maximale du Locataire pour les dommages couverts, sans préjudice des articles 11.3, 11.4 et 11.7.
 
 11.2. L'assurance ne couvre pas les effets personnels du Locataire ni ceux de ses accompagnants.
 

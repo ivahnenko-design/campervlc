@@ -7,7 +7,7 @@ To są warunki umowy, którą podpiszesz przy odbiorze kampera. Publikujemy je, 
 ## Co obejmuje cena
 
 - VAT.
-- Pełne ubezpieczenie AC (autocasco); udział własny Najemcy wynosi 900 € za każde zgłoszenie szkody.
+- Pełne ubezpieczenie AC (autocasco); udział własny Najemcy wynosi 900 € za każdą pozycję szkody.
 - 100 km za każdą noc wynajmu, z możliwością zwiększenia w ramach opcji kilometrów.
 - Gwarancja mobilności producenta podwozia z kabiną.
 - Dwie butle gazowe i kapsułki do toalety chemicznej.
@@ -83,7 +83,7 @@ Powyższe informacje o kilometrach, pojeździe, odbiorze i wyposażeniu dotyczą
 
 ### 3. Cena, czas trwania, wydanie i zwrot
 
-3.1. Cena obejmuje: VAT; limit 100 km za każdą noc najmu (nadwyżka po 0,30 €/km), który można zwiększyć w ramach opcji kilometrów wybranych w rezerwacji (200 km za noc lub kilometry bez limitu); pełne ubezpieczenie AC (autocasco) z udziałem własnym Najemcy w wysokości 900 € za każde zgłoszenie szkody (pkt 11); gwarancję mobilności producenta podwozia z kabiną; dwie butle gazowe; kapsułki do toalety chemicznej; oraz bezpłatne parkowanie prywatnego pojazdu Najemcy na terenie Wynajmującego w czasie najmu (pkt 12.3).
+3.1. Cena obejmuje: VAT; limit 100 km za każdą noc najmu (nadwyżka po 0,30 €/km), który można zwiększyć w ramach opcji kilometrów wybranych w rezerwacji (200 km za noc lub kilometry bez limitu); pełne ubezpieczenie AC (autocasco) z udziałem własnym Najemcy w wysokości 900 € za każdą pozycję szkody (pkt 11); gwarancję mobilności producenta podwozia z kabiną; dwie butle gazowe; kapsułki do toalety chemicznej; oraz bezpłatne parkowanie prywatnego pojazdu Najemcy na terenie Wynajmującego w czasie najmu (pkt 12.3).
 
 3.2. Przy wydaniu podpisuje się Protokół Wydania (Check-In) z opisem stanu pojazdu i przekazuje jeden komplet kluczy. Każde uszkodzenie, którego nie ma w Protokole Wydania, uważa się za powstałe w czasie najmu, chyba że zostanie udowodnione, że było inaczej. Za utratę lub kradzież kluczy pobiera się rzeczywisty koszt ich dorobienia i wysyłki, maksymalnie 250 €. Wynajmujący może uzależnić wydanie pojazdu od odbycia instruktażu jego obsługi.
 
@@ -232,7 +232,7 @@ Rekompensaty sumują się, łącznie do 30 % dziennej ceny najmu za każdy dzie�
 
 ### 11. Odpowiedzialność Najemcy. Ubezpieczenie AC (autocasco) z udziałem własnym
 
-11.1. Pojazd ma pełne ubezpieczenie AC (autocasco) z udziałem własnym. W razie całkowitego lub częściowego uszkodzenia pojazdu objętego ubezpieczeniem Najemca zapłaci umowny udział własny w wysokości 900 € za każde zgłoszenie szkody ustalone przez rzeczoznawcę ubezpieczyciela (ubezpieczyciel liczy osobne zgłoszenie za każde niezależne uderzenie, pęknięcie lub uszkodzenie; jeżeli wypadek obejmuje dwie części, należne są dwa udziały własne). Ten udział własny stanowi maksymalną odpowiedzialność Najemcy za szkody objęte ubezpieczeniem, z zastrzeżeniem pkt 11.3, 11.4 i 11.7.
+11.1. Pojazd ma pełne ubezpieczenie AC (autocasco) z udziałem własnym. W razie całkowitego lub częściowego uszkodzenia pojazdu objętego ubezpieczeniem Najemca zapłaci umowny udział własny w wysokości 900 € za każdą pozycję szkody ustaloną przez rzeczoznawcę ubezpieczyciela (ubezpieczyciel liczy osobną pozycję za każde niezależne uderzenie, pęknięcie lub uszkodzenie; jeżeli wypadek obejmuje dwie części, należne są dwa udziały własne). Ten udział własny stanowi maksymalną odpowiedzialność Najemcy za szkody objęte ubezpieczeniem, z zastrzeżeniem pkt 11.3, 11.4 i 11.7.
 
 11.2. Ubezpieczenie nie obejmuje rzeczy osobistych Najemcy ani osób mu towarzyszących.
 

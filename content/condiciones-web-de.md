@@ -7,7 +7,7 @@ Dies sind die Vertragsbedingungen, die Sie bei der Abholung des Wohnmobils unter
 ## Im Preis enthalten
 
 - Mehrwertsteuer (IVA).
-- Vollkaskoversicherung; die vom Mieter zu tragende Selbstbeteiligung beträgt 900 € je Schadenmeldung.
+- Vollkaskoversicherung; die vom Mieter zu tragende Selbstbeteiligung beträgt 900 € je Schadenposition.
 - 100 km pro Mietnacht, erweiterbar über die Kilometeroptionen.
 - Mobilitätsgarantie des Herstellers des Fahrgestells mit Fahrerhaus.
 - Zwei Gasflaschen und Sanitärkapseln für die Chemietoilette.
@@ -83,7 +83,7 @@ Die Angaben oben zu Kilometern, Fahrzeug, Abholung und Ausstattung gelten für d
 
 ### 3. Preis, Mietdauer, Übergabe und Rückgabe
 
-3.1. Im Preis enthalten sind: Mehrwertsteuer (IVA); 100 km pro Mietnacht (Mehrkilometer zu 0,30 €/km), erweiterbar durch die bei der Buchung gewählten Kilometeroptionen (200 km pro Nacht oder unbegrenzte Kilometer); Vollkaskoversicherung mit einer vom Mieter zu tragenden Selbstbeteiligung von 900 € je Schadenmeldung (Ziff. 11); Mobilitätsgarantie des Herstellers des Fahrgestells mit Fahrerhaus; zwei Gasflaschen; Sanitärkapseln für die Chemietoilette; sowie kostenloses Parken des Privatfahrzeugs des Mieters auf dem Gelände des Vermieters während der Mietdauer (Ziff. 12.3).
+3.1. Im Preis enthalten sind: Mehrwertsteuer (IVA); 100 km pro Mietnacht (Mehrkilometer zu 0,30 €/km), erweiterbar durch die bei der Buchung gewählten Kilometeroptionen (200 km pro Nacht oder unbegrenzte Kilometer); Vollkaskoversicherung mit einer vom Mieter zu tragenden Selbstbeteiligung von 900 € je Schadenposition (Ziff. 11); Mobilitätsgarantie des Herstellers des Fahrgestells mit Fahrerhaus; zwei Gasflaschen; Sanitärkapseln für die Chemietoilette; sowie kostenloses Parken des Privatfahrzeugs des Mieters auf dem Gelände des Vermieters während der Mietdauer (Ziff. 12.3).
 
 3.2. Bei der Übergabe wird das Übergabeprotokoll (Check-In) mit der Beschreibung des Fahrzeugzustands unterzeichnet und ein Schlüsselsatz ausgehändigt. Jeder Schaden, der nicht im Übergabeprotokoll vermerkt ist, gilt bis zum Beweis des Gegenteils als während der Mietdauer entstanden. Verlust oder Diebstahl der Schlüssel wird zu den tatsächlichen Kosten für Ersatz und Versand berechnet, höchstens jedoch mit 250 €. Der Vermieter kann die Übergabe von der Durchführung der Einweisung in die Bedienung des Fahrzeugs abhängig machen.
 
