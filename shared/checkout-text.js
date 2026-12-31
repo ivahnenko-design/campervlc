@@ -11,6 +11,8 @@ const T = {
     due: "Pendiente en la recogida",
     nothingDue: "Al recoger no queda nada por pagar",
     difference: "Diferencia respecto a lo ya pagado",
+    cardSaved:
+      "Guardamos tu tarjeta para cobrar después del alquiler los daños, suplementos, multas y demás importes que debas según el apdo. 5.6 de las condiciones. Antes de cada cargo recibirás un email con la justificación.",
   },
   en: {
     deposit: "deposit (50%)",
@@ -21,6 +23,8 @@ const T = {
     due: "Balance due on pickup",
     nothingDue: "Nothing left to pay at pickup",
     difference: "Difference to the amount already paid",
+    cardSaved:
+      "We save your card to charge, after the rental, any damage, surcharges, fines and other amounts you owe under section 5.6 of the rental conditions. Before each charge you get an email with proof.",
   },
   de: {
     deposit: "Anzahlung (50 %)",
@@ -31,6 +35,8 @@ const T = {
     due: "Restbetrag bei Abholung",
     nothingDue: "Bei der Abholung ist nichts mehr offen",
     difference: "Differenz zum bereits gezahlten Betrag",
+    cardSaved:
+      "Wir speichern deine Karte, um nach der Miete Beträge für Schäden, Zuschläge, Bußgelder und Sonstiges abzubuchen, die du nach Ziffer 5.6 der Mietbedingungen schuldest. Vor jeder Abbuchung bekommst du eine E-Mail mit den Nachweisen.",
   },
   it: {
     deposit: "acconto (50%)",
@@ -41,6 +47,8 @@ const T = {
     due: "Saldo al ritiro",
     nothingDue: "Al ritiro non resta nulla da pagare",
     difference: "Differenza rispetto a quanto già pagato",
+    cardSaved:
+      "Salviamo la tua carta per addebitare, dopo il noleggio, i danni, i supplementi, le multe e gli altri importi a tuo carico secondo il punto 5.6 delle condizioni. Prima di ogni addebito ricevi un'email con la giustificazione dell'importo.",
   },
   nl: {
     deposit: "aanbetaling (50%)",
@@ -51,6 +59,8 @@ const T = {
     due: "Restbedrag bij ophalen",
     nothingDue: "Bij het ophalen hoef je niets meer te betalen",
     difference: "Verschil met het al betaalde bedrag",
+    cardSaved:
+      "We bewaren je kaart om na de huur bedragen af te schrijven voor schade, toeslagen, boetes en andere kosten die je volgens artikel 5.6 van de voorwaarden moet betalen. Voor elke afschrijving krijg je een e-mail met de onderbouwing.",
   },
   pl: {
     deposit: "przedpłata (50 %)",
@@ -61,6 +71,8 @@ const T = {
     due: "Do zapłaty przy odbiorze",
     nothingDue: "Przy odbiorze nie trzeba już nic płacić",
     difference: "Różnica względem już zapłaconej kwoty",
+    cardSaved:
+      "Zapisujemy Twoją kartę, aby po zakończeniu najmu pobrać należne kwoty za szkody, dopłaty, mandaty i inne opłaty zgodnie z pkt 5.6 warunków. Przed każdym obciążeniem otrzymasz e-mail z uzasadnieniem kwoty.",
   },
   fr: {
     deposit: "acompte (50 %)",
@@ -71,6 +83,8 @@ const T = {
     due: "À payer à la prise en charge",
     nothingDue: "Il ne reste rien à payer à la prise en charge",
     difference: "Différence par rapport au montant déjà payé",
+    cardSaved:
+      "Nous enregistrons votre carte pour débiter, après la location, les montants dus pour dommages, suppléments, amendes et autres frais selon l'article 5.6 des conditions. Avant chaque débit, vous recevez un e-mail avec les justificatifs.",
   },
   ru: {
     deposit: "задаток (50%)",
@@ -81,6 +95,8 @@ const T = {
     due: "Остаток при получении",
     nothingDue: "При получении платить ничего не нужно",
     difference: "Разница с уже оплаченной суммой",
+    cardSaved:
+      "Мы сохраняем вашу карту, чтобы после аренды списать с неё суммы за ущерб, доплаты, штрафы и другие расходы, которые вы должны оплатить по пункту 5.6 условий. Перед каждым списанием вы получите письмо с обоснованием суммы.",
   },
   uk: {
     deposit: "завдаток (50%)",
@@ -91,6 +107,8 @@ const T = {
     due: "Залишок під час отримання",
     nothingDue: "Під час отримання платити нічого не потрібно",
     difference: "Різниця з уже сплаченою сумою",
+    cardSaved:
+      "Ми зберігаємо вашу картку, щоб після оренди списати з неї суми за збитки, доплати, штрафи та інші витрати, які ви маєте сплатити за пунктом 5.6 умов. Перед кожним списанням ви отримаєте лист з обґрунтуванням суми.",
   },
 };
 
@@ -107,6 +125,11 @@ const NOT_IN_STRIPE = new Set(["uk"]);
 export function checkoutPage(language) {
   const lang = checkoutLang(language);
   return { locale: NOT_IN_STRIPE.has(lang) ? "auto" : lang, adaptive_pricing: { enabled: false } };
+}
+
+/** Under the pay button of a new booking: the card is kept for the later charges of clause 5.6. */
+export function cardSavedNote(language) {
+  return T[checkoutLang(language)].cardSaved;
 }
 
 function day(iso, lang) {

@@ -141,6 +141,26 @@ test("checkout: the payment page speaks the guest's language and shows euros onl
   assert.equal(unknown.metadata.language, "es");
 });
 
+test("checkout: the note about the saved card is in the guest's language and names clause 5.6", async () => {
+  const notes = [];
+  for (const language of ["es", "en", "de", "it", "nl", "pl", "fr", "ru", "uk"]) {
+    await pay(order({ language }));
+    const session = stripeCalls.sessions.at(-1);
+    assert.equal(session.payment_intent_data.setup_future_usage, "off_session");
+    assert.equal(session.customer_creation, "always");
+    const note = session.custom_text.submit.message;
+    assert.ok(note.includes("5.6"), language);
+    assert.ok(note.length <= 1200, language); // Stripe's limit
+    if (language !== "en") assert.doesNotMatch(note, /Your card|We save/, language);
+    if (language !== "es") assert.doesNotMatch(note, /tarjeta/, language);
+    notes.push(note);
+  }
+  assert.equal(new Set(notes).size, 9);
+
+  await pay(order({ language: "xx" }));
+  assert.equal(stripeCalls.sessions.at(-1).custom_text.submit.message, notes[0]);
+});
+
 test("checkout: a full payment says nothing is left to pay", async () => {
   const full = calculateQuote({
     start: parseIsoDate(trip.startDate),
