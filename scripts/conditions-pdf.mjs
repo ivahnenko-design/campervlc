@@ -1,7 +1,8 @@
 // Builds the informative translations of the rental contract (clauses 1–17) for
 // guests whose language is not Spanish or English: public/contracts/<v>/traduccion-<lang>.pdf,
 // attached to the signed-contract email (shared/contract-fill-v9.js translationPdfPath).
-//   node scripts/conditions-pdf.mjs        -> v10 (default): content/condiciones-web-<lang>.md as it is now
+//   node scripts/conditions-pdf.mjs        -> v10 (default): content/condiciones-web-<lang>.md before 3f7db16 (7.2),
+//                                             with the later wording of the excess (EXCESS below)
 //   node scripts/conditions-pdf.mjs v10-knaus -> v10 for the Knaus (alc-partner): 200 km per night in 3.1,
 //                                             height from the technical sheet in 6.4 (KNAUS below)
 //   node scripts/conditions-pdf.mjs v9     -> v9: the same files as they were right before v10
@@ -19,12 +20,12 @@ const root = new URL("..", import.meta.url).pathname;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 export const TRANSLATED = ["ru", "uk", "de", "it", "nl", "pl", "fr"];
 
-// Which text each set is built from: null = the working tree, else a git revision.
+// Which text each set is built from: a git revision.
+// 3f7db16 added the Portugal card hold and snow chains to the website conditions (7.2); the Spanish
+// v10 blanks do not have them, so the v10 translations must not either.
 const SOURCES = {
-  v10: { version: "2026-12-v10", rev: null },
+  v10: { version: "2026-12-v10", rev: "3f7db16^" },
   v9: { version: "2026-12-v9", rev: "b798090^" },
-  // 3f7db16 added the Portugal card hold and snow chains to the website conditions (7.2); the Spanish
-  // v10 blanks do not have them, so the translation must not either.
   "v10-knaus": { version: "2026-12-v10", rev: "3f7db16^", knaus: true },
 };
 
@@ -104,6 +105,18 @@ const KNAUS = {
 const NOT_IN_V10 = {
   pl: " Przy wydaniu blokuje się ponadto na karcie 100 € jako zabezpieczenie tych opłat; blokadę zwalnia się po wykazaniu zapłaty. Od 1 listopada do 31 marca na wyjazd do Francji lub Andory obowiązkowy jest wynajem łańcuchów śniegowych (40 € plus VAT za podróż).",
   fr: " Lors de la remise, 100 € supplémentaires sont bloqués sur la carte en garantie de ces péages ; ils sont libérés sur justification de leur paiement. Du 1er novembre au 31 mars, pour voyager en France ou en Andorre, la location des chaînes à neige est obligatoire (40 € plus TVA par voyage).",
+};
+/** The excess is per damage item, as in the Spanish 11.1 (owner, 2026-12-31). The texts taken from
+ *  git still say "per claim"; Polish and French come from the working tree, already corrected. */
+const EXCESS = {
+  de: [["900 € je Schadenmeldung (Ziff. 11)", "900 € je Schadenposition (Ziff. 11)"]],
+  ru: [
+    ["900 € за каждый страховой случай (п. 11)", "900 € за каждую позицию ущерба (п. 11)"],
+    [
+      "за каждый страховой случай (отдельную позицию ущерба), определённый экспертом страховщика (страховщик считает отдельным случаем каждый удар",
+      "за каждую позицию ущерба, определённую экспертом страховщика (страховщик считает отдельной позицией каждый удар",
+    ],
+  ],
 };
 const SET = process.argv[2] || "v10";
 if (!SOURCES[SET]) throw new Error(`unknown set ${SET}; use ${Object.keys(SOURCES).join(" or ")}`);
@@ -203,15 +216,19 @@ function page(lang) {
     ? execFileSync("git", ["show", `${REV}:${file}`], { cwd: root, encoding: "utf8" })
     : readFileSync(join(root, file), "utf8");
   let text = md;
+  for (const [a, b] of (SET !== "v9" && EXCESS[lang]) || []) {
+    if (text.split(a).length !== 2) throw new Error(`${lang}: "${a}" must occur once`);
+    text = text.replace(a, b);
+  }
   if (IS_KNAUS) {
     // Only in the clauses (the price tables above them are not printed).
-    const at = md.search(/^###\s+1\./m);
-    let clauses = md.slice(at);
+    const at = text.search(/^###\s+1\./m);
+    let clauses = text.slice(at);
     for (const [a, b] of KNAUS[lang]) {
       if (clauses.split(a).length !== 2) throw new Error(`${lang}: "${a}" must occur once in the clauses`);
       clauses = clauses.replace(a, b);
     }
-    text = md.slice(0, at) + clauses;
+    text = text.slice(0, at) + clauses;
   }
   const h = HEAD[lang];
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(h.title)}</title>
