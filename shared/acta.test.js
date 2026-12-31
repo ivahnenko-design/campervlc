@@ -135,7 +135,23 @@ test("excess: 900 EUR per damage item, as in 11.1, with no overall cap and nothi
     assert.match(dmg.es, new RegExp(`^Daños nuevos: ${n}\\. Franquicia de 900 € por cada parte de siniestro`));
     assert.match(dmg.ru, /900 € за каждое отдельное повреждение/);
     assert.doesNotMatch(dmg.es + dmg.ru, /máx|до 900/);
+    assert.match(dmg.es, /paralización \(apdo\. 11\.7\)/);
+    assert.match(dmg.ru, /простой \(п\. 11\.7\)/);
   }
+});
+
+test("the total names what it leaves out: damage, real cost, both or nothing", () => {
+  const marks = [{ id: "n", x: 0.5, y: 0.9, type: "dent", note: "" }];
+  const plus = (patch) =>
+    suggestedCharges(compareActas(checkin, { odometerKm: 50_001, fuel: 4, checklist: okList, marks: [], ...patch }, rental)).plus;
+  const dirty = { ...okList, interiorClean: false };
+  assert.deepEqual(plus({}), { es: "", ru: "" });
+  assert.deepEqual(plus({ marks }), { es: " + daños según peritación", ru: " + повреждения после экспертизы" });
+  assert.deepEqual(plus({ checklist: dirty }), { es: " + importes a coste real", ru: " + суммы по факту" });
+  assert.deepEqual(plus({ marks, checklist: dirty }), {
+    es: " + daños según peritación + importes a coste real",
+    ru: " + повреждения после экспертизы + суммы по факту",
+  });
 });
 
 test("late return: grace, hourly rate and the 3-days-per-day cap", () => {
