@@ -415,7 +415,7 @@
           "image": "FR-1",
           "paragraphs": [
             "Les autoroutes françaises sont à péage en cabine. Les camping-cars de 3 m de haut ou plus paient en classe 3, et le nôtre mesure 3,30 m. Si vous n'avez pas de télépéage, utilisez les voies de paiement par carte équipées d'un gabarit de hauteur.",
-            "Pour entrer dans les zones à faibles émissions (ZFE) de villes comme Paris ou Lyon, il faut la vignette Crit'Air, à demander sur le site officiel certificat-air.gouv.fr. Un diesel de 2024 reçoit la Crit'Air 2. Du 1er novembre au 31 mars, les chaînes à neige sont obligatoires pour voyager en France : vous les louez avec la réservation pour 40 € + TVA par voyage.",
+            "Pour entrer dans les zones à faibles émissions (ZFE) de villes comme Paris ou Lyon, il faut la vignette Crit'Air, à demander sur le site officiel certificat-air.gouv.fr. Un diesel de 2024 reçoit la Crit'Air 2.",
             "À voir : les champs de lavande de Valensole, en Provence, qui fleurissent au début de l'été."
           ]
         },
@@ -424,7 +424,7 @@
           "image": "AD-2",
           "paragraphs": [
             "On y arrive par La Seu d'Urgell. En Andorre, il n'y a ni autoroutes ni vignette ; le tunnel d'Envalira, vers la France, est en revanche à péage.",
-            "L'Andorre n'est pas dans l'Union européenne, il y a donc une douane à l'entrée et au retour en Espagne, avec des limites d'achat pour le tabac et l'alcool. Les routes de montagne ont de longues descentes : descendez sur un petit rapport pour ne pas chauffer les freins. Du 1er novembre au 31 mars, les chaînes à neige sont obligatoires pour voyager en Andorre : vous les louez avec la réservation pour 40 € + TVA par voyage.",
+            "L'Andorre n'est pas dans l'Union européenne, il y a donc une douane à l'entrée et au retour en Espagne, avec des limites d'achat pour le tabac et l'alcool. Les routes de montagne ont de longues descentes : descendez sur un petit rapport pour ne pas chauffer les freins.",
             "À voir : les télécabines et les montagnes de Grandvalira, en hiver comme en été."
           ]
         },
@@ -684,11 +684,11 @@
         },
         {
           "q": "De quoi ai-je besoin pour voyager en France ?",
-          "a": "De l'autorisation écrite, d'une carte pour les péages (le camping-car paie en classe 3) et de la vignette Crit'Air si vous comptez entrer dans une zone à faibles émissions comme Paris ou Lyon. Elle se demande sur certificat-air.gouv.fr ; un diesel de 2024 reçoit la Crit'Air 2. Du 1er novembre au 31 mars, les chaînes à neige sont également obligatoires : vous les louez avec la réservation pour 40 € + TVA par voyage."
+          "a": "De l'autorisation écrite, d'une carte pour les péages (le camping-car paie en classe 3) et de la vignette Crit'Air si vous comptez entrer dans une zone à faibles émissions comme Paris ou Lyon. Elle se demande sur certificat-air.gouv.fr ; un diesel de 2024 reçoit la Crit'Air 2."
         },
         {
           "q": "Puis-je aller en Andorre ?",
-          "a": "Oui, avec une autorisation écrite. En Andorre, il n'y a ni autoroutes ni vignette, mais il y a une douane à l'entrée et au retour, avec des limites pour le tabac et l'alcool. Du 1er novembre au 31 mars, les chaînes à neige sont également obligatoires : vous les louez avec la réservation pour 40 € + TVA par voyage."
+          "a": "Oui, avec une autorisation écrite. En Andorre, il n'y a ni autoroutes ni vignette, mais il y a une douane à l'entrée et au retour, avec des limites pour le tabac et l'alcool."
         },
         {
           "q": "Puis-je emmener le camping-car à Majorque, Ibiza ou Minorque ?",
@@ -1353,7 +1353,7 @@
         {
           "h2": "Portugal, France, Andorre et autres pays",
           "paragraphs": [
-            "Sans démarche, le camping-car circule en Espagne. Avec notre autorisation écrite, vous pouvez l'emmener dans 29 pays de plus, dont le Portugal, la France et l'Andorre. Demandez-la à la réservation ou avant de partir, avec les pays et les dates approximatives. Du 1er novembre au 31 mars, si vous allez en France ou en Andorre, les chaînes à neige sont obligatoires : vous les louez avec la réservation pour 40 € + TVA par voyage.",
+            "Sans démarche, le camping-car circule en Espagne. Avec notre autorisation écrite, vous pouvez l'emmener dans 29 pays de plus, dont le Portugal, la France et l'Andorre. Demandez-la à la réservation ou avant de partir, avec les pays et les dates approximatives.",
             "Au Portugal, beaucoup d'autoroutes facturent le péage par la plaque, sans cabines. Au retour, vous devez pouvoir prouver que vous l'avez payé ; sinon, nous facturons les péages dus plus 50 € de frais de gestion. À la remise, nous bloquons en outre 100 € sur la carte en garantie des péages et nous les libérons quand vous prouvez le paiement. Pour embarquer sur un ferry, y compris vers les Baléares, il vous faut une autorisation écrite, et l'assurance ne couvre pas les dommages pendant le transport maritime."
           ],
           "links": [

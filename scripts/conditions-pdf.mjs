@@ -100,11 +100,11 @@ const KNAUS = {
     ["passages d'une hauteur inférieure à 3,30 m", "passages plus bas que la hauteur du véhicule indiquée sur sa fiche technique"],
   ],
 };
-/** Polish and French came after 3f7db16, so git has no earlier text of theirs: the two sentences
- *  of 7.2 that the signed v10 contract does not have are cut from the current one. */
+/** Polish and French came after 3f7db16, so git has no earlier text of theirs: the sentence
+ *  of 7.2 that the signed v10 contract does not have is cut from the current one. */
 const NOT_IN_V10 = {
-  pl: " Przy wydaniu blokuje się ponadto na karcie 100 € jako zabezpieczenie tych opłat; blokadę zwalnia się po wykazaniu zapłaty. Od 1 listopada do 31 marca na wyjazd do Francji lub Andory obowiązkowy jest wynajem łańcuchów śniegowych (40 € plus VAT za podróż).",
-  fr: " Lors de la remise, 100 € supplémentaires sont bloqués sur la carte en garantie de ces péages ; ils sont libérés sur justification de leur paiement. Du 1er novembre au 31 mars, pour voyager en France ou en Andorre, la location des chaînes à neige est obligatoire (40 € plus TVA par voyage).",
+  pl: " Przy wydaniu blokuje się ponadto na karcie 100 € jako zabezpieczenie tych opłat; blokadę zwalnia się po wykazaniu zapłaty.",
+  fr: " Lors de la remise, 100 € supplémentaires sont bloqués sur la carte en garantie de ces péages ; ils sont libérés sur justification de leur paiement.",
 };
 /** The excess is per damage item, as in the Spanish 11.1 (owner, 2026-12-31). The texts taken from
  *  git still say "per claim"; Polish and French come from the working tree, already corrected. */

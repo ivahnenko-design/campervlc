@@ -52,11 +52,11 @@ The mileage, vehicle, pick-up and equipment details above are for the McLouis. F
 - Pick-up and return: Calle Bailarín José Espadero, 7A, 03015 Alicante, every day from 9:00 to 20:00. You can leave your car in the car park.
 - First pick-up day: 30 December 2026.
 - Mileage: 200 km per night included, so there is no 200 km option. Unlimited mileage: 40 € + VAT (48.40 €) a night. Excess costs 0.30 € / km.
-- Extras: the same as for the McLouis at the same prices, except snow chains, the bicycle, the SUP board and the barbecue.
+- Extras: the same as for the McLouis at the same prices, except the bicycle, the SUP board and the barbecue.
 - Heating and hot water from a diesel heater that runs off the fuel tank. One gas bottle, for cooking only.
 - Fridge and freezer run on a 150 Ah battery. Shower and toilet.
 - It has no air conditioning, camping table or chairs, beach umbrella or beach chairs.
-- Winter: it has all-season tyres and a heated grey water tank. You don't need to rent snow chains to drive to France or Andorra (what section 7.2 says about chains applies to the McLouis).
+- Winter: it has all-season tyres and a heated grey water tank.
 - Deposit: 900 €, the same as for the McLouis.
 
 ## General conditions
@@ -174,7 +174,7 @@ Free cancellation within 24 hours: the booking may be cancelled free of charge w
 
 7.1. The vehicle may only be driven in the countries authorised in the Particular Conditions. Unless expressly agreed otherwise, the authorised territory is Spain.
 
-7.2. Subject to the Lessor's prior written authorisation, the vehicle may also be driven in: Germany, Andorra, Austria, Belgium, Croatia, Cyprus, Denmark, Slovakia, Slovenia, Estonia, Finland, France, Great Britain, Greece, the Netherlands, Hungary, Ireland, Iceland, Italy, Latvia, Lithuania, Luxembourg, Malta, Norway, Poland, Portugal, the Czech Republic, Sweden and Switzerland. If the itinerary includes Portugal, the Lessee shall provide proof of payment of the tolls; failing this, the Lessee shall pay the outstanding tolls plus 50 € in administration costs. At handover a further 100 € is also held on the card as security for these tolls; it is released once payment is proven. From 1 November to 31 March, renting the snow chains is compulsory for trips to France or Andorra (40 € plus VAT per trip).
+7.2. Subject to the Lessor's prior written authorisation, the vehicle may also be driven in: Germany, Andorra, Austria, Belgium, Croatia, Cyprus, Denmark, Slovakia, Slovenia, Estonia, Finland, France, Great Britain, Greece, the Netherlands, Hungary, Ireland, Iceland, Italy, Latvia, Lithuania, Luxembourg, Malta, Norway, Poland, Portugal, the Czech Republic, Sweden and Switzerland. If the itinerary includes Portugal, the Lessee shall provide proof of payment of the tolls; failing this, the Lessee shall pay the outstanding tolls plus 50 € in administration costs. At handover a further 100 € is also held on the card as security for these tolls; it is released once payment is proven.
 
 7.3. Travel to countries at war or in armed conflict is prohibited. Taking the vehicle into unauthorised areas constitutes a serious breach of the contract; the Lessor may terminate the contract, demand immediate return and, where appropriate, inform the authorities. Any resulting damage and costs shall be borne by the Lessee, including the loss of insurance cover outside the authorised territory.
 

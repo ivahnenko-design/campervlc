@@ -20,7 +20,7 @@ import {
 
 // Version of the rental conditions the guest ticks "I have read" for
 // (content/condiciones-web-*.md). Bump it when the contract text changes.
-const TERMS_VERSION = "2026-12-v10-web4"; // web2: 7.2 Portugal card hold, snow chains; web3, web4: excess per damage item in de, fr, pl, then ru (Spanish unchanged)
+const TERMS_VERSION = "2026-12-v10-web5"; // web2: 7.2 Portugal card hold, snow chains; web3, web4: excess per damage item in de, fr, pl, then ru (Spanish unchanged); web5: no snow chains rule
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
   apiVersion: "2025-06-30.basil",

@@ -415,7 +415,7 @@
           "image": "FR-1",
           "paragraphs": [
             "Französische Autobahnen haben Mautstationen. Wohnmobile ab 3 m Höhe zahlen Klasse 3, und unseres ist 3,30 m hoch. Ohne Mautbox nimmst du die Kartenspuren mit Höhenbegrenzung.",
-            "Für die Umweltzonen (ZFE) von Städten wie Paris oder Lyon brauchst du die Crit'Air-Plakette, die du auf der offiziellen Seite certificat-air.gouv.fr bestellst. Ein Diesel von 2024 bekommt Crit'Air 2. Die Plakette bleibt also Pflicht, wo sie verlangt wird. Vom 1. November bis 31. März sind Schneeketten für Fahrten nach Frankreich Pflicht: Du mietest sie bei der Buchung für 40 € + MwSt. pro Reise dazu.",
+            "Für die Umweltzonen (ZFE) von Städten wie Paris oder Lyon brauchst du die Crit'Air-Plakette, die du auf der offiziellen Seite certificat-air.gouv.fr bestellst. Ein Diesel von 2024 bekommt Crit'Air 2. Die Plakette bleibt also Pflicht, wo sie verlangt wird.",
             "Sehenswert: die Lavendelfelder von Valensole in der Provence, die im Frühsommer blühen."
           ]
         },
@@ -424,7 +424,7 @@
           "image": "AD-2",
           "paragraphs": [
             "Du fährst über La Seu d'Urgell hinein. Andorra hat keine Autobahnen und keine Vignette; der Envalira-Tunnel Richtung Frankreich ist allerdings mautpflichtig.",
-            "Andorra gehört nicht zur Europäischen Union, deshalb gibt es bei der Einreise und bei der Rückkehr nach Spanien Zollkontrollen, mit Mengengrenzen für Tabak und Alkohol. Die Bergstraßen haben lange Gefälle: Fahr im niedrigen Gang bergab, damit die Bremsen nicht überhitzen. Vom 1. November bis 31. März sind Schneeketten für Fahrten nach Andorra Pflicht: Du mietest sie bei der Buchung für 40 € + MwSt. pro Reise dazu.",
+            "Andorra gehört nicht zur Europäischen Union, deshalb gibt es bei der Einreise und bei der Rückkehr nach Spanien Zollkontrollen, mit Mengengrenzen für Tabak und Alkohol. Die Bergstraßen haben lange Gefälle: Fahr im niedrigen Gang bergab, damit die Bremsen nicht überhitzen.",
             "Sehenswert: die Seilbahnen und Berge von Grandvalira, im Winter wie im Sommer."
           ]
         },
@@ -684,11 +684,11 @@
         },
         {
           "q": "Was brauche ich für eine Reise nach Frankreich?",
-          "a": "Die schriftliche Erlaubnis, eine Karte für die Péages (das Wohnmobil zahlt Klasse 3) und die Crit'Air-Plakette, wenn du in eine Umweltzone wie Paris oder Lyon fährst. Du bestellst sie auf certificat-air.gouv.fr; ein Diesel von 2024 bekommt Crit'Air 2. Vom 1. November bis 31. März sind außerdem Schneeketten Pflicht: Du mietest sie bei der Buchung für 40 € + MwSt. pro Reise dazu."
+          "a": "Die schriftliche Erlaubnis, eine Karte für die Péages (das Wohnmobil zahlt Klasse 3) und die Crit'Air-Plakette, wenn du in eine Umweltzone wie Paris oder Lyon fährst. Du bestellst sie auf certificat-air.gouv.fr; ein Diesel von 2024 bekommt Crit'Air 2."
         },
         {
           "q": "Darf ich nach Andorra fahren?",
-          "a": "Ja, mit schriftlicher Erlaubnis. Andorra hat keine Autobahnen und keine Vignette, aber bei der Einreise und der Rückkehr gibt es Zollkontrollen mit Grenzen für Tabak und Alkohol. Vom 1. November bis 31. März sind außerdem Schneeketten Pflicht: Du mietest sie bei der Buchung für 40 € + MwSt. pro Reise dazu."
+          "a": "Ja, mit schriftlicher Erlaubnis. Andorra hat keine Autobahnen und keine Vignette, aber bei der Einreise und der Rückkehr gibt es Zollkontrollen mit Grenzen für Tabak und Alkohol."
         },
         {
           "q": "Darf ich das Wohnmobil nach Mallorca, Ibiza oder Menorca mitnehmen?",
@@ -1353,7 +1353,7 @@
         {
           "h2": "Portugal, Frankreich, Andorra und andere Länder",
           "paragraphs": [
-            "Ohne weitere Formalitäten darf das Wohnmobil nur in Spanien fahren. Mit unserer schriftlichen Genehmigung kannst du in 29 weitere Länder fahren, darunter Portugal, Frankreich und Andorra. Frag bei der Buchung oder vor der Abfahrt danach und nenn uns die Länder und ungefähren Daten. Vom 1. November bis 31. März sind Schneeketten Pflicht, wenn du nach Frankreich oder Andorra fährst: Du mietest sie bei der Buchung für 40 € + MwSt. pro Reise dazu.",
+            "Ohne weitere Formalitäten darf das Wohnmobil nur in Spanien fahren. Mit unserer schriftlichen Genehmigung kannst du in 29 weitere Länder fahren, darunter Portugal, Frankreich und Andorra. Frag bei der Buchung oder vor der Abfahrt danach und nenn uns die Länder und ungefähren Daten.",
             "In Portugal kassieren viele Autobahnen die Maut elektronisch über das Kennzeichen, ohne Mauthäuschen. Bei der Rückkehr musst du nachweisen können, dass du sie bezahlt hast; sonst berechnen wir die offene Maut plus 50 € Bearbeitungsgebühr. Bei der Übergabe blockieren wir außerdem 100 € auf deiner Karte als Sicherheit für die Maut und geben sie frei, sobald du die Zahlung nachweist. Jede Fähre, auch zu den Balearen, braucht eine schriftliche Genehmigung, und die Versicherung deckt keine Schäden während der Überfahrt."
           ],
           "links": [

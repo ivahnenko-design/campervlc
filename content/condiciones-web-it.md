@@ -52,11 +52,11 @@ Quanto sopra su chilometraggio, veicolo, ritiro e dotazione riguarda il McLouis.
 - Ritiro e riconsegna: Calle Bailarín José Espadero, 7A, 03015 Alicante, tutti i giorni dalle 9:00 alle 20:00. Puoi lasciare la tua auto nel parcheggio.
 - Primo giorno di ritiro: 30 dicembre 2026.
 - Chilometraggio: 200 km inclusi a notte, quindi non c'è l'opzione 200 km. Chilometraggio illimitato: 40 € + IVA (48,40 €) a notte. L'eccedenza costa 0,30 € / km.
-- Extra: gli stessi del McLouis agli stessi prezzi, tranne le catene da neve, la bicicletta, la tavola SUP e il barbecue.
+- Extra: gli stessi del McLouis agli stessi prezzi, tranne la bicicletta, la tavola SUP e il barbecue.
 - Riscaldamento e acqua calda con riscaldatore diesel alimentato dal serbatoio del carburante. Una bombola di gas, solo per cucinare.
 - Frigorifero e congelatore con batteria da 150 Ah. Doccia e WC.
 - Non ha aria condizionata, tavolo e sedie da campeggio, ombrellone né sedie da spiaggia.
-- Inverno: ha pneumatici quattro stagioni e serbatoio delle acque grigie riscaldato. Per andare in Francia o Andorra non serve noleggiare le catene da neve (quanto dice il punto 7.2 sulle catene vale per il McLouis).
+- Inverno: ha pneumatici quattro stagioni e serbatoio delle acque grigie riscaldato.
 - Cauzione: 900 €, come per il McLouis.
 
 ## Condizioni generali
@@ -174,7 +174,7 @@ Cancellazione gratuita entro 24 ore: la prenotazione può essere cancellata senz
 
 7.1. Il veicolo può circolare soltanto nei paesi autorizzati nelle Condizioni Particolari. Salvo patto espresso, l'ambito autorizzato è la Spagna.
 
-7.2. Previa autorizzazione scritta del Locatore, è inoltre consentita la circolazione in: Germania, Andorra, Austria, Belgio, Croazia, Cipro, Danimarca, Slovacchia, Slovenia, Estonia, Finlandia, Francia, Gran Bretagna, Grecia, Paesi Bassi, Ungheria, Irlanda, Islanda, Italia, Lettonia, Lituania, Lussemburgo, Malta, Norvegia, Polonia, Portogallo, Repubblica Ceca, Svezia e Svizzera. Se l'itinerario include il Portogallo, il Conduttore dovrà dimostrare il pagamento dei pedaggi; in mancanza, pagherà i pedaggi non saldati più 50 € di spese di gestione. Alla consegna vengono inoltre bloccati 100 € sulla carta a garanzia di tali pedaggi; l'importo viene sbloccato una volta dimostrato il pagamento. Dal 1° novembre al 31 marzo, per i viaggi in Francia o ad Andorra è obbligatorio noleggiare le catene da neve (40 € più IVA a viaggio).
+7.2. Previa autorizzazione scritta del Locatore, è inoltre consentita la circolazione in: Germania, Andorra, Austria, Belgio, Croazia, Cipro, Danimarca, Slovacchia, Slovenia, Estonia, Finlandia, Francia, Gran Bretagna, Grecia, Paesi Bassi, Ungheria, Irlanda, Islanda, Italia, Lettonia, Lituania, Lussemburgo, Malta, Norvegia, Polonia, Portogallo, Repubblica Ceca, Svezia e Svizzera. Se l'itinerario include il Portogallo, il Conduttore dovrà dimostrare il pagamento dei pedaggi; in mancanza, pagherà i pedaggi non saldati più 50 € di spese di gestione. Alla consegna vengono inoltre bloccati 100 € sulla carta a garanzia di tali pedaggi; l'importo viene sbloccato una volta dimostrato il pagamento.
 
 7.3. È vietato recarsi in paesi in guerra o in conflitto armato. L'ingresso del veicolo in zone non autorizzate costituisce grave inadempimento del contratto; il Locatore potrà risolvere il contratto, esigere la restituzione immediata del veicolo e, se del caso, darne notizia alle autorità. I danni e le spese che ne derivano saranno a carico del Conduttore, compresa la perdita delle coperture assicurative al di fuori dell'ambito territoriale autorizzato.
 

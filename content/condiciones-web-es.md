@@ -50,11 +50,11 @@ Lo de arriba sobre kilometraje, vehículo, recogida y equipamiento es de la McLo
 - Recogida y devolución: Calle Bailarín José Espadero, 7A, 03015 Alicante, todos los días de 9:00 a 20:00. Puedes dejar tu coche en el aparcamiento.
 - Primer día de recogida: 30 de diciembre de 2026.
 - Kilometraje: 200 km por noche incluidos, así que no hay opción de 200 km. Kilómetros ilimitados: 40 € + IVA (48,40 €) la noche. El exceso cuesta 0,30 € / km.
-- Extras: los mismos que en la McLouis y a los mismos precios, salvo las cadenas de nieve, la bicicleta, la tabla de SUP y la barbacoa.
+- Extras: los mismos que en la McLouis y a los mismos precios, salvo la bicicleta, la tabla de SUP y la barbacoa.
 - Calefacción y agua caliente con calefactor diésel, que usa el depósito de combustible. Una bombona de gas, solo para cocinar.
 - Nevera y congelador con batería de 150 Ah. Ducha y WC.
 - No lleva aire acondicionado, mesa ni sillas de camping, sombrilla ni sillas de playa.
-- Invierno: lleva neumáticos all season y calefacción en el depósito de aguas grises. Para ir a Francia o Andorra no hace falta alquilar cadenas de nieve (lo que dice el apartado 7.2 sobre las cadenas es para la McLouis).
+- Invierno: lleva neumáticos all season y calefacción en el depósito de aguas grises.
 - Fianza: 900 €, igual que la McLouis.
 
 ## Condiciones generales
@@ -172,7 +172,7 @@ Cancelación gratuita en 24 horas: la reserva puede cancelarse sin coste alguno 
 
 7.1. El vehículo solo podrá circular por los países autorizados en las Condiciones Particulares. Salvo pacto expreso, el ámbito autorizado es España.
 
-7.2. Previa autorización escrita del Arrendador, podrá circularse además por: Alemania, Andorra, Austria, Bélgica, Croacia, Chipre, Dinamarca, Eslovaquia, Eslovenia, Estonia, Finlandia, Francia, Gran Bretaña, Grecia, Holanda, Hungría, Irlanda, Islandia, Italia, Letonia, Lituania, Luxemburgo, Malta, Noruega, Polonia, Portugal, República Checa, Suecia y Suiza. Si el itinerario incluye Portugal, el Arrendatario acreditará el pago de los peajes; en su defecto abonará los peajes pendientes más 50 € de gastos de gestión. En la entrega se retendrán además 100 € en la tarjeta como garantía de esos peajes; se liberan al acreditar su pago. Del 1 de noviembre al 31 de marzo, para viajar a Francia o Andorra es obligatorio alquilar las cadenas de nieve (40 € más IVA por viaje).
+7.2. Previa autorización escrita del Arrendador, podrá circularse además por: Alemania, Andorra, Austria, Bélgica, Croacia, Chipre, Dinamarca, Eslovaquia, Eslovenia, Estonia, Finlandia, Francia, Gran Bretaña, Grecia, Holanda, Hungría, Irlanda, Islandia, Italia, Letonia, Lituania, Luxemburgo, Malta, Noruega, Polonia, Portugal, República Checa, Suecia y Suiza. Si el itinerario incluye Portugal, el Arrendatario acreditará el pago de los peajes; en su defecto abonará los peajes pendientes más 50 € de gastos de gestión. En la entrega se retendrán además 100 € en la tarjeta como garantía de esos peajes; se liberan al acreditar su pago.
 
 7.3. Queda prohibido viajar a países en guerra o conflicto bélico. La entrada del vehículo en zonas no autorizadas constituye incumplimiento grave del contrato; el Arrendador podrá resolver el contrato, exigir la devolución inmediata y, en su caso, ponerlo en conocimiento de las autoridades. Los daños y gastos derivados serán a cargo del Arrendatario, incluida la pérdida de coberturas del seguro fuera del ámbito territorial autorizado.
 

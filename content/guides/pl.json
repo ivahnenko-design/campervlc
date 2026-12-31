@@ -415,7 +415,7 @@
           "image": "FR-1",
           "paragraphs": [
             "Francuskie autostrady są płatne na bramkach. Kampery o wysokości 3 m lub więcej płacą klasę 3, a nasz ma 3,30 m. Jeśli nie masz urządzenia do opłat elektronicznych, wybieraj pasy z płatnością kartą, na których jest ogranicznik wysokości.",
-            "Do wjazdu do stref niskiej emisji (ZFE) w miastach takich jak Paryż czy Lyon potrzebna jest naklejka Crit'Air, którą zamawia się na oficjalnej stronie certificat-air.gouv.fr. Diesel z 2024 roku dostaje Crit'Air 2. Od 1 listopada do 31 marca łańcuchy śniegowe są obowiązkowe przy wyjeździe do Francji: wypożyczasz je razem z rezerwacją za 40 € + VAT za podróż.",
+            "Do wjazdu do stref niskiej emisji (ZFE) w miastach takich jak Paryż czy Lyon potrzebna jest naklejka Crit'Air, którą zamawia się na oficjalnej stronie certificat-air.gouv.fr. Diesel z 2024 roku dostaje Crit'Air 2.",
             "Co zobaczyć: pola lawendy w Valensole w Prowansji, które kwitną na początku lata."
           ]
         },
@@ -424,7 +424,7 @@
           "image": "AD-2",
           "paragraphs": [
             "Dojeżdża się przez La Seu d'Urgell. W Andorze nie ma autostrad ani winiet; płatny jest tylko tunel Envalira w stronę Francji.",
-            "Andora nie należy do Unii Europejskiej, więc przy wjeździe i przy powrocie do Hiszpanii jest kontrola celna, z limitami na tytoń i alkohol. Na górskich drogach są długie zjazdy: jedź na niskim biegu, żeby nie przegrzać hamulców. Od 1 listopada do 31 marca łańcuchy śniegowe są obowiązkowe przy wyjeździe do Andory: wypożyczasz je razem z rezerwacją za 40 € + VAT za podróż.",
+            "Andora nie należy do Unii Europejskiej, więc przy wjeździe i przy powrocie do Hiszpanii jest kontrola celna, z limitami na tytoń i alkohol. Na górskich drogach są długie zjazdy: jedź na niskim biegu, żeby nie przegrzać hamulców.",
             "Co zobaczyć: kolejki gondolowe i góry Grandvalira, zimą i latem."
           ]
         },
@@ -684,11 +684,11 @@
         },
         {
           "q": "Czego potrzebuję na wyjazd do Francji?",
-          "a": "Pisemnej zgody, karty do opłat na autostradach (kamper płaci klasę 3) i naklejki Crit'Air, jeśli chcesz wjechać do strefy niskiej emisji, takiej jak w Paryżu czy Lyonie. Zamawia się ją na certificat-air.gouv.fr; diesel z 2024 roku dostaje Crit'Air 2. Od 1 listopada do 31 marca obowiązkowe są też łańcuchy śniegowe: wypożyczasz je razem z rezerwacją za 40 € + VAT za podróż."
+          "a": "Pisemnej zgody, karty do opłat na autostradach (kamper płaci klasę 3) i naklejki Crit'Air, jeśli chcesz wjechać do strefy niskiej emisji, takiej jak w Paryżu czy Lyonie. Zamawia się ją na certificat-air.gouv.fr; diesel z 2024 roku dostaje Crit'Air 2."
         },
         {
           "q": "Czy mogę pojechać do Andory?",
-          "a": "Tak, za pisemną zgodą. W Andorze nie ma autostrad ani winiet, ale przy wjeździe i przy powrocie jest kontrola celna, z limitami na tytoń i alkohol. Od 1 listopada do 31 marca obowiązkowe są też łańcuchy śniegowe: wypożyczasz je razem z rezerwacją za 40 € + VAT za podróż."
+          "a": "Tak, za pisemną zgodą. W Andorze nie ma autostrad ani winiet, ale przy wjeździe i przy powrocie jest kontrola celna, z limitami na tytoń i alkohol."
         },
         {
           "q": "Czy mogę zabrać kampera na Majorkę, Ibizę lub Minorkę?",
@@ -1353,7 +1353,7 @@
         {
           "h2": "Portugalia, Francja, Andora i inne kraje",
           "paragraphs": [
-            "Bez formalności kamperem jeździ się po Hiszpanii. Za naszą pisemną zgodą możesz pojechać nim do 29 innych krajów, w tym do Portugalii, Francji i Andory. Poproś o nią przy rezerwacji lub przed wyjazdem, podając kraje i przybliżone daty. Od 1 listopada do 31 marca przy wyjeździe do Francji lub Andory łańcuchy śniegowe są obowiązkowe: wypożyczasz je razem z rezerwacją za 40 € + VAT za podróż.",
+            "Bez formalności kamperem jeździ się po Hiszpanii. Za naszą pisemną zgodą możesz pojechać nim do 29 innych krajów, w tym do Portugalii, Francji i Andory. Poproś o nią przy rezerwacji lub przed wyjazdem, podając kraje i przybliżone daty.",
             "W Portugalii na wielu autostradach opłatę nalicza się po numerze rejestracyjnym, bez bramek. Po powrocie musisz móc wykazać, że jest zapłacona; jeśli nie, pobieramy zaległe opłaty oraz 50 € kosztów obsługi. Przy wydaniu blokujemy ponadto na karcie 100 € jako zabezpieczenie opłat i zwalniamy tę kwotę, gdy wykażesz zapłatę. Aby wjechać na prom, także na Baleary, potrzebujesz pisemnej zgody, a ubezpieczenie nie obejmuje szkód podczas transportu morskiego."
           ],
           "links": [

@@ -113,7 +113,6 @@ const EXTRA_CHOICES = [
   "festival",
   "extra_driver",
   "pet",
-  "snow_chains",
 ];
 const STAFF_NAME_KEY = "campervlcActaStaffName";
 
@@ -997,7 +996,8 @@ export function ActaEditor({
               Заказанные опции
             </p>
             <div className="flex flex-wrap gap-1.5">
-              {EXTRA_CHOICES.map((id) => {
+              {/* Older reports keep the chains, which are no longer rented out. */}
+              {[...EXTRA_CHOICES, ...f.extras.filter((x) => x === "snow_chains")].map((id) => {
                 const on = f.extras.includes(id);
                 return (
                   <button

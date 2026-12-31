@@ -293,13 +293,12 @@ test("charge change: pending-payment save survives a write conflict", async () =
   assert.equal((await base.store.getBooking("cs_test_1")).booking.pendingChange.changeId, "chg_abcdefgh7");
 });
 
-test("winter dates: an unanswered booking is asked; yes adds the chains", () => {
+test("winter dates: nothing is asked about France or Andorra and no chains are added", () => {
   const b = makeBooking({ mountainTrip: null });
   const nowMs = Date.parse("2026-10-07T10:00:00Z");
-  const asked = planChange({ booking: b, request: { endDate: "2026-11-24" }, nowMs });
-  assert.ok(asked.errors.some((e) => e.code === "mountain_trip_required"));
+  assert.ok(planChange({ booking: b, request: { endDate: "2026-11-24" }, nowMs }).ok);
   const yes = planChange({ booking: b, request: { endDate: "2026-11-24", mountainTrip: true }, nowMs });
-  assert.ok(yes.ok && yes.plan.addedExtraIds.includes("snow_chains"));
+  assert.ok(yes.ok && !yes.plan.addedExtraIds.includes("snow_chains"));
 });
 
 const extend = { endDate: "2026-11-23" };

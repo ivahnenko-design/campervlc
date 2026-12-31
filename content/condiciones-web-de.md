@@ -52,11 +52,11 @@ Die Angaben oben zu Kilometern, Fahrzeug, Abholung und Ausstattung gelten für d
 - Abholung und Rückgabe: Calle Bailarín José Espadero, 7A, 03015 Alicante, täglich von 9:00 bis 20:00 Uhr. Dein Auto kannst du auf dem Parkplatz stehen lassen.
 - Erster Abholtag: 30. Dezember 2026.
 - Kilometer: 200 km pro Nacht inklusive, deshalb gibt es keine 200-km-Option. Unbegrenzte Kilometer: 40 € + MwSt. (48,40 €) pro Nacht. Mehrkilometer kosten 0,30 € / km.
-- Extras: dieselben wie beim McLouis zu denselben Preisen, außer Schneeketten, Fahrrad, SUP-Board und Grill.
+- Extras: dieselben wie beim McLouis zu denselben Preisen, außer Fahrrad, SUP-Board und Grill.
 - Heizung und Warmwasser über eine Dieselheizung, versorgt aus dem Kraftstofftank. Eine Gasflasche, nur zum Kochen.
 - Kühlschrank und Gefrierfach mit 150-Ah-Batterie. Dusche und WC.
 - Ohne Klimaanlage, Campingtisch und Campingstühle, Sonnenschirm und Strandstühle.
-- Winter: Ganzjahresreifen und beheizter Grauwassertank. Für Fahrten nach Frankreich oder Andorra musst du keine Schneeketten mieten (die Regel zu den Ketten in Abschnitt 7.2 gilt für den McLouis).
+- Winter: Ganzjahresreifen und beheizter Grauwassertank.
 - Kaution: 900 €, wie beim McLouis.
 
 ## Allgemeine Bedingungen
@@ -174,7 +174,7 @@ Kostenlose Stornierung innerhalb von 24 Stunden: Die Buchung kann innerhalb von 
 
 7.1. Das Fahrzeug darf nur in den in den Besonderen Bedingungen zugelassenen Ländern genutzt werden. Sofern nicht ausdrücklich etwas anderes vereinbart ist, ist der zugelassene Geltungsbereich Spanien.
 
-7.2. Mit vorheriger schriftlicher Genehmigung des Vermieters darf das Fahrzeug zusätzlich in folgenden Ländern genutzt werden: Deutschland, Andorra, Österreich, Belgien, Kroatien, Zypern, Dänemark, Slowakei, Slowenien, Estland, Finnland, Frankreich, Großbritannien, Griechenland, Niederlande, Ungarn, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Malta, Norwegen, Polen, Portugal, Tschechische Republik, Schweden und Schweiz. Führt die Reiseroute durch Portugal, weist der Mieter die Zahlung der Mautgebühren nach; andernfalls zahlt er die ausstehenden Mautgebühren zuzüglich 50 € Bearbeitungsgebühr. Bei der Übergabe werden zur Sicherung dieser Mautgebühren zusätzlich 100 € auf der Karte blockiert; der Betrag wird freigegeben, sobald die Zahlung nachgewiesen ist. Vom 1. November bis 31. März ist für Fahrten nach Frankreich oder Andorra die Miete der Schneeketten Pflicht (40 € zzgl. MwSt. pro Reise).
+7.2. Mit vorheriger schriftlicher Genehmigung des Vermieters darf das Fahrzeug zusätzlich in folgenden Ländern genutzt werden: Deutschland, Andorra, Österreich, Belgien, Kroatien, Zypern, Dänemark, Slowakei, Slowenien, Estland, Finnland, Frankreich, Großbritannien, Griechenland, Niederlande, Ungarn, Irland, Island, Italien, Lettland, Litauen, Luxemburg, Malta, Norwegen, Polen, Portugal, Tschechische Republik, Schweden und Schweiz. Führt die Reiseroute durch Portugal, weist der Mieter die Zahlung der Mautgebühren nach; andernfalls zahlt er die ausstehenden Mautgebühren zuzüglich 50 € Bearbeitungsgebühr. Bei der Übergabe werden zur Sicherung dieser Mautgebühren zusätzlich 100 € auf der Karte blockiert; der Betrag wird freigegeben, sobald die Zahlung nachgewiesen ist.
 
 7.3. Reisen in Länder, in denen Krieg oder ein bewaffneter Konflikt herrscht, sind verboten. Das Einfahren mit dem Fahrzeug in nicht zugelassene Gebiete stellt einen schwerwiegenden Vertragsverstoß dar; der Vermieter kann den Vertrag auflösen, die sofortige Rückgabe verlangen und gegebenenfalls die Behörden davon in Kenntnis setzen. Die daraus entstehenden Schäden und Kosten trägt der Mieter, einschließlich des Verlusts des Versicherungsschutzes außerhalb des zugelassenen räumlichen Geltungsbereichs.
 

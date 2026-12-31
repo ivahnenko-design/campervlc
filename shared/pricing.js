@@ -24,8 +24,9 @@ export const VEHICLE_PRICING = {
   "vlc-yearling": {
     prices: { low: 99, mid: 125, high: 155, super: 185 },
     kmPerNight: 100,
-    // Carries a set of snow chains for rent (owner, 2026-12-13).
-    snowChains: true,
+    // Snow chains are not rented out any more (owner, 2026-12-31). `snowChains: true` brings back
+    // the extra, the France / Andorra question and the winter rule; the texts must return with it.
+    snowChains: false,
     // Earlier grids, oldest first. A booking paid before `until` keeps its
     // grid when the guest changes dates or extras later (like the prepayment
     // percent), so adding towels does not reprice nights already paid.
@@ -37,7 +38,7 @@ export const VEHICLE_PRICING = {
     prices: { low: 90, mid: 120, high: 135, super: 155 },
     kmPerNight: 200,
     // Same extras as the McLouis (owner, 2026-12-21), less what its figures rule out:
-    // no paid 200 km plan (200 are included) and no snow chains to rent.
+    // no paid 200 km plan (200 are included).
     // No bicycle, SUP board or barbecue in Alicante (owner, 2026-12-21).
     missingExtras: ["bicycle", "sup_board", "bbq"],
   },

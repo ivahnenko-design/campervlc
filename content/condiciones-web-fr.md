@@ -52,11 +52,11 @@ Les informations ci-dessus sur le kilométrage, le véhicule, la prise en charge
 - Prise en charge et restitution : Calle Bailarín José Espadero, 7A, 03015 Alicante, tous les jours de 9:00 à 20:00. Vous pouvez laisser votre voiture sur le parking.
 - Premier jour de prise en charge : 30 décembre 2026.
 - Kilométrage : 200 km par nuit inclus, il n'y a donc pas d'option 200 km. Kilomètres illimités : 40 € + TVA (48,40 €) la nuit. Le dépassement coûte 0,30 € / km.
-- Extras : les mêmes que pour le McLouis et aux mêmes prix, sauf les chaînes à neige, le vélo, la planche de paddle et le barbecue.
+- Extras : les mêmes que pour le McLouis et aux mêmes prix, sauf le vélo, la planche de paddle et le barbecue.
 - Chauffage et eau chaude par un chauffage diesel, alimenté par le réservoir de carburant. Une bouteille de gaz, uniquement pour cuisiner.
 - Réfrigérateur et congélateur sur batterie de 150 Ah. Douche et WC.
 - Il n'a ni climatisation, ni table et chaises de camping, ni parasol, ni chaises de plage.
-- Hiver : il est équipé de pneus all season et d'un réservoir d'eaux grises chauffé. Pour aller en France ou en Andorre, il n'est pas nécessaire de louer des chaînes à neige (ce que dit l'article 7.2 sur les chaînes concerne le McLouis).
+- Hiver : il est équipé de pneus all season et d'un réservoir d'eaux grises chauffé.
 - Caution : 900 €, comme pour le McLouis.
 
 ## Conditions générales
@@ -174,7 +174,7 @@ Annulation gratuite sous 24 heures : la réservation peut être annulée sans au
 
 7.1. Le véhicule ne peut circuler que dans les pays autorisés dans les Conditions particulières. Sauf accord exprès, le territoire autorisé est l'Espagne.
 
-7.2. Avec l'autorisation écrite préalable du Loueur, il est également possible de circuler dans les pays suivants : Allemagne, Andorre, Autriche, Belgique, Croatie, Chypre, Danemark, Slovaquie, Slovénie, Estonie, Finlande, France, Grande-Bretagne, Grèce, Pays-Bas, Hongrie, Irlande, Islande, Italie, Lettonie, Lituanie, Luxembourg, Malte, Norvège, Pologne, Portugal, République tchèque, Suède et Suisse. Si l'itinéraire comprend le Portugal, le Locataire justifie du paiement des péages ; à défaut, il paie les péages dus plus 50 € de frais de gestion. Lors de la remise, 100 € supplémentaires sont bloqués sur la carte en garantie de ces péages ; ils sont libérés sur justification de leur paiement. Du 1er novembre au 31 mars, pour voyager en France ou en Andorre, la location des chaînes à neige est obligatoire (40 € plus TVA par voyage).
+7.2. Avec l'autorisation écrite préalable du Loueur, il est également possible de circuler dans les pays suivants : Allemagne, Andorre, Autriche, Belgique, Croatie, Chypre, Danemark, Slovaquie, Slovénie, Estonie, Finlande, France, Grande-Bretagne, Grèce, Pays-Bas, Hongrie, Irlande, Islande, Italie, Lettonie, Lituanie, Luxembourg, Malte, Norvège, Pologne, Portugal, République tchèque, Suède et Suisse. Si l'itinéraire comprend le Portugal, le Locataire justifie du paiement des péages ; à défaut, il paie les péages dus plus 50 € de frais de gestion. Lors de la remise, 100 € supplémentaires sont bloqués sur la carte en garantie de ces péages ; ils sont libérés sur justification de leur paiement.
 
 7.3. Il est interdit de voyager dans des pays en guerre ou en conflit armé. L'entrée du véhicule dans des zones non autorisées constitue un manquement grave au contrat ; le Loueur peut résilier le contrat, exiger la restitution immédiate et, le cas échéant, en informer les autorités. Les dommages et frais qui en résultent sont à la charge du Locataire, y compris la perte des garanties d'assurance hors du territoire autorisé.
 

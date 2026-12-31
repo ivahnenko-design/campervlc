@@ -415,7 +415,7 @@
           "image": "FR-1",
           "paragraphs": [
             "Las autopistas francesas son de peaje en cabina. Las autocaravanas de 3 m de altura o más pagan clase 3, y la nuestra mide 3,30 m. Si no llevas telepeaje, usa los carriles de pago con tarjeta que tienen gálibo de altura.",
-            "Para entrar en las zonas de bajas emisiones (ZFE) de ciudades como París o Lyon hace falta la etiqueta Crit'Air, que se pide en la web oficial certificat-air.gouv.fr. Un diésel de 2024 recibe la Crit'Air 2. Del 1 de noviembre al 31 de marzo, las cadenas de nieve son obligatorias para viajar a Francia: las alquilas con la reserva por 40 € + IVA por viaje.",
+            "Para entrar en las zonas de bajas emisiones (ZFE) de ciudades como París o Lyon hace falta la etiqueta Crit'Air, que se pide en la web oficial certificat-air.gouv.fr. Un diésel de 2024 recibe la Crit'Air 2.",
             "Para ver: los campos de lavanda de Valensole, en Provenza, que florecen a principios del verano."
           ]
         },
@@ -424,7 +424,7 @@
           "image": "AD-2",
           "paragraphs": [
             "Se llega por La Seu d'Urgell. En Andorra no hay autopistas ni viñeta; el túnel de Envalira, hacia Francia, sí es de peaje.",
-            "Andorra no está en la Unión Europea, así que hay aduana al entrar y al volver a España, con límites de compra para tabaco y alcohol. Las carreteras de montaña tienen bajadas largas: baja con marcha corta para no calentar los frenos. Del 1 de noviembre al 31 de marzo, las cadenas de nieve son obligatorias para viajar a Andorra: las alquilas con la reserva por 40 € + IVA por viaje.",
+            "Andorra no está en la Unión Europea, así que hay aduana al entrar y al volver a España, con límites de compra para tabaco y alcohol. Las carreteras de montaña tienen bajadas largas: baja con marcha corta para no calentar los frenos.",
             "Para ver: los telecabinas y las montañas de Grandvalira, en invierno y en verano."
           ]
         },
@@ -684,11 +684,11 @@
         },
         {
           "q": "¿Qué necesito para viajar a Francia?",
-          "a": "La autorización escrita, una tarjeta para los péages (la autocaravana paga clase 3) y la etiqueta Crit'Air si vas a entrar en una zona de bajas emisiones como París o Lyon. Se pide en certificat-air.gouv.fr; un diésel de 2024 recibe la Crit'Air 2. Del 1 de noviembre al 31 de marzo también son obligatorias las cadenas de nieve: las alquilas con la reserva por 40 € + IVA por viaje."
+          "a": "La autorización escrita, una tarjeta para los péages (la autocaravana paga clase 3) y la etiqueta Crit'Air si vas a entrar en una zona de bajas emisiones como París o Lyon. Se pide en certificat-air.gouv.fr; un diésel de 2024 recibe la Crit'Air 2."
         },
         {
           "q": "¿Puedo ir a Andorra?",
-          "a": "Sí, con autorización escrita. En Andorra no hay autopistas ni viñeta, pero hay aduana al entrar y al volver, con límites para tabaco y alcohol. Del 1 de noviembre al 31 de marzo también son obligatorias las cadenas de nieve: las alquilas con la reserva por 40 € + IVA por viaje."
+          "a": "Sí, con autorización escrita. En Andorra no hay autopistas ni viñeta, pero hay aduana al entrar y al volver, con límites para tabaco y alcohol."
         },
         {
           "q": "¿Puedo llevar la autocaravana a Mallorca, Ibiza o Menorca?",
@@ -1353,7 +1353,7 @@
         {
           "h2": "Portugal, Francia, Andorra y otros países",
           "paragraphs": [
-            "Sin trámites, la autocaravana circula por España. Con nuestra autorización por escrito puedes llevarla a 29 países más, entre ellos Portugal, Francia y Andorra. Pídela al reservar o antes de salir, con los países y las fechas aproximadas. Del 1 de noviembre al 31 de marzo, si vas a Francia o a Andorra, las cadenas de nieve son obligatorias: las alquilas con la reserva por 40 € + IVA por viaje.",
+            "Sin trámites, la autocaravana circula por España. Con nuestra autorización por escrito puedes llevarla a 29 países más, entre ellos Portugal, Francia y Andorra. Pídela al reservar o antes de salir, con los países y las fechas aproximadas.",
             "En Portugal muchas autopistas cobran el peaje por matrícula, sin cabinas. A la vuelta tienes que poder demostrar que lo pagaste; si no, cobramos los peajes pendientes más 50 € de gestión. En la entrega retenemos además 100 € en la tarjeta como garantía de los peajes y los liberamos cuando demuestras el pago. Para subir a un ferry, también a Baleares, necesitas permiso escrito, y el seguro no cubre los daños durante el transporte marítimo."
           ],
           "links": [

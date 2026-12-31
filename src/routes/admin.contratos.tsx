@@ -181,7 +181,6 @@ const OPTION_KEYS = [
   "festival",
   "extra_driver",
   "pet",
-  "snow_chains",
 ];
 
 const inputCls = `min-h-11 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base text-foreground outline-none focus:border-primary sm:text-sm ${focusRing}`;

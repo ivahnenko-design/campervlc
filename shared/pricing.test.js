@@ -236,22 +236,20 @@ test("'from' price: cheapest low season among the given campers, McLouis by defa
   assert.equal(lowestLowPrice(["vlc-yearling", "alc-partner"]), 90);
 });
 
-test("winter trip to France or Andorra requires snow chains", () => {
-  const winter = { start: new Date(2027, 0, 11), end: new Date(2027, 0, 15), vehicleId: "vlc-yearling" };
-  const without = calculateQuote(winter);
-  const required = calculateQuote({ ...winter, mountainTrip: true });
-  assert.ok(required.cleanExtraIds.includes("snow_chains"));
-  assert.equal(required.extrasTotal - without.extrasTotal, 40);
-  assert.ok(!calculateQuote({ ...winter, mountainTrip: false }).cleanExtraIds.includes("snow_chains"));
-  // Summer: the answer changes nothing, chains stay a free choice.
-  const summer = { start: new Date(2027, 5, 7), end: new Date(2027, 5, 12), mountainTrip: true };
-  assert.deepEqual(calculateQuote(summer).cleanExtraIds, []);
+test("snow chains are no longer rented out: no question, no charge", () => {
+  const winter = { start: new Date(2027, 0, 11), end: new Date(2027, 0, 15) };
+  for (const vehicleId of ["vlc-yearling", "alc-partner"]) {
+    assert.ok(!extrasFor(vehicleId).some((e) => e.id === "snow_chains"));
+    assert.ok(!asksMountainTrip(winter.start, winter.end, vehicleId));
+    // An old open page may still send the extra and the answer.
+    const old = calculateQuote({ ...winter, vehicleId, mountainTrip: true, extraIds: ["snow_chains"] });
+    assert.ok(!old.cleanExtraIds.includes("snow_chains"));
+    assert.equal(old.finalTotalWithIva, calculateQuote({ ...winter, vehicleId }).finalTotalWithIva);
+  }
   // Season edges: one day inside counts.
   assert.ok(isSnowSeason(new Date(2027, 9, 28), new Date(2027, 10, 1)));
   assert.ok(isSnowSeason(new Date(2027, 2, 31), new Date(2027, 3, 5)));
   assert.ok(!isSnowSeason(new Date(2027, 3, 1), new Date(2027, 9, 31)));
-  // The Knaus carries no chains, so nothing is asked or added.
-  assert.ok(!asksMountainTrip(winter.start, winter.end, "alc-partner"));
 });
 
 test("New Year 2026/27: three nights are enough, the season price stays", async () => {

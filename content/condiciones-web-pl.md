@@ -52,11 +52,11 @@ Powyższe informacje o kilometrach, pojeździe, odbiorze i wyposażeniu dotyczą
 - Odbiór i zwrot: Calle Bailarín José Espadero, 7A, 03015 Alicante, codziennie od 9:00 do 20:00. Możesz zostawić samochód na parkingu.
 - Pierwszy dzień odbioru: 30 grudnia 2026.
 - Kilometry: 200 km za noc w cenie, więc nie ma opcji 200 km. Kilometry bez limitu: 40 € + VAT (48,40 €) za noc. Nadwyżka kosztuje 0,30 € / km.
-- Dodatki: te same co w McLouisie i w tych samych cenach, oprócz łańcuchów śniegowych, roweru, deski SUP i grilla.
+- Dodatki: te same co w McLouisie i w tych samych cenach, oprócz roweru, deski SUP i grilla.
 - Ogrzewanie i ciepła woda z urządzenia na olej napędowy, które korzysta ze zbiornika paliwa. Jedna butla gazowa, tylko do gotowania.
 - Lodówka i zamrażarka z akumulatorem 150 Ah. Prysznic i WC.
 - Nie ma klimatyzacji, stołu ani krzeseł kempingowych, parasola ani krzeseł plażowych.
-- Zima: ma opony all season i ogrzewany zbiornik szarej wody. Na wyjazd do Francji lub Andory nie trzeba wynajmować łańcuchów śniegowych (zapis o łańcuchach w pkt 7.2 dotyczy McLouisa).
+- Zima: ma opony all season i ogrzewany zbiornik szarej wody.
 - Kaucja: 900 €, tak samo jak w McLouisie.
 
 ## Warunki ogólne
@@ -174,7 +174,7 @@ Bezpłatne anulowanie w ciągu 24 godzin: rezerwację można anulować bez żadn
 
 7.1. Pojazdem wolno jeździć tylko po krajach dozwolonych w Warunkach Szczegółowych. O ile wyraźnie nie uzgodniono inaczej, dozwolonym obszarem jest Hiszpania.
 
-7.2. Po uprzedniej pisemnej zgodzie Wynajmującego można jeździć także po następujących krajach: Niemcy, Andora, Austria, Belgia, Chorwacja, Cypr, Dania, Słowacja, Słowenia, Estonia, Finlandia, Francja, Wielka Brytania, Grecja, Holandia, Węgry, Irlandia, Islandia, Włochy, Łotwa, Litwa, Luksemburg, Malta, Norwegia, Polska, Portugalia, Czechy, Szwecja i Szwajcaria. Jeżeli trasa obejmuje Portugalię, Najemca wykaże zapłatę opłat drogowych; w przeciwnym razie zapłaci zaległe opłaty oraz 50 € kosztów obsługi. Przy wydaniu blokuje się ponadto na karcie 100 € jako zabezpieczenie tych opłat; blokadę zwalnia się po wykazaniu zapłaty. Od 1 listopada do 31 marca na wyjazd do Francji lub Andory obowiązkowy jest wynajem łańcuchów śniegowych (40 € plus VAT za podróż).
+7.2. Po uprzedniej pisemnej zgodzie Wynajmującego można jeździć także po następujących krajach: Niemcy, Andora, Austria, Belgia, Chorwacja, Cypr, Dania, Słowacja, Słowenia, Estonia, Finlandia, Francja, Wielka Brytania, Grecja, Holandia, Węgry, Irlandia, Islandia, Włochy, Łotwa, Litwa, Luksemburg, Malta, Norwegia, Polska, Portugalia, Czechy, Szwecja i Szwajcaria. Jeżeli trasa obejmuje Portugalię, Najemca wykaże zapłatę opłat drogowych; w przeciwnym razie zapłaci zaległe opłaty oraz 50 € kosztów obsługi. Przy wydaniu blokuje się ponadto na karcie 100 € jako zabezpieczenie tych opłat; blokadę zwalnia się po wykazaniu zapłaty.
 
 7.3. Zabrania się podróży do krajów objętych wojną lub konfliktem zbrojnym. Wjazd pojazdem na niedozwolony obszar stanowi poważne naruszenie umowy; Wynajmujący może rozwiązać umowę, zażądać natychmiastowego zwrotu, a w razie potrzeby zawiadomić władze. Wynikające z tego szkody i koszty ponosi Najemca, w tym skutki utraty ochrony ubezpieczeniowej poza dozwolonym obszarem.
 
