@@ -147,6 +147,7 @@ test("checkout: the note about the saved card is in the guest's language and nam
     await pay(order({ language }));
     const session = stripeCalls.sessions.at(-1);
     assert.equal(session.payment_intent_data.setup_future_usage, "off_session");
+    assert.equal(session.customer_creation, "always");
     const note = session.custom_text.submit.message;
     assert.ok(note.includes("5.6"), language);
     assert.ok(note.length <= 1200, language); // Stripe's limit
