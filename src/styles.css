@@ -161,6 +161,7 @@
   [data-design="carretera"] :is(h1, h2, h3, h4, .font-display) { font-weight: 800; letter-spacing: -0.015em; }
 }
 :is([data-design="dia"], [data-design="carretera"]) :is(a, button:not([role="radio"])).bg-primary.rounded-full { border-radius: var(--cta-radius); }
+[data-design] #contact [role="group"] button.rounded-full { border-radius: 9999px; }
 :is([data-design="dia"], [data-design="carretera"]) .glow-amber { box-shadow: none; }
 :is([data-design="dia"], [data-design="carretera"]) #booking .font-mono-num.text-primary { filter: none; }
 [data-design] .text-muted-foreground\/80 { color: var(--muted-foreground); }
