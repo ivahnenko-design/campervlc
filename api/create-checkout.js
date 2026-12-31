@@ -3,7 +3,7 @@ import { createBlobStore } from "./_lib/store.js";
 import { occupiedDays } from "../shared/booking-changes.js";
 import { loadBlockedDates, pendingChangeDays } from "./_lib/availability.js";
 import { activeHoldDays, saveHold, CHECKOUT_TTL_MS } from "./_lib/holds.js";
-import { bookingProduct, checkoutLang, checkoutPage } from "../shared/checkout-text.js";
+import { bookingProduct, cardSavedNote, checkoutLang, checkoutPage } from "../shared/checkout-text.js";
 import { promoPctAt } from "../shared/promo-codes.js";
 import { DEFAULT_VEHICLE_ID, activeVehicles, cityName, getVehicle, isActiveVehicleId } from "../shared/vehicles.js";
 import { MIN_NOTICE_HOURS, startTooSoon } from "../shared/notice.js";
@@ -199,12 +199,7 @@ export default async function handler(req, res) {
       // 5.6: damage, surcharges, fines), so a Customer is always created.
       customer_creation: "always",
       payment_intent_data: { setup_future_usage: "off_session" },
-      custom_text: {
-        submit: {
-          message:
-            "Your card is saved to charge, after the rental, any damage, surcharges or fines due under clause 5.6 of the rental conditions (you get an email with proof first). / Se guarda tu tarjeta para posibles cargos posteriores conforme al apdo. 5.6 de las condiciones (recibirás antes un email con la justificación).",
-        },
-      },
+      custom_text: { submit: { message: cardSavedNote(language) } },
       line_items: [
         {
           price_data: {
